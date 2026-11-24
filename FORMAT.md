@@ -56,8 +56,8 @@ belongs in its own branch, connected by typed cross-edges.
   the entry folder is its id. A folder containing subfolders is a
   *direction*; a leaf folder is an *atomic unit*. Depth is meaning,
   not kind — branches may be unequally deep.
-- **`README.md`** (recommended, in any node folder) — the node's
-  description file. Its **first heading is the display title**
+- **`META.md`** (in any node folder) — the node's description
+  file (its metadata: title + description). Its **first heading is the display title**
   (free-form, e.g. `# Algebraic Topology — Sheaf Theory` — folder
   names are slugs, not names) and its body is the description
   (markdown; links allowed). The webapp shows this file as the
@@ -73,7 +73,7 @@ belongs in its own branch, connected by typed cross-edges.
   }
   ```
   `doc` overrides which file is inlined as the node's content
-  (default: `README.md`, else the first `.md`). `hide: true`
+  (default: `META.md`, else the first `.md`). `hide: true`
   suppresses the tree edge to it.
 - **Declared file-nodes** (optional): in `GRAPH.json`, a `nodes`
   entry keyed by a *file* path makes that file a node of its own

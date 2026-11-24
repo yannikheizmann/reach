@@ -48,11 +48,11 @@ project is structured; FORMAT.md is the concise public spec.)
 
 - Folder names are NOT display titles (`algebraic-topology` is a
   slug, not a name). Every node folder carries a **description
-  file — `README.md`** — whose **first heading is the node's
+  file — `META.md`** — whose **first heading is the node's
   display title** (free-form, e.g. "# Algebraic Topology — Sheaf
   Theory") and whose **body is the node's description** (markdown;
   links allowed). The webapp shows that file as the node's content.
 - Machine-readable metadata (`node.json`) stays separate and
   optional (type, status, short summary, doc override).
 - A folder with no content besides `.gitkeep` is scaffold, not a
-  node; adding its `README.md` makes it a node.
+  node; adding its `META.md` makes it a node.

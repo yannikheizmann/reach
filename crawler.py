@@ -105,13 +105,13 @@ class Graph:
             m.update({k: gm[k] for k in m if k in gm})
         # conventions
         if not m["title"]:
-            readme = read_text(os.path.join(folder, "README.md"), 4000)
-            m["title"] = first_heading(readme) \
+            info = read_text(os.path.join(folder, "META.md"), 4000)
+            m["title"] = first_heading(info) \
                 or os.path.basename(rel)
         if not m["doc"]:
             names = sorted(files)
-            if "README.md" in files:
-                m["doc"] = "README.md"
+            if "META.md" in files:
+                m["doc"] = "META.md"
             elif names:
                 m["doc"] = next((n for n in names if n.endswith(".md")),
                                 None)
