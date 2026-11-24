@@ -119,9 +119,12 @@ research direction. Each reserved name has one registered meaning:
   `_output/` (the output DATA — any format, several files when
   big; a single `OUTPUT.md` when output is one small text; the
   interpretation lives in the .md layer, not in the data); unused
-  slots don't exist; extra files ride along. All slots attach to the node's data and are
-  presented by the viewer; relations of the containing node go in
-  the node's own `.edges`, not here.
+  slots don't exist; extra files ride along. All slots attach to
+  the node's data and are presented by the viewer; relations of
+  the containing node go in the node's own `.edges`, not here.
+  An experiment folder containing its own `_experiments/` is a
+  **group**: shared `_code/` at group level, its sub-experiments
+  are the instantiations.
 
 ## Edges
 

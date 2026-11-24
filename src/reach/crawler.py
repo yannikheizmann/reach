@@ -737,9 +737,16 @@ class Graph:
         `.meta` (identity + short what-was-found abstract), GOAL.md
         (the frozen goal formulation, pre-registered), CONTEXT.md
         (what is known going in), LOG.md (the dated log of
-        tests/results), `_code/` (executables), `_outputs/` (run
+        tests/results), `_code/` (executables), `_output/` (run
         artifacts). All are attached to the node's data and file
-        list; nothing points at them in prose."""
+        list; nothing points at them in prose.
+
+        Recursion: an experiment folder that itself contains
+        `_experiments/` is a GROUP — shared `_code/` at the group
+        level, and its sub-experiments are the instantiations."""
+        self._register_experiment_children(crel, cpath, depth)
+
+    def _register_experiment_children(self, crel, cpath, depth):
         for sf in sorted(os.listdir(cpath)):
             p = os.path.join(cpath, sf)
             if not os.path.isdir(p) or sf in self.ignore \
@@ -793,6 +800,13 @@ class Graph:
             self.edges.append({"from": crel, "to": nid,
                                "type": "contains", "note": "",
                                "origin": "tree"})
+            # recursion: a nested _experiments/ makes this
+            # experiment a GROUP (shared _code/ at group level;
+            # the children are its instantiations)
+            sub = os.path.join(p, "_experiments")
+            if os.path.isdir(sub):
+                self._register_experiment_children(nid, sub,
+                                                   depth + 1)
 
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:

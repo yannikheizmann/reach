@@ -218,6 +218,26 @@ references must survive renames and reorganization.
   out-of-sample, landed), exp-040 (confinement closed form,
   landed), fe-p3-gluing-separation (registered, unfired).
 
+## D19 — Experiment groups: shared code, instantiated children (2026-11-24)
+
+- **Recursion again**: an experiment folder that itself contains
+  `_experiments/` is a **GROUP**. Its sub-experiments are the
+  instantiations; the crawler registers them recursively (nested
+  contains edges, depth increments).
+- **Shared `_code/` lives at the group level** — one codebase,
+  no duplication. Sub-experiments do not carry their own `_code/`;
+  what distinguishes an instantiation is its configuration and its
+  own `_output/` (and its `.meta`: which instantiation it ran,
+  what came out). If a child needs extra code, the group's code
+  is the place; a genuinely divergent codebase means the child
+  should be its own experiment outside the group.
+- A group node is still an experiment node (same kind, same
+  canonical slots); "group" is derived from structure — it HAS
+  sub-experiments — not declared.
+- Use cases: one executor, several universes/runs; a ladder of
+  rungs sharing the instrument; a bake-off grid with one scoring
+  harness.
+
 ## D18 — Experiment canonical layout (2026-11-24; revised: the experiment .meta body)
 
 An experiment folder tells its own story by structure — the
