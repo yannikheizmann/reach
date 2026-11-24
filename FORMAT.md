@@ -24,13 +24,13 @@ overlaps.
   research/    THE ENTRY FOLDER — the single folder the graph lives
                in (looked up as research/). Everything beside it
                (git, meta, tools, logs) is project context.
-    META.md    REQUIRED. The root node's description file —
+    .meta    REQUIRED. The root node's description file —
                same file name as every node: what the ROOT says (a
                broad question / research goal) is its description.
                First `# heading` = title; whole file = content.
     <family>/  THE FIRST FAN-OUT: one folder per big research
                field the work falls under (each with its own
-               META.md: title + description).
+               .meta: title + description).
       ...      Then research structure, nested arbitrarily deep:
                subdirections → hypotheses → tests, experiments,
                results — grouped by what they investigate, not by
@@ -38,7 +38,7 @@ overlaps.
 ```
 
 The entry folder is looked up as `research/` (else: the unique child
-folder carrying a `META.md`).
+folder carrying a `.meta`).
 
 **Organize by research structure, not by document kind.** A
 hypothesis folder holds its record, its test/audit units, and its
@@ -54,7 +54,7 @@ belongs in its own branch, connected by typed cross-edges.
   the entry folder is its id. A folder containing subfolders is a
   *direction*; a leaf folder is an *atomic unit*. Depth is meaning,
   not kind — branches may be unequally deep.
-- **`META.md`** (in any node folder) — the node's description
+- **`.meta`** (in any node folder) — the node's description
   file (its metadata: title + description). Its **first heading is the display title**
   (free-form, e.g. `# Algebraic Topology — Sheaf Theory` — folder
   names are slugs, not names) and its body is the description
@@ -71,7 +71,7 @@ belongs in its own branch, connected by typed cross-edges.
   }
   ```
   `doc` overrides which file is inlined as the node's content
-  (default: `META.md`, else the first `.md`). `hide: true`
+  (default: `.meta`, else the first `.md`). `hide: true`
   suppresses the tree edge to it.
 - **Declared file-nodes** (optional): in `GRAPH.json`, a `nodes`
   entry keyed by a *file* path makes that file a node of its own
@@ -110,7 +110,7 @@ research direction. Each reserved name has one registered meaning:
   family overlaps live.
 - Edge endpoints must exist (folder or declared file-node); the
   crawler reports dangling edges instead of guessing.
-- **`cites`** — automatic: a relative link in a node's `META.md`
+- **`cites`** — automatic: a relative link in a node's `.meta`
   that points at another node becomes a typed `cites` edge (the
   description participates in the graph).
 
@@ -172,6 +172,6 @@ entry-relative paths; "." is the root node.
 2. Index files are strictly additive — they refine, never replace
    content; every file stays reachable on its node.
 3. The crawler reports dangling edges instead of guessing.
-4. A project with only `research/META.md` still renders (one node).
+4. A project with only `research/.meta` still renders (one node).
 5. An EMPTY folder (nothing but `.gitkeep` inside) is scaffold, not
    a node — it appears in the graph when content fills it.

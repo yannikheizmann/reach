@@ -13,15 +13,15 @@ project is structured; FORMAT.md is the concise public spec.)
   the graph lives in. Everything next to it (git, meta, tools,
   logs) is project context, not part of the graph.
 
-## D2 — The root node (2026-11-24, revised: uniform META.md)
+## D2 — The root node (2026-11-24, revised: uniform .meta)
 
 - The root is not special in file terms: the entry folder
-  `research/` carries **the same `META.md`** every node carries.
+  `research/` carries **the same `.meta`** every node carries.
   Its content is what the ROOT says: a broad question or a
   research goal. First heading = the node's title; the whole file
   = its content.
 - The entry folder is looked up as `research/` (fallback: the
-  unique child folder carrying a `META.md`).
+  unique child folder carrying a `.meta`).
 
 ## D3 — Level 1: the big research fields ("families") (2026-11-24)
 
@@ -52,14 +52,14 @@ project is structured; FORMAT.md is the concise public spec.)
 
 - Folder names are NOT display titles (`algebraic-topology` is a
   slug, not a name). Every node folder carries a **description
-  file — `META.md`** — whose **first heading is the node's
+  file — `.meta`** — whose **first heading is the node's
   display title** (free-form, e.g. "# Algebraic Topology — Sheaf
   Theory") and whose **body is the node's description** (markdown;
   links allowed). The webapp shows that file as the node's content.
 - Machine-readable metadata (`node.json`) stays separate and
   optional (type, status, short summary, doc override).
 - A folder with no content besides `.gitkeep` is scaffold, not a
-  node; adding its `META.md` makes it a node.
+  node; adding its `.meta` makes it a node.
 
 ## D6 — Node kinds, reserved folders, literature (2026-11-24)
 
@@ -77,6 +77,6 @@ project is structured; FORMAT.md is the concise public spec.)
   literature for that node. Every `.md` inside becomes one
   **literature node** automatically: title = first heading, body =
   notes/abstract/link. No declaration needed.
-- Links in a node's `META.md` that point at another node (a
+- Links in a node's `.meta` that point at another node (a
   relative path) become typed **`cites`** edges — the META
   description is part of the graph, not decoration.

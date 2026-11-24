@@ -7,8 +7,9 @@ The project structure this parses (the "NN" format):
       GOAL.md        project charter (project context, not a node)
       GRAPH.json     optional project-level index (entry-relative paths)
       research/      THE entry folder
-        META.md      the root node's description (a broad question /
-                     goal) — every folder, root included, has a META.md
+        .meta        the root node's description (a broad question /
+                     goal) — every folder has a .meta: the node's
+                     metadata file (title + description)
         <family>/    the first fan-out: the big research fields
           ...       subdirections / hypotheses / units, arbitrary depth
 
@@ -65,21 +66,21 @@ def load_json(path):
 def find_entry(root):
     """The entry folder: by convention the project-root child folder
     named research/; if absent, the unique child folder carrying a
-    META.md. Every node — the root included — is described by a
-    META.md in its folder. Returns the folder name, or None."""
+    .meta. Every node — the root included — is described by a
+    .meta in its folder. Returns the folder name, or None."""
     try:
         entries = sorted(os.listdir(root))
     except OSError:
         return None
     if os.path.isdir(os.path.join(root, "research")) and \
-            os.path.isfile(os.path.join(root, "research", "META.md")):
+            os.path.isfile(os.path.join(root, "research", ".meta")):
         return "research"
     candidates = [e for e in entries
                   if e not in DEFAULT_IGNORE
                   and os.path.isdir(os.path.join(root, e))
-                  and os.path.isfile(os.path.join(root, e, "META.md"))]
+                  and os.path.isfile(os.path.join(root, e, ".meta"))]
     if len(candidates) > 1:
-        print("  warning: multiple META.md entry folders (%s) — "
+        print("  warning: multiple .meta entry folders (%s) — "
               "using %s" % (", ".join(candidates), candidates[0]))
     return candidates[0] if candidates else None
 
@@ -186,14 +187,15 @@ class Graph:
             m.update({k: gm[k] for k in m if k in gm})
         # conventions
         if not m["title"]:
-            info = read_text(os.path.join(folder, "META.md"), 4000)
+            info = read_text(os.path.join(folder, ".meta"), 4000)
             m["title"] = first_heading(info) \
                 or display_title_from_slug(os.path.basename(rel))
         if not m["doc"]:
             names = sorted(files)
-            if "META.md" in files:
-                m["doc"] = "META.md"
-            elif names:
+            if os.path.isfile(os.path.join(folder, ".meta")):
+                m["doc"] = ".meta"
+            elif names and not record_kind_for_folder(
+                    os.path.basename(rel)):
                 m["doc"] = next((n for n in names if n.endswith(".md")),
                                 None)
         return m
@@ -202,7 +204,7 @@ class Graph:
         self.entry = find_entry(self.root)
         if not self.entry:
             sys.exit("error: %s does not match the format — expected a "
-                     "research/ entry folder containing META.md"
+                     "research/ entry folder containing .meta"
                      % self.root)
         self.base = os.path.join(self.root, self.entry)
         g = load_json(os.path.join(self.root, "GRAPH.json")) or {}
@@ -218,12 +220,12 @@ class Graph:
             if os.path.isfile(os.path.join(self.base, rel)):
                 self.declared_files[rel] = m if isinstance(m, dict) else {}
 
-        # the root node: the entry folder's META.md (same file name
+        # the root node: the entry folder's .meta (same file name
         # as every other node's description file)
-        root_text = read_text(os.path.join(self.base, "META.md"))
+        root_text = read_text(os.path.join(self.base, ".meta"))
         rmeta = self.meta.get("nodes", {}).get(".", {}) or {}
         root_files = [f for f in sorted(os.listdir(self.base))
-                      if f != "META.md"
+                      if f != ".meta"
                       and os.path.isfile(os.path.join(self.base, f))]
         self.nodes["."] = {
             "id": ".", "parent": None, "depth": 0, "path": ".",
@@ -232,19 +234,19 @@ class Graph:
             "title": rmeta.get("title") or first_heading(root_text)
             or mi.get("title") or self.entry,
             "status": rmeta.get("status"), "summary": rmeta.get("summary"),
-            "doc": "META.md", "docText": root_text,
+            "doc": ".meta", "docText": root_text,
             "files": root_files, "isFile": False,
         }
         self._walk(self.base, ".", 1)
 
-        # links in a node's META.md that point at other nodes become
+        # links in a node's .meta that point at other nodes become
         # typed `cites` edges (literature and cross-references)
         link_rx = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
         for rel, n in list(self.nodes.items()):
-            if n["isFile"] or n.get("doc") != "META.md":
+            if n["isFile"] or n.get("doc") != ".meta":
                 continue
             folder = rel if rel != "." else ""
-            text = read_text(os.path.join(self.base, rel, "META.md"))
+            text = read_text(os.path.join(self.base, rel, ".meta"))
             for href in link_rx.findall(text):
                 if href.startswith(("http://", "https://", "#",
                                     "mailto:")):
@@ -253,7 +255,7 @@ class Graph:
                     os.path.join(folder, href)).replace(os.sep, "/")
                 if target in self.nodes:
                     self._add_edge(rel, target, "cites",
-                                   "linked from META.md", "index")
+                                   "linked from its .meta", "index")
 
         # GRAPH.json edges
         for e in self.meta.get("edges", []):
@@ -287,7 +289,8 @@ class Graph:
         for name in dirs:
             crel = "%s/%s" % (rel, name) if rel != "." else name
             cpath = os.path.join(folder, name)
-            cfiles = sorted(os.listdir(cpath))
+            cfiles = [f for f in sorted(os.listdir(cpath))
+                      if f != ".meta"]
             K = kind_for_folder(name)          # registered node kind
             m = self.meta_for(crel, cpath, cfiles)
             if not m["title"]:
@@ -310,7 +313,7 @@ class Graph:
             RK = record_kind_for_folder(name)
             if RK:
                 for rf in cfiles:
-                    if not rf.endswith(RK.record_ext) or rf == "META.md":
+                    if not rf.endswith(RK.record_ext) or rf == ".meta":
                         continue
                     if not os.path.isfile(os.path.join(cpath, rf)):
                         continue
