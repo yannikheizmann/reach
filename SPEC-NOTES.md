@@ -3,15 +3,19 @@
 Agreed decisions, in order. (This log is the authority for how a
 project is structured; FORMAT.md is the concise public spec.)
 
-## D1 — Project root (2026-11-24)
+## D1 — Project root (2026-11-24; revised 2026-11-24: project named reach)
 
+- The project/framework is named **reach** ("stop re-searching —
+  reach for the results in front of you").
 - `<project>/GOAL.md` — the project charter. Project-level context;
   shown via ★; **not** a graph node.
 - `<project>/GRAPH.json` — optional project-level index (metadata +
   typed cross-edges; paths are entry-folder-relative).
-- `<project>/research/` — **THE entry folder**: the single folder
-  the graph lives in. Everything next to it (git, meta, tools,
-  logs) is project context, not part of the graph.
+- `<project>/reach/` — **THE entry folder** (was `research/`): the
+  single folder the graph lives in. Everything next to it (git,
+  meta, tools, logs) is project context, not part of the graph.
+- Python side is a uv-managed package (`src/reach`, command
+  `uv run reach …`); stdlib-only dependencies.
 
 ## D2 — The root node (2026-11-24, revised: uniform .meta)
 

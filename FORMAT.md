@@ -21,8 +21,8 @@ overlaps.
   GRAPH.json   OPTIONAL. Project-level index: metadata and typed
                edges. Paths are relative to the entry folder
                ("." = the entry folder itself).
-  research/    THE ENTRY FOLDER — the single folder the graph lives
-               in (looked up as research/). Everything beside it
+  reach/       THE ENTRY FOLDER — the single folder the graph lives
+               in (looked up as reach/). Everything beside it
                (git, meta, tools, logs) is project context.
     .meta    REQUIRED. The root node's description file —
                same file name as every node: what the ROOT says (a

@@ -1,13 +1,17 @@
-# research-visualization
+# reach
 
-Turn a folder-structured research project into an interactive,
-locally-run graph you can traverse and question — **without
-hardcoding anything about the project**.
+**Stop re-searching — reach for the results in front of you.**
+
+`reach` turns a folder-structured research project into an
+interactive, locally-run graph you can traverse and question —
+**without hardcoding anything about the project**. The folder tree
+*is* the research structure; a research agent can write it as it
+works, and the viewer makes the whole programme reviewable.
 
 ```
 the project format          the framework
-(folder tree + index  ───►  crawler ───►  graph.json / graph-data.js
- files, GOAL.md)                           │
+(folder tree + .meta  ───►  crawler ───►  graph.json / graph-data.js
+ + .edges index files)                     │
                                           ▼
                                     the webapp
                           (kernel + swappable style packs)
@@ -15,67 +19,51 @@ the project format          the framework
 
 ## What it does
 
-- Every **folder** in your project becomes a **node**; the tree is
-  the hierarchy (directions → sub-ideas → atomic units, nested
-  arbitrarily deep; depths may differ per branch).
-- The root **`GOAL.md`** is the project's charter, one click away
-  from anywhere in the graph.
-- Small **index files** (`GRAPH.json`, per-folder `node.json` /
-  `.edges`) supply what a tree cannot: node types
-  (hypothesis / test / proven / open-question / limitation / …),
-  statuses, plain-language summaries, and **cross-edges** between
-  nodes in different branches.
-- The **webapp** renders the graph with search, type filters,
-  collapse/expand of subtrees, a local (neighborhood) view, a
-  markdown detail panel per node, and a status legend.
+- The project has **one entry folder** — `reach/` — looked up by
+  its `.meta` file, which says what the root node says: the broad
+  question or research goal. `GOAL.md` beside it is the project
+  charter (★ in the app), not a node.
+- The **first fan-out** is one folder per big research field
+  (family); inside, research structure, nested arbitrarily deep —
+  a *sub-research field is the same kind of node again* (recursion):
+  `.meta`, its own `_literature/`, its own subfields.
+- **`.meta`** (one file per node): front matter with the stable,
+  project-unique `id` + machine metadata; below it the display
+  title (first heading) and description (markdown). Folder names
+  are slugs, not names.
+- **`.edges`** (optional, per node): declared relations to other
+  nodes — `"@stable-id"` or a local path. No symbolic links; moves
+  are free, renames are caught by `tools/ids.py watch`.
+- **`_literature/`** (reserved folder): BibTeX-first background
+  literature — `references.bib` is the database; one node per
+  entry; `<key>.md` notes, `<key>.pdf` attachments, public
+  abstracts crawled; `references = {…}` fields draw citation edges
+  project-wide.
+- Links in `.meta` that resolve to nodes become typed `cites`
+  edges. Overlaps between families are cross-edges — that is why
+  we draw a graph.
 
 ## Quickstart
 
 ```sh
-# 1. crawl a project (any folder with a GOAL.md; index files optional)
-python3 crawler.py projects/research -o webapp
+uv sync                              # set up the environment
 
-# 2. view it — either just open the file:
-open webapp/index.html          # works: data is embedded as JS
+# crawl a project and serve the viewer (:8734)
+uv run reach projects/NN -o webapp --serve
 
-# 2b. or serve (nicer URLs, live re-crawl while you edit):
-python3 crawler.py projects/research -o webapp --serve   # :8734
+# or crawl without serving, then open the file
+uv run reach projects/NN -o webapp
+open webapp/index.html               # data is embedded — file:// works
+
+# node-identity maintenance:
+uv run python tools/ids.py projects/NN          # report drift/dormant
+uv run python tools/ids.py projects/NN watch    # live move/rename audit
 ```
 
-No build step. No third-party Python packages. Vendor JS is
-committed (cytoscape.js, marked.js — both MIT), so it runs fully
+No third-party Python dependencies (stdlib only; `uv` manages the
+environment and the `reach` command). Vendor JS is committed
+(cytoscape.js, marked.js — both MIT), so the viewer runs fully
 offline.
-
-## The project format
-
-See **[FORMAT.md](FORMAT.md)** — the enforced structure is the
-core of this framework. Summary (v2 layout):
-
-```
-my-research/
-  GOAL.md            # required: the project charter (★ in the app)
-  GRAPH.json         # optional: nodes{path: metadata}, edges[...]
-  research/          # THE entry folder — the graph lives in here
-    .meta          # required: the root node's description (a broad
-                     #   question or research goal; first # = title)
-    family-a/        # the first fan-out: big research FIELDS
-      .meta        #   every node folder: first # = display title,
-                     #   body = description (markdown)
-      subproblem/    #   then research structure, nested arbitrarily
-        hypothesis/  #   deep: direction -> hypothesis -> its record,
-          .meta    #   tests and experiments together
-          ...        #   (node.json optional: machine metadata;
-                     #   .edges: declared cross-node relations)
-```
-
-Organize the tree by **research structure, not document kind** —
-that grouping is exactly what the graph is meant to reveal.
-Everything is additive: a project with only a `GOAL.md` and a
-`research/.meta` still renders; index files refine, they never
-replace content; every file of every folder stays listed on its
-node. Every node folder — the root included — carries a `.meta`
-with its display title and description.
-
 ## The webapp architecture (interfaces first)
 
 The visualization layer is a **plugin system**, not an app:
@@ -104,7 +92,7 @@ detail panel, collapsed-subtree navigation, search) and prints
 a JSON report into the DOM (`#selftest-result`), e.g. for CI:
 
 ```sh
-python3 crawler.py projects/research -o webapp --serve &
+uv run reach projects/NN -o webapp --serve &
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless=new --virtual-time-budget=25000 \
   --dump-dom http://127.0.0.1:8734/index.html?selftest=1
@@ -113,7 +101,7 @@ python3 crawler.py projects/research -o webapp --serve &
 ## Layout
 
 ```
-crawler.py            # project folder → graph data (stdlib only)
+src/reach/            # the crawler (project folder → graph data) + CLI
 FORMAT.md             # the project-format specification (the core)
 webapp/
   index.html          # mount shell only
@@ -122,8 +110,8 @@ webapp/
   core/model.js       # the enforced structure + query API
   stylepacks/classic/ # the shipped implementation (one style)
   vendor/             # cytoscape.min.js, marked.min.js (MIT)
-projects/research/    # example: a real research programme
-tools/                # project-specific index generators
+projects/NN/          # example: a real research programme (in format)
+tools/                # node-id maintenance (tools/ids.py)
 ```
 
 ## License

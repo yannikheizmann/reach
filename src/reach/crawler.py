@@ -6,7 +6,7 @@ The project structure this parses (the "NN" format):
     <project>/
       GOAL.md        project charter (project context, not a node)
       GRAPH.json     optional project-level index (entry-relative paths)
-      research/      THE entry folder
+      reach/         THE entry folder
         .meta        the root node's description (a broad question /
                      goal) — every folder has a .meta: the node's
                      metadata file (title + description)
@@ -20,7 +20,7 @@ families conceptually — that is expressed with cross-edges, which
 is the point of drawing a graph.
 
 Usage:
-  python3 crawler.py <project-root> [-o <webapp-dir>] [--serve [PORT]]
+  uv run reach <project-root> [-o <webapp-dir>] [--serve [PORT]]
 
 Zero third-party dependencies. Python 3.9+.
 """
@@ -76,9 +76,9 @@ def find_entry(root):
         entries = sorted(os.listdir(root))
     except OSError:
         return None
-    if os.path.isdir(os.path.join(root, "research")) and \
-            os.path.isfile(os.path.join(root, "research", ".meta")):
-        return "research"
+    if os.path.isdir(os.path.join(root, "reach")) and \
+            os.path.isfile(os.path.join(root, "reach", ".meta")):
+        return "reach"
     candidates = [e for e in entries
                   if e not in DEFAULT_IGNORE
                   and os.path.isdir(os.path.join(root, e))
