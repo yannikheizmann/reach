@@ -80,6 +80,26 @@ belongs in its own branch, connected by typed cross-edges.
 - Every file of every folder stays listed on its node — nothing is
   dropped by metadata.
 
+## Node kinds
+
+Every node carries a registered structural `kind` (`root`,
+`direction`, `literature`, …). Kinds are registered once —
+concrete `Node` subclasses in the crawler (`@register`), and a
+presentation registry in the webapp (`core/kinds.js`). Coloring,
+filtering and alternate views read the kind registry instead of
+hard-coding per project.
+
+## Reserved folders
+
+A folder whose name begins with `_` is **framework-named**, not a
+research direction. Each reserved name has one registered meaning:
+
+- **`_literature/`** — the background literature for its containing
+  node. Every `.md` inside becomes one **literature node**
+  automatically: title = its first heading, body = your notes on
+  the work (abstract, why it matters — links welcome). No
+  declaration needed.
+
 ## Edges
 
 - **`contains`** — automatic: parent → child, one per tree relation.
@@ -90,6 +110,9 @@ belongs in its own branch, connected by typed cross-edges.
   family overlaps live.
 - Edge endpoints must exist (folder or declared file-node); the
   crawler reports dangling edges instead of guessing.
+- **`cites`** — automatic: a relative link in a node's `META.md`
+  that points at another node becomes a typed `cites` edge (the
+  description participates in the graph).
 
 ### Suggested edge vocabulary
 

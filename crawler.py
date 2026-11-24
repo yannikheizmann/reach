@@ -26,6 +26,7 @@ Zero third-party dependencies. Python 3.9+.
 import argparse
 import json
 import os
+import re
 import sys
 import threading
 import webbrowser
@@ -83,6 +84,83 @@ def find_entry(root):
     return candidates[0] if candidates else None
 
 
+# ------------------------------------------------------- node kinds
+# Every node belongs to a registered structural KIND. The kinds are
+# the framework's type system: the crawler detects them by
+# convention, the data carries `kind`, and the webapp uses the
+# registry for presentation (coloring, filtering, views) — never
+# hard-coded per project. New kinds register here; nothing else
+# changes.
+class Node:
+    """Abstract node kind."""
+    kind = "node"
+    display = "Node"
+    #: folder names reserved by the framework for this kind (a
+    #: leading underscore marks framework-named folders)
+    folder_names = ()
+    #: extensions of files inside a reserved folder that become
+    #: record nodes of this kind (empty: the folder itself is the
+    #: only node)
+    record_ext = ()
+
+    @classmethod
+    def owns_folder(cls, name):
+        return name in cls.folder_names
+
+
+NODE_KINDS = []
+
+
+def register(kind_cls):
+    """Registration pattern: every concrete Node subclass registers
+    itself; detection runs over the registry in registration order."""
+    NODE_KINDS.append(kind_cls)
+    return kind_cls
+
+
+@register
+class RootNode(Node):
+    kind = "root"
+    display = "Root"
+
+
+@register
+class LiteratureNode(Node):
+    """Background literature for the folder that contains the
+    reserved `_literature` folder. Each `.md` inside becomes one
+    literature node (title = its first heading, body = the file)."""
+    kind = "literature"
+    display = "Literature"
+    folder_names = ("_literature",)
+    record_ext = (".md",)
+
+
+@register
+class DirectionNode(Node):
+    """Default: a research direction / subproblem folder."""
+    kind = "direction"
+    display = "Direction"
+
+
+def kind_for_folder(name):
+    for K in NODE_KINDS:
+        if K.folder_names and K.owns_folder(name):
+            return K
+    return DirectionNode
+
+
+def record_kind_for_folder(name):
+    for K in NODE_KINDS:
+        if K.folder_names and K.owns_folder(name) and K.record_ext:
+            return K
+    return None
+
+
+def display_title_from_slug(name):
+    s = name.lstrip("_").replace("-", " ").replace("_", " ")
+    return s[:1].upper() + s[1:] if s else name
+
+
 class Graph:
     def __init__(self, root):
         self.root = os.path.abspath(root)
@@ -110,7 +188,7 @@ class Graph:
         if not m["title"]:
             info = read_text(os.path.join(folder, "META.md"), 4000)
             m["title"] = first_heading(info) \
-                or os.path.basename(rel)
+                or display_title_from_slug(os.path.basename(rel))
         if not m["doc"]:
             names = sorted(files)
             if "META.md" in files:
@@ -149,6 +227,7 @@ class Graph:
                       and os.path.isfile(os.path.join(self.base, f))]
         self.nodes["."] = {
             "id": ".", "parent": None, "depth": 0, "path": ".",
+            "kind": RootNode.kind,
             "type": rmeta.get("type", "goal"),
             "title": rmeta.get("title") or first_heading(root_text)
             or mi.get("title") or self.entry,
@@ -157,6 +236,24 @@ class Graph:
             "files": root_files, "isFile": False,
         }
         self._walk(self.base, ".", 1)
+
+        # links in a node's META.md that point at other nodes become
+        # typed `cites` edges (literature and cross-references)
+        link_rx = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+        for rel, n in list(self.nodes.items()):
+            if n["isFile"] or n.get("doc") != "META.md":
+                continue
+            folder = rel if rel != "." else ""
+            text = read_text(os.path.join(self.base, rel, "META.md"))
+            for href in link_rx.findall(text):
+                if href.startswith(("http://", "https://", "#",
+                                    "mailto:")):
+                    continue
+                target = os.path.normpath(
+                    os.path.join(folder, href)).replace(os.sep, "/")
+                if target in self.nodes:
+                    self._add_edge(rel, target, "cites",
+                                   "linked from META.md", "index")
 
         # GRAPH.json edges
         for e in self.meta.get("edges", []):
@@ -191,12 +288,16 @@ class Graph:
             crel = "%s/%s" % (rel, name) if rel != "." else name
             cpath = os.path.join(folder, name)
             cfiles = sorted(os.listdir(cpath))
+            K = kind_for_folder(name)          # registered node kind
             m = self.meta_for(crel, cpath, cfiles)
+            if not m["title"]:
+                m["title"] = display_title_from_slug(name)
             doc_text = read_text(os.path.join(cpath, m["doc"])) if m["doc"] \
                 else ""
             self.nodes[crel] = {
                 "id": crel, "parent": rel, "depth": depth,
-                "path": crel, "type": m["type"], "title": m["title"],
+                "path": crel, "kind": K.kind, "type": m["type"],
+                "title": m["title"],
                 "status": m["status"], "summary": m["summary"],
                 "doc": m["doc"], "docText": doc_text,
                 "files": cfiles, "isFile": False,
@@ -205,6 +306,28 @@ class Graph:
                 self.edges.append({"from": rel, "to": crel,
                                    "type": "contains", "note": "",
                                    "origin": "tree"})
+            # reserved folder: its records register automatically
+            RK = record_kind_for_folder(name)
+            if RK:
+                for rf in cfiles:
+                    if not rf.endswith(RK.record_ext) or rf == "META.md":
+                        continue
+                    if not os.path.isfile(os.path.join(cpath, rf)):
+                        continue
+                    relf = crel + "/" + rf
+                    rtext = read_text(os.path.join(cpath, rf))
+                    self.nodes[relf] = {
+                        "id": relf, "parent": crel, "depth": depth + 1,
+                        "path": relf, "kind": RK.kind,
+                        "type": RK.kind,
+                        "title": first_heading(rtext)
+                        or display_title_from_slug(rf.rsplit(".", 1)[0]),
+                        "status": None, "summary": None, "doc": None,
+                        "docText": rtext, "files": [], "isFile": True,
+                    }
+                    self.edges.append({"from": crel, "to": relf,
+                                       "type": "contains", "note": "",
+                                       "origin": "tree"})
             self._walk(cpath, crel, depth + 1)
         # per-folder edges.json
         ej = load_json(os.path.join(folder, "edges.json"))

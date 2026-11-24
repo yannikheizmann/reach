@@ -10,7 +10,5 @@ its arrangement cells (the terminal sheaf), its H⁰/H¹ census
 perturbation-locality cost law, and the registered coarse-gluing-
 invariant probe.
 
-Reading: [Kapranov–Schechtman, perverse sheaves over real
-arrangements](https://arxiv.org/abs/1403.5800) ·
-[Hansen–Ghrist, spectral theory of cellular
-sheaves](https://arxiv.org/abs/1808.01513)
+Reading: [Kapranov–Schechtman, 2014](./_literature/kapranov-schechtman-2014-perverse-sheaves-real-arrangements.md) ·
+[Hansen–Ghrist, 2018](./_literature/hansen-ghrist-2018-spectral-cellular-sheaves.md)

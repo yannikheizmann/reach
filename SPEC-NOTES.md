@@ -60,3 +60,23 @@ project is structured; FORMAT.md is the concise public spec.)
   optional (type, status, short summary, doc override).
 - A folder with no content besides `.gitkeep` is scaffold, not a
   node; adding its `META.md` makes it a node.
+
+## D6 — Node kinds, reserved folders, literature (2026-11-24)
+
+- Every node carries a **registered structural kind** (`root`,
+  `direction`, `literature`, …). Kinds are registered in one place:
+  the crawler registers concrete `Node` subclasses (`@register`),
+  the webapp has a parallel presentation registry
+  (`core/kinds.js`). The graph data carries `kind`; coloring,
+  filtering and views consume the registry later — nothing is
+  hard-coded per project.
+- **Reserved folders** are framework-named and marked by a leading
+  underscore (`_literature`). They are not research directions;
+  each reserved name has one registered meaning.
+- **`_literature/`** (inside any node folder) holds the background
+  literature for that node. Every `.md` inside becomes one
+  **literature node** automatically: title = first heading, body =
+  notes/abstract/link. No declaration needed.
+- Links in a node's `META.md` that point at another node (a
+  relative path) become typed **`cites`** edges — the META
+  description is part of the graph, not decoration.
