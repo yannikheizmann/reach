@@ -51,8 +51,8 @@ def load_json(path):
 
 def find_entry(root):
     """Format v2: the ENTRY FOLDER — the project-root child folder
-    that contains a `.root` file. The entry folder is the graph's
-    root node; its `.root` file says what the root node says (a
+    that contains a `ROOT.md` file. The entry folder is the graph's
+    root node; its `ROOT.md` file says what the root node says (a
     broad question, a research goal). Everything next to it
     (GOAL.md, git, meta) is project-level context, not the graph.
     Returns the folder name, or None for v1 mode (the project root
@@ -64,9 +64,9 @@ def find_entry(root):
     found = [e for e in entries
              if e not in DEFAULT_IGNORE
              and os.path.isdir(os.path.join(root, e))
-             and os.path.isfile(os.path.join(root, e, ".root"))]
+             and os.path.isfile(os.path.join(root, e, "ROOT.md"))]
     if len(found) > 1:
-        print("  warning: multiple .root entry folders (%s) — using %s"
+        print("  warning: multiple ROOT.md entry folders (%s) — using %s"
               % (", ".join(found), found[0]))
     return found[0] if found else None
 
@@ -114,15 +114,15 @@ class Graph:
         if isinstance(mi, dict):
             self.ignore |= set(mi.get("ignore", []))
 
-        # v2: entry folder (contains .root) is the graph's root;
-        # v1 (no .root anywhere): the project root itself is.
+        # v2: entry folder (contains ROOT.md) is the graph's root;
+        # v1 (no ROOT.md anywhere): the project root itself is.
         self.entry = find_entry(self.root)
         if self.entry:
             base = os.path.join(self.root, self.entry)
             goal = read_text(os.path.join(self.root, "GOAL.md"))
-            root_text = read_text(os.path.join(base, ".root"))
+            root_text = read_text(os.path.join(base, "ROOT.md"))
             root_files = [f for f in sorted(os.listdir(base))
-                          if f != ".root"
+                          if f != "ROOT.md"
                           and os.path.isfile(os.path.join(base, f))]
         else:
             base = self.root
@@ -146,7 +146,7 @@ class Graph:
             "title": rmeta.get("title") or first_heading(root_text)
             or mi.get("title") or os.path.basename(self.root),
             "status": rmeta.get("status"), "summary": rmeta.get("summary"),
-            "doc": ".root" if self.entry else "GOAL.md",
+            "doc": "ROOT.md" if self.entry else "GOAL.md",
             "docText": root_text, "files": root_files, "isFile": False,
         }
         self._walk(base, ".", 1)

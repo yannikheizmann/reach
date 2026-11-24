@@ -10,7 +10,7 @@ Nothing else is required: an existing repo can be visualized as-is
 (folder names become node titles, every file stays reachable). Index
 files are strictly additive — they refine, they never replace content.
 
-## The project layout (v2): the entry folder and `.root`
+## The project layout (v2): the entry folder and `ROOT.md`
 
 ```
 <project-root>/
@@ -22,7 +22,7 @@ files are strictly additive — they refine, they never replace content.
   research/    THE ENTRY FOLDER — the single folder the graph lives
                in. Everything next to it (git, meta, tools, logs)
                is project context, not part of the graph.
-    .root      REQUIRED (marks the entry folder). Says what the
+    ROOT.md      REQUIRED (marks the entry folder). Says what the
                ROOT NODE says: a broad question or a research goal.
                Plain text or markdown; the first `# heading` (or
                first line) becomes the root node's title, the whole
@@ -33,7 +33,7 @@ files are strictly additive — they refine, they never replace content.
 ```
 
 The entry folder is *discovered*, not configured: the crawler looks
-for the child folder of the project root that contains a `.root`
+for the child folder of the project root that contains a `ROOT.md`
 file. That folder becomes the graph's root node — so the root
 node's meaning comes from the project itself, not from a filename
 convention.
@@ -50,7 +50,7 @@ belongs in its own branch, connected by typed cross-edges.
 
 ### v1 projects (backward compatible)
 
-Projects with no `.root` anywhere keep the v1 behavior: the
+Projects with no `ROOT.md` anywhere keep the v1 behavior: the
 project root itself is the graph, and `GOAL.md` doubles as the
 root node's content. New projects should use the v2 layout.
 
