@@ -1,6 +1,0 @@
-{
-  "type": "direction",
-  "title": "Walls & canonicity (F-A)",
-  "status": "boundary-theory pillar landed; two heavy falsifiers closing it",
-  "summary": "The incumbent strand: the function-side wall set as a canonical, implementation-independent invariant (byte-canonical form: any two nets computing the same function compile to identical objects) plus the boundary theory of when exactness is cheap. The certified-eps boundary law (NOTE-9) is the landed pillar: no standard certified-bound class serves the exact-function-error standard even at toy scale."
-}

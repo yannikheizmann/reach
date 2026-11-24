@@ -1,6 +1,0 @@
-{
-  "type": "direction",
-  "title": "Storage economics (F-J/F-K + certified standards)",
-  "status": "bake-off closed: prediction is dead, structure wins; standards in flight",
-  "summary": "Does prediction pay for storing trained nets? Measured answer: no — six predictor families all dead (0/22), while canonicalize-then-entropy-code WINS (17/22 strict, replicates on fresh seeds at 15/21); per-net joint (g, structure) optimization refuted 0/22 three ways; the certified error standards (H034/H035) anchor every storage claim."
-}

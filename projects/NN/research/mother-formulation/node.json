@@ -1,6 +1,0 @@
-{
-  "type": "direction",
-  "title": "The mother formulation (umbrella)",
-  "status": "MF-1/2/3 proved; MF-4 partially open; instantiations adjudicated",
-  "summary": "The domain-independent umbrella: joint slicing + ordering + index selection under a total-description objective for a finite collection of matrices — NNs the intended application, not the object. Pure-math notes MF-1..MF-6 are first-class results; the lanes (P-W weight curves, P-N per-net, slicing) are its instantiations, results never merged."
-}
