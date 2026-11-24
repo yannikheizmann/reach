@@ -113,13 +113,17 @@ research direction. Each reserved name has one registered meaning:
 - **`_claims/`** — the formalized outcomes of the containing
   node's research: **one subfolder = one claim node** (kind
   `claim`). Its `.meta` body IS the claim statement (frozen at
-  registration); front matter carries `id`/`title`/**`type`**
-  (`hypothesis` | `finding` | `open-question` | `limitation` —
-  the work-level types)/`status`/`summary`/`source`. Proofs
-  (`proof.md`) and machine verifications (Lean sources in
-  `_code/`) ride along as artifacts; machine corroboration goes
-  to `_output/`. The claim's `.edges` declare its evidence
-  (`tested-by` → the experiments that support it).
+  registration); front matter carries `id`/`title`/`status`/
+  `summary`/`source` — **no type** (a claim is the wrap-up of a
+  finished leaf; hypotheses and ideas are research nodes —
+  atomic leaves that run their own experiments; verified leaves
+  wrap into claims). A claim's **parts**: findings (the
+  empirics), the formalization, the proof (`proof.md`), and its
+  limitations; machine verifications (Lean sources in `_code/`)
+  ride along as artifacts, machine corroboration in `_output/`.
+  The claim's `.edges` declare its evidence (`tested-by` → the
+  experiments that support it). **Open questions belong to
+  research nodes, never to claims.**
 - **`_experiments/`** — the agent's OWN progress for its containing
   node: the layer where new work happens. **One subfolder = one
   experiment node** (kind `experiment`) with a canonical layout —

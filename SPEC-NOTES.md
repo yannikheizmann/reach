@@ -360,7 +360,31 @@ The convention that keeps the tree agent-writable and readable:
   `.summary` cites them as reading hyperlinks — every one of them
   materialized in `_literature/`.
 
-## D20 — The claim layer: `_claims/` (2026-11-24)
+## D21 — Type is static; hypotheses and ideas are research nodes (2026-11-24)
+
+- **`type` = what a node IS (static). `status` = where it is in
+  its lifecycle (changes).** They are different axes and must not
+  be mixed: "hypothesis" is not a status-like claim type.
+- **A hypothesis is a RESEARCH NODE** — the atomic leaf a research
+  line breaks down into (origin novel). It runs its experiments
+  (its own `_experiments/`), and its status follows the research
+  lifecycle: registered → in-flight → landed. An **idea** is the
+  same thing at the scouting stage (pre-registration).
+- **A claim is the wrap-up**: when a leaf's experiments land and
+  the hypothesis is verified, the leaf WRAPS INTO A CLAIM — a
+  finished, closed, ATOMIC point of knowledge, empirically gained.
+  The claim's parts are **findings** (the empirics),
+  **formalization**, **proof** (with Lean/machine verification as
+  artifacts), and **limitations** — content and attachments, not
+  types. Claims carry **no type** field (declaring one warns).
+- **Open questions live at research-node level** (the parent that
+  still has them) — never on a claim; a claim has no open
+  questions.
+- Applied: coarse-separation-ladder moved out of `_claims/` — it
+  is now the leaf research node `coarse-separation` with its
+  experiment inside; the two landed claims dropped their `type`.
+  Frontier derivation now yields exactly the atomic leaf being
+  pursued.
 
 - The third reserved folder inside a research node, completing the
   triad: **`_literature/`** (what existed before) ·
@@ -384,10 +408,36 @@ The convention that keeps the tree agent-writable and readable:
   experiment does not own the claim; several claims may cite one
   experiment).
 - Claim folders' own `.edges` load (like experiment folders').
-- Applied: terminal-sheaf-softness (finding, landed — evidence:
-  exp-029), arrangement-confinement (finding, landed — evidence:
-  exp-030 + exp-040), coarse-separation-ladder (hypothesis,
-  registered — to be adjudicated by fe-p3).
+## D20 — The claim layer: `_claims/` (2026-11-24; revised by D21)
+
+- The third reserved folder inside a research node, completing the
+  triad: **`_literature/`** (what existed before) ·
+  **`_experiments/`** (what the agent ran) · **`_claims/`** (what
+  the agent can now claim). The bubble: a frontier node whose
+  experiments have run gets formalized into novel claims — ready
+  to write a paper out of.
+- **One subfolder = one claim node** (kind `claim`). Its `.meta`
+  body IS THE CLAIM STATEMENT — formal, frozen at registration,
+  with scope and provenance notes. Front matter: `id`, `title`,
+  `status`, `summary`, `source` — **no type** (claims are the
+  wrap-up of finished leaves; hypotheses and ideas are research
+  nodes — see D21).
+- **Supporting artifacts ride along**: `proof.md` (the
+  mathematical argument), Lean/formal verification sources in
+  `_code/`, machine corroboration in `_output/`; **findings,
+  formalization and limitations** are the claim's parts (its
+  statement + attachments).
+- **Evidence is declared**: the claim's `.edges` point at the
+  experiments that support it — `{"to": "@exp-…", "type":
+  "tested-by"}`. Claim → experiment, never the reverse (an
+  experiment does not own the claim; several claims may cite one
+  experiment).
+- Claim folders' own `.edges` load (like experiment folders').
+- Applied: terminal-sheaf-softness (landed — evidence: exp-029),
+  arrangement-confinement (landed — evidence: exp-030 + exp-040),
+  coarse-separation-ladder — moved out of `_claims/`: it is the
+  leaf research node `coarse-separation` (see D21) whose landing
+  will wrap into a claim.
 
 ## D15 — Node documents (2026-11-24)
 

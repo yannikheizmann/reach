@@ -36,4 +36,4 @@ export const kinds = new KindRegistry()
   .register({ name: "experiment", label: "Experiment", color: "#d97706",
               description: "The agent's own experiment: prereg, code, outputs." })
   .register({ name: "claim", label: "Claim", color: "#1a7f37",
-              description: "A formalized novel claim: hypothesis, finding, open question, or limitation." });
+              description: "The wrapped, closed atomic knowledge point: findings, formalization, proof, limitations as its parts." });

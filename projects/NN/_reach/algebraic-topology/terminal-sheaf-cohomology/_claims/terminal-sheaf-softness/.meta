@@ -1,7 +1,5 @@
 ---
 id: terminal-sheaf-softness
-title: Terminal-sheaf softness (the H¹-dichotomy restatement)
-type: finding
 status: landed
 summary: On the FD-cell complex of the exact region representation, the terminal-form cosheaf glues uniquely up to global scaling and the dual sheaf is acyclic in degree 1 — sheaf cohomology detects nothing about walls or species.
 source: research repo knowledge/FRONTIERS.md (F-29.1..F-29.5, F-29.7 registered via λ66 ACCEPT 2026-11-20)

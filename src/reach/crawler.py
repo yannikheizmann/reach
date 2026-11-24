@@ -869,9 +869,12 @@ class Graph:
                      if fn != ".meta"
                      and os.path.isfile(os.path.join(p, fn))]
             ctype = fm.get("type")
-            if ctype not in ClaimNode.type_names:
-                print("  warning: %s: claim type %r is not one of %s"
-                      % (nid, ctype, ", ".join(ClaimNode.type_names)))
+            if ctype:
+                print("  warning: %s: claims have no type — a claim is "
+                      "the wrap-up of a finished leaf; hypotheses/ideas "
+                      "are research nodes; findings/formalizations/"
+                      "proofs/limitations are the claim's parts"
+                      % nid)
             status = fm.get("status")
             check_status(nid, status)
             if fm.get("origin"):
@@ -881,7 +884,7 @@ class Graph:
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": ClaimNode.kind,
                 "uid": fm.get("id"), "origin": None,
-                "type": ctype,
+                "type": None,
                 "title": fm.get("title") or first_heading(content)
                 or display_title_from_slug(sf),
                 "status": status, "summary": fm.get("summary"),
