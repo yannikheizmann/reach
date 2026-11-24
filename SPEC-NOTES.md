@@ -393,6 +393,39 @@ The convention that keeps the tree agent-writable and readable:
   in that node (working layer) and is used from there; it is not
   moved to the outside folder.
 
+## D25 — Proofs and verification (2026-11-24; item 4 resolved)
+
+- Domain-general: proofs come in field-appropriate forms (Lean for
+  us; formal derivations, validation reports, replications
+  elsewhere). **A proof is part of the claim node** — an artifact
+  (`proof.md`, the Lean source, the report).
+- **The act of verifying is a run** — and runs are experiment
+  nodes (the general component): the Lean checker / replication /
+  validation pipeline as an experiment (`_output/` = the
+  certificate), connected to the claim by a declared edge.
+- The claim's text states its proof status in domain words
+  (proven / machine-verified / sketch); no new statuses.
+- Deferred idea: a defined proof field enabling **re-verification
+  of all proofs in the graph at once** (batch re-checking).
+
+- **Knowledge corpora** live in research nodes (their content,
+  literature, knowledge material) and **travel via edges**: a
+  child research node can use a corpus stored somewhere else when
+  it is connected to it. The knowledge graph is the overview over
+  topics, relations and experiments.
+- **Tools, infrastructure, shared code** live OUTSIDE the research
+  tree: a separate folder next to `_reach/` (e.g. `tools/`) —
+  genuinely highly ordered and modular (one folder per tool,
+  separately implemented atomic tools). The exact low-level code
+  used to obtain results can sit outside the graph; each research
+  node's formal layer gives the overview of HOW its tools are used
+  to solve the task (domain terms, per D23) — the tool's
+  whereabouts are structure, not prose.
+- **Tools can be research themselves**: a tool that is the RESULT
+  of a research line is a result of that research node — it lives
+  in that node (working layer) and is used from there; it is not
+  moved to the outside folder.
+
 ## D22 — Resolutions of the open structural questions (2026-11-24)
 
 1. **Open questions & limitations** — prose in the research
