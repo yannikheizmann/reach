@@ -116,8 +116,10 @@ research direction. Each reserved name has one registered meaning:
   `.meta` (identity + short result statement), `GOAL.md` (frozen
   goal formulation), `CONTEXT.md` (what is known going in),
   `LOG.md` (dated log of tests/results), `_code/` (executables),
-  `_outputs/` (run artifacts); unused slots don't exist; extra
-  files ride along. All slots attach to the node's data and are
+  `_output/` (the output DATA — any format, several files when
+  big; a single `OUTPUT.md` when output is one small text; the
+  interpretation lives in the .md layer, not in the data); unused
+  slots don't exist; extra files ride along. All slots attach to the node's data and are
   presented by the viewer; relations of the containing node go in
   the node's own `.edges`, not here.
 

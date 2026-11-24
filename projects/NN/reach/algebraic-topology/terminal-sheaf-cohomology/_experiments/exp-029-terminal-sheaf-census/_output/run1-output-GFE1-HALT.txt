@@ -1,0 +1,21 @@
+========================================================================
+FE-P1 RUN — exp-029-terminal-sheaf-census
+prereg: knowledge/frontiers/FE/PREREGISTRATION-FE-P1.md (1f9acd1)
+pins: PIN-1..PIN-8 in this file's header (dated, pre-run)
+========================================================================
+CALIBRATION rref_solve OK; dim2d(box) = 0
+
+--- FAMILY census (408) ---
+Traceback (most recent call last):
+  File "/private/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/opencode/fe1/run_exp029.py", line 1023, in <module>
+    main()
+  File "/private/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/opencode/fe1/run_exp029.py", line 724, in main
+    rep, cx, sheaf = census_member(net, name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/opencode/fe1/run_exp029.py", line 686, in census_member
+    sheaf = sheaf_census(cx)
+            ^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/opencode/fe1/run_exp029.py", line 419, in sheaf_census
+    assert not gfe1_bad, f"G-FE-1 FAILED: {gfe1_bad[:5]}"
+AssertionError: G-FE-1 FAILED: [(1, 1, '-1'), (1, 3, '1')]
+EXIT=1

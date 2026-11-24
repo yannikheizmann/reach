@@ -235,14 +235,19 @@ _experiments/<slug>/
 ├── LOG.md     # the dated log of tests/results — gates, halts,
 │              #   fixes, machine values, adjudication
 ├── _code/     # executables: executor, scripts, configs
-└── _outputs/  # run artifacts: outputs, results, reports
-```
+└── _output/   # the output DATA — any format; several files when
+               #   big (a single OUTPUT.md is fine when small)
 
 - All six slots attach to the node's data (`.meta`, `goalDoc`,
   `contextDoc`, `logDoc` + the file inventory); the viewer presents
   them as sections — the location in the graph plus the folder
   layout says everything process-related, and the texts stay pure
   domain (D16).
+- Output semantics: `_output/` holds the DATA produced by the run
+  (each experiment's own format — nothing standardized); the
+  ANALYSIS/interpretation/setting-in-context is a `.md` at best
+  (.meta ¶2 short, LOG.md the dated narrative). Output schemas
+  belong to the experiment's own tooling, never to the framework.
 - Unused slots simply don't exist (an un-run probe has no LOG.md).
 - Extra artifacts are allowed; they ride along in the file list.
 - **Front matter of experiments**: `id`, `title`, `status`

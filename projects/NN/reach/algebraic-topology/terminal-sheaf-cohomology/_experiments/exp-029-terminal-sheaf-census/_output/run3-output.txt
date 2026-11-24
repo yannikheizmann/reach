@@ -1,0 +1,70 @@
+========================================================================
+FE-P1 RUN — exp-029-terminal-sheaf-census
+prereg: knowledge/frontiers/FE/PREREGISTRATION-FE-P1.md (1f9acd1)
+pins: PIN-1..PIN-8 in this file's header (dated, pre-run)
+========================================================================
+CALIBRATION rref_solve OK; dim2d(box) = 2 (asserted)
+
+--- FAMILY census (408) ---
+  ... 50 family members done (10s)
+  ... 100 family members done (22s)
+  ... 150 family members done (31s)
+  ... 200 family members done (41s)
+  ... 250 family members done (52s)
+  ... 300 family members done (61s)
+  ... 350 family members done (73s)
+  ... 400 family members done (84s)
+
+--- SIX census (D1, D1p, D2, D3, D4, D5) ---
+  D1: cells 4/12/9  Gamma_T=1 H1=0
+  D1p: cells 4/12/9  Gamma_T=1 H1=0
+  D2: cells 4/12/9  Gamma_T=1 H1=0
+  D3: cells 4/12/9  Gamma_T=1 H1=0
+  D4: cells 4/12/9  Gamma_T=1 H1=0
+  D5: cells 4/12/9  Gamma_T=1 H1=0
+
+========================================================================
+ADJUDICATION (pre-registered criteria)
+========================================================================
+G-FE-3 Gamma(T_Theta) distribution: {1: 414} (hand-pin: 1 for all 414)
+Gamma(T_Aff) values observed: [5, 6]
+  NOTE: a naive 'Gamma(T_Aff) = 3' derivation (global affine functions) was RETRACTED at smoke time — the gluing space admits per-cell line-form jumps across interior faces (hand-verified: 3 + #interior edges - cycle-closure rank). The prereg pinned no Gamma(T_Aff) value; machine values stand.
+H1(X;S_Theta) distribution: {0: 414}
+H0(X;S_Theta) distribution: {0: 413, 1: 1}
+H2(X;S_Theta) distribution: {0: 414}
+H1(X;S_Aff) distribution: {2: 3, 3: 411}
+H0(X;S_Aff) distribution: {0: 414}
+family wall members: 101 / 408 (of which delta-on-wall: 56)
+P-FE-2 certified-eps runs (d>0): 352; (i) != empty: 0 []
+P-FE-2 from-wall runs (d=0): 56; machine-invariant: 0
+P-FE-2 incremental/full form-ops factor: min 2.1, median 2.1, max 2.1
+P-FE-2 crossing: 352 runs, 296 clean; class-change verified 296/296; confinement verified (union adjacency, FIX-2) 279/296; strict-only flags (old-region reading, not adjudicated): 102
+P-FE-1: H1 != 0 on wall members: []
+P-FE-1: H1 != 0 on interior members: []
+P-FE-1 FALSIFIER CONDITION: H1 == 0 everywhere including wall members — cohomology vacuous in this class IF H0/Gamma carry nothing beyond piece-gluing counts (kill criterion; adjudicated in the README layer).
+
+G-FE-2 fails: []
+G-FE-1: passed on all members (run would have halted otherwise)
+G-FE-3: Gamma(T_Theta) == 1 on 414/414
+
+RECORDED FINDINGS (17):
+  * fam(w=1,d=3,nu=1): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=1,d=4,nu=3/2): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=1,d=4,nu=2): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=1,d=5,nu=1): crossing changes NOT confined to moved-line-adjacent entries [['fd', '(1, 1)', '(0, 0, 1)']] (RECORDED FINDING)
+  * fam(w=1,d=5,nu=2): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=1,d=7,nu=3/2): crossing changes NOT confined to moved-line-adjacent entries [['fd', '(1, 1)', '(0, 0, 1)']] (RECORDED FINDING)
+  * fam(w=1,d=7,nu=2): crossing changes NOT confined to moved-line-adjacent entries [['fd', '(1, 1)', '(0, 0, 1)']] (RECORDED FINDING)
+  * fam(w=-1,d=3,nu=1): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=-1,d=4,nu=3/2): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=-1,d=4,nu=2): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=-1,d=5,nu=1): crossing changes NOT confined to moved-line-adjacent entries [['fd', '(1, 1)', '(0, 0, 1)']] (RECORDED FINDING)
+  * fam(w=-1,d=5,nu=2): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=-1,d=7,nu=3/2): crossing changes NOT confined to moved-line-adjacent entries [['fd', '(1, 1)', '(0, 0, 1)']] (RECORDED FINDING)
+  * fam(w=-1,d=7,nu=2): crossing changes NOT confined to moved-line-adjacent entries [['fd', '(1, 1)', '(0, 0, 1)']] (RECORDED FINDING)
+  * fam(w=2,d=5,nu=1): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+  * fam(w=2,d=7,nu=1): crossing changes NOT confined to moved-line-adjacent entries [['fd', '(1, 1)', '(0, 0, 1)']] (RECORDED FINDING)
+  * fam(w=2,d=7,nu=2): crossing changes NOT confined to moved-line-adjacent entries [['path', '(1, 1)', '(0, 0, 1)'], ['path', '(1, 1)', '(0, 1, 1)'], ['path', '(1, 1)', '(1, 0, 1)']] (RECORDED FINDING)
+
+wrote results-e029.json; total 87s
+EXIT=0

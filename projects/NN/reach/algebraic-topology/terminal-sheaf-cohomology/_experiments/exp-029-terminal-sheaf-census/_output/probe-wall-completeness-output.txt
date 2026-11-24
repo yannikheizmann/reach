@@ -1,0 +1,11 @@
+wall-completeness probe: w=1, nu=1, candidate wall delta=-4
+  delta -3 -> -5: i_empty=True changed_dims1=0 changed_paths=0 fd_changed=False
+  delta -5 -> -3: i_empty=True changed_dims1=0 changed_paths=0 fd_changed=False
+  delta -7/2 -> -9/2: i_empty=True changed_dims1=0 changed_paths=0 fd_changed=False
+control: -3 -> -1 crosses the registered wall -2:
+  i_empty=False (registered wall fires ✓)
+
+VERDICT: NO structure() wall at delta = -2*nu-2*|w|; the
+pinned wall set stands on this candidate. README claim
+rescoped by dated addendum (completeness beyond the
+epsilon-intervals is FE-P2's P-FE2-1a to test).
