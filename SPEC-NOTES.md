@@ -373,6 +373,26 @@ The convention that keeps the tree agent-writable and readable:
   live (plain files vs graph nodes) is item 3 of the open
   structural list and NOT resolved by this convention alone.
 
+## D24 — Item 3 resolved: knowledge travels via edges; tools live outside the tree (2026-11-24)
+
+- **Knowledge corpora** live in research nodes (their content,
+  literature, knowledge material) and **travel via edges**: a
+  child research node can use a corpus stored somewhere else when
+  it is connected to it. The knowledge graph is the overview over
+  topics, relations and experiments.
+- **Tools, infrastructure, shared code** live OUTSIDE the research
+  tree: a separate folder next to `_reach/` (e.g. `tools/`) —
+  genuinely highly ordered and modular (one folder per tool,
+  separately implemented atomic tools). The exact low-level code
+  used to obtain results can sit outside the graph; each research
+  node's formal layer gives the overview of HOW its tools are used
+  to solve the task (domain terms, per D23) — the tool's
+  whereabouts are structure, not prose.
+- **Tools can be research themselves**: a tool that is the RESULT
+  of a research line is a result of that research node — it lives
+  in that node (working layer) and is used from there; it is not
+  moved to the outside folder.
+
 ## D22 — Resolutions of the open structural questions (2026-11-24)
 
 1. **Open questions & limitations** — prose in the research
