@@ -1,4 +1,4 @@
-# The `research-visualization` project format (v1)
+# The `research-visualization` project format (v2)
 
 A research project is a **folder tree**. The framework turns it into an
 interactive graph: **folders are nodes**, the tree gives the skeleton,
@@ -10,20 +10,54 @@ Nothing else is required: an existing repo can be visualized as-is
 (folder names become node titles, every file stays reachable). Index
 files are strictly additive — they refine, they never replace content.
 
-## The project root
+## The project layout (v2): the entry folder and `.root`
 
 ```
 <project-root>/
-  GOAL.md      REQUIRED. The overarching goal. Rendered as the root
-               node's content and shown as the project's charter.
-  GRAPH.json   OPTIONAL. Project-level index (see below).
-  ...          subfolders (nested arbitrarily deep; depths may differ
-               per branch — the tree is the hierarchy)
+  GOAL.md      REQUIRED. The project charter — the binding goal
+               document. Project-level context; shown via ★ in the
+               webapp. NOT itself a graph node in v2.
+  GRAPH.json   OPTIONAL. Project-level index (paths are relative to
+               the entry folder; "." = the entry folder).
+  research/    THE ENTRY FOLDER — the single folder the graph lives
+               in. Everything next to it (git, meta, tools, logs)
+               is project context, not part of the graph.
+    .root      REQUIRED (marks the entry folder). Says what the
+               ROOT NODE says: a broad question or a research goal.
+               Plain text or markdown; the first `# heading` (or
+               first line) becomes the root node's title, the whole
+               file is its content. Not listed as a file.
+    <strand>/  The big research topics — one folder per strand,
+               nested arbitrarily deep: strand → subproblem →
+               hypothesis → its tests and experiments.
 ```
+
+The entry folder is *discovered*, not configured: the crawler looks
+for the child folder of the project root that contains a `.root`
+file. That folder becomes the graph's root node — so the root
+node's meaning comes from the project itself, not from a filename
+convention.
+
+**Organize by research structure, not by document kind.** The tree
+inside the entry folder should mirror how the research actually
+connects: a strand holds its subproblems; a subproblem holds its
+hypotheses; a hypothesis folder holds its record, its test/audit
+units, and its experiments together. Grouping all hypotheses into
+one folder and all experiments into another (a document-kind
+layout) hides exactly the structure the graph is meant to show.
+Material shared across strands (corpora, standard instruments)
+belongs in its own branch, connected by typed cross-edges.
+
+### v1 projects (backward compatible)
+
+Projects with no `.root` anywhere keep the v1 behavior: the
+project root itself is the graph, and `GOAL.md` doubles as the
+root node's content. New projects should use the v2 layout.
 
 ## Nodes
 
-- Every **subfolder** is a node (its path from the project root is its id).
+- Every **subfolder** of the entry folder is a node (its path from
+  the entry folder is its id).
   A folder containing subfolders is a *direction*; a leaf folder is an
   *atomic unit*. Both are just nodes — depth is meaning, not kind.
 - The crawler may also declare **file-nodes** via `GRAPH.json` — for

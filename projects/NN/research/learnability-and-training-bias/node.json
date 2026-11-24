@@ -1,0 +1,6 @@
+{
+  "type": "direction",
+  "title": "Learnability & training bias (F-H)",
+  "status": "decision pending the two heavy falsifiers (exp-045, exp-046)",
+  "summary": "What training dynamics make wall structure learnable and predictable: skeleton-first convergence, representation-bias pocket tilt, at trained-net scale (the exp-042 cohort line). The two in-flight heavy falsifiers land or null the trained-scale law."
+}

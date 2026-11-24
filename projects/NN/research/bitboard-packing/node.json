@@ -1,0 +1,6 @@
+{
+  "type": "direction",
+  "title": "Bitboard packing & exact composition (F-I)",
+  "status": "P-M1 landed (H031); P-E1 thin, boundary-datum only",
+  "summary": "The user-idea strand: exact integer packing composition for word-parallel exact evaluation — compute leg confirmed machine-verified (452/452), storage leg refuted structurally (factor >= 2, width-worsening). One cheap probe (sign-parallel evaluation) remains as a boundary datum."
+}

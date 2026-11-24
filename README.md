@@ -49,23 +49,29 @@ offline.
 ## The project format
 
 See **[FORMAT.md](FORMAT.md)** — the enforced structure is the
-core of this framework. Summary:
+core of this framework. Summary (v2 layout):
 
 ```
 my-research/
-  GOAL.md            # required: the overarching goal
+  GOAL.md            # required: the project charter (★ in the app)
   GRAPH.json         # optional: nodes{path: metadata}, edges[...]
-  direction/         # folders are nodes; nesting = hierarchy
-    subidea/
-      unit/
-        node.json    # optional: type/title/status/summary/doc
-        edges.json   # optional: cross-links to other folders
-        README.md    # optional: content (rendered in the app)
+  research/          # THE entry folder — the graph lives in here
+    .root            # required: what the root node says (a broad
+                     #   question or research goal)
+    strand-a/        # big research topics, nested arbitrarily deep:
+      subproblem/    #   strand -> subproblem -> hypothesis ->
+        hypothesis/  #   its record, tests and experiments together
+          node.json  #   (metadata)
+          edges.json #   (cross-links to other nodes)
 ```
 
-Everything is additive: a project with only a `GOAL.md` still
-renders; index files refine, they never replace content; every
-file of every folder stays listed on its node.
+Organize the tree by **research structure, not document kind** —
+that grouping is exactly what the graph is meant to reveal.
+Everything is additive: a project with only a `GOAL.md` and a
+`research/.root` still renders; index files refine, they never
+replace content; every file of every folder stays listed on its
+node. Projects without a `.root` keep the v1 behavior (the
+project root is the graph).
 
 ## The webapp architecture (interfaces first)
 

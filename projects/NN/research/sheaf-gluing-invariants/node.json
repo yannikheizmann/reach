@@ -1,0 +1,6 @@
+{
+  "type": "direction",
+  "title": "Sheaf gluing invariants (F-E)",
+  "status": "FE-P3 registered-unfired; fires after P-V41",
+  "summary": "Local-to-global bookkeeping of wall data: FE-P1 closed direction (b) (cohomology vacuous); direction (c) survives refined — a computable gluing invariant of the function over its fold-set decomposition, a candidate separator for the f-equal gauge pairs other invariants conflate. Scan-cleared, prereg frozen, fire queued."
+}
