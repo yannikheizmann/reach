@@ -1,9 +1,21 @@
 #!/usr/bin/env python3
-"""research-visualization crawler (v1) — see FORMAT.md.
+"""research-visualization crawler (v2) — see FORMAT.md.
 
-Walks a folder-structured research project and emits the graph
-(node per folder + declared file-nodes; tree edges + index edges)
-as graph.json and graph-data.js for the webapp.
+The project structure this parses (the "NN" format):
+
+    <project>/
+      GOAL.md        project charter (project context, not a node)
+      GRAPH.json     optional project-level index (entry-relative paths)
+      research/      THE entry folder — looked up by its ROOT.md
+        ROOT.md      what the root node says (a broad question / goal)
+        <family>/    the first fan-out: the big research fields
+          ...       subdirections / hypotheses / units, arbitrary depth
+
+Every folder under the entry folder is a node; the tree is the
+skeleton; index files (node.json, edges.json, GRAPH.json) add
+metadata and typed cross-edges. Folders may belong to several
+families conceptually — that is expressed with cross-edges, which
+is the point of drawing a graph.
 
 Usage:
   python3 crawler.py <project-root> [-o <webapp-dir>] [--serve [PORT]]
@@ -18,8 +30,7 @@ import threading
 import webbrowser
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
-DEFAULT_IGNORE = {".git", "__pycache__", "node_modules", ".DS_Store",
-                  ".wiki-graph", ".brain-map"}
+DEFAULT_IGNORE = {".git", "__pycache__", "node_modules", ".DS_Store"}
 
 
 def read_text(path, limit=None):
@@ -50,25 +61,23 @@ def load_json(path):
 
 
 def find_entry(root):
-    """Format v2: the ENTRY FOLDER — the project-root child folder
-    that contains a `ROOT.md` file. The entry folder is the graph's
-    root node; its `ROOT.md` file says what the root node says (a
-    broad question, a research goal). Everything next to it
-    (GOAL.md, git, meta) is project-level context, not the graph.
-    Returns the folder name, or None for v1 mode (the project root
-    itself is the graph; GOAL.md is the root's content)."""
+    """The entry folder: the project-root child folder containing
+    ROOT.md. The conventional name is research/. Returns the folder
+    name, or None if the project does not match the format."""
     try:
         entries = sorted(os.listdir(root))
     except OSError:
         return None
-    found = [e for e in entries
-             if e not in DEFAULT_IGNORE
-             and os.path.isdir(os.path.join(root, e))
-             and os.path.isfile(os.path.join(root, e, "ROOT.md"))]
-    if len(found) > 1:
+    candidates = [e for e in entries
+                  if e not in DEFAULT_IGNORE
+                  and os.path.isdir(os.path.join(root, e))
+                  and os.path.isfile(os.path.join(root, e, "ROOT.md"))]
+    if "research" in candidates:
+        return "research"
+    if len(candidates) > 1:
         print("  warning: multiple ROOT.md entry folders (%s) — using %s"
-              % (", ".join(found), found[0]))
-    return found[0] if found else None
+              % (", ".join(candidates), candidates[0]))
+    return candidates[0] if candidates else None
 
 
 class Graph:
@@ -76,17 +85,19 @@ class Graph:
         self.root = os.path.abspath(root)
         self.meta = {}
         self.ignore = set(DEFAULT_IGNORE)
-        self.nodes = {}          # id -> node dict
-        self.edges = []           # edge dicts
-        self.declared_files = {}  # file-node ids
+        self.nodes = {}          # id -> node dict (entry-relative ids)
+        self.edges = []
+        self.declared_files = {} # file-node ids
         self.dangling = []
+        self.entry = None
+        self.base = None
+        self.goal_text = ""
 
     # -- metadata merge (convention < node.json < GRAPH.json) -------
     def meta_for(self, rel, folder, files):
         m = {"type": None, "title": None, "status": None,
              "summary": None, "doc": None, "hide": False}
-        nj = load_json(os.path.join(folder, "node.json")) if \
-            os.path.isdir(folder) else None
+        nj = load_json(os.path.join(folder, "node.json"))
         if isinstance(nj, dict):
             m.update({k: nj[k] for k in m if k in nj})
         gm = self.meta.get("nodes", {}).get(rel)
@@ -94,10 +105,9 @@ class Graph:
             m.update({k: gm[k] for k in m if k in gm})
         # conventions
         if not m["title"]:
-            readme = read_text(os.path.join(folder, "README.md"), 4000) \
-                if os.path.isdir(folder) else ""
-            h = first_heading(readme)
-            m["title"] = h or os.path.basename(rel) or "root"
+            readme = read_text(os.path.join(folder, "README.md"), 4000)
+            m["title"] = first_heading(readme) \
+                or os.path.basename(rel)
         if not m["doc"]:
             names = sorted(files)
             if "README.md" in files:
@@ -108,48 +118,41 @@ class Graph:
         return m
 
     def crawl(self):
+        self.entry = find_entry(self.root)
+        if not self.entry:
+            sys.exit("error: %s does not match the format — expected a "
+                     "research/ entry folder containing ROOT.md"
+                     % self.root)
+        self.base = os.path.join(self.root, self.entry)
         g = load_json(os.path.join(self.root, "GRAPH.json")) or {}
         self.meta = g if isinstance(g, dict) else {}
         mi = self.meta.get("meta", {})
         if isinstance(mi, dict):
             self.ignore |= set(mi.get("ignore", []))
-
-        # v2: entry folder (contains ROOT.md) is the graph's root;
-        # v1 (no ROOT.md anywhere): the project root itself is.
-        self.entry = find_entry(self.root)
-        if self.entry:
-            base = os.path.join(self.root, self.entry)
-            goal = read_text(os.path.join(self.root, "GOAL.md"))
-            root_text = read_text(os.path.join(base, "ROOT.md"))
-            root_files = [f for f in sorted(os.listdir(base))
-                          if f != "ROOT.md"
-                          and os.path.isfile(os.path.join(base, f))]
-        else:
-            base = self.root
-            goal = read_text(os.path.join(self.root, "GOAL.md"))
-            root_text = goal
-            root_files = []
-        self.base = base  # crawl base: node paths are base-relative
-        self.goal_text = goal
-
+        # project charter (project context; shown via the webapp)
+        self.goal_text = read_text(os.path.join(self.root, "GOAL.md"))
         # declared file-nodes (GRAPH.json nodes keyed by a file path
-        # inside the crawl base)
+        # inside the entry folder)
         for rel, m in self.meta.get("nodes", {}).items():
-            if os.path.isfile(os.path.join(base, rel)):
+            if os.path.isfile(os.path.join(self.base, rel)):
                 self.declared_files[rel] = m if isinstance(m, dict) else {}
 
-        # root node
+        # the root node: what ROOT.md says
+        root_text = read_text(os.path.join(self.base, "ROOT.md"))
         rmeta = self.meta.get("nodes", {}).get(".", {}) or {}
+        root_files = [f for f in sorted(os.listdir(self.base))
+                      if f != "ROOT.md"
+                      and os.path.isfile(os.path.join(self.base, f))]
         self.nodes["."] = {
             "id": ".", "parent": None, "depth": 0, "path": ".",
             "type": rmeta.get("type", "goal"),
             "title": rmeta.get("title") or first_heading(root_text)
-            or mi.get("title") or os.path.basename(self.root),
+            or mi.get("title") or self.entry,
             "status": rmeta.get("status"), "summary": rmeta.get("summary"),
-            "doc": "ROOT.md" if self.entry else "GOAL.md",
-            "docText": root_text, "files": root_files, "isFile": False,
+            "doc": "ROOT.md", "docText": root_text,
+            "files": root_files, "isFile": False,
         }
-        self._walk(base, ".", 1)
+        self._walk(self.base, ".", 1)
 
         # GRAPH.json edges
         for e in self.meta.get("edges", []):
@@ -198,8 +201,7 @@ class Graph:
         # file-nodes physically inside this folder
         for relf, fm in self.declared_files.items():
             d = os.path.dirname(relf)
-            in_here = d == rel or (rel == "." and d == "")
-            if in_here:
+            if d == rel or (rel == "." and d == ""):
                 path = os.path.join(self.base, relf)
                 text = read_text(path)
                 fm = fm if isinstance(fm, dict) else {}
@@ -220,7 +222,6 @@ class Graph:
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:
             return
-        f = f if f != "." else "."
         for end in (f, t):
             if end not in self.nodes and end not in self.declared_files \
                     and end != ".":
@@ -251,7 +252,7 @@ class Graph:
                 "title": mi.get("title")
                     or self.nodes["."]["title"],
                 "subtitle": mi.get("subtitle", ""),
-                "goal": self.goal_text or self.nodes["."]["docText"],
+                "goal": self.goal_text,
                 "root": ".",
                 "entryFolder": self.entry,
                 "startCollapsed": [
@@ -304,14 +305,11 @@ def main():
                          "port number)")
     a = ap.parse_args()
     root = os.path.abspath(a.project_root)
-    entry = find_entry(root)
     if not os.path.isfile(os.path.join(root, "GOAL.md")):
-        print("warning: no GOAL.md in project root (%s) — the project "
-              "charter (★ in the webapp) will be empty" % root,
-              file=sys.stderr)
-    print("crawling %s%s" % (root,
-          " (entry folder: %s)" % entry if entry else " [v1: project "
-          "root is the graph]"))
+        print("warning: no GOAL.md in %s — the project charter (★) "
+              "will be empty" % root, file=sys.stderr)
+    print("crawling %s (entry folder: %s)"
+          % (root, find_entry(root) or "NOT FOUND"))
     g = Graph(root).crawl()
     g.write(a.out)
     if a.serve:

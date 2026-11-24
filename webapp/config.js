@@ -5,12 +5,19 @@
  * point these keys at a different style pack (or at your own
  * implementations of the individual contracts in
  * kernel/contracts.js).
+ *
+ * Packs shipped:
+ *   stylepacks/classic  — dark, feature-rich (search, filters,
+ *                         goal overlay, legend)
+ *   stylepacks/minimal  — light, a white plane; features join one
+ *                         at a time as the project grows
  */
 import { Registry } from "./kernel/registry.js";
 import { App } from "./kernel/app.js";
-import { classicPack } from "./stylepacks/classic/index.js";
+import { minimalPack } from "./stylepacks/minimal/index.js";
+// import { classicPack } from "./stylepacks/classic/index.js";
 
-const PACK = classicPack;          // <- swap the style pack here
+const PACK = minimalPack;          // <- swap the style pack here
 
 const registry = new Registry()
   .register("DataSource", PACK.DataSource)

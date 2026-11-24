@@ -86,6 +86,9 @@ export class App {
     this.detail.mount(this._els.detail, this.ctx);
     // 5. widgets (search, filters, legend, goal view, ...)
     for (const w of reg.widgets()) w.mount(this._els.sidebar, this.ctx);
+    // a pack with no widgets leaves a clean plane: hide the sidebar
+    if (!reg.widgets().length)
+      this._els.sidebar.style.display = "none";
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
     if (layouter && this.renderer.supportsLayout &&
