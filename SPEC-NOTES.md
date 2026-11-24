@@ -360,6 +360,23 @@ The convention that keeps the tree agent-writable and readable:
   `.summary` cites them as reading hyperlinks — every one of them
   materialized in `_literature/`.
 
+## D23 — The formal layer is self-contained (2026-11-24)
+
+- The outside-facing, cleaned-up files of a research node or
+  experiment (`.meta`, `.summary`, claim statements, `.context`)
+  **do not reference structural nodes** — instruments, corpora,
+  other folders, artifact files. Important information and
+  reasoning steps are carried **in the text itself** (in
+  `.summary` and friends), stated in domain terms.
+- Consequence for shared material: instruments (machinery) and
+  corpora are **working-layer files** (D22 resolution 2) — plain
+  code/data wherever the working experiments keep them, no
+  dedicated node kind, no special branch. Their use is described
+  in the using node's own formal text (what was used and why it
+  is apt, in domain terms); the files' whereabouts are structure,
+  not prose. Resolves the "shared instruments & corpora home"
+  question without new machinery.
+
 ## D22 — Resolutions of the open structural questions (2026-11-24)
 
 1. **Open questions & limitations** — prose in the research
