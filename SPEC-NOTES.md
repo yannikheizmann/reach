@@ -360,6 +360,24 @@ The convention that keeps the tree agent-writable and readable:
   `.summary` cites them as reading hyperlinks — every one of them
   materialized in `_literature/`.
 
+## D22 — Resolutions of the open structural questions (2026-11-24)
+
+1. **Open questions & limitations** — prose in the research
+   node's `.summary` (no reserved folder, no extra kind).
+2. **Consolidated "notes" (the NOTE/MF documents)** — no `note`
+   kind. There are two layers of text in every node:
+   - the **working layer**: arbitrary, arbitrarily-named `.md`
+     files the agent creates wherever it works — detailed
+     derivations, consolidated notes, memory. This is the DETAILED
+     content of each research/experiment node.
+   - the **formal layer**: the schema dot files (`.meta`,
+     `.summary`, `.goal`, `.context`, `.log`, claim statements) —
+     the cleaned-up, outside-facing versions drawn from the
+     working layer.
+   The `.summary` summarizes the working documents; it does not
+   replace them. Nothing must be moved or renamed to fit a
+   registry.
+
 ## D21 — Type is static; hypotheses and ideas are research nodes (2026-11-24)
 
 - **`type` = what a node IS (static). `status` = where it is in
