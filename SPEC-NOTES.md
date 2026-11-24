@@ -216,6 +216,33 @@ references must survive renames and reorganization.
   out-of-sample, landed), exp-040 (confinement closed form,
   landed), fe-p3-gluing-separation (registered, unfired).
 
+## D18 — Experiment canonical layout (2026-11-24)
+
+An experiment folder tells its own story by structure — the
+process slots are named by convention, so no prose describes them:
+
+```
+_experiments/<slug>/
+├── .meta      # identity front matter (id/title/status/summary/
+│              #   source) + the short RESULT STATEMENT (pure domain)
+├── GOAL.md    # the frozen goal formulation (pre-registered before
+│              #   any run; dated appended layers only)
+├── CONTEXT.md # what is known going in — the line's context, prior
+│              #   art anchors; frozen at start
+├── LOG.md     # the dated log of tests/results — gates, halts,
+│              #   fixes, machine values, adjudication
+├── _code/     # executables: executor, scripts, configs
+└── _outputs/  # run artifacts: outputs, results, reports
+```
+
+- All six slots attach to the node's data (`.meta`, `goalDoc`,
+  `contextDoc`, `logDoc` + the file inventory); the viewer presents
+  them as sections — the location in the graph plus the folder
+  layout says everything process-related, and the texts stay pure
+  domain (D16).
+- Unused slots simply don't exist (an un-run probe has no LOG.md).
+- Extra artifacts are allowed; they ride along in the file list.
+
 ## D13 — Origin and the frontier (2026-11-24)
 
 - **`status` semantics, clarified**: status is the AGENT'S LIVE

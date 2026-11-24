@@ -110,12 +110,14 @@ research direction. Each reserved name has one registered meaning:
   = adding an entry.
 - **`_experiments/`** — the agent's OWN progress for its containing
   node: the layer where new work happens. **One subfolder = one
-  experiment node** (kind `experiment`): the subfolder's `.meta`
-  front matter carries `id`/`title`/`status`/`summary`, its
-  description text is the node's content, and every other file
-  (preregistrations, code, run outputs, results) stays listed on
-  the node. Relations of the containing node go in the node's own
-  `.edges`, not here.
+  experiment node** (kind `experiment`) with a canonical layout —
+  `.meta` (identity + short result statement), `GOAL.md` (frozen
+  goal formulation), `CONTEXT.md` (what is known going in),
+  `LOG.md` (dated log of tests/results), `_code/` (executables),
+  `_outputs/` (run artifacts); unused slots don't exist; extra
+  files ride along. All slots attach to the node's data and are
+  presented by the viewer; relations of the containing node go in
+  the node's own `.edges`, not here.
 
 ## Edges
 

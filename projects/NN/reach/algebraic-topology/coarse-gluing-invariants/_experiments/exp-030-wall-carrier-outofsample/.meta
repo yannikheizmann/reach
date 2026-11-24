@@ -6,15 +6,10 @@ status: landed
 summary: U-walls are u₁-line events (680/680), A-walls L_A corner events (48/48) — the carrier classes behind the tropical type-key correspondence.
 source: research repo experiments/exp-030-wall-carrier-outofsample/ (prereg 2026-11-19)
 ---
-Probe FE-P2 on a fresh out-of-sample universe (16 (w, ν) combos
-outside the frozen grid; box [−2,2]²; exact Fractions).
-
+Probe FE-P2 on a fresh out-of-sample universe (16 (w, ν) combos).
 **Carrier classification:** U-walls = u₁-line events (680/680);
-A-walls = L_A corner events (48/48, with specificity). Together
-with the arrangement-confinement law (the closed-form confirmer),
-this is the tested geometric foundation for the tropical family's
-walls ⟺ pruned-type-jumps law.
-
-**Out-of-sample confinement:** preregistered 728/728 clean
-(F-30.4, registered via λ67 ACCEPT 2026-11-20), after the in-sample
-post-hoc 6147/6147 (the census probe).
+A-walls = L_A corner events (48/48, with specificity).
+**Out-of-sample confinement:** preregistered 728/728 clean (F-30.4)
+after the 6147/6147 in-sample post-hoc. With the closed-form
+confirmer, this is the tested geometric foundation for the
+tropical walls ⟺ pruned-type-jumps law.

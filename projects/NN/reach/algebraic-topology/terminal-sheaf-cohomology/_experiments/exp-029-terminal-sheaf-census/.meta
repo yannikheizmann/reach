@@ -7,22 +7,9 @@ summary: Cohomology vacuous in the class (H¹ ≡ 0 on 414/414) — the register
 source: research repo experiments/exp-029-terminal-sheaf-census/ (prereg committed 1f9acd1, 2026-11-19)
 ---
 Probe FE-P1. Exact Fractions over the frozen 2-hidden-unit
-universe (408-member ν-family + 6 designed nets, box [−2,2]²).
-
-**Gates:** G-FE-1 PASS 414/414 (after the prim_line facet fix),
-G-FE-2 PASS (zero disagreements vs the frozen region machinery),
-G-FE-3 PASS (Γ(T_Θ) = 1 matching the hand-pin).
-
-**Cohomology content — falsifier FIRED, direction (b) closes at
-this scope:** Γ(T_Θ) = 1 on 414/414 (gluing is exactly the global
-scaling λ·f); H¹ = 0 on 414/414 including all 56 wall members and
-the anti-signed carriers D4/D5; H² = 0 everywhere; the prereg's
-verbatim adjudication criterion fired — sheaf cohomology detects
-nothing about walls or species. Controls: Γ(T_Aff) ∈ {5, 6},
-H¹(T_Aff) = 3 on 411 members (naive value retracted at smoke time).
-
-**Perturbation locality:** off-wall certified ε: zero combinatorial
-changes on 352/352; from-wall ε = 1/12: all 56 change — the walls
-are genuine. The locality thread continues under
-coarse-gluing-invariants (out-of-sample confirmation, closed-form
-law).
+universe. Gates passed; the falsifier fired exactly: **H¹ ≡ 0 on
+414/414** (wall members and anti-signed carriers included), Γ(T_Θ)
+= 1 everywhere — cohomology vacuous in the class, the registered
+negative. Perturbation locality: off-wall changes, zero on
+352/352; from-wall changes, all 56. The locality thread continues
+in the sibling subfield.

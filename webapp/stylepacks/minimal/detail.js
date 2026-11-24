@@ -29,12 +29,24 @@ export const DetailPanel = {
     el.querySelector(".detail-summary").textContent =
       node.summary || "";
     let html = "";
+    if (node.goalDoc) {
+      html += `<h3>goal — frozen formulation</h3>` +
+        `<div class="detail-doc">${window.marked.parse(node.goalDoc)}</div>`;
+    }
+    if (node.contextDoc) {
+      html += `<h3>context — what is known going in</h3>` +
+        `<div class="detail-doc">${window.marked.parse(node.contextDoc)}</div>`;
+    }
     if (node.docText) {
-      html += `<h3>content${node.doc ? " — " + node.doc : ""}</h3>` +
+      html += `<h3>result statement${node.doc ? " — .meta" : ""}</h3>` +
         `<div class="detail-doc">${window.marked.parse(node.docText)}</div>`;
     }
+    if (node.logDoc) {
+      html += `<h3>log — tests, results, adjudication</h3>` +
+        `<div class="detail-doc">${window.marked.parse(node.logDoc)}</div>`;
+    }
     if (node.summaryDoc) {
-      html += `<h3>field overview${node.summaryDoc ? " — .summary" : ""}</h3>` +
+      html += `<h3>field overview — .summary</h3>` +
         `<div class="detail-doc">${window.marked.parse(node.summaryDoc)}</div>`;
     }
     const outs = model.incident(node.id).filter(e => e.from === node.id);

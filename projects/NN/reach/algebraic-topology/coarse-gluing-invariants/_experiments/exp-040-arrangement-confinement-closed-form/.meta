@@ -6,15 +6,10 @@ status: landed
 summary: The confinement law confirmed in closed form on a fresh out-of-cohort universe — 0 falsifiers / 2,405 symmetric entries; separation base rates 0.89/0.86.
 source: research repo experiments/exp-040-arrangement-confinement-closedform/ (ledger label "FE-P3", 2026-11-20 — the label is reused by the 2026-11-23 separation probe; different runs)
 ---
-**Result:** the law CONFIRMED in its refutable closed form on a
-fresh out-of-cohort universe — **0 falsifiers / 2,405 symmetric
-entries** (incl. 893 B-only); 2,405/2,405 also under the smaller
-deep-path sets; 316 closed⊇deep supersets exhibited; separation
-base rates 0.89/0.86 (STRONGER than the in-cohort 0.98/0.97).
-δ-move changes are confined to the MOVED ARRANGEMENT (all
-δ-coupled kink lines), never the moved hyperplane alone. Registered
-via λ66/λ67 ACCEPT; novelty audited scoped-novel (nearest:
-Hanin–Rolnick 2019 — qualitative, no per-move locality law).
-
-This is the tested geometric foundation for the tropical family's
-walls ⟺ pruned-type-jumps law.
+The confinement law CONFIRMED in its refutable closed form on a
+fresh out-of-cohort universe: **0 falsifiers / 2,405 symmetric
+entries** (incl. 893 B-only), 2,405/2,405 under the smaller
+deep-path sets, 316 closed⊇deep supersets; separation base rates
+0.89/0.86 (stronger than the in-cohort 0.98/0.97). δ-move changes
+are confined to the moved arrangement, never the moved hyperplane
+alone. Registered; novelty audited scoped-novel.

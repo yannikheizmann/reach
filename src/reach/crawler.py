@@ -733,10 +733,13 @@ class Graph:
     def _register_experiments(self, crel, cpath, depth):
         """Reserved `_experiments` folder: one SUBFOLDER = one
         experiment node — the layer where the agent's own progress
-        lives (preregistrations, code, run outputs). The subfolder's
-        .meta front matter carries id/title/status/summary; its
-        description text is the node's content; every other file
-        stays listed on the node."""
+        lives. The subfolder's canonical layout speaks for itself:
+        `.meta` (identity + short what-was-found abstract), GOAL.md
+        (the frozen goal formulation, pre-registered), CONTEXT.md
+        (what is known going in), LOG.md (the dated log of
+        tests/results), `_code/` (executables), `_outputs/` (run
+        artifacts). All are attached to the node's data and file
+        list; nothing points at them in prose."""
         for sf in sorted(os.listdir(cpath)):
             p = os.path.join(cpath, sf)
             if not os.path.isdir(p) or sf in self.ignore \
@@ -751,6 +754,14 @@ class Graph:
             files = [fn for fn in sorted(os.listdir(p))
                      if fn != ".meta"
                      and os.path.isfile(os.path.join(p, fn))]
+
+            def reserved(name):
+                q = os.path.join(p, name)
+                return read_text(q) if os.path.isfile(q) else None
+
+            goal_doc, context_doc, log_doc = (
+                reserved("GOAL.md"), reserved("CONTEXT.md"),
+                reserved("LOG.md"))
             status = fm.get("status")
             check_status(nid, status)
             self.nodes[nid] = {
@@ -763,7 +774,10 @@ class Graph:
                 "status": status, "summary": fm.get("summary"),
                 "source": fm.get("source"),
                 "doc": ".meta" if content else None,
-                "docText": content, "files": files, "isFile": False,
+                "docText": content,
+                "goalDoc": goal_doc, "contextDoc": context_doc,
+                "logDoc": log_doc,
+                "files": files, "isFile": False,
             }
             if fm.get("id"):
                 if fm["id"] in self._uid:

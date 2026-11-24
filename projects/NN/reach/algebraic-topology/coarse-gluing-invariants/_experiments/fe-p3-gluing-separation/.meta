@@ -6,22 +6,9 @@ status: registered
 summary: Can glued coarse wall data separate nets sharing the same wall layout but computing different functions? Scan-cleared, skeleton frozen, smoke 15/15 — fires after P-V41.
 source: research repo audits/fe-p3-gluing-separation/ and audits/scan-fe-direction-c-2026-11-23/ (2026-11-23)
 ---
-**Plain-language question:** "Does gluing local wall data into a
-small automatically-function-invariant object separate networks
-that share the same wall layout but compute different functions —
-and does the sheaf-cohomology layer stay vacuous outside the
-designed family, or did the designed family hide real gluing
-content?"
-
-**Obligations:** scan-cleared SCOPED-NOVEL (12 nearest works); the
-toric-intersection-numbers line is answered and excluded
-(realizability, not separation); invariance claims are tested,
-never asserted; the full jump datum (rung G3) is Kahlert–Chua's
-canonical representation with ZERO novelty claim — the probe
-targets the COARSE rungs.
-
-**State:** skeleton frozen before any run; executor committed;
-smoke 15/15 including a real λ78 witness pair (re-certified
-f-equal, G0–G3 profiles equal); COH depth-2 gate OK with an early
-candidate (Γ(T_Θ) = 2 ≠ 1 out-of-family). **Fires after P-V41**;
-the landing adjudicates W-FE3/K-FE3/X-FE3 per the frozen bars.
+The registered, unfired probe of direction (c). Smoke 15/15
+including a real λ78 witness pair; COH depth-2 gate OK with an
+early candidate (Γ(T_Θ) = 2 ≠ 1 out-of-family). **Fires after
+P-V41**; the landing adjudicates W-FE3/K-FE3/X-FE3 per the frozen
+bars. The 12 nearest works and the terminology traps are recorded
+in the subfield's synthesis and this experiment's scan artifact.
