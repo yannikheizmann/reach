@@ -126,3 +126,21 @@ project is structured; FORMAT.md is the concise public spec.)
 - Network fetches are fail-soft: unreachable/rate-limited (~arXiv
   throttles per IP) → a warning, and the node keeps its bib
   metadata; the next successful crawl fills the permanent cache.
+
+## D9 — Recursion: sub-research fields; the relations file (2026-11-24)
+
+- **Recursion**: a sub-research field is the SAME thing as a family
+  node — a folder with its `.meta`, which may contain its own
+  `_literature/`, its own sub-research fields (arbitrarily deep),
+  and (to be specified) its work. Depth is meaning, not kind.
+- **Cross-node relations are declared, not linked**: no symbolic
+  links. Each node folder may carry a **`.edges`** file — a JSON
+  list of typed outgoing relations:
+  `{"to": "<entry-relative path>", "type": "...", "note": "..."}`
+  This is how dependencies on other families (and anything else
+  outside the folder) are expressed. The crawler turns each entry
+  into a typed graph edge. (Replaces the old `edges.json` name for
+  uniformity with `.meta`.)
+- Deferred idea (noted, not specified): automatically sorting a
+  topic's literature into a tree-like structure — identifying broad
+  papers vs papers that belong to subfields.

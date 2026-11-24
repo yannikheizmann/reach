@@ -112,9 +112,11 @@ research direction. Each reserved name has one registered meaning:
 ## Edges
 
 - **`contains`** — automatic: parent → child, one per tree relation.
-- **`edges.json`** (optional, inside any folder): a list of
-  `{"to": "<entry-relative path>", "type": "...", "note": "..."}` —
-  cross-edges FROM this folder's node.
+- **`.edges`** (optional, inside any node folder): the node's
+  declared relations — a JSON list of
+  `{"to": "<entry-relative path>", "type": "...", "note": "..."}`.
+  This is how dependencies on other families / nodes are expressed
+  (no symbolic links): each entry becomes a typed graph edge.
 - **`GRAPH.json` `edges`** — same shape, plus `from`. This is where
   family overlaps live.
 - Edge endpoints must exist (folder or declared file-node); the

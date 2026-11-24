@@ -1,0 +1,11 @@
+# Coarse gluing invariants
+
+Cheap local-to-global function descriptors: gluing local wall data
+into small automatically-function-invariant objects, tested as a
+separator for networks that share the same wall layout but compute
+different functions — and as a check whether the sheaf-cohomology
+layer stays vacuous outside the designed family.
+
+Status: registered-unfired (probe FE-P3; scan-cleared SCOPED-NOVEL,
+skeleton frozen before any run, executor committed, smoke 15/15
+including a real witness pair; fires after P-V41).

@@ -1,0 +1,10 @@
+# Evaluate-by-gluing
+
+Using the sheaf of local forms as a compute primitive: sections =
+consistent local evaluations, glued together to evaluate the
+function.
+
+Status: closed (honest negative) — for a single input, gluing is
+strictly worse than the exact region form (point-location + affine
+lookup), and batching is already covered by the exact region
+tables. No compute angle exists at this scope.

@@ -14,7 +14,7 @@ The project structure this parses (the "NN" format):
           ...       subdirections / hypotheses / units, arbitrary depth
 
 Every folder under the entry folder is a node; the tree is the
-skeleton; index files (node.json, edges.json, GRAPH.json) add
+skeleton; index files (.meta, .edges, node.json, GRAPH.json) add
 metadata and typed cross-edges. Folders may belong to several
 families conceptually — that is expressed with cross-edges, which
 is the point of drawing a graph.
@@ -488,8 +488,8 @@ class Graph:
                                        "type": "contains", "note": "",
                                        "origin": "tree"})
             self._walk(cpath, crel, depth + 1)
-        # per-folder edges.json
-        ej = load_json(os.path.join(folder, "edges.json"))
+        # per-folder .edges (declared relations)
+        ej = load_json(os.path.join(folder, ".edges"))
         if isinstance(ej, list):
             for e in ej:
                 if isinstance(e, dict) and "to" in e:

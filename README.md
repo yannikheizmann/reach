@@ -21,7 +21,7 @@ the project format          the framework
 - The root **`GOAL.md`** is the project's charter, one click away
   from anywhere in the graph.
 - Small **index files** (`GRAPH.json`, per-folder `node.json` /
-  `edges.json`) supply what a tree cannot: node types
+  `.edges`) supply what a tree cannot: node types
   (hypothesis / test / proven / open-question / limitation / …),
   statuses, plain-language summaries, and **cross-edges** between
   nodes in different branches.
@@ -64,8 +64,8 @@ my-research/
       subproblem/    #   then research structure, nested arbitrarily
         hypothesis/  #   deep: direction -> hypothesis -> its record,
           .meta    #   tests and experiments together
-          ...        #   (node.json/edges.json optional: machine
-                     #   metadata and typed cross-links)
+          ...        #   (node.json optional: machine metadata;
+                     #   .edges: declared cross-node relations)
 ```
 
 Organize the tree by **research structure, not document kind** —

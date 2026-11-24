@@ -1,0 +1,14 @@
+# Terminal-sheaf cohomology
+
+The sheaf of the net's own local affine forms over its arrangement
+cells: stalks = the FD terminal data per cell, restrictions =
+masking/sign projections; H⁰ = the globally consistent selections
+(the CPWL functions gluable from the net's own data), H¹ = genuine
+gluing obstructions carried by the net itself.
+
+Status: closed at the tested scope — H¹ ≡ 0 (the terminal sheaf is
+soft in the class: a registered negative), and H⁰ carries nothing
+beyond the known piece-gluing counts. The probe's surviving outcome
+is the perturbation-locality cost law: incremental exact
+re-evaluation costs O(changed cells), not O(cells), with exact
+certificates.
