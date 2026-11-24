@@ -1,7 +1,6 @@
 ---
 id: fe-p3-gluing-separation
 title: Gluing & separation (coarse gluing invariants)
-origin: novel
 status: registered
 summary: Can glued coarse wall data separate nets sharing the same wall layout but computing different functions? Scan-cleared, skeleton frozen, smoke 15/15 — fires after P-V41.
 source: research repo audits/fe-p3-gluing-separation/ and audits/scan-fe-direction-c-2026-11-23/ (2026-11-23)

@@ -242,6 +242,12 @@ _experiments/<slug>/
   domain (D16).
 - Unused slots simply don't exist (an un-run probe has no LOG.md).
 - Extra artifacts are allowed; they ride along in the file list.
+- **Front matter of experiments**: `id`, `title`, `status`
+  (the run lifecycle: registered/in-flight/landed, plus
+  closed/parked/superseded/user-gated/dormant as applicable),
+  `summary`, `source`. **No `origin`** — experiments are inherently
+  the agent's own work; the established|novel axis is a
+  research-node concept and warns if declared here.
 
 ## D13 — Origin and the frontier (2026-11-24)
 

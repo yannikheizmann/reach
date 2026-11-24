@@ -1,7 +1,6 @@
 ---
 id: exp-040-arrangement-confinement-closed-form
 title: exp-040 — Arrangement confinement in closed form
-origin: novel
 status: landed
 summary: The confinement law confirmed in closed form on a fresh out-of-cohort universe — 0 falsifiers / 2,405 symmetric entries; separation base rates 0.89/0.86.
 source: research repo experiments/exp-040-arrangement-confinement-closedform/ (ledger label "FE-P3", 2026-11-20 — the label is reused by the 2026-11-23 separation probe; different runs)

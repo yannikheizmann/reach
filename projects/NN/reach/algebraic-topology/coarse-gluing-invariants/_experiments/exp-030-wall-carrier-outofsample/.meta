@@ -1,7 +1,6 @@
 ---
 id: exp-030-wall-carrier-outofsample
 title: exp-030 — Wall-carrier classification, out-of-sample (FE-P2)
-origin: novel
 status: landed
 summary: U-walls are u₁-line events (680/680), A-walls L_A corner events (48/48) — the carrier classes behind the tropical type-key correspondence.
 source: research repo experiments/exp-030-wall-carrier-outofsample/ (prereg 2026-11-19)

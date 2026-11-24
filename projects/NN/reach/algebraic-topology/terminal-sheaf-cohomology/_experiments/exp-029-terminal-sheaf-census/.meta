@@ -1,7 +1,6 @@
 ---
 id: exp-029-terminal-sheaf-census
 title: exp-029 — Terminal-sheaf census + perturbation locality (FE-P1)
-origin: novel
 status: landed
 summary: Cohomology vacuous in the class (H¹ ≡ 0 on 414/414) — the registered negative; off-wall locality 352/352, from-wall 56/56.
 source: research repo experiments/exp-029-terminal-sheaf-census/ (prereg committed 1f9acd1, 2026-11-19)

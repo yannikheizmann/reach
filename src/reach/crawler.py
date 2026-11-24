@@ -764,6 +764,10 @@ class Graph:
                 reserved("LOG.md"))
             status = fm.get("status")
             check_status(nid, status)
+            if fm.get("origin"):
+                print("  warning: %s: origin is a research-node axis — "
+                      "experiments are inherently the agent's own work; "
+                      "the origin key is unused here" % nid)
             self.nodes[nid] = {
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": ExperimentNode.kind,
