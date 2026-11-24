@@ -80,3 +80,26 @@ project is structured; FORMAT.md is the concise public spec.)
 - Links in a node's `.meta` that point at another node (a
   relative path) become typed **`cites`** edges — the META
   description is part of the graph, not decoration.
+
+## D7 — Literature: BibTeX-first (2026-11-24)
+
+- `_literature/references.bib` is **canonical**: one standard
+  BibTeX entry per work (any entry type; standard fields). Tools
+  (Zotero, BibDesk, pandoc) read it natively; bib keys are the
+  works' permanent identifiers.
+- **One literature node per bib entry**, automatically: title from
+  the entry's `title`, year shown as the node's summary line.
+- A sibling **`<key>.md`** note becomes that node's content
+  (your abstract/why-it-matters notes); without a note the node's
+  content is the formatted entry. **`<key>.pdf`** attachments ride
+  along in the node's file list — optional, so non-public works are
+  as easy to register as public ones (`doi`/`url` fields carry the
+  public pointer when there is one).
+- **Citation relations** come from each entry's custom
+  `references = {key1, key2}` field, listing the keys of works it
+  builds on. The crawler draws typed `cites` edges **only between
+  works that are both present** — adding a relevant paper does not
+  drag its whole reference list into the graph.
+- A research node's `.meta` links `[Author, year](./_literature/<key>.md)`
+  resolve to the work's node (`cites` edge), so the research side
+  stays connected to the literature side.

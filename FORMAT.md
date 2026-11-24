@@ -95,10 +95,14 @@ A folder whose name begins with `_` is **framework-named**, not a
 research direction. Each reserved name has one registered meaning:
 
 - **`_literature/`** — the background literature for its containing
-  node. Every `.md` inside becomes one **literature node**
-  automatically: title = its first heading, body = your notes on
-  the work (abstract, why it matters — links welcome). No
-  declaration needed.
+  node, **BibTeX-first**: `references.bib` is the database (one
+  standard entry per work); each entry automatically becomes a
+  **literature node** (title = entry title). An optional sibling
+  `<key>.md` holds your notes (becomes the node's content), an
+  optional `<key>.pdf` rides along in the file list. Each entry may
+  carry `references = {key, …}` — keys of other works it builds
+  on; the crawler draws `cites` edges between works that are both
+  present. Adding a paper to the graph = adding an entry.
 
 ## Edges
 

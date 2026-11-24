@@ -162,6 +162,72 @@ def display_title_from_slug(name):
     return s[:1].upper() + s[1:] if s else name
 
 
+# ------------------------------------------------------------- bibtex
+def parse_bibtex(text):
+    """Minimal stdlib BibTeX parser: returns a list of
+    {key, type, fields} dicts. Handles nested braces and quoted
+    values; ignores @comment/@preamble/@string."""
+    entries = []
+    i = 0
+    while True:
+        at = text.find("@", i)
+        if at < 0:
+            break
+        brace = text.find("{", at)
+        if brace < 0:
+            break
+        etype = text[at + 1:brace].strip().lower()
+        depth, j = 1, brace + 1
+        while j < len(text) and depth:
+            if text[j] == "{":
+                depth += 1
+            elif text[j] == "}":
+                depth -= 1
+            j += 1
+        body = text[brace + 1:j - 1]
+        i = j
+        if etype in ("comment", "preamble", "string"):
+            continue
+        comma = body.find(",")
+        if comma < 0:
+            continue
+        entries.append({
+            "key": body[:comma].strip(),
+            "type": etype,
+            "fields": _bib_fields(body[comma + 1:]),
+        })
+    return entries
+
+
+def _bib_fields(body):
+    parts, depth, quote, cur = [], 0, False, []
+    for ch in body:
+        if ch == "{" and not quote:
+            depth += 1
+        elif ch == "}" and not quote:
+            depth -= 1
+        elif ch == '"' and depth == 0:
+            quote = not quote
+        if ch == "," and depth == 0 and not quote:
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    parts.append("".join(cur))
+    fields = {}
+    for p in parts:
+        if "=" not in p:
+            continue
+        k, v = p.split("=", 1)
+        v = re.sub(r"\s+", " ", v.strip()).strip("{}\"").strip()
+        fields[k.strip().lower()] = v
+    return fields
+
+
+def clean_bibtex(s):
+    return re.sub(r"[{}]", "", s or "").strip()
+
+
 class Graph:
     def __init__(self, root):
         self.root = os.path.abspath(root)
@@ -256,6 +322,10 @@ class Graph:
                 if target in self.nodes:
                     self._add_edge(rel, target, "cites",
                                    "linked from its .meta", "index")
+                elif target.endswith(".md") and target[:-3] in self.nodes:
+                    # literature notes resolve to their bib-entry node
+                    self._add_edge(rel, target[:-3], "cites",
+                                   "linked from its .meta", "index")
 
         # GRAPH.json edges
         for e in self.meta.get("edges", []):
@@ -311,7 +381,9 @@ class Graph:
                                    "origin": "tree"})
             # reserved folder: its records register automatically
             RK = record_kind_for_folder(name)
-            if RK:
+            if RK is LiteratureNode:
+                self._register_literature(crel, cpath, depth + 1)
+            elif RK:
                 for rf in cfiles:
                     if not rf.endswith(RK.record_ext) or rf == ".meta":
                         continue
@@ -359,6 +431,50 @@ class Graph:
                     self.edges.append({"from": rel, "to": relf,
                                        "type": "contains", "note": "",
                                        "origin": "tree"})
+
+    def _register_literature(self, crel, cpath, depth):
+        """BibTeX-first literature: references.bib is the database —
+        one node per entry; a sibling <key>.md note becomes the
+        node's content; <key>.pdf attachments ride along in the file
+        list; the `references` field draws cites edges between works
+        that are BOTH present (not all cited papers need to join)."""
+        bib = parse_bibtex(read_text(os.path.join(cpath,
+                                                   "references.bib")))
+        keys = {}
+        for e in bib:
+            f = e["fields"]
+            nid = crel + "/" + e["key"]
+            note = os.path.join(cpath, e["key"] + ".md")
+            note_text = read_text(note) if os.path.isfile(note) else ""
+            files = [fn for fn in (e["key"] + ".md", e["key"] + ".pdf")
+                     if os.path.isfile(os.path.join(cpath, fn))]
+            if note_text:
+                content = note_text
+            else:
+                content = "```bibtex\n@%s{%s,\n%s\n}\n```" % (
+                    e["type"], e["key"],
+                    ",\n".join("  %s = {%s}" % (k, v)
+                               for k, v in f.items()))
+            self.nodes[nid] = {
+                "id": nid, "parent": crel, "depth": depth,
+                "path": nid, "kind": LiteratureNode.kind,
+                "type": LiteratureNode.kind,
+                "title": clean_bibtex(f.get("title"))
+                or first_heading(note_text) or e["key"],
+                "status": None, "summary": f.get("year"),
+                "doc": None, "docText": content, "files": files,
+                "isFile": True,
+            }
+            self.edges.append({"from": crel, "to": nid,
+                               "type": "contains", "note": "",
+                               "origin": "tree"})
+            keys[e["key"]] = nid
+        for e in bib:
+            for k in (x.strip() for x in
+                      e["fields"].get("references", "").split(",")):
+                if k and k in keys:
+                    self._add_edge(crel + "/" + e["key"], keys[k],
+                                   "cites", "bib references", "index")
 
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:
