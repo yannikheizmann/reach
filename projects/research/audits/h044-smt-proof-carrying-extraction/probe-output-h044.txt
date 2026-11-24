@@ -1,6 +1,0 @@
-loader_ok: True
-{'tag': 'tr-bump-a0-s0', 'b3': '83/256', 't_SMT_s': 1.5, 'n_realized': 4, 'n_empty_proven': 28, 'n_cand_lines': 11, 'n_cells_realized': 48, 'n_cell_queries': 352, 'n_real_pattern_keys': 1, 'proof_total_chars': 136492, 't_R_s': 0.1, 'agree': True, 'walls': []}
-{'tag': 'tr-bump-a1-s0', 'b3': '13/32', 't_SMT_s': 3.6, 'n_realized': 16, 'n_empty_proven': 16, 'n_cand_lines': 15, 'n_cells_realized': 70, 'n_cell_queries': 776, 'n_real_pattern_keys': 42, 'proof_total_chars': 75129, 't_R_s': 38.6, 'agree': False, 'walls': [('1', '-88/29', '-205/29'), ('1', '-88/29', '-1721/377'), ('1', '3251/16999', '-28089/33998'), ('1', '147/353', '-109/353'), ('1', '40597/92201', '-7773/92201'), ('1', '68897/79084', '-24009/158168'), ('1', '157/177', '-19499/157530'), ('1', '157/177', '-7/354'), ('1', '99133/65329', '4658/65329'), ('1', '499/237', '5467/3081')]}
-{'tag': 'tr-bump-a2-s1', 'b3': '193/256', 't_SMT_s': 11.5, 'n_realized': 17, 'n_empty_proven': 47, 'n_cand_lines': 20, 'n_cells_realized': 147, 'n_cell_queries': 2308, 'n_real_pattern_keys': 59, 'proof_total_chars': 268053}
-PROBE DONE, cpu 60.9
-exit=0

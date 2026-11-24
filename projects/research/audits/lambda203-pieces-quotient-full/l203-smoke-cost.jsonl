@@ -1,3 +1,0 @@
-{"cpu_s": 0.000318, "date_stamp": "Sun Nov 22 08:02:02 CET 2026", "notes": "positions 1..3 byte-equal results-l201.json; run = 4..668", "stage": "L0_seed_continuation", "wall_s": 0.0}
-{"cpu_s": 1.75423, "date_stamp": "Sun Nov 22 08:02:02 CET 2026", "notes": "pieces=351 want=[351]", "stage": "L0_anchor_rand02", "wall_s": 0.0}
-{"cpu_s": 0.124964, "date_stamp": "Sun Nov 22 08:02:02 CET 2026", "notes": "pieces=49 want=[49]", "stage": "L0_anchor_rand14", "wall_s": 0.0}

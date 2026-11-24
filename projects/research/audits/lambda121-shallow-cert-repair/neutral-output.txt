@@ -1,5 +1,0 @@
-=== λ121 BAR-NEUTRAL N2 (byte-match determinism floor) ===
-N2 slice: 394 nets (anchor 394)
-N2 byte-match (modulo the 2 declared timing fields): 394/394 equal; mismatches 0; phase-B would-fire count 0 (required 0)
-wall-clock 56.1s
-census-records.jsonl sha256 after: 8b45c6258a9015c0938b949309a880c8a5b59de7db6f7fd7fd4fdcca69626fdd (unchanged: True)

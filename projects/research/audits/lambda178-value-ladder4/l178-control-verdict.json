@@ -1,8 +1,0 @@
-{
- "F1_pipeline_control_VERDICT": "PASS",
- "cpu_seconds": 4.001179,
- "l1_json_equal_mod_cpu_seconds": true,
- "l1_lines_jsonl_byte_identical": true,
- "l2_json_equal_mod_cpu_seconds": true,
- "original_denominator": 8821
-}

@@ -1,7 +1,0 @@
-{
- "cpu_seconds": 0.135614,
- "determinism_VERDICT": "PASS",
- "l1_byte_identical_mod_cpu": true,
- "l2_byte_identical_mod_cpu": true,
- "lines_jsonl_byte_identical": true
-}

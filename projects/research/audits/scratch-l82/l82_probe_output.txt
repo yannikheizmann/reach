@@ -1,6 +1,0 @@
-rand02: 26 cells, 59 distinct per-cell samples
-  K2: 245 atoms, rref_solve INCONSISTENT (no fit defined on this machinery)
-  K3: 1565 atoms, rref_solve CONSISTENT (interpolates all samples)
-    registered vertex-certificate residual = 0
-    interior witness-point residual = 8801096868172925629265581585004490211415236304057403145403420203771/2842934763890826953678472465202331844600814738378905825008813795040  at (Fraction(-2, 1), Fraction(3, 2))
-    (decimal 3.0957786931866798)

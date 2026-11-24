@@ -1,7 +1,0 @@
-=== exp-041 SMOKE (ground truth x3 nets + one 200-pair probe pass) ===
-net 2 eps 1/16: 1 votes, recall_ge_half=0, 0.3s
-net 2: walls=7 onbox=6 functional=6 dead_on_box=0 off_box=1 corners=8 p1_strict=False (2.5s)
-  probe(eps=1/16, N=200): votes=1 discards=0 oracle_fails=0 detected=0 recall_all=0 precision=None
-net 3: walls=5 onbox=5 functional=5 dead_on_box=0 off_box=0 corners=4 p1_strict=False (0.2s)
-net 5: walls=4 onbox=4 functional=4 dead_on_box=0 off_box=0 corners=3 p1_strict=False (0.1s)
-smoke total 2.8s

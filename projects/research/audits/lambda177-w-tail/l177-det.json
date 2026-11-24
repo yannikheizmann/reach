@@ -1,9 +1,0 @@
-{
- "byte_match": true,
- "cpu_sec_all_inclusive_with_det": 881.528097,
- "det_cpu_sec": 59.546816,
- "det_ks": [
-  9
- ],
- "mismatches": []
-}

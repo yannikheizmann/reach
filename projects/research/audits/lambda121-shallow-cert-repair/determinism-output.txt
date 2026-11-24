@@ -1,2 +1,0 @@
-=== λ121 DETERMINISM RE-RUN (V4) ===
-determinism: 50/50 byte-identical rescue blocks on re-run; diffs 0 (required 0)

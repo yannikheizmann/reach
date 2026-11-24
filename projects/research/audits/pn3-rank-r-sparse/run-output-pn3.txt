@@ -1,3 +1,0 @@
-== smoke: P-N3 frozen hand pins ==
-smoke: 8 checks, 0 fails
-P-N3 COMPLETE: K-N3; 228 checks 0 fails

@@ -1,8 +1,0 @@
-P-D42: function-space dedup census (H042 toy leg)
-== smoke: P-D42 frozen hand pins ==
-  datum S-b3: gauge pair canonical keys equal = False
-smoke: 13 checks, 0 fails
-TOTAL checks 44, FAILS 0
-verdict K-D42  finds 0  zero 99  trivial 99
-wall 31.8s
-P-D42 COMPLETE

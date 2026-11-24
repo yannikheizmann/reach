@@ -1,7 +1,0 @@
-w=1 d=5 nu=1: fd (1,1),(0,0,1) dim_old=None dim_new=2 touches_u1=False touches_LA=True dcross=3
-w=1 d=7 nu=3/2: fd (1,1),(0,0,1) dim_old=None dim_new=2 touches_u1=False touches_LA=True dcross=3
-w=1 d=7 nu=2: fd (1,1),(0,0,1) dim_old=None dim_new=2 touches_u1=False touches_LA=True dcross=5
-w=-1 d=5 nu=1: fd (1,1),(0,0,1) dim_old=None dim_new=2 touches_u1=False touches_LA=True dcross=3
-w=-1 d=7 nu=3/2: fd (1,1),(0,0,1) dim_old=None dim_new=2 touches_u1=False touches_LA=True dcross=3
-w=-1 d=7 nu=2: fd (1,1),(0,0,1) dim_old=None dim_new=2 touches_u1=False touches_LA=True dcross=5
-w=2 d=7 nu=1: fd (1,1),(0,0,1) dim_old=None dim_new=2 touches_u1=False touches_LA=True dcross=5

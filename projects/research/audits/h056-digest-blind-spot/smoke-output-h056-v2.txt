@@ -1,6 +1,0 @@
-H056-P1: digest-power census (smoke=True)
-pass 1: 299 checks, 0 fails (6.1s)
-pass 2: 299 checks, 0 fails (12.8s)
-P-DET: IDENTICAL
-battery: GREEN
-TOTAL checks 299, FAILS 0

@@ -1,2 +1,0 @@
-PURE reader pts: 45  sliver-with-cells: 25  nonsliver-without: 20  (ANALYSIS: 25/20, 0 wrong)
-PURE kink pts: 43  live-with: 33  dead-without: 10  (ANALYSIS: 33/8)

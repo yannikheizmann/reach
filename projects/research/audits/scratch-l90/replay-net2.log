@@ -1,5 +1,0 @@
-net 2 eps 1/4: 186 votes, recall_ge_half=1, 0.8s
-net 2 eps 1/8: 85 votes, recall_ge_half=1, 2.6s
-net 2 eps 1/16: 40 votes, recall_ge_half=5/6, 9.6s
-NET-2 FULL REPLAY (ground + 3 eps probes, all rungs) MATCH modulo wallclock_s: True
-seeds: {'1/4': 20261120001, '1/8': 20261127920, '1/16': 20261135839} (stored) vs {'1/4': 20261120001, '1/8': 20261127920, '1/16': 20261135839} (replay)

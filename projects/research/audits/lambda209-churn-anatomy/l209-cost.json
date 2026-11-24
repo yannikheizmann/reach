@@ -1,6 +1,0 @@
-{
- "ceiling_cpu_seconds": 180,
- "note": "registered stamps only; wrapper isolated",
- "registered_run_cpu_seconds": 0.136539,
- "registered_run_wall_seconds": 0.137406
-}

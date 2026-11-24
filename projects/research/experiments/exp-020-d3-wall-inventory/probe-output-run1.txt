@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/yannikheizmann/github/research/experiments/exp-020-d3-wall-inventory/probe_smoke.py", line 30, in <module>
-    import d3mach as D                     # exp-019 module (audit-closed)
-    ^^^^^^^^^^^^^^^^^^
-ModuleNotFoundError: No module named 'd3mach'

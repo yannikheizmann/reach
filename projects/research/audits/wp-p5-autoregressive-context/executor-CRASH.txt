@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/yannikheizmann/github/research/audits/wp-p5-autoregressive-context/executor.py", line 641, in <module>
-    main()
-  File "/Users/yannikheizmann/github/research/audits/wp-p5-autoregressive-context/executor.py", line 601, in main
-    ser1 = writer(rec1, {})
-           ^^^^^^^^^^^^^^^^
-  File "/Users/yannikheizmann/github/research/audits/wp-p5-autoregressive-context/executor.py", line 570, in writer
-    assert F(v["T"]).denominator in (1, 12)
-AssertionError

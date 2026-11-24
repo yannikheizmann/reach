@@ -1,6 +1,0 @@
-{
- "cpu_time_s": 0.0057339999999999995,
- "note": "ONE process (invoked under nice -n 19 by the registering shell); pure artifact read; ceiling \u2264 1 CPU-min",
- "utc": "2026-11-22T08:35:08Z",
- "wall_time_s": 0.005735749989980832
-}

@@ -1,1 +1,0 @@
-MF-4 p=1 lemma: 300/300 round-trip instances feasible, spans <= ground-truth span; 4 negative controls behave; gcd step exact

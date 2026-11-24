@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/yannikheizmann/github/research/math/e56_check.py", line 226, in <module>
-    sc, sv = cand_machinery(name, t)
-             ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/yannikheizmann/github/research/math/e56_check.py", line 179, in cand_machinery
-    return max(vals), max(vvals)
-           ^^^^^^^^^
-ValueError: max() iterable argument is empty

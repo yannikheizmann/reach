@@ -1,8 +1,0 @@
-2026-11-22 liveness note: WP-P2 (position-indexed linear/bilinear lane) spawned; reading directives, skeleton next.
-
-2026-11-22 (continuation lane, ~14:0x) liveness note: WP-P2 CONTINUATION worker spawned — the prior lane died silently AFTER committing the re-target 92bafff and (evidently) while starting a run. Found-state audit at spawn:
-- executor.py at 92bafff (R-corrupt re-targeted to the live b3 output-bias group; nonconstant net xor4-a2-s1 added to R-E0'); smoke status at this commit UNKNOWN — no completed smoke run exists after it.
-- NO results-wpp2.json — the REGISTERED RUN NEVER HAPPENED.
-- executor-CRASH.txt (committed herewith): STALE artifact — its traceback line numbers (family_curve@389, smoke call@587) match the PRE-df62313 file layout; it is the verbatim crash that motivated the lin1d W3 shape fix df62313 (13:38:43), not a new failure.
-- run-output-wpp2.txt (committed herewith): EMPTY (created 13:40, after 92bafff at 13:40:22, by the dead session's redirect; buffered output lost). The hand-off describes a prior content ("FIRST smoke attempt failed exactly on R-corrupt, 1 fail / 738 checks, run refused") that is NO LONGER on disk — recorded, never smoothed; that refusal is consistent with the committed history (92bafff is the dated pre-run response).
-Plan per hand-off, committing each milestone: (1) THIS liveness commit; (2) re-run the frozen smoke battery standalone; ALL checks must pass; (3) if green, the registered run per frozen skeleton §8 (one process, nice -n 19, <= 10 CPU-min) with verbatim run log; (4) report.md. Dated pre-run corrections only; post-run corrections never; if blocked, commit + report the precise blocker, never die silently.

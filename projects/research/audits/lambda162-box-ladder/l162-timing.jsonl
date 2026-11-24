@@ -1,9 +1,0 @@
-{"cpu_seconds": 30.648, "mode": "l0", "n_gated": 8821, "wall_seconds": 30.672}
-{"cpu_seconds": 55.5, "mode": "l1", "n_exc_rows": 490, "n_nets": 3902, "wall_seconds": 55.554}
-{"cpu_seconds": 30.899, "mode": "l0", "n_gated": 8821, "pilot_cpu_seconds": 2.372, "pilot_n": 200, "projected_l1_cpu_seconds": 46.3, "projected_total_cpu_seconds": 77.2, "wall_seconds": 30.929}
-{"cpu_seconds": 45.223, "mode": "l1", "n_exc_rows": 490, "n_nets": 3902, "wall_seconds": 45.276}
-{"cpu_seconds": 0.137, "mode": "l2", "wall_seconds": 0.138}
-{"cpu_seconds": 30.456, "mode": "l0", "n_gated": 8821, "pilot_cpu_seconds": 2.365, "pilot_n": 200, "projected_l1_cpu_seconds": 46.1, "projected_total_cpu_seconds": 76.6, "wall_seconds": 30.511}
-{"cpu_seconds": 45.362, "mode": "l1", "n_exc_rows": 490, "n_nets": 3902, "wall_seconds": 45.39}
-{"cpu_seconds": 0.146, "mode": "l2", "wall_seconds": 0.151}
-{"cpu_seconds": 75.985, "mode": "wrapper-rerun", "wall_seconds": 76.073}

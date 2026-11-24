@@ -1,4 +1,0 @@
-walls with p_miss > 1% (net, line, full, func, p):
-expected missed walls cohort-wide: 0.007
-P(no wall missed anywhere, under the coupon model): 0.993
-P(at least one miss): 0.007

@@ -1,9 +1,0 @@
-[0.2s] machinery loaded
-M1: pieces 7, distinct terms 6 -> maximal-piece injectivity REFUTED
-shared term(s): [['(Fraction(0, 1), Fraction(0, 1))', '0']]
-comps sharing it: [0, 4]
-  comp 0 (patterns [0]): term ['(Fraction(0, 1), Fraction(0, 1))', '0'] verified on witness cell of pattern 0, mismatches 0
-  comp 4 (patterns [52, 53, 61, 63]): term ['(Fraction(0, 1), Fraction(0, 1))', '0'] verified on witness cell of pattern 52, mismatches 0
-  midpath: 1/7 interior points break the shared affine function (separation evidence)
-M3: W2 = [['-1', '0'], ['-2', '-2']] -> Mechanism-A stratum present: True
-saved -> e-fd027d-output.json

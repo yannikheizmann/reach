@@ -1,4 +1,0 @@
-family: 408/408 cell-wise PROVEN
-six: 6/6 cell-wise PROVEN
-rand13, rand28: cell-wise PROVEN (walls/cells/support: [(2, 4, 3), (2, 4, 3)])
-ALL VERIFIED EXPANSIONS ARE NOW COMPLETELY PROVEN (cell-wise, no sampling).

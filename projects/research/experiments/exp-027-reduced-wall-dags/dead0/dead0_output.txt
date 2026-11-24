@@ -1,2 +1,0 @@
-[0.2s] machinery loaded
-finds 86 | with zero-term sharing 79 | with NONZERO-term sharing 7 | both 0

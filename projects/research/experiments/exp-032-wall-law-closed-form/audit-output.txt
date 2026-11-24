@@ -1,9 +1,0 @@
-audit universe: 408 in-grid + 144 fresh = 552
-  ... 100/552 (5s, 0 bad)
-  ... 200/552 (9s, 0 bad)
-  ... 300/552 (13s, 0 bad)
-  ... 400/552 (19s, 0 bad)
-  ... 500/552 (24s, 0 bad)
-
-AUDIT: 552/552 exact, 0 mismatches
-(26s total)

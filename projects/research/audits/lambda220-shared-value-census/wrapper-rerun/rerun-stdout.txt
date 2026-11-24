@@ -1,5 +1,0 @@
-carriers: 2 of 24 -> (A) SHARED-INGREDIENT RARE
-baseline E[nets containing 123/256] = 16556871042753162416872454794939523891542953443/62324937318179266466445885819316019843226931200 ≈ 0.2656540344072479
-secondary panel: EMPTY — CONFIRMS the multiplicity-free census (W17-A deliver…
-cost 0.0059 CPU-s (0.0049% of ceiling), nice 19
-RESULTS: /Users/yannikheizmann/github/research/audits/lambda220-shared-value-census/wrapper-rerun/results-l220-rerun.json
