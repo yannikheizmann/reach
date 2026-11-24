@@ -246,3 +246,26 @@ references must survive renames and reorganization.
     webapp.
 - Redundant front-matter `type:` on research nodes is dropped by
   the crawler (kind covers it).
+
+## D14 — The agent never works inside an established node (2026-11-24)
+
+- A research node is always either `established` (pre-existing
+  territory: context, framing, literature) or `novel` (the
+  agent's own line of research). Established nodes may sit on
+  partial prior work and novel nodes may build on it — the
+  "both" is expressed by the STRUCTURE, not by a third origin
+  value: the novel sub-node nests under the established node it
+  builds on, cites the established works in its `_literature`,
+  and declares `reuses`/`informs` relations in `.edges`.
+- **The convention: wherever the agent starts doing its own work —
+  even precise incremental work on a pre-existing question — it
+  opens a NEW sub research node (`origin: novel`).** It never
+  claims an established node as its workspace. Example:
+  coarse-gluing-invariants (novel line: computable coarse gluing
+  invariants separating f-equal pairs) nests under the
+  algebraic-topology family (established: sheaf theory), with
+  Kahlert–Chua's jump sheaf as its literature and G3 upper anchor.
+- **Claim statuses belong to novel nodes only.** Established nodes
+  take only the live context states (scouting/probing/dormant) —
+  `registered`/`in-flight`/`landed`/`closed` never appear on them,
+  because the agent did not open them.

@@ -186,6 +186,19 @@ def check_status(node_id, status):
               "(FORMAT.md § statuses)" % (node_id, status))
 
 
+CLAIM_STATUSES = {"registered", "in-flight", "landed", "closed"}
+
+
+def check_claim(node_id, origin, status):
+    """D14: claim statuses belong to the agent's own (novel) lines —
+    an established node never carries them."""
+    if origin == "established" and status in CLAIM_STATUSES:
+        print("  warning: %s: established nodes take only live "
+              "context states — %r is a claim status; open a novel "
+              "sub-node for the agent's own line"
+              % (node_id, status))
+
+
 def kind_for_folder(name):
     for K in NODE_KINDS:
         if K.folder_names and K.owns_folder(name):
@@ -396,6 +409,7 @@ class Graph:
         m["origin"] = fm.get("origin") or None
         check_origin(rel, m["origin"])
         check_status(rel, fm.get("status"))
+        check_claim(rel, m["origin"], fm.get("status"))
         if str(fm.get("hide", "")).lower() == "true":
             m["hide"] = True
         gm = self.meta.get("nodes", {}).get(rel)

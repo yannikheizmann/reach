@@ -196,6 +196,15 @@ Novelty is stored (it stays for the node's whole life). The
 **frontier** is derived, never stored: agent-created directions
 that are leaves and have a live status — `model.frontierNodes()`.
 
+**The working rule:** the agent never makes progress *inside* an
+established node — its own work, however incremental on a
+pre-existing question, is always a **new `novel` sub-node** nested
+under the established context (with the prior works in its
+`_literature` and the build-on relations in `.edges`). Claim
+statuses (`registered`/`in-flight`/`landed`/`closed`) therefore
+only ever appear on `novel` nodes; established nodes carry only
+the live context states (`scouting`/`probing`/`dormant`).
+
 ## GRAPH.json (project root)
 
 ```json
