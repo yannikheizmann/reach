@@ -1,0 +1,30 @@
+# Summary — results and interpretation
+
+## Results
+
+- **Cohomology content (the prereg's falsifier — FIRED):**
+  Γ(T_Θ) = 1 on 414/414 (gluing is exactly the global scaling
+  λ·f — no independent gluings anywhere in the universe); H¹ = 0
+  on 414/414, including all 56 wall members and the anti-signed
+  species carriers D4/D5; H² = 0 everywhere. The dual sheaf's H⁰
+  = 0 on 413 members, = 1 on D5 (the constants). Controls:
+  Γ(T_Aff) ∈ {5, 6}, H¹(T_Aff) = 3 on 411 members (the naive
+  derivation retracted at smoke time, hand-verified).
+- **Perturbation locality:** off-wall certified ε (= d/2) changed
+  zero combinatorial data on 352/352 — the registered wall set is
+  complete for the compared data; from-wall ε = 1/12 changed all
+  56 — the walls are genuine.
+
+## Interpretation
+
+The prereg's verbatim adjudication criterion fired: cohomology is
+VACUOUS in this class — the terminal-form cosheaf glues uniquely
+up to global scaling and the dual sheaf is acyclic in degree 1.
+The registrable negative (F-29.1, registered via λ66): sheaf
+cohomology detects nothing about walls or species; the categorical
+layer formalizes the piece-gluing data without adding content.
+Scope-honest: the 2-hidden-unit universe; acyclicity beyond it
+untested. What survives is the locality half — off-wall drift-
+freedom and from-wall sensitivity — which the sibling subfield
+confirmed out-of-sample and closed in closed form: the
+arrangement-confinement law.

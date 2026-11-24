@@ -779,22 +779,36 @@ class Graph:
             else:
                 fm, content = {}, ""
             files = [fn for fn in sorted(os.listdir(p))
-                     if fn != ".meta"
+                     if not fn.startswith(".")
                      and os.path.isfile(os.path.join(p, fn))]
 
             def reserved(name):
                 q = os.path.join(p, name)
                 return read_text(q) if os.path.isfile(q) else None
 
-            goal_doc, context_doc, log_doc = (
-                reserved("GOAL.md"), reserved("CONTEXT.md"),
-                reserved("LOG.md"))
+            goal_doc, context_doc, log_doc, summary_doc = (
+                reserved(".goal"), reserved(".context"),
+                reserved(".log"), reserved(".summary"))
             status = fm.get("status")
             check_status(nid, status)
             if fm.get("origin"):
                 print("  warning: %s: origin is a research-node axis — "
                       "experiments are inherently the agent's own work; "
                       "the origin key is unused here" % nid)
+            # the schema dotfiles are required — missing ones warn,
+            # status-aware (.log comes with the run, .summary with
+            # the landing)
+            missing = [name for name in (".meta", ".goal", ".context")
+                       if not os.path.isfile(os.path.join(p, name))]
+            if status not in (None, "registered", "scouting") \
+                    and not os.path.isfile(os.path.join(p, ".log")):
+                missing.append(".log")
+            if status == "landed" \
+                    and not os.path.isfile(os.path.join(p, ".summary")):
+                missing.append(".summary")
+            if missing:
+                print("  warning: %s: missing schema file(s): %s"
+                      % (nid, ", ".join(missing)))
             self.nodes[nid] = {
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": ExperimentNode.kind,
@@ -807,7 +821,7 @@ class Graph:
                 "doc": ".meta" if content else None,
                 "docText": content,
                 "goalDoc": goal_doc, "contextDoc": context_doc,
-                "logDoc": log_doc,
+                "logDoc": log_doc, "summaryDoc": summary_doc,
                 "files": files, "isFile": False,
             }
             if fm.get("id"):

@@ -1,0 +1,20 @@
+# Summary — results and interpretation
+
+## Results
+
+- **Carrier classification (out-of-sample, fresh universe):**
+  U-walls are u₁-line events — 680/680; A-walls are L_A corner
+  events — 48/48, with specificity. The classification holds on
+  all 16 (w, ν) combos outside the frozen grid.
+- **Confinement (preregistered bar):** δ-move combinatorial
+  changes confined to the moved arrangement — 728/728 clean
+  out-of-sample (F-30.4), after the 6147/6147 in-sample post-hoc.
+
+## Interpretation
+
+The two carrier classes are the tested mechanism-level anatomy of
+wall movement: together with the closed-form confirmation they
+form the tested geometric foundation for the tropical family's
+walls ⟺ pruned-type-jumps correspondence. The out-of-sample
+design (nothing from the frozen grid touched) is what makes the
+law registrable rather than descriptive.

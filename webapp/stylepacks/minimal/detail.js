@@ -46,8 +46,13 @@ export const DetailPanel = {
         `<div class="detail-doc">${window.marked.parse(node.logDoc)}</div>`;
     }
     if (node.summaryDoc) {
-      html += `<h3>field overview — .summary</h3>` +
-        `<div class="detail-doc">${window.marked.parse(node.summaryDoc)}</div>`;
+      if (node.kind === "experiment") {
+        html += `<h3>summary — results & interpretation</h3>` +
+          `<div class="detail-doc">${window.marked.parse(node.summaryDoc)}</div>`;
+      } else {
+        html += `<h3>field overview — .summary</h3>` +
+          `<div class="detail-doc">${window.marked.parse(node.summaryDoc)}</div>`;
+      }
     }
     const outs = model.incident(node.id).filter(e => e.from === node.id);
     const ins = model.incident(node.id).filter(e => e.to === node.id);

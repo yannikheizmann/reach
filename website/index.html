@@ -10,9 +10,6 @@
   <meta property="og:description" content="Let an AI agent research for weeks. Come back to a map: what was known, what it found, and what still needs your review.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-sans-vf.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/abril-fatface.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -20,7 +17,8 @@
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
-    <g id="mark"><!-- mark:start --><!-- mark:end --></g>
+    <g id="mark"><!-- mark:start --><path transform="rotate(-90)" d="M0 0L36.2 2.02C63.75 3.56 74.63 14.5 85.5 14.5A14.5 14.5 0 1 0 85.5 -14.5C74.63 -14.5 63.75 -3.56 36.2 -2.02Z"/><path transform="rotate(-75)" d="M0 0L21.95 1.23C34.06 1.9 38.84 6.38 43.63 6.38A6.38 6.38 0 1 0 43.63 -6.38C38.84 -6.38 34.06 -1.9 21.95 -1.23Z"/><path transform="rotate(-60)" d="M0 0L15.76 0.88C23.64 1.32 26.75 4.14 29.86 4.14A4.14 4.14 0 1 0 29.86 -4.14C26.75 -4.14 23.64 -1.32 15.76 -0.88Z"/><path transform="rotate(-45)" d="M0 0L26.72 1.49C42.82 2.39 49.17 8.47 55.53 8.47A8.47 8.47 0 1 0 55.53 -8.47C49.17 -8.47 42.82 -2.39 26.72 -1.49Z"/><path transform="rotate(-30)" d="M0 0L15.76 0.88C23.64 1.32 26.75 4.14 29.86 4.14A4.14 4.14 0 1 0 29.86 -4.14C26.75 -4.14 23.64 -1.32 15.76 -0.88Z"/><path transform="rotate(-15)" d="M0 0L21.95 1.23C34.06 1.9 38.84 6.38 43.63 6.38A6.38 6.38 0 1 0 43.63 -6.38C38.84 -6.38 34.06 -1.9 21.95 -1.23Z"/><path transform="rotate(0)" d="M0 0L31.96 1.79C53.57 2.99 62.1 11.37 70.63 11.37A11.37 11.37 0 1 0 70.63 -11.37C62.1 -11.37 53.57 -2.99 31.96 -1.79Z"/><path transform="rotate(15)" d="M0 0L21.95 1.23C34.06 1.9 38.84 6.38 43.63 6.38A6.38 6.38 0 1 0 43.63 -6.38C38.84 -6.38 34.06 -1.9 21.95 -1.23Z"/><path transform="rotate(30)" d="M0 0L15.76 0.88C23.64 1.32 26.75 4.14 29.86 4.14A4.14 4.14 0 1 0 29.86 -4.14C26.75 -4.14 23.64 -1.32 15.76 -0.88Z"/><path transform="rotate(45)" d="M0 0L26.72 1.49C42.82 2.39 49.17 8.47 55.53 8.47A8.47 8.47 0 1 0 55.53 -8.47C49.17 -8.47 42.82 -2.39 26.72 -1.49Z"/><path transform="rotate(60)" d="M0 0L15.76 0.88C23.64 1.32 26.75 4.14 29.86 4.14A4.14 4.14 0 1 0 29.86 -4.14C26.75 -4.14 23.64 -1.32 15.76 -0.88Z"/><path transform="rotate(75)" d="M0 0L21.95 1.23C34.06 1.9 38.84 6.38 43.63 6.38A6.38 6.38 0 1 0 43.63 -6.38C38.84 -6.38 34.06 -1.9 21.95 -1.23Z"/><path transform="rotate(90)" d="M0 0L36.2 2.02C63.75 3.56 74.63 14.5 85.5 14.5A14.5 14.5 0 1 0 85.5 -14.5C74.63 -14.5 63.75 -3.56 36.2 -2.02Z"/><path transform="rotate(105)" d="M0 0L21.95 1.23C34.06 1.9 38.84 6.38 43.63 6.38A6.38 6.38 0 1 0 43.63 -6.38C38.84 -6.38 34.06 -1.9 21.95 -1.23Z"/><path transform="rotate(120)" d="M0 0L15.76 0.88C23.64 1.32 26.75 4.14 29.86 4.14A4.14 4.14 0 1 0 29.86 -4.14C26.75 -4.14 23.64 -1.32 15.76 -0.88Z"/><path transform="rotate(135)" d="M0 0L26.72 1.49C42.82 2.39 49.17 8.47 55.53 8.47A8.47 8.47 0 1 0 55.53 -8.47C49.17 -8.47 42.82 -2.39 26.72 -1.49Z"/><path transform="rotate(150)" d="M0 0L15.76 0.88C23.64 1.32 26.75 4.14 29.86 4.14A4.14 4.14 0 1 0 29.86 -4.14C26.75 -4.14 23.64 -1.32 15.76 -0.88Z"/><path transform="rotate(165)" d="M0 0L21.95 1.23C34.06 1.9 38.84 6.38 43.63 6.38A6.38 6.38 0 1 0 43.63 -6.38C38.84 -6.38 34.06 -1.9 21.95 -1.23Z"/><path transform="rotate(180)" d="M0 0L31.96 1.79C53.57 2.99 62.1 11.37 70.63 11.37A11.37 11.37 0 1 0 70.63 -11.37C62.1 -11.37 53.57 -2.99 31.96 -1.79Z"/><path transform="rotate(195)" d="M0 0L21.95 1.23C34.06 1.9 38.84 6.38 43.63 6.38A6.38 6.38 0 1 0 43.63 -6.38C38.84 -6.38 34.06 -1.9 21.95 -1.23Z"/><path transform="rotate(210)" d="M0 0L15.76 0.88C23.64 1.32 26.75 4.14 29.86 4.14A4.14 4.14 0 1 0 29.86 -4.14C26.75 -4.14 23.64 -1.32 15.76 -0.88Z"/><path transform="rotate(225)" d="M0 0L26.72 1.49C42.82 2.39 49.17 8.47 55.53 8.47A8.47 8.47 0 1 0 55.53 -8.47C49.17 -8.47 42.82 -2.39 26.72 -1.49Z"/><path transform="rotate(240)" d="M0 0L15.76 0.88C23.64 1.32 26.75 4.14 29.86 4.14A4.14 4.14 0 1 0 29.86 -4.14C26.75 -4.14 23.64 -1.32 15.76 -0.88Z"/><path transform="rotate(255)" d="M0 0L21.95 1.23C34.06 1.9 38.84 6.38 43.63 6.38A6.38 6.38 0 1 0 43.63 -6.38C38.84 -6.38 34.06 -1.9 21.95 -1.23Z"/><!-- mark:end --></g>
+    <g id="mark-small"><!-- mark-small:start --><path transform="rotate(-90)" d="M0 0L34 2.74C62.5 5.03 73.75 15 85 15A15 15 0 1 0 85 -15C73.75 -15 62.5 -5.03 34 -2.74Z"/><path transform="rotate(-67.5)" d="M0 0L14.99 1.21C24.93 2.01 28.85 5.23 32.77 5.23A5.23 5.23 0 1 0 32.77 -5.23C28.85 -5.23 24.93 -2.01 14.99 -1.21Z"/><path transform="rotate(-45)" d="M0 0L22.51 1.81C38.7 3.11 45.09 8.52 51.48 8.52A8.52 8.52 0 1 0 51.48 -8.52C45.09 -8.52 38.7 -3.11 22.51 -1.81Z"/><path transform="rotate(-22.5)" d="M0 0L14.99 1.21C24.93 2.01 28.85 5.23 32.77 5.23A5.23 5.23 0 1 0 32.77 -5.23C28.85 -5.23 24.93 -2.01 14.99 -1.21Z"/><path transform="rotate(0)" d="M0 0L29.18 2.35C51.99 4.18 60.99 12 70 12A12 12 0 1 0 70 -12C60.99 -12 51.99 -4.18 29.18 -2.35Z"/><path transform="rotate(22.5)" d="M0 0L14.99 1.21C24.93 2.01 28.85 5.23 32.77 5.23A5.23 5.23 0 1 0 32.77 -5.23C28.85 -5.23 24.93 -2.01 14.99 -1.21Z"/><path transform="rotate(45)" d="M0 0L22.51 1.81C38.7 3.11 45.09 8.52 51.48 8.52A8.52 8.52 0 1 0 51.48 -8.52C45.09 -8.52 38.7 -3.11 22.51 -1.81Z"/><path transform="rotate(67.5)" d="M0 0L14.99 1.21C24.93 2.01 28.85 5.23 32.77 5.23A5.23 5.23 0 1 0 32.77 -5.23C28.85 -5.23 24.93 -2.01 14.99 -1.21Z"/><path transform="rotate(90)" d="M0 0L34 2.74C62.5 5.03 73.75 15 85 15A15 15 0 1 0 85 -15C73.75 -15 62.5 -5.03 34 -2.74Z"/><path transform="rotate(112.5)" d="M0 0L14.99 1.21C24.93 2.01 28.85 5.23 32.77 5.23A5.23 5.23 0 1 0 32.77 -5.23C28.85 -5.23 24.93 -2.01 14.99 -1.21Z"/><path transform="rotate(135)" d="M0 0L22.51 1.81C38.7 3.11 45.09 8.52 51.48 8.52A8.52 8.52 0 1 0 51.48 -8.52C45.09 -8.52 38.7 -3.11 22.51 -1.81Z"/><path transform="rotate(157.5)" d="M0 0L14.99 1.21C24.93 2.01 28.85 5.23 32.77 5.23A5.23 5.23 0 1 0 32.77 -5.23C28.85 -5.23 24.93 -2.01 14.99 -1.21Z"/><path transform="rotate(180)" d="M0 0L29.18 2.35C51.99 4.18 60.99 12 70 12A12 12 0 1 0 70 -12C60.99 -12 51.99 -4.18 29.18 -2.35Z"/><path transform="rotate(202.5)" d="M0 0L14.99 1.21C24.93 2.01 28.85 5.23 32.77 5.23A5.23 5.23 0 1 0 32.77 -5.23C28.85 -5.23 24.93 -2.01 14.99 -1.21Z"/><path transform="rotate(225)" d="M0 0L22.51 1.81C38.7 3.11 45.09 8.52 51.48 8.52A8.52 8.52 0 1 0 51.48 -8.52C45.09 -8.52 38.7 -3.11 22.51 -1.81Z"/><path transform="rotate(247.5)" d="M0 0L14.99 1.21C24.93 2.01 28.85 5.23 32.77 5.23A5.23 5.23 0 1 0 32.77 -5.23C28.85 -5.23 24.93 -2.01 14.99 -1.21Z"/><!-- mark-small:end --></g>
     <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -31,7 +29,7 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="reach, home">
-    <svg class="mark" data-mark viewBox="0 0 10 10" aria-hidden="true"><use href="#mark"/></svg>
+    <svg class="mark" data-mark="small" viewBox="-85 -103 170 206" aria-hidden="true"><use href="#mark-small"/></svg>
     <span class="wordmark">reach</span>
   </a>
   <nav class="nav__links" aria-label="Sections">
@@ -118,11 +116,11 @@
 
     <div class="story__beat story__beat--flip">
       <div class="tile tile--files" data-reveal aria-hidden="true">
-        <span style="--r:-7deg;--x:-18%;--y:-30%">results-e030.json</span>
-        <span style="--r:5deg;--x:14%;--y:-14%">run-record.md</span>
-        <span style="--r:-3deg;--x:-10%;--y:4%">notes-final-v2.md</span>
-        <span style="--r:8deg;--x:16%;--y:22%">verify-output.txt</span>
-        <span style="--r:-5deg;--x:-14%;--y:38%">audit-04.log</span>
+        <span style="--r:-7deg;--x:-12%;--y:-32%">results-e030.json</span>
+        <span style="--r:5deg;--x:10%;--y:-16%">run-record.md</span>
+        <span style="--r:-3deg;--x:-8%;--y:0%">notes-final-v2.md</span>
+        <span style="--r:8deg;--x:11%;--y:16%">verify-output.txt</span>
+        <span style="--r:-5deg;--x:-9%;--y:32%">audit-04.log</span>
       </div>
       <p class="story__line" data-words>It left behind thousands of files, logs and half-finished ideas.</p>
     </div>
@@ -211,8 +209,8 @@
       <article class="card" data-reveal style="--d:1">
         <p class="card__text"><strong>Review in minutes.</strong> Accept, question or reject each addition. Nothing becomes knowledge until you say so.</p>
         <div class="mock mock--queue" aria-hidden="true">
-          <div class="qcard" style="--i:2"><span class="tag tag--open">open question</span><b>Does it hold beyond depth 8?</b></div>
-          <div class="qcard" style="--i:1"><span class="tag tag--proven">result</span><b>exp-031 passes out of sample</b></div>
+          <div class="qcard" style="--i:2"><span class="tag tag--open">open question</span><b>Does it survive past depth 8?</b></div>
+          <div class="qcard" style="--i:1"><span class="tag tag--proven">result</span><b>Bound holds out of sample</b></div>
           <div class="qcard" style="--i:0"><span class="tag tag--hypothesis">hypothesis</span><b>Region adjacency predicts pruning order</b><em><svg class="icon"><use href="#i-check"/></svg></em></div>
         </div>
       </article>
@@ -241,7 +239,7 @@
       <i class="tabs__pill" aria-hidden="true"></i>
     </div>
 
-    <div class="app" id="app-mock" data-view="map" data-reveal aria-label="Illustrative preview of the reach app">
+    <div class="app" id="app-mock" data-view="map" data-reveal role="group" aria-label="Illustrative preview of the reach app">
       <div class="app__bar">
         <span class="app__lights"><i></i><i></i><i></i></span>
         <span class="app__name">nn-representations</span>
@@ -263,7 +261,7 @@
 
         <div class="app__main">
           <div class="view view--map">
-            <svg class="graph graph--light" id="app-graph" viewBox="-300 -235 600 470" aria-hidden="true"></svg>
+            <svg class="graph graph--light" id="app-graph" viewBox="-262 -246 524 492" aria-hidden="true"></svg>
             <ul class="legend legend--float">
               <li><i class="dot dot--field"></i>existing</li>
               <li><i class="dot dot--proven"></i>proven</li>
@@ -287,10 +285,10 @@
             <p class="view__head"><b><span data-review-count>7</span> additions</b> since your last visit</p>
             <ul class="review" id="review">
               <li><span class="tag tag--hypothesis">hypothesis</span><div><b>Region adjacency predicts pruning order</b><small>from exp-031, exp-034 · day 9</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
-              <li><span class="tag tag--proven">result</span><div><b>Wall-carrier bound holds out of sample</b><small>5 of 5 seeds · day 8</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
-              <li><span class="tag tag--dead">dead end</span><div><b>Sheaf census does not separate widths</b><small>exp-029 · day 7</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><span class="tag tag--proven">result</span><div><b>The region-count bound holds out of sample</b><small>5 of 5 seeds · day 8</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><span class="tag tag--dead">dead end</span><div><b>Tree depth does not bound region count</b><small>exp-029 · day 7</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
               <li><span class="tag tag--open">open question</span><div><b>Does the bound survive beyond depth 8?</b><small>raised by audit-04 · day 9</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
-              <li><span class="tag tag--hypothesis">hypothesis</span><div><b>Gluing invariants compress to rank 3</b><small>from exp-040 · day 9</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><span class="tag tag--hypothesis">hypothesis</span><div><b>Low-rank gluing compresses the last layer</b><small>from exp-040 · day 9</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
             </ul>
           </div>
 
@@ -366,7 +364,7 @@
       <div class="tree" id="tree" data-reveal style="--d:1" aria-hidden="true">
         <p style="--i:0"><span>nn-representations/</span></p>
         <p style="--i:1"><span>  GOAL.md</span><em>charter</em></p>
-        <p style="--i:2"><span>  reach/</span><em>root question</em></p>
+        <p style="--i:2"><span>  _reach/</span><em>root question</em></p>
         <p style="--i:3"><span>    piecewise-linear/</span><em><i class="dot dot--field"></i>field</em></p>
         <p style="--i:4"><span>      region-counting/</span><em><i class="dot dot--proven"></i>proven</em></p>
         <p style="--i:5"><span>        _experiments/exp-031/</span><em><i class="dot dot--field"></i>experiment</em></p>
@@ -379,7 +377,7 @@
 
   <section class="get" id="get">
     <div class="get__card">
-      <svg class="get__mark" id="bloom" data-mark viewBox="0 0 10 10" aria-hidden="true"></svg>
+      <svg class="get__mark" id="bloom" data-mark="full" viewBox="-85 -103 170 206" aria-hidden="true"></svg>
       <div class="get__copy">
         <h2 class="get__title" data-reveal>Stop re-searching.</h2>
         <p class="get__sub" data-reveal style="--d:1">Reach for the results in front of you.</p>
@@ -403,7 +401,7 @@
 
 <footer class="footer">
   <div class="footer__brand">
-    <svg class="mark" data-mark viewBox="0 0 10 10" aria-hidden="true"><use href="#mark"/></svg>
+    <svg class="mark" data-mark="full" viewBox="-85 -103 170 206" aria-hidden="true"><use href="#mark"/></svg>
     <span class="wordmark">reach</span>
   </div>
   <nav class="footer__cols" aria-label="Footer">
