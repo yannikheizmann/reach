@@ -1,6 +1,6 @@
 ---
 id: algebraic-topology
-type: direction
+status: probing
 ---
 # Algebraic Topology — Sheaf Theory
 
@@ -10,14 +10,14 @@ computable gluing invariants of the function.
 
 In the programme: the sheaf of the net's own local affine forms over
 its arrangement cells (the terminal sheaf), its H⁰/H¹ census
-(vacuous at the tested scope — a registered negative), the measured
-perturbation-locality cost law, and the registered coarse-gluing-
-invariant probe.
+(vacuous at the tested scope — a registered negative), the
+arrangement-confinement and locality laws, and the registered
+coarse-gluing-invariant separation probe.
 
-Structure: three subfields (evaluate-by-gluing — closed negative;
-terminal-sheaf-cohomology — closed at scope, F-29.x registered;
-coarse-gluing-invariants — the surviving refined thread + the
-registered-unfired separation probe).
+Structure: three subfields — evaluate-by-gluing (closed),
+terminal-sheaf-cohomology (closed at scope, F-29.x registered),
+coarse-gluing-invariants (confirmed laws + the registered-unfired
+separation probe).
 
 Reading: [Kapranov–Schechtman, 2014](./_literature/kapranov-schechtman-2014.md) ·
 [Hansen–Ghrist, 2018](./_literature/hansen-ghrist-2018.md)

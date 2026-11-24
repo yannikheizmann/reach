@@ -181,3 +181,37 @@ references must survive renames and reorganization.
 - Deferred idea (noted, not specified): automatically sorting a
   topic's literature into a tree-like structure — identifying broad
   papers vs papers that belong to subfields.
+
+## D11 — Machine metadata discipline (2026-11-24)
+
+- **`status` is an enum, not free text**: `scouting · probing ·
+  registered · in-flight · landed · closed · parked · superseded ·
+  user-gated · dormant`. One per node; every nuance (what fired,
+  which bar, the outcome) lives in the description prose. Unknown
+  statuses warn at crawl. (The webapp's status coloring maps this
+  set.)
+- **`type` is dropped at research-node level.** A research field's
+  identity is its registered KIND (`direction`), assigned by
+  convention — writing `type: direction` duplicated that. `type`
+  stays reserved for the WORK level (hypothesis / test /
+  experiment / finding), where a node's semantic class is not
+  derivable from its folder.
+- Front matter keys at research-node level: `id`, `title`,
+  `status`, `summary` (+ `hide`). `node.json` remains supported.
+
+## D12 — `_experiments/`: the agent's progress layer (2026-11-24)
+
+- New reserved folder beside `_literature/`: **`_experiments/`** —
+  where the agent's own work lives (the point where research stops
+  being summarized literature and becomes the agent's own
+  progress).
+- **One subfolder = one experiment node** (kind `experiment`):
+  `.meta` front matter (id/title/status/summary) + description
+  text; preregistrations, code, run outputs and results ride along
+  as the node's files.
+- The reserved folder itself is a collection node (kind
+  `experiment`); its children are never walked as directions.
+- Applied to the algebraic-topology subfields: exp-029
+  (terminal-sheaf census, landed), exp-030 (wall-carrier
+  out-of-sample, landed), exp-040 (confinement closed form,
+  landed), fe-p3-gluing-separation (registered, unfired).

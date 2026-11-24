@@ -1,0 +1,22 @@
+---
+id: exp-030-wall-carrier-outofsample
+title: exp-030 — Wall-carrier classification, out-of-sample (FE-P2)
+status: landed
+summary: U-walls are u₁-line events (680/680), A-walls L_A corner events (48/48) — the carrier classes behind the tropical type-key correspondence.
+---
+Probe FE-P2 on a fresh out-of-sample universe (16 (w, ν) combos
+outside the frozen grid; box [−2,2]²; exact Fractions).
+
+**Carrier classification:** U-walls = u₁-line events (680/680);
+A-walls = L_A corner events (48/48, with specificity). Together
+with the arrangement-confinement law (exp-040), this is the tested
+geometric foundation for the tropical family's
+walls ⟺ pruned-type-jumps law.
+
+**Out-of-sample confinement:** preregistered 728/728 clean
+(F-30.4, registered via λ67 ACCEPT 2026-11-20), after the in-sample
+post-hoc 6147/6147 (exp-029).
+
+Files: the frozen preregistration, the run record, exact machine
+values (results-e030.json). Originals: research repo
+`experiments/exp-030-wall-carrier-outofsample/`.

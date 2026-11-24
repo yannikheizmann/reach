@@ -1,7 +1,6 @@
 ---
 id: evaluate-by-gluing
-type: direction
-status: closed (honest negative, pre-committed kill criteria met)
+status: closed
 ---
 # Evaluate-by-gluing
 
@@ -9,23 +8,16 @@ Using the sheaf of local forms as a compute primitive: sections =
 consistent local evaluations, glued together to evaluate the
 function.
 
-## Why it closed (scout GO/NO-GO, 2026-11-19 — verbatim conditions)
+**Closed — an honest negative, by the scout's pre-committed
+criteria** (GO/NO-GO 2026-11-19): for one input, gluing is strictly
+worse than the exact region form (point-location + affine lookup)
+and batching is already covered by the exact region tables; the
+vocabulary-risk kill criteria were met — the categorical layer
+formalizes the walls machinery's existing piece-gluing data without
+adding theorems or cheaper compute. The sheaf's only honest compute
+angle was the incremental/perturbation one, and that locality law
+survives in the sibling subfield.
 
-- For ONE input, gluing is strictly worse than the exact region
-  form (point-location + affine lookup); batching is already
-  covered by the exact region tables. The sheaf's only honest
-  compute angle was the incremental/perturbation one — and its
-  locality law survives (see the sibling subfield), not an
-  evaluation gain.
-- The vocabulary risk was pre-committed as kill criteria at the
-  scout's GO/NO-GO and the criteria were met: the categorical
-  layer formalizes the walls machinery's existing piece-gluing
-  data without adding theorems or cheaper compute.
-
-Status: closed — formalized existing data, no new compute content.
-The probe record that formalized it (and closed the sibling
-direction) is exp-029 under terminal-sheaf-cohomology.
-
-Provenance: scout §6 GO/NO-GO
-(`../scout-report-2026-11-19.md`), research repo
-`projects/research/knowledge/frontiers/FE/scout-FE-report-2026-11-19.md`.
+Provenance: scout §6 (`../scout-report-2026-11-19.md`); the probe
+record that formalized the layer is exp-029 under
+terminal-sheaf-cohomology.

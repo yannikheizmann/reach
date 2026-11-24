@@ -147,6 +147,39 @@ class DirectionNode(Node):
     display = "Direction"
 
 
+@register
+class ExperimentNode(Node):
+    """The agent's own experiments for the folder containing the
+    reserved `_experiments` folder. Each SUBFOLDER inside becomes
+    one experiment node; its .meta front matter carries id/status/
+    summary, its description text is the node's content."""
+    kind = "experiment"
+    display = "Experiment"
+    folder_names = ("_experiments",)
+
+
+#: the well-defined status set (FORMAT.md); a node's status must be
+#: one of these — all nuance lives in the description prose
+STATUSES = {
+    "scouting",     # being scoped; no registered claims yet
+    "probing",      # probes in flight
+    "registered",   # preregistration frozen; awaiting a run
+    "in-flight",    # a run is executing right now
+    "landed",       # results landed and adjudicated
+    "closed",       # finished — negative or positive, content frozen
+    "parked",       # deliberately not pursued; findings preserved
+    "superseded",   # replaced by another node
+    "user-gated",   # waiting on the user's decision
+    "dormant",      # alive on mandate but no active work
+}
+
+
+def check_status(node_id, status):
+    if status and status not in STATUSES:
+        print("  warning: %s: status %r is not in the defined set "
+              "(FORMAT.md § statuses)" % (node_id, status))
+
+
 def kind_for_folder(name):
     for K in NODE_KINDS:
         if K.folder_names and K.owns_folder(name):
@@ -350,6 +383,7 @@ class Graph:
             if fm.get(k):
                 m[k] = fm[k]
         m["uid"] = fm.get("id") or None
+        check_status(rel, fm.get("status"))
         if str(fm.get("hide", "")).lower() == "true":
             m["hide"] = True
         gm = self.meta.get("nodes", {}).get(rel)
@@ -471,7 +505,8 @@ class Graph:
         except OSError:
             return
         dirs = [e for e in entries if os.path.isdir(
-            os.path.join(folder, e)) and e not in self.ignore]
+            os.path.join(folder, e)) and e not in self.ignore
+            and not e.startswith(".")]
         files = [e for e in entries if os.path.isfile(
             os.path.join(folder, e))]
         # scaffold rule: a folder with no real content (nothing but
@@ -525,8 +560,10 @@ class Graph:
                                    "origin": "tree"})
             # reserved folder: its records register automatically
             RK = record_kind_for_folder(name)
-            if RK is LiteratureNode:
+            if K is LiteratureNode:
                 self._register_literature(crel, cpath, depth + 1)
+            elif K is ExperimentNode:
+                self._register_experiments(crel, cpath, depth + 1)
             elif RK:
                 for rf in cfiles:
                     if not rf.endswith(RK.record_ext) or rf == ".meta":
@@ -547,7 +584,10 @@ class Graph:
                     self.edges.append({"from": crel, "to": relf,
                                        "type": "contains", "note": "",
                                        "origin": "tree"})
+            if K in (LiteratureNode, ExperimentNode):
+                continue        # children already registered internally
             self._walk(cpath, crel, depth + 1)
+
         # per-folder .edges (declared relations — deferred: @id
         # targets may point at nodes created later in the walk)
         ej = load_json(os.path.join(folder, ".edges"))
@@ -667,6 +707,50 @@ class Graph:
                 "docText": rtext, "files": [], "isFile": True,
             }
             self.edges.append({"from": crel, "to": relf,
+                               "type": "contains", "note": "",
+                               "origin": "tree"})
+
+    def _register_experiments(self, crel, cpath, depth):
+        """Reserved `_experiments` folder: one SUBFOLDER = one
+        experiment node — the layer where the agent's own progress
+        lives (preregistrations, code, run outputs). The subfolder's
+        .meta front matter carries id/title/status/summary; its
+        description text is the node's content; every other file
+        stays listed on the node."""
+        for sf in sorted(os.listdir(cpath)):
+            p = os.path.join(cpath, sf)
+            if not os.path.isdir(p) or sf in self.ignore \
+                    or sf.startswith("."):
+                continue
+            nid = "%s/%s" % (crel, sf)
+            if os.path.isfile(os.path.join(p, ".meta")):
+                fm, content = parse_front_matter(
+                    read_text(os.path.join(p, ".meta")))
+            else:
+                fm, content = {}, ""
+            files = [fn for fn in sorted(os.listdir(p))
+                     if fn != ".meta"
+                     and os.path.isfile(os.path.join(p, fn))]
+            status = fm.get("status")
+            check_status(nid, status)
+            self.nodes[nid] = {
+                "id": nid, "parent": crel, "depth": depth,
+                "path": nid, "kind": ExperimentNode.kind,
+                "uid": fm.get("id"), "type": fm.get("type"),
+                "title": fm.get("title") or first_heading(content)
+                or display_title_from_slug(sf),
+                "status": status, "summary": fm.get("summary"),
+                "doc": ".meta" if content else None,
+                "docText": content, "files": files, "isFile": False,
+            }
+            if fm.get("id"):
+                if fm["id"] in self._uid:
+                    print("  warning: duplicate node id %r (%s) — the "
+                          "first occurrence wins"
+                          % (fm["id"], self._uid[fm["id"]]))
+                else:
+                    self._uid[fm["id"]] = nid
+            self.edges.append({"from": crel, "to": nid,
                                "type": "contains", "note": "",
                                "origin": "tree"})
 

@@ -1,7 +1,6 @@
 ---
 id: terminal-sheaf-cohomology
-type: direction
-status: closed at scope (registered negative) + one surviving cost law
+status: closed
 ---
 # Terminal-sheaf cohomology
 
@@ -11,32 +10,18 @@ masking/sign projections; H⁰ = the globally consistent selections
 (the CPWL functions gluable from the net's own data), H¹ = genuine
 gluing obstructions carried by the net itself.
 
-## What landed (probe FE-P1 = exp-029, 2026-11-19; registered via λ66 second-hand ACCEPT 2026-11-20)
+**Closed at scope — a registered negative** (F-29.x, λ66 ACCEPT
+2026-11-20): the probe's falsifier fired exactly — sheaf cohomology
+detects nothing about walls or species in the tested class (H¹ ≡ 0
+everywhere, including wall members and anti-signed carriers;
+scope-honest: beyond the 2-hidden-unit universe untested). The
+categorical layer formalizes the walls machinery's piece-gluing
+data without adding content.
 
-Machine-exact over the frozen 2-hidden-unit universe (408-member
-ν-family + 6 designed nets), all gates passed:
+What survives: the **perturbation-locality cost law** — its
+out-of-sample confirmation and closed form continue in the sibling
+subfield (see .edges → follows).
 
-- **Cohomology is VACUOUS in this class — a registrable negative
-  (the H¹-dichotomy restatement, F-29.x).** Γ(T_Θ) = 1 on 414/414
-  (gluing is exactly the global scaling λ·f — no independent
-  gluings); H¹ = 0 on 414/414 *including* all 56 wall members and
-  the anti-signed species carriers D4, D5; H² = 0 everywhere. The
-  prereg's verbatim adjudication criterion fired: sheaf cohomology
-  detects NOTHING about walls or species — direction (b) closes at
-  this scope. Scope-honest: acyclicity beyond the 2-hidden-unit
-  universe is untested.
-- Controls behaved: Γ(T_Aff) ∈ {5, 6}, H¹(T_Aff) = 3 on 411
-  members (the naive value retracted at smoke time, hand-verified).
-- **The probe's other half survives as a cost law:** off-wall
-  certified-ε perturbations changed ZERO combinatorial data
-  (352/352); from-wall perturbations always change combinatorics
-  (56/56). The thread's continuation (out-of-sample confirmation
-  and the closed-form confinement law) lives in the
-  coarse-gluing-invariants subfield.
-
-Provenance: prereg + full run record + exact machine values in this
-folder (fe-p1-preregistration-2026-11-19.md,
-exp-029-terminal-sheaf-census-run-record.md, results-e029.json);
-full history in the research repo under
-`projects/research/knowledge/FRONTIERS.md §F-E` and
+Experiment: exp-029-terminal-sheaf-census (in `_experiments/`).
+Provenance: research repo `knowledge/FRONTIERS.md §F-E`,
 `experiments/exp-029-terminal-sheaf-census/`.

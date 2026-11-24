@@ -1,58 +1,29 @@
 ---
 id: coarse-gluing-invariants
-type: direction
-status: refined locality/wall thread confirmed + registered; gluing-separation probe registered-unfired
+status: registered
 ---
 # Coarse gluing invariants
 
 Direction (c), the surviving thread of the family: cheap
 local-to-global function descriptors — coarse rungs of glued local
 wall data — tested as separators for networks that share the same
-wall layout but compute different functions, and as the
-computable-invariant complement to the closed cohomology leg.
+wall layout but compute different functions.
 
-## What landed (2026-11-19 → 2026-11-20)
+**Confirmed and registered** (2026-11-20): the wall-carrier
+classification (U-walls = u₁-line events 680/680; A-walls = L_A
+corner events 48/48) and the arrangement-confinement law (δ-move
+changes confined to the moved arrangement, out-of-sample 728/728,
+closed form 0 falsifiers / 2,405 symmetric entries) — the tested
+geometric foundation for the tropical family's walls ⟺
+pruned-type-jumps law (see .edges → informs). Novelty audited
+scoped-novel.
 
-- **Wall-carrier classification** (FE-P2 = exp-030, fresh
-  out-of-sample universe of 16 (w, ν) combos): U-walls are u₁-line
-  events (680/680), A-walls are L_A corner events (48/48, with
-  specificity) — the tested carrier classes behind the tropical
-  type-key correspondence.
-- **Arrangement-confinement law** (FE-P2 confirm →
-  exp-040-closed-form): δ-move combinatorial changes are confined
-  to the MOVED ARRANGEMENT (all δ-coupled kink lines), never the
-  moved hyperplane alone. Census: 6147/6147 (exp-029 post-hoc,
-  in-sample) → preregistered out-of-sample 728/728 (F-30.4) →
-  registered closed form on a fresh out-of-cohort universe:
-  **0 falsifiers / 2,405 symmetric entries** (incl. 893 B-only;
-  2,405/2,405 under the smaller deep-path sets; 316 closed⊇deep
-  supersets; separation base rates 0.89/0.86 — stronger than the
-  in-cohort 0.98/0.97). Registered via λ66/λ67 ACCEPT 2026-11-20.
-  This is the tested geometric foundation for the tropical family's
-  walls ⟺ pruned-type-jumps law (see .edges → informs).
-  Novelty audited 2026-11-20: scoped-novel (nearest: Hanin–Rolnick
-  2019, qualitative, no per-move locality law).
-- Naming honesty: the 2026-11-20 confinement confirmer carried the
-  "FE-P3" label at the time (exp-040); the *gluing-separation*
-  probe registered on 2026-11-23 ALSO carries the FE-P3 label —
-  different runs, same label reused across the ledger.
+**Registered, unfired** (2026-11-23): the gluing-separation probe
+(fe-p3) — scan-cleared SCOPED-NOVEL, skeleton frozen, executor
+committed, smoke 15/15; fires after P-V41 and adjudicates W-FE3/
+K-FE3/X-FE3.
 
-## The registered probe (FE-P3 gluing-separation, 2026-11-23)
-
-"Does gluing local wall data into a small automatically-function-
-invariant object separate networks that share the same wall layout
-but compute different functions — and does the sheaf-cohomology
-layer stay vacuous outside the designed family?" Scan-cleared
-SCOPED-NOVEL (12 nearest works; the two load-bearing
-characterizations re-verified first-hand); H006 verdict binding
-(the full jump datum = Kahlert–Chua's canonical representation,
-zero novelty at that rung — the probe targets the COARSE rungs);
-skeleton frozen before any run; executor committed; smoke 15/15
-including a real λ78 witness pair; **fires after P-V41**.
-
-Provenance: artifacts of all three threads in this folder; full
-history in the research repo under
-`projects/research/knowledge/FRONTIERS.md §F-E`,
-`experiments/exp-030-…/ and exp-040-…/`,
-`audits/fe-p3-gluing-separation/`,
-`audits/scan-fe-direction-c-2026-11-23/`.
+Experiments: exp-030, exp-040, fe-p3-gluing-separation (in
+`_experiments/`). Provenance: research repo `knowledge/FRONTIERS.md
+§F-E`, `experiments/exp-030-…, exp-040-…`,
+`audits/fe-p3-gluing-separation/`.

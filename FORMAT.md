@@ -108,6 +108,14 @@ research direction. Each reserved name has one registered meaning:
   between works that are both present — keys resolve project-wide,
   so papers can cite across topics. Adding a paper to the graph
   = adding an entry.
+- **`_experiments/`** — the agent's OWN progress for its containing
+  node: the layer where new work happens. **One subfolder = one
+  experiment node** (kind `experiment`): the subfolder's `.meta`
+  front matter carries `id`/`title`/`status`/`summary`, its
+  description text is the node's content, and every other file
+  (preregistrations, code, run outputs, results) stays listed on
+  the node. Relations of the containing node go in the node's own
+  `.edges`, not here.
 
 ## Edges
 
@@ -155,11 +163,24 @@ research direction. Each reserved name has one registered meaning:
 `proven` · `idea` · `open-question` · `limitation` · `note` ·
 `record` · `tool` · `finding`
 
-### Suggested statuses (free text; the webapp colorizes known stems)
+### Statuses (a defined set — not free text)
 
-`registered` (not yet run) · `in-flight` · `landed clean` ·
-`landed: W/K fires` · `landed: X fires (diagnosed …)` · `parked` ·
-`superseded` · `user-gated`
+A node's `status` is one of these; all nuance (what fired, which
+bar, the outcome details) lives in the description prose. Unknown
+statuses warn at crawl time.
+
+| status | meaning |
+|---|---|
+| `scouting` | being scoped; no registered claims yet |
+| `probing` | probes in flight |
+| `registered` | preregistration frozen; awaiting a run |
+| `in-flight` | a run is executing right now |
+| `landed` | results landed and adjudicated |
+| `closed` | finished — negative or positive; content frozen |
+| `parked` | deliberately not pursued; findings preserved |
+| `superseded` | replaced by another node |
+| `user-gated` | waiting on the user's decision |
+| `dormant` | alive on mandate but no active work |
 
 ## GRAPH.json (project root)
 

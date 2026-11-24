@@ -1,0 +1,32 @@
+---
+id: exp-029-terminal-sheaf-census
+title: exp-029 — Terminal-sheaf census + perturbation locality (FE-P1)
+status: landed
+summary: Cohomology vacuous in the class (H¹ ≡ 0 on 414/414) — the registered negative; off-wall locality 352/352, from-wall 56/56.
+---
+Probe FE-P1, landed 2026-11-19; registered via λ66 second-hand
+ACCEPT 2026-11-20. Exact Fractions over the frozen 2-hidden-unit
+universe (408-member ν-family + 6 designed nets, box [−2,2]²).
+
+**Gates:** G-FE-1 PASS 414/414 (after the prim_line facet fix),
+G-FE-2 PASS (zero disagreements vs frozen exp-018), G-FE-3 PASS
+(Γ(T_Θ) = 1 matching the hand-pin).
+
+**Cohomology content — falsifier FIRED, direction (b) closes at
+this scope:** Γ(T_Θ) = 1 on 414/414 (gluing is exactly the global
+scaling λ·f); H¹ = 0 on 414/414 including all 56 wall members and
+the anti-signed carriers D4/D5; H² = 0 everywhere; the prereg's
+verbatim adjudication criterion fired — sheaf cohomology detects
+nothing about walls or species. Controls: Γ(T_Aff) ∈ {5, 6},
+H¹(T_Aff) = 3 on 411 members (naive value retracted at smoke time).
+
+**Perturbation locality:** off-wall certified ε: zero combinatorial
+changes on 352/352; from-wall ε = 1/12: all 56 change — the walls
+are genuine. The locality thread continues under
+coarse-gluing-invariants (out-of-sample confirmation, closed-form
+law).
+
+Files: the frozen preregistration, the full run record (three runs
+preserved incl. the two halted ones), exact machine values
+(results-e029.json). Originals: research repo
+`experiments/exp-029-terminal-sheaf-census/`.

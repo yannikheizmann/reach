@@ -32,4 +32,6 @@ export const kinds = new KindRegistry()
   .register({ name: "direction", label: "Direction", color: "#2563eb",
               description: "A research direction / subproblem." })
   .register({ name: "literature", label: "Literature", color: "#9333ea",
-              description: "Background literature: one node per work." });
+              description: "Background literature: one node per work." })
+  .register({ name: "experiment", label: "Experiment", color: "#d97706",
+              description: "The agent's own experiment: prereg, code, outputs." });
