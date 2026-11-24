@@ -17,7 +17,7 @@ export const Renderer = {
           "shape": "round-rectangle",
           "width": "label", "height": "label",
           "padding": "12px",
-          "background-color": "#000000",
+          "background-color": "data(color)",
           "border-width": 0,
           "label": "data(label)",
           "color": "#ffffff",
@@ -104,12 +104,16 @@ export const Renderer = {
   },
 
   _buildAll(m) {
+    const kindsReg = this.ctx.app.kinds;
     const t = this.ctx.app.registry.resolve("Theme").tokens();
     const els = { nodes: [], edges: [] };
     for (const n of m.nodes()) {
+      // color by registered kind: only the root stays black
+      const color = (kindsReg.get(n.kind) || {}).color || "#000000";
       els.nodes.push({
         data: {
           id: n.id, label: n.title, title: n.title,
+          color,
         } });
     }
     for (const e of m.edges()) {

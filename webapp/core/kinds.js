@@ -27,9 +27,9 @@ export class KindRegistry {
 }
 
 export const kinds = new KindRegistry()
-  .register({ name: "root", label: "Root",
+  .register({ name: "root", label: "Root", color: "#111111",
               description: "The research question everything traces back to." })
-  .register({ name: "direction", label: "Direction",
+  .register({ name: "direction", label: "Direction", color: "#2563eb",
               description: "A research direction / subproblem." })
-  .register({ name: "literature", label: "Literature",
+  .register({ name: "literature", label: "Literature", color: "#9333ea",
               description: "Background literature: one node per work." });

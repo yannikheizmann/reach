@@ -15,6 +15,8 @@
  * }
  */
 
+import { kinds } from "../core/kinds.js";
+
 export class EventBus {
   constructor() { this._subs = new Map(); }
   on(type, fn) {
@@ -33,6 +35,7 @@ export class App {
   /** @param registry kernel/registry.js Registry, fully populated */
   constructor(registry) {
     this.registry = registry;
+    this.kinds = kinds;          // node-kind presentation registry
     this.bus = new EventBus();
     this.state = {
       ready: false, model: null, selection: null,
