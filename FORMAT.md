@@ -147,9 +147,12 @@ research direction. Each reserved name has one registered meaning:
   family overlaps live.
 - Edge endpoints must exist (folder or declared file-node); the
   crawler reports dangling edges instead of guessing.
-- **`cites`** — automatic: a relative link in a node's `.meta`
-  that points at another node becomes a typed `cites` edge (the
-  description participates in the graph).
+- **`cites`** — automatic: the bib `references` fields of
+  `_literature` entries (work → work, keys resolving project-wide).
+  Prose never makes edges — a referenced related work must be
+  materialized in `_literature/` (containment binds it to its
+  node); declared relations beyond that go through `.edges`
+  (works are addressable by their `@bibkey` uid).
 
 ### Suggested edge vocabulary
 

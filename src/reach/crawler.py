@@ -489,11 +489,13 @@ class Graph:
                                    "bib references", "index")
 
         # declared .edges relations (deferred: @id targets may
-        # reference nodes declared anywhere in the tree, or later)
+        # reference nodes declared anywhere in the tree, or later;
+        # literature works are addressable by their bib key)
         for rel, e in self._pending_edges:
             to = e["to"]
             if isinstance(to, str) and to.startswith("@"):
-                to = self._uid.get(to[1:])
+                to = self._uid.get(to[1:]) \
+                    or self._lit_index.get(to[1:])
                 if not to:
                     print("  note: dormant relation from %s — target id "
                           "'@%s' not declared yet" % (rel, e["to"][1:]))
@@ -501,35 +503,6 @@ class Graph:
             self._add_edge(rel, to, e.get("type", "link"),
                            e.get("note", ""), "index")
 
-        # links in a node's .meta / .summary that point at other
-        # nodes become typed `cites` edges (literature and
-        # cross-references)
-        link_rx = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
-        for rel, n in list(self.nodes.items()):
-            if n["isFile"]:
-                continue
-            folder = rel if rel != "." else ""
-            for doc_name in (".meta", ".summary"):
-                p = os.path.join(self.base, rel, doc_name)
-                if not os.path.isfile(p):
-                    continue
-                text = read_text(p)
-                for href in link_rx.findall(text):
-                    if href.startswith(("http://", "https://", "#",
-                                        "mailto:")):
-                        continue
-                    target = os.path.normpath(
-                        os.path.join(folder, href)).replace(os.sep, "/")
-                    if target in self.nodes:
-                        self._add_edge(rel, target, "cites",
-                                       "linked from its %s" % doc_name,
-                                       "index")
-                    elif target.endswith(".md") \
-                            and target[:-3] in self.nodes:
-                        # literature notes resolve to their bib node
-                        self._add_edge(rel, target[:-3], "cites",
-                                       "linked from its %s" % doc_name,
-                                       "index")
 
         # GRAPH.json edges
         for e in self.meta.get("edges", []):
@@ -716,6 +689,7 @@ class Graph:
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": LiteratureNode.kind,
                 "type": LiteratureNode.kind,
+                "uid": e["key"],
                 "title": title,
                 "status": None, "summary": summary,
                 "doc": None, "docText": content, "files": files,

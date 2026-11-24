@@ -272,7 +272,7 @@ The convention that keeps the tree agent-writable and readable:
   every new reserved location removes another category of
   process-language from the prose.
 
-## D17 — A novel field's literature lives with it (2026-11-24)
+## D17 — A novel field's literature lives with it (2026-11-24; revised same day: references materialize, prose never makes edges)
 
 - Literature granularity follows depth (D15): a research node's
   own `_literature/` holds the works RELEVANT AT ITS LEVEL — at
@@ -280,18 +280,24 @@ The convention that keeps the tree agent-writable and readable:
   works that define the line's slot. A novel subfield's nearest
   works are part of what the field *is*: its novelty is claimed
   against them.
-- **`.summary` is where a research node's citations live** (its
-  synthesis of the neighborhood, domain prose with
-  `_literature/...` links); the crawler draws typed `cites` edges
-  from BOTH `.meta` and `.summary` links, so references in the
-  synthesis are part of the graph without the prose pointing at
-  structure.
-- Applied: coarse-gluing-invariants/_literature now holds the 12
+- **ALL citation references materialize in `_literature/`.** A
+  related work mentioned in a synthesis or description is not a
+  pointer — it is ADDED to the node's `references.bib` as an entry
+  (with its note). The bib key is the work's stable, project-unique
+  uid.
+- **Prose never makes edges.** Links in `.meta`/`.summary` are
+  reading conveniences only (they point the reader at the work's
+  node). The relations live in the structure:
+  - node ↔ its works = **containment** (the `_literature/` tree);
+  - work ↔ work = the bib **`references`** fields (drawn
+    project-wide as `cites` edges);
+  - any other relation = declared **`.edges`** (which may address
+    works by their `@bibkey` uid).
+- Applied: coarse-gluing-invariants/_literature holds the 12
   nearest works of its claim (from the novelty scan), each as one
-  node whose note carries the scan's exact delta — the mandatory
-  nearest (toric geometry), the Kahlert–Chua upper anchor, the
-  sheaf-theoretic neighborhood and traps, the parameter-side
-  hierarchy programs.
+  node whose note carries the scan's exact delta; the subfield's
+  `.summary` cites them as reading hyperlinks — every one of them
+  materialized in `_literature/`.
 
 ## D15 — Node documents (2026-11-24)
 
