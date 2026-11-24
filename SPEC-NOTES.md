@@ -379,7 +379,10 @@ The convention that keeps the tree agent-writable and readable:
   types. Claims carry **no type** field (declaring one warns).
 - **Open questions live at research-node level** (the parent that
   still has them) — never on a claim; a claim has no open
-  questions.
+  questions. Their representation is prose: a section in the
+  node's `.summary` (see D15) — no reserved folder, no separate
+  node kind; the summary is where a field's standing open
+  questions and its limitations are stated.
 - Applied: coarse-separation-ladder moved out of `_claims/` — it
   is now the leaf research node `coarse-separation` with its
   experiment inside; the two landed claims dropped their `type`.
@@ -448,8 +451,10 @@ The convention that keeps the tree agent-writable and readable:
 - **`.summary`** (optional, one file per node, markdown): the
   EXTENSIVE per-node synthesis — what the field provides,
   literature references (`./_literature/<key>.md`), ties to
-  sibling fields. The crawler attaches it as the node's
-  `summaryDoc`; the viewer shows it beside the node's content.
+  sibling fields — and, for research nodes, the node's standing
+  **open questions and limitations** as prose sections. The
+  crawler attaches it as the node's `summaryDoc`; the viewer shows
+  it beside the node's content.
 - **No upward propagation**: results stay where they were produced
   (the experiment node). A research node's documents never absorb
   lower levels' results — the viewer aggregates by traversal (and
