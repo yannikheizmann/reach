@@ -174,6 +174,12 @@ STATUSES = {
 }
 
 
+def check_origin(node_id, origin):
+    if origin and origin not in ("established", "novel"):
+        print("  warning: %s: origin %r is not 'established' or "
+              "'novel'" % (node_id, origin))
+
+
 def check_status(node_id, status):
     if status and status not in STATUSES:
         print("  warning: %s: status %r is not in the defined set "
@@ -382,7 +388,13 @@ class Graph:
         for k in ("title", "type", "status", "summary"):
             if fm.get(k):
                 m[k] = fm[k]
+        if fm.get("type") == "direction":
+            # research nodes carry their kind by convention; a
+            # redundant type is a legacy artefact — drop it
+            m["type"] = None
         m["uid"] = fm.get("id") or None
+        m["origin"] = fm.get("origin") or None
+        check_origin(rel, m["origin"])
         check_status(rel, fm.get("status"))
         if str(fm.get("hide", "")).lower() == "true":
             m["hide"] = True
@@ -537,7 +549,7 @@ class Graph:
             self.nodes[crel] = {
                 "id": crel, "parent": rel, "depth": depth,
                 "path": crel, "kind": K.kind, "uid": m.get("uid"),
-                "type": m["type"],
+                "origin": m.get("origin"), "type": m["type"],
                 "title": m["title"],
                 "status": m["status"], "summary": m["summary"],
                 "doc": m["doc"], "docText": doc_text,
@@ -736,7 +748,8 @@ class Graph:
             self.nodes[nid] = {
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": ExperimentNode.kind,
-                "uid": fm.get("id"), "type": fm.get("type"),
+                "uid": fm.get("id"), "origin": fm.get("origin"),
+                "type": fm.get("type"),
                 "title": fm.get("title") or first_heading(content)
                 or display_title_from_slug(sf),
                 "status": status, "summary": fm.get("summary"),

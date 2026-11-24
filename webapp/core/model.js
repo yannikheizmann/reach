@@ -20,6 +20,7 @@ const NODE_FIELDS = {
 const OPTIONAL_FIELDS = {
   parent: ["string", "null"], type: ["string", "null"],
   kind: ["string", "null"], uid: ["string", "null"],
+  origin: ["string", "null"],
   status: ["string", "null"], summary: ["string", "null"],
   docText: ["string", "null"], files: "array", isFile: "boolean",
   doc: ["string", "null"], path: "string",
@@ -125,8 +126,7 @@ export class GraphModel {
 
   /** all edges incident to id, excluding tree `contains` if
    *  opts.tree is false */
-  incident(id, { tree = true } = {}) {
-    const a = this._adj.get(id) || { out: [], in: [] };
+  incident(id, { tree = true } = {}) {    const a = this._adj.get(id) || { out: [], in: [] };
     return [...a.out, ...a.in].filter(
       e => tree || e.type !== "contains");
   }
@@ -184,5 +184,22 @@ export class GraphModel {
     return [...new Set(
       ids.map(i => this.get(i)).filter(Boolean)
         .map(n => n.type).filter(Boolean))].sort();
+  }
+
+  /** The FRONTIER — derived, never stored (today's frontier is
+   *  tomorrow's landed): agent-created lines of work (origin
+   *  novel) that are (a) research directions, (b) leaves — no
+   *  subfield children — and (c) currently pursued (live status).
+   *  Landed/closed novel nodes stay novelty nodes but leave the
+   *  frontier. */
+  frontierNodes() {
+    const LIVE = new Set(["scouting", "probing", "registered",
+                          "in-flight"]);
+    return this.nodes().filter(n =>
+      n.origin === "novel"
+      && (n.kind === "direction" || n.kind === "experiment")
+      && LIVE.has(n.status)
+      && !this.nodes().some(c => c.parent === n.id
+                             && c.kind === "direction"));
   }
 }

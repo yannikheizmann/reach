@@ -215,3 +215,34 @@ references must survive renames and reorganization.
   (terminal-sheaf census, landed), exp-030 (wall-carrier
   out-of-sample, landed), exp-040 (confinement closed form,
   landed), fe-p3-gluing-separation (registered, unfired).
+
+## D13 — Origin and the frontier (2026-11-24)
+
+- **`status` semantics, clarified**: status is the AGENT'S LIVE
+  WORKFLOW STATE on a node — that is what makes an ongoing
+  programme observable live. It is not the field's academic
+  standing. Established fields the agent passes through use the
+  same live states (scouting/probing/dormant) and only earn
+  claim-states (registered/landed/closed) for the agent's own work
+  within them, when that work concludes.
+- **Second axis — `origin`** (a defined two-element set like
+  status, declared in front matter):
+  - `established` — a pre-existing research field the agent works
+    within (e.g. the algebraic-topology family, sheaf theory);
+  - `novel` — a line of research the agent itself opened (with the
+    scan/novelty evidence to back it — e.g. the
+    coarse-gluing-invariants subfield: scan-cleared SCOPED-NOVEL;
+    the DISCIPLINE it lives in stays `established` at the family
+    level).
+- **Novelty is stored; the frontier is derived.** A fixed
+  FrontierNode class would churn (today's frontier is tomorrow's
+  landed). So:
+  - novelty = `origin: novel` — a property for the node's whole
+    life (the agent's opened territory, even after it lands or
+    closes);
+  - frontier = DERIVED: `origin novel ∧ direction/experiment ∧
+    leaf (no subfield children) ∧ status ∈ {scouting, probing,
+    registered, in-flight}` — `model.frontierNodes()` in the
+    webapp.
+- Redundant front-matter `type:` on research nodes is dropped by
+  the crawler (kind covers it).

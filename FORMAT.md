@@ -165,9 +165,9 @@ research direction. Each reserved name has one registered meaning:
 
 ### Statuses (a defined set — not free text)
 
-A node's `status` is one of these; all nuance (what fired, which
-bar, the outcome details) lives in the description prose. Unknown
-statuses warn at crawl time.
+`status` is the **agent's live workflow state on the node** — how
+an ongoing programme is observed. It is one of these; all nuance
+lives in the description prose. Unknown statuses warn at crawl.
 
 | status | meaning |
 |---|---|
@@ -181,6 +181,20 @@ statuses warn at crawl time.
 | `superseded` | replaced by another node |
 | `user-gated` | waiting on the user's decision |
 | `dormant` | alive on mandate but no active work |
+
+### Node origin (a defined two-element set)
+
+`origin` says where the research comes from:
+
+- **`established`** — a pre-existing research field the agent works
+  within (the family `algebraic-topology`, sheaf theory);
+- **`novel`** — a line of research the agent itself opened, backed
+  by its scan/novelty evidence (e.g. the subfield
+  `coarse-gluing-invariants`).
+
+Novelty is stored (it stays for the node's whole life). The
+**frontier** is derived, never stored: agent-created directions
+that are leaves and have a live status — `model.frontierNodes()`.
 
 ## GRAPH.json (project root)
 
