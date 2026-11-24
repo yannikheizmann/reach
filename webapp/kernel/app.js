@@ -86,9 +86,11 @@ export class App {
     this.detail.mount(this._els.detail, this.ctx);
     // 5. widgets (search, filters, legend, goal view, ...)
     for (const w of reg.widgets()) w.mount(this._els.sidebar, this.ctx);
-    // a pack with no widgets leaves a clean plane: hide the sidebar
-    if (!reg.widgets().length)
+    // a pack with no widgets leaves a clean plane: no sidebar column
+    if (!reg.widgets().length) {
       this._els.sidebar.style.display = "none";
+      this._els.main.classList.add("no-sidebar");
+    }
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
     if (layouter && this.renderer.supportsLayout &&
@@ -106,8 +108,9 @@ export class App {
     this.bus.on("canvas:background-click", () => this.select(null));
     this.state.ready = true;
     this._update("boot");
-    if (new URLSearchParams(location.search).get("selftest"))
-      this._selftest();
+    const params = new URLSearchParams(location.search);
+    if (params.get("selftest")) this._selftest();
+    if (params.get("debug")) this._debug();
     return this;
   }
 
@@ -124,7 +127,8 @@ export class App {
     checks.push(t("ready", this.state.ready));
     checks.push(t("model nodes > 0", m.nodes().length > 0,
       m.nodes().length));
-    checks.push(t("model edges > 0", m.edges().length > 0,
+    checks.push(t("model edges > 0 when >1 node",
+      m.nodes().length === 1 || m.edges().length > 0,
       m.edges().length));
     checks.push(t("header shows title",
       this._els.header.textContent.includes(
@@ -161,7 +165,8 @@ export class App {
         this.toggleCollapse(c); // restore fold for tidiness
       }
     }
-    const hits = m.search(m.nodes()[5].title.split(" ")[0], 3);
+    const probe = m.nodes()[Math.min(5, m.nodes().length - 1)];
+    const hits = m.search(probe.title.split(" ")[0], 3);
     checks.push(t("search works", hits.length > 0, hits.length));
     const pre = document.createElement("pre");
     pre.id = "selftest-result";
@@ -175,6 +180,31 @@ export class App {
     console.log("[selftest]", failed.length ?
       "FAILURES: " + failed.map(f => f.name).join("; ")
       : "all " + checks.length + " checks passed");
+  }
+
+  /** ?debug=1 — renderer geometry report (optional renderer API:
+   *  getGeometry()); for diagnosing layout/fit issues headlessly. */
+  _debug() {
+    const main = this._els.main;
+    const info = { layout: {
+      mainClass: main.className,
+      computedColumns: getComputedStyle(main).gridTemplateColumns,
+      sidebar: { display: getComputedStyle(this._els.sidebar).display,
+                 w: this._els.sidebar.clientWidth },
+      canvas: { w: this._els.canvas.clientWidth,
+                h: this._els.canvas.clientHeight,
+                col: getComputedStyle(this._els.canvas).gridColumn },
+      detail: { display: getComputedStyle(this._els.detail).display,
+                w: this._els.detail.clientWidth,
+                col: getComputedStyle(this._els.detail).gridColumn },
+    } };
+    const g = this.renderer && this.renderer.getGeometry &&
+      this.renderer.getGeometry();
+    if (g) Object.assign(info, g);
+    const pre = document.createElement("pre");
+    pre.id = "debug-result";
+    pre.textContent = JSON.stringify(info);
+    document.body.appendChild(pre);
   }
 
   _applyTheme(theme) {

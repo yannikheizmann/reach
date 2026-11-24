@@ -61,10 +61,15 @@ export const Renderer = {
 
   runLayout(name = "cose", opts = {}) {
     if (!this.cy) return;
-    this.cy.layout(Object.assign({
-      name, animate: true, animationDuration: 400, padding: 60,
+    const layout = this.cy.layout(Object.assign({
+      name, animate: false, padding: 60,
       idealEdgeLength: 90, nodeRepulsion: 8000,
-    }, opts)).run();
+    }, opts));
+    layout.run();
+    this.cy.resize();     // re-read container size (grid may have
+                          // changed after mount)
+    this.cy.maxZoom(1.2); // fit may zoom OUT freely, never absurdly in
+    this.cy.fit(80);   // never leave the graph off-viewport
   },
 
   update(state, { visible }) {
@@ -129,6 +134,22 @@ export const Renderer = {
   },
 
   applyPositions() { /* native layout used */ },
+
+  /** geometry report for the kernel's ?debug hook */
+  getGeometry() {
+    const cy = this.cy;
+    const box = this._els_canvas = this.el;
+    return {
+      zoom: cy.zoom(),
+      pan: cy.pan(),
+      extent: cy.extent(),
+      container: { w: box.clientWidth, h: box.clientHeight },
+      nodes: cy.nodes().map(n => ({
+        id: n.id(), pos: n.position(),
+        bb: n.renderedBoundingBox(),
+      })),
+    };
+  },
 
   destroy() { this.cy && this.cy.destroy(); },
 };

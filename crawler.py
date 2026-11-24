@@ -172,6 +172,17 @@ class Graph:
             os.path.join(folder, e)) and e not in self.ignore]
         files = [e for e in entries if os.path.isfile(
             os.path.join(folder, e))]
+        # scaffold rule: a folder with no real content (nothing but
+        # .gitkeep) is not a node yet — it becomes one when filled
+        def is_scaffold(name):
+            p = os.path.join(folder, name)
+            if not os.path.isdir(p) or name in self.ignore:
+                return False
+            kids = os.listdir(p)
+            return not any(k for k in kids
+                           if os.path.isdir(os.path.join(p, k))) \
+                and set(kids) <= {".gitkeep"}
+        dirs = [e for e in dirs if not is_scaffold(e)]
         for name in dirs:
             crel = "%s/%s" % (rel, name) if rel != "." else name
             cpath = os.path.join(folder, name)

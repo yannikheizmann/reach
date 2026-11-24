@@ -146,3 +146,5 @@ entry-relative paths; "." is the root node.
    content; every file stays reachable on its node.
 3. The crawler reports dangling edges instead of guessing.
 4. A project with only `research/ROOT.md` still renders (one node).
+5. An EMPTY folder (nothing but `.gitkeep` inside) is scaffold, not
+   a node — it appears in the graph when content fills it.

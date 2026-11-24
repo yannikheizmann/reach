@@ -33,9 +33,18 @@ body {
   display: grid;
   height: calc(100% - 48px);
   grid-template-columns: 300px 1fr 0px;
-  transition: grid-template-columns .25s ease;
+  grid-template-rows: 100%;
 }
+
+/* explicit tracks: hidden regions vacate their column, never
+   shift the canvas into the wrong track */
+#app-sidebar { grid-column: 1; }
+#app-canvas { grid-column: 2; }
+#app-detail { grid-column: 3; }
 #app-main.detail-open { grid-template-columns: 300px 1fr 420px; }
+
+#app-main.no-sidebar { grid-template-columns: 0px 1fr 0px; }
+#app-main.no-sidebar.detail-open { grid-template-columns: 0px 1fr 420px; }
 
 #app-sidebar {
   border-right: 1px solid var(--border);
