@@ -1,6 +1,8 @@
 [
+  {"to": "@tropical-and-spline-geometry", "type": "informs",
+   "note": "the arrangement-confinement law + wall-carrier classification (U-walls 680/680 admissible, A-walls 48/48 with specificity; out-of-sample confirmed, closed form 0 falsifiers / 2,405 entries) are the tested geometric foundation for the walls ⟺ pruned-type-jumps law"},
   {"to": "@group-and-invariant-theory", "type": "reuses",
-   "note": "consumes the 91 certified f-equal λ78 witness pairs produced by H043/P-G43"},
+   "note": "the gluing-separation probe consumes the 91 certified f-equal λ78 witness pairs produced by H043/P-G43"},
   {"to": "@terminal-sheaf-cohomology", "type": "follows",
    "note": "direction (c) survives refined after the cohomology probe defined the sheaf machinery and direction (b) closed"}
 ]

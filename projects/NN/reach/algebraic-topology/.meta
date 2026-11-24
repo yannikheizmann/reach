@@ -1,7 +1,7 @@
 ---
 id: algebraic-topology
+type: direction
 ---
-
 # Algebraic Topology — Sheaf Theory
 
 Local-to-global structure: cellular sheaves over a network's cell
@@ -14,5 +14,10 @@ its arrangement cells (the terminal sheaf), its H⁰/H¹ census
 perturbation-locality cost law, and the registered coarse-gluing-
 invariant probe.
 
-Reading: [Kapranov–Schechtman, 2014](./_literature/kapranov-schechtman-2014-perverse-sheaves-real-arrangements.md) ·
-[Hansen–Ghrist, 2018](./_literature/hansen-ghrist-2018-spectral-cellular-sheaves.md)
+Structure: three subfields (evaluate-by-gluing — closed negative;
+terminal-sheaf-cohomology — closed at scope, F-29.x registered;
+coarse-gluing-invariants — the surviving refined thread + the
+registered-unfired separation probe).
+
+Reading: [Kapranov–Schechtman, 2014](./_literature/kapranov-schechtman-2014.md) ·
+[Hansen–Ghrist, 2018](./_literature/hansen-ghrist-2018.md)

@@ -1,7 +1,8 @@
 ---
 id: terminal-sheaf-cohomology
+type: direction
+status: closed at scope (registered negative) + one surviving cost law
 ---
-
 # Terminal-sheaf cohomology
 
 The sheaf of the net's own local affine forms over its arrangement
@@ -10,9 +11,32 @@ masking/sign projections; H⁰ = the globally consistent selections
 (the CPWL functions gluable from the net's own data), H¹ = genuine
 gluing obstructions carried by the net itself.
 
-Status: closed at the tested scope — H¹ ≡ 0 (the terminal sheaf is
-soft in the class: a registered negative), and H⁰ carries nothing
-beyond the known piece-gluing counts. The probe's surviving outcome
-is the perturbation-locality cost law: incremental exact
-re-evaluation costs O(changed cells), not O(cells), with exact
-certificates.
+## What landed (probe FE-P1 = exp-029, 2026-11-19; registered via λ66 second-hand ACCEPT 2026-11-20)
+
+Machine-exact over the frozen 2-hidden-unit universe (408-member
+ν-family + 6 designed nets), all gates passed:
+
+- **Cohomology is VACUOUS in this class — a registrable negative
+  (the H¹-dichotomy restatement, F-29.x).** Γ(T_Θ) = 1 on 414/414
+  (gluing is exactly the global scaling λ·f — no independent
+  gluings); H¹ = 0 on 414/414 *including* all 56 wall members and
+  the anti-signed species carriers D4, D5; H² = 0 everywhere. The
+  prereg's verbatim adjudication criterion fired: sheaf cohomology
+  detects NOTHING about walls or species — direction (b) closes at
+  this scope. Scope-honest: acyclicity beyond the 2-hidden-unit
+  universe is untested.
+- Controls behaved: Γ(T_Aff) ∈ {5, 6}, H¹(T_Aff) = 3 on 411
+  members (the naive value retracted at smoke time, hand-verified).
+- **The probe's other half survives as a cost law:** off-wall
+  certified-ε perturbations changed ZERO combinatorial data
+  (352/352); from-wall perturbations always change combinatorics
+  (56/56). The thread's continuation (out-of-sample confirmation
+  and the closed-form confinement law) lives in the
+  coarse-gluing-invariants subfield.
+
+Provenance: prereg + full run record + exact machine values in this
+folder (fe-p1-preregistration-2026-11-19.md,
+exp-029-terminal-sheaf-census-run-record.md, results-e029.json);
+full history in the research repo under
+`projects/research/knowledge/FRONTIERS.md §F-E` and
+`experiments/exp-029-terminal-sheaf-census/`.
