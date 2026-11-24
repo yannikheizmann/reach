@@ -97,9 +97,11 @@ project is structured; FORMAT.md is the concise public spec.)
   public pointer when there is one).
 - **Citation relations** come from each entry's custom
   `references = {key1, key2}` field, listing the keys of works it
-  builds on. The crawler draws typed `cites` edges **only between
-  works that are both present** — adding a relevant paper does not
-  drag its whole reference list into the graph.
+  builds on. Keys resolve **project-wide** — a paper in one topic's
+  `_literature` may cite a paper in another topic's. The crawler
+  draws typed `cites` edges **only between works that are both
+  present** — adding a relevant paper does not drag its whole
+  reference list into the graph.
 - A research node's `.meta` links `[Author, year](./_literature/<key>.md)`
   resolve to the work's node (`cites` edge), so the research side
   stays connected to the literature side.

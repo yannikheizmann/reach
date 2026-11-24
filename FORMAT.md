@@ -105,7 +105,8 @@ research direction. Each reserved name has one registered meaning:
   note, the public **abstract is crawled** (arXiv API, cached in
   `.cache/`). Each entry may carry `references = {key, …}` — keys
   of other works it builds on; the crawler draws `cites` edges
-  between works that are both present. Adding a paper to the graph
+  between works that are both present — keys resolve project-wide,
+  so papers can cite across topics. Adding a paper to the graph
   = adding an entry.
 
 ## Edges

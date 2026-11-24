@@ -313,6 +313,8 @@ class Graph:
         self.entry = None
         self.base = None
         self.goal_text = ""
+        self._lit_index = {}     # bib key -> node id (project-wide)
+        self._lit_refs = []      # (node id, [referenced keys])
 
     # -- metadata merge (convention < node.json < GRAPH.json) -------
     def meta_for(self, rel, folder, files):
@@ -377,6 +379,15 @@ class Graph:
             "files": root_files, "isFile": False,
         }
         self._walk(self.base, ".", 1)
+
+        # citation relations across the WHOLE project: a paper in one
+        # topic's _literature may cite a paper in another's
+        for src, refs in self._lit_refs:
+            for k in refs:
+                t = self._lit_index.get(k)
+                if t and t != src:
+                    self._add_edge(src, t, "cites",
+                                   "bib references", "index")
 
         # links in a node's .meta that point at other nodes become
         # typed `cites` edges (literature and cross-references)
@@ -513,7 +524,6 @@ class Graph:
         that are BOTH present (not all cited papers need to join)."""
         bib = parse_bibtex(read_text(os.path.join(cpath,
                                                    "references.bib")))
-        keys = {}
         for e in bib:
             f = e["fields"]
             nid = crel + "/" + e["key"]
@@ -568,13 +578,14 @@ class Graph:
             self.edges.append({"from": crel, "to": nid,
                                "type": "contains", "note": "",
                                "origin": "tree"})
-            keys[e["key"]] = nid
-        for e in bib:
-            for k in (x.strip() for x in
-                      e["fields"].get("references", "").split(",")):
-                if k and k in keys:
-                    self._add_edge(crel + "/" + e["key"], keys[k],
-                                   "cites", "bib references", "index")
+            if e["key"] in self._lit_index:
+                print("  warning: duplicate literature key %r — keeping "
+                      "the first occurrence" % e["key"])
+            else:
+                self._lit_index[e["key"]] = nid
+            self._lit_refs.append((nid, [
+                k.strip() for k in
+                f.get("references", "").split(",") if k.strip()]))
 
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:
