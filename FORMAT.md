@@ -163,6 +163,17 @@ research direction. Each reserved name has one registered meaning:
 `proven` · `idea` · `open-question` · `limitation` · `note` ·
 `record` · `tool` · `finding`
 
+### Prose carries domain; structure carries process
+
+The working texts (`.meta` abstracts, `.summary`, experiment
+descriptions) speak **only the domain's language** — what was
+asked, found, and what it means. Everything procedural (file
+locations, experiment IDs, provenance, ledger labels) lives in the
+structure: reserved folders, node kinds, statuses, `.edges`, and
+front-matter machine keys (`source:`). Prose never says "see
+`.summary`" or "run in `_experiments/`" — the convention already
+knows.
+
 ### Statuses (a defined set — not free text)
 
 `status` is the **agent's live workflow state on the node** — how

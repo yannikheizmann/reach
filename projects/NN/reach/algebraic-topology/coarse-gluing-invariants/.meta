@@ -16,15 +16,8 @@ corner events 48/48) and the arrangement-confinement law (δ-move
 changes confined to the moved arrangement, out-of-sample 728/728,
 closed form 0 falsifiers / 2,405 symmetric entries) — the tested
 geometric foundation for the tropical family's walls ⟺
-pruned-type-jumps law (see .edges → informs). Novelty audited
-scoped-novel.
+pruned-type-jumps law. Novelty audited scoped-novel.
 
-**Registered, unfired** (2026-11-23): the gluing-separation probe
-(fe-p3) — scan-cleared SCOPED-NOVEL, skeleton frozen, executor
-committed, smoke 15/15; fires after P-V41 and adjudicates W-FE3/
-K-FE3/X-FE3.
-
-Experiments: exp-030, exp-040, fe-p3-gluing-separation (in
-`_experiments/`). Provenance: research repo `knowledge/FRONTIERS.md
-§F-E`, `experiments/exp-030-…, exp-040-…`,
-`audits/fe-p3-gluing-separation/`.
+**Registered, unfired** (2026-11-23): the gluing-separation probe —
+scan-cleared SCOPED-NOVEL, skeleton frozen, executor committed,
+smoke 15/15; fires after P-V41 and adjudicates W-FE3/K-FE3/X-FE3.

@@ -398,7 +398,7 @@ class Graph:
         # below it is the node's content)
         fm, _ = parse_front_matter(
             read_text(os.path.join(folder, ".meta")))
-        for k in ("title", "type", "status", "summary"):
+        for k in ("title", "type", "status", "summary", "source"):
             if fm.get(k):
                 m[k] = fm[k]
         if fm.get("type") == "direction":
@@ -576,6 +576,7 @@ class Graph:
                 "origin": m.get("origin"), "type": m["type"],
                 "title": m["title"],
                 "status": m["status"], "summary": m["summary"],
+                "source": m.get("source"),
                 "doc": m["doc"], "docText": doc_text,
                 "summaryDoc": summary_doc,
                 "files": cfiles, "isFile": False,
@@ -778,6 +779,7 @@ class Graph:
                 "title": fm.get("title") or first_heading(content)
                 or display_title_from_slug(sf),
                 "status": status, "summary": fm.get("summary"),
+                "source": fm.get("source"),
                 "doc": ".meta" if content else None,
                 "docText": content, "files": files, "isFile": False,
             }

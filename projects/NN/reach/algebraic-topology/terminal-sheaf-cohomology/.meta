@@ -11,8 +11,8 @@ masking/sign projections; H⁰ = the globally consistent selections
 (the CPWL functions gluable from the net's own data), H¹ = genuine
 gluing obstructions carried by the net itself.
 
-**Closed at scope — a registered negative** (F-29.x, λ66 ACCEPT
-2026-11-20): the probe's falsifier fired exactly — sheaf cohomology
+**Closed at scope — a registered negative** (the H¹-dichotomy
+restatement): the probe's falsifier fired exactly — sheaf cohomology
 detects nothing about walls or species in the tested class (H¹ ≡ 0
 everywhere, including wall members and anti-signed carriers;
 scope-honest: beyond the 2-hidden-unit universe untested). The
@@ -21,8 +21,4 @@ data without adding content.
 
 What survives: the **perturbation-locality cost law** — its
 out-of-sample confirmation and closed form continue in the sibling
-subfield (see .edges → follows).
-
-Experiment: exp-029-terminal-sheaf-census (in `_experiments/`).
-Provenance: research repo `knowledge/FRONTIERS.md §F-E`,
-`experiments/exp-029-terminal-sheaf-census/`.
+subfield.

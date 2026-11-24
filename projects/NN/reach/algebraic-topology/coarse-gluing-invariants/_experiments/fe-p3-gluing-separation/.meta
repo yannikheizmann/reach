@@ -1,11 +1,11 @@
 ---
 id: fe-p3-gluing-separation
-title: fe-p3 — Gluing & separation (coarse gluing invariants, 2026-11-23)
+title: Gluing & separation (coarse gluing invariants)
+origin: novel
 status: registered
 summary: Can glued coarse wall data separate nets sharing the same wall layout but computing different functions? Scan-cleared, skeleton frozen, smoke 15/15 — fires after P-V41.
+source: research repo audits/fe-p3-gluing-separation/ and audits/scan-fe-direction-c-2026-11-23/ (2026-11-23)
 ---
-The registered, unfired probe of direction (c).
-
 **Plain-language question:** "Does gluing local wall data into a
 small automatically-function-invariant object separate networks
 that share the same wall layout but compute different functions —
@@ -13,21 +13,15 @@ and does the sheaf-cohomology layer stay vacuous outside the
 designed family, or did the designed family hide real gluing
 content?"
 
-**Obligations:** scan-cleared SCOPED-NOVEL (12 nearest works, see
-the scan report); Fu 2509.05894 mandatory nearest citation with the
-"why not toric intersection numbers" answer; invariance claims are
-tested, never asserted (Finkel–Fu–Wu hierarchy); the H006 verdict
-binds — the full jump datum (rung G3) is Kahlert–Chua's canonical
-representation with ZERO novelty claim; the probe targets the
-COARSE rungs.
+**Obligations:** scan-cleared SCOPED-NOVEL (12 nearest works); the
+toric-intersection-numbers line is answered and excluded
+(realizability, not separation); invariance claims are tested,
+never asserted; the full jump datum (rung G3) is Kahlert–Chua's
+canonical representation with ZERO novelty claim — the probe
+targets the COARSE rungs.
 
-**State:** skeleton frozen before any run; executor committed
-(8846b73/59b8ef2); smoke 15/15 including a real λ78 witness pair
-(re-certified f-equal, G0–G3 profiles equal); COH depth-2 gate OK
-with an early W-FE3(a) candidate (C-ABS1 Γ(T_Θ)=2 ≠ 1
-out-of-family). **Fires after P-V41**; the landing adjudicates
-W-FE3/K-FE3/X-FE3 per the frozen bars.
-
-Files: the frozen preregistration; the novelty-scan report.
-Originals: research repo `audits/fe-p3-gluing-separation/` and
-`audits/scan-fe-direction-c-2026-11-23/`.
+**State:** skeleton frozen before any run; executor committed;
+smoke 15/15 including a real λ78 witness pair (re-certified
+f-equal, G0–G3 profiles equal); COH depth-2 gate OK with an early
+candidate (Γ(T_Θ) = 2 ≠ 1 out-of-family). **Fires after P-V41**;
+the landing adjudicates W-FE3/K-FE3/X-FE3 per the frozen bars.

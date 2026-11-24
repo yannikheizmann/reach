@@ -247,6 +247,31 @@ references must survive renames and reorganization.
 - Redundant front-matter `type:` on research nodes is dropped by
   the crawler (kind covers it).
 
+## D16 — Structure carries process; prose carries domain (2026-11-24)
+
+The convention that keeps the tree agent-writable and readable:
+
+- **Process language lives in the structure**: where things are
+  (reserved folders), what kind a node is, its status/origin, its
+  relations (.edges), its provenance (front-matter `source:`).
+  Prose NEVER references them — no "see `.summary`", no "in
+  `_experiments/`", no file lists, no experiment-ID pointers in
+  descriptions. By convention, the summary is at `.summary` and
+  the experiments are at `_experiments/` — saying so is noise.
+- **Domain language lives in the prose**: the abstract, the field
+  synthesis, and experiment descriptions speak the discipline's
+  own terms — what was asked, what was found, what it means. Not
+  "exp46 delta 1.0 fc0 proved X" but the domain statement itself;
+  the machine-level facts (IDs, parameters, ledgers) ride in the
+  front matter (`source:`) and in the attached artifacts, not in
+  the text.
+- **Nothing is lost**: information displaced from prose (legacy
+  paths, label-reuse history, provenance) moves into front-matter
+  machine keys — drawn out of the domain text, kept in the graph.
+- Future conventional/structural files follow the same split:
+  every new reserved location removes another category of
+  process-language from the prose.
+
 ## D15 — Node documents (2026-11-24)
 
 - **`.meta` is THIN**: the machine front matter (`id`, `origin`,

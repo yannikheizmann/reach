@@ -21,7 +21,7 @@ const OPTIONAL_FIELDS = {
   parent: ["string", "null"], type: ["string", "null"],
   kind: ["string", "null"], uid: ["string", "null"],
   origin: ["string", "null"],
-  summaryDoc: ["string", "null"],
+  summaryDoc: ["string", "null"], source: ["string", "null"],
   status: ["string", "null"], summary: ["string", "null"],
   docText: ["string", "null"], files: "array", isFile: "boolean",
   doc: ["string", "null"], path: "string",

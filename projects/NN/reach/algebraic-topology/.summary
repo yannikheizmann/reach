@@ -25,22 +25,13 @@ open slot is what this family's programme lines attack.
 ## Ties to sibling families
 
 - **Computational geometry** — the arrangement cell complex IS the
-  base space; the walls machinery and cost models (exp-018) are
-  the substrate every sheaf construction here reuses.
+  base space; the walls machinery and its registered cost models
+  are the substrate every sheaf construction here reuses.
 - **Tropical & spline geometry** — the jump-sheaf reading of the
   full local datum is Kahlert–Chua's canonical representation
   (rung G3); tropical type keys supply the upper anchor. The
   confinement laws feed the tropical walls ⟺ pruned-type-jumps
-  programme (see the subfield's .edges → informs).
+  programme.
 - **Group & invariant theory** — the certified f-equal witness
   pairs (from the gauge-membership line) are exactly the
   separation targets a gluing invariant is tested against.
-
-## Where the programme's own lines live
-
-Three subfields: evaluate-by-gluing (closed — no compute angle),
-terminal-sheaf-cohomology (closed at scope — the registered
-negative), coarse-gluing-invariants (the surviving thread: the
-confirmed confinement/carrier laws + the registered separation
-probe). Their results are recorded where they were made — this
-synthesis stays at field level.

@@ -7,7 +7,5 @@ status: probing
 
 The local-to-global facet of the root question: cellular sheaves
 over the network's cell complex, as the mathematical language for
-gluing local wall data into global function facts. The programme's
-own lines in this family live in the subfields below; the field
-synthesis is in [.summary](./.summary); the founding works are in
-[_literature/](_literature/).
+gluing local wall data into global function facts — what local
+data is consistent, and what obstructs the gluing.
