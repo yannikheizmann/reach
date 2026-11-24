@@ -28,8 +28,12 @@ import argparse
 import json
 import os
 import re
+import ssl
 import sys
 import threading
+import time
+import urllib.error
+import urllib.request
 import webbrowser
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
@@ -226,6 +230,75 @@ def _bib_fields(body):
 
 def clean_bibtex(s):
     return re.sub(r"[{}]", "", s or "").strip()
+
+
+def arxiv_id_from(url):
+    m = re.search(r"arxiv\.org/(?:abs|pdf)/([^\s?#]+)", url or "", re.I)
+    if m:
+        return m.group(1)
+    m = re.search(r"arxiv:([^\s,}]+)", url or "", re.I)
+    return m.group(1) if m else None
+
+
+ARXIV_UA = ("research-visualization-crawler/1.0 "
+            "(local research tool; metadata fetches only)")
+
+
+def _http_get(url, timeout):
+    """GET with a pragmatic SSL fallback: some Python installs (the
+    macOS python.org build) ship without a CA bundle; a failed
+    certificate check downgrades to unverified — for public paper
+    metadata only, and loudly warned."""
+    req = urllib.request.Request(url, headers={"User-Agent": ARXIV_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode("utf-8", "replace")
+    except urllib.error.URLError as e:
+        if "CERTIFICATE_VERIFY_FAILED" in str(getattr(e, "reason", "")):
+            print("  note: no system CA bundle — fetching %s without "
+                  "certificate verification (public metadata only)"
+                  % url.split("/api")[0])
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            with urllib.request.urlopen(req, timeout=timeout,
+                                        context=ctx) as r:
+                return r.read().decode("utf-8", "replace")
+        raise
+
+
+def fetch_arxiv(aid, cache_path, timeout=30):
+    """The public abstract of an arXiv paper (the node's descriptor
+    when no note is given). Cached under _literature/.cache/<key>.txt
+    so repeated crawls stay offline; failures warn and continue."""
+    if os.path.isfile(cache_path):
+        return read_text(cache_path)
+    url = "https://export.arxiv.org/api/query?id_list=" + aid
+    xml = None
+    for attempt in range(3):
+        try:
+            xml = _http_get(url, timeout)
+            break
+        except Exception as e:
+            if attempt == 2:
+                print("  warning: could not fetch the arXiv abstract "
+                      "for %s (%s) — node keeps its bib metadata"
+                      % (aid, e))
+                return ""
+            time.sleep(10)  # arXiv throttles aggressively; back off
+    if not xml:
+        return ""
+    tm = re.search(r"<entry>.*?<title>(.*?)</title>", xml, re.S)
+    sm = re.search(r"<summary>(.*?)</summary>", xml, re.S)
+    if not sm:
+        return ""
+    abstract = re.sub(r"\s+", " ", sm.group(1)).strip()
+    title = re.sub(r"\s+", " ", tm.group(1)).strip() if tm else ""
+    out = (title + "\n\n" + abstract).strip()
+    os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+    with open(cache_path, "w", encoding="utf-8") as f:
+        f.write(out)
+    return out
 
 
 class Graph:
@@ -448,20 +521,47 @@ class Graph:
             note_text = read_text(note) if os.path.isfile(note) else ""
             files = [fn for fn in (e["key"] + ".md", e["key"] + ".pdf")
                      if os.path.isfile(os.path.join(cpath, fn))]
+            aid = arxiv_id_from(f.get("url") or "")
+            title = clean_bibtex(f.get("title")) or e["key"]
+            summary = f.get("year")
             if note_text:
+                # title + description from the note (like every node)
                 content = note_text
+                title = first_heading(note_text) or title
+                body = [p.strip() for p in note_text.split("\n\n")
+                        if p.strip() and not p.strip().startswith("#")]
+                if body:
+                    summary = body[0]
             else:
-                content = "```bibtex\n@%s{%s,\n%s\n}\n```" % (
-                    e["type"], e["key"],
-                    ",\n".join("  %s = {%s}" % (k, v)
-                               for k, v in f.items()))
+                # descriptor: crawl the public abstract (cached);
+                # the PDF is retrievable from the url — arXiv's pdf
+                # link derives from the abs link
+                links = []
+                if f.get("url"):
+                    links.append("[paper page](%s)" % f["url"])
+                if aid:
+                    links.append("[pdf](https://arxiv.org/pdf/%s)" % aid)
+                ab = fetch_arxiv(aid, os.path.join(
+                    cpath, ".cache", e["key"] + ".txt")) if aid else ""
+                if ab:
+                    _t, _, abstract = ab.partition("\n\n")
+                    summary = abstract
+                head = " · ".join(x for x in
+                                  [clean_bibtex(f.get("author") or ""),
+                                   f.get("year") or ""] if x)
+                content = (head + ("\n\n" + " · ".join(links)
+                                   if links else "")
+                           + ("\n\n> " + summary if summary else "")
+                           + "\n\n```bibtex\n@%s{%s,\n%s\n}\n```" % (
+                               e["type"], e["key"],
+                               ",\n".join("  %s = {%s}" % (k, v)
+                                          for k, v in f.items())))
             self.nodes[nid] = {
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": LiteratureNode.kind,
                 "type": LiteratureNode.kind,
-                "title": clean_bibtex(f.get("title"))
-                or first_heading(note_text) or e["key"],
-                "status": None, "summary": f.get("year"),
+                "title": title,
+                "status": None, "summary": summary,
                 "doc": None, "docText": content, "files": files,
                 "isFile": True,
             }

@@ -103,3 +103,24 @@ project is structured; FORMAT.md is the concise public spec.)
 - A research node's `.meta` links `[Author, year](./_literature/<key>.md)`
   resolve to the work's node (`cites` edge), so the research side
   stays connected to the literature side.
+
+## D8 — Literature descriptors and the PDF (2026-11-24)
+
+- **PDF retrieval**: the PDF is retrieved from the entry's `url`
+  (for arXiv, the pdf link is derived from the abs link
+  automatically). When no public copy exists, drop a
+  **`<key>.pdf`** (same name as the bib key) into `_literature/` —
+  it rides along in the node's file list.
+- **Descriptors (the small text under the title)**:
+  1. With a `<key>.md` note: the node's **title and description
+     come from the note** — first heading = title, first paragraph
+     of the body = the descriptor; the whole note is the content.
+  2. Without a note: the **public abstract is crawled** — arXiv
+     entries via the arXiv API (cached under
+     `_literature/.cache/<key>.txt`; later crawls are offline;
+     DOI/Crossref is the next candidate). The node's content then
+     shows authors · year · links (paper page, derived PDF) · the
+     abstract · the bibtex entry.
+- Network fetches are fail-soft: unreachable/rate-limited (~arXiv
+  throttles per IP) → a warning, and the node keeps its bib
+  metadata; the next successful crawl fills the permanent cache.
