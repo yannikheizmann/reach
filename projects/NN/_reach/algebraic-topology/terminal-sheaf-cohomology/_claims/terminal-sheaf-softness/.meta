@@ -1,0 +1,21 @@
+---
+id: terminal-sheaf-softness
+title: Terminal-sheaf softness (the H¹-dichotomy restatement)
+type: finding
+status: landed
+summary: On the FD-cell complex of the exact region representation, the terminal-form cosheaf glues uniquely up to global scaling and the dual sheaf is acyclic in degree 1 — sheaf cohomology detects nothing about walls or species.
+source: research repo knowledge/FRONTIERS.md (F-29.1..F-29.5, F-29.7 registered via λ66 ACCEPT 2026-11-20)
+---
+**Claim.** On the FD-cell complex of the exact region
+representation of the frozen 2-hidden-unit universe (408-member
+ν-family + 6 designed nets), the terminal-form cosheaf glues
+uniquely up to global scaling (Γ(T_Θ) = 1 uniformly, 414/414) and
+the dual sheaf S_Θ is acyclic in degree 1 (H¹ ≡ 0 on 414/414,
+including all 56 wall members and the anti-signed species
+carriers): sheaf cohomology detects nothing about walls or
+species — the categorical layer formalizes the piece-gluing data
+without adding content.
+
+**Scope.** The frozen 2-hidden-unit universe; acyclicity beyond it
+is untested. Registered in its refutable restatement (the
+dichotomy form), second-hand adjudicated.

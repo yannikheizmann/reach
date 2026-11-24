@@ -11,7 +11,7 @@ project is structured; FORMAT.md is the concise public spec.)
   shown via ★; **not** a graph node.
 - `<project>/GRAPH.json` — optional project-level index (metadata +
   typed cross-edges; paths are entry-folder-relative).
-- `<project>/reach/` — **THE entry folder** (was `research/`): the
+- `<project>/_reach/` — **THE entry folder** (reserved name): the
   single folder the graph lives in. Everything next to it (git,
   meta, tools, logs) is project context, not part of the graph.
 - Python side is a uv-managed package (`src/reach`, command
@@ -24,7 +24,7 @@ project is structured; FORMAT.md is the concise public spec.)
   Its content is what the ROOT says: a broad question or a
   research goal. First heading = the node's title; the whole file
   = its content.
-- The entry folder is looked up as `research/` (fallback: the
+- The entry folder is looked up as `_reach/` (fallback: the
   unique child folder carrying a `.meta`).
 
 ## D3 — Level 1: the big research fields ("families") (2026-11-24)
@@ -359,6 +359,35 @@ The convention that keeps the tree agent-writable and readable:
   node whose note carries the scan's exact delta; the subfield's
   `.summary` cites them as reading hyperlinks — every one of them
   materialized in `_literature/`.
+
+## D20 — The claim layer: `_claims/` (2026-11-24)
+
+- The third reserved folder inside a research node, completing the
+  triad: **`_literature/`** (what existed before) ·
+  **`_experiments/`** (what the agent ran) · **`_claims/`** (what
+  the agent can now claim). The bubble: a frontier node whose
+  experiments have run gets formalized into novel claims — ready
+  to write a paper out of.
+- **One subfolder = one claim node** (kind `claim`). Its `.meta`
+  body IS THE CLAIM STATEMENT — formal, frozen at registration,
+  with scope and provenance notes. Front matter: `id`, `title`,
+  **`type`** (the work-level field, finally live here):
+  `hypothesis` (registered before its test) · `finding`
+  (experimentally established) · `open-question` · `limitation`;
+  `status`, `summary`, `source`.
+- **Supporting artifacts ride along**: `proof.md` (the
+  mathematical argument), Lean/formal verification sources in
+  `_code/`, machine corroboration in `_output/`.
+- **Evidence is declared**: the claim's `.edges` point at the
+  experiments that support it — `{"to": "@exp-…", "type":
+  "tested-by"}`. Claim → experiment, never the reverse (an
+  experiment does not own the claim; several claims may cite one
+  experiment).
+- Claim folders' own `.edges` load (like experiment folders').
+- Applied: terminal-sheaf-softness (finding, landed — evidence:
+  exp-029), arrangement-confinement (finding, landed — evidence:
+  exp-030 + exp-040), coarse-separation-ladder (hypothesis,
+  registered — to be adjudicated by fe-p3).
 
 ## D15 — Node documents (2026-11-24)
 

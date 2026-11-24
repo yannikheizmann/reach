@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>reach — research, within reach</title>
+  <meta name="description" content="Let an AI agent research for weeks. Come back to a map: what was known, what it found, and what still needs your review.">
+  <meta name="theme-color" content="#2A0000">
+  <meta property="og:title" content="reach — research, within reach">
+  <meta property="og:description" content="Let an AI agent research for weeks. Come back to a map: what was known, what it found, and what still needs your review.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-vf.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/abril-fatface.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="mark"><!-- mark:start --><!-- mark:end --></g>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-q" viewBox="0 0 16 16"><path d="M5.8 6.1a2.3 2.3 0 1 1 3.4 2c-.8.5-1.2.9-1.2 1.8M8 12.4v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="reach, home">
+    <svg class="mark" data-mark viewBox="0 0 10 10" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="wordmark">reach</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#idea">Idea</a>
+    <a href="#how">How it works</a>
+    <a href="#app">The app</a>
+    <a href="#opportunities">Opportunities</a>
+  </nav>
+  <div class="nav__actions">
+    <a class="nav__preview" href="#get" data-link="preview">Web preview</a>
+    <a class="btn btn--ink btn--sm" href="#get" data-link="download">Download</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero__card">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <svg class="hero__graph graph graph--dark" id="hero-graph" viewBox="-520 -520 1040 1040" aria-hidden="true"></svg>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="badge"><span class="badge__dot"></span>In development · preview coming soon</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Research,</span></span>
+          <span class="line"><span>within <em class="wordmark">reach</em>.</span></span>
+        </h1>
+        <p class="hero__lede">Let an AI agent research for weeks. Come back to a map: what was known, what it found, and what still needs your eyes.</p>
+        <div class="hero__cta">
+          <a class="btn btn--cream" href="#get" data-link="download"><svg class="icon"><use href="#i-down"/></svg>Download the app<span class="soon">soon</span></a>
+          <a class="btn btn--ghost-light" href="#get" data-link="preview">Open web preview<span class="soon">soon</span></a>
+        </div>
+      </div>
+
+      <aside class="hero__ticker" aria-hidden="true">
+        <div class="ticker">
+          <ul class="ticker__track">
+            <li><i class="dot dot--field"></i>literature</li>
+            <li><i class="dot dot--hypothesis"></i>hypothesis</li>
+            <li><i class="dot dot--field"></i>experiment</li>
+            <li><i class="dot dot--proven"></i>proven result</li>
+            <li><i class="dot dot--open"></i>open question</li>
+            <li><i class="dot dot--dead"></i>dead end</li>
+            <li><i class="dot dot--added"></i>added by agent</li>
+            <li><i class="dot dot--field"></i>literature</li>
+            <li><i class="dot dot--hypothesis"></i>hypothesis</li>
+            <li><i class="dot dot--field"></i>experiment</li>
+            <li><i class="dot dot--proven"></i>proven result</li>
+            <li><i class="dot dot--open"></i>open question</li>
+            <li><i class="dot dot--dead"></i>dead end</li>
+            <li><i class="dot dot--added"></i>added by agent</li>
+          </ul>
+        </div>
+        <p class="hero__live"><span class="badge__dot"></span>a research map, growing</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="story" id="idea">
+    <div class="story__beat">
+      <div class="tile tile--log" data-reveal aria-hidden="true">
+        <div class="log">
+          <p>[d03 02:14] exp-007 started</p>
+          <p>[d03 02:51] exp-007 failed: nan loss</p>
+          <p>[d03 03:02] retry with lr=3e-4</p>
+          <p>[d03 04:40] H-03 revised</p>
+          <p>[d04 11:09] exp-011 passed 5/5</p>
+          <p>[d04 11:10] audit queued</p>
+          <p>[d05 08:33] H-05 abandoned</p>
+          <p>[d05 09:17] exp-014 started</p>
+          <p>[d03 02:14] exp-007 started</p>
+          <p>[d03 02:51] exp-007 failed: nan loss</p>
+          <p>[d03 03:02] retry with lr=3e-4</p>
+          <p>[d03 04:40] H-03 revised</p>
+          <p>[d04 11:09] exp-011 passed 5/5</p>
+          <p>[d04 11:10] audit queued</p>
+          <p>[d05 08:33] H-05 abandoned</p>
+          <p>[d05 09:17] exp-014 started</p>
+        </div>
+      </div>
+      <p class="story__line" data-words>Your agent just spent two weeks on a research question.</p>
+    </div>
+
+    <div class="story__beat story__beat--flip">
+      <div class="tile tile--files" data-reveal aria-hidden="true">
+        <span style="--r:-7deg;--x:-18%;--y:-30%">results-e030.json</span>
+        <span style="--r:5deg;--x:14%;--y:-14%">run-record.md</span>
+        <span style="--r:-3deg;--x:-10%;--y:4%">notes-final-v2.md</span>
+        <span style="--r:8deg;--x:16%;--y:22%">verify-output.txt</span>
+        <span style="--r:-5deg;--x:-14%;--y:38%">audit-04.log</span>
+      </div>
+      <p class="story__line" data-words>It left behind thousands of files, logs and half-finished ideas.</p>
+    </div>
+
+    <div class="story__beat">
+      <div class="tile tile--unknown" data-reveal aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <p class="story__line" data-words>Which results hold? Which were dead ends? What changed since Tuesday?</p>
+    </div>
+
+    <p class="story__line story__line--centre" data-words>Most people scroll logs.</p>
+  </section>
+
+  <section class="band">
+    <div class="band__chips" aria-hidden="true">
+      <span class="chip chip--float" style="--x:9%;--y:16%;--t:7s"><i class="dot dot--proven"></i>proven · 5 of 5 seeds</span>
+      <span class="chip chip--float" style="--x:74%;--y:12%;--t:9s"><i class="dot dot--hypothesis"></i>hypothesis H-12</span>
+      <span class="chip chip--float" style="--x:82%;--y:68%;--t:8s"><i class="dot dot--open"></i>open question</span>
+      <span class="chip chip--float" style="--x:6%;--y:72%;--t:10s"><i class="dot dot--added"></i>added by agent · day 9</span>
+      <span class="chip chip--float chip--wide" style="--x:38%;--y:84%;--t:11s"><i class="dot dot--dead"></i>dead end, and why</span>
+    </div>
+    <div class="band__inner">
+      <h2 class="band__title" data-reveal>Meet <span class="wordmark">reach</span>.</h2>
+      <p class="band__sub" data-reveal style="--d:1">Read your research like a map.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow">First, set the direction</p>
+      <h2 class="title">Describe. Connect. Start.</h2>
+    </header>
+
+    <div class="bento">
+      <article class="card card--wide" data-reveal>
+        <p class="card__text"><strong>Describe a research goal.</strong> A plain-language charter your agent has to answer to: the question, the ambition, the rules.</p>
+        <div class="mock mock--goal" aria-hidden="true">
+          <div class="mock__tab"><span>GOAL.md</span></div>
+          <p class="typed"><span id="typed"></span><i class="caret"></i></p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal style="--d:1">
+        <p class="card__text"><strong>Connect a model and a harness.</strong> Bring your own provider. OpenCode first, more to follow.</p>
+        <div class="mock mock--connect" aria-hidden="true">
+          <div class="row" style="--i:0"><span><b>Model</b>your own key</span><i class="switch"></i></div>
+          <div class="row" style="--i:1"><span><b>Harness</b>OpenCode</span><i class="switch"></i></div>
+          <div class="row" style="--i:2"><span><b>Budget</b>14 days</span><i class="switch"></i></div>
+        </div>
+      </article>
+
+      <article class="card" data-reveal style="--d:2">
+        <p class="card__text"><strong>Start a long run.</strong> Days or weeks, unattended. The map fills in while you're away.</p>
+        <div class="mock mock--run" id="run" aria-hidden="true">
+          <div class="run__head"><span class="run__day">Day <b data-run="day">1</b> of 14</span><span class="run__state"><span class="badge__dot"></span>running</span></div>
+          <div class="run__bar"><i data-run="bar"></i></div>
+          <dl class="run__stats">
+            <div><dt>hypotheses</dt><dd data-run="hyp">0</dd></div>
+            <div><dt>experiments</dt><dd data-run="exp">0</dd></div>
+            <div><dt>dead ends</dt><dd data-run="dead">0</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <header class="section__head section__head--second" data-reveal>
+      <p class="eyebrow">Then, come back to a map</p>
+      <h2 class="title">See what your agent found.</h2>
+    </header>
+
+    <div class="bento bento--dark">
+      <article class="card card--wide card--split" data-reveal>
+        <div>
+          <p class="card__text"><strong>What existed, and what was added.</strong> The field as it stood, and every node your agent contributed, clearly marked and ready for review.</p>
+          <ul class="legend">
+            <li><i class="dot dot--field"></i>existing knowledge</li>
+            <li><i class="dot dot--proven"></i>proven</li>
+            <li><i class="dot dot--open"></i>open</li>
+            <li><i class="dot dot--added"></i>added by your agent</li>
+          </ul>
+        </div>
+        <svg class="graph graph--dark card__graph" id="mini-graph" viewBox="-230 -230 460 460" aria-hidden="true"></svg>
+      </article>
+
+      <article class="card" data-reveal style="--d:1">
+        <p class="card__text"><strong>Review in minutes.</strong> Accept, question or reject each addition. Nothing becomes knowledge until you say so.</p>
+        <div class="mock mock--queue" aria-hidden="true">
+          <div class="qcard" style="--i:2"><span class="tag tag--open">open question</span><b>Does it hold beyond depth 8?</b></div>
+          <div class="qcard" style="--i:1"><span class="tag tag--proven">result</span><b>exp-031 passes out of sample</b></div>
+          <div class="qcard" style="--i:0"><span class="tag tag--hypothesis">hypothesis</span><b>Region adjacency predicts pruning order</b><em><svg class="icon"><use href="#i-check"/></svg></em></div>
+        </div>
+      </article>
+
+      <article class="card" data-reveal style="--d:2">
+        <p class="card__text"><strong>Every claim keeps its evidence.</strong> Trace a result back to the experiment and the log behind it.</p>
+        <div class="mock mock--trace" aria-hidden="true">
+          <div class="trace"><i class="dot dot--proven"></i><span><b>claim</b>holds on 5 of 5 seeds</span></div>
+          <div class="trace"><i class="dot dot--field"></i><span><b>experiment</b>exp-031</span></div>
+          <div class="trace"><i class="dot dot--field"></i><span><b>log</b>d08 14:22 · run-record.md</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--app" id="app">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow">A first look</p>
+      <h2 class="title">One research programme, one place.</h2>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="App views" data-reveal>
+      <button class="tabs__btn is-active" role="tab" aria-selected="true" data-view="map">Map</button>
+      <button class="tabs__btn" role="tab" aria-selected="false" data-view="review">Review</button>
+      <button class="tabs__btn" role="tab" aria-selected="false" data-view="goal">Goal</button>
+      <i class="tabs__pill" aria-hidden="true"></i>
+    </div>
+
+    <div class="app" id="app-mock" data-view="map" data-reveal aria-label="Illustrative preview of the reach app">
+      <div class="app__bar">
+        <span class="app__lights"><i></i><i></i><i></i></span>
+        <span class="app__name">nn-representations</span>
+        <span class="app__run"><span class="badge__dot"></span>day 9 of 14 · running</span>
+      </div>
+      <div class="app__body">
+        <aside class="app__side">
+          <button class="side__item is-active" data-view="map"><i class="glyph glyph--map"></i>Map</button>
+          <button class="side__item" data-view="review"><i class="glyph glyph--review"></i>Review<span class="count" data-review-count>7</span></button>
+          <button class="side__item" data-view="goal"><i class="glyph glyph--goal"></i>Goal</button>
+          <p class="side__label">Fields</p>
+          <ul class="side__tree">
+            <li><i class="dot dot--field"></i>piecewise-linear<span>14</span></li>
+            <li><i class="dot dot--field"></i>algebraic topology<span>11</span></li>
+            <li><i class="dot dot--field"></i>compression<span>8</span></li>
+            <li><i class="dot dot--field"></i>interpretability<span>6</span></li>
+          </ul>
+        </aside>
+
+        <div class="app__main">
+          <div class="view view--map">
+            <svg class="graph graph--light" id="app-graph" viewBox="-300 -235 600 470" aria-hidden="true"></svg>
+            <ul class="legend legend--float">
+              <li><i class="dot dot--field"></i>existing</li>
+              <li><i class="dot dot--proven"></i>proven</li>
+              <li><i class="dot dot--open"></i>open</li>
+              <li><i class="dot dot--added"></i>added</li>
+            </ul>
+            <aside class="detail" id="detail">
+              <p class="detail__meta"><span class="tag tag--hypothesis" data-detail="type">hypothesis</span><span data-detail="when">added by agent · day 9</span></p>
+              <h3 data-detail="title">Region adjacency predicts pruning order</h3>
+              <p data-detail="summary">Neurons whose linear regions share the most boundaries can be removed first with the least change in output.</p>
+              <p class="detail__evidence"><b>Evidence</b><span data-detail="evidence">exp-031 · exp-034</span></p>
+              <div class="detail__actions">
+                <span class="act act--yes"><svg class="icon"><use href="#i-check"/></svg>Accept</span>
+                <span class="act"><svg class="icon"><use href="#i-q"/></svg></span>
+                <span class="act"><svg class="icon"><use href="#i-x"/></svg></span>
+              </div>
+            </aside>
+          </div>
+
+          <div class="view view--review">
+            <p class="view__head"><b><span data-review-count>7</span> additions</b> since your last visit</p>
+            <ul class="review" id="review">
+              <li><span class="tag tag--hypothesis">hypothesis</span><div><b>Region adjacency predicts pruning order</b><small>from exp-031, exp-034 · day 9</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><span class="tag tag--proven">result</span><div><b>Wall-carrier bound holds out of sample</b><small>5 of 5 seeds · day 8</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><span class="tag tag--dead">dead end</span><div><b>Sheaf census does not separate widths</b><small>exp-029 · day 7</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><span class="tag tag--open">open question</span><div><b>Does the bound survive beyond depth 8?</b><small>raised by audit-04 · day 9</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              <li><span class="tag tag--hypothesis">hypothesis</span><div><b>Gluing invariants compress to rank 3</b><small>from exp-040 · day 9</small></div><span class="verdict"><svg class="icon"><use href="#i-check"/></svg></span></li>
+            </ul>
+          </div>
+
+          <div class="view view--goal">
+            <div class="doc">
+              <p class="doc__file">GOAL.md</p>
+              <h3>Find a better way to write down a neural network.</h3>
+              <p>Discover and rigorously validate a new representation that makes networks easier to understand, faster to compute, or cheaper to store.</p>
+              <p>Decision trees are the inspiration, not the constraint. Keep alternative directions alive. Record dead ends.</p>
+              <ul class="doc__checks">
+                <li class="is-done"><svg class="icon"><use href="#i-check"/></svg>Survey the foundations</li>
+                <li class="is-done"><svg class="icon"><use href="#i-check"/></svg>Generate and rank hypotheses</li>
+                <li class="is-now"><i></i>Test the strongest three</li>
+                <li><i></i>Audit every positive result</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption" data-reveal>Illustrative preview. The app is in development.</p>
+  </section>
+
+  <section class="section" id="opportunities">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow">Where this goes</p>
+      <h2 class="title">More than a viewer.</h2>
+    </header>
+
+    <ol class="roadmap">
+      <li data-reveal>
+        <span class="roadmap__n">01</span>
+        <div>
+          <h3>An open format</h3>
+          <p>A research project is just folders and a few small files. Any agent harness can write it. Any tool can read it.</p>
+        </div>
+        <span class="tag tag--now">today</span>
+      </li>
+      <li data-reveal>
+        <span class="roadmap__n">02</span>
+        <div>
+          <h3>Review for teams and labs</h3>
+          <p>As agents take on more of the work, people need a place to check it: provenance, sign-off and history for every claim.</p>
+        </div>
+        <span class="tag">next</span>
+      </li>
+      <li data-reveal>
+        <span class="roadmap__n">03</span>
+        <div>
+          <h3>A shared map of a field</h3>
+          <p>Publish a research graph as a link. Anyone can see where a field stands, what's established and what's open, without reading a hundred papers first.</p>
+        </div>
+        <span class="tag">next</span>
+      </li>
+      <li data-reveal>
+        <span class="roadmap__n">04</span>
+        <div>
+          <h3>Room to run experiments</h3>
+          <p>Infrastructure for agents to run and reproduce experiments, with results landing straight on the map.</p>
+        </div>
+        <span class="tag">later</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section section--format" id="format">
+    <div class="format">
+      <div class="format__text" data-reveal>
+        <p class="eyebrow">The format</p>
+        <h2 class="title">It's just folders.</h2>
+        <p class="lede">Every folder is a node. A small <code>.meta</code> file gives it a title, a type and a status. That is the whole format: readable by people, writable by agents, versioned with git.</p>
+      </div>
+      <div class="tree" id="tree" data-reveal style="--d:1" aria-hidden="true">
+        <p style="--i:0"><span>nn-representations/</span></p>
+        <p style="--i:1"><span>  GOAL.md</span><em>charter</em></p>
+        <p style="--i:2"><span>  reach/</span><em>root question</em></p>
+        <p style="--i:3"><span>    piecewise-linear/</span><em><i class="dot dot--field"></i>field</em></p>
+        <p style="--i:4"><span>      region-counting/</span><em><i class="dot dot--proven"></i>proven</em></p>
+        <p style="--i:5"><span>        _experiments/exp-031/</span><em><i class="dot dot--field"></i>experiment</em></p>
+        <p style="--i:6"><span>      pruning-order/</span><em><i class="dot dot--added"></i>added</em></p>
+        <p style="--i:7"><span>    algebraic-topology/</span><em><i class="dot dot--field"></i>field</em></p>
+        <p style="--i:8"><span>      gluing-invariants/</span><em><i class="dot dot--open"></i>open</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="get" id="get">
+    <div class="get__card">
+      <svg class="get__mark" id="bloom" data-mark viewBox="0 0 10 10" aria-hidden="true"></svg>
+      <div class="get__copy">
+        <h2 class="get__title" data-reveal>Stop re-searching.</h2>
+        <p class="get__sub" data-reveal style="--d:1">Reach for the results in front of you.</p>
+      </div>
+      <div class="get__options">
+        <article class="option" data-reveal style="--d:2">
+          <p class="option__kind">Desktop app</p>
+          <p class="option__note">macOS · Windows · Linux</p>
+          <a class="btn btn--cream" href="#get" data-link="download"><svg class="icon"><use href="#i-down"/></svg>Download<span class="soon">soon</span></a>
+        </article>
+        <article class="option" data-reveal style="--d:3">
+          <p class="option__kind">Web preview</p>
+          <p class="option__note">Explore a real research map in your browser</p>
+          <a class="btn btn--ghost-light" href="#get" data-link="preview">Open preview<svg class="icon"><use href="#i-arrow"/></svg><span class="soon">soon</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">
+    <svg class="mark" data-mark viewBox="0 0 10 10" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="wordmark">reach</span>
+  </div>
+  <nav class="footer__cols" aria-label="Footer">
+    <div>
+      <p>Product</p>
+      <a href="#idea">Idea</a>
+      <a href="#how">How it works</a>
+      <a href="#app">The app</a>
+    </div>
+    <div>
+      <p>Direction</p>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#format">The format</a>
+    </div>
+    <div>
+      <p>Get reach</p>
+      <a href="#get" data-link="download">Download</a>
+      <a href="#get" data-link="preview">Web preview</a>
+    </div>
+  </nav>
+  <p class="footer__legal"><span>© 2026 reach</span><span>Made in Munich</span></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/mark.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

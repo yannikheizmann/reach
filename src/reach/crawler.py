@@ -6,7 +6,8 @@ The project structure this parses (the "NN" format):
     <project>/
       GOAL.md        project charter (project context, not a node)
       GRAPH.json     optional project-level index (entry-relative paths)
-      reach/         THE entry folder
+      _reach/        THE entry folder (reserved name, like the
+                     other framework-named folders)
         .meta        the root node's description (a broad question /
                      goal) — every folder has a .meta: the node's
                      metadata file (title + description)
@@ -76,9 +77,9 @@ def find_entry(root):
         entries = sorted(os.listdir(root))
     except OSError:
         return None
-    if os.path.isdir(os.path.join(root, "reach")) and \
-            os.path.isfile(os.path.join(root, "reach", ".meta")):
-        return "reach"
+    if os.path.isdir(os.path.join(root, "_reach")) and \
+            os.path.isfile(os.path.join(root, "_reach", ".meta")):
+        return "_reach"
     candidates = [e for e in entries
                   if e not in DEFAULT_IGNORE
                   and os.path.isdir(os.path.join(root, e))
@@ -156,6 +157,23 @@ class ExperimentNode(Node):
     kind = "experiment"
     display = "Experiment"
     folder_names = ("_experiments",)
+
+
+@register
+class ClaimNode(Node):
+    """The formalized outcomes of a research node's experiments —
+    the bubble: novel claims packed from run results. Each
+    subfolder of the reserved `_claims` folder is one claim node;
+    its .meta front matter carries id/type/status/summary, its
+    body IS the claim statement. `type` (the work-level field)
+    lives here: hypothesis | finding | open-question | limitation.
+    Proofs and machine verifications (Lean etc.) are the claim's
+    attached artifacts (proof.md, _code/, _output/)."""
+    kind = "claim"
+    display = "Claim"
+    folder_names = ("_claims",)
+    type_names = ("hypothesis", "finding", "open-question",
+                  "limitation")
 
 
 #: the well-defined status set (FORMAT.md); a node's status must be
@@ -583,6 +601,8 @@ class Graph:
                 self._register_literature(crel, cpath, depth + 1)
             elif K is ExperimentNode:
                 self._register_experiments(crel, cpath, depth + 1)
+            elif K is ClaimNode:
+                self._register_claims(crel, cpath, depth + 1)
             elif RK:
                 for rf in cfiles:
                     if not rf.endswith(RK.record_ext) or rf == ".meta":
@@ -603,7 +623,7 @@ class Graph:
                     self.edges.append({"from": crel, "to": relf,
                                        "type": "contains", "note": "",
                                        "origin": "tree"})
-            if K in (LiteratureNode, ExperimentNode):
+            if K in (LiteratureNode, ExperimentNode, ClaimNode):
                 continue        # children already registered internally
             self._walk(cpath, crel, depth + 1)
 
@@ -807,6 +827,69 @@ class Graph:
             if os.path.isdir(sub):
                 self._register_experiment_children(nid, sub,
                                                    depth + 1)
+            ej = load_json(os.path.join(p, ".edges"))
+            if isinstance(ej, list):
+                for e in ej:
+                    if isinstance(e, dict) and "to" in e:
+                        self._pending_edges.append((nid, e))
+
+    def _register_claims(self, crel, cpath, depth):
+        """Reserved `_claims` folder: one SUBFOLDER = one claim
+        node. The body of its .meta IS the claim statement (frozen
+        at registration); `type` selects the work-level class
+        (hypothesis/finding/open-question/limitation); proofs and
+        machine verifications (Lean etc.) ride along as artifacts
+        (proof.md, _code/, _output/)."""
+        for sf in sorted(os.listdir(cpath)):
+            p = os.path.join(cpath, sf)
+            if not os.path.isdir(p) or sf in self.ignore \
+                    or sf.startswith("."):
+                continue
+            nid = "%s/%s" % (crel, sf)
+            if os.path.isfile(os.path.join(p, ".meta")):
+                fm, content = parse_front_matter(
+                    read_text(os.path.join(p, ".meta")))
+            else:
+                fm, content = {}, ""
+            files = [fn for fn in sorted(os.listdir(p))
+                     if fn != ".meta"
+                     and os.path.isfile(os.path.join(p, fn))]
+            ctype = fm.get("type")
+            if ctype not in ClaimNode.type_names:
+                print("  warning: %s: claim type %r is not one of %s"
+                      % (nid, ctype, ", ".join(ClaimNode.type_names)))
+            status = fm.get("status")
+            check_status(nid, status)
+            if fm.get("origin"):
+                print("  warning: %s: origin unused on claims — a "
+                      "claim is by definition the agent's own" % nid)
+            self.nodes[nid] = {
+                "id": nid, "parent": crel, "depth": depth,
+                "path": nid, "kind": ClaimNode.kind,
+                "uid": fm.get("id"), "origin": None,
+                "type": ctype,
+                "title": fm.get("title") or first_heading(content)
+                or display_title_from_slug(sf),
+                "status": status, "summary": fm.get("summary"),
+                "source": fm.get("source"),
+                "doc": ".meta" if content else None,
+                "docText": content, "files": files, "isFile": False,
+            }
+            if fm.get("id"):
+                if fm["id"] in self._uid:
+                    print("  warning: duplicate node id %r (%s) — the "
+                          "first occurrence wins"
+                          % (fm["id"], self._uid[fm["id"]]))
+                else:
+                    self._uid[fm["id"]] = nid
+            self.edges.append({"from": crel, "to": nid,
+                               "type": "contains", "note": "",
+                               "origin": "tree"})
+            ej = load_json(os.path.join(p, ".edges"))
+            if isinstance(ej, list):
+                for e in ej:
+                    if isinstance(e, dict) and "to" in e:
+                        self._pending_edges.append((nid, e))
 
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:

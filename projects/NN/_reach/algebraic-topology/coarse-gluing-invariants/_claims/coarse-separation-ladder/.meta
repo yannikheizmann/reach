@@ -1,0 +1,17 @@
+---
+id: coarse-separation-ladder
+title: Coarse rungs of glued wall data separate certified f-equal pairs
+type: hypothesis
+status: registered
+summary: Rungs G0–G2 of the separation ladder — below the Kahlert–Chua G3 anchor — distinguish nets that share the same wall layout yet compute different functions.
+source: research repo audits/fe-p3-gluing-separation/skeleton.md (2026-11-23; scan-cleared SCOPED-NOVEL)
+---
+**Hypothesis (registered, unfired).** Coarse rungs of glued local
+wall data (G0–G2, below the full jump datum) separate certified
+f-equal net pairs — specifically the 91 λ78 witnesses — that
+parameter-side and arrangement-side invariants conflate; and the
+sheaf-cohomology layer stays vacuous outside the designed family
+or reveals real gluing content out there.
+
+**Falsifier.** The frozen bars W-FE3/K-FE3/X-FE3, adjudicated at
+the probe's landing (fires after P-V41).

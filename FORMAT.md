@@ -21,7 +21,7 @@ overlaps.
   GRAPH.json   OPTIONAL. Project-level index: metadata and typed
                edges. Paths are relative to the entry folder
                ("." = the entry folder itself).
-  reach/       THE ENTRY FOLDER — the single folder the graph lives
+  _reach/      THE ENTRY FOLDER — the single folder the graph lives
                in (looked up as reach/). Everything beside it
                (git, meta, tools, logs) is project context.
     .meta    REQUIRED. The root node's description file —
@@ -37,7 +37,7 @@ overlaps.
                what kind of document they are.
 ```
 
-The entry folder is looked up as `research/` (else: the unique child
+The entry folder is looked up as `_reach/` (else: the unique child
 folder carrying a `.meta`).
 
 **Organize by research structure, not by document kind.** A
@@ -110,6 +110,16 @@ research direction. Each reserved name has one registered meaning:
   between works that are both present — keys resolve project-wide,
   so papers can cite across topics. Adding a paper to the graph
   = adding an entry.
+- **`_claims/`** — the formalized outcomes of the containing
+  node's research: **one subfolder = one claim node** (kind
+  `claim`). Its `.meta` body IS the claim statement (frozen at
+  registration); front matter carries `id`/`title`/**`type`**
+  (`hypothesis` | `finding` | `open-question` | `limitation` —
+  the work-level types)/`status`/`summary`/`source`. Proofs
+  (`proof.md`) and machine verifications (Lean sources in
+  `_code/`) ride along as artifacts; machine corroboration goes
+  to `_output/`. The claim's `.edges` declare its evidence
+  (`tested-by` → the experiments that support it).
 - **`_experiments/`** — the agent's OWN progress for its containing
   node: the layer where new work happens. **One subfolder = one
   experiment node** (kind `experiment`) with a canonical layout —

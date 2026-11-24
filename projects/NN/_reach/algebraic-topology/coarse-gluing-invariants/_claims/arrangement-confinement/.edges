@@ -1,0 +1,6 @@
+[
+  {"to": "@exp-030-wall-carrier-outofsample", "type": "tested-by",
+   "note": "the out-of-sample confinement bar (728/728) is the claim's preregistered evidence"},
+  {"to": "@exp-040-arrangement-confinement-closed-form", "type": "tested-by",
+   "note": "the closed-form confirmation (0 falsifiers / 2,405 symmetric entries) is the claim's registered evidence"}
+]
