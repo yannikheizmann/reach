@@ -23,8 +23,10 @@ Every "Download" and "Web preview" button on the page picks these up and drops i
 
 ## Logo
 
-The mark is generated, not drawn: `js/mark.js` describes the rays (a 24-ray version, and a
-sturdier 16-ray version for small sizes). After changing it, regenerate the SVG files and the
+The mark is generated, not drawn. `js/mark.js` holds the arm shape traced from the source
+poster (sixteen arms, long and short alternating) plus three numbers that depart from it: how
+far the left and right arms are stretched, and how flat the outer end of each bulb is. A
+sturdier variant of the same mark is used at small sizes. After changing it, regenerate the SVG files and the
 inline copies in `index.html`:
 
 ```sh

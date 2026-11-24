@@ -16,10 +16,11 @@ fs.writeFileSync(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${full.viewBox}" fill="${INK}">${full.markup}</svg>\n`,
 );
 
-const height = Number(small.viewBox.split(" ")[3]);
+const [, , width, height] = small.viewBox.split(" ").map(Number);
+const side = Math.max(width, height);
 fs.writeFileSync(
   path.join(root, "assets", "favicon.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-height / 2} ${-height / 2} ${height} ${height}">` +
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-side / 2} ${-side / 2} ${side} ${side}">` +
     `<style>path{fill:${INK}}@media(prefers-color-scheme:dark){path{fill:${CREAM}}}</style>${small.markup}</svg>\n`,
 );
 

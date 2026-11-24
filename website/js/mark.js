@@ -2,56 +2,65 @@
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.ReachMark = factory();
 })(typeof self !== "undefined" ? self : this, function () {
-  // Ray lengths are fractions of the longest ray; `between` lists the rays from one cardinal ray to the next.
+  const ARM_COUNT = 16;
+
+  // Measured on the source poster, as fractions of an arm's length: sixteen arms, long and short alternating.
+  // `slope` is the wedge's half-width per unit length, `flare` where it starts to widen, `radius` the bulb,
+  // `join` the angle (from the tip) at which the flare meets the bulb, and the two handles shape the flare.
+  const TRACED = { short: 0.4366, slope: 0.06517, flare: 0.4231, radius: 0.13965, join: 115.5, handleIn: 0.1177, handleOut: 0.1421 };
+
+  // Departures from the poster, where every long arm is equally long and every bulb ends in a half circle.
+  const STRETCH = 1.18; // left and right arms relative to top and bottom
+  const CAP = 0.62; // depth of the bulb's outer half; 1 is the poster's half circle
+  const SQUARE = 0.62; // corner tightness of that outer half; 0.5523 is a true ellipse
+
   const VARIANTS = {
-    full: { vertical: 1, horizontal: 0.82, between: [0.5, 0.34, 0.64, 0.34, 0.5], halfAngle: 3.2, bulb: 0.145, taper: 0.035 },
-    // Fewer, sturdier rays so the mark stays legible at favicon and navigation sizes.
-    small: { vertical: 1, horizontal: 0.82, between: [0.38, 0.6, 0.38], halfAngle: 4.6, bulb: 0.15, taper: 0.02 },
+    full: TRACED,
+    // Thicker wedges and bulbs so the mark stays legible at favicon and navigation sizes.
+    small: { ...TRACED, short: 0.47, slope: 0.088, flare: 0.36, radius: 0.165 },
   };
-  const FLARE = 3.4;
-  const NECK = 1.9;
 
   const round = (n) => +n.toFixed(2);
 
-  // A ray leaves the centre as a thin wedge and swells into a round drop.
-  function rayPath(length, bulb, halfAngle) {
-    const slope = Math.tan((halfAngle * Math.PI) / 180);
-    const centre = length - bulb;
-    const neck = Math.max(centre - FLARE * bulb, centre * 0.25);
-    const neckY = neck * slope;
-    const c1x = neck + NECK * bulb;
-    const c1y = c1x * slope;
-    const c2x = centre - 0.75 * bulb;
+  function armPath(length, shape) {
+    const { slope, flare, radius, join, handleIn, handleOut } = shape;
+    const phi = (join * Math.PI) / 180;
+    const centre = 1 - radius * CAP;
+    const along = Math.hypot(1, slope);
+    const start = [flare, slope * flare];
+    const startHandle = [flare + handleIn / along, slope * flare + (handleIn * slope) / along];
+    const meet = [centre + radius * Math.cos(phi), radius * Math.sin(phi)];
+    const meetHandle = [meet[0] - handleOut * Math.sin(phi), meet[1] + handleOut * Math.cos(phi)];
+    const widest = [centre, radius];
+    const capHandle = [centre + radius * CAP * SQUARE, radius];
+    const tipHandle = [1, radius * SQUARE];
+    const r = round(radius * length);
+    const at = ([x, y], side = 1) => `${round(x * length)} ${round(y * length * side)}`;
     return (
-      `M0 0L${round(neck)} ${round(neckY)}` +
-      `C${round(c1x)} ${round(c1y)} ${round(c2x)} ${round(bulb)} ${round(centre)} ${round(bulb)}` +
-      `A${round(bulb)} ${round(bulb)} 0 1 0 ${round(centre)} ${round(-bulb)}` +
-      `C${round(c2x)} ${round(-bulb)} ${round(c1x)} ${round(-c1y)} ${round(neck)} ${round(-neckY)}Z`
+      `M0 0L${at(start)}C${at(startHandle)} ${at(meetHandle)} ${at(meet)}A${r} ${r} 0 0 0 ${at(widest)}` +
+      `C${at(capHandle)} ${at(tipHandle)} ${at([1, 0])}C${at(tipHandle, -1)} ${at(capHandle, -1)} ${at(widest, -1)}` +
+      `A${r} ${r} 0 0 0 ${at(meet, -1)}C${at(meetHandle, -1)} ${at(startHandle, -1)} ${at(start, -1)}Z`
     );
   }
 
   function rays(variant = "full", scale = 100) {
     const shape = VARIANTS[variant];
-    const perQuadrant = shape.between.length + 1;
-    const count = perQuadrant * 4;
-    return Array.from({ length: count }, (_, index) => {
-      const step = index % perQuadrant;
-      const cardinal = index % (perQuadrant * 2) === 0 ? shape.vertical : shape.horizontal;
-      const fraction = step === 0 ? cardinal : shape.between[step - 1];
-      const length = fraction * scale;
-      const bulb = length * (shape.bulb - shape.taper * (1 - fraction));
-      return { angle: -90 + (index * 360) / count, length, bulb, d: rayPath(length, bulb, shape.halfAngle) };
+    return Array.from({ length: ARM_COUNT }, (_, index) => {
+      const angle = -90 + (index * 360) / ARM_COUNT;
+      const a = (angle * Math.PI) / 180;
+      const envelope = 1 / Math.hypot(Math.cos(a) / STRETCH, Math.sin(a));
+      const length = scale * envelope * (index % 2 ? shape.short : 1);
+      return { angle, length, bulb: length * shape.radius, d: armPath(length, shape) };
     });
   }
 
-  function viewBox(variant = "full", scale = 100, pad = 3) {
+  function viewBox(variant = "full", scale = 100, pad = 2) {
     let x = 0;
     let y = 0;
     for (const ray of rays(variant, scale)) {
       const a = (ray.angle * Math.PI) / 180;
-      const reach = ray.length - ray.bulb;
-      x = Math.max(x, Math.abs(Math.cos(a)) * reach + ray.bulb);
-      y = Math.max(y, Math.abs(Math.sin(a)) * reach + ray.bulb);
+      x = Math.max(x, Math.abs(Math.cos(a)) * ray.length + Math.abs(Math.sin(a)) * ray.bulb);
+      y = Math.max(y, Math.abs(Math.sin(a)) * ray.length + Math.abs(Math.cos(a)) * ray.bulb);
     }
     const w = Math.ceil(x + pad);
     const h = Math.ceil(y + pad);
