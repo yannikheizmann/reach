@@ -7,6 +7,10 @@
    "math",
    "__pycache__",
    ".git"
+  ],
+  "startCollapsed": [
+   "audits",
+   "experiments"
   ]
  },
  "nodes": {

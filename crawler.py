@@ -211,6 +211,10 @@ class Graph:
                 "subtitle": mi.get("subtitle", ""),
                 "goal": self.nodes["."]["docText"],
                 "root": ".",
+                "startCollapsed": [
+                    p for p in mi.get("startCollapsed", [])
+                    if p in self.nodes
+                ],
             },
             "nodes": list(self.nodes.values()),
             "edges": self.edges,

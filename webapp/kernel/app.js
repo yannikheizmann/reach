@@ -64,6 +64,9 @@ export class App {
     const data = await source.load();
     const { GraphModel } = await import("../core/model.js");
     this.state.model = new GraphModel(data);
+    // folders the project asks to start folded (calmer first view)
+    this.state.collapsed = new Set(
+      this.state.model.meta().startCollapsed || []);
     document.title = this.state.model.meta().title || "research graph";
     // shell identity (title bar content comes from the data, not code)
     const meta = this.state.model.meta();
@@ -100,7 +103,75 @@ export class App {
     this.bus.on("canvas:background-click", () => this.select(null));
     this.state.ready = true;
     this._update("boot");
+    if (new URLSearchParams(location.search).get("selftest"))
+      this._selftest();
     return this;
+  }
+
+  /** Headless smoke suite (?selftest=1): exercises the booted
+   *  pipeline end-to-end and reports results into the DOM so a
+   *  headless browser (or a human) can verify. Kernel-level only:
+   *  no project knowledge, no renderer internals. */
+  _selftest() {
+    const m = this.state.model;
+    const t = (name, ok, extra) => ({ name, ok: !!ok,
+      extra: extra === undefined ? "" : String(extra) });
+    const checks = [];
+    const vis0 = this.visibleIds();
+    checks.push(t("ready", this.state.ready));
+    checks.push(t("model nodes > 0", m.nodes().length > 0,
+      m.nodes().length));
+    checks.push(t("model edges > 0", m.edges().length > 0,
+      m.edges().length));
+    checks.push(t("header shows title",
+      this._els.header.textContent.includes(
+        m.meta().title || "") && !!m.meta().title));
+    checks.push(t("canvas mounted",
+      !!this._els.canvas.querySelector("canvas")));
+    checks.push(t("startCollapsed applied",
+      (m.meta().startCollapsed || [])
+        .every(p => this.state.collapsed.has(p)),
+      [...this.state.collapsed].join(",")));
+    checks.push(t("collapsed subtrees hidden",
+      [...this.state.collapsed].every(c =>
+        m.subtree(c).every(id => !vis0.has(id)))));
+    const someId = m.nodes()[Math.floor(
+      m.nodes().length / 2)].id;
+    this.select(someId);
+    const docEl = this._els.detail.querySelector(".detail-doc");
+    const secsEl = this._els.detail.querySelector(".detail-sections");
+    checks.push(t("select → detail open",
+      this._els.detail.classList.contains("open")));
+    checks.push(t("select → detail has content",
+      ((docEl && docEl.textContent) ||
+       (secsEl && secsEl.textContent) || "").trim().length > 0));
+    checks.push(t("selection recorded",
+      this.state.selection === someId, someId));
+    // navigate into a collapsed subtree from outside
+    if (this.state.collapsed.size) {
+      const c = [...this.state.collapsed][0];
+      const leaf = m.subtree(c)[0];
+      if (leaf) {
+        this.select(leaf);
+        checks.push(t("nav into collapsed expands",
+          this.visibleIds().has(leaf), leaf));
+        this.toggleCollapse(c); // restore fold for tidiness
+      }
+    }
+    const hits = m.search(m.nodes()[5].title.split(" ")[0], 3);
+    checks.push(t("search works", hits.length > 0, hits.length));
+    const pre = document.createElement("pre");
+    pre.id = "selftest-result";
+    const failed = checks.filter(c => !c.ok);
+    pre.textContent = JSON.stringify({
+      passed: checks.length - failed.length,
+      total: checks.length,
+      checks,
+    }, null, 1);
+    document.body.appendChild(pre);
+    console.log("[selftest]", failed.length ?
+      "FAILURES: " + failed.map(f => f.name).join("; ")
+      : "all " + checks.length + " checks passed");
   }
 
   _applyTheme(theme) {
@@ -112,11 +183,21 @@ export class App {
   select(id, { fromRenderer = false } = {}) {
     this.state.selection = id;
     const node = id && this.state.model.get(id);
-    if (node) this.detail.show(node);
-    else this.detail.hide();
+    if (node) {
+      // navigating into a collapsed subtree (search hit, edge link)
+      // expands the path to it — never center on a hidden node
+      if (!this.visibleIds().has(id)) {
+        for (const a of this.state.model.ancestors(id))
+          this.state.collapsed.delete(a);
+        this.state.collapsed.delete(id);
+      }
+      this.detail.show(node);
+    } else {
+      this.detail.hide();
+    }
     this._els.main.classList.toggle("detail-open", !!node);
-    if (!fromRenderer) this.renderer.focusNode(id);
     this._update("select");
+    if (!fromRenderer) this.renderer.focusNode(id);
   }
 
   toggleCollapse(id) {

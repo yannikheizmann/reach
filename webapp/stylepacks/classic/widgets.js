@@ -84,13 +84,19 @@ export const TypeFilterWidget = {
     this._built = true;
     const tokens =
       this.ctx.app.registry.resolve("Theme").tokens();
-    const mk = (container, entries, kind) => {
+    const nodeCnt = {}, edgeCnt = {};
+    for (const n of m.nodes())
+      if (n.type) nodeCnt[n.type] = (nodeCnt[n.type] || 0) + 1;
+    for (const e of m.edges())
+      if (e.type !== "contains")
+        edgeCnt[e.type] = (edgeCnt[e.type] || 0) + 1;
+    const mk = (container, entries, counts, kind) => {
       container.innerHTML = entries.map(([id, label, color]) =>
         `<label class="filter-chip ${kind}">
            <span class="dot" style="background:${color}"></span>
            <input type="checkbox" checked data-id="${id}">
            <span>${label}</span>
-           <span class="count"></span>
+           <span class="count">${counts[id] || 0}</span>
          </label>`).join("");
       container.querySelectorAll("input").forEach(cb =>
         cb.addEventListener("change", () => {
@@ -100,10 +106,12 @@ export const TypeFilterWidget = {
         }));
     };
     mk(this.typesEl,
-      m.types.map(t => [t, t, tokens.node.typeColor(t)]), "node");
+      m.types.map(t => [t, t, tokens.node.typeColor(t)]),
+      nodeCnt, "node");
     mk(this.edgesEl,
       m.edgeTypes.filter(t => t !== "contains")
-        .map(t => [t, t, tokens.edge.typeColor(t)]), "edge");
+        .map(t => [t, t, tokens.edge.typeColor(t)]),
+      edgeCnt, "edge");
   },
 
   _apply() {

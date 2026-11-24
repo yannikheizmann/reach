@@ -89,6 +89,18 @@ Restyling the app = implementing the contracts differently and
 selecting them in `webapp/config.js` (one line per interface).
 The kernel and the core model never change.
 
+Headless smoke suite: open `index.html?selftest=1` — the kernel
+runs an end-to-end check suite (model, layout state, selection,
+detail panel, collapsed-subtree navigation, search) and prints
+a JSON report into the DOM (`#selftest-result`), e.g. for CI:
+
+```sh
+python3 crawler.py projects/research -o webapp --serve &
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --virtual-time-budget=25000 \
+  --dump-dom http://127.0.0.1:8734/index.html?selftest=1
+```
+
 ## Layout
 
 ```

@@ -57,7 +57,8 @@ files are strictly additive — they refine, they never replace content.
   "meta": {
     "title": "Optional project title override",
     "subtitle": "Optional subtitle",
-    "ignore": ["logs", "oversight"]
+    "ignore": ["logs", "oversight"],
+    "startCollapsed": ["audits", "experiments"]
   },
   "nodes": {
     "audits/h040-input-symmetry-discovery": {
@@ -82,6 +83,11 @@ files are strictly additive — they refine, they never replace content.
 
 Keys of `nodes` are project-root-relative paths — folders or files.
 Entries for folders merge with (and override) any `node.json`.
+
+`meta.startCollapsed` — root-relative folder paths whose subtrees
+the webapp starts folded (double-click, or any navigation into
+them, expands). Optional; use it when a branch holds so many
+leaf nodes that the opening view would be noisy.
 
 ## Edges
 

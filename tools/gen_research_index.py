@@ -382,6 +382,7 @@ graph = {
             "— graph view of hypotheses, tests, results, and "
             "open questions (2026-11-24)",
         "ignore": ["logs", "math", "__pycache__", ".git"],
+        "startCollapsed": ["audits", "experiments"],
     },
     "nodes": dict({
         ".": {
