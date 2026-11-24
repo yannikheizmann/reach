@@ -19,7 +19,7 @@ const NODE_FIELDS = {
 };
 const OPTIONAL_FIELDS = {
   parent: ["string", "null"], type: ["string", "null"],
-  kind: ["string", "null"],
+  kind: ["string", "null"], uid: ["string", "null"],
   status: ["string", "null"], summary: ["string", "null"],
   docText: ["string", "null"], files: "array", isFile: "boolean",
   doc: ["string", "null"], path: "string",

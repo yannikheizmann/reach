@@ -112,11 +112,29 @@ research direction. Each reserved name has one registered meaning:
 ## Edges
 
 - **`contains`** — automatic: parent → child, one per tree relation.
+- **`.meta` front matter** (optional, for agent-written structure):
+  a node may declare machine metadata at the top of its `.meta`:
+  ```markdown
+  ---
+  id: coarse-gluing-invariants
+  type: direction
+  status: registered-unfired
+  ---
+  # Coarse gluing invariants
+  …prose…
+  ```
+  `id` is the node's **stable, project-unique handle** — it does
+  not change when folders are renamed. Merge order: convention <
+  `node.json` < `.meta` front matter < `GRAPH.json`.
 - **`.edges`** (optional, inside any node folder): the node's
   declared relations — a JSON list of
-  `{"to": "<entry-relative path>", "type": "...", "note": "..."}`.
+  `{"to": "<target>", "type": "...", "note": "..."}`.
   This is how dependencies on other families / nodes are expressed
   (no symbolic links): each entry becomes a typed graph edge.
+  Target addressing: **`"@id"`** — stable reference (recommended;
+  survives renames; may be written before the target exists — the
+  edge stays dormant, warned, until the target declares that id) —
+  or an entry-relative path as a quick local reference.
 - **`GRAPH.json` `edges`** — same shape, plus `from`. This is where
   family overlaps live.
 - Edge endpoints must exist (folder or declared file-node); the

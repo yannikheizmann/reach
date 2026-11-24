@@ -1,4 +1,6 @@
 [
-  {"to": "group-and-invariant-theory", "type": "reuses",
-   "note": "consumes the 91 certified f-equal λ78 witness pairs produced by H043/P-G43"}
+  {"to": "@group-and-invariant-theory", "type": "reuses",
+   "note": "consumes the 91 certified f-equal λ78 witness pairs produced by H043/P-G43"},
+  {"to": "@terminal-sheaf-cohomology", "type": "follows",
+   "note": "direction (c) survives refined after the cohomology probe defined the sheaf machinery and direction (b) closed"}
 ]

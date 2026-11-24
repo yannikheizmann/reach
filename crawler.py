@@ -166,6 +166,23 @@ def display_title_from_slug(name):
     return s[:1].upper() + s[1:] if s else name
 
 
+def parse_front_matter(text):
+    """`.meta` front matter: a leading `---` block of `key: value`
+    lines (machine metadata) before the human description. Returns
+    (front_matter_dict, description_markdown)."""
+    if text.startswith("---"):
+        m = re.match(r"^---\s*\n(.*?)\n---\s*\n?", text, re.S)
+        if m:
+            fm = {}
+            for line in m.group(1).splitlines():
+                if ":" not in line:
+                    continue
+                k, v = line.split(":", 1)
+                fm[k.strip().lower()] = v.strip()
+            return fm, text[m.end():]
+    return {}, text
+
+
 # ------------------------------------------------------------- bibtex
 def parse_bibtex(text):
     """Minimal stdlib BibTeX parser: returns a list of
@@ -315,6 +332,8 @@ class Graph:
         self.goal_text = ""
         self._lit_index = {}     # bib key -> node id (project-wide)
         self._lit_refs = []      # (node id, [referenced keys])
+        self._uid = {}           # declared stable id -> node id
+        self._pending_edges = [] # (rel, edge) — resolved after the walk
 
     # -- metadata merge (convention < node.json < GRAPH.json) -------
     def meta_for(self, rel, folder, files):
@@ -323,6 +342,16 @@ class Graph:
         nj = load_json(os.path.join(folder, "node.json"))
         if isinstance(nj, dict):
             m.update({k: nj[k] for k in m if k in nj})
+        # .meta front matter (machine metadata; the description
+        # below it is the node's content)
+        fm, _ = parse_front_matter(
+            read_text(os.path.join(folder, ".meta")))
+        for k in ("title", "type", "status", "summary"):
+            if fm.get(k):
+                m[k] = fm[k]
+        m["uid"] = fm.get("id") or None
+        if str(fm.get("hide", "")).lower() == "true":
+            m["hide"] = True
         gm = self.meta.get("nodes", {}).get(rel)
         if isinstance(gm, dict):
             m.update({k: gm[k] for k in m if k in gm})
@@ -363,14 +392,17 @@ class Graph:
 
         # the root node: the entry folder's .meta (same file name
         # as every other node's description file)
-        root_text = read_text(os.path.join(self.base, ".meta"))
         rmeta = self.meta.get("nodes", {}).get(".", {}) or {}
+        rfm, root_text = parse_front_matter(
+            read_text(os.path.join(self.base, ".meta")))
+        if rfm.get("id"):
+            self._uid[rfm["id"]] = "."
         root_files = [f for f in sorted(os.listdir(self.base))
                       if f != ".meta"
                       and os.path.isfile(os.path.join(self.base, f))]
         self.nodes["."] = {
             "id": ".", "parent": None, "depth": 0, "path": ".",
-            "kind": RootNode.kind,
+            "kind": RootNode.kind, "uid": rfm.get("id"),
             "type": rmeta.get("type", "goal"),
             "title": rmeta.get("title") or first_heading(root_text)
             or mi.get("title") or self.entry,
@@ -388,6 +420,19 @@ class Graph:
                 if t and t != src:
                     self._add_edge(src, t, "cites",
                                    "bib references", "index")
+
+        # declared .edges relations (deferred: @id targets may
+        # reference nodes declared anywhere in the tree, or later)
+        for rel, e in self._pending_edges:
+            to = e["to"]
+            if isinstance(to, str) and to.startswith("@"):
+                to = self._uid.get(to[1:])
+                if not to:
+                    print("  note: dormant relation from %s — target id "
+                          "'@%s' not declared yet" % (rel, e["to"][1:]))
+                    continue
+            self._add_edge(rel, to, e.get("type", "link"),
+                           e.get("note", ""), "index")
 
         # links in a node's .meta that point at other nodes become
         # typed `cites` edges (literature and cross-references)
@@ -449,16 +494,27 @@ class Graph:
             m = self.meta_for(crel, cpath, cfiles)
             if not m["title"]:
                 m["title"] = display_title_from_slug(name)
-            doc_text = read_text(os.path.join(cpath, m["doc"])) if m["doc"] \
-                else ""
+            doc_text = parse_front_matter(
+                read_text(os.path.join(cpath, ".meta")))[1] \
+                if m["doc"] == ".meta" \
+                else (read_text(os.path.join(cpath, m["doc"])) if m["doc"]
+                      else "")
             self.nodes[crel] = {
                 "id": crel, "parent": rel, "depth": depth,
-                "path": crel, "kind": K.kind, "type": m["type"],
+                "path": crel, "kind": K.kind, "uid": m.get("uid"),
+                "type": m["type"],
                 "title": m["title"],
                 "status": m["status"], "summary": m["summary"],
                 "doc": m["doc"], "docText": doc_text,
                 "files": cfiles, "isFile": False,
             }
+            if m.get("uid"):
+                if m["uid"] in self._uid:
+                    print("  warning: duplicate node id %r (%s) — the "
+                          "first occurrence wins"
+                          % (m["uid"], self._uid[m["uid"]]))
+                else:
+                    self._uid[m["uid"]] = crel
             if not m["hide"]:
                 self.edges.append({"from": rel, "to": crel,
                                    "type": "contains", "note": "",
@@ -488,13 +544,13 @@ class Graph:
                                        "type": "contains", "note": "",
                                        "origin": "tree"})
             self._walk(cpath, crel, depth + 1)
-        # per-folder .edges (declared relations)
+        # per-folder .edges (declared relations — deferred: @id
+        # targets may point at nodes created later in the walk)
         ej = load_json(os.path.join(folder, ".edges"))
         if isinstance(ej, list):
             for e in ej:
                 if isinstance(e, dict) and "to" in e:
-                    self._add_edge(rel, e["to"], e.get("type", "link"),
-                                   e.get("note", ""), "index")
+                    self._pending_edges.append((rel, e))
         # file-nodes physically inside this folder
         for relf, fm in self.declared_files.items():
             d = os.path.dirname(relf)

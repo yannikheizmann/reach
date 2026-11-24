@@ -127,6 +127,39 @@ project is structured; FORMAT.md is the concise public spec.)
   throttles per IP) → a warning, and the node keeps its bib
   metadata; the next successful crawl fills the permanent cache.
 
+## D10 — Stable identity for agent-written structure (2026-11-24)
+
+The folder tree will be written by research agents working live, so
+references must survive renames and reorganization.
+
+- **One file per node**: `.meta` carries the machine metadata and
+  the human description together. It may start with a *front
+  matter* block:
+  ```markdown
+  ---
+  id: coarse-gluing-invariants
+  type: direction
+  status: registered-unfired
+  ---
+  # Coarse gluing invariants
+  …prose description…
+  ```
+  Front matter keys: `id` (stable handle), `type`, `status`,
+  `summary`, `title` — they fill the node's metadata; the block is
+  stripped from the displayed content.
+- **`id` is the stable, project-unique name of a node** — it does
+  not change when folders are renamed or moved. The crawler builds
+  the project-wide id→node index; duplicates warn.
+- **`.edges` targets have two address forms**:
+  - `"@id"` — stable reference (recommended for agents; survives
+    renames; may be written *before* the target exists — the edge
+    stays dormant, warned, until the target declares that id);
+  - entry-relative path — a quick local reference.
+- Literature already has the same mechanism: bib keys are the
+  project-wide stable ids of literature nodes.
+- `node.json` remains supported (merge order: convention <
+  node.json < `.meta` front matter < GRAPH.json).
+
 ## D9 — Recursion: sub-research fields; the relations file (2026-11-24)
 
 - **Recursion**: a sub-research field is the SAME thing as a family
@@ -140,7 +173,7 @@ project is structured; FORMAT.md is the concise public spec.)
   This is how dependencies on other families (and anything else
   outside the folder) are expressed. The crawler turns each entry
   into a typed graph edge. (Replaces the old `edges.json` name for
-  uniformity with `.meta`.)
+  uniformity with `.meta`)
 - Deferred idea (noted, not specified): automatically sorting a
   topic's literature into a tree-like structure — identifying broad
   papers vs papers that belong to subfields.
