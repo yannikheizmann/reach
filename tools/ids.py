@@ -13,14 +13,18 @@ tool reports it and can heal it:
           .edges files accordingly
 
 Usage:
-  python3 tools/ids.py <project-root>          # check
-  python3 tools/ids.py <project-root> fix      # heal drift
+  python3 tools/ids.py <project-root>              # check
+  python3 tools/ids.py <project-root> fix          # heal drift
+  python3 tools/ids.py <project-root> watch [SEC]  # watch moves/renames
 
 Zero third-party dependencies; reuses the crawler's parser.
 """
+import contextlib
+import io
 import os
 import re
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(
     __file__))))
@@ -146,15 +150,98 @@ def fix(g):
     print("done — re-run the crawler to verify")
 
 
+def snapshot(g):
+    """Comparable audit state: {paths, drift, dormant, nodes}."""
+    ids = folder_ids(g)
+    drift = sorted((p, u) for p, u in ids.items()
+                   if u != p.rsplit("/", 1)[-1])
+    dormant = sorted((rel, e["to"]) for rel, e in g._pending_edges
+                     if isinstance(e.get("to"), str)
+                     and e["to"].startswith("@")
+                     and e["to"][1:] not in set(ids.values()))
+    return {"paths": ids, "drift": drift, "dormant": dormant,
+            "nodes": len(g.nodes)}
+
+
+def watch(root, interval=2.0):
+    """Poll the tree and report immediately, like an editor asking
+    to rename imports on a move:
+      - folder MOVED (same id, new path): references unaffected ✓
+      - folder RENAMED (id now diverges): drift — `fix` heals it
+      - a dormant relation resolving / appearing."""
+    print("watching %s — every %.0fs (Ctrl+C stops). Moves are "
+          "reference-safe by design; renames surface as drift."
+          % (root, interval))
+    sys.stdout.reconfigure(line_buffering=True)
+    last = None
+    while True:
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                g = Graph(root).crawl()
+            cur = snapshot(g)
+        except SystemExit:
+            print("  [%s] project root not crawlable right now"
+                  % time.strftime("%H:%M:%S"))
+            time.sleep(interval)
+            continue
+        ts = time.strftime("%H:%M:%S")
+        if last is None:
+            if cur["drift"]:
+                print("%s  ⚠ existing drift: %s"
+                      % (ts, ", ".join("%s→%r" % (p, u)
+                                       for p, u in cur["drift"])))
+            else:
+                print("%s  ✓ %d nodes, ids aligned, %d dormant "
+                      "relation(s)" % (ts, cur["nodes"],
+                                       len(cur["dormant"])))
+        else:
+            prev_paths, prev_drift, prev_dorm = (
+                last["paths"], dict(last["drift"]),
+                set(last["dormant"]))
+            for p, u in cur["paths"].items():
+                if prev_paths.get(p) is None \
+                        and u in prev_paths.values() \
+                        and (p, u) not in cur["drift"]:
+                    where = [op for op, ou in prev_paths.items()
+                             if ou == u]
+                    print("%s  ✅ moved: id %r now at %s (was %s) — "
+                          "references unaffected"
+                          % (ts, u, p, where[0] if where else "?"))
+            for p, u in cur["drift"]:
+                if (p, u) not in last["drift"]:
+                    print("%s  ⚠ DRIFT: %s declares id %r — run "
+                          "`python3 tools/ids.py <root> fix`"
+                          % (ts, p, u))
+            for p, u in prev_drift.items():
+                if (p, u) not in cur["drift"]:
+                    print("%s  ✓ drift healed: %s (id %r)"
+                          % (ts, p, u))
+            for d in cur["dormant"]:
+                if d not in prev_dorm:
+                    print("%s  ⚠ new dormant relation: %s -> %s"
+                          % (ts, d[0], d[1]))
+            for d in prev_dorm:
+                if d not in cur["dormant"]:
+                    print("%s  ✓ relation now resolves: %s -> %s"
+                          % (ts, d[0], d[1]))
+        last = cur
+        time.sleep(interval)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     root = os.path.abspath(sys.argv[1])
     mode = sys.argv[2] if len(sys.argv) > 2 else "check"
-    g = Graph(root).crawl()
     if mode == "fix":
+        g = Graph(root).crawl()
         fix(g)
+    elif mode == "watch":
+        interval = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0
+        watch(root, interval)
     else:
+        g = Graph(root).crawl()
         check(g)
 
 
