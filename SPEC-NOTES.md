@@ -272,6 +272,27 @@ The convention that keeps the tree agent-writable and readable:
   every new reserved location removes another category of
   process-language from the prose.
 
+## D17 — A novel field's literature lives with it (2026-11-24)
+
+- Literature granularity follows depth (D15): a research node's
+  own `_literature/` holds the works RELEVANT AT ITS LEVEL — at
+  families, the broad/survey layer; at subfields, the specific
+  works that define the line's slot. A novel subfield's nearest
+  works are part of what the field *is*: its novelty is claimed
+  against them.
+- **`.summary` is where a research node's citations live** (its
+  synthesis of the neighborhood, domain prose with
+  `_literature/...` links); the crawler draws typed `cites` edges
+  from BOTH `.meta` and `.summary` links, so references in the
+  synthesis are part of the graph without the prose pointing at
+  structure.
+- Applied: coarse-gluing-invariants/_literature now holds the 12
+  nearest works of its claim (from the novelty scan), each as one
+  node whose note carries the scan's exact delta — the mandatory
+  nearest (toric geometry), the Kahlert–Chua upper anchor, the
+  sheaf-theoretic neighborhood and traps, the parameter-side
+  hierarchy programs.
+
 ## D15 — Node documents (2026-11-24)
 
 - **`.meta` is THIN**: the machine front matter (`id`, `origin`,
