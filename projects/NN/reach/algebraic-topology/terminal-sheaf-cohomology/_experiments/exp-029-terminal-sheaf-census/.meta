@@ -2,13 +2,16 @@
 id: exp-029-terminal-sheaf-census
 title: exp-029 — Terminal-sheaf census + perturbation locality (FE-P1)
 status: landed
-summary: Cohomology vacuous in the class (H¹ ≡ 0 on 414/414) — the registered negative; off-wall locality 352/352, from-wall 56/56.
 source: research repo experiments/exp-029-terminal-sheaf-census/ (prereg committed 1f9acd1, 2026-11-19)
 ---
-Probe FE-P1. Exact Fractions over the frozen 2-hidden-unit
-universe. Gates passed; the falsifier fired exactly: **H¹ ≡ 0 on
-414/414** (wall members and anti-signed carriers included), Γ(T_Θ)
-= 1 everywhere — cohomology vacuous in the class, the registered
-negative. Perturbation locality: off-wall changes, zero on
-352/352; from-wall changes, all 56. The locality thread continues
-in the sibling subfield.
+The terminal sheaf of the net's own local affine forms over its
+FD-cell complex — tested whether its cohomology carries real
+gluing obstructions (H¹ ≠ 0 anywhere, walls included), and whether
+parameter perturbations act locally on the exact representation.
+
+Results: the falsifier fired — **H¹ ≡ 0 on 414/414** (wall members
+and anti-signed carriers included), Γ(T_Θ) = 1 everywhere
+(gluing is the global scaling λ·f): cohomology vacuous in the
+class, the registered negative. Locality: off-wall ε changes
+nothing combinatorially (352/352); from-wall ε = 1/12 changes all
+56.

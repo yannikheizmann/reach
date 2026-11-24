@@ -54,12 +54,14 @@ belongs in its own branch, connected by typed cross-edges.
   the entry folder is its id. A folder containing subfolders is a
   *direction*; a leaf folder is an *atomic unit*. Depth is meaning,
   not kind — branches may be unequally deep.
-- **`.meta`** (in any node folder) — the node's description
-  file (its metadata: title + description). Its **first heading is the display title**
-  (free-form, e.g. `# Algebraic Topology — Sheaf Theory` — folder
-  names are slugs, not names) and its body is the description
-  (markdown; links allowed). The webapp shows this file as the
-  node's content.
+- **`.meta`** (in any node folder) — the node's description file:
+  **front matter** (machine: `id`/`title`/`status`/`source`/`hide`)
+  followed by the body — a **short high-level abstract** whose
+  **first heading is the display title** (folder names are slugs,
+  not names); markdown, links allowed. For experiments the body is
+  exactly two paragraphs: what was **tested**, then the
+  **results** in short. The webapp shows this file as the node's
+  content.
 - **`node.json`** (optional, machine metadata):
   ```json
   {

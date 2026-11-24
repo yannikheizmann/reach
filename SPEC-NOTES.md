@@ -197,7 +197,9 @@ references must survive renames and reorganization.
   experiment / finding), where a node's semantic class is not
   derivable from its folder.
 - Front matter keys at research-node level: `id`, `title`,
-  `status`, `summary` (+ `hide`). `node.json` remains supported.
+  `status`, `source` (+ `hide`) — **no `summary` key**: the summary
+  is the text underneath the front matter. `node.json` remains
+  supported.
 
 ## D12 — `_experiments/`: the agent's progress layer (2026-11-24)
 
@@ -216,15 +218,16 @@ references must survive renames and reorganization.
   out-of-sample, landed), exp-040 (confinement closed form,
   landed), fe-p3-gluing-separation (registered, unfired).
 
-## D18 — Experiment canonical layout (2026-11-24)
+## D18 — Experiment canonical layout (2026-11-24; revised: the experiment .meta body)
 
 An experiment folder tells its own story by structure — the
 process slots are named by convention, so no prose describes them:
 
 ```
 _experiments/<slug>/
-├── .meta      # identity front matter (id/title/status/summary/
-│              #   source) + the short RESULT STATEMENT (pure domain)
+├── .meta      # identity front matter (id/title/status/source) +
+│              #   ¶1 what this experiment TESTED (high-level) +
+│              #   ¶2 the RESULTS in short
 ├── GOAL.md    # the frozen goal formulation (pre-registered before
 │              #   any run; dated appended layers only)
 ├── CONTEXT.md # what is known going in — the line's context, prior
@@ -245,9 +248,9 @@ _experiments/<slug>/
 - **Front matter of experiments**: `id`, `title`, `status`
   (the run lifecycle: registered/in-flight/landed, plus
   closed/parked/superseded/user-gated/dormant as applicable),
-  `summary`, `source`. **No `origin`** — experiments are inherently
-  the agent's own work; the established|novel axis is a
-  research-node concept and warns if declared here.
+  `source`. **No `origin`** (experiments are inherently the
+  agent's own work) and **no `summary` key** — the summary is the
+  text underneath, in two paragraphs: tested → results.
 
 ## D13 — Origin and the frontier (2026-11-24)
 

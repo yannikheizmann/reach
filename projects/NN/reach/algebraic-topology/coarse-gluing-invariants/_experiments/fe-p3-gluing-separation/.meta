@@ -2,12 +2,16 @@
 id: fe-p3-gluing-separation
 title: Gluing & separation (coarse gluing invariants)
 status: registered
-summary: Can glued coarse wall data separate nets sharing the same wall layout but computing different functions? Scan-cleared, skeleton frozen, smoke 15/15 — fires after P-V41.
 source: research repo audits/fe-p3-gluing-separation/ and audits/scan-fe-direction-c-2026-11-23/ (2026-11-23)
 ---
-The registered, unfired probe of direction (c). Smoke 15/15
-including a real λ78 witness pair; COH depth-2 gate OK with an
-early candidate (Γ(T_Θ) = 2 ≠ 1 out-of-family). **Fires after
-P-V41**; the landing adjudicates W-FE3/K-FE3/X-FE3 per the frozen
-bars. The 12 nearest works and the terminology traps are recorded
-in the subfield's synthesis and this experiment's scan artifact.
+Tests whether coarse glued wall-data invariants — rungs G0–G3 of a
+separation ladder — distinguish nets that share the same wall
+layout yet compute different functions, and whether the
+sheaf-cohomology layer stays vacuous out-of-family or the designed
+family hid real gluing content.
+
+State: registered, not run. Smoke 15/15 including a real λ78
+witness pair (re-certified f-equal, G0–G3 profiles equal); COH
+depth-2 gate OK with an early candidate (Γ(T_Θ) = 2 ≠ 1
+out-of-family). Fires after P-V41; the landing adjudicates
+W-FE3/K-FE3/X-FE3 per the frozen bars.
