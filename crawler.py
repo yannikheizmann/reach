@@ -515,6 +515,10 @@ class Graph:
                           % (m["uid"], self._uid[m["uid"]]))
                 else:
                     self._uid[m["uid"]] = crel
+                if m["uid"] != name:
+                    print("  note: id drift: %s declares id %r — folder "
+                          "name and id have diverged (tools/ids.py can "
+                          "report and heal)" % (crel, m["uid"]))
             if not m["hide"]:
                 self.edges.append({"from": rel, "to": crel,
                                    "type": "contains", "note": "",
@@ -642,6 +646,29 @@ class Graph:
             self._lit_refs.append((nid, [
                 k.strip() for k in
                 f.get("references", "").split(",") if k.strip()]))
+
+        # stray notes: a paper noted before its bib entry exists
+        # still becomes a literature node
+        known = {e["key"] + ".md" for e in bib}
+        for rf in sorted(os.listdir(cpath)):
+            if not rf.endswith(".md") or rf in known or rf == ".meta":
+                continue
+            if not os.path.isfile(os.path.join(cpath, rf)):
+                continue
+            relf = crel + "/" + rf
+            rtext = read_text(os.path.join(cpath, rf))
+            self.nodes[relf] = {
+                "id": relf, "parent": crel, "depth": depth,
+                "path": relf, "kind": LiteratureNode.kind,
+                "type": LiteratureNode.kind,
+                "title": first_heading(rtext)
+                or display_title_from_slug(rf[:-3]),
+                "status": None, "summary": None, "doc": None,
+                "docText": rtext, "files": [], "isFile": True,
+            }
+            self.edges.append({"from": crel, "to": relf,
+                               "type": "contains", "note": "",
+                               "origin": "tree"})
 
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:
