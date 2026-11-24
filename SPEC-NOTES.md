@@ -247,6 +247,28 @@ references must survive renames and reorganization.
 - Redundant front-matter `type:` on research nodes is dropped by
   the crawler (kind covers it).
 
+## D15 — Node documents (2026-11-24)
+
+- **`.meta` is THIN**: the machine front matter (`id`, `origin`,
+  `status`, `title`, `summary`, `hide`) + a short high-level
+  abstract — a few sentences, optionally setting the node against
+  the root goal. Nothing extensive lives here.
+- **`.summary`** (optional, one file per node, markdown): the
+  EXTENSIVE per-node synthesis — what the field provides,
+  literature references (`./_literature/<key>.md`), ties to
+  sibling fields. The crawler attaches it as the node's
+  `summaryDoc`; the viewer shows it beside the node's content.
+- **No upward propagation**: results stay where they were produced
+  (the experiment node). A research node's documents never absorb
+  lower levels' results — the viewer aggregates by traversal (and
+  any future roll-up is computed on demand, never hand-copied
+  upward). The family-level `.summary` stays at field level: it
+  states what the discipline provides and *where the programme's
+  lines live* — pointers, not results.
+- **Literature granularity follows depth**: broad surveys at the
+  top of the tree, specific papers deeper (guideline, not
+  enforced).
+
 ## D14 — The agent never works inside an established node (2026-11-24)
 
 - A research node is always either `established` (pre-existing

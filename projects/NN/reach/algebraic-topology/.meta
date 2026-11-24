@@ -5,20 +5,9 @@ status: probing
 ---
 # Algebraic Topology — Sheaf Theory
 
-Local-to-global structure: cellular sheaves over a network's cell
-complex, cohomology as an obstruction to gluing local data, and
-computable gluing invariants of the function.
-
-In the programme: the sheaf of the net's own local affine forms over
-its arrangement cells (the terminal sheaf), its H⁰/H¹ census
-(vacuous at the tested scope — a registered negative), the
-arrangement-confinement and locality laws, and the registered
-coarse-gluing-invariant separation probe.
-
-Structure: three subfields — evaluate-by-gluing (closed),
-terminal-sheaf-cohomology (closed at scope, F-29.x registered),
-coarse-gluing-invariants (confirmed laws + the registered-unfired
-separation probe).
-
-Reading: [Kapranov–Schechtman, 2014](./_literature/kapranov-schechtman-2014.md) ·
-[Hansen–Ghrist, 2018](./_literature/hansen-ghrist-2018.md)
+The local-to-global facet of the root question: cellular sheaves
+over the network's cell complex, as the mathematical language for
+gluing local wall data into global function facts. The programme's
+own lines in this family live in the subfields below; the field
+synthesis is in [.summary](./.summary); the founding works are in
+[_literature/](_literature/).

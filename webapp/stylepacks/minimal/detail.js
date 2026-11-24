@@ -33,6 +33,10 @@ export const DetailPanel = {
       html += `<h3>content${node.doc ? " — " + node.doc : ""}</h3>` +
         `<div class="detail-doc">${window.marked.parse(node.docText)}</div>`;
     }
+    if (node.summaryDoc) {
+      html += `<h3>field overview${node.summaryDoc ? " — .summary" : ""}</h3>` +
+        `<div class="detail-doc">${window.marked.parse(node.summaryDoc)}</div>`;
+    }
     const outs = model.incident(node.id).filter(e => e.from === node.id);
     const ins = model.incident(node.id).filter(e => e.to === node.id);
     if (outs.length || ins.length) {

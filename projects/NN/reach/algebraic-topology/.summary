@@ -1,0 +1,46 @@
+# Field synthesis — sheaf theory over ReLU arrangements
+
+## What the discipline provides
+
+The function of a ReLU network is piecewise-affine over a
+polyhedral complex (the arrangement of its walls). Over that base
+space, **cellular sheaves** (Hansen–Ghrist, [arXiv:1808.01513](./_literature/hansen-ghrist-2018.md))
+give a general bookkeeping: stalks hold local data per cell,
+restriction maps carry it across faces, and the cohomology
+H⁰/H¹ answers the local-to-global question — what local data is
+consistent (glues to a global section) and what obstructs it.
+Curry's dissertation is the foundational toolkit; Kapranov–
+Schechtman ([arXiv:1403.5800](./_literature/kapranov-schechtman-2014.md))
+supply the standing theory for sheaves over real arrangements,
+described on the face poset — the categorical frame any
+"sheaf over the net's arrangement" must engage with.
+
+The applied-sheaf literature is large for *feature* sheaves over
+data (graphs, tokens, sensors) and for cohomology of a network's
+*compute graph* (Seely's linear PC sheaves); as far as the
+programme's scans established, the sheaf of a net's OWN local
+forms over its OWN arrangement cells had not been defined — that
+open slot is what this family's programme lines attack.
+
+## Ties to sibling families
+
+- **Computational geometry** — the arrangement cell complex IS the
+  base space; the walls machinery and cost models (exp-018) are
+  the substrate every sheaf construction here reuses.
+- **Tropical & spline geometry** — the jump-sheaf reading of the
+  full local datum is Kahlert–Chua's canonical representation
+  (rung G3); tropical type keys supply the upper anchor. The
+  confinement laws feed the tropical walls ⟺ pruned-type-jumps
+  programme (see the subfield's .edges → informs).
+- **Group & invariant theory** — the certified f-equal witness
+  pairs (from the gauge-membership line) are exactly the
+  separation targets a gluing invariant is tested against.
+
+## Where the programme's own lines live
+
+Three subfields: evaluate-by-gluing (closed — no compute angle),
+terminal-sheaf-cohomology (closed at scope — the registered
+negative), coarse-gluing-invariants (the surviving thread: the
+confirmed confinement/carrier laws + the registered separation
+probe). Their results are recorded where they were made — this
+synthesis stays at field level.

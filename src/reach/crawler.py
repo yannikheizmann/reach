@@ -460,14 +460,21 @@ class Graph:
         root_files = [f for f in sorted(os.listdir(self.base))
                       if f != ".meta"
                       and os.path.isfile(os.path.join(self.base, f))]
+        self.summary_doc = None
+        sp = os.path.join(self.base, ".summary")
+        if os.path.isfile(sp):
+            self.summary_doc = read_text(sp)
         self.nodes["."] = {
             "id": ".", "parent": None, "depth": 0, "path": ".",
             "kind": RootNode.kind, "uid": rfm.get("id"),
+            "origin": rfm.get("origin"),
             "type": rmeta.get("type", "goal"),
             "title": rmeta.get("title") or first_heading(root_text)
             or mi.get("title") or self.entry,
-            "status": rmeta.get("status"), "summary": rmeta.get("summary"),
+            "status": rfm.get("status") or rmeta.get("status"),
+            "summary": rmeta.get("summary"),
             "doc": ".meta", "docText": root_text,
+            "summaryDoc": self.summary_doc,
             "files": root_files, "isFile": False,
         }
         self._walk(self.base, ".", 1)
@@ -555,6 +562,9 @@ class Graph:
             m = self.meta_for(crel, cpath, cfiles)
             if not m["title"]:
                 m["title"] = display_title_from_slug(name)
+            summary_doc = read_text(os.path.join(cpath, ".summary")) \
+                if os.path.isfile(os.path.join(cpath, ".summary")) \
+                else None
             doc_text = parse_front_matter(
                 read_text(os.path.join(cpath, ".meta")))[1] \
                 if m["doc"] == ".meta" \
@@ -567,6 +577,7 @@ class Graph:
                 "title": m["title"],
                 "status": m["status"], "summary": m["summary"],
                 "doc": m["doc"], "docText": doc_text,
+                "summaryDoc": summary_doc,
                 "files": cfiles, "isFile": False,
             }
             if m.get("uid"):
