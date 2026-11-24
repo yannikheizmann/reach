@@ -1,0 +1,162 @@
+{
+ "layer": "L3 bars + L4 H019 descriptive re-derivation",
+ "source": "l138-battery-results.json (F0-passed), l138-strata.json, frozen exp-042 records",
+ "L3": {
+  "BAR1": {
+   "pool": "non-collapsed T1U3 (pwl3+fold)",
+   "n": 14,
+   "sip_nets_TRUE": [
+    "fold-a0-s0",
+    "fold-a2-s2"
+   ],
+   "frac_TRUE": 0.14285714285714285,
+   "frac_recorded": 0.07142857142857142,
+   "bar_ge_2thirds": false,
+   "bar_gt_control": true,
+   "PASSES": false,
+   "recorded_passed": false
+  },
+  "BAR2": {
+   "pool": "non-collapsed T4 (bump)",
+   "n": 7,
+   "t4_sip_TRUE": [],
+   "frac_TRUE": 0.0,
+   "frac_recorded": 0.0,
+   "PASSES": true,
+   "recorded_passed": true
+  },
+  "BAR3": {
+   "pool": "random control walls",
+   "walls": 94,
+   "rec_CK_recorded": 19,
+   "true_CK_battery_rule": 33,
+   "frac_battery_rule": 0.35106382978723405,
+   "true_CK_census_strict": 23,
+   "frac_census_strict": 0.24468085106382978,
+   "PASSES_both_conventions": true,
+   "recorded_passed": true
+  },
+  "control_sip_fraction": 0.0,
+  "falsifiers": {
+   "A_no_tilt": false,
+   "B_training_generic": false,
+   "C_universe_artifact": false
+  },
+  "descriptives": {
+   "collapsed_counts": {
+    "pwl3": 3,
+    "xor4": 2,
+    "fold": 1,
+    "bump": 2
+   },
+   "sheaf_nets_noncollapsed_TRUE": {
+    "pwl3": [
+     "pwl3-a0-s0",
+     "pwl3-a0-s1"
+    ],
+    "fold": [
+     "fold-a0-s1"
+    ],
+    "bump": [
+     "bump-a0-s2",
+     "bump-a1-s0",
+     "bump-a1-s1",
+     "bump-a2-s1"
+    ],
+    "xor4": [
+     "xor4-a0-s2",
+     "xor4-a1-s0"
+    ],
+    "ctl": [
+     "rnd-a0-s1",
+     "rnd-a1-s0",
+     "rnd-a2-s1"
+    ]
+   },
+   "learned_subset_t13_TRUE": {
+    "threshold_mse": 0.1,
+    "nets": [
+     "pwl3-a0-s0",
+     "pwl3-a0-s1",
+     "pwl3-a0-s2",
+     "pwl3-a2-s0",
+     "pwl3-a2-s2",
+     "fold-a0-s0",
+     "fold-a0-s1",
+     "fold-a1-s2",
+     "fold-a2-s0",
+     "fold-a2-s2"
+    ],
+    "sip_nets": [
+     "fold-a0-s0",
+     "fold-a2-s2"
+    ],
+    "n": 10,
+    "n_sip": 2
+   }
+  }
+ },
+ "L4": {
+  "pool": "non-collapsed T1U3 (n=14)",
+  "notions": {
+   "concurrence_point": {
+    "nets": [
+     "pwl3-a0-s0",
+     "pwl3-a0-s1",
+     "pwl3-a2-s0",
+     "pwl3-a2-s2",
+     "fold-a0-s1",
+     "fold-a1-s0",
+     "fold-a2-s0",
+     "fold-a2-s2"
+    ],
+    "rate": "8/14",
+    "recorded": "8/14 (\u03bb94 stage-1 + battery, matched box \u00b14)"
+   },
+   "constant_cell": {
+    "nets": [
+     "pwl3-a0-s2",
+     "pwl3-a1-s1",
+     "pwl3-a2-s0",
+     "pwl3-a2-s2",
+     "fold-a0-s0",
+     "fold-a0-s1",
+     "fold-a0-s2",
+     "fold-a1-s0",
+     "fold-a1-s2",
+     "fold-a2-s0",
+     "fold-a2-s1",
+     "fold-a2-s2"
+    ],
+    "rate": "12/14",
+    "recorded": "12/14 (\u03bb94 z1_box2)"
+   },
+   "pocket_restricted": {
+    "nets": [
+     "fold-a0-s0",
+     "fold-a2-s2"
+    ],
+    "rate": "2/14",
+    "recorded": "1/14 (H019's sip measure: fold-a0-s0)"
+   }
+  },
+  "disjointness": {
+   "concurrence_vs_constant_cell": [
+    "pwl3-a2-s0",
+    "pwl3-a2-s2",
+    "fold-a0-s1",
+    "fold-a1-s0",
+    "fold-a2-s0",
+    "fold-a2-s2"
+   ],
+   "pocket_vs_concurrence": [
+    "fold-a2-s2"
+   ],
+   "pocket_vs_constant_cell": [
+    "fold-a0-s0",
+    "fold-a2-s2"
+   ],
+   "note": "H019's landing layer treated the notions as disjoint on the cohort (the recorded sip net fold-a0-s0 has 2 walls and cannot concur). Under TRUE classes the pocket-restricted notion overlaps both others if fold-a2-s2 is admitted \u2014 recorded here; the H019 correction layer lands separately."
+  }
+ }
+}

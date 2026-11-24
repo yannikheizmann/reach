@@ -1,0 +1,2976 @@
+{
+ "P1_map": {
+  "n_points": 187,
+  "n_bad": 0,
+  "pass": true,
+  "bad": []
+ },
+ "P2_within_class": {
+  "C0": {
+   "n_members": 1,
+   "pairs_checked": 0,
+   "n_bad": 0,
+   "note": "singleton"
+  },
+  "CI": {
+   "n_members": 94,
+   "pairs_checked": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIII": {
+   "n_members": 46,
+   "pairs_checked": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIIa": {
+   "n_members": 21,
+   "pairs_checked": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIIb": {
+   "n_members": 25,
+   "pairs_checked": 30,
+   "n_bad": 0,
+   "bad": []
+  }
+ },
+ "P3_separation": {
+  "signature_to_cells": {
+   "(4, 13, (1, 2, 2, 8))": [
+    "CI"
+   ],
+   "(2, 9, (1, 8))": [
+    "CIII"
+   ],
+   "(2, 4, (2, 2))": [
+    "CIIa"
+   ],
+   "(2, 3, (1, 2))": [
+    "CIIb"
+   ],
+   "(4, 18, (1, 1, 8, 8))": [
+    "C0"
+   ]
+  },
+  "signature_determines_class": true
+ },
+ "P4_function": {
+  "n": 187,
+  "n_bad": 0,
+  "pass": true,
+  "bad": []
+ },
+ "P5_fingerprint": {
+  "n": 187,
+  "n_bad": 0,
+  "pass": true,
+  "bad": [],
+  "ref_fp": [
+   "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+   "(((Fraction(0, 1), Fraction(1, 1)),), (Fraction(0, 1),))"
+  ]
+ },
+ "P7_specimens": {
+  "N(1,-5)": {
+   "cell": "CIII",
+   "predicted": "CIII",
+   "fd_paths": 9,
+   "predicted_total": 9,
+   "ok": true
+  },
+  "N(-3,-1)~N(-2,-3)": {
+   "cell": "CI",
+   "predicted": "CI",
+   "fd_paths": 13,
+   "predicted_total": 13,
+   "ok": true
+  },
+  "N(0,1)": {
+   "cell": "CIIa",
+   "predicted": "CIIa",
+   "fd_paths": 4,
+   "predicted_total": 4,
+   "ok": true
+  },
+  "N(0,3)": {
+   "cell": "CIIb",
+   "predicted": "CIIb",
+   "fd_paths": 3,
+   "predicted_total": 3,
+   "ok": true
+  },
+  "N(0,-1)": {
+   "cell": "CIII",
+   "predicted": "CIII",
+   "fd_paths": 9,
+   "predicted_total": 9,
+   "ok": true
+  },
+  "N(0,0)": {
+   "cell": "C0",
+   "predicted": "C0",
+   "fd_paths": 18,
+   "predicted_total": 18,
+   "ok": true
+  },
+  "N(1,2)": {
+   "cell": "CIIa",
+   "predicted": "CIIa",
+   "fd_paths": 4,
+   "predicted_total": 4,
+   "ok": true
+  },
+  "N(1,4)": {
+   "cell": "CIIb",
+   "predicted": "CIIb",
+   "fd_paths": 3,
+   "predicted_total": 3,
+   "ok": true
+  },
+  "N(1,-2)": {
+   "cell": "CIII",
+   "predicted": "CIII",
+   "fd_paths": 9,
+   "predicted_total": 9,
+   "ok": true
+  },
+  "N(1/2,3)": {
+   "cell": "CIIb",
+   "predicted": "CIIb",
+   "fd_paths": 3,
+   "predicted_total": 3,
+   "ok": true
+  },
+  "N(4,7)": {
+   "cell": "CI",
+   "predicted": "CI",
+   "fd_paths": 13,
+   "predicted_total": 13,
+   "ok": true
+  }
+ },
+ "class_member_counts": {
+  "C0": 1,
+  "CI": 94,
+  "CIII": 46,
+  "CIIa": 21,
+  "CIIb": 25
+ },
+ "table": [
+  {
+   "w": "-4",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "-4",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "-3",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "-2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "-1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "3",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "4",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "5",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-4",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "-4",
+   "kind": "wall_m2W",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "-3",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "-2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "-1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "3",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "4",
+   "kind": "wall_2W",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "5",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-2",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "-4",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "-3",
+   "kind": "wall_m2W",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "-2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "-1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "3",
+   "kind": "wall_2W",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "4",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "5",
+   "kind": "wall_corner",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-3/2",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "-4",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "-3",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "-2",
+   "kind": "wall_m2W",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "-1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "2",
+   "kind": "wall_2W",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "3",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "4",
+   "kind": "wall_corner",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "5",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "-1",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "-4",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "-3",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "-2",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "-1",
+   "kind": "wall_m2W",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "1",
+   "kind": "wall_2W",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "2",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "3",
+   "kind": "wall_corner",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "4",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "5",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "-1/2",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "-7",
+   "kind": "axis",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "-5",
+   "kind": "axis",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "-4",
+   "kind": "axis",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "-3",
+   "kind": "axis",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "-2",
+   "kind": "axis",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "-3/2",
+   "kind": "axis",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "-1",
+   "kind": "axis",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "-1/2",
+   "kind": "axis",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "0",
+   "kind": "origin",
+   "cell": "C0",
+   "states": 4,
+   "fd_paths": 18,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 8,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "1/2",
+   "kind": "axis",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "1",
+   "kind": "axis",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "3/2",
+   "kind": "axis",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "2",
+   "kind": "axis",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "3",
+   "kind": "axis",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "4",
+   "kind": "axis",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "5",
+   "kind": "axis",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "0",
+   "d": "7",
+   "kind": "axis",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "-4",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "-3",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "-2",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "-1",
+   "kind": "wall_m2W",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "1",
+   "kind": "wall_2W",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "2",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "3",
+   "kind": "wall_corner",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "4",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "5",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "1/2",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "-4",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "-3",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "-2",
+   "kind": "wall_m2W",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "-1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "2",
+   "kind": "wall_2W",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "3",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "4",
+   "kind": "wall_corner",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "5",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "1",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "-4",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "-3",
+   "kind": "wall_m2W",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "-2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "-1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "3",
+   "kind": "wall_2W",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "4",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "5",
+   "kind": "wall_corner",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "3/2",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "-4",
+   "kind": "wall_m2W",
+   "cell": "CIII",
+   "states": 2,
+   "fd_paths": 9,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "-3",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "-2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "-1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "3",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "4",
+   "kind": "wall_2W",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "5",
+   "kind": "interior",
+   "cell": "CIIa",
+   "states": 2,
+   "fd_paths": 4,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 4,
+   "map_ok": true
+  },
+  {
+   "w": "2",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CIIb",
+   "states": 2,
+   "fd_paths": 3,
+   "grading": {
+    "(1, 0)": 2,
+    "(1, 1)": 1
+   },
+   "naive_terminal_size": 2,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "-7",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "-5",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "-4",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "-3",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "-2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "-3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "-1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "-1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "0",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "1/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "1",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "3/2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "2",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "3",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "4",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "5",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  },
+  {
+   "w": "4",
+   "d": "7",
+   "kind": "interior",
+   "cell": "CI",
+   "states": 4,
+   "fd_paths": 13,
+   "grading": {
+    "(0, 0)": 8,
+    "(0, 1)": 1,
+    "(1, 0)": 2,
+    "(1, 1)": 2
+   },
+   "naive_terminal_size": 9,
+   "map_ok": true
+  }
+ ],
+ "cost": {
+  "wall_seconds": 4.8,
+  "arithmetic": "fractions.Fraction (exact)"
+ }
+}

@@ -1,0 +1,61 @@
+[0.1s] machinery loaded
+[0.1s] machinery loaded
+[74s] frozen-sub 500/2000
+[144s] frozen-sub 1000/2000
+[208s] frozen-sub 1500/2000
+[275s] frozen-sub 2000/2000
+[342s] fresh 500/2500
+[416s] fresh 1000/2500
+[493s] fresh 1500/2500
+[560s] fresh 2000/2500
+[624s] fresh 2500/2500
+STATS: {
+ "frozen_sub": {
+  "nets_evaluated": 1968,
+  "distinct_fk": 1621,
+  "distinct_fp": 1536,
+  "H_fk": 9.615861097035271,
+  "H_fp": 9.323216446504745,
+  "top_fk_share": 0.15447154471544716,
+  "top_fp_share": 0.17886178861788618,
+  "top_fk_count": 304,
+  "top_fp_count": 352,
+  "H_par_cohort": 10.965784284662087,
+  "ratio_fk": 0.8768967952875963,
+  "ratio_fp": 0.8502097254954384
+ },
+ "fresh": {
+  "nets_evaluated": 2466,
+  "distinct_fk": 2031,
+  "distinct_fp": 1937,
+  "H_fk": 9.897501543800521,
+  "H_fp": 9.630916013146086,
+  "top_fk_share": 0.15125709651257097,
+  "top_fp_share": 0.17315490673154907,
+  "top_fk_count": 373,
+  "top_fp_count": 427,
+  "H_par_cohort": 11.287712379549449,
+  "ratio_fk": 0.8768385666640792,
+  "ratio_fp": 0.8532212453069703
+ },
+ "pool": {
+  "nets_evaluated": 4434,
+  "distinct_fk": 3617,
+  "distinct_fp": 3391,
+  "H_fk": 10.584050628966096,
+  "H_fp": 10.252987229016027,
+  "top_fk_share": 0.15268380694632386,
+  "top_fp_share": 0.17568786648624268,
+  "top_fk_count": 677,
+  "top_fp_count": 779
+ }
+}
+split groups: 93
+Traceback (most recent call last):
+  File "/Users/yannikheizmann/github/research/audits/l78-fg-p1-followup.py", line 185, in <module>
+    eq, info = exactly_equal(n_rep, n_m, w_rep)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yannikheizmann/github/research/audits/l78-fg-p1-followup.py", line 99, in exactly_equal
+    lines = list(set(w1) | set(w2)) | set(BOXLINES)
+            ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for |: 'list' and 'set'

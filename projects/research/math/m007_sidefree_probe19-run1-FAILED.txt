@@ -1,0 +1,114 @@
+M007 §6.7 probe 19: family D2 — the PIVOT variant
+(pre-registered predictions in the docstring)
+   D2-1 t=-1/2: s = 5/4 (want 5/4): PASS
+   D2-2 t=-1/2: root dim (want 3): PASS
+   D2-3 t=-1/2: M' dim (want 3): PASS
+   D2-3 t=-1/2: cross (Fraction(0, 1), Fraction(1, 1), Fraction(-2, 1)) ≠ 0: PASS
+   D2-4 t=-1/2: branch_A frame: PASS
+   D2-4 t=-1/2: branch_A dim (want 2): PASS
+   D2-4 t=-1/2: branch_A margin 1/6 (want 1/6): PASS
+   D2-5 t=-1/2: branch_B frame: PASS
+   D2-5 t=-1/2: branch_B dim (want 1): PASS
+   D2-5 t=-1/2: branch_B margin 1/4 (want 1/4): PASS
+   D2-7 t=-1/2: N frame: PASS
+   D2-7 t=-1/2: N dim (want 0): PASS
+   D2-7 t=-1/2: N margin 0 (want 0): PASS
+   D2-8 t=-1/2: leaf frame: PASS
+   D2-8 t=-1/2: leaf dim (want 0): PASS
+   D2-8 t=-1/2: leaf margin 1/4 (want 1/4): PASS
+   D2-9 t=-1/2: x1+2 = -t/2 (got 1/4): PASS
+   D2-9 t=-1/2: x2+2 = t/2+t^2 (got 0): PASS
+   D2-9 t=-1/2: x2+2 VACUOUS at the leaf (re-entry ON the wall): PASS
+   D2-9 t=-1/2: x1+2 kept (1/4): PASS
+   D2-1 t=-1/4: s = 5/8 (want 5/8): PASS
+   D2-2 t=-1/4: root dim (want 3): PASS
+   D2-3 t=-1/4: M' dim (want 3): PASS
+   D2-3 t=-1/4: cross (Fraction(0, 1), Fraction(1, 2), Fraction(-2, 1)) ≠ 0: PASS
+   D2-4 t=-1/4: branch_A frame: PASS
+   D2-4 t=-1/4: branch_A dim (want 2): PASS
+   D2-4 t=-1/4: branch_A margin 1/12 (want 1/12): PASS
+   D2-5 t=-1/4: branch_B frame: PASS
+   D2-5 t=-1/4: branch_B dim (want 1): PASS
+   D2-5 t=-1/4: branch_B margin 1/8 (want 1/8): PASS
+   D2-6 t=-1/4: x1+2 KEPT (broken ride): PASS
+   D2-6 t=-1/4: x1+2 live constant = 1/8: PASS
+   D2-6 t=-1/4: x2+2 KEPT (varying): PASS
+   D2-7 t=-1/4: N frame: PASS
+   D2-7 t=-1/4: N dim (want None): PASS
+   D2-7 t=-1/4: N margin -1/8 (want -1/8): PASS
+   D2-8 t=-1/4: leaf frame: PASS
+   D2-8 t=-1/4: leaf dim (want None): PASS
+   D2-8 t=-1/4: leaf margin -1/16 (want -1/16): PASS
+   D2-9 t=-1/4: x1+2 = -t/2 (got 1/8): PASS
+   D2-9 t=-1/4: x2+2 = t/2+t^2 (got -1/16): PASS
+   D2-9 t=-1/4: x2+2 kept (-1/16): PASS
+   D2-9 t=-1/4: x2+2 value = -1/16: PASS
+   D2-1 t=0: s = 0 (want 0): PASS
+   D2-2 t=0: root dim (want 1): PASS
+   D2-3 t=0: M' dim (want 3): PASS
+   D2-3 t=0: cross (Fraction(0, 1), Fraction(0, 1), Fraction(-2, 1)) ≠ 0: PASS
+   D2-4 t=0: branch_A frame: PASS
+   D2-4 t=0: branch_A dim (want 1): PASS
+   D2-4 t=0: branch_A margin 0 (want 0): PASS
+   D2-5 t=0: branch_B frame: PASS
+   D2-5 t=0: branch_B dim (want 1): PASS
+   D2-5 t=0: branch_B margin 3/2 (want 3/2): PASS
+   D2-6 t=0: x1+2 vacuous on the line (the ride): PASS
+   D2-6 t=0: x2+2 vacuous on the line: PASS
+   D2-7 t=0: N frame: PASS
+   D2-7 t=0: N dim (want 0): PASS
+   D2-7 t=0: N margin 0 (want 0): PASS
+   D2-8 t=0: leaf frame: PASS
+   D2-8 t=0: leaf dim (want 0): PASS
+   D2-8 t=0: leaf margin 1 (want 1): PASS
+   D2-9 t=0: x1+2 = -t/2 (got 0): PASS
+   D2-9 t=0: x2+2 = t/2+t^2 (got 0): PASS
+   D2-9 t=0: x1+2 vacuous at the leaf: PASS
+   D2-9 t=0: x2+2 vacuous at the leaf: PASS
+   D2-1 t=1/4: s = 1/16 (want 1/16): PASS
+   D2-2 t=1/4: root dim (want 3): PASS
+   D2-3 t=1/4: M' dim (want 3): PASS
+   D2-3 t=1/4: cross (Fraction(0, 1), Fraction(-1, 2), Fraction(-2, 1)) ≠ 0: PASS
+   D2-4 t=1/4: branch_A frame: PASS
+   D2-4 t=1/4: branch_A dim (want None): PASS
+   D2-4 t=1/4: branch_A margin -1/4 (want -1/4): PASS
+   D2-5 t=1/4: branch_B frame: PASS
+   D2-5 t=1/4: branch_B dim (want None): PASS
+   D2-5 t=1/4: branch_B margin None (want None): PASS
+   D2-7 t=1/4: N frame: PASS
+   D2-7 t=1/4: N dim (want None): PASS
+   D2-7 t=1/4: N margin -1/4 (want -1/4): PASS
+   D2-8 t=1/4: leaf frame: PASS
+   D2-8 t=1/4: leaf dim (want None): PASS
+   D2-8 t=1/4: leaf margin -1/8 (want -1/8): PASS
+   D2-9 t=1/4: x1+2 = -t/2 (got -1/8): PASS
+   D2-9 t=1/4: x2+2 = t/2+t^2 (got 3/16): PASS
+   D2-9 t=1/4: x2+2 kept (3/16): PASS
+   D2-9 t=1/4: x2+2 value = 3/16: PASS
+   D2-1 t=1/2: s = 1/4 (want 1/4): PASS
+   D2-2 t=1/2: root dim (want 3): PASS
+   D2-3 t=1/2: M' dim (want 3): PASS
+   D2-3 t=1/2: cross (Fraction(0, 1), Fraction(-1, 1), Fraction(-2, 1)) ≠ 0: PASS
+   D2-4 t=1/2: branch_A frame: PASS
+   D2-4 t=1/2: branch_A dim (want None): PASS
+   D2-4 t=1/2: branch_A margin -1/2 (want -1/2): PASS
+   D2-5 t=1/2: branch_B frame: PASS
+   D2-5 t=1/2: branch_B dim (want None): PASS
+   D2-5 t=1/2: branch_B margin None (want None): PASS
+   D2-7 t=1/2: N frame: PASS
+   D2-7 t=1/2: N dim (want None): PASS
+   D2-7 t=1/2: N margin -1/2 (want -1/2): PASS
+   D2-8 t=1/2: leaf frame: PASS
+   D2-8 t=1/2: leaf dim (want None): PASS
+   D2-8 t=1/2: leaf margin -1/4 (want -1/4): PASS
+   D2-9 t=1/2: x1+2 = -t/2 (got -1/4): PASS
+   D2-9 t=1/2: x2+2 = t/2+t^2 (got 1/2): PASS
+   D2-10: root down slope 5/2: PASS
+   D2-10: branch_A up slope 1: PASS
+   D2-10: branch_A down slope 1/3: PASS
+   D2-10: branch_B down jump slope 11/2: PASS
+   D2-10: N up slope 1: PASS
+   D2-10: leaf up slope 9/2: PASS
+   D2-10: leaf down slope 17/2: FAIL
+FAIL (1):
+  D2-10: leaf down slope 17/2

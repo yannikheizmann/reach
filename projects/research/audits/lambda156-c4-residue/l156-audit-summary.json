@@ -1,0 +1,7 @@
+{
+ "audit_all_counts_and_patterns_agree": true,
+ "audit_readingA_sat_10_of_10": true,
+ "control_interior_meeting_10_of_10": true,
+ "lane": "lambda156-c4-residue",
+ "mode": "audit+control"
+}

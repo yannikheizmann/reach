@@ -1,0 +1,42 @@
+X1/X2: constraint generation on 10 targets
+  rand01 iter 1: 289 pts rank 37 sup 9 held-fails 24 (1.9s)
+  rand01 iter 2: 313 pts rank 39 sup 10 held-fails 9 (3.4s)
+  rand01 iter 3: 322 pts rank 44 sup 17 held-fails 0 (6.6s)
+  rand01 => VERIFIED (6.6s)
+  rand03 iter 1: 289 pts rank 43 sup 23 held-fails 34 (3.0s)
+  rand03 cert: annihilation=True f-integral=1 weights=40
+  rand03 => PROVEN (5.3s)
+  rand05 iter 1: 289 pts rank 53 sup 18 held-fails 17 (1.7s)
+  rand05 cert: annihilation=True f-integral=1 weights=53
+  rand05 => PROVEN (4.2s)
+  rand06 iter 1: 289 pts rank 51 sup 31 held-fails 13 (6.5s)
+  rand06 cert: annihilation=True f-integral=1 weights=43
+  rand06 => PROVEN (9.0s)
+  rand15 iter 1: 289 pts rank 50 sup 47 held-fails 39 (2.3s)
+  rand15 cert: annihilation=True f-integral=1 weights=49
+  rand15 => PROVEN (5.2s)
+  rand22 iter 1: 289 pts rank 49 sup 22 held-fails 21 (2.8s)
+  rand22 cert: annihilation=True f-integral=1 weights=49
+  rand22 => PROVEN (6.3s)
+  rand23 iter 1: 289 pts rank 55 sup 42 held-fails 15 (4.1s)
+  rand23 cert: annihilation=True f-integral=1 weights=55
+  rand23 => PROVEN (7.0s)
+  rand25 iter 1: 289 pts rank 53 sup 12 held-fails 0 (2.3s)
+  rand25 => VERIFIED (2.3s)
+  rand27 iter 1: 289 pts rank 58 sup 16 held-fails 33 (2.7s)
+  rand27 cert: annihilation=True f-integral=1 weights=37
+  rand27 => PROVEN (6.4s)
+  rand30 iter 1: 289 pts rank 50 sup 10 held-fails 25 (2.0s)
+  rand30 cert: annihilation=True f-integral=1 weights=34
+  rand30 => PROVEN (5.1s)
+X3: dense 1/8 re-verification
+  rand04: 20 fails over 4225 pts
+  rand13: 0 fails over 4225 pts
+  rand28: 0 fails over 4225 pts
+  rand01 (X2-verified): 35 fails over 4225 pts
+  rand25 (X2-verified): 13 fails over 4225 pts
+X4: core spot dense re-verification (every 37th family + six)
+  family spot: 0/12 nets with dense fails
+  six: 0/6 nets with dense fails
+wrote e028c-classification.json
+FINAL: verified randoms: [13, 28]

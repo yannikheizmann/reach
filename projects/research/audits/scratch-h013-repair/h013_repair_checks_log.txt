@@ -1,0 +1,48 @@
+== S: far-cone enumerator self-tests ==
+  selftest relu-compose: patterns [(0, 0, 0, 0), (0, 1, 0, 1), (1, 0, 1, 0), (1, 1, 1, 1)] == expected [(0, 0, 0, 0), (0, 1, 0, 1), (1, 0, 1, 0), (1, 1, 1, 1)] : True ; J-validation 4/4
+  selftest forced-activity: patterns+d2 match hand computation: True ; validation 4/4
+== L1: Lemma D counterexample G(x) = (x1, |x2|) ==
+  piece-net == (x1,|x2|) on 49 pts: True ; idempotent (2-piece): True ; idempotent (width-4 net): True
+  far slopes of G o G: [('+', '+', [['1', '0'], ['0', '1']], '1'), ('-', '+', [['1', '0'], ['0', '-1']], '-1')]
+  negative-det far slopes: 1 ; with GENUINE cone-crossing (c1 != c2): 1
+== L2: Lemma B corroboration G(x) = (x1, x2 + |x1|) ==
+  far slopes: [('+', '+', '1'), ('-', '-', '1')]
+  all dets >= 0: True (this example is self-mapping on both far cones; the crossing-with-det>=0 case is supplied by L3 below)
+== L3: Lemma E 2-cycle trace pairing ==
+  far slopes: [('+', '+', [['3', '-2'], ['2', '-1']], '1'), ('+', '-', [['-1', '0'], ['2', '-1']], '1'), ('-', '+', [['-1', '-2'], ['0', '-1']], '1'), ('-', '-', [['-1', '0'], ['0', '-1']], '1')]
+  tr(AB-far) = -2 ; tr(BA-far) = -2 ; equal: True
+  all dets >= 0 (Lemma B simultaneously): True
+  far two-point validation: 4/4 slopes confirmed
+== L4: Lemma F corroboration, 400 random width-2 one-hidden-layer G ==
+  nets checked: 400 ; far slopes validated: 1807 ; det in {0, Delta^2} violations: 0
+== L5: width-3 evasion search (Lemma F scope edge) ==
+  WITNESS after 2 trials: width-3 G with GoG far slope det = -192 (pattern d1=(0, 1, 1) d2=(1, 1, 0)); validation 1/1
+  W1 = [['2', '-2'], ['0', '1'], ['-2', '2']]
+  W2 = [['1', '2', '2'], ['-2', '2', '-2']]
+  b1 = ['1', '1', '1'] ; c = ['-1', '0']
+== C: cohort battery (rand02 rand11 rand25), first-hand reload ==
+  rand02: det(W2) = -29/9 ; H far-slope dets = ['-29/9', '0', '0', '0']
+    H all-active far slope = W2 exact check: True
+    fully-active strict witness u = ['1/6', '19/3'] : FOUND
+    lift h=x1: det(W3)=3/2 det(W3)*det(W2)=-29/6 ; far dets=['0', '0', '0', '0', '-29/6'] ; neg=1 -> KILL (negative-det far slope realized)
+    lift h=x2: det(W3)=-11/6 det(W3)*det(W2)=319/54 ; far dets=['0', '0', '0', '0', '319/54'] ; neg=0 -> inconclusive (no negative-det far slope)
+    lift h=x1+x2: det(W3)=-1/3 det(W3)*det(W2)=29/27 ; far dets=['0', '0', '0', '0', '29/27'] ; neg=0 -> inconclusive (no negative-det far slope)
+  rand11: det(W2) = -8/9 ; H far-slope dets = ['-8/9', '0', '0', '0']
+    H all-active far slope = W2 exact check: True
+    fully-active strict witness u = None : none on grid
+    hand infeasibility proof: row 0 of W2 and b2[0] all <= 0 with a negative entry => (W2u+b2)_0 < 0 for all u >= 0 => the fully-active region is EMPTY (so every lift slope has det = 0 and the sign battery is inconclusive at every level)
+    lift h=x1: det(W3)=-7/6 det(W3)*det(W2)=28/27 ; far dets=['0', '0', '0', '0', '0'] ; neg=0 -> inconclusive (no negative-det far slope)
+    lift h=x2: det(W3)=2/3 det(W3)*det(W2)=-16/27 ; far dets=['0', '0', '0', '0', '0'] ; neg=0 -> inconclusive (no negative-det far slope)
+    lift h=x1+x2: det(W3)=-1/2 det(W3)*det(W2)=4/9 ; far dets=['0', '0', '0', '0', '0'] ; neg=0 -> inconclusive (no negative-det far slope)
+  rand25: det(W2) = -37/18 ; H far-slope dets = ['-37/18', '0', '0', '0']
+    H all-active far slope = W2 exact check: True
+    fully-active strict witness u = None : none on grid
+    hand infeasibility proof: row 1 of W2 and b2[1] all <= 0 with a negative entry => (W2u+b2)_1 < 0 for all u >= 0 => the fully-active region is EMPTY (so every lift slope has det = 0 and the sign battery is inconclusive at every level)
+    lift h=x1: det(W3)=-1/3 det(W3)*det(W2)=37/54 ; far dets=['0', '0', '0', '0', '0'] ; neg=0 -> inconclusive (no negative-det far slope)
+    lift h=x2: det(W3)=-4/3 det(W3)*det(W2)=74/27 ; far dets=['0', '0', '0', '0', '0'] ; neg=0 -> inconclusive (no negative-det far slope)
+    lift h=x1+x2: det(W3)=-5/3 det(W3)*det(W2)=185/54 ; far dets=['0', '0', '0', '0', '0'] ; neg=0 -> inconclusive (no negative-det far slope)
+== summary ==
+  rand02: detW2=-29/9 ; H-kill: KILL: H is not the square of any width-2 one-hidden-layer net ; lift kills: {'x1': 'KILL (negative-det far slope realized)', 'x2': 'inconclusive (no negative-det far slope)', 'x1+x2': 'inconclusive (no negative-det far slope)'}
+  rand11: detW2=-8/9 ; H-kill: KILL: H is not the square of any width-2 one-hidden-layer net ; lift kills: {'x1': 'inconclusive (no negative-det far slope)', 'x2': 'inconclusive (no negative-det far slope)', 'x1+x2': 'inconclusive (no negative-det far slope)'}
+  rand25: detW2=-37/18 ; H-kill: KILL: H is not the square of any width-2 one-hidden-layer net ; lift kills: {'x1': 'inconclusive (no negative-det far slope)', 'x2': 'inconclusive (no negative-det far slope)', 'x1+x2': 'inconclusive (no negative-det far slope)'}
+total wall time: 7.07 s

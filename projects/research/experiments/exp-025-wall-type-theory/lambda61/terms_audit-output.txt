@@ -1,0 +1,88 @@
+
+==== (nu1, nu2) = (1, -1/2) ====
+dims1: {(0, 0): 2, (0, 1): 2, (1, 0): 2, (1, 1): 2}
+FD joints: [((0, 0), (0, 0, 0)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (1, 1, 0)), ((0, 0), (1, 1, 1)), ((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 0)), ((1, 0), (1, 1, 1)), ((1, 1), (0, 1, 1)), ((1, 1), (1, 1, 1))] (count 13)
+  p00(0, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p01(0, 1, 1) term=term((1,-1/2), bias 0)  claimed joint (0, 1, 1) term((1,-1/2), bias 0)  [MATCH]
+  p10(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p10(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p11(0, 1, 1) term=term((0,-3/2), bias 0)  claimed=term((0,-3/2), bias 0)  [MATCH]
+  p11(1, 1, 1) term=term((-1,1/2), bias 0)  claimed=term((-1,1/2), bias 0)  [MATCH]
+
+==== (nu1, nu2) = (-1/2, 1/2) ====
+dims1: {(0, 0): 2, (0, 1): 2, (1, 0): 2, (1, 1): 2}
+FD joints: [((0, 0), (0, 0, 0)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (1, 1, 0)), ((0, 0), (1, 1, 1)), ((0, 1), (1, 0, 1)), ((1, 0), (1, 1, 0)), ((1, 0), (1, 1, 1)), ((1, 1), (1, 0, 1)), ((1, 1), (1, 1, 1))] (count 13)
+  p00(0, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p01(1, 0, 1) term=term((3,-3/2), bias 0)  claimed joint (1, 0, 1) term((3,-3/2), bias 0)  [MATCH]
+  p10(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p10(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p11(1, 0, 1) term=term((4,-1/2), bias 0)  claimed=term((4,-1/2), bias 0)  [MATCH]
+  p11(1, 1, 1) term=term((4,-2), bias 0)  claimed=term((4,-2), bias 0)  [MATCH]
+
+==== (nu1, nu2) = (-3/2, -1/2) ====
+dims1: {(0, 0): 2, (0, 1): 2, (1, 0): 2, (1, 1): 2}
+FD joints: [((0, 0), (0, 0, 0)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (1, 1, 0)), ((0, 0), (1, 1, 1)), ((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 0)), ((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))] (count 12)
+  p00(0, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p01(1, 1, 1) term=term((4,-2), bias 0)  claimed joint (1, 1, 1) term((4,-2), bias 0)  [MATCH]
+  p10(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p10(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p11(1, 1, 1) term=term((4,-2), bias 0)  claimed=term((4,-2), bias 0)  [MATCH]
+
+==== (nu1, nu2) = (3/2, 1/2) ====
+dims1: {(0, 0): 2, (0, 1): 2, (1, 0): 2, (1, 1): 2}
+FD joints: [((0, 0), (0, 0, 0)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (1, 1, 0)), ((0, 0), (1, 1, 1)), ((0, 1), (0, 0, 1)), ((1, 0), (1, 1, 0)), ((1, 0), (1, 1, 1)), ((1, 1), (0, 0, 1)), ((1, 1), (0, 1, 1)), ((1, 1), (1, 1, 1))] (count 14)
+  p00(0, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p01(0, 0, 1) term=term((2,-1), bias 0)  claimed joint (0, 0, 1) term((2,-1), bias 0)  [MATCH]
+  p10(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p10(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p11(0, 0, 1) term=term((2,-1), bias 0)  claimed=term((2,-1), bias 0)  [MATCH]
+  p11(0, 1, 1) term=term((2,-5/2), bias 0)  claimed=term((2,-5/2), bias 0)  [MATCH]
+  p11(1, 1, 1) term=term((0,0), bias 0)  claimed=term((0,0), bias 0)  [MATCH]
+  law-(b) witness: p11(1,1,1) FD? True ; terminal == ZERO form? True
+  FD joints with ZERO terminal: ['((0, 0), (0, 0, 0))', '((0, 0), (0, 0, 1))', '((0, 0), (0, 1, 0))', '((0, 0), (0, 1, 1))', '((0, 0), (1, 0, 0))', '((0, 0), (1, 0, 1))', '((0, 0), (1, 1, 0))', '((0, 0), (1, 1, 1))', '((1, 0), (1, 1, 0))', '((1, 0), (1, 1, 1))', '((1, 1), (1, 1, 1))']
+
+==== (nu1, nu2) = (1/2, 1/2) ====
+dims1: {(0, 0): 2, (0, 1): 2, (1, 0): 2, (1, 1): 2}
+FD joints: [((0, 0), (0, 0, 0)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (1, 1, 0)), ((0, 0), (1, 1, 1)), ((0, 1), (0, 0, 1)), ((1, 0), (1, 1, 0)), ((1, 0), (1, 1, 1)), ((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))] (count 13)
+  p00(0, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(0, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 0, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p00(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p01(0, 0, 1) term=term((2,-1), bias 0)  claimed joint (0, 0, 1) term((2,-1), bias 0)  [MATCH]
+  p10(1, 1, 0) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p10(1, 1, 1) term=term((0,0), bias 0)  claimed=((0,0),bias 0)  [MATCH]
+  p11(0, 0, 1) term=term((2,-1), bias 0)  claimed=term((2,-1), bias 0)  [MATCH]
+  p11(1, 1, 1) term=term((2,-1), bias 0)  claimed=term((2,-1), bias 0)  [MATCH]
+  law-(c) witness: p11(1,1,1) FD? True ; p11(0,0,1) FD? True ; terminals equal (=u₂)? True

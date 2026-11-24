@@ -1,0 +1,152 @@
+M007 §6.7 probe 20: family D3-floor — the (c2) vertex
+specimen + the first all-quiet-collapse specimen
+(pre-registered predictions in the docstring)
+   D3-1 t=-1/2: s = 0 (want 0): PASS
+   D3-1b t=-1/2: vertex attains 0 (A=B=0, F=1/2 >= 0): PASS
+   D3-2 t=-1/2: root dim (want 0): PASS
+   D3-3 t=-1/2: M' dim (want 3): PASS
+   D3-3 t=-1/2: cross (Fraction(1, 2), Fraction(1, 2), Fraction(-2, 1)) = (-t,-t,-2) ≠ 0: PASS
+   D3-4 t=-1/2: branch_A frame: PASS
+   D3-4 t=-1/2: branch_A dim (want 0): PASS
+   D3-4 t=-1/2: branch_A margin 0 (want 0): PASS
+   D3-4b t=-1/2: corner (u,x3)=(-2,-2) attains 0 (B=0, x1+2=0, F=1/2 >= 0): PASS
+   D3-5 t=-1/2: branch_B frame: PASS
+   D3-5 t=-1/2: branch_B dim (want 0): PASS
+   D3-5 t=-1/2: branch_B margin 0 (want 0): PASS
+   D3-5b t=-1/2: vertex w=0: x1+2 = x3+2 = 0 (kept live zeros), F = 1/2 >= 0: PASS
+   D3-6 t=-1/2: x1+2 KEPT and VARYING (grad (Fraction(-1, 4),), const 0): PASS
+   D3-6 t=-1/2: x3+2 kept on the line: PASS
+   D3-7 t=-1/2: N frame: PASS
+   D3-7 t=-1/2: N dim (want None): PASS
+   D3-7 t=-1/2: N margin None (want None): PASS
+   D3-8 t=-1/2: leaf frame: PASS
+   D3-8 t=-1/2: leaf dim (want None): PASS
+   D3-8 t=-1/2: leaf margin -1/2 (want -1/2): PASS
+   D3-9 t=-1/2: x1+2 = x2+2 = t^2/2 (got 1/8): PASS
+   D3-9 t=-1/2: x3+2 = t (got -1/2): PASS
+   D3-1 t=-1/4: s = 0 (want 0): PASS
+   D3-1b t=-1/4: vertex attains 0 (A=B=0, F=1/4 >= 0): PASS
+   D3-2 t=-1/4: root dim (want 0): PASS
+   D3-3 t=-1/4: M' dim (want 3): PASS
+   D3-3 t=-1/4: cross (Fraction(1, 4), Fraction(1, 4), Fraction(-2, 1)) = (-t,-t,-2) ≠ 0: PASS
+   D3-4 t=-1/4: branch_A frame: PASS
+   D3-4 t=-1/4: branch_A dim (want 0): PASS
+   D3-4 t=-1/4: branch_A margin 0 (want 0): PASS
+   D3-4b t=-1/4: corner (u,x3)=(-2,-2) attains 0 (B=0, x1+2=0, F=1/4 >= 0): PASS
+   D3-5 t=-1/4: branch_B frame: PASS
+   D3-5 t=-1/4: branch_B dim (want 0): PASS
+   D3-5 t=-1/4: branch_B margin 0 (want 0): PASS
+   D3-5b t=-1/4: vertex w=0: x1+2 = x3+2 = 0 (kept live zeros), F = 1/4 >= 0: PASS
+   D3-6 t=-1/4: x1+2 KEPT and VARYING (grad (Fraction(-1, 8),), const 0): PASS
+   D3-6 t=-1/4: x3+2 kept on the line: PASS
+   D3-7 t=-1/4: N frame: PASS
+   D3-7 t=-1/4: N dim (want None): PASS
+   D3-7 t=-1/4: N margin None (want None): PASS
+   D3-8 t=-1/4: leaf frame: PASS
+   D3-8 t=-1/4: leaf dim (want None): PASS
+   D3-8 t=-1/4: leaf margin -1/4 (want -1/4): PASS
+   D3-9 t=-1/4: x1+2 = x2+2 = t^2/2 (got 1/32): PASS
+   D3-9 t=-1/4: x3+2 = t (got -1/4): PASS
+   D3-1 t=0: s = 0 (want 0): PASS
+   D3-1b t=0: vertex attains 0 (A=B=0, F=0 >= 0): PASS
+   D3-2 t=0: root dim (want 1): PASS
+   D3-3 t=0: M' dim (want 3): PASS
+   D3-3 t=0: cross (Fraction(0, 1), Fraction(0, 1), Fraction(-2, 1)) = (-t,-t,-2) ≠ 0: PASS
+   D3-4 t=0: branch_A frame: PASS
+   D3-4 t=0: branch_A dim (want 1): PASS
+   D3-4 t=0: branch_A margin 0 (want 0): PASS
+   D3-4b t=0: corner (u,x3)=(-2,-2) attains 0 (B=0, x1+2=0, F=0 >= 0): PASS
+   D3-5 t=0: branch_B frame: PASS
+   D3-5 t=0: branch_B dim (want 1): PASS
+   D3-5 t=0: branch_B margin 2 (want 2): PASS
+   D3-5b t=0: vertex w=0: x1+2 = x3+2 = 0 (kept live zeros), F = 0 >= 0: PASS
+   D3-6 t=0: x1+2, x2+2 vacuous on the line (the ride): PASS
+   D3-6 t=0: x3+2 kept on the line: PASS
+   D3-7 t=0: N frame: PASS
+   D3-7 t=0: N dim (want 0): PASS
+   D3-7 t=0: N margin 0 (want 0): PASS
+   D3-7b t=0: B = 0 at the vertex — the (c2) single-VERTEX region {A=0,F=0,B>=0,box} = {(-2,-2,-2)}: PASS
+   D3-8 t=0: leaf frame: PASS
+   D3-8 t=0: leaf dim (want 0): PASS
+   D3-8 t=0: leaf margin 4 (want 4): PASS
+   D3-9 t=0: x1+2 = x2+2 = t^2/2 (got 0): PASS
+   D3-9 t=0: x3+2 = t (got 0): PASS
+   D3-1 t=1/4: s = 1/2 (want 1/2): PASS
+   D3-1b t=1/4: witness A=B=2t=1/2, F=15/4 >= 0: PASS
+   D3-2 t=1/4: root dim (want 3): PASS
+   D3-3 t=1/4: M' dim (want 3): PASS
+   D3-3 t=1/4: cross (Fraction(-1, 4), Fraction(-1, 4), Fraction(-2, 1)) = (-t,-t,-2) ≠ 0: PASS
+   D3-4 t=1/4: branch_A frame: PASS
+   D3-4 t=1/4: branch_A dim (want 2): PASS
+   D3-4 t=1/4: branch_A margin 4/13 (want 4/13): PASS
+   D3-4b t=1/4: three-way tie x1+2 = B = 2-x3 = 4/13: PASS
+   D3-4b t=1/4: F slack above the tie: PASS
+   D3-5 t=1/4: branch_B frame: PASS
+   D3-5 t=1/4: branch_B dim (want 1): PASS
+   D3-5 t=1/4: branch_B margin 4/9 (want 4/9): PASS
+   D3-5b t=1/4: tent tie x1+2 = 2-x3 = 4/9, F above: PASS
+   D3-6 t=1/4: x1+2 KEPT and VARYING (grad (Fraction(1, 8),), const 0): PASS
+   D3-6 t=1/4: x3+2 kept on the line: PASS
+   D3-7 t=1/4: N frame: PASS
+   D3-7 t=1/4: N dim (want 1): PASS
+   D3-7 t=1/4: N margin 1/48 (want 1/48): PASS
+   D3-7b t=1/4: B-tent tie B = x1+2 = 1/48, x3+2 = 1/4 above: PASS
+   D3-8 t=1/4: leaf frame: PASS
+   D3-8 t=1/4: leaf dim (want 0): PASS
+   D3-8 t=1/4: leaf margin 1/32 (want 1/32): PASS
+   D3-9 t=1/4: x1+2 = x2+2 = t^2/2 (got 1/32): PASS
+   D3-9 t=1/4: x3+2 = t (got 1/4): PASS
+   D3-1 t=1/2: s = 1 (want 1): PASS
+   D3-1b t=1/2: witness A=B=2t=1, F=7/2 >= 0: PASS
+   D3-2 t=1/2: root dim (want 3): PASS
+   D3-3 t=1/2: M' dim (want 3): PASS
+   D3-3 t=1/2: cross (Fraction(-1, 2), Fraction(-1, 2), Fraction(-2, 1)) = (-t,-t,-2) ≠ 0: PASS
+   D3-4 t=1/2: branch_A frame: PASS
+   D3-4 t=1/2: branch_A dim (want 2): PASS
+   D3-4 t=1/2: branch_A margin 4/7 (want 4/7): PASS
+   D3-4b t=1/2: three-way tie x1+2 = B = 2-x3 = 4/7: PASS
+   D3-4b t=1/2: F slack above the tie: PASS
+   D3-5 t=1/2: branch_B frame: PASS
+   D3-5 t=1/2: branch_B dim (want 1): PASS
+   D3-5 t=1/2: branch_B margin 4/5 (want 4/5): PASS
+   D3-5b t=1/2: tent tie x1+2 = 2-x3 = 4/5, F above: PASS
+   D3-6 t=1/2: x1+2 KEPT and VARYING (grad (Fraction(1, 4),), const 0): PASS
+   D3-6 t=1/2: x3+2 kept on the line: PASS
+   D3-7 t=1/2: N frame: PASS
+   D3-7 t=1/2: N dim (want 1): PASS
+   D3-7 t=1/2: N margin 1/12 (want 1/12): PASS
+   D3-7b t=1/2: B-tent tie B = x1+2 = 1/12, x3+2 = 1/2 above: PASS
+   D3-8 t=1/2: leaf frame: PASS
+   D3-8 t=1/2: leaf dim (want 0): PASS
+   D3-8 t=1/2: leaf margin 1/8 (want 1/8): PASS
+   D3-9 t=1/2: x1+2 = x2+2 = t^2/2 (got 1/8): PASS
+   D3-9 t=1/2: x3+2 = t (got 1/2): PASS
+   D3-10 t=0: all THREE adjacent slacks VACUOUS at the vertex leaf: PASS
+   D3-10 t=-1/4: x3+2 KEPT = -1/4: PASS
+   D3-10 t=-1/4: x1+2 KEPT = 1/32: PASS
+   D3-10 t=1/4: x3+2 KEPT = 1/4: PASS
+   D3-10 t=1/4: x1+2 KEPT = 1/32: PASS
+   D3-10 t=1/2: x3+2 KEPT = 1/2: PASS
+   D3-10 t=1/2: x1+2 KEPT = 1/8: PASS
+   D3-11 t=1/4: s^+ = 2t closed form: PASS
+   D3-11 t=1/4: m_A = 4t/(3+t) closed form: PASS
+   D3-11 t=1/4: m_B = 4t/(2+t) closed form: PASS
+   D3-11 t=1/4: m_N = t^2/3 closed form (SILENT up): PASS
+   D3-11 t=1/4: m_L = t^2/2 closed form (W-type jump up): PASS
+   D3-11 t=1/2: s^+ = 2t closed form: PASS
+   D3-11 t=1/2: m_A = 4t/(3+t) closed form: PASS
+   D3-11 t=1/2: m_B = 4t/(2+t) closed form: PASS
+   D3-11 t=1/2: m_N = t^2/3 closed form (SILENT up): PASS
+   D3-11 t=1/2: m_L = t^2/2 closed form (W-type jump up): PASS
+   D3-11 t=-1/2: m_L = t closed form (one-sided first-order sign-flip down): PASS
+   D3-11 t=-1/2: all-quiet chain s = m_A = m_B = 0 (N empty): PASS
+   D3-11 t=-1/4: m_L = t closed form (one-sided first-order sign-flip down): PASS
+   D3-11 t=-1/4: all-quiet chain s = m_A = m_B = 0 (N empty): PASS
+   D3-11: root up slope 2 (both t): PASS
+   D3-11: branch_A up slope 16/13 at 1/4: PASS
+   D3-11: branch_B jump slope 56/9 at 1/4: PASS
+   D3-11: N up ratio 1/12 at 1/4 (silent): PASS
+   D3-11: leaf jump slope 127/8 at 1/4: PASS
+   D3-11: leaf down slope 17 at -1/4: PASS
+   D3-11: leaf down slope 9 at -1/2: PASS
+ALL PASS

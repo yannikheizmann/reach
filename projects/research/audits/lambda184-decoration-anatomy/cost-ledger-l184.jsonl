@@ -1,0 +1,2 @@
+{"battery_cpu_s": 19.524, "cpu_s": 174.795, "date": "2026-11-22 05:06:30 CET", "kv_cpu_s": 8.364, "stage": "registered-run", "wall_s": 175.083, "walls_cpu_s": 144.374}
+{"cpu_s_estimate": 24.0, "date": "2026-11-22 05:06:56 CET", "note": "BACKFILL (appends-only ledger): the pre-freeze grounding spend recorded at the skeleton \u00a75 \u2014 60-net smoke 6.0 s + 40-net profile 12.2 s + file-side checks \u2248 0.4 CPU-min total; backfilled here dated, never retro-edited", "stage": "prefreeze-grounding (backfill)"}

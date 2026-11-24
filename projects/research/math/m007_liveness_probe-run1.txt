@@ -1,0 +1,108 @@
+
+== L-P
+   wall -4: certs=38, live types=['conc', 'zero'] (conc-in-closure=6, conc-at-dim-changing-mask=3) -> PASS
+      live zero e.g. ('zero', ('T', (0, 0, 0), (0,)), 'z0')
+      live conc e.g. ('conc', ('P', (0, 0, 0)), ('bx1p', 'bx2p', 'u2'))
+   wall -2: certs=70, live types=['conc', 'pair', 'zero'] (conc-in-closure=28, conc-at-dim-changing-mask=14) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1, 0), (0,)), 'z0')
+      live pair e.g. ('pair', ('T', (1, 0, 0), (0,)), 'u0', 'z0')
+      live conc e.g. ('conc', ('P', (0, 1, 0)), ('bx1p', 'u1', 'u2'))
+   wall 0: certs=94, live types=['conc', 'pair', 'zero'] (conc-in-closure=42, conc-at-dim-changing-mask=24) -> PASS
+      live zero e.g. ('zero', ('T', (0, 0, 1), (0,)), 'z0')
+      live pair e.g. ('pair', ('T', (1, 0, 1), (0,)), 'u0', 'z0')
+      live conc e.g. ('conc', ('P', (0, 0, 1)), ('u0', 'u1', 'u2'))
+   wall 2: certs=70, live types=['conc', 'pair', 'zero'] (conc-in-closure=24, conc-at-dim-changing-mask=14) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1, 1), (0,)), 'z0')
+      live pair e.g. ('pair', ('T', (1, 1, 1), (0,)), 'u0', 'z0')
+      live conc e.g. ('conc', ('P', (0, 1, 1)), ('bx2n', 'u0', 'u2'))
+   wall 4: certs=38, live types=['conc'] (conc-in-closure=4, conc-at-dim-changing-mask=2) -> PASS
+      live conc e.g. ('conc', ('P', (1, 1, 1)), ('bx1n', 'bx2n', 'u2'))
+
+== L-B
+   wall -4: certs=577, live types=['conc', 'pair', 'zero'] (conc-in-closure=474, conc-at-dim-changing-mask=314) -> PASS
+      live zero e.g. ('zero', ('T', (1, 0), (0, 0, 0)), 'z2')
+      live pair e.g. ('pair', ('T', (1, 0), (0, 0, 0)), 'u0', 'z0')
+      live conc e.g. ('conc', ('P', (1, 0)), ('bx1n', 'bx2n', 'u0'))
+   wall 4: certs=578, live types=['conc', 'pair', 'zero'] (conc-in-closure=440, conc-at-dim-changing-mask=333) -> PASS
+      live zero e.g. ('zero', ('T', (0, 0), (0, 0, 0)), 'z0')
+      live pair e.g. ('pair', ('T', (0, 1), (0, 0, 0)), 'u1', 'z2')
+      live conc e.g. ('conc', ('P', (0, 0)), ('bx1p', 'bx2p', 'u0'))
+   wall 6: certs=261, live types=['conc', 'pair'] (conc-in-closure=24, conc-at-dim-changing-mask=30) -> PASS
+      live pair e.g. ('pair', ('T', (1, 1), (0, 1, 1)), 'z0', 'z1')
+      live conc e.g. ('conc', ('T', (1, 1), (0, 0, 1)), ('bx1n', 'bx2p', 'z0'))
+   shadow -6: certs=261, live types=[] (conc-in-closure=84, conc-at-dim-changing-mask=0) -> PASS
+   isolated 0: certs=350, live types=[] (conc-in-closure=120, conc-at-dim-changing-mask=0) -> PASS
+
+== L-C
+   wall 0: certs=186, live types=['conc', 'pair', 'term', 'zero'] (conc-in-closure=34, conc-at-dim-changing-mask=28) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1), (0, 0, 1)), 'z0')
+      live pair e.g. ('pair', ('T', (1, 1), (0, 0, 1)), 'u0', 'z0')
+      live conc e.g. ('conc', ('T', (0, 1), (0, 0, 1)), ('bx1p', 'bx2p', 'u1'))
+      live term e.g. ('term', frozenset({((1, 1), (1, 1, 1)), ((0, 1), (1, 1, 1)), ((0, 1), (1, 0, 1)), ((0, 1), (0, 0, 1)), ((0, 1), (0, 1, 1))}))
+   isolated -1/4: certs=262, live types=[] (conc-in-closure=82, conc-at-dim-changing-mask=0) -> PASS
+   isolated 1/4: certs=262, live types=[] (conc-in-closure=82, conc-at-dim-changing-mask=0) -> PASS
+
+== L-D
+   wall 0: certs=82, live types=['term', 'zero'] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1), (0, 0, 1)), 'z0')
+      live term e.g. ('term', frozenset({((0, 1), (0, 0, 1)), ((0, 1), (0, 1, 1)), ((0, 1), (1, 0, 1)), ((0, 1), (1, 1, 1))}))
+   isolated -1/2: certs=125, live types=[] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+   isolated 1/2: certs=125, live types=[] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+
+== L-E
+   wall 0: certs=106, live types=['term', 'zero'] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1), (0, 0, 1)), 'z0')
+      live term e.g. ('term', frozenset({((0, 1), (0, 0, 1)), ((0, 1), (1, 0, 1))}))
+   wall 1: certs=106, live types=['term', 'zero'] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1), (0, 0, 1)), 'z1')
+      live term e.g. ('term', frozenset({((0, 1), (0, 0, 1)), ((0, 1), (0, 1, 1))}))
+   wall 2: certs=129, live types=['term'] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+      live term e.g. ('term', frozenset({((0, 0), (1, 1, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1)), ((0, 0), (0, 0, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 1, 0))}))
+   shadow 1/2: certs=125, live types=[] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+   isolated -3/2: certs=137, live types=[] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+   isolated -1/2: certs=137, live types=[] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+   isolated 3/2: certs=137, live types=[] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+   isolated 5/2: certs=137, live types=[] (conc-in-closure=0, conc-at-dim-changing-mask=0) -> PASS
+
+== L-F
+   wall -1: certs=161, live types=['term'] (conc-in-closure=58, conc-at-dim-changing-mask=0) -> PASS
+      live term e.g. ('term', frozenset({((1, 0), (1, 1, 1)), ((0, 0), (1, 1, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1)), ((0, 0), (0, 0, 0)), ((1, 0), (1, 1, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 1, 0))}))
+   wall 0: certs=122, live types=['conc', 'pair', 'term', 'zero'] (conc-in-closure=34, conc-at-dim-changing-mask=6) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1), (0, 0, 1)), 'z1')
+      live pair e.g. ('pair', ('T', (1, 1), (0, 0, 1)), 'u0', 'z1')
+      live conc e.g. ('conc', ('T', (1, 1), (0, 0, 1)), ('u0', 'u1', 'z0'))
+      live term e.g. ('term', frozenset({((0, 1), (0, 0, 1)), ((0, 1), (0, 1, 1))}))
+   wall 1: certs=142, live types=['conc', 'pair', 'term'] (conc-in-closure=40, conc-at-dim-changing-mask=16) -> PASS
+      live pair e.g. ('pair', ('T', (1, 1), (0, 1, 1)), 'z0', 'z1')
+      live conc e.g. ('conc', ('T', (1, 1), (0, 1, 1)), ('bx1n', 'bx2n', 'z0'))
+      live term e.g. ('term', frozenset({((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1)), ((0, 1), (0, 0, 1))}))
+
+== L-G
+   wall -2: certs=145, live types=['term'] (conc-in-closure=56, conc-at-dim-changing-mask=0) -> PASS
+      live term e.g. ('term', frozenset({((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)), ((0, 0), (1, 1, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (1, 0, 0)), ((0, 0), (0, 0, 0)), ((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 1, 0))}))
+   wall 0: certs=122, live types=['conc', 'pair', 'term', 'zero'] (conc-in-closure=32, conc-at-dim-changing-mask=6) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1), (1, 0, 1)), 'z1')
+      live pair e.g. ('pair', ('T', (1, 1), (1, 0, 1)), 'u0', 'z1')
+      live conc e.g. ('conc', ('T', (1, 1), (1, 0, 1)), ('u0', 'u1', 'z0'))
+      live term e.g. ('term', frozenset({((1, 1), (1, 1, 1)), ((0, 1), (1, 1, 1)), ((0, 1), (1, 0, 1))}))
+   shadow -1: certs=142, live types=[] (conc-in-closure=32, conc-at-dim-changing-mask=0) -> PASS
+   isolated 1: certs=161, live types=[] (conc-in-closure=58, conc-at-dim-changing-mask=0) -> PASS
+
+== L-I
+   wall -1: certs=145, live types=['term'] (conc-in-closure=56, conc-at-dim-changing-mask=0) -> PASS
+      live term e.g. ('term', frozenset({((1, 0), (1, 1, 1)), ((0, 0), (1, 1, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1)), ((0, 0), (0, 0, 0)), ((1, 0), (1, 1, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 1, 0))}))
+   wall -1/2: certs=129, live types=['term'] (conc-in-closure=56, conc-at-dim-changing-mask=0) -> PASS
+      live term e.g. ('term', frozenset({((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)), ((0, 0), (1, 1, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (1, 0, 0)), ((0, 0), (0, 0, 0)), ((1, 0), (1, 1, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 1, 0))}))
+   wall 0: certs=106, live types=['conc', 'pair', 'term', 'zero'] (conc-in-closure=32, conc-at-dim-changing-mask=4) -> PASS
+      live zero e.g. ('zero', ('T', (0, 1), (0, 0, 1)), 'z1')
+      live pair e.g. ('pair', ('T', (1, 1), (0, 0, 1)), 'u0', 'z1')
+      live conc e.g. ('conc', ('T', (1, 1), (0, 0, 1)), ('u0', 'u1', 'z0'))
+      live term e.g. ('term', frozenset({((0, 1), (0, 0, 1)), ((0, 1), (0, 1, 1))}))
+   wall 1/2: certs=110, live types=['conc', 'pair', 'term'] (conc-in-closure=32, conc-at-dim-changing-mask=8) -> PASS
+      live pair e.g. ('pair', ('T', (1, 1), (0, 1, 1)), 'z0', 'z1')
+      live conc e.g. ('conc', ('T', (1, 1), (0, 1, 1)), ('u0', 'u1', 'z0'))
+      live term e.g. ('term', frozenset({((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1)), ((0, 1), (0, 0, 1))}))
+   isolated 1: certs=146, live types=[] (conc-in-closure=58, conc-at-dim-changing-mask=0) -> PASS
+
+== events probed: {'wall': 22, 'shadow': 3, 'isolated': 11}
+RESULT: ALL PASS

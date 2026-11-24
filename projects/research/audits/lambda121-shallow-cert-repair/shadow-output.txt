@@ -1,0 +1,4 @@
+=== λ121 BAR-NEUTRAL N3 (deepening shadow, M == 4) ===
+eligible complete M=4 nets: 932; running first 500 in id order (frozen cap)
+N3 shadow: 500/500 nets with 0 diffs; diffs 0 (required 0)
+wall-clock 25.3s

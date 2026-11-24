@@ -1,0 +1,17 @@
+{
+ "F2_fired": false,
+ "build": {
+  "cpu_seconds": 468.813021,
+  "label": "cohort",
+  "max_cpu_per_net": 3.7809990000000084,
+  "mean_cpu_per_net": 0.26039231000000046,
+  "n_build_fail": 0,
+  "n_flagged_ok": 135,
+  "n_new_built": 1800,
+  "n_requested": 2000
+ },
+ "clean_denominator": 1848,
+ "cohort_records_total": 2000,
+ "cpu_seconds": 468.95262,
+ "decided_cohort_n": 2000
+}

@@ -1,0 +1,25 @@
+=== SUMMARY: universe base-rate census ===
+build_fail: 140 (expected: the lambda92 140-skip class, all flagged) — flagged among them: 140
+built OK: 9860; clean: 8821; flagged: 1039
+clean census-complete: 7754; clean INCOMPLETE (FAIL records): 1067
+
+PRIMARY flat-rich rate (clean census-complete): 3737/7754 = 0.481945 [CP95 0.470767, 0.493136]
+  NOTE: full-universe census => the rate is a POPULATION value; the CP interval is vacuous-conservative context.
+CROSS-AXIS rate (in-box functional-wall flats, clean complete): 5588/5660 = 0.987279 [CP95 0.984007, 0.990034]
+  k-histogram of flats: {3: 5625, 4: 35}
+PM-CONVERSE: piece-merge nets (clean complete): 3763; flat-rich among them: 3734; COUNTEREXAMPLES: 29 -> [243, 833, 852, 950, 2462, 2638, 2776, 2805, 3039, 3469, 3705, 3713, 4096, 4717, 5183, 5430, 5797, 6167, 6308, 6391]
+RAW rate (all built nets): 4295/9860 = 0.435598 (censored by 140 build-fails)
+FLAGGED stratum (caveat: wall sets possibly incomplete): flat-rich 393/1039 built (660 census-complete of them)
+walls/net (clean complete): mean 2.870, max 8; 0-wall nets: 1195; no-functional-wall nets: 1215
+cohort comparison: biased-cohort walls/net mean 154/28 = 5.500; cohort flats/flat-rich-net mean 48/28 = 1.714 vs universe 1.515
+
+ENRICHMENT vs cohort: flat-rich 28/28 vs p=0.4819 -> factor 2.07x; cross-axis 48/48 vs q=0.9873 -> factor 1.01x
+CONSISTENCY: the frozen 500-id sample inside the full census: flat-rich 190/394 = 0.4822 (clean-complete slice)
+
+FAIL RECORDS: clean build-fails 0; clean census-incomplete 1067; origin violations anywhere 70; single-axis flats 72; PM-converse counterexamples 29
+
+=== BAR READINGS (FROZEN §5.4, mechanical) ===
+FLAT-RICH:  BAR-SURPRISING fires (p <= 0.60) (strong)
+CROSS-AXIS: BAR-X-UNIVERSAL fires (q >= 0.95) (strong)
+PM-CONVERSE: COUNTEREXAMPLES EXIST — flat-localized piece-merge FALSIFIED at universe level
+wrote summary.json

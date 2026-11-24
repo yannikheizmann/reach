@@ -1,0 +1,48 @@
+corpus rebuilt; WP-H loader controls P1-P4: 173 checks, 0 fails
+
+=== corpus stats (pre-freeze) ===
+max |w| (trained)          : 789/32 = 24.6562
+max |mu_hat| (1/256 grid)  : 2340/256  -> bits_mu = 13
+max sigma_hat (1/256 grid)  : 2840/256 -> bits_sig = 12
+max |w - mu_hat|           : 993/64 = 15.5156
+max_b |q_b(w) - mu_hat|     : 999/64 = 15.6094
+cross-seed EXACT-constant coords: 1/256 (0.4%)
+sigma-floor (1/256) coords per cell: min 0 max 1 of np per arch
+
+=== model-cost arithmetic (frozen grids) ===
+arch a0: #p=19  C_cell=475 bits (59.4 B)  share K=3: 475/3 bits = 19.79 B -> ceil 20 B | K=12 share: 5 B
+arch a1: #p=20  C_cell=500 bits (62.5 B)  share K=3: 500/3 bits = 20.83 B -> ceil 21 B | K=12 share: 6 B
+arch a2: #p=25  C_cell=625 bits (78.1 B)  share K=3: 625/3 bits = 26.04 B -> ceil 27 B | K=12 share: 7 B
+
+=== predicted structural kill vs row zero (share alone) ===
+model-share(K=3) >= rz bytes*(1/16) on 22/22 nonconstant
+  pwl3-a0-s0     rz= 7  share=20
+  pwl3-a0-s1     rz= 7  share=20
+  pwl3-a0-s2     rz= 7  share=20
+  pwl3-a2-s0     rz=11  share=27
+  pwl3-a2-s2     rz=10  share=27
+  xor4-a0-s0     rz= 6  share=20
+  xor4-a0-s1     rz= 7  share=20
+  xor4-a0-s2     rz= 6  share=20
+  xor4-a1-s0     rz= 8  share=21
+  xor4-a1-s2     rz= 7  share=21
+  xor4-a2-s1     rz=10  share=27
+  fold-a0-s0     rz= 7  share=20
+  fold-a0-s1     rz= 7  share=20
+  fold-a0-s2     rz= 7  share=20
+  fold-a1-s0     rz= 8  share=21
+  fold-a1-s2     rz= 7  share=21
+  fold-a2-s0     rz=10  share=27
+  fold-a2-s2     rz=10  share=27
+  bump-a0-s1     rz= 7  share=20
+  bump-a1-s0     rz= 7  share=21
+  bump-a1-s1     rz= 7  share=21
+  bump-a2-s1     rz=11  share=27
+
+=== heuristic code-length prediction (float estimate, NOT scored) ===
+a0: per-arch constant-ish coords 0/76
+a1: per-arch constant-ish coords 1/80
+a2: per-arch constant-ish coords 0/100
+
+=== feasibility of row-zero byte references ===
+frozen bytes_star_1_16 present on all 22: True

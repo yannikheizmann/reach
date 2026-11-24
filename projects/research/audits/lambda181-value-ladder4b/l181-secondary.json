@@ -1,0 +1,16 @@
+{
+ "SECONDARY_note": "the new 1,000 records ALONE + the cross-halves decomposition \u2014 SECONDARY, never gating; the bars read on the COMBINED cohort only (report \u00a73 item 3)",
+ "combined_recurrence_lines": 945,
+ "cpu_seconds": 0.142133,
+ "cross_halves_decomposition": {
+  "both_halves": 749,
+  "first_half_only": 100,
+  "new_half_only": 96,
+  "sum_equals_combined": true
+ },
+ "newhalf_clean_denominator": 954,
+ "newhalf_distinct_lines": 2132,
+ "newhalf_recur_lines_also_in_firsthalf_table": 433,
+ "newhalf_recurrence_lines": 607,
+ "newhalf_slots": 3875
+}

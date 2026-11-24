@@ -1,0 +1,24 @@
+{
+ "lane": "\u03bb220 (unit 236) W17-B wrapper",
+ "snapshot": {
+  "executor_sha256": "cba84ed3c094074d74e881e62598bc76a9d2fbb2a44ba09cdd77f8b1b4e2131e",
+  "registered_results_sha256": "fa6ffb6a2ebbad28dd71238debd805071e5265f00416beaf4ef9f9a8ecb73810",
+  "substrate_shas_before": [
+   "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+   "430238b7423d22aa8d72d04887269dbbc10a767eaeddfb18aa27691981efafe6"
+  ]
+ },
+ "rerun": {
+  "results_sha256": "902c92d4a13d5416c978c847e8add2f371ee164764250e078f1c03ad6f424bfe",
+  "content_identical_modulo_declared_timing_keys": true,
+  "diverging_content_keys": [],
+  "timing_keys_excluded": [
+   "cost",
+   "utc"
+  ],
+  "substrates_byte_unchanged": true,
+  "cost_isolated": "the re-run's cost lives ONLY in the untracked wrapper-rerun/ artifact + the registered run's own cost block (re-measured, timing-class); the registered record's cost block was never edited"
+ },
+ "verdict": "WRAPPED-OK",
+ "declaration": "re-run byte-identical to the registered record modulo exactly the declared timing keys {cost, utc}; 0 diverging content keys; registered substrate records re-hashed byte-unchanged; declared, never silent"
+}

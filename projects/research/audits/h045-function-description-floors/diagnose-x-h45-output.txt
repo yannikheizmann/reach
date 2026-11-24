@@ -1,0 +1,57 @@
+=== group 7: ['frozen-sub', 380] vs ['frozen-sub', 532] ===
+ sizes: [2, 2, 2, 1] [2, 2, 2, 1]
+ walls equal (raw): False
+ walls equal (prim): True
+  only-A walls: [('0', '1', '0')]
+  only-B walls: [('0', '2', '0')]
+   A wall ('0', '1', '0') prim: ('0', '1', '0')
+   B wall ('0', '2', '0') prim: ('0', '1', '0')
+ table equal: True  terms equal: True  pieces equal: True
+ -> PRIMITIVE-CANONICAL MATCH: scale-only artifact
+ f-equality grid: differing points: 0 / 81
+=== group 7: ['frozen-sub', 380] vs ['frozen-sub', 859] ===
+ sizes: [2, 2, 2, 1] [2, 2, 2, 1]
+ walls equal (raw): False
+ walls equal (prim): True
+  only-A walls: [('0', '1', '0')]
+  only-B walls: [('0', '2', '0')]
+   A wall ('0', '1', '0') prim: ('0', '1', '0')
+   B wall ('0', '2', '0') prim: ('0', '1', '0')
+ table equal: True  terms equal: True  pieces equal: True
+ -> PRIMITIVE-CANONICAL MATCH: scale-only artifact
+ f-equality grid: differing points: 0 / 81
+=== group 8: ['frozen-sub', 1223] vs ['fresh', 6] ===
+ sizes: [2, 2, 2, 1] [2, 2, 2, 1]
+ walls equal (raw): False
+ walls equal (prim): True
+  only-A walls: [('1', '-1', '-3')]
+  only-B walls: [('2', '-2', '-6')]
+   A wall ('1', '-1', '-3') prim: ('1', '-1', '-3')
+   B wall ('2', '-2', '-6') prim: ('1', '-1', '-3')
+ table equal: True  terms equal: True  pieces equal: True
+ -> PRIMITIVE-CANONICAL MATCH: scale-only artifact
+ f-equality grid: differing points: 0 / 81
+=== group 8: ['frozen-sub', 1223] vs ['fresh', 1096] ===
+ sizes: [2, 2, 2, 1] [2, 2, 2, 1]
+ walls equal (raw): False
+ walls equal (prim): True
+  only-A walls: [('1', '-1', '-3')]
+  only-B walls: [('2', '-2', '-6')]
+   A wall ('1', '-1', '-3') prim: ('1', '-1', '-3')
+   B wall ('2', '-2', '-6') prim: ('1', '-1', '-3')
+ table equal: True  terms equal: True  pieces equal: True
+ -> PRIMITIVE-CANONICAL MATCH: scale-only artifact
+ f-equality grid: differing points: 0 / 81
+=== group 10: ['frozen-sub', 223] vs ['frozen-sub', 1705] ===
+ sizes: [2, 2, 2, 1] [2, 2, 2, 1]
+ walls equal (raw): False
+ walls equal (prim): True
+  only-A walls: [('2', '1', '1')]
+  only-B walls: [('4', '2', '2')]
+   A wall ('2', '1', '1') prim: ('1', '1/2', '1/2')
+   B wall ('4', '2', '2') prim: ('1', '1/2', '1/2')
+ table equal: True  terms equal: True  pieces equal: True
+ -> PRIMITIVE-CANONICAL MATCH: scale-only artifact
+ f-equality grid: differing points: 0 / 81
+DONE
+exit=0

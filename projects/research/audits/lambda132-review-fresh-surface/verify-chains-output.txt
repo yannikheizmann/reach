@@ -1,0 +1,29 @@
+max stream indices needed: {'frozen-sub': 1405, 'fresh': 267}
+streams built ONCE per seed (SINGLE-CALL rule), indexed below
+
+=== R1: pair 88 rep=['frozen-sub', 406] vs=['frozen-sub', 1345] chain steps=13 ===
+chain coherence (a[k] == b[k+1] parsed-parameter equality): True
+per-step f-mismatches on [−2,2]² @1/8 (1089 pts): NONE (0 across all 13 steps × 1089)
+anchor f(step1.b) vs frozen-sub#406: 0 mismatches / 1089
+anchor f(step13.a) vs frozen-sub#1345: 0 mismatches / 1089
+last step type: inv:M | desc: inverse of M(unit 0 -> (-1,0), b'=-1) [M-MATCH onto other unit 1 row]
+last step unit/ap/bp: 0 ['-1', '0'] -1 | theta: {'1': ['2', '0', '-1']}
+
+=== R2: pair 79 rep=['frozen-sub', 1223] vs=['fresh', 267] chain steps=7 ===
+chain coherence: True
+per-step f-mismatches on [−2,2]² @1/8 (1089 pts): NONE (0 across all 7 steps × 1089)
+anchor f(step1.b) vs frozen-sub#1223: 0 mismatches / 1089
+anchor f(step7.a) vs fresh#267 (MY OWN fresh-stream replication): 0 mismatches / 1089
+last step type: inv:M | desc: inverse of M(unit 0 -> (-1,-2), b'=2) [M-MATCH onto other unit 0 row]
+last step unit/ap/bp: 0 ['-1', '-2'] 2 | theta: {'0': ['0', '1', '-1'], '1': ['-1', '-2', '-1']}
+
+=== R4: frozen-sub#233 structure ===
+W1 = [[Fraction(-1, 1), Fraction(-1, 1)], [Fraction(-1, 1), Fraction(-1, 1)]]  b1 = [Fraction(-1, 1), Fraction(-1, 1)]
+W2 = [[Fraction(2, 1), Fraction(1, 1)], [Fraction(-2, 1), Fraction(2, 1)]]  b2 = [Fraction(1, 1), Fraction(-2, 1)]  outw = [Fraction(1, 1), Fraction(0, 1)]
+two units share row (−1,−1)/bias (−1): True
+reader 0 row (W2[0], b2[0]): [Fraction(2, 1), Fraction(1, 1)] 1 → matches u_0 = 2σ(z)+σ(w)+1 iff W2[0]=(1,2), b2[0]=1
+
+=== S1.3: pair 48 rep=['frozen-sub', 181] vs=['frozen-sub', 1405] ===
+rep grid-1089 value set: {Fraction(-1, 1)}
+vs  grid-1089 value set: {Fraction(-1, 1)}
+both sides ≡ −1 on the box: True

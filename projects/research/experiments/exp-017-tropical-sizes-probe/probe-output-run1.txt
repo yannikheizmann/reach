@@ -1,0 +1,1130 @@
+Exp-017 smoke probe -- adjudicating the corrected tables
+box B = [-2,2]^2 (rp.box_constraints(2)); exact Fractions; today's run
+
+[CI] (w=1, d=0, nu=1) class=CI
+  PASS  CI parents [(0, 0), (0, 1), (1, 0), (1, 1)] == [(0, 0), (0, 1), (1, 0), (1, 1)]
+  PASS  CI s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  CI s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  CI s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  CI s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  CI LAW paths==cells*2^z all parents
+  FAIL  CI global (3, 3, 4, 2, 13, 3) == (4, 3, 4, 2, 13, 4)
+  PASS  CI f_B == exp-014 f_regions (2)
+  PASS  CI FD set == EXPECTED_FD[CI]
+  PASS  CI f == sigma(x2): f_B == 2 == f_R2
+  PASS  CI gap-0: P/Q/ref R2 == B (3,3,4)
+  PASS  CI P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  CI P-F s=(0, 1): newton verts 1 in (1,2,4)
+  PASS  CI P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  CI P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1), (1, 0): (1, 1), (1, 1): (2, 2)}
+
+[CIo] (w=1, d=0, nu=0) class=CIo
+  PASS  CIo parents [(0, 0), (0, 1), (1, 0), (1, 1)] == [(0, 0), (0, 1), (1, 0), (1, 1)]
+  PASS  CIo s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  CIo s=(0, 1): (1, 1, 1, 1, 4, 2) == (1, 1, 1, 1, 4, 2)
+  PASS  CIo s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  CIo s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  CIo LAW paths==cells*2^z all parents
+  PASS  CIo global (4, 2, 4, 2, 15, 4) == (4, 2, 4, 2, 15, 4)
+  PASS  CIo f_B == exp-014 f_regions (2)
+  PASS  CIo FD set == EXPECTED_FD[CIo]
+  PASS  CIo f == sigma(x2): f_B == 2 == f_R2
+  PASS  CIo gap-0: P/Q/ref R2 == B (4,2,4)
+  PASS  CIo P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  CIo P-F s=(0, 1): newton verts 1 in (1,2,4)
+  PASS  CIo P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  CIo P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1), (1, 0): (1, 1), (1, 1): (1, 1)}
+
+[CIm] (w=1, d=0, nu=-1) class=CIm
+  PASS  CIm parents [(0, 0), (0, 1), (1, 0), (1, 1)] == [(0, 0), (0, 1), (1, 0), (1, 1)]
+  PASS  CIm s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  CIm s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  CIm s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  CIm s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  CIm LAW paths==cells*2^z all parents
+  PASS  CIm global (4, 4, 4, 2, 12, 4) == (4, 4, 4, 2, 12, 4)
+  PASS  CIm f_B == exp-014 f_regions (2)
+  PASS  CIm FD set == EXPECTED_FD[CIm]
+  PASS  CIm f == sigma(x2): f_B == 2 == f_R2
+  PASS  CIm gap-0: P/Q/ref R2 == B (4,4,4)
+  PASS  CIm P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  CIm P-F s=(0, 1): newton verts 1 in (1,2,4)
+  PASS  CIm P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  CIm P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1), (1, 0): (1, 1), (1, 1): (1, 1)}
+
+[CIIa] (w=1, d=3, nu=2) class=CIIa
+  PASS  CIIa parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  CIIa s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  CIIa s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  CIIa LAW paths==cells*2^z all parents
+  PASS  CIIa global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  CIIa f_B == exp-014 f_regions (2)
+  PASS  CIIa FD set == EXPECTED_FD[CIIa]
+  PASS  CIIa f == sigma(x2): f_B == 2 == f_R2
+  PASS  CIIa P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  CIIa P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[CIIb] (w=1, d=3, nu=-1) class=CIIb
+  PASS  CIIb parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  CIIb s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  CIIb s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  CIIb LAW paths==cells*2^z all parents
+  PASS  CIIb global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  CIIb f_B == exp-014 f_regions (2)
+  PASS  CIIb FD set == EXPECTED_FD[CIIb]
+  PASS  CIIb f == sigma(x2): f_B == 2 == f_R2
+  PASS  CIIb P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  CIIb P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[CIII] (w=1, d=-3, nu=1) class=CIII
+  PASS  CIII parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  CIII s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  CIII s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  CIII LAW paths==cells*2^z all parents
+  FAIL  CIII global (2, 1, 2, 2, 9, 3) == (2, 1, 2, 2, 9, 4)
+  PASS  CIII f_B == exp-014 f_regions (2)
+  PASS  CIII FD set == EXPECTED_FD[CIII]
+  PASS  CIII f == sigma(x2): f_B == 2 == f_R2
+  PASS  CIII P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  CIII P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[CIIIo] (w=1, d=-3, nu=0) class=CIIIo
+  PASS  CIIIo parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  CIIIo s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  CIIIo s=(0, 1): (1, 1, 1, 1, 4, 2) == (1, 1, 1, 1, 4, 2)
+  PASS  CIIIo LAW paths==cells*2^z all parents
+  PASS  CIIIo global (2, 1, 2, 2, 12, 4) == (2, 1, 2, 2, 12, 4)
+  PASS  CIIIo f_B == exp-014 f_regions (2)
+  PASS  CIIIo FD set == EXPECTED_FD[CIIIo]
+  PASS  CIIIo f == sigma(x2): f_B == 2 == f_R2
+  PASS  CIIIo P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  CIIIo P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[CIIIp] (w=1, d=-3, nu=-1) class=CIIIp
+  PASS  CIIIp parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  CIIIp s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  CIIIp s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  CIIIp LAW paths==cells*2^z all parents
+  PASS  CIIIp global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  CIIIp f_B == exp-014 f_regions (2)
+  PASS  CIIIp FD set == EXPECTED_FD[CIIIp]
+  PASS  CIIIp f == sigma(x2): f_B == 2 == f_R2
+  PASS  CIIIp P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  CIIIp P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=-2, nu=-2) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=-2, nu=-1) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=-2, nu=-1/2) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=-2, nu=0) class=CIIIo
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 4, 2) == (1, 1, 1, 1, 4, 2)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 12, 4) == (2, 1, 2, 2, 12, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIo]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=-2, nu=1/2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=-2, nu=1) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 1, 2, 2, 9, 3) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=-2, nu=3/2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=-2, nu=2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=-1, d=2, nu=-2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=-1, d=2, nu=-1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=-1, d=2, nu=-1/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=-1, d=2, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=-1, d=2, nu=1/2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=2, nu=1) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=2, nu=3/2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=2, nu=2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=3, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=-1, d=3, nu=1/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=3, nu=1) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=4, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=-1, d=4, nu=1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=5, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=-1, d=5, nu=1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=5, nu=3/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=-1, d=7, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=-1, d=7, nu=1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=-2, nu=-2) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=1, d=-2, nu=-1) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=1, d=-2, nu=-1/2) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=1, d=-2, nu=0) class=CIIIo
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 4, 2) == (1, 1, 1, 1, 4, 2)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 12, 4) == (2, 1, 2, 2, 12, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIo]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=1, d=-2, nu=1/2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=1, d=-2, nu=1) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 1, 2, 2, 9, 3) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=1, d=-2, nu=3/2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=1, d=-2, nu=2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=1, d=2, nu=-2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=1, d=2, nu=-1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=1, d=2, nu=-1/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=1, d=2, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=1, d=2, nu=1/2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=2, nu=1) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=2, nu=3/2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=2, nu=2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=3, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=1, d=3, nu=1/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=3, nu=1) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=4, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=1, d=4, nu=1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=5, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=1, d=5, nu=1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=5, nu=3/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=1, d=7, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=1, d=7, nu=1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=2, d=-4, nu=-2) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=2, d=-4, nu=-1) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=2, d=-4, nu=-1/2) class=CIIIp
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 9, 4) == (2, 2, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIp]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=2, d=-4, nu=0) class=CIIIo
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 4, 2) == (1, 1, 1, 1, 4, 2)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 12, 4) == (2, 1, 2, 2, 12, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIIo]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=2, d=-4, nu=1/2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=2, d=-4, nu=1) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 1, 2, 2, 9, 3) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=2, d=-4, nu=3/2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=2, d=-4, nu=2) class=CIII
+  PASS  wall parents [(0, 0), (0, 1)] == [(0, 0), (0, 1)]
+  PASS  wall s=(0, 0): (1, 1, 1, 1, 8, 3) == (1, 1, 1, 1, 8, 3)
+  PASS  wall s=(0, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 9, 4) == (2, 1, 2, 2, 9, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIII]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(0, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(0, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(0, 0): (1, 1), (0, 1): (1, 1)}
+
+[wall] (w=2, d=4, nu=-2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=2, d=4, nu=-1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=2, d=4, nu=-1/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=2, d=4, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=2, d=4, nu=1/2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=2, d=4, nu=1) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=2, d=4, nu=3/2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=2, d=4, nu=2) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (3, 3, 3, 2, 4, 4) == (3, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=2, d=5, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=2, d=5, nu=1/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=2, d=5, nu=1) class=CIIa
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (2, 2, 2, 1, 2, 0) == (2, 2, 2, 1, 2, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIa]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=2, d=7, nu=0) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 1, 2, 2, 3, 4) == (2, 1, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 1 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (1, 1)}
+
+[wall] (w=2, d=7, nu=1) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  FAIL  wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[wall] (w=2, d=7, nu=3/2) class=CIIb
+  PASS  wall parents [(1, 0), (1, 1)] == [(1, 0), (1, 1)]
+  PASS  wall s=(1, 0): (1, 1, 1, 1, 2, 1) == (1, 1, 1, 1, 2, 1)
+  PASS  wall s=(1, 1): (1, 1, 1, 1, 1, 0) == (1, 1, 1, 1, 1, 0)
+  PASS  wall LAW paths==cells*2^z all parents
+  PASS  wall global (2, 2, 2, 2, 3, 4) == (2, 2, 2, 2, 3, 4)
+  PASS  wall f_B == exp-014 f_regions (2)
+  PASS  wall FD set == EXPECTED_FD[CIIb]
+  PASS  wall f == sigma(x2): f_B == 2 == f_R2
+  PASS  wall P-F s=(1, 0): newton verts 1 in (1,2,4)
+  PASS  wall P-F s=(1, 1): newton verts 2 in (1,2,4)
+  hull(P|s) survivors/verts: {(1, 0): (1, 1), (1, 1): (2, 2)}
+
+[six] D1..D5 (§4.3)
+  PASS  six D1: (4, 1, 4, 4, 8, 2, 4) == (4, 1, 4, 4, 8, 2, 4)
+  PASS  six D1 LAW all parents
+  PASS  six D1 f_B == exp-014 f_regions (4)
+  D1: f_R2=4 Q_R2=1 ref_R2=4 M=5
+  PASS  six D1p: (4, 1, 4, 4, 8, 2, 4) == (4, 1, 4, 4, 8, 2, 4)
+  PASS  six D1p LAW all parents
+  PASS  six D1p f_B == exp-014 f_regions (4)
+  D1p: f_R2=4 Q_R2=1 ref_R2=4 M=2
+  PASS  six D2: (4, 1, 4, 4, 7, 2, 4) == (4, 1, 4, 4, 7, 2, 4)
+  PASS  six D2 LAW all parents
+  PASS  six D2 f_B == exp-014 f_regions (4)
+  D2: f_R2=4 Q_R2=1 ref_R2=4 M=5
+  PASS  six D3: (4, 1, 4, 4, 13, 2, 4) == (4, 1, 4, 4, 13, 2, 4)
+  PASS  six D3 LAW all parents
+  PASS  six D3 f_B == exp-014 f_regions (4)
+  D3: f_R2=4 Q_R2=1 ref_R2=4 M=5
+  PASS  six D4: (2, 1, 2, 2, 4, 2, 4) == (2, 1, 2, 2, 4, 2, 4)
+  PASS  six D4 LAW all parents
+  PASS  six D4 f_B == exp-014 f_regions (2)
+  D4: f_R2=4 Q_R2=1 ref_R2=4 M=9
+  PASS  six D5: (1, 1, 1, 1, 6, 2, 1) == (1, 1, 1, 1, 6, 2, 1)
+  PASS  six D5 LAW all parents
+  PASS  six D5 f_B == exp-014 f_regions (1)
+  D5: f_R2=1 Q_R2=1 ref_R2=1 M=4
+
+total checks elapsed: 5.44 s
+VERDICT: 18 FAIL(S) -- §0 correction log entries required, tables re-frozen before the run
+  FAIL: CI global (3, 3, 4, 2, 13, 3) == (4, 3, 4, 2, 13, 4)
+  FAIL: CIII global (2, 1, 2, 2, 9, 3) == (2, 1, 2, 2, 9, 4)
+  FAIL: wall global (2, 1, 2, 2, 9, 3) == (2, 1, 2, 2, 9, 4)
+  FAIL: wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  FAIL: wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  FAIL: wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  FAIL: wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  FAIL: wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  FAIL: wall global (2, 1, 2, 2, 9, 3) == (2, 1, 2, 2, 9, 4)
+  FAIL: wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  FAIL: wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  FAIL: wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  FAIL: wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  FAIL: wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)
+  FAIL: wall global (2, 1, 2, 2, 9, 3) == (2, 1, 2, 2, 9, 4)
+  FAIL: wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  FAIL: wall global (2, 3, 3, 2, 4, 3) == (2, 3, 3, 2, 4, 4)
+  FAIL: wall global (1, 2, 2, 2, 3, 3) == (1, 2, 2, 2, 3, 4)

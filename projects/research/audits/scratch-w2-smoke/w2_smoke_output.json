@@ -1,0 +1,805 @@
+{
+ "rand02": {
+  "params": {
+   "b1": [
+    "-5/3",
+    "-2"
+   ],
+   "W2": [
+    [
+     "-1",
+     "5/3"
+    ],
+    [
+     "11/6",
+     "1/6"
+    ]
+   ],
+   "b2": [
+    "-5/3",
+    "-4/3"
+   ],
+   "outw": [
+    "-11/6",
+    "-3/2"
+   ]
+  },
+  "analyze": {
+   "M": "81",
+   "pieces": 7,
+   "n_cells": 10,
+   "analyze_s": 0.040329933166503906,
+   "walls": [
+    [
+     "0",
+     "1/6",
+     "-5/3"
+    ],
+    [
+     "0",
+     "1",
+     "-2"
+    ],
+    [
+     "0",
+     "5/3",
+     "-5"
+    ],
+    [
+     "1",
+     "-5/3",
+     "10/3"
+    ],
+    [
+     "1",
+     "0",
+     "-5/3"
+    ],
+    [
+     "11/6",
+     "0",
+     "-79/18"
+    ],
+    [
+     "11/6",
+     "1/6",
+     "-85/18"
+    ]
+   ]
+  },
+  "cell_term_sanity": "3/3 cells agree with net_eval at centroid",
+  "H016": {
+   "separable_certified": false,
+   "slice_u_affine_check": true,
+   "slice_v_affine_check": true,
+   "n_breakpoints_U": 4,
+   "n_breakpoints_V": 4,
+   "n_subregions_checked": 33,
+   "witness": {
+    "point": [
+     "395/174",
+     "195/58"
+    ],
+    "H_value": "385/348"
+   },
+   "max_abs_H_at_subregion_vertices": "1291/9",
+   "LB_dist_additive_family_Linf": "2233/72",
+   "LB_witness_rect": [
+    [
+     "82/33",
+     "10"
+    ],
+    [
+     "81",
+     "164/3"
+    ]
+   ],
+   "seconds": 0.06
+  },
+  "H013": {
+   "walls_total": 7,
+   "wall_census": {
+    "X": 3,
+    "Y": 2,
+    "D0": 1,
+    "D1": 1,
+    "OTHER": 0
+   },
+   "walls_by_class": {
+    "X": [
+     [
+      "0",
+      "1/6",
+      "-5/3"
+     ],
+     [
+      "0",
+      "1",
+      "-2"
+     ],
+     [
+      "0",
+      "5/3",
+      "-5"
+     ]
+    ],
+    "Y": [
+     [
+      "1",
+      "0",
+      "-5/3"
+     ],
+     [
+      "11/6",
+      "0",
+      "-79/18"
+     ]
+    ],
+    "D0": [
+     [
+      "1",
+      "-5/3",
+      "10/3"
+     ]
+    ],
+    "D1": [
+     [
+      "11/6",
+      "1/6",
+      "-85/18"
+     ]
+    ]
+   },
+   "W_parity": "odd",
+   "half_size_class_union_subsets": [],
+   "far_field_slope_A_1x2": [
+    "-11/12",
+    "-119/36"
+   ],
+   "W2_rational_sqrt2x2": false,
+   "W2_sqrt_note": "det -29/9 is not a rational square",
+   "type_obstruction_note": "f: R^2 -> R (scalar output, sizes [2,2,2,1]); g o g = f requires g: R^2 -> R^2, so the proposal's literal 2x2 far-field-slope square-root test is ill-typed for this architecture \u2014 A is 1x2, not 2x2. Recorded as a definitional gap, not a pass/fail.",
+   "seconds": 0.0
+  },
+  "H014": {
+   "bidegree": 4,
+   "n_moments": 15,
+   "moments": {
+    "x0_y0": "-47002066627/17820",
+    "x0_y1": "-1595995400986/22275",
+    "x0_y2": "-33289067530005403/4455000",
+    "x0_y3": "-3267963111377056771/11137500",
+    "x0_y4": "-12413892735341711949127/389812500",
+    "x1_y0": "-8374268696188/147015",
+    "x1_y1": "3388655292439748/3675375",
+    "x1_y2": "-1237522800810810608/11026125",
+    "x1_y3": "2101648186427373084128/643190625",
+    "x2_y0": "-680739771178735469/97029900",
+    "x2_y1": "-10050851402395630094/72772425",
+    "x2_y2": "-381789889696887258623081/20376279000",
+    "x3_y0": "-302044692067236692/1323135",
+    "x3_y1": "20185514272745704392682/5603476725",
+    "x4_y0": "-4337532999102744006498497/147931785540"
+   },
+   "area_check": {
+    "sum_cell_areas": "26244",
+    "box_area": "26244",
+    "match": true
+   },
+   "seconds": 0.03
+  },
+  "H015": {
+   "grid": "9x9, x_k = -M + k*(2M)/8, M=81",
+   "n_anchors": 81,
+   "n_distinct_values": 25,
+   "max_tie_multiplicity": 25,
+   "order_key": {
+    "ranks_head": [
+     56,
+     56,
+     56,
+     56,
+     56,
+     46,
+     34,
+     20,
+     5,
+     56,
+     56,
+     56
+    ],
+    "tie_groups": 25
+   },
+   "canonical_encoding_bytes": 520,
+   "encoding_head": "R:56,56,56,56,56,46,34,20,5,56,56,56,56,56,46,34,20,5,56,56,56,56,56,46,34,20,5,",
+   "seconds": 0.0
+  }
+ },
+ "rand11": {
+  "params": {
+   "b1": [
+    "1/3",
+    "1/3"
+   ],
+   "W2": [
+    [
+     "-4/3",
+     "-2/3"
+    ],
+    [
+     "-2/3",
+     "1/3"
+    ]
+   ],
+   "b2": [
+    "-4/3",
+    "-5/6"
+   ],
+   "outw": [
+    "2/3",
+    "7/6"
+   ]
+  },
+  "analyze": {
+   "M": "595/2",
+   "pieces": 3,
+   "n_cells": 6,
+   "analyze_s": 0.017142057418823242,
+   "walls": [
+    [
+     "0",
+     "1/3",
+     "-13/18"
+    ],
+    [
+     "2/3",
+     "-1/3",
+     "17/18"
+    ],
+    [
+     "1",
+     "0",
+     "1/3"
+    ]
+   ]
+  },
+  "cell_term_sanity": "3/3 cells agree with net_eval at centroid",
+  "H016": {
+   "separable_certified": false,
+   "slice_u_affine_check": true,
+   "slice_v_affine_check": true,
+   "n_breakpoints_U": 2,
+   "n_breakpoints_V": 2,
+   "n_subregions_checked": 14,
+   "witness": {
+    "point": [
+     "-595/2",
+     "17/6"
+    ],
+    "H_value": "7/27"
+   },
+   "max_abs_H_at_subregion_vertices": "3094/27",
+   "LB_dist_additive_family_Linf": "2065/72",
+   "LB_witness_rect": [
+    [
+     "-17/12",
+     "5/2"
+    ],
+    [
+     "1783/12",
+     "595/2"
+    ]
+   ],
+   "seconds": 0.02
+  },
+  "H013": {
+   "walls_total": 3,
+   "wall_census": {
+    "X": 1,
+    "Y": 1,
+    "D0": 0,
+    "D1": 1,
+    "OTHER": 0
+   },
+   "walls_by_class": {
+    "X": [
+     [
+      "0",
+      "1/3",
+      "-13/18"
+     ]
+    ],
+    "Y": [
+     [
+      "1",
+      "0",
+      "1/3"
+     ]
+    ],
+    "D1": [
+     [
+      "2/3",
+      "-1/3",
+      "17/18"
+     ]
+    ]
+   },
+   "W_parity": "odd",
+   "half_size_class_union_subsets": [],
+   "far_field_slope_A_1x2": [
+    "-5/3",
+    "-1/18"
+   ],
+   "W2_rational_sqrt2x2": false,
+   "W2_sqrt_note": "det -8/9 is not a rational square",
+   "type_obstruction_note": "f: R^2 -> R (scalar output, sizes [2,2,2,1]); g o g = f requires g: R^2 -> R^2, so the proposal's literal 2x2 far-field-slope square-root test is ill-typed for this architecture \u2014 A is 1x2, not 2x2. Recorded as a definitional gap, not a pass/fail.",
+   "seconds": 0.0
+  },
+  "H014": {
+   "bidegree": 4,
+   "n_moments": 15,
+   "moments": {
+    "x0_y0": "8565287605/1458",
+    "x0_y1": "10409538956243/8748",
+    "x0_y2": "23498020578266927/87480",
+    "x0_y3": "101424484156839701011/1574640",
+    "x0_y4": "151666584731175148368113/9447840",
+    "x1_y0": "-12596823550787/17496",
+    "x1_y1": "-74590661163059923/524880",
+    "x1_y2": "-298230121590779720461/9447840",
+    "x1_y3": "-141460105996194756972611/18895680",
+    "x2_y0": "39537565476480379/262440",
+    "x2_y1": "47360849724700242983/1574640",
+    "x2_y2": "190850957115359457750353/28343520",
+    "x3_y0": "-69453023929850925371/2099520",
+    "x3_y1": "-27618648094979811910237/4199040",
+    "x4_y0": "24929264251377767440087/3149280"
+   },
+   "area_check": {
+    "sum_cell_areas": "354025",
+    "box_area": "354025",
+    "match": true
+   },
+   "seconds": 0.02
+  },
+  "H015": {
+   "grid": "9x9, x_k = -M + k*(2M)/8, M=595/2",
+   "n_anchors": 81,
+   "n_distinct_values": 9,
+   "max_tie_multiplicity": 59,
+   "order_key": {
+    "ranks_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     61,
+     67,
+     72,
+     77,
+     0,
+     0,
+     0
+    ],
+    "tie_groups": 9
+   },
+   "canonical_encoding_bytes": 284,
+   "encoding_head": "R:0,0,0,0,0,61,67,72,77,0,0,0,0,0,61,67,72,77,0,0,0,0,0,61,67,72,77,0,0,0,0,0,61",
+   "seconds": 0.0
+  }
+ },
+ "rand25": {
+  "params": {
+   "b1": [
+    "-1/2",
+    "7/6"
+   ],
+   "W2": [
+    [
+     "11/6",
+     "-7/6"
+    ],
+    [
+     "-3/2",
+     "-1/6"
+    ]
+   ],
+   "b2": [
+    "7/6",
+    "-1/6"
+   ],
+   "outw": [
+    "-4/3",
+    "1/3"
+   ]
+  },
+  "analyze": {
+   "M": "521/66",
+   "pieces": 5,
+   "n_cells": 6,
+   "analyze_s": 0.016554594039916992,
+   "walls": [
+    [
+     "0",
+     "1",
+     "7/6"
+    ],
+    [
+     "0",
+     "7/6",
+     "7/36"
+    ],
+    [
+     "1",
+     "0",
+     "-1/2"
+    ],
+    [
+     "11/6",
+     "-7/6",
+     "-10/9"
+    ]
+   ]
+  },
+  "cell_term_sanity": "3/3 cells agree with net_eval at centroid",
+  "H016": {
+   "separable_certified": false,
+   "slice_u_affine_check": true,
+   "slice_v_affine_check": true,
+   "n_breakpoints_U": 2,
+   "n_breakpoints_V": 3,
+   "n_subregions_checked": 14,
+   "witness": {
+    "point": [
+     "20/33",
+     "-7/6"
+    ],
+    "H_value": "-7/27"
+   },
+   "max_abs_H_at_subregion_vertices": "3647/297",
+   "LB_dist_additive_family_Linf": "273/88",
+   "LB_witness_rect": [
+    [
+     "73/132",
+     "-47/84"
+    ],
+    [
+     "521/66",
+     "521/66"
+    ]
+   ],
+   "seconds": 0.03
+  },
+  "H013": {
+   "walls_total": 4,
+   "wall_census": {
+    "X": 2,
+    "Y": 1,
+    "D0": 1,
+    "D1": 0,
+    "OTHER": 0
+   },
+   "walls_by_class": {
+    "X": [
+     [
+      "0",
+      "1",
+      "7/6"
+     ],
+     [
+      "0",
+      "7/6",
+      "7/36"
+     ]
+    ],
+    "Y": [
+     [
+      "1",
+      "0",
+      "-1/2"
+     ]
+    ],
+    "D0": [
+     [
+      "11/6",
+      "-7/6",
+      "-10/9"
+     ]
+    ]
+   },
+   "W_parity": "even",
+   "half_size_class_union_subsets": [
+    [
+     "X"
+    ],
+    [
+     "Y",
+     "D0"
+    ]
+   ],
+   "far_field_slope_A_1x2": [
+    "-53/18",
+    "3/2"
+   ],
+   "W2_rational_sqrt2x2": false,
+   "W2_sqrt_note": "det -37/18 is not a rational square",
+   "type_obstruction_note": "f: R^2 -> R (scalar output, sizes [2,2,2,1]); g o g = f requires g: R^2 -> R^2, so the proposal's literal 2x2 far-field-slope square-root test is ill-typed for this architecture \u2014 A is 1x2, not 2x2. Recorded as a definitional gap, not a pass/fail.",
+   "seconds": 0.0
+  },
+  "H014": {
+   "bidegree": 4,
+   "n_moments": 15,
+   "moments": {
+    "x0_y0": "-10088214539/10673289",
+    "x0_y1": "1547207222309/704437074",
+    "x0_y2": "-4103586176220493/232464234420",
+    "x0_y3": "384719207464701557/5114213157240",
+    "x0_y4": "-7951312380221818171/12501409939920",
+    "x1_y0": "-618950976232/143496441",
+    "x1_y1": "4612840649813662/639276644655",
+    "x1_y2": "-974032895105705620/12657677564169",
+    "x1_y3": "365396701124983358173/1392344532058590",
+    "x2_y0": "-281874224254191479/9376057454940",
+    "x2_y1": "63025908235962890813/1113875625646872",
+    "x2_y2": "-40943835559386463902545/73515791292693552",
+    "x3_y0": "-433494574096054945348/2552631642107415",
+    "x3_y1": "13965983564393436022811/56157896126363130",
+    "x4_y0": "-6273232458221744595005033/4941894859119955440"
+   },
+   "area_check": {
+    "sum_cell_areas": "271441/1089",
+    "box_area": "271441/1089",
+    "match": true
+   },
+   "seconds": 0.02
+  },
+  "H015": {
+   "grid": "9x9, x_k = -M + k*(2M)/8, M=521/66",
+   "n_anchors": 81,
+   "n_distinct_values": 21,
+   "max_tie_multiplicity": 30,
+   "order_key": {
+    "ranks_head": [
+     29,
+     29,
+     29,
+     29,
+     51,
+     51,
+     51,
+     51,
+     51,
+     29,
+     29,
+     29
+    ],
+    "tie_groups": 21
+   },
+   "canonical_encoding_bytes": 460,
+   "encoding_head": "R:29,29,29,29,51,51,51,51,51,29,29,29,29,51,51,51,51,51,29,29,29,29,51,51,51,51,",
+   "seconds": 0.0
+  }
+ },
+ "H014_pairs": {
+  "pairs": {
+   "rand02|rand11": {
+    "separates": true,
+    "n_differing_moments": 15,
+    "first_differing_alpha": [
+     0,
+     0
+    ],
+    "differing_alphas": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "rand02|rand25": {
+    "separates": true,
+    "n_differing_moments": 15,
+    "first_differing_alpha": [
+     0,
+     0
+    ],
+    "differing_alphas": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "rand11|rand25": {
+    "separates": true,
+    "n_differing_moments": 15,
+    "first_differing_alpha": [
+     0,
+     0
+    ],
+    "differing_alphas": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   }
+  },
+  "seconds": 0.0
+ },
+ "H015_order_keys_differ": {
+  "rand02|rand11": true,
+  "rand02|rand25": true,
+  "rand11|rand25": true
+ },
+ "total_seconds": 0.38
+}

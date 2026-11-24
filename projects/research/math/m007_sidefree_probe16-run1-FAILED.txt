@@ -1,0 +1,137 @@
+M007 §6.7 probe 16: the d = 3 (β) — families P3, C3
+(pre-registered predictions in the docstring)
+Family P3 (product Z' x line: the d=3 baseline)
+   P3-1 t=-1/2: s = 1/4 (want 1/4): PASS
+   P3-2 t=-1/2: root dim (want 3): PASS
+   P3-3 t=-1/2: M' dim (want 3): PASS
+   P3-3 t=-1/2: cross (Fraction(0, 1), Fraction(9, 4), Fraction(0, 1)) ≠ 0: PASS
+   P3-4 t=-1/2: branch_A frame: PASS
+   P3-4 t=-1/2: branch_A dim (want 2): PASS
+   P3-4 t=-1/2: branch_A margin 1/10 (want 1/10): PASS
+   P3-5 t=-1/2: child frame: FAIL
+   P3-5 t=-1/2: child dim (want 1): FAIL
+   P3-5 t=-1/2: child margin 1/6 (want 1/6): PASS
+   P3-1 t=-1/4: s = 1/16 (want 1/16): PASS
+   P3-2 t=-1/4: root dim (want 3): PASS
+   P3-3 t=-1/4: M' dim (want 3): PASS
+   P3-3 t=-1/4: cross (Fraction(0, 1), Fraction(25, 16), Fraction(0, 1)) ≠ 0: PASS
+   P3-4 t=-1/4: branch_A frame: PASS
+   P3-4 t=-1/4: branch_A dim (want 2): PASS
+   P3-4 t=-1/4: branch_A margin 1/36 (want 1/36): PASS
+   P3-5 t=-1/4: child frame: FAIL
+   P3-5 t=-1/4: child dim (want 1): FAIL
+   P3-5 t=-1/4: child margin 1/20 (want 1/20): PASS
+   P3-1 t=0: s = 0 (want 0): PASS
+   P3-2 t=0: root dim (want 1): PASS
+   P3-3 t=0: M' dim (want 3): PASS
+   P3-3 t=0: cross (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)) ≠ 0: PASS
+   P3-4 t=0: branch_A frame: PASS
+   P3-4 t=0: branch_A dim (want 1): PASS
+   P3-4 t=0: branch_A margin 0 (want 0): PASS
+   P3-5 t=0: child frame: FAIL
+   P3-5 t=0: child dim (want 1): FAIL
+   P3-5 t=0: child margin 2 (want 2): PASS
+   P3-1 t=1/4: s = 1/16 (want 1/16): PASS
+   P3-2 t=1/4: root dim (want 3): PASS
+   P3-3 t=1/4: M' dim (want 3): PASS
+   P3-3 t=1/4: cross (Fraction(0, 1), Fraction(9, 16), Fraction(0, 1)) ≠ 0: PASS
+   P3-4 t=1/4: branch_A frame: PASS
+   P3-4 t=1/4: branch_A dim (want 2): PASS
+   P3-4 t=1/4: branch_A margin 1/28 (want 1/28): PASS
+   P3-5 t=1/4: child frame: FAIL
+   P3-5 t=1/4: child dim (want 1): FAIL
+   P3-5 t=1/4: child margin 1/12 (want 1/12): PASS
+   P3-1 t=1/2: s = 1/4 (want 1/4): PASS
+   P3-2 t=1/2: root dim (want 3): PASS
+   P3-3 t=1/2: M' dim (want 3): PASS
+   P3-3 t=1/2: cross (Fraction(0, 1), Fraction(1, 4), Fraction(0, 1)) ≠ 0: PASS
+   P3-4 t=1/2: branch_A frame: PASS
+   P3-4 t=1/2: branch_A dim (want 2): PASS
+   P3-4 t=1/2: branch_A margin 1/6 (want 1/6): PASS
+   P3-5 t=1/2: child frame: FAIL
+   P3-5 t=1/2: child dim (want 1): FAIL
+   P3-5 t=1/2: child margin 1/2 (want 1/2): PASS
+   P3-5b t=1/4: slope 23/3 (want 39/5): FAIL
+   P3-5b t=-1/4: slope 39/5 (want 23/3): FAIL
+   P3-6 t=0: F, G vacuous on child line: PASS
+   P3-6 t=1/4: F kept (val 1/12): PASS
+Family C3 (genuine d=3: B couples x2)
+   C3-1 t=-1/2: s = 1/4 (want 1/4): PASS
+   C3-2 t=-1/2: root dim (want 3): PASS
+   C3-3 t=-1/2: M' dim (want 3): PASS
+   C3-3 t=-1/2: cross (Fraction(3, 4), Fraction(9, 4), Fraction(0, 1)) ≠ 0: PASS
+   C3-4 t=-1/2: branch_A frame: PASS
+   C3-4 t=-1/2: branch_A dim (want 2): PASS
+   C3-4 t=-1/2: branch_A margin 1/6 (want 1/8): FAIL
+   C3-5 t=-1/2: child frame: FAIL
+   C3-5 t=-1/2: child dim (want 1): FAIL
+   C3-5 t=-1/2: child margin 1/6 (want 1/6): PASS
+   C3-1 t=-1/4: s = 1/16 (want 1/16): PASS
+   C3-2 t=-1/4: root dim (want 3): PASS
+   C3-3 t=-1/4: M' dim (want 3): PASS
+   C3-3 t=-1/4: cross (Fraction(5, 16), Fraction(25, 16), Fraction(0, 1)) ≠ 0: PASS
+   C3-4 t=-1/4: branch_A frame: PASS
+   C3-4 t=-1/4: branch_A dim (want 2): PASS
+   C3-4 t=-1/4: branch_A margin 1/20 (want 1/32): FAIL
+   C3-5 t=-1/4: child frame: FAIL
+   C3-5 t=-1/4: child dim (want 1): FAIL
+   C3-5 t=-1/4: child margin 1/20 (want 1/20): PASS
+   C3-1 t=0: s = 0 (want 0): PASS
+   C3-2 t=0: root dim (want 1): PASS
+   C3-3 t=0: M' dim (want 3): PASS
+   C3-3 t=0: cross (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)) ≠ 0: PASS
+   C3-4 t=0: branch_A frame: PASS
+   C3-4 t=0: branch_A dim (want 1): PASS
+   C3-4 t=0: branch_A margin 0 (want 0): PASS
+   C3-5 t=0: child frame: FAIL
+   C3-5 t=0: child dim (want 1): FAIL
+   C3-5 t=0: child margin 1 (want 1): PASS
+   C3-1 t=1/4: s = 1/16 (want 1/16): PASS
+   C3-2 t=1/4: root dim (want 3): PASS
+   C3-3 t=1/4: M' dim (want 3): PASS
+   C3-3 t=1/4: cross (Fraction(-3, 16), Fraction(9, 16), Fraction(0, 1)) ≠ 0: PASS
+   C3-4 t=1/4: branch_A frame: PASS
+   C3-4 t=1/4: branch_A dim (want 2): PASS
+   C3-4 t=1/4: branch_A margin 1/32 (want 1/32): PASS
+   C3-5 t=1/4: child frame: FAIL
+   C3-5 t=1/4: child dim (want 1): FAIL
+   C3-5 t=1/4: child margin 1/16 (want 1/16): PASS
+   C3-1 t=1/2: s = 1/4 (want 1/4): PASS
+   C3-2 t=1/2: root dim (want 3): PASS
+   C3-3 t=1/2: M' dim (want 3): PASS
+   C3-3 t=1/2: cross (Fraction(-1, 4), Fraction(1, 4), Fraction(0, 1)) ≠ 0: PASS
+   C3-4 t=1/2: branch_A frame: PASS
+   C3-4 t=1/2: branch_A dim (want 2): PASS
+   C3-4 t=1/2: branch_A margin 1/8 (want 1/8): PASS
+   C3-5 t=1/2: child frame: FAIL
+   C3-5 t=1/2: child dim (want 1): FAIL
+   C3-5 t=1/2: child margin 1/4 (want 1/4): PASS
+   C3-5b t=1/4: slope 15/4 (want 15/4): PASS
+   C3-5b t=-1/4: slope 19/5 (want 19/5): PASS
+   C3-6 t=0: F, G1 vacuous on child line: PASS
+   C3-6 t=0: G2 KEPT on child line: PASS
+FAIL (24):
+  P3-5 t=-1/2: child frame
+  P3-5 t=-1/2: child dim (want 1)
+  P3-5 t=-1/4: child frame
+  P3-5 t=-1/4: child dim (want 1)
+  P3-5 t=0: child frame
+  P3-5 t=0: child dim (want 1)
+  P3-5 t=1/4: child frame
+  P3-5 t=1/4: child dim (want 1)
+  P3-5 t=1/2: child frame
+  P3-5 t=1/2: child dim (want 1)
+  P3-5b t=1/4: slope 23/3 (want 39/5)
+  P3-5b t=-1/4: slope 39/5 (want 23/3)
+  C3-4 t=-1/2: branch_A margin 1/6 (want 1/8)
+  C3-5 t=-1/2: child frame
+  C3-5 t=-1/2: child dim (want 1)
+  C3-4 t=-1/4: branch_A margin 1/20 (want 1/32)
+  C3-5 t=-1/4: child frame
+  C3-5 t=-1/4: child dim (want 1)
+  C3-5 t=0: child frame
+  C3-5 t=0: child dim (want 1)
+  C3-5 t=1/4: child frame
+  C3-5 t=1/4: child dim (want 1)
+  C3-5 t=1/2: child frame
+  C3-5 t=1/2: child dim (want 1)

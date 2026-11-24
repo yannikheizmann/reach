@@ -1,0 +1,518 @@
+M007 §6.7 probe 24: the mu2p/mu4p candidate-comparison corroboration on D4(nu; c0) (pre-registered)
+--- c0 = 0 ---
+   P24-0 P24-1 c0=0 t=-1/2 branch_A: frame: PASS
+   P24-1 c0=0 t=-1/2 branch_A: m_LP == table (0 vs 0): PASS
+   P24-1 c0=0 t=-1/2 branch_A: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-1 c0=0 t=-1/2 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-2, 1)), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-1 c0=0 t=-1/2 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=0 t=-1/2 branch_B: frame: PASS
+   P24-2 c0=0 t=-1/2 branch_B: m_LP == table (0 vs 0): PASS
+   P24-2 c0=0 t=-1/2 branch_B: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-2 c0=0 t=-1/2 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-2 c0=0 t=-1/2 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=0 t=-1/2 N_F: frame: PASS
+   P24-3 c0=0 t=-1/2 N_F: m_LP == table (None vs None): PASS
+   P24-3 c0=0 t=-1/2 N_F: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-4 c0=0 t=-1/2 N_G: frame: PASS
+   P24-4 c0=0 t=-1/2 N_G: m_LP == table (-5/4 vs -5/4): PASS
+   P24-4 c0=0 t=-1/2 N_G: m_cand -5/4 == m_LP (-5/4) [== table -5/4]: PASS
+   P24-6 P24-4 c0=0 t=-1/2 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-5, 4), 'capped': Fraction(-5, 4)}): PASS
+   P24-6 P24-4 c0=0 t=-1/2 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=0 t=-1/2 LEAF_F: m_LP == table (-1/2 vs -1/2): PASS
+   P24-5 c0=0 t=-1/2 LEAF_F: m_cand -1/2 == m_LP (-1/2) [== table -1/2]: PASS
+   P24-6 P24-5 c0=0 t=-1/2 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=0 t=-1/2 LEAF_G: m_LP == table (-5/8 vs -5/8): PASS
+   P24-5 c0=0 t=-1/2 LEAF_G: m_cand -5/8 == m_LP (-5/8) [== table -5/8]: PASS
+   P24-6 P24-5 c0=0 t=-1/2 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=0 t=-1/4 branch_A: frame: PASS
+   P24-1 c0=0 t=-1/4 branch_A: m_LP == table (0 vs 0): PASS
+   P24-1 c0=0 t=-1/4 branch_A: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-1 c0=0 t=-1/4 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-2, 1)), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-1 c0=0 t=-1/4 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=0 t=-1/4 branch_B: frame: PASS
+   P24-2 c0=0 t=-1/4 branch_B: m_LP == table (0 vs 0): PASS
+   P24-2 c0=0 t=-1/4 branch_B: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-2 c0=0 t=-1/4 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-2 c0=0 t=-1/4 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=0 t=-1/4 N_F: frame: PASS
+   P24-3 c0=0 t=-1/4 N_F: m_LP == table (None vs None): PASS
+   P24-3 c0=0 t=-1/4 N_F: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-4 c0=0 t=-1/4 N_G: frame: PASS
+   P24-4 c0=0 t=-1/4 N_G: m_LP == table (-9/16 vs -9/16): PASS
+   P24-4 c0=0 t=-1/4 N_G: m_cand -9/16 == m_LP (-9/16) [== table -9/16]: PASS
+   P24-6 P24-4 c0=0 t=-1/4 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-9, 16), 'capped': Fraction(-9, 16)}): PASS
+   P24-6 P24-4 c0=0 t=-1/4 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=0 t=-1/4 LEAF_F: m_LP == table (-1/4 vs -1/4): PASS
+   P24-5 c0=0 t=-1/4 LEAF_F: m_cand -1/4 == m_LP (-1/4) [== table -1/4]: PASS
+   P24-6 P24-5 c0=0 t=-1/4 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=0 t=-1/4 LEAF_G: m_LP == table (-9/32 vs -9/32): PASS
+   P24-5 c0=0 t=-1/4 LEAF_G: m_cand -9/32 == m_LP (-9/32) [== table -9/32]: PASS
+   P24-6 P24-5 c0=0 t=-1/4 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=0 t=0 branch_A: frame: PASS
+   P24-1 c0=0 t=0 branch_A: m_LP == table (0 vs 0): PASS
+   P24-1 c0=0 t=0 branch_A: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-1 c0=0 t=0 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-2, 1)), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-1 c0=0 t=0 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=0 t=0 branch_B: frame: PASS
+   P24-2 c0=0 t=0 branch_B: m_LP == table (1 vs 1): PASS
+   P24-2 c0=0 t=0 branch_B: m_cand 1 == m_LP (1) [== table 1]: PASS
+   P24-6 P24-2 c0=0 t=0 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 1),), 'v': Fraction(1, 1), 'capped': Fraction(1, 1)}): PASS
+   P24-6 P24-2 c0=0 t=0 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=0 t=0 N_F: frame: PASS
+   P24-3 c0=0 t=0 N_F: m_LP == table (0 vs 0): PASS
+   P24-3 c0=0 t=0 N_F: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-3 c0=0 t=0 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-3 c0=0 t=0 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=0 t=0 N_G: frame: PASS
+   P24-4 c0=0 t=0 N_G: m_LP == table (0 vs 0): PASS
+   P24-4 c0=0 t=0 N_G: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-4 c0=0 t=0 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-4 c0=0 t=0 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=0 t=0 LEAF_F: m_LP == table (2 vs 2): PASS
+   P24-5 c0=0 t=0 LEAF_F: m_cand 2 == m_LP (2) [== table 2]: PASS
+   P24-6 P24-5 c0=0 t=0 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=0 t=0 LEAF_G: m_LP == table (2 vs 2): PASS
+   P24-5 c0=0 t=0 LEAF_G: m_cand 2 == m_LP (2) [== table 2]: PASS
+   P24-6 P24-5 c0=0 t=0 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=0 t=1/4 branch_A: frame: PASS
+   P24-1 c0=0 t=1/4 branch_A: m_LP == table (7/52 vs 7/52): PASS
+   P24-1 c0=0 t=1/4 branch_A: m_cand 7/52 == m_LP (7/52) [== table 7/52]: PASS
+   P24-6 P24-1 c0=0 t=1/4 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-97, 52), Fraction(-5, 13)), 'v': Fraction(7, 52), 'capped': Fraction(7, 52)}): PASS
+   P24-6 P24-1 c0=0 t=1/4 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=0 t=1/4 branch_B: frame: PASS
+   P24-2 c0=0 t=1/4 branch_B: m_LP == table (7/36 vs 7/36): PASS
+   P24-2 c0=0 t=1/4 branch_B: m_cand 7/36 == m_LP (7/36) [== table 7/36]: PASS
+   P24-6 P24-2 c0=0 t=1/4 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(14, 9),), 'v': Fraction(7, 36), 'capped': Fraction(7, 36)}): PASS
+   P24-6 P24-2 c0=0 t=1/4 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=0 t=1/4 N_F: frame: PASS
+   P24-3 c0=0 t=1/4 N_F: m_LP == table (1/48 vs 1/48): PASS
+   P24-3 c0=0 t=1/4 N_F: m_cand 1/48 == m_LP (1/48) [== table 1/48]: PASS
+   P24-6 P24-3 c0=0 t=1/4 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 48),), 'v': Fraction(1, 48), 'capped': Fraction(1, 48)}): PASS
+   P24-6 P24-3 c0=0 t=1/4 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=0 t=1/4 N_G: frame: PASS
+   P24-4 c0=0 t=1/4 N_G: m_LP == table (7/48 vs 7/48): PASS
+   P24-4 c0=0 t=1/4 N_G: m_cand 7/48 == m_LP (7/48) [== table 7/48]: PASS
+   P24-6 P24-4 c0=0 t=1/4 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(7, 48),), 'v': Fraction(7, 48), 'capped': Fraction(7, 48)}): PASS
+   P24-6 P24-4 c0=0 t=1/4 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=0 t=1/4 LEAF_F: m_LP == table (1/32 vs 1/32): PASS
+   P24-5 c0=0 t=1/4 LEAF_F: m_cand 1/32 == m_LP (1/32) [== table 1/32]: PASS
+   P24-6 P24-5 c0=0 t=1/4 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=0 t=1/4 LEAF_G: m_LP == table (7/32 vs 7/32): PASS
+   P24-5 c0=0 t=1/4 LEAF_G: m_cand 7/32 == m_LP (7/32) [== table 7/32]: PASS
+   P24-6 P24-5 c0=0 t=1/4 LEAF_G: k=0 evaluation attains: PASS
+   P24-7 c0=0 t=1/4: the bare (B,F,x1p) crossing value (Fraction(-87, 44), Fraction(-19, 11), Fraction(1, 44)) = t²/(3−t) = 1/44 (interior: u, x3 in (−2,2)): PASS
+   P24-7 c0=0 t=1/4: hull FAILS at the bare crossing (the saddle): PASS
+   P24-7 c0=0 t=1/4: an integer ascent direction exists (d = (Fraction(1, 1), Fraction(9, 1))): PASS
+   P24-7 c0=0 t=1/4: the bare value 1/44 < the margin 7/52 (the saddle never attains): PASS
+   P24-7 c0=0 t=1/4: the winner's hull weights (Fraction(4, 13), Fraction(1, 13), Fraction(8, 13)) == (1, t, 2)/(3+t) (the (lambda 20) witnesses): PASS
+   P24-7 c0=0 t=1/4: the (B,G,x1p) tie value (Fraction(-97, 52), Fraction(-5, 13), Fraction(7, 52)) = J/(3+t) = 7/52 (the margin): PASS
+   P24-0 P24-1 c0=0 t=1/2 branch_A: frame: PASS
+   P24-1 c0=0 t=1/2 branch_A: m_LP == table (3/14 vs 3/14): PASS
+   P24-1 c0=0 t=1/2 branch_A: m_cand 3/14 == m_LP (3/14) [== table 3/14]: PASS
+   P24-6 P24-1 c0=0 t=1/2 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-25, 14), Fraction(-5, 7)), 'v': Fraction(3, 14), 'capped': Fraction(3, 14)}): PASS
+   P24-6 P24-1 c0=0 t=1/2 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=0 t=1/2 branch_B: frame: PASS
+   P24-2 c0=0 t=1/2 branch_B: m_LP == table (3/10 vs 3/10): PASS
+   P24-2 c0=0 t=1/2 branch_B: m_cand 3/10 == m_LP (3/10) [== table 3/10]: PASS
+   P24-6 P24-2 c0=0 t=1/2 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(6, 5),), 'v': Fraction(3, 10), 'capped': Fraction(3, 10)}): PASS
+   P24-6 P24-2 c0=0 t=1/2 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=0 t=1/2 N_F: frame: PASS
+   P24-3 c0=0 t=1/2 N_F: m_LP == table (1/12 vs 1/12): PASS
+   P24-3 c0=0 t=1/2 N_F: m_cand 1/12 == m_LP (1/12) [== table 1/12]: PASS
+   P24-6 P24-3 c0=0 t=1/2 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 12),), 'v': Fraction(1, 12), 'capped': Fraction(1, 12)}): PASS
+   P24-6 P24-3 c0=0 t=1/2 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=0 t=1/2 N_G: frame: PASS
+   P24-4 c0=0 t=1/2 N_G: m_LP == table (1/4 vs 1/4): PASS
+   P24-4 c0=0 t=1/2 N_G: m_cand 1/4 == m_LP (1/4) [== table 1/4]: PASS
+   P24-6 P24-4 c0=0 t=1/2 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 4),), 'v': Fraction(1, 4), 'capped': Fraction(1, 4)}): PASS
+   P24-6 P24-4 c0=0 t=1/2 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=0 t=1/2 LEAF_F: m_LP == table (1/8 vs 1/8): PASS
+   P24-5 c0=0 t=1/2 LEAF_F: m_cand 1/8 == m_LP (1/8) [== table 1/8]: PASS
+   P24-6 P24-5 c0=0 t=1/2 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=0 t=1/2 LEAF_G: m_LP == table (3/8 vs 3/8): PASS
+   P24-5 c0=0 t=1/2 LEAF_G: m_cand 3/8 == m_LP (3/8) [== table 3/8]: PASS
+   P24-6 P24-5 c0=0 t=1/2 LEAF_G: k=0 evaluation attains: PASS
+   P24-7 c0=0 t=1/2: the bare (B,F,x1p) crossing value (Fraction(-19, 10), Fraction(-7, 5), Fraction(1, 10)) = t²/(3−t) = 1/10 (interior: u, x3 in (−2,2)): PASS
+   P24-7 c0=0 t=1/2: hull FAILS at the bare crossing (the saddle): PASS
+   P24-7 c0=0 t=1/2: an integer ascent direction exists (d = (Fraction(1, 1), Fraction(5, 1))): PASS
+   P24-7 c0=0 t=1/2: the bare value 1/10 < the margin 3/14 (the saddle never attains): PASS
+   P24-7 c0=0 t=1/2: the winner's hull weights (Fraction(2, 7), Fraction(1, 7), Fraction(4, 7)) == (1, t, 2)/(3+t) (the (lambda 20) witnesses): PASS
+   P24-7 c0=0 t=1/2: the (B,G,x1p) tie value (Fraction(-25, 14), Fraction(-5, 7), Fraction(3, 14)) = J/(3+t) = 3/14 (the margin): PASS
+--- c0 = 2 ---
+   P24-0 P24-1 c0=2 t=-1/2 branch_A: frame: PASS
+   P24-1 c0=2 t=-1/2 branch_A: m_LP == table (-1 vs -1): PASS
+   P24-1 c0=2 t=-1/2 branch_A: m_cand -1 == m_LP (-1) [== table -1]: PASS
+   P24-6 P24-1 c0=2 t=-1/2 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-2, 1)), 'v': Fraction(-1, 1), 'capped': Fraction(-1, 1)}): PASS
+   P24-6 P24-1 c0=2 t=-1/2 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=2 t=-1/2 branch_B: frame: PASS
+   P24-2 c0=2 t=-1/2 branch_B: m_LP == table (None vs None): PASS
+   P24-2 c0=2 t=-1/2 branch_B: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-3 c0=2 t=-1/2 N_F: frame: PASS
+   P24-3 c0=2 t=-1/2 N_F: m_LP == table (None vs None): PASS
+   P24-3 c0=2 t=-1/2 N_F: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-4 c0=2 t=-1/2 N_G: frame: PASS
+   P24-4 c0=2 t=-1/2 N_G: m_LP == table (-9/4 vs -9/4): PASS
+   P24-4 c0=2 t=-1/2 N_G: m_cand -9/4 == m_LP (-9/4) [== table -9/4]: PASS
+   P24-6 P24-4 c0=2 t=-1/2 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-9, 4), 'capped': Fraction(-9, 4)}): PASS
+   P24-6 P24-4 c0=2 t=-1/2 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=2 t=-1/2 LEAF_F: m_LP == table (-1/2 vs -1/2): PASS
+   P24-5 c0=2 t=-1/2 LEAF_F: m_cand -1/2 == m_LP (-1/2) [== table -1/2]: PASS
+   P24-6 P24-5 c0=2 t=-1/2 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=2 t=-1/2 LEAF_G: m_LP == table (-9/8 vs -9/8): PASS
+   P24-5 c0=2 t=-1/2 LEAF_G: m_cand -9/8 == m_LP (-9/8) [== table -9/8]: PASS
+   P24-6 P24-5 c0=2 t=-1/2 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=2 t=-1/4 branch_A: frame: PASS
+   P24-1 c0=2 t=-1/4 branch_A: m_LP == table (-1/2 vs -1/2): PASS
+   P24-1 c0=2 t=-1/4 branch_A: m_cand -1/2 == m_LP (-1/2) [== table -1/2]: PASS
+   P24-6 P24-1 c0=2 t=-1/4 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-2, 1)), 'v': Fraction(-1, 2), 'capped': Fraction(-1, 2)}): PASS
+   P24-6 P24-1 c0=2 t=-1/4 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=2 t=-1/4 branch_B: frame: PASS
+   P24-2 c0=2 t=-1/4 branch_B: m_LP == table (None vs None): PASS
+   P24-2 c0=2 t=-1/4 branch_B: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-3 c0=2 t=-1/4 N_F: frame: PASS
+   P24-3 c0=2 t=-1/4 N_F: m_LP == table (None vs None): PASS
+   P24-3 c0=2 t=-1/4 N_F: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-4 c0=2 t=-1/4 N_G: frame: PASS
+   P24-4 c0=2 t=-1/4 N_G: m_LP == table (-17/16 vs -17/16): PASS
+   P24-4 c0=2 t=-1/4 N_G: m_cand -17/16 == m_LP (-17/16) [== table -17/16]: PASS
+   P24-6 P24-4 c0=2 t=-1/4 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-17, 16), 'capped': Fraction(-17, 16)}): PASS
+   P24-6 P24-4 c0=2 t=-1/4 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=2 t=-1/4 LEAF_F: m_LP == table (-1/4 vs -1/4): PASS
+   P24-5 c0=2 t=-1/4 LEAF_F: m_cand -1/4 == m_LP (-1/4) [== table -1/4]: PASS
+   P24-6 P24-5 c0=2 t=-1/4 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=2 t=-1/4 LEAF_G: m_LP == table (-17/32 vs -17/32): PASS
+   P24-5 c0=2 t=-1/4 LEAF_G: m_cand -17/32 == m_LP (-17/32) [== table -17/32]: PASS
+   P24-6 P24-5 c0=2 t=-1/4 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=2 t=0 branch_A: frame: PASS
+   P24-1 c0=2 t=0 branch_A: m_LP == table (0 vs 0): PASS
+   P24-1 c0=2 t=0 branch_A: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-1 c0=2 t=0 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-2, 1)), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-1 c0=2 t=0 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=2 t=0 branch_B: frame: PASS
+   P24-2 c0=2 t=0 branch_B: m_LP == table (1 vs 1): PASS
+   P24-2 c0=2 t=0 branch_B: m_cand 1 == m_LP (1) [== table 1]: PASS
+   P24-6 P24-2 c0=2 t=0 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 1),), 'v': Fraction(1, 1), 'capped': Fraction(1, 1)}): PASS
+   P24-6 P24-2 c0=2 t=0 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=2 t=0 N_F: frame: PASS
+   P24-3 c0=2 t=0 N_F: m_LP == table (0 vs 0): PASS
+   P24-3 c0=2 t=0 N_F: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-3 c0=2 t=0 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-3 c0=2 t=0 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=2 t=0 N_G: frame: PASS
+   P24-4 c0=2 t=0 N_G: m_LP == table (0 vs 0): PASS
+   P24-4 c0=2 t=0 N_G: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-4 c0=2 t=0 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-4 c0=2 t=0 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=2 t=0 LEAF_F: m_LP == table (2 vs 2): PASS
+   P24-5 c0=2 t=0 LEAF_F: m_cand 2 == m_LP (2) [== table 2]: PASS
+   P24-6 P24-5 c0=2 t=0 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=2 t=0 LEAF_G: m_LP == table (2 vs 2): PASS
+   P24-5 c0=2 t=0 LEAF_G: m_cand 2 == m_LP (2) [== table 2]: PASS
+   P24-6 P24-5 c0=2 t=0 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=2 t=1/4 branch_A: frame: PASS
+   P24-1 c0=2 t=1/4 branch_A: m_LP == table (15/52 vs 15/52): PASS
+   P24-1 c0=2 t=1/4 branch_A: m_cand 15/52 == m_LP (15/52) [== table 15/52]: PASS
+   P24-6 P24-1 c0=2 t=1/4 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-89, 52), Fraction(-7, 13)), 'v': Fraction(15, 52), 'capped': Fraction(15, 52)}): PASS
+   P24-6 P24-1 c0=2 t=1/4 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=2 t=1/4 branch_B: frame: PASS
+   P24-2 c0=2 t=1/4 branch_B: m_LP == table (5/12 vs 5/12): PASS
+   P24-2 c0=2 t=1/4 branch_B: m_cand 5/12 == m_LP (5/12) [== table 5/12]: PASS
+   P24-6 P24-2 c0=2 t=1/4 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(4, 3),), 'v': Fraction(5, 12), 'capped': Fraction(5, 12)}): PASS
+   P24-6 P24-2 c0=2 t=1/4 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=2 t=1/4 N_F: frame: PASS
+   P24-3 c0=2 t=1/4 N_F: m_LP == table (3/16 vs 3/16): PASS
+   P24-3 c0=2 t=1/4 N_F: m_cand 3/16 == m_LP (3/16) [== table 3/16]: PASS
+   P24-6 P24-3 c0=2 t=1/4 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(3, 16),), 'v': Fraction(3, 16), 'capped': Fraction(3, 16)}): PASS
+   P24-6 P24-3 c0=2 t=1/4 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=2 t=1/4 N_G: frame: PASS
+   P24-4 c0=2 t=1/4 N_G: m_LP == table (5/16 vs 5/16): PASS
+   P24-4 c0=2 t=1/4 N_G: m_cand 5/16 == m_LP (5/16) [== table 5/16]: PASS
+   P24-6 P24-4 c0=2 t=1/4 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(5, 16),), 'v': Fraction(5, 16), 'capped': Fraction(5, 16)}): PASS
+   P24-6 P24-4 c0=2 t=1/4 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=2 t=1/4 LEAF_F: m_LP == table (1/4 vs 1/4): PASS
+   P24-5 c0=2 t=1/4 LEAF_F: m_cand 1/4 == m_LP (1/4) [== table 1/4]: PASS
+   P24-6 P24-5 c0=2 t=1/4 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=2 t=1/4 LEAF_G: m_LP == table (15/32 vs 15/32): PASS
+   P24-5 c0=2 t=1/4 LEAF_G: m_cand 15/32 == m_LP (15/32) [== table 15/32]: PASS
+   P24-6 P24-5 c0=2 t=1/4 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=2 t=1/2 branch_A: frame: PASS
+   P24-1 c0=2 t=1/2 branch_A: m_LP == table (1/2 vs 1/2): PASS
+   P24-1 c0=2 t=1/2 branch_A: m_cand 1/2 == m_LP (1/2) [== table 1/2]: PASS
+   P24-6 P24-1 c0=2 t=1/2 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-3, 2), Fraction(-1, 1)), 'v': Fraction(1, 2), 'capped': Fraction(1, 2)}): PASS
+   P24-6 P24-1 c0=2 t=1/2 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=2 t=1/2 branch_B: frame: PASS
+   P24-2 c0=2 t=1/2 branch_B: m_LP == table (1/2 vs 1/2): PASS
+   P24-2 c0=2 t=1/2 branch_B: m_cand 1/2 == m_LP (1/2) [== table 1/2]: PASS
+   P24-6 P24-2 c0=2 t=1/2 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 1),), 'v': Fraction(1, 2), 'capped': Fraction(1, 2)}): PASS
+   P24-6 P24-2 c0=2 t=1/2 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=2 t=1/2 N_F: frame: PASS
+   P24-3 c0=2 t=1/2 N_F: m_LP == table (5/12 vs 5/12): PASS
+   P24-3 c0=2 t=1/2 N_F: m_cand 5/12 == m_LP (5/12) [== table 5/12]: PASS
+   P24-6 P24-3 c0=2 t=1/2 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(5, 12),), 'v': Fraction(5, 12), 'capped': Fraction(5, 12)}): PASS
+   P24-6 P24-3 c0=2 t=1/2 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=2 t=1/2 N_G: frame: PASS
+   P24-4 c0=2 t=1/2 N_G: m_LP == table (7/12 vs 7/12): PASS
+   P24-4 c0=2 t=1/2 N_G: m_cand 7/12 == m_LP (7/12) [== table 7/12]: PASS
+   P24-6 P24-4 c0=2 t=1/2 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(7, 12),), 'v': Fraction(7, 12), 'capped': Fraction(7, 12)}): PASS
+   P24-6 P24-4 c0=2 t=1/2 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=2 t=1/2 LEAF_F: m_LP == table (1/2 vs 1/2): PASS
+   P24-5 c0=2 t=1/2 LEAF_F: m_cand 1/2 == m_LP (1/2) [== table 1/2]: PASS
+   P24-6 P24-5 c0=2 t=1/2 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=2 t=1/2 LEAF_G: m_LP == table (7/8 vs 7/8): PASS
+   P24-5 c0=2 t=1/2 LEAF_G: m_cand 7/8 == m_LP (7/8) [== table 7/8]: PASS
+   P24-6 P24-5 c0=2 t=1/2 LEAF_G: k=0 evaluation attains: PASS
+--- c0 = -1 ---
+   P24-0 P24-1 c0=-1 t=-1/2 branch_A: frame: PASS
+   P24-1 c0=-1 t=-1/2 branch_A: m_LP == table (1/7 vs 1/7): PASS
+   P24-1 c0=-1 t=-1/2 branch_A: m_cand 1/7 == m_LP (1/7) [== table 1/7]: PASS
+   P24-6 P24-1 c0=-1 t=-1/2 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-13, 7), Fraction(-13, 7)), 'v': Fraction(1, 7), 'capped': Fraction(1, 7)}): PASS
+   P24-6 P24-1 c0=-1 t=-1/2 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-1 t=-1/2 branch_B: frame: PASS
+   P24-2 c0=-1 t=-1/2 branch_B: m_LP == table (1/5 vs 1/5): PASS
+   P24-2 c0=-1 t=-1/2 branch_B: m_cand 1/5 == m_LP (1/5) [== table 1/5]: PASS
+   P24-6 P24-2 c0=-1 t=-1/2 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 5),), 'v': Fraction(1, 5), 'capped': Fraction(1, 5)}): PASS
+   P24-6 P24-2 c0=-1 t=-1/2 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-1 t=-1/2 N_F: frame: PASS
+   P24-3 c0=-1 t=-1/2 N_F: m_LP == table (None vs None): PASS
+   P24-3 c0=-1 t=-1/2 N_F: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-4 c0=-1 t=-1/2 N_G: frame: PASS
+   P24-4 c0=-1 t=-1/2 N_G: m_LP == table (-3/4 vs -3/4): PASS
+   P24-4 c0=-1 t=-1/2 N_G: m_cand -3/4 == m_LP (-3/4) [== table -3/4]: PASS
+   P24-6 P24-4 c0=-1 t=-1/2 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-3, 4), 'capped': Fraction(-3, 4)}): PASS
+   P24-6 P24-4 c0=-1 t=-1/2 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-1 t=-1/2 LEAF_F: m_LP == table (-1/2 vs -1/2): PASS
+   P24-5 c0=-1 t=-1/2 LEAF_F: m_cand -1/2 == m_LP (-1/2) [== table -1/2]: PASS
+   P24-6 P24-5 c0=-1 t=-1/2 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-1 t=-1/2 LEAF_G: m_LP == table (-3/8 vs -3/8): PASS
+   P24-5 c0=-1 t=-1/2 LEAF_G: m_cand -3/8 == m_LP (-3/8) [== table -3/8]: PASS
+   P24-6 P24-5 c0=-1 t=-1/2 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=-1 t=-1/4 branch_A: frame: PASS
+   P24-1 c0=-1 t=-1/4 branch_A: m_LP == table (1/13 vs 1/13): PASS
+   P24-1 c0=-1 t=-1/4 branch_A: m_cand 1/13 == m_LP (1/13) [== table 1/13]: PASS
+   P24-6 P24-1 c0=-1 t=-1/4 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-25, 13), Fraction(-25, 13)), 'v': Fraction(1, 13), 'capped': Fraction(1, 13)}): PASS
+   P24-6 P24-1 c0=-1 t=-1/4 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-1 t=-1/4 branch_B: frame: PASS
+   P24-2 c0=-1 t=-1/4 branch_B: m_LP == table (1/9 vs 1/9): PASS
+   P24-2 c0=-1 t=-1/4 branch_B: m_cand 1/9 == m_LP (1/9) [== table 1/9]: PASS
+   P24-6 P24-2 c0=-1 t=-1/4 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 9),), 'v': Fraction(1, 9), 'capped': Fraction(1, 9)}): PASS
+   P24-6 P24-2 c0=-1 t=-1/4 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-1 t=-1/4 N_F: frame: PASS
+   P24-3 c0=-1 t=-1/4 N_F: m_LP == table (None vs None): PASS
+   P24-3 c0=-1 t=-1/4 N_F: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-4 c0=-1 t=-1/4 N_G: frame: PASS
+   P24-4 c0=-1 t=-1/4 N_G: m_LP == table (-5/16 vs -5/16): PASS
+   P24-4 c0=-1 t=-1/4 N_G: m_cand -5/16 == m_LP (-5/16) [== table -5/16]: PASS
+   P24-6 P24-4 c0=-1 t=-1/4 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-5, 16), 'capped': Fraction(-5, 16)}): PASS
+   P24-6 P24-4 c0=-1 t=-1/4 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-1 t=-1/4 LEAF_F: m_LP == table (-1/4 vs -1/4): PASS
+   P24-5 c0=-1 t=-1/4 LEAF_F: m_cand -1/4 == m_LP (-1/4) [== table -1/4]: PASS
+   P24-6 P24-5 c0=-1 t=-1/4 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-1 t=-1/4 LEAF_G: m_LP == table (-5/32 vs -5/32): PASS
+   P24-5 c0=-1 t=-1/4 LEAF_G: m_cand -5/32 == m_LP (-5/32) [== table -5/32]: PASS
+   P24-6 P24-5 c0=-1 t=-1/4 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=-1 t=0 branch_A: frame: PASS
+   P24-1 c0=-1 t=0 branch_A: m_LP == table (0 vs 0): PASS
+   P24-1 c0=-1 t=0 branch_A: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-1 c0=-1 t=0 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-2, 1)), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-1 c0=-1 t=0 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-1 t=0 branch_B: frame: PASS
+   P24-2 c0=-1 t=0 branch_B: m_LP == table (1 vs 1): PASS
+   P24-2 c0=-1 t=0 branch_B: m_cand 1 == m_LP (1) [== table 1]: PASS
+   P24-6 P24-2 c0=-1 t=0 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 1),), 'v': Fraction(1, 1), 'capped': Fraction(1, 1)}): PASS
+   P24-6 P24-2 c0=-1 t=0 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-1 t=0 N_F: frame: PASS
+   P24-3 c0=-1 t=0 N_F: m_LP == table (0 vs 0): PASS
+   P24-3 c0=-1 t=0 N_F: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-3 c0=-1 t=0 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-3 c0=-1 t=0 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=-1 t=0 N_G: frame: PASS
+   P24-4 c0=-1 t=0 N_G: m_LP == table (0 vs 0): PASS
+   P24-4 c0=-1 t=0 N_G: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-4 c0=-1 t=0 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-4 c0=-1 t=0 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-1 t=0 LEAF_F: m_LP == table (2 vs 2): PASS
+   P24-5 c0=-1 t=0 LEAF_F: m_cand 2 == m_LP (2) [== table 2]: PASS
+   P24-6 P24-5 c0=-1 t=0 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-1 t=0 LEAF_G: m_LP == table (2 vs 2): PASS
+   P24-5 c0=-1 t=0 LEAF_G: m_cand 2 == m_LP (2) [== table 2]: PASS
+   P24-6 P24-5 c0=-1 t=0 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=-1 t=1/4 branch_A: frame: PASS
+   P24-1 c0=-1 t=1/4 branch_A: m_LP == table (3/52 vs 3/52): PASS
+   P24-1 c0=-1 t=1/4 branch_A: m_cand 3/52 == m_LP (3/52) [== table 3/52]: PASS
+   P24-6 P24-1 c0=-1 t=1/4 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-101, 52), Fraction(-4, 13)), 'v': Fraction(3, 52), 'capped': Fraction(3, 52)}): PASS
+   P24-6 P24-1 c0=-1 t=1/4 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-1 t=1/4 branch_B: frame: PASS
+   P24-2 c0=-1 t=1/4 branch_B: m_LP == table (1/12 vs 1/12): PASS
+   P24-2 c0=-1 t=1/4 branch_B: m_cand 1/12 == m_LP (1/12) [== table 1/12]: PASS
+   P24-6 P24-2 c0=-1 t=1/4 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(5, 3),), 'v': Fraction(1, 12), 'capped': Fraction(1, 12)}): PASS
+   P24-6 P24-2 c0=-1 t=1/4 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-1 t=1/4 N_F: frame: PASS
+   P24-3 c0=-1 t=1/4 N_F: m_LP == table (-3/16 vs -3/16): PASS
+   P24-3 c0=-1 t=1/4 N_F: m_cand -3/16 == m_LP (-3/16) [== table -3/16]: PASS
+   P24-6 P24-3 c0=-1 t=1/4 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-3, 16), 'capped': Fraction(-3, 16)}): PASS
+   P24-6 P24-3 c0=-1 t=1/4 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=-1 t=1/4 N_G: frame: PASS
+   P24-4 c0=-1 t=1/4 N_G: m_LP == table (1/16 vs 1/16): PASS
+   P24-4 c0=-1 t=1/4 N_G: m_cand 1/16 == m_LP (1/16) [== table 1/16]: PASS
+   P24-6 P24-4 c0=-1 t=1/4 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 16),), 'v': Fraction(1, 16), 'capped': Fraction(1, 16)}): PASS
+   P24-6 P24-4 c0=-1 t=1/4 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-1 t=1/4 LEAF_F: m_LP == table (-3/32 vs -3/32): PASS
+   P24-5 c0=-1 t=1/4 LEAF_F: m_cand -3/32 == m_LP (-3/32) [== table -3/32]: PASS
+   P24-6 P24-5 c0=-1 t=1/4 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-1 t=1/4 LEAF_G: m_LP == table (3/32 vs 3/32): PASS
+   P24-5 c0=-1 t=1/4 LEAF_G: m_cand 3/32 == m_LP (3/32) [== table 3/32]: PASS
+   P24-6 P24-5 c0=-1 t=1/4 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=-1 t=1/2 branch_A: frame: PASS
+   P24-1 c0=-1 t=1/2 branch_A: m_LP == table (1/14 vs 1/14): PASS
+   P24-1 c0=-1 t=1/2 branch_A: m_cand 1/14 == m_LP (1/14) [== table 1/14]: PASS
+   P24-6 P24-1 c0=-1 t=1/2 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-27, 14), Fraction(-4, 7)), 'v': Fraction(1, 14), 'capped': Fraction(1, 14)}): PASS
+   P24-6 P24-1 c0=-1 t=1/2 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-1 t=1/2 branch_B: frame: PASS
+   P24-2 c0=-1 t=1/2 branch_B: m_LP == table (1/10 vs 1/10): PASS
+   P24-2 c0=-1 t=1/2 branch_B: m_cand 1/10 == m_LP (1/10) [== table 1/10]: PASS
+   P24-6 P24-2 c0=-1 t=1/2 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(7, 5),), 'v': Fraction(1, 10), 'capped': Fraction(1, 10)}): PASS
+   P24-6 P24-2 c0=-1 t=1/2 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-1 t=1/2 N_F: frame: PASS
+   P24-3 c0=-1 t=1/2 N_F: m_LP == table (-1/4 vs -1/4): PASS
+   P24-3 c0=-1 t=1/2 N_F: m_cand -1/4 == m_LP (-1/4) [== table -1/4]: PASS
+   P24-6 P24-3 c0=-1 t=1/2 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-1, 4), 'capped': Fraction(-1, 4)}): PASS
+   P24-6 P24-3 c0=-1 t=1/2 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=-1 t=1/2 N_G: frame: PASS
+   P24-4 c0=-1 t=1/2 N_G: m_LP == table (1/12 vs 1/12): PASS
+   P24-4 c0=-1 t=1/2 N_G: m_cand 1/12 == m_LP (1/12) [== table 1/12]: PASS
+   P24-6 P24-4 c0=-1 t=1/2 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 12),), 'v': Fraction(1, 12), 'capped': Fraction(1, 12)}): PASS
+   P24-6 P24-4 c0=-1 t=1/2 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-1 t=1/2 LEAF_F: m_LP == table (-1/8 vs -1/8): PASS
+   P24-5 c0=-1 t=1/2 LEAF_F: m_cand -1/8 == m_LP (-1/8) [== table -1/8]: PASS
+   P24-6 P24-5 c0=-1 t=1/2 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-1 t=1/2 LEAF_G: m_LP == table (1/8 vs 1/8): PASS
+   P24-5 c0=-1 t=1/2 LEAF_G: m_cand 1/8 == m_LP (1/8) [== table 1/8]: PASS
+   P24-6 P24-5 c0=-1 t=1/2 LEAF_G: k=0 evaluation attains: PASS
+--- c0 = -2 ---
+   P24-0 P24-1 c0=-2 t=-1/2 branch_A: frame: PASS
+   P24-1 c0=-2 t=-1/2 branch_A: m_LP == table (2/7 vs 2/7): PASS
+   P24-1 c0=-2 t=-1/2 branch_A: m_cand 2/7 == m_LP (2/7) [== table 2/7]: PASS
+   P24-6 P24-1 c0=-2 t=-1/2 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-12, 7), Fraction(-12, 7)), 'v': Fraction(2, 7), 'capped': Fraction(2, 7)}): PASS
+   P24-6 P24-1 c0=-2 t=-1/2 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-2 t=-1/2 branch_B: frame: PASS
+   P24-2 c0=-2 t=-1/2 branch_B: m_LP == table (2/5 vs 2/5): PASS
+   P24-2 c0=-2 t=-1/2 branch_B: m_cand 2/5 == m_LP (2/5) [== table 2/5]: PASS
+   P24-6 P24-2 c0=-2 t=-1/2 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(2, 5),), 'v': Fraction(2, 5), 'capped': Fraction(2, 5)}): PASS
+   P24-6 P24-2 c0=-2 t=-1/2 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-2 t=-1/2 N_F: frame: PASS
+   P24-3 c0=-2 t=-1/2 N_F: m_LP == table (None vs None): PASS
+   P24-3 c0=-2 t=-1/2 N_F: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-4 c0=-2 t=-1/2 N_G: frame: PASS
+   P24-4 c0=-2 t=-1/2 N_G: m_LP == table (-1/4 vs -1/4): PASS
+   P24-4 c0=-2 t=-1/2 N_G: m_cand -1/4 == m_LP (-1/4) [== table -1/4]: PASS
+   P24-6 P24-4 c0=-2 t=-1/2 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-1, 4), 'capped': Fraction(-1, 4)}): PASS
+   P24-6 P24-4 c0=-2 t=-1/2 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-2 t=-1/2 LEAF_F: m_LP == table (-1/2 vs -1/2): PASS
+   P24-5 c0=-2 t=-1/2 LEAF_F: m_cand -1/2 == m_LP (-1/2) [== table -1/2]: PASS
+   P24-6 P24-5 c0=-2 t=-1/2 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-2 t=-1/2 LEAF_G: m_LP == table (-1/8 vs -1/8): PASS
+   P24-5 c0=-2 t=-1/2 LEAF_G: m_cand -1/8 == m_LP (-1/8) [== table -1/8]: PASS
+   P24-6 P24-5 c0=-2 t=-1/2 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=-2 t=-1/4 branch_A: frame: PASS
+   P24-1 c0=-2 t=-1/4 branch_A: m_LP == table (2/13 vs 2/13): PASS
+   P24-1 c0=-2 t=-1/4 branch_A: m_cand 2/13 == m_LP (2/13) [== table 2/13]: PASS
+   P24-6 P24-1 c0=-2 t=-1/4 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-24, 13), Fraction(-24, 13)), 'v': Fraction(2, 13), 'capped': Fraction(2, 13)}): PASS
+   P24-6 P24-1 c0=-2 t=-1/4 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-2 t=-1/4 branch_B: frame: PASS
+   P24-2 c0=-2 t=-1/4 branch_B: m_LP == table (2/9 vs 2/9): PASS
+   P24-2 c0=-2 t=-1/4 branch_B: m_cand 2/9 == m_LP (2/9) [== table 2/9]: PASS
+   P24-6 P24-2 c0=-2 t=-1/4 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(2, 9),), 'v': Fraction(2, 9), 'capped': Fraction(2, 9)}): PASS
+   P24-6 P24-2 c0=-2 t=-1/4 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-2 t=-1/4 N_F: frame: PASS
+   P24-3 c0=-2 t=-1/4 N_F: m_LP == table (None vs None): PASS
+   P24-3 c0=-2 t=-1/4 N_F: m_cand None == m_LP (None) [== table None]: PASS
+   P24-0 P24-4 c0=-2 t=-1/4 N_G: frame: PASS
+   P24-4 c0=-2 t=-1/4 N_G: m_LP == table (-1/16 vs -1/16): PASS
+   P24-4 c0=-2 t=-1/4 N_G: m_cand -1/16 == m_LP (-1/16) [== table -1/16]: PASS
+   P24-6 P24-4 c0=-2 t=-1/4 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-1, 16), 'capped': Fraction(-1, 16)}): PASS
+   P24-6 P24-4 c0=-2 t=-1/4 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-2 t=-1/4 LEAF_F: m_LP == table (-1/4 vs -1/4): PASS
+   P24-5 c0=-2 t=-1/4 LEAF_F: m_cand -1/4 == m_LP (-1/4) [== table -1/4]: PASS
+   P24-6 P24-5 c0=-2 t=-1/4 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-2 t=-1/4 LEAF_G: m_LP == table (-1/32 vs -1/32): PASS
+   P24-5 c0=-2 t=-1/4 LEAF_G: m_cand -1/32 == m_LP (-1/32) [== table -1/32]: PASS
+   P24-6 P24-5 c0=-2 t=-1/4 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=-2 t=0 branch_A: frame: PASS
+   P24-1 c0=-2 t=0 branch_A: m_LP == table (0 vs 0): PASS
+   P24-1 c0=-2 t=0 branch_A: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-1 c0=-2 t=0 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-2, 1)), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-1 c0=-2 t=0 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-2 t=0 branch_B: frame: PASS
+   P24-2 c0=-2 t=0 branch_B: m_LP == table (1 vs 1): PASS
+   P24-2 c0=-2 t=0 branch_B: m_cand 1 == m_LP (1) [== table 1]: PASS
+   P24-6 P24-2 c0=-2 t=0 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(1, 1),), 'v': Fraction(1, 1), 'capped': Fraction(1, 1)}): PASS
+   P24-6 P24-2 c0=-2 t=0 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-2 t=0 N_F: frame: PASS
+   P24-3 c0=-2 t=0 N_F: m_LP == table (0 vs 0): PASS
+   P24-3 c0=-2 t=0 N_F: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-3 c0=-2 t=0 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-3 c0=-2 t=0 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=-2 t=0 N_G: frame: PASS
+   P24-4 c0=-2 t=0 N_G: m_LP == table (0 vs 0): PASS
+   P24-4 c0=-2 t=0 N_G: m_cand 0 == m_LP (0) [== table 0]: PASS
+   P24-6 P24-4 c0=-2 t=0 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(0, 1), 'capped': Fraction(0, 1)}): PASS
+   P24-6 P24-4 c0=-2 t=0 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-2 t=0 LEAF_F: m_LP == table (2 vs 2): PASS
+   P24-5 c0=-2 t=0 LEAF_F: m_cand 2 == m_LP (2) [== table 2]: PASS
+   P24-6 P24-5 c0=-2 t=0 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-2 t=0 LEAF_G: m_LP == table (2 vs 2): PASS
+   P24-5 c0=-2 t=0 LEAF_G: m_cand 2 == m_LP (2) [== table 2]: PASS
+   P24-6 P24-5 c0=-2 t=0 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=-2 t=1/4 branch_A: frame: PASS
+   P24-1 c0=-2 t=1/4 branch_A: m_LP == table (-1/20 vs -1/20): PASS
+   P24-1 c0=-2 t=1/4 branch_A: m_cand -1/20 == m_LP (-1/20) [== table -1/20]: PASS
+   P24-6 P24-1 c0=-2 t=1/4 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-1, 5)), 'v': Fraction(-1, 20), 'capped': Fraction(-1, 20)}): PASS
+   P24-6 P24-1 c0=-2 t=1/4 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-2 t=1/4 branch_B: frame: PASS
+   P24-2 c0=-2 t=1/4 branch_B: m_LP == table (-1/4 vs -1/4): PASS
+   P24-2 c0=-2 t=1/4 branch_B: m_cand -1/4 == m_LP (-1/4) [== table -1/4]: PASS
+   P24-6 P24-2 c0=-2 t=1/4 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(2, 1),), 'v': Fraction(-1, 4), 'capped': Fraction(-1, 4)}): PASS
+   P24-6 P24-2 c0=-2 t=1/4 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-2 t=1/4 N_F: frame: PASS
+   P24-3 c0=-2 t=1/4 N_F: m_LP == table (-7/16 vs -7/16): PASS
+   P24-3 c0=-2 t=1/4 N_F: m_cand -7/16 == m_LP (-7/16) [== table -7/16]: PASS
+   P24-6 P24-3 c0=-2 t=1/4 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-7, 16), 'capped': Fraction(-7, 16)}): PASS
+   P24-6 P24-3 c0=-2 t=1/4 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=-2 t=1/4 N_G: frame: PASS
+   P24-4 c0=-2 t=1/4 N_G: m_LP == table (-1/16 vs -1/16): PASS
+   P24-4 c0=-2 t=1/4 N_G: m_cand -1/16 == m_LP (-1/16) [== table -1/16]: PASS
+   P24-6 P24-4 c0=-2 t=1/4 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-1, 16), 'capped': Fraction(-1, 16)}): PASS
+   P24-6 P24-4 c0=-2 t=1/4 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-2 t=1/4 LEAF_F: m_LP == table (-7/32 vs -7/32): PASS
+   P24-5 c0=-2 t=1/4 LEAF_F: m_cand -7/32 == m_LP (-7/32) [== table -7/32]: PASS
+   P24-6 P24-5 c0=-2 t=1/4 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-2 t=1/4 LEAF_G: m_LP == table (-1/32 vs -1/32): PASS
+   P24-5 c0=-2 t=1/4 LEAF_G: m_cand -1/32 == m_LP (-1/32) [== table -1/32]: PASS
+   P24-6 P24-5 c0=-2 t=1/4 LEAF_G: k=0 evaluation attains: PASS
+   P24-0 P24-1 c0=-2 t=1/2 branch_A: frame: PASS
+   P24-1 c0=-2 t=1/2 branch_A: m_LP == table (-1/6 vs -1/6): PASS
+   P24-1 c0=-2 t=1/2 branch_A: m_cand -1/6 == m_LP (-1/6) [== table -1/6]: PASS
+   P24-6 P24-1 c0=-2 t=1/2 branch_A: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(-2, 1), Fraction(-1, 3)), 'v': Fraction(-1, 6), 'capped': Fraction(-1, 6)}): PASS
+   P24-6 P24-1 c0=-2 t=1/2 branch_A: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-2 c0=-2 t=1/2 branch_B: frame: PASS
+   P24-2 c0=-2 t=1/2 branch_B: m_LP == table (-1/2 vs -1/2): PASS
+   P24-2 c0=-2 t=1/2 branch_B: m_cand -1/2 == m_LP (-1/2) [== table -1/2]: PASS
+   P24-6 P24-2 c0=-2 t=1/2 branch_B: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(2, 1),), 'v': Fraction(-1, 2), 'capped': Fraction(-1, 2)}): PASS
+   P24-6 P24-2 c0=-2 t=1/2 branch_B: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-3 c0=-2 t=1/2 N_F: frame: PASS
+   P24-3 c0=-2 t=1/2 N_F: m_LP == table (-3/4 vs -3/4): PASS
+   P24-3 c0=-2 t=1/2 N_F: m_cand -3/4 == m_LP (-3/4) [== table -3/4]: PASS
+   P24-6 P24-3 c0=-2 t=1/2 N_F: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-3, 4), 'capped': Fraction(-3, 4)}): PASS
+   P24-6 P24-3 c0=-2 t=1/2 N_F: relative hull PASSES at the attaining candidate: PASS
+   P24-0 P24-4 c0=-2 t=1/2 N_G: frame: PASS
+   P24-4 c0=-2 t=1/2 N_G: m_LP == table (-1/4 vs -1/4): PASS
+   P24-4 c0=-2 t=1/2 N_G: m_cand -1/4 == m_LP (-1/4) [== table -1/4]: PASS
+   P24-6 P24-4 c0=-2 t=1/2 N_G: a TIE candidate attains cap-inactive (att={'kind': 'tie', 'w': (Fraction(0, 1),), 'v': Fraction(-1, 4), 'capped': Fraction(-1, 4)}): PASS
+   P24-6 P24-4 c0=-2 t=1/2 N_G: relative hull PASSES at the attaining candidate: PASS
+   P24-5 c0=-2 t=1/2 LEAF_F: m_LP == table (-3/8 vs -3/8): PASS
+   P24-5 c0=-2 t=1/2 LEAF_F: m_cand -3/8 == m_LP (-3/8) [== table -3/8]: PASS
+   P24-6 P24-5 c0=-2 t=1/2 LEAF_F: k=0 evaluation attains: PASS
+   P24-5 c0=-2 t=1/2 LEAF_G: m_LP == table (-1/8 vs -1/8): PASS
+   P24-5 c0=-2 t=1/2 LEAF_G: m_cand -1/8 == m_LP (-1/8) [== table -1/8]: PASS
+   P24-6 P24-5 c0=-2 t=1/2 LEAF_G: k=0 evaluation attains: PASS
+ALL PASS

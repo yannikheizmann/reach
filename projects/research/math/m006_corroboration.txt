@@ -1,0 +1,5 @@
+family A: done (1632 checks, 0 fails)
+family B: done (3264 checks, 0 fails)
+family C: done (3808 checks, 0 fails)
+|Q_net|_H distributions: {('A', 3): 357, ('A', 2): 51, ('B', 3): 357, ('B', 2): 51, ('C', 7): 119, ('C', 4): 17}
+M006 corroboration: 3808 checks, 0 fails -> CORROBORATED

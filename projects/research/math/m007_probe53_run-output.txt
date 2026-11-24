@@ -1,0 +1,173 @@
+PASS P1a s2d==0 @1/8
+PASS P1a svr1==0 @1/8
+PASS P1a sr4==0 @1/8
+PASS P1b 3 non-collinear 0-attainers @1/8
+PASS P1a s2d==0 @1/16
+PASS P1a svr1==0 @1/16
+PASS P1a sr4==0 @1/16
+PASS P1b 3 non-collinear 0-attainers @1/16
+PASS P1a s2d==0 @1/32
+PASS P1a svr1==0 @1/32
+PASS P1a sr4==0 @1/32
+PASS P1b 3 non-collinear 0-attainers @1/32
+PASS P1c sigma_1+ == 0
+PASS P1c sigma_1- == 0
+PASS P1d rows static (vacuous)
+PASS P1e (Q1): the derived C1 == (0,0,0)
+PASS P2a s2d==law @1/8
+PASS P2a svr1==law @1/8
+PASS P2a sr4==law @1/8
+PASS P2b vertices<=0 @1/8
+PASS P2b vertex max==-t @1/8
+PASS P2c sign face @1/8
+PASS P2d balance attainer @1/8
+PASS P2f s/t==(1-t)/(1+t) @1/8
+PASS P2a s2d==law @1/16
+PASS P2a svr1==law @1/16
+PASS P2a sr4==law @1/16
+PASS P2b vertices<=0 @1/16
+PASS P2b vertex max==-t @1/16
+PASS P2c sign face @1/16
+PASS P2d balance attainer @1/16
+PASS P2f s/t==(1-t)/(1+t) @1/16
+PASS P2a s2d==law @1/32
+PASS P2a svr1==law @1/32
+PASS P2a sr4==law @1/32
+PASS P2b vertices<=0 @1/32
+PASS P2b vertex max==-t @1/32
+PASS P2c sign face @1/32
+PASS P2d balance attainer @1/32
+PASS P2f s/t==(1-t)/(1+t) @1/32
+PASS P2e sigma_1+ == 1
+PASS P2e sigma_1- == 3
+PASS P2g the row is static
+PASS P2h s2d(-1/8) == 3/8
+PASS P2h svr1(-1/8) == 3/8
+PASS P2h attainer (2,-2)
+PASS P3a s2d==t^2/2 @1/8
+PASS P3a svr1==t^2/2 @1/8
+PASS P3c s/t==t/2 @1/8
+PASS P3a s2d==t^2/2 @1/16
+PASS P3a svr1==t^2/2 @1/16
+PASS P3c s/t==t/2 @1/16
+PASS P3a s2d==t^2/2 @1/32
+PASS P3a svr1==t^2/2 @1/32
+PASS P3c s/t==t/2 @1/32
+PASS P3b sigma_1+ == 0
+PASS P3b sigma_1- == 3
+PASS P3d the rows move
+PASS P3e s2d(-1/8) == 3/8
+PASS P3e attainer (1+t,-2)
+PASS P3f the derived C1 == (-1,0,1)
+PASS P4a s2d==0 @1/8
+PASS P4a svr1==0 @1/8
+PASS P4a sr4==0 @1/8
+PASS P4e s/t==0 @1/8
+PASS P4a s2d==0 @1/16
+PASS P4a svr1==0 @1/16
+PASS P4a sr4==0 @1/16
+PASS P4e s/t==0 @1/16
+PASS P4a s2d==0 @1/32
+PASS P4a svr1==0 @1/32
+PASS P4a sr4==0 @1/32
+PASS P4e s/t==0 @1/32
+PASS P4b {B0>0} cap P0 empty
+PASS P4c (Q2') holds
+PASS P4d sigma_1+ == -1
+PASS P4d sigma_1- == 0
+PASS P4e 0 > sigma_1+
+PASS P4f the rows move
+PASS P5a s2d==svr1 MC0@1/8
+PASS P5b s2d==sr4 MC0@1/8
+PASS P5c s2d==closed MC0@1/8
+PASS P5a s2d==svr1 MC0@1/16
+PASS P5b s2d==sr4 MC0@1/16
+PASS P5c s2d==closed MC0@1/16
+PASS P5a s2d==svr1 MC0@1/32
+PASS P5b s2d==sr4 MC0@1/32
+PASS P5c s2d==closed MC0@1/32
+PASS P5a s2d==svr1 MC1@1/8
+PASS P5b s2d==sr4 MC1@1/8
+PASS P5c s2d==closed MC1@1/8
+PASS P5a s2d==svr1 MC1@1/16
+PASS P5b s2d==sr4 MC1@1/16
+PASS P5c s2d==closed MC1@1/16
+PASS P5a s2d==svr1 MC1@1/32
+PASS P5b s2d==sr4 MC1@1/32
+PASS P5c s2d==closed MC1@1/32
+PASS P5a s2d==svr1 MC2@1/8
+PASS P5b s2d==sr4 MC2@1/8
+PASS P5c s2d==closed MC2@1/8
+PASS P5a s2d==svr1 MC2@1/16
+PASS P5b s2d==sr4 MC2@1/16
+PASS P5c s2d==closed MC2@1/16
+PASS P5a s2d==svr1 MC2@1/32
+PASS P5b s2d==sr4 MC2@1/32
+PASS P5c s2d==closed MC2@1/32
+PASS P5a s2d==svr1 MC3@1/8
+PASS P5b s2d==sr4 MC3@1/8
+PASS P5c s2d==closed MC3@1/8
+PASS P5a s2d==svr1 MC3@1/16
+PASS P5b s2d==sr4 MC3@1/16
+PASS P5c s2d==closed MC3@1/16
+PASS P5a s2d==svr1 MC3@1/32
+PASS P5b s2d==sr4 MC3@1/32
+PASS P5c s2d==closed MC3@1/32
+PASS P5a s2d==svr1 MC4@1/8
+PASS P5b s2d==sr4 MC4@1/8
+PASS P5c s2d==closed MC4@1/8
+PASS P5a s2d==svr1 MC4@1/16
+PASS P5b s2d==sr4 MC4@1/16
+PASS P5c s2d==closed MC4@1/16
+PASS P5a s2d==svr1 MC4@1/32
+PASS P5b s2d==sr4 MC4@1/32
+PASS P5c s2d==closed MC4@1/32
+PASS P5a s2d==svr1 MC5@1/8
+PASS P5b s2d==sr4 MC5@1/8
+PASS P5c s2d==closed MC5@1/8
+PASS P5a s2d==svr1 MC5@1/16
+PASS P5b s2d==sr4 MC5@1/16
+PASS P5c s2d==closed MC5@1/16
+PASS P5a s2d==svr1 MC5@1/32
+PASS P5b s2d==sr4 MC5@1/32
+PASS P5c s2d==closed MC5@1/32
+PASS P5d s2d==svr1 MC3@39/200
+PASS P5d s(39/200)==1/40==1-5t (NOT t^2)
+PASS P5d s2d==svr1 MC3@19/100
+PASS P5d s(19/100)==t^2==361/10000
+PASS P5d s2d==svr1 MC3@1/5
+PASS P5d s(1/5)==0
+PASS P5e s2d==3/8 MC0@-1/8
+PASS P5e s2d==svr1 MC0@-1/8
+PASS P5e attainer (1+t,-2) MC0@-1/8
+PASS P5e s2d==3/8 MC1@-1/8
+PASS P5e s2d==svr1 MC1@-1/8
+PASS P5e attainer (1+t,-2) MC1@-1/8
+PASS P5e s2d==3/8 MC3@-1/8
+PASS P5e s2d==svr1 MC3@-1/8
+PASS P5e attainer (1+t,-2) MC3@-1/8
+PASS P6a s2d==t @1/8
+PASS P6a svr1==t @1/8
+PASS P6a sr4==t @1/8
+PASS P6e sigma's<=0 and s>0 @1/8
+PASS P6f s/t==1 @1/8
+PASS P6a s2d==t @1/16
+PASS P6a svr1==t @1/16
+PASS P6a sr4==t @1/16
+PASS P6e sigma's<=0 and s>0 @1/16
+PASS P6f s/t==1 @1/16
+PASS P6a s2d==t @1/32
+PASS P6a svr1==t @1/32
+PASS P6a sr4==t @1/32
+PASS P6e sigma's<=0 and s>0 @1/32
+PASS P6f s/t==1 @1/32
+PASS P6b sigma_1+ == -1
+PASS P6b sigma_1- == 0
+PASS P6c {B0>0} cap P0 empty
+PASS P6d (Q2') holds
+PASS P6g the sliver rate min(c_j+B1,C1)==1 at (0,2)
+PASS P6h the rows move
+
+TOTAL 169 checks, 169 pass, 0 fail
+COUNT CONTRACT HELD: 169
+ALL PASS

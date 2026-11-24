@@ -1,0 +1,302 @@
+{
+ "clause": {
+  "bar_max_le_68": true,
+  "bar_min_ge_41": true,
+  "falsifier_fired": false,
+  "falsifier_gloss_n2": "the falsifier tests the promoted clause's RECORDED BOUND (per_M[\"6\"]'s [41, 68]), never 'the stratum reading' as a free-floating object",
+  "m_equals": "6",
+  "max_wit_min_B": 68,
+  "median_wit_min_B": "61/1",
+  "min_wit_min_B": 41,
+  "n_cells": 24,
+  "n_over_112_lambda199_budget_context_only": 0,
+  "n_over_68": 0,
+  "n_under_41": 0,
+  "registered": true,
+  "stratum_clause_B": [
+   41,
+   68
+  ]
+ },
+ "convention": "per-cell WIT-MIN bytes under the \u03bb151-descended ADJUDICATED convention (\u03bb193's pin): per witness str(Fraction(x))+','+str(Fraction(y))+','+str(Fraction(v)), 2 comma bytes per witness, witnesses ';'-joined, (k-1) separators",
+ "f1": {
+  "legs": {
+   "f1a_sha_pin": "PASS",
+   "f1b_24_cells_two_carriers_keymatch": "PASS",
+   "f1c_per_m6_rederived_byte_equal": "PASS",
+   "f1d_flags_mism_pairs_tierc": "PASS",
+   "f1e_wit_min_key_by_key": "PASS"
+  },
+  "pairs": [
+   5,
+   7,
+   8,
+   16,
+   31,
+   71,
+   78
+  ],
+  "per_m6_record": {
+   "k_move_max": 5,
+   "k_move_min": 2,
+   "max": 68,
+   "median": "61/1",
+   "min": 41,
+   "n": 24,
+   "n_over_112": 0
+  },
+  "per_m6_rederived": {
+   "k_move_max": 5,
+   "k_move_min": 2,
+   "max": 68,
+   "median": "61/1",
+   "min": 41,
+   "n": 24,
+   "n_over_112": 0
+  },
+  "tiers": [
+   "C"
+  ]
+ },
+ "label": "\u03bb212 / unit 228",
+ "lane": "lambda212-m6-substrate-promotion",
+ "per_cell_table": [
+  {
+   "k": 8,
+   "k_move": 4,
+   "mism": 0,
+   "pair": 5,
+   "step": 10,
+   "tier": "C",
+   "wit_min_B": 63
+  },
+  {
+   "k": 8,
+   "k_move": 4,
+   "mism": 0,
+   "pair": 5,
+   "step": 11,
+   "tier": "C",
+   "wit_min_B": 63
+  },
+  {
+   "k": 8,
+   "k_move": 4,
+   "mism": 0,
+   "pair": 5,
+   "step": 12,
+   "tier": "C",
+   "wit_min_B": 63
+  },
+  {
+   "k": 6,
+   "k_move": 2,
+   "mism": 0,
+   "pair": 7,
+   "step": 8,
+   "tier": "C",
+   "wit_min_B": 46
+  },
+  {
+   "k": 7,
+   "k_move": 3,
+   "mism": 0,
+   "pair": 7,
+   "step": 9,
+   "tier": "C",
+   "wit_min_B": 53
+  },
+  {
+   "k": 8,
+   "k_move": 4,
+   "mism": 0,
+   "pair": 7,
+   "step": 10,
+   "tier": "C",
+   "wit_min_B": 61
+  },
+  {
+   "k": 8,
+   "k_move": 4,
+   "mism": 0,
+   "pair": 7,
+   "step": 11,
+   "tier": "C",
+   "wit_min_B": 61
+  },
+  {
+   "k": 8,
+   "k_move": 4,
+   "mism": 0,
+   "pair": 7,
+   "step": 12,
+   "tier": "C",
+   "wit_min_B": 61
+  },
+  {
+   "k": 6,
+   "k_move": 2,
+   "mism": 0,
+   "pair": 8,
+   "step": 8,
+   "tier": "C",
+   "wit_min_B": 42
+  },
+  {
+   "k": 9,
+   "k_move": 5,
+   "mism": 0,
+   "pair": 8,
+   "step": 9,
+   "tier": "C",
+   "wit_min_B": 68
+  },
+  {
+   "k": 9,
+   "k_move": 5,
+   "mism": 0,
+   "pair": 8,
+   "step": 10,
+   "tier": "C",
+   "wit_min_B": 68
+  },
+  {
+   "k": 9,
+   "k_move": 5,
+   "mism": 0,
+   "pair": 8,
+   "step": 11,
+   "tier": "C",
+   "wit_min_B": 68
+  },
+  {
+   "k": 9,
+   "k_move": 5,
+   "mism": 0,
+   "pair": 8,
+   "step": 12,
+   "tier": "C",
+   "wit_min_B": 68
+  },
+  {
+   "k": 7,
+   "k_move": 3,
+   "mism": 0,
+   "pair": 16,
+   "step": 9,
+   "tier": "C",
+   "wit_min_B": 54
+  },
+  {
+   "k": 8,
+   "k_move": 4,
+   "mism": 0,
+   "pair": 16,
+   "step": 10,
+   "tier": "C",
+   "wit_min_B": 63
+  },
+  {
+   "k": 7,
+   "k_move": 3,
+   "mism": 0,
+   "pair": 31,
+   "step": 7,
+   "tier": "C",
+   "wit_min_B": 56
+  },
+  {
+   "k": 7,
+   "k_move": 3,
+   "mism": 0,
+   "pair": 31,
+   "step": 8,
+   "tier": "C",
+   "wit_min_B": 56
+  },
+  {
+   "k": 8,
+   "k_move": 4,
+   "mism": 0,
+   "pair": 31,
+   "step": 9,
+   "tier": "C",
+   "wit_min_B": 65
+  },
+  {
+   "k": 6,
+   "k_move": 2,
+   "mism": 0,
+   "pair": 71,
+   "step": 9,
+   "tier": "C",
+   "wit_min_B": 41
+  },
+  {
+   "k": 6,
+   "k_move": 2,
+   "mism": 0,
+   "pair": 71,
+   "step": 10,
+   "tier": "C",
+   "wit_min_B": 41
+  },
+  {
+   "k": 9,
+   "k_move": 5,
+   "mism": 0,
+   "pair": 71,
+   "step": 11,
+   "tier": "C",
+   "wit_min_B": 67
+  },
+  {
+   "k": 6,
+   "k_move": 2,
+   "mism": 0,
+   "pair": 78,
+   "step": 7,
+   "tier": "C",
+   "wit_min_B": 44
+  },
+  {
+   "k": 6,
+   "k_move": 2,
+   "mism": 0,
+   "pair": 78,
+   "step": 8,
+   "tier": "C",
+   "wit_min_B": 44
+  },
+  {
+   "k": 7,
+   "k_move": 3,
+   "mism": 0,
+   "pair": 78,
+   "step": 9,
+   "tier": "C",
+   "wit_min_B": 54
+  }
+ ],
+ "quarantine_supersession": {
+  "never_silent": true,
+  "route": "the \u03bb199 adjudication's own promotion clause \u2014 its own dated register surface",
+  "superseded": "the \u03bb199 adjudication's REPORT-ONLY quarantine of the 24-cell M=6 corpus datum",
+  "this_surface": "W16-D, \u03bb212/228, dated 2026-11-22 (this record's dated layer)"
+ },
+ "riders": [
+  "WIT-MIN per-cell convention (\u03bb193's pin) \u2014 stated on every byte figure",
+  "\u03bb142 byte conventions on every byte restatement (convention-sensitivity datum carried; CH-MIN UNADJUDICATED-FLAGGED rides CH-MIN-lineage constants only \u2014 none appear here)",
+  "per-cell counts only, never pooled (no cross-M aggregate computed anywhere)",
+  "the M=6 register premise's own quarantine history stated (promotion supersedes quarantine, dated)",
+  "f226537 never-structural-identity (cost-grade measurements under the pinned convention)",
+  "identity-grade != cost-grade (\u03bb190)",
+  "\u03bb187 no-general-statement scope rider (this substrate, this family, these conventions)"
+ ],
+ "substrate": {
+  "path": "audits/lambda199-sebl-corpus-price/results-l199.json",
+  "record": "the \u03bb199 (unit 215) ADJUDICATED registered run \u2014 read-only, never re-run",
+  "sha256": "42cbb516402c64cb901ddd6d4e8e1e843f271b213246a84686c625090133b9fd"
+ },
+ "surface": "W16-D M6-SUBSTRATE-PROMOTION (wave-16 register \u00a7D + AMENDMENT 1 \u00a7H N2)"
+}

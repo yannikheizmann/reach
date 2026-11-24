@@ -1,0 +1,30 @@
+SMOKE pencil: law PASS pocket-free
+building the P4 arms (verbatim)...
+SMOKE s92 formula = 1941257/16415 EXACT (hand match)
+SMOKE s92 razor: pocketed@118 free@119 eval clean
+SMOKE void net: both-void scope FIRED; pocketed at 2
+SMOKE parallel net: pocketed at 2, eval 20/20
+SMOKE k3 net: pocketed at 2, eval 39/39
+SMOKE CLEAN; firing the battery
+RAZOR bump-k1z2-s92          B*=['1941257', '16415']~118.26 pocketed@118=1 free@119=0 PASS
+RAZOR rnd-[2,2,12,1]-s18     B*=['499562', '1429']~349.59 pocketed@349=1 free@350=0 PASS
+RAZOR rnd-[2,2,3,1]-s0       B*=['44894', '49']~916.20 pocketed@916=1 free@917=0 PASS
+RAZOR rnd-[2,2,3,1]-s1       B*=['5816', '11']~528.73 pocketed@528=1 free@529=0 PASS
+RAZOR rnd-[2,2,3,1]-s15      B*=['326746', '2763']~118.26 pocketed@118=1 free@119=0 PASS
+RAZOR rnd-[2,2,4,1]-s42      B*=['53809', '219']~245.70 pocketed@245=1 free@246=0 PASS
+RAZOR rnd-[2,2,4,1]-s75      B*=['29330', '291']~100.79 pocketed@100=1 free@101=0 PASS
+RAZOR rnd-[2,2,4,1]-s78      B*=['39044', '361']~108.16 pocketed@108=1 free@109=0 PASS
+RAZOR rnd-[2,2,4,1]-s83      B*=['10316', '99']~104.20 pocketed@104=1 free@105=0 PASS
+RAZOR rnd-[2,2,8,1]-s4       B*=['188446', '1529']~123.25 pocketed@123=1 free@124=0 PASS
+RAZOR rnd-[2,2,8,1]-s6       B*=['750212', '1229']~610.42 pocketed@610=1 free@611=0 PASS
+RAZOR rnd-[2,2,8,1]-s15      B*=['20803', '160']~130.02 pocketed@130=1 free@131=0 PASS
+RAZOR rnd-[2,2,8,1]-s34      B*=['657724', '5205']~126.36 pocketed@126=1 free@127=0 PASS
+RAZOR rnd-[2,2,8,1]-s78      B*=['27664', '109']~253.80 pocketed@253=1 free@254=0 PASS
+L1 RAZORS: 14/14 PASS
+L2 parallel  pocketed@2=1 pocketed@1e6=1
+L2 void      pocketed@2=1 pocketed@1e6=1
+L3 k3 construction: pocketed@2=1 pocketed@1e6=1
+L3 DISSECT bump-k13-s4 class=[0, 1] comps=2 cross_shared_pieces=0 min_d2=392705282664
+L3 DISSECT rnd-[2, 3, 8, 1]-s24 class=[0, 0, 1, 1, 0, 1, 0, 0] comps=2 cross_shared_pieces=0 min_d2=118177266156
+ADJUDICATION: L1=True L2=True L3=True -> W
+wrote results json; total 13.3s

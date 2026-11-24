@@ -1,0 +1,165 @@
+FC-P2 registered run: full-library K=3 census (25 primary + 3 secondary)
+
+PRIMARY rand02
+  iter 1: consistent over 289 pts (rank 77), ladder fails 24 (14.5s)
+  iter 2: consistent over 313 pts (rank 97), ladder fails 103 (33.6s)
+  iter 3: consistent over 416 pts (rank 100), ladder fails 27 (60.4s)
+  iter 4: INCONSISTENT over 443 pts (rank 103) (90.6s)
+  certificate: 55 weights, 1565/1565 atoms annihilated, integral f = 1 (102.1s)
+PRIMARY rand03
+  iter 1: consistent over 289 pts (rank 76), ladder fails 34 (18.5s)
+  iter 2: consistent over 323 pts (rank 84), ladder fails 46 (41.8s)
+  iter 3: consistent over 369 pts (rank 92), ladder fails 52 (78.3s)
+  iter 4: consistent over 421 pts (rank 98), ladder fails 19 (115.2s)
+  iter 5: INCONSISTENT over 440 pts (rank 98) (151.2s)
+  certificate: 84 weights, 1565/1565 atoms annihilated, integral f = 1 (162.3s)
+PRIMARY rand05
+  iter 1: consistent over 289 pts (rank 97), ladder fails 17 (17.4s)
+  iter 2: consistent over 306 pts (rank 108), ladder fails 29 (38.7s)
+  iter 3: INCONSISTENT over 335 pts (rank 128) (63.7s)
+  certificate: 94 weights, 1163/1163 atoms annihilated, integral f = 1 (72.9s)
+PRIMARY rand06
+  iter 1: consistent over 289 pts (rank 83), ladder fails 13 (19.1s)
+  iter 2: consistent over 302 pts (rank 96), ladder fails 125 (41.4s)
+  iter 3: INCONSISTENT over 427 pts (rank 109) (75.3s)
+  certificate: 86 weights, 1565/1565 atoms annihilated, integral f = 1 (87.8s)
+PRIMARY rand15
+  iter 1: consistent over 289 pts (rank 82), ladder fails 39 (19.1s)
+  iter 2: consistent over 328 pts (rank 106), ladder fails 17 (43.7s)
+  iter 3: INCONSISTENT over 345 pts (rank 106) (69.9s)
+  certificate: 87 weights, 1163/1163 atoms annihilated, integral f = 1 (79.6s)
+PRIMARY rand22
+  iter 1: consistent over 289 pts (rank 89), ladder fails 21 (18.5s)
+  iter 2: consistent over 310 pts (rank 102), ladder fails 80 (41.7s)
+  iter 3: INCONSISTENT over 390 pts (rank 108) (77.7s)
+  certificate: 85 weights, 1565/1565 atoms annihilated, integral f = 1 (88.2s)
+PRIMARY rand23
+  iter 1: consistent over 289 pts (rank 109), ladder fails 15 (25.9s)
+  iter 2: consistent over 304 pts (rank 118), ladder fails 25 (56.7s)
+  iter 3: consistent over 329 pts (rank 122), ladder fails 102 (97.0s)
+  iter 4: INCONSISTENT over 431 pts (rank 133) (150.5s)
+  certificate: 76 weights, 1565/1565 atoms annihilated, integral f = 1 (164.7s)
+PRIMARY rand27
+  iter 1: consistent over 289 pts (rank 107), ladder fails 33 (26.4s)
+  iter 2: consistent over 322 pts (rank 118), ladder fails 7 (58.5s)
+  iter 3: consistent over 329 pts (rank 125), ladder fails 13 (92.3s)
+  iter 4: consistent over 342 pts (rank 130), ladder fails 19 (128.3s)
+  iter 5: consistent over 361 pts (rank 131), ladder fails 27 (168.6s)
+  iter 6: INCONSISTENT over 388 pts (rank 138) (213.0s)
+  certificate: 57 weights, 1565/1565 atoms annihilated, integral f = 1 (230.5s)
+PRIMARY rand30
+  iter 1: consistent over 289 pts (rank 87), ladder fails 25 (23.5s)
+  iter 2: consistent over 314 pts (rank 94), ladder fails 8 (50.9s)
+  iter 3: consistent over 322 pts (rank 97), ladder fails 39 (79.9s)
+  iter 4: consistent over 361 pts (rank 105), ladder fails 1 (112.0s)
+  iter 5: consistent over 362 pts (rank 106), ladder fails 23 (146.4s)
+  iter 6: INCONSISTENT over 385 pts (rank 124) (185.8s)
+  certificate: 60 weights, 1565/1565 atoms annihilated, integral f = 1 (201.3s)
+PRIMARY rand07
+  iter 1: consistent over 289 pts (rank 102), ladder fails 16 (22.8s)
+  iter 2: consistent over 305 pts (rank 112), ladder fails 88 (49.6s)
+  iter 3: consistent over 393 pts (rank 127), ladder fails 6 (87.2s)
+  iter 4: INCONSISTENT over 399 pts (rank 128) (125.4s)
+  certificate: 100 weights, 1565/1565 atoms annihilated, integral f = 1 (140.1s)
+PRIMARY rand08
+  iter 1: consistent over 289 pts (rank 85), ladder fails 7 (14.7s)
+  iter 2: consistent over 296 pts (rank 88), ladder fails 61 (30.1s)
+  iter 3: INCONSISTENT over 357 pts (rank 91) (52.0s)
+  certificate: 80 weights, 1163/1163 atoms annihilated, integral f = 1 (57.6s)
+PRIMARY rand09
+  iter 1: consistent over 289 pts (rank 103), ladder fails 23 (22.9s)
+  iter 2: consistent over 312 pts (rank 109), ladder fails 43 (48.2s)
+  iter 3: INCONSISTENT over 355 pts (rank 118) (79.9s)
+  certificate: 47 weights, 1565/1565 atoms annihilated, integral f = 1 (91.0s)
+PRIMARY rand10
+  iter 1: consistent over 289 pts (rank 112), ladder fails 52 (24.5s)
+  iter 2: consistent over 341 pts (rank 124), ladder fails 56 (56.8s)
+  iter 3: consistent over 397 pts (rank 131), ladder fails 17 (99.0s)
+  iter 4: INCONSISTENT over 414 pts (rank 131) (145.7s)
+  certificate: 119 weights, 1565/1565 atoms annihilated, integral f = 1 (159.5s)
+PRIMARY rand11
+  iter 1: consistent over 289 pts (rank 116), ladder fails 26 (37.9s)
+  iter 2: consistent over 315 pts (rank 118), ladder fails 59 (81.5s)
+  iter 3: INCONSISTENT over 374 pts (rank 122) (136.1s)
+  certificate: 103 weights, 1565/1565 atoms annihilated, integral f = 1 (148.5s)
+PRIMARY rand12
+  iter 1: consistent over 289 pts (rank 126), ladder fails 150 (33.2s)
+  iter 2: INCONSISTENT over 439 pts (rank 136) (85.5s)
+  certificate: 83 weights, 1565/1565 atoms annihilated, integral f = 1 (102.4s)
+PRIMARY rand14
+  iter 1: consistent over 289 pts (rank 101), ladder fails 14 (32.0s)
+  iter 2: consistent over 303 pts (rank 104), ladder fails 7 (66.8s)
+  iter 3: consistent over 310 pts (rank 105), ladder fails 6 (105.5s)
+  iter 4: INCONSISTENT over 316 pts (rank 107) (142.4s)
+  certificate: 99 weights, 1565/1565 atoms annihilated, integral f = 1 (151.4s)
+PRIMARY rand16
+  iter 1: consistent over 289 pts (rank 80), ladder fails 20 (21.7s)
+  iter 2: consistent over 309 pts (rank 96), ladder fails 58 (47.2s)
+  iter 3: INCONSISTENT over 367 pts (rank 97) (81.5s)
+  certificate: 69 weights, 1565/1565 atoms annihilated, integral f = 1 (91.5s)
+PRIMARY rand17
+  iter 1: consistent over 289 pts (rank 95), ladder fails 29 (32.4s)
+  iter 2: INCONSISTENT over 318 pts (rank 100) (68.9s)
+  certificate: 48 weights, 1565/1565 atoms annihilated, integral f = 1 (77.0s)
+PRIMARY rand18
+  iter 1: consistent over 289 pts (rank 102), ladder fails 13 (16.4s)
+  iter 2: consistent over 302 pts (rank 111), ladder fails 109 (35.2s)
+  iter 3: INCONSISTENT over 411 pts (rank 130) (65.4s)
+  certificate: 100 weights, 1163/1163 atoms annihilated, integral f = 1 (76.6s)
+PRIMARY rand19
+  iter 1: INCONSISTENT over 289 pts (rank 71) (16.3s)
+  certificate: 48 weights, 1565/1565 atoms annihilated, integral f = 1 (20.2s)
+PRIMARY rand20
+  iter 1: consistent over 289 pts (rank 108), ladder fails 136 (22.6s)
+  iter 2: INCONSISTENT over 425 pts (rank 136) (68.5s)
+  certificate: 79 weights, 1565/1565 atoms annihilated, integral f = 1 (84.6s)
+PRIMARY rand21
+  iter 1: consistent over 289 pts (rank 86), ladder fails 24 (20.2s)
+  iter 2: consistent over 313 pts (rank 89), ladder fails 29 (43.9s)
+  iter 3: INCONSISTENT over 342 pts (rank 93) (70.1s)
+  certificate: 84 weights, 1163/1163 atoms annihilated, integral f = 1 (76.3s)
+PRIMARY rand24
+  iter 1: INCONSISTENT over 289 pts (rank 106) (24.9s)
+  certificate: 72 weights, 1565/1565 atoms annihilated, integral f = 1 (31.5s)
+PRIMARY rand26
+  iter 1: consistent over 289 pts (rank 96), ladder fails 37 (21.5s)
+  iter 2: consistent over 326 pts (rank 111), ladder fails 38 (51.6s)
+  iter 3: INCONSISTENT over 364 pts (rank 116) (86.4s)
+  certificate: 53 weights, 1565/1565 atoms annihilated, integral f = 1 (97.8s)
+PRIMARY rand29
+  iter 1: consistent over 289 pts (rank 104), ladder fails 47 (30.6s)
+  iter 2: consistent over 336 pts (rank 136), ladder fails 46 (74.1s)
+  iter 3: INCONSISTENT over 382 pts (rank 139) (129.7s)
+  certificate: 70 weights, 1565/1565 atoms annihilated, integral f = 1 (148.6s)
+SECONDARY rand01
+  iter 1: consistent over 289 pts (rank 65), ladder fails 24 (14.6s)
+  iter 2: consistent over 313 pts (rank 68), ladder fails 9 (30.7s)
+  iter 3: consistent over 322 pts (rank 74), ladder fails 35 (48.6s)
+  iter 4: consistent over 357 pts (rank 81), ladder fails 64 (69.4s)
+  iter 5: consistent over 421 pts (rank 89), ladder fails 32 (95.4s)
+  iter 6: consistent over 453 pts (rank 96), ladder fails 35 (124.8s)
+  iter 7: consistent over 488 pts (rank 101), ladder fails 290 (164.3s)
+  iter 8: consistent over 778 pts (rank 113), ladder fails 45 (248.3s)
+  iter 9: consistent over 823 pts (rank 117), ladder fails 26 (340.3s)
+  iter 10: consistent over 849 pts (rank 119), ladder fails 118 (438.3s)
+  iter 11: consistent over 967 pts (rank 129), ladder fails 0 (560.3s)
+  cell-wise: False over 34 cells (17 bad) (561.7s)
+SECONDARY rand04
+  iter 1: consistent over 289 pts (rank 85), ladder fails 65 (18.7s)
+  iter 2: consistent over 354 pts (rank 99), ladder fails 180 (45.2s)
+  iter 3: consistent over 534 pts (rank 132), ladder fails 47 (99.7s)
+  iter 4: consistent over 581 pts (rank 133), ladder fails 17 (161.0s)
+  iter 5: consistent over 598 pts (rank 134), ladder fails 28 (233.5s)
+  iter 6: INCONSISTENT over 626 pts (rank 138) (301.1s)
+  certificate: 126 weights, 1565/1565 atoms annihilated, integral f = 1 (334.7s)
+SECONDARY rand25
+  iter 1: consistent over 289 pts (rank 90), ladder fails 13 (27.7s)
+  iter 2: consistent over 302 pts (rank 97), ladder fails 33 (56.9s)
+  iter 3: consistent over 335 pts (rank 111), ladder fails 62 (97.2s)
+  iter 4: consistent over 397 pts (rank 121), ladder fails 189 (145.4s)
+  iter 5: consistent over 586 pts (rank 131), ladder fails 67 (228.6s)
+  iter 6: consistent over 653 pts (rank 133), ladder fails 0 (324.4s)
+  cell-wise: False over 35 cells (27 bad) (327.7s)
+
+VERDICT: primary: 25 INCONSISTENT-with-verified-certificate, 0 LADDER-CLEAN-cellwise-proven, 0 unresolved (0 cert failures); secondary in JSON; total 3970s
+results -> /Users/yannikheizmann/github/research/experiments/exp-037-k3full-library-census/results-e037.json

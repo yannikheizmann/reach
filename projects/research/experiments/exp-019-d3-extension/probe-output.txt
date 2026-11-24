@@ -1,0 +1,12 @@
+[probe] Part A hand groups
+  done (0.1s)
+[probe] dim3d instances
+  done (0.2s)
+[probe] G1
+  done (0.4s)
+[probe] certified-box witness
+  done (0.4s)
+[probe] embedded tables (six nu-reps + six D-nets)
+  done (1.8s)
+
+ALL_PASS 393 checks, 0 fails (1.8s)

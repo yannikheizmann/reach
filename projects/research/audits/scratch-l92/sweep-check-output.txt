@@ -1,0 +1,61 @@
+[PASS] results file present: /Users/yannikheizmann/github/research/audits/scratch-l92/integrity-sweep-results.json
+[PASS] keys-fg-p1b.json has 10,000 rows
+[PASS] stored skip set == 140 (got 140)
+[PASS] S1 par_match == 10000 (got 10000) — stream + stored par keys byte-identical
+[PASS] S1 func_match == 9860 (got 9860) — rebuilt func keys byte-match stored on EVERY survivor
+[PASS] n_skips == 140 (got 140)
+[PASS] len(corrupt) 247 == n_corrupt 247
+[PASS] n_clean arithmetic: 9613 == 10000 - 140 - 247
+[PASS] corrupt ns unique
+[PASS] corrupt ns in 1..10000
+[PASS] no corrupt n inside the stored skip set
+[PASS] corrupt entry shapes well-formed (bad: [])
+[PASS] H_func_withcorrupt 11.52910086205841 reproduces census 11.52910086205841
+[PASS] H_par_withcorrupt 13.287712379549449 reproduces census 13.287712379549449
+[PASS] distinct_func_withcorrupt 7930 == 7930
+[PASS] distinct_par_withcorrupt 10000 == 10000
+[PASS] ratio_func_par_withcorrupt 0.8676512956287613 reproduces census 0.8676512956287613
+[PASS] distinct_par_clean 9613 == n_clean 9613 (all par tuples distinct)
+[PASS] distinct_func_clean 7684 in (0, 7930]
+[PASS] ratio_func_par_clean arithmetic 0.865259039025795
+[ctx ] n_corrupt = 247 (prereg estimate 250-350; estimate is NOT a bar)
+[PASS] spot n=9537: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=9537: reported-corrupt FAILS again on re-derivation (22 fails)
+[PASS] spot n=9537: n_fails reproduces exactly (22 == 22)
+[PASS] spot n=5729: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=5729: reported-corrupt FAILS again on re-derivation (12 fails)
+[PASS] spot n=5729: n_fails reproduces exactly (12 == 12)
+[PASS] spot n=2147: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=2147: reported-corrupt FAILS again on re-derivation (5 fails)
+[PASS] spot n=2147: n_fails reproduces exactly (5 == 5)
+[PASS] spot n=3092: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=3092: reported-corrupt FAILS again on re-derivation (257 fails)
+[PASS] spot n=3092: n_fails reproduces exactly (257 == 257)
+[PASS] spot n=3891: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=3891: reported-corrupt FAILS again on re-derivation (157 fails)
+[PASS] spot n=3891: n_fails reproduces exactly (157 == 157)
+[PASS] spot n=8378: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=8378: reported-corrupt FAILS again on re-derivation (33 fails)
+[PASS] spot n=8378: n_fails reproduces exactly (33 == 33)
+[PASS] spot n=6476: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=6476: reported-corrupt FAILS again on re-derivation (120 fails)
+[PASS] spot n=6476: n_fails reproduces exactly (120 == 120)
+[PASS] spot n=874: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=874: reported-corrupt FAILS again on re-derivation (58 fails)
+[PASS] spot n=874: n_fails reproduces exactly (58 == 58)
+[PASS] spot n=5750: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=5750: sampled-clean survivor PASSES on re-derivation
+[PASS] spot n=1258: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=1258: sampled-clean survivor PASSES on re-derivation
+[PASS] spot n=69: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=69: sampled-clean survivor PASSES on re-derivation
+[PASS] spot n=3081: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=3081: sampled-clean survivor PASSES on re-derivation
+[PASS] spot n=2734: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=2734: sampled-clean survivor PASSES on re-derivation
+[PASS] spot n=6165: par_key re-derived from the stream byte-matches the stored row
+[PASS] spot n=6165: sampled-clean survivor PASSES on re-derivation
+============================================================
+SWEEP-CHECK: ALL PASS — sweep results independently re-verified
+  corrupt = 247 / 9860 survivors; clean = 9613
+  H_func_clean = 11.448044216985602 | H_par_clean = 13.230771018439848 | ratio_clean = 0.865259039025795

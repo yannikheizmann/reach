@@ -1,0 +1,4 @@
+checks passed: 291  failed: 0
+dim3d calls: median 36, max 115; build time total 3.1s (0.17s/net)
+PROBE: ALL_PASS
+wall: 3.9s

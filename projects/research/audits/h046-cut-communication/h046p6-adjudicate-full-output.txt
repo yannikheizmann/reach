@@ -1,0 +1,72 @@
+=== bump-k1z2-s92 (trained)  sizes=[2, 2, 3, 1]  box=100  n_cells=12 ===
+  a_0 = [Fraction(11, 256), Fraction(-333, 256)] . (x,y) + -45/256
+  a_1 = [Fraction(-1, 64), Fraction(249, 256)] . (x,y) + -29/64
+  wall-parallel? det(W1) = 1407/65536 non-parallel
+  g_0 = [Fraction(-35, 128), Fraction(-309, 256)] . relu(a) + 1/2
+  g_1 = [Fraction(33, 64), Fraction(257, 256)] . relu(a) + -27/256
+  g_2 = [Fraction(-79, 128), Fraction(97, 128)] . relu(a) + -19/32
+  POCKETED class s2=[0, 1, 0] cells=[1, 5, 8] comps={8: [1, 8], 5: [5]}
+    cell 1: s1=(0, 1) poly=[('-100', '-8092/241'), ('-100', '-54988/76'), ('2923349/4', '810352/43'), ('3770883/4', '118416/45')]
+    cell 5: s1=(1, 0) poly=[('-100', '-100'), ('100', '-100'), ('100', '6847/3885'), ('-100', '-56459/11')]
+    cell 8: s1=(1, 1) poly=[('100', '39454/178'), ('100', '50951/168'), ('3770883/4', '118416/45'), ('2923349/4', '810352/43')]
+    internal adj 1-8 s1flip=[0] s2flip=[]
+    boundary adj 1-2 s1flip=[] s2flip=[2]
+    boundary adj 1-4 s1flip=[] s2flip=[0]
+    boundary adj 5-7 s1flip=[] s2flip=[0]
+    boundary adj 8-9 s1flip=[] s2flip=[2]
+    boundary adj 8-11 s1flip=[] s2flip=[0]
+  eval agreement: 45/45
+
+=== rnd-[2,2,12,1]-s18  sizes=[2, 2, 12, 1]  box=100  n_cells=39 ===
+  a_0 = [Fraction(47, 128), Fraction(-45, 128)] . (x,y) + -15/64
+  a_1 = [Fraction(-61, 128), Fraction(7, 32)] . (x,y) + -31/32
+  wall-parallel? det(W1) = -1429/16384 non-parallel
+  g_0 = [Fraction(-7, 32), Fraction(57, 128)] . relu(a) + -21/32
+  g_1 = [Fraction(-3, 64), Fraction(15, 32)] . relu(a) + -1/2
+  g_2 = [Fraction(5, 64), Fraction(11, 32)] . relu(a) + -25/64
+  g_3 = [Fraction(3, 16), Fraction(3, 64)] . relu(a) + 41/64
+  g_4 = [Fraction(1, 16), Fraction(-1, 64)] . relu(a) + 27/64
+  g_5 = [Fraction(-5, 128), Fraction(61, 128)] . relu(a) + -35/64
+  g_6 = [Fraction(-29, 64), Fraction(-15, 64)] . relu(a) + 7/8
+  g_7 = [Fraction(-33, 128), Fraction(-7, 16)] . relu(a) + 9/64
+  g_8 = [Fraction(5, 16), Fraction(29, 128)] . relu(a) + 3/64
+  g_9 = [Fraction(-3, 128), Fraction(-3, 64)] . relu(a) + -15/64
+  g_10 = [Fraction(1, 64), Fraction(21, 64)] . relu(a) + -63/64
+  g_11 = [Fraction(1, 64), Fraction(33, 128)] . relu(a) + -3/8
+  POCKETED class s2=[0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1] cells=[15, 21] comps={21: [21], 15: [15]}
+    cell 15: s1=(1, 0) poly=[('-1398/47', '-100'), ('3594/47', '-100'), ('100', '-3394/45'), ('100', '1598/45')]
+    cell 21: s1=(1, 1) poly=[('-32499/61', '-100'), ('-93696/19', '-100'), ('-1198372/', '-5467222/'), ('-1030292/', '-1709098/'), ('-5894076/', '-11057886')]
+    boundary adj 14-15 s1flip=[] s2flip=[11]
+    boundary adj 15-16 s1flip=[] s2flip=[10]
+    boundary adj 20-21 s1flip=[] s2flip=[11]
+    boundary adj 21-22 s1flip=[] s2flip=[10]
+    boundary adj 21-24 s1flip=[] s2flip=[5]
+    boundary adj 21-28 s1flip=[] s2flip=[1]
+  POCKETED class s2=[0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1] cells=[16, 22] comps={16: [16], 22: [22]}
+    cell 16: s1=(1, 0) poly=[('3594/47', '-100'), ('100', '-100'), ('100', '-3394/45')]
+    cell 22: s1=(1, 1) poly=[('-104837/1', '-100'), ('-32499/61', '-100'), ('-5894076/', '-11057886')]
+    boundary adj 15-16 s1flip=[] s2flip=[10]
+    boundary adj 21-22 s1flip=[] s2flip=[10]
+    boundary adj 22-25 s1flip=[] s2flip=[5]
+  eval agreement: 143/143
+
+=== fresh rnd-[2,2,8,1]-s4  sizes=[2, 2, 8, 1]  box=100  n_cells=12 ===
+  a_0 = [Fraction(-7, 16), Fraction(9, 128)] . (x,y) + 27/64
+  a_1 = [Fraction(25, 64), Fraction(-13, 128)] . (x,y) + 11/16
+  wall-parallel? det(W1) = 139/8192 non-parallel
+  g_0 = [Fraction(-5, 128), Fraction(5, 32)] . relu(a) + -19/32
+  g_1 = [Fraction(45, 128), Fraction(15, 64)] . relu(a) + 15/64
+  g_2 = [Fraction(15, 64), Fraction(-27, 128)] . relu(a) + 3/64
+  g_3 = [Fraction(1, 16), Fraction(1, 32)] . relu(a) + 1/64
+  g_4 = [Fraction(-11, 128), Fraction(-7, 32)] . relu(a) + 9/16
+  g_5 = [Fraction(37, 128), Fraction(39, 128)] . relu(a) + 7/16
+  g_6 = [Fraction(1, 64), Fraction(27, 64)] . relu(a) + 1/8
+  g_7 = [Fraction(11, 32), Fraction(43, 128)] . relu(a) + 19/32
+  POCKETED class s2=[0, 1, 1, 1, 0, 1, 1, 1] cells=[5, 9] comps={9: [9], 5: [5]}
+    cell 5: s1=(1, 0) poly=[('-100', '-100'), ('-1323/44', '-100'), ('639/308', '100'), ('-100', '100')]
+    cell 9: s1=(1, 1) poly=[('-1453/56', '-100'), ('-10348/50', '-100'), ('-636823/5', '-3108222/')]
+    boundary adj 5-6 s1flip=[] s2flip=[4]
+    boundary adj 7-9 s1flip=[] s2flip=[2]
+    boundary adj 9-10 s1flip=[] s2flip=[4]
+  eval agreement: 44/44
+

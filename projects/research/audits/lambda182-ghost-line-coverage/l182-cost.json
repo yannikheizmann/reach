@@ -1,0 +1,129 @@
+{
+ "events": [
+  {
+   "tag": "pwl3-a0-s0",
+   "frame_sec": 11.878,
+   "site_stage_sec": 0.0505
+  },
+  {
+   "tag": "pwl3-a0-s1",
+   "frame_sec": 0.503,
+   "site_stage_sec": 0.005
+  },
+  {
+   "tag": "pwl3-a0-s2",
+   "frame_sec": 0.6,
+   "site_stage_sec": 0.0052
+  },
+  {
+   "tag": "pwl3-a1-s0",
+   "frame_sec": 1.001,
+   "site_stage_sec": 0.0002
+  },
+  {
+   "tag": "pwl3-a1-s1",
+   "frame_sec": 1.437,
+   "site_stage_sec": 0.0115
+  },
+  {
+   "tag": "pwl3-a1-s2",
+   "frame_sec": 0.974,
+   "site_stage_sec": 0.0002
+  },
+  {
+   "tag": "xor4-a0-s0",
+   "frame_sec": 0.629,
+   "site_stage_sec": 0.0051
+  },
+  {
+   "tag": "xor4-a0-s1",
+   "frame_sec": 2.481,
+   "site_stage_sec": 0.0236
+  },
+  {
+   "tag": "xor4-a0-s2",
+   "frame_sec": 1.376,
+   "site_stage_sec": 0.016
+  },
+  {
+   "tag": "xor4-a1-s0",
+   "frame_sec": 14.344,
+   "site_stage_sec": 0.0598
+  },
+  {
+   "tag": "xor4-a1-s1",
+   "frame_sec": 1.432,
+   "site_stage_sec": 0.0104
+  },
+  {
+   "tag": "xor4-a1-s2",
+   "frame_sec": 0.935,
+   "site_stage_sec": 0.0089
+  },
+  {
+   "tag": "fold-a0-s0",
+   "frame_sec": 0.52,
+   "site_stage_sec": 0.001
+  },
+  {
+   "tag": "fold-a0-s1",
+   "frame_sec": 0.465,
+   "site_stage_sec": 0.0024
+  },
+  {
+   "tag": "fold-a0-s2",
+   "frame_sec": 1.346,
+   "site_stage_sec": 0.0165
+  },
+  {
+   "tag": "fold-a1-s0",
+   "frame_sec": 1.437,
+   "site_stage_sec": 0.0114
+  },
+  {
+   "tag": "fold-a1-s1",
+   "frame_sec": 0.963,
+   "site_stage_sec": 0.0001
+  },
+  {
+   "tag": "fold-a1-s2",
+   "frame_sec": 6.444,
+   "site_stage_sec": 0.0414
+  },
+  {
+   "tag": "bump-a0-s0",
+   "frame_sec": 0.736,
+   "site_stage_sec": 0.0001
+  },
+  {
+   "tag": "bump-a0-s1",
+   "frame_sec": 1.314,
+   "site_stage_sec": 0.0161
+  },
+  {
+   "tag": "bump-a0-s2",
+   "frame_sec": 11.979,
+   "site_stage_sec": 0.055
+  },
+  {
+   "tag": "bump-a1-s0",
+   "frame_sec": 88.83,
+   "site_stage_sec": 0.1177
+  },
+  {
+   "tag": "bump-a1-s1",
+   "frame_sec": 35.831,
+   "site_stage_sec": 0.0862
+  },
+  {
+   "tag": "bump-a1-s2",
+   "frame_sec": 1.485,
+   "site_stage_sec": 0.0113
+  }
+ ],
+ "n_nets_processed": 24,
+ "wall_sec_total": 189.533,
+ "frame_sec_total": 188.94,
+ "site_stage_sec_total": 0.556,
+ "note": "single process per stage, nice 19; wall clocks; the quarantined conversion is inside frame_sec; NO persistent cost ledger exists in this pipeline (structural isolation, skeleton \u00a72.2)"
+}

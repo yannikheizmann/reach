@@ -1,0 +1,23 @@
+[0.1s] machinery loaded
+loaded keys-fg-p1b.json: 10000 rows
+  ... 1000/10000 (153s, skips: {})
+  ... 2000/10000 (291s, skips: {})
+  ... 3000/10000 (426s, skips: {})
+  ... 4000/10000 (584s, skips: {})
+  ... 5000/10000 (733s, skips: {})
+  ... 6000/10000 (875s, skips: {})
+  ... 7000/10000 (1000s, skips: {})
+  ... 8000/10000 (1156s, skips: {})
+  ... 9000/10000 (1312s, skips: {})
+  ... 10000/10000 (1448s, skips: {})
+JOIN OK: 10000/10000 func_key equality vs the post-repair column (amendment 2026-11-21)
+refinement integrity same-func=>same-arr: PASS
+
+================================================================
+H(func)=11.5189  H(arr)=10.7710  gap=0.7478 bits (6.49% of H(func))
+REGIME: ARRANGEMENT-DOMINANT
+support: 6399 distinct arrangements, 8008 distinct functions
+falsifier A (support < 50): False
+split arr classes: 535 (largest carries 24 funcs)
+PB1 cross-check (file): 242 func classes split by struct
+wrote /Users/yannikheizmann/github/research/experiments/exp-043-h007-decoration-gap/results/exp043-results.json  (1448s)

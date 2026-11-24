@@ -1,0 +1,96 @@
+M007 probe 41: Theorem C_k — the k ≥ 2
+interplay (pre-registered predictions in the
+docstring)
+   P41-0 K1: s(0) = 0 (want 0): PASS
+   P41-0 K2: s(0) = 0 (want 0): PASS
+   P41-0 K3: s(0) = 0 (want 0): PASS
+   P41-0 K4: s(0) = 0 (want 0): PASS
+   P41-0 K5: s(0) = 0 (want 0): PASS
+   P41-0 J1: s(0) = 0 (want 0): PASS
+   P41-0 D18: s(0) = 0 (want 0): PASS
+   P41-0 D20: s(0) = 0 (want 0): PASS
+   P41-0 D21: s(0) = 0 (want 0): PASS
+   P41-0 D22: s(0) = 0 (want 0): PASS
+   P41-0 D23: s(0) = 0 (want 0): PASS
+   P41-A K1 t=-1/2: LP 1/8 == closed 1/8: PASS
+   P41-A K1 t=-1/4: LP 1/48 == closed 1/48: PASS
+   P41-B K1 t=1/4: LP 5/8 == closed 5/8: PASS
+   P41-B K1 t=1/2: LP 3/2 == closed 3/2: PASS
+   P41-C K1: w* = -5/12, f = 1/48, g = 1/48 (want -5/12, 1/48): PASS
+   P41-D K1 t=-1/2: class 3+ sign holds (1/8): PASS
+   P41-D K1 t=-1/4: class 3+ sign holds (1/48): PASS
+   P41-E K1: class 3+ arithmetic (ab'-kβ = 0, αkβ = 2): PASS
+   P41-F K1: s⁻/t³ = -4/3 (want -4/3): PASS
+   P41-A K2 t=-1/2: LP 5/14 == closed 5/14: PASS
+   P41-A K2 t=-1/4: LP 1/11 == closed 1/11: PASS
+   P41-B K2 t=1/4: LP 3/8 == closed 3/8: PASS
+   P41-B K2 t=1/2: LP 1 == closed 1: PASS
+   P41-C K2: w* = -3/11, f = 1/11, g = 1/11 (want -3/11, 1/11): PASS
+   P41-D K2 t=-1/2: class 2+ sign holds (5/14): PASS
+   P41-D K2 t=-1/4: class 2+ sign holds (1/11): PASS
+   P41-E K2: class 2+ arithmetic (ab'-kβ = 3/2, αkβ = 2): PASS
+   P41-A K3 t=-1/2: LP -1/22 == closed -1/22: PASS
+   P41-A K3 t=-1/4: LP -1/40 == closed -1/40: PASS
+   P41-B K3 t=1/4: LP 13/8 == closed 13/8: PASS
+   P41-B K3 t=1/2: LP 2 == closed 2: PASS
+   P41-C K3: w* = -1/5, f = -1/40, g = -1/40 (want -1/5, -1/40): PASS
+   P41-D K3 t=-1/2: class 2- sign holds (-1/22): PASS
+   P41-D K3 t=-1/4: class 2- sign holds (-1/40): PASS
+   P41-E K3: class 2- arithmetic (ab'-kβ = -1, αkβ = 1): PASS
+   P41-A K4 t=-1/2: LP 0 == closed 0: PASS
+   P41-A K4 t=-1/4: LP 0 == closed 0: PASS
+   P41-B K4 t=1/4: LP 5/8 == closed 5/8: PASS
+   P41-B K4 t=1/2: LP 3/2 == closed 3/2: PASS
+   P41-C K4: w* = -1/2, f = 0, g = 0 (want -1/2, 0): PASS
+   P41-D K4 t=-1/2: class match sign holds (0): PASS
+   P41-D K4 t=-1/4: class match sign holds (0): PASS
+   P41-E K4: class match arithmetic (ab'-kβ = 0, αkβ = 0): PASS
+   P41-A K5 t=-1/2: LP 3/16 == closed 3/16: PASS
+   P41-A K5 t=-1/4: LP 1/32 == closed 1/32: PASS
+   P41-B K5 t=1/4: LP 11/16 == closed 11/16: PASS
+   P41-B K5 t=1/2: LP 7/4 == closed 7/4: PASS
+   P41-C K5: w* = -5/8, f = 1/32, g = 1/32 (want -5/8, 1/32): PASS
+   P41-D K5 t=-1/2: class 3+ sign holds (3/16): PASS
+   P41-D K5 t=-1/4: class 3+ sign holds (1/32): PASS
+   P41-E K5: class 3+ arithmetic (ab'-kβ = 0, αkβ = 3): PASS
+   P41-F K5: s⁻/t³ = -2 (want -2): PASS
+   P41-A J1 t=-1/2: LP 1/2 == closed 1/2: PASS
+   P41-A J1 t=-1/4: LP 1/8 == closed 1/8: PASS
+   P41-B J1 t=1/4: LP 1/8 == closed 1/8: PASS
+   P41-B J1 t=1/2: LP 1/2 == closed 1/2: PASS
+   P41-C J1: w* = -3/10, f = 1/8, g = 1/8 (want -3/10, 1/8): PASS
+   P41-D J1 t=-1/2: class pq sign holds (1/2): PASS
+   P41-D J1 t=-1/4: class pq sign holds (1/8): PASS
+   P41-E J1: class pq arithmetic (ab'-kβ = 2, αkβ = 2): PASS
+   P41-G D18 t=-1/2: LP 1/16 == frozen 1/16 == C_k closed: PASS
+   P41-G D18 t=-1/4: LP 1/96 == frozen 1/96 == C_k closed: PASS
+   P41-G D18 t=1/4: LP 9/16 == frozen 9/16 == C_k closed: PASS
+   P41-G D18 t=1/2: LP 5/4 == frozen 5/4 == C_k closed: PASS
+   P41-G D20 t=-1/2: LP 1/7 == frozen 1/7 == C_k closed: PASS
+   P41-G D20 t=-1/4: LP 3/88 == frozen 3/88 == C_k closed: PASS
+   P41-G D20 t=1/4: LP 5/16 == frozen 5/16 == C_k closed: PASS
+   P41-G D20 t=1/2: LP 3/4 == frozen 3/4 == C_k closed: PASS
+   P41-G D21 t=-1/2: LP -1/20 == frozen -1/20 == C_k closed: PASS
+   P41-G D21 t=-1/4: LP -3/112 == frozen -3/112 == C_k closed: PASS
+   P41-G D21 t=1/4: LP 17/16 == frozen 17/16 == C_k closed: PASS
+   P41-G D21 t=1/2: LP 3/2 == frozen 3/2 == C_k closed: PASS
+   P41-G D22 t=-1/2: LP -1/16 == frozen -1/16 == C_k closed: PASS
+   P41-G D22 t=-1/4: LP -1/96 == frozen -1/96 == C_k closed: PASS
+   P41-G D22 t=1/4: LP 7/16 == frozen 7/16 == C_k closed: PASS
+   P41-G D22 t=1/2: LP 1/2 == frozen 1/2 == C_k closed: PASS
+   P41-G D23 t=-1/2: LP 0 == frozen 0 == C_k closed: PASS
+   P41-G D23 t=-1/4: LP 0 == frozen 0 == C_k closed: PASS
+   P41-G D23 t=1/4: LP 9/16 == frozen 9/16 == C_k closed: PASS
+   P41-G D23 t=1/2: LP 5/4 == frozen 5/4 == C_k closed: PASS
+   P41-H K4: retreat (t, ta) = (-1/4, -1/2): f = 0, g = 0 (want 0, 0): PASS
+   P41-I K1: S⁺ = 2 = −2b' > 0 (k-blind): PASS
+   P41-I K1: S⁻ = 0 = 0 ∧ b' = -1 ≤ 0 (k-blind): PASS
+   P41-I K2: S⁺ = 1 = −2b' > 0 (k-blind): PASS
+   P41-I K2: S⁻ = 0 = 0 ∧ b' = -1/2 ≤ 0 (k-blind): PASS
+   P41-I K3: S⁺ = 6 = −2b' > 0 (k-blind): PASS
+   P41-I K3: S⁻ = 0 = 0 ∧ b' = -3 ≤ 0 (k-blind): PASS
+   P41-I K4: S⁺ = 2 = −2b' > 0 (k-blind): PASS
+   P41-I K4: S⁻ = 0 = 0 ∧ b' = -1 ≤ 0 (k-blind): PASS
+   P41-I K5: S⁺ = 2 = −2b' > 0 (k-blind): PASS
+   P41-I K5: S⁻ = 0 = 0 ∧ b' = -1 ≤ 0 (k-blind): PASS
+ALL PASS

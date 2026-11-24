@@ -1,0 +1,8 @@
+C1 class-field == cell_of: 408/408 (bad: 0)
+C2 registered-sig constancy: 18/18 keys constant (violations: 0)
+C3 full-sig (+fresh addendum) constancy: 18/18 keys constant (violations: 0)
+C4 registered w-mirror: 136/136 (bad: 0)
+C5 silent glued stable + global P_R^2 drop at nu=1: CONFIRMED
+
+calibration elapsed: 13.5s
+CALIBRATION: ALL_PASS

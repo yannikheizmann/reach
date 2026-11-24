@@ -1,0 +1,29 @@
+rebuilding the P4 arms (verbatim)...
+RAZOR prediction: B* = 1941257/16415 ~ 118.26 (pocketed at 118, pocket-free at 119)
+RAZOR B=100    pocketed_cls=1 class010_pockets=2 eval=45/45
+RAZOR B=117    pocketed_cls=1 class010_pockets=2 eval=45/45
+RAZOR B=118    pocketed_cls=1 class010_pockets=2 eval=45/45
+RAZOR B=119    pocketed_cls=0 class010_pockets=1 eval=45/45
+RAZOR B=120    pocketed_cls=0 class010_pockets=1 eval=45/45
+RAZOR B=150    pocketed_cls=0 class010_pockets=1 eval=45/45
+  STILL POCKETED at B=200: rnd-[2, 2, 12, 1]-s18
+  STILL POCKETED at B=200: rnd-[2,2,3,1]-s0
+  STILL POCKETED at B=200: rnd-[2,2,3,1]-s1
+  STILL POCKETED at B=200: rnd-[2,2,4,1]-s42
+  STILL POCKETED at B=200: rnd-[2,2,8,1]-s6
+  STILL POCKETED at B=200: rnd-[2,2,8,1]-s78
+ESCALATION B=200     : 6/14 survivors still pocketed
+ESCALATION B=10000   : 0/14 survivors still pocketed
+ESCALATION B=1000000 : 0/14 survivors still pocketed
+  k1>=3 STILL POCKETED at B=10^6: bump-k13-s4
+  k1>=3 STILL POCKETED at B=10^6: bump-k13-s45
+  k1>=3 STILL POCKETED at B=10^6: fold-k14-s11
+  k1>=3 STILL POCKETED at B=10^6: fold-k14-s32
+  k1>=3 STILL POCKETED at B=10^6: rnd-[2, 3, 8, 1]-s24
+  k1>=3 STILL POCKETED at B=10^6: rnd-[2, 3, 8, 1]-s78
+  k1>=3 STILL POCKETED at B=10^6: rnd-[2, 4, 8, 1]-s14
+  k1>=3 STILL POCKETED at B=10^6: rnd-[2, 4, 8, 1]-s19
+  k1>=3 STILL POCKETED at B=10^6: rnd-[2, 4, 8, 1]-s51
+  k1>=3 STILL POCKETED at B=10^6: rnd-[2, 4, 8, 1]-s92
+EXPLORATORY k1>=3 at B=10^6: 10/10 still pocketed (no bar)
+wrote verify json; total 17.8s

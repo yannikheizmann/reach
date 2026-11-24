@@ -1,0 +1,88 @@
+WP-P4 executor — start Sun Nov 22 14:13:40 CET 2026
+python 3.12.0, numpy 2.5.5
+declared constants: sigma=0.25 beta=0.0001 steps=500 lr=0.05 H=4
+CORPUS REBUILD (frozen census.py, imported)
+  loader controls done: 173 checks, 0 fails
+SMOKE BATTERY (x2, determinism compared)
+  battery done: 2272 checks, 0 fails
+REGISTERED RUN (production, x2 for P7)
+  pass 1 done: 2698 checks, 0 fails;  wall 14.7s
+  P7 pass 2 ...
+
+PER-NET TABLE — 22 nonconstant trained, bytes*(eps<=1/16) (rz = row zero, vl0 = zero-latent control)
+net             rz  vl0  vs-l1  vs-l2  vs-m1  vs-m2 fld-l2
+bump-a0-s1       7   10     11     13     17     19      7
+bump-a1-s0       7   12     12     15     17     20      8
+bump-a1-s1       7   12     12     14     18     20      7
+bump-a2-s1      11   14     14     17     20     23      7
+fold-a0-s0       7   11     11     15     17     20      8
+fold-a0-s1       7   11     11     14     17     19      8
+fold-a0-s2       7   11     12     14     17     19      7
+fold-a1-s0       8   12     12     15     18     21      8
+fold-a1-s2       7   12     12     15     18     21      8
+fold-a2-s0      10   14     15     18     21     24      8
+fold-a2-s2      10   14     15     18     21     24      8
+pwl3-a0-s0       7   11     11     14     17     20      7
+pwl3-a0-s1       7   11     12     14     17     20      8
+pwl3-a0-s2       7   11     11     14     18     20      8
+pwl3-a2-s0      11   14     15     17     20     24      7
+pwl3-a2-s2      10   14     15     17     21     23      8
+xor4-a0-s0       6   11     11     14     17     19      7
+xor4-a0-s1       7   11     11     14     18     19      8
+xor4-a0-s2       6   11     11     14     17     19      8
+xor4-a1-s0       8   12     12     15     18     20      7
+xor4-a1-s2       7   11     12     15     17     19      8
+xor4-a2-s1      10   14     15     18     21     23      8
+
+net             rz  vc-l1  vc-l2  vc-m1  vc-m2 fld-l2
+bump-a0-s1       7     26     30     50     53     30
+bump-a1-s0       7     27     34     65     55     32
+bump-a1-s1       7     27     37     66     62     32
+bump-a2-s1      11     31     39     65     61     32
+fold-a0-s0       7     25     34     49     55     28
+fold-a0-s1       7     25     34     48     54     28
+fold-a0-s2       7     25     33     52     49     28
+fold-a1-s0       8     30     35     61     67     35
+fold-a1-s2       7     30     41     67     67     35
+fold-a2-s0      10     33     45     69     70     36
+fold-a2-s2      10     31     44     72     70     36
+pwl3-a0-s0       7     25     33     55     52     28
+pwl3-a0-s1       7     25     34     56     55     28
+pwl3-a0-s2       7     25     32     51     54     28
+pwl3-a2-s0      11     36     44     66     71     39
+pwl3-a2-s2      10     34     47     65     71     39
+xor4-a0-s0       6     22     28     49     56     25
+xor4-a0-s1       7     24     32     52     57     26
+xor4-a0-s2       6     22     29     46     58     26
+xor4-a1-s0       8     27     35     53     52     29
+xor4-a1-s2       7     27     29     47     49     29
+xor4-a2-s1      10     40     55     74     78     45
+
+FROZEN BARS (gate eps<=1/16; 'under' = 4*pred <= 3*rz; threshold hits25 >= 11/22)
+col      hits25 wins struct  medratio  minratio   K*min               BAR1              BAR2               BAR_S
+vc-lin1       0    0     22     3.571     2.818   222.4  DOES NOT REGISTER DOES NOT REGISTER STRUCTURALLY KILLED
+vc-lin2       0    0     22     4.683     3.545    20.9  DOES NOT REGISTER DOES NOT REGISTER STRUCTURALLY KILLED
+vc-mlp1       0    0     22     7.343     5.909    23.6  DOES NOT REGISTER DOES NOT REGISTER STRUCTURALLY KILLED
+vc-mlp2       0    0     22     7.714     5.545    23.3  DOES NOT REGISTER DOES NOT REGISTER STRUCTURALLY KILLED
+vs-lin1       0    0      0     1.571     1.273     inf  DOES NOT REGISTER DOES NOT REGISTER      not structural
+vs-lin2       0    0     15     2.000     1.545     inf  DOES NOT REGISTER DOES NOT REGISTER STRUCTURALLY KILLED
+vs-mlp1       0    0     20     2.429     1.818 233683.5  DOES NOT REGISTER DOES NOT REGISTER STRUCTURALLY KILLED
+vs-mlp2       0    0     22     2.714     2.091     inf  DOES NOT REGISTER DOES NOT REGISTER STRUCTURALLY KILLED
+vl-0          0    0      0     1.571     1.273    61.8  DOES NOT REGISTER DOES NOT REGISTER      not structural
+
+COLLISION LEDGER (residual distinct vs row zero at b=8):
+  vc-lin1: +3/-4, vc-lin2: +12/-1, vc-mlp1: +19/-0, vc-mlp2: +16/-0, vs-lin1: +0/-4, vs-lin2: +0/-4, vs-mlp1: +2/-4, vs-mlp2: +2/-4
+
+SELF-PREDICTION CHECK (skeleton par.9):
+  BAR-1 all-zero predicted: True; BAR-2 all-zero predicted: True
+  BAR-S vc columns: ['STRUCTURALLY KILLED', 'STRUCTURALLY KILLED', 'STRUCTURALLY KILLED', 'STRUCTURALLY KILLED']
+  BAR-S vs-mlp columns: ['STRUCTURALLY KILLED', 'STRUCTURALLY KILLED']
+  VL-0: hits25=0 predicted True, charge>=rz on 22/22 (predicted >= 20)
+
+CONTEXT constants x vs-lin2 (14): pred bytes* min 13/med 14.5, rz min 5/med 7.0
+CONTEXT randoms x vs-lin2 (9): pred min 13, rz min 3
+CONTROLS: R-E0' pairs verified = 212 (structural: 8 cols x 22 + vl0 22 + consts 14 = 212)
+
+TOTAL checks 3126, FAILS 0
+end Sun Nov 22 14:14:00 CET 2026  wall 20.0s  cpu 19.4s
+ALL PASS

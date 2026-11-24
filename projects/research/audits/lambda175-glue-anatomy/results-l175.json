@@ -1,0 +1,6232 @@
+{
+ "aggregate": {
+  "bars": {
+   "BAR_GLUE_INTRINSIC": {
+    "fires": false,
+    "output_ge_half_count": 0,
+    "threshold": ">= 20/28"
+   },
+   "BAR_GLUE_REDUCIBLE": {
+    "clause1_fires": false,
+    "clause1_probe_ge_half_count": 14,
+    "clause1_threshold": ">= 20/28",
+    "clause2_cut_product_identity": "28/28 (all nets where applied)",
+    "clause2_fires": true,
+    "fires": false
+   },
+   "graded_middle": true
+  },
+  "cohort_sums": {
+   "convA": {
+    "new": 123400,
+    "new_share_exact": "123400/433143",
+    "output": 86521,
+    "output_share_exact": "86521/433143",
+    "probe": 223222,
+    "probe_share_exact": "223222/433143",
+    "total": 433143
+   },
+   "convB": {
+    "output": 141895,
+    "output_share_exact": "141895/838898",
+    "probe": 573746,
+    "probe_share_exact": "286873/419449",
+    "total": 838898
+   },
+   "cut_savings_share_exact": "3658/144381",
+   "cut_savings_total": 10974,
+   "new_glue_floor_cohort": 209921
+  },
+  "cohort_taxonomy": {
+   "convA_output_count": 0,
+   "convA_probe_count": 14,
+   "convB_output_count": 0,
+   "convB_probe_count": 28
+  },
+  "f1_reconciliation": "28/28 CLEAN",
+  "n_nets": 28
+ },
+ "date": "2026-11-23",
+ "l0": {
+  "fails": [],
+  "front_load": [
+   "cohort glue 433143 / site 123400",
+   "rand02 A {glue 32564, site 9077} / B {total 57434, site_new 9071, copied 48363}"
+  ],
+  "pred_pin": "PASS (the register's grounding numbers re-derived exact from the frozen \u03bb158/\u03bb171 columns)",
+  "sha_pins": {
+   "audits/lambda157-derive-skip/l157_derive_skip.py": "41ba22c0cb66cc00",
+   "audits/lambda157-derive-skip/results-l157.json": "da0f042cf2714abe",
+   "audits/lambda158-piece-glue/l158_piece_glue.py": "8ebc0ea7ee55e255",
+   "audits/lambda158-piece-glue/results-l158.json": "b471a7a30a030324",
+   "audits/lambda171-endtoend/l171_endtoend.py": "57e700f35f83f643",
+   "audits/lambda171-endtoend/results-l171.json": "60598af10fab8365"
+  }
+ },
+ "prereg_commit": "a8e7d65",
+ "probe": "lambda175-glue-anatomy",
+ "records": [
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 19,
+     "n_glued_cells": 8,
+     "n_merge_attempts": 25,
+     "n_merges_blocked": 10,
+     "n_merges_done": 14
+    },
+    "classes": {
+     "new": 9077,
+     "output": 3700,
+     "probe": 19787
+    },
+    "copied": 23487,
+    "f1_glue_match_171": true,
+    "glue_total": 32564,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "9077/32564",
+     "output": "925/8141",
+     "probe": "19787/32564"
+    },
+    "site_new": 9077,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2102
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 963
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 5,
+       "ops": 3700
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 20,
+       "ops": 14782
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 14,
+       "ops": 1410
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 14,
+       "ops": 530
+      }
+     },
+     "n_output_windows": 5,
+     "new": 9077,
+     "output": 3700,
+     "per_class": {
+      "new": {
+       "add": 2288,
+       "cmp": 2729,
+       "div": 0,
+       "mul": 4060
+      },
+      "output": {
+       "add": 1123,
+       "cmp": 529,
+       "div": 262,
+       "mul": 1786
+      },
+      "probe": {
+       "add": 6731,
+       "cmp": 3066,
+       "div": 1016,
+       "mul": 8974
+      }
+     },
+     "probe": 19787,
+     "site_lines": {
+      "fp_area": 53,
+      "fp_contain": 224,
+      "fp_scan": 50,
+      "ga5_area": 1204,
+      "ga5_contain": 6664,
+      "ga6_scan": 376,
+      "ga8_scan": 506
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 9071,
+     "output": 7243,
+     "probe": 41120
+    },
+    "copied": 48363,
+    "frozen_ops_match": true,
+    "glue_total": 57434,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "193/1222",
+     "output": "7243/57434",
+     "probe": "20560/28717"
+    },
+    "site_new": 9071,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 3543
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 19,
+       "ops": 21333
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2102
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 963
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 5,
+       "ops": 3700
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 20,
+       "ops": 14782
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 14,
+       "ops": 1410
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 14,
+       "ops": 530
+      }
+     },
+     "n_output_windows": 8,
+     "new": 9071,
+     "output": 7243,
+     "per_class": {
+      "new": {
+       "add": 2288,
+       "cmp": 2723,
+       "div": 0,
+       "mul": 4060
+      },
+      "output": {
+       "add": 2106,
+       "cmp": 1055,
+       "div": 502,
+       "mul": 3580
+      },
+      "probe": {
+       "add": 12743,
+       "cmp": 6119,
+       "div": 2536,
+       "mul": 19722
+      }
+     },
+     "probe": 41120,
+     "site_lines": {
+      "fp_area": 53,
+      "fp_contain": 224,
+      "fp_scan": 50,
+      "ga5_area": 1204,
+      "ga5_contain": 6664,
+      "ga6_scan": 376,
+      "ga8_scan": 500
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 23,
+    "attempts_uncut": 25,
+    "cut_total": 31054,
+    "memo_hits": 2,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 484,
+     "cmp": 262,
+     "div": 64,
+     "mul": 700
+    },
+    "savings_cnt_tot": 1510,
+    "savings_copied": {
+     "add": 324,
+     "cmp": 144,
+     "div": 64,
+     "mul": 424
+    },
+    "savings_copied_tot": 956,
+    "savings_site": {
+     "add": 160,
+     "cmp": 118,
+     "div": 0,
+     "mul": 276
+    },
+    "savings_site_tot": 554,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 31054,
+    "new_glue_floor": 12777,
+    "probe_share_floor_exact": "12777/32564"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 2,
+   "n_cells135": 22,
+   "n_glued": 8,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand02",
+   "times_sec": {
+    "total": 1.9360442161560059
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 15,
+     "n_equalterm_pairs": 6,
+     "n_glued_cells": 7,
+     "n_merge_attempts": 7,
+     "n_merges_blocked": 2,
+     "n_merges_done": 5
+    },
+    "classes": {
+     "new": 2427,
+     "output": 1448,
+     "probe": 4204
+    },
+    "copied": 5652,
+    "f1_glue_match_171": true,
+    "glue_total": 8079,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "809/2693",
+     "output": "1448/8079",
+     "probe": "4204/8079"
+    },
+    "site_new": 2427,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1025
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 426
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1448
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 2124
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 5,
+       "ops": 460
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 5,
+       "ops": 169
+      }
+     },
+     "n_output_windows": 3,
+     "new": 2427,
+     "output": 1448,
+     "per_class": {
+      "new": {
+       "add": 554,
+       "cmp": 905,
+       "div": 0,
+       "mul": 968
+      },
+      "output": {
+       "add": 460,
+       "cmp": 208,
+       "div": 100,
+       "mul": 680
+      },
+      "probe": {
+       "add": 1610,
+       "cmp": 696,
+       "div": 144,
+       "mul": 1754
+      }
+     },
+     "probe": 4204,
+     "site_lines": {
+      "fp_scan": 64,
+      "ga5_area": 343,
+      "ga5_contain": 1600,
+      "ga6_scan": 264,
+      "ga8_scan": 156
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 2429,
+     "output": 4328,
+     "probe": 9929
+    },
+    "copied": 14257,
+    "frozen_ops_match": true,
+    "glue_total": 16686,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "2429/16686",
+     "output": "2164/8343",
+     "probe": "9929/16686"
+    },
+    "site_new": 2429,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 4,
+       "ops": 2880
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 8,
+       "ops": 5725
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1025
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 426
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1448
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 2124
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 5,
+       "ops": 460
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 5,
+       "ops": 169
+      }
+     },
+     "n_output_windows": 7,
+     "new": 2429,
+     "output": 4328,
+     "per_class": {
+      "new": {
+       "add": 554,
+       "cmp": 907,
+       "div": 0,
+       "mul": 968
+      },
+      "output": {
+       "add": 1309,
+       "cmp": 625,
+       "div": 300,
+       "mul": 2094
+      },
+      "probe": {
+       "add": 3276,
+       "cmp": 1523,
+       "div": 544,
+       "mul": 4586
+      }
+     },
+     "probe": 9929,
+     "site_lines": {
+      "fp_scan": 66,
+      "ga5_area": 343,
+      "ga5_contain": 1600,
+      "ga6_scan": 268,
+      "ga8_scan": 152
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 7,
+    "attempts_uncut": 7,
+    "cut_total": 8079,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 8079,
+    "new_glue_floor": 3875,
+    "probe_share_floor_exact": "3875/8079"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 3,
+   "n_cells135": 12,
+   "n_glued": 7,
+   "n_walked": 12,
+   "n_walls": 5,
+   "net": "rand03",
+   "times_sec": {
+    "total": 0.41332292556762695
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 11,
+     "n_equalterm_pairs": 3,
+     "n_glued_cells": 6,
+     "n_merge_attempts": 3,
+     "n_merges_blocked": 0,
+     "n_merges_done": 3
+    },
+    "classes": {
+     "new": 1050,
+     "output": 1209,
+     "probe": 1313
+    },
+    "copied": 2522,
+    "f1_glue_match_171": true,
+    "glue_total": 3572,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "525/1786",
+     "output": "1209/3572",
+     "probe": "1313/3572"
+    },
+    "site_new": 1050,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 731
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 276
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1209
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 228
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 78
+      }
+     },
+     "n_output_windows": 3,
+     "new": 1050,
+     "output": 1209,
+     "per_class": {
+      "new": {
+       "add": 216,
+       "cmp": 458,
+       "div": 0,
+       "mul": 376
+      },
+      "output": {
+       "add": 390,
+       "cmp": 175,
+       "div": 84,
+       "mul": 560
+      },
+      "probe": {
+       "add": 584,
+       "cmp": 241,
+       "div": 0,
+       "mul": 488
+      }
+     },
+     "probe": 1313,
+     "site_lines": {
+      "fp_scan": 53,
+      "ga5_area": 139,
+      "ga5_contain": 616,
+      "ga6_scan": 127,
+      "ga8_scan": 115
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1044,
+     "output": 2916,
+     "probe": 4714
+    },
+    "copied": 7630,
+    "frozen_ops_match": true,
+    "glue_total": 8674,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "522/4337",
+     "output": "1458/4337",
+     "probe": "2357/4337"
+    },
+    "site_new": 1044,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 1707
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 6,
+       "ops": 3401
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 731
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 276
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1209
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 228
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 78
+      }
+     },
+     "n_output_windows": 6,
+     "new": 1044,
+     "output": 2916,
+     "per_class": {
+      "new": {
+       "add": 216,
+       "cmp": 452,
+       "div": 0,
+       "mul": 376
+      },
+      "output": {
+       "add": 912,
+       "cmp": 424,
+       "div": 204,
+       "mul": 1376
+      },
+      "probe": {
+       "add": 1612,
+       "cmp": 734,
+       "div": 240,
+       "mul": 2128
+      }
+     },
+     "probe": 4714,
+     "site_lines": {
+      "fp_scan": 51,
+      "ga5_area": 139,
+      "ga5_contain": 616,
+      "ga6_scan": 124,
+      "ga8_scan": 114
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 3,
+    "attempts_uncut": 3,
+    "cut_total": 3572,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 3572,
+    "new_glue_floor": 2259,
+    "probe_share_floor_exact": "2259/3572"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 5,
+   "n_cells135": 9,
+   "n_glued": 6,
+   "n_walked": 9,
+   "n_walls": 4,
+   "net": "rand05",
+   "times_sec": {
+    "total": 0.20907998085021973
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 15,
+     "n_glued_cells": 10,
+     "n_merge_attempts": 17,
+     "n_merges_blocked": 4,
+     "n_merges_done": 12
+    },
+    "classes": {
+     "new": 6374,
+     "output": 5605,
+     "probe": 11423
+    },
+    "copied": 17028,
+    "f1_glue_match_171": true,
+    "glue_total": 23402,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "3187/11701",
+     "output": "5605/23402",
+     "probe": "11423/23402"
+    },
+    "site_new": 6374,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2102
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 963
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 7,
+       "ops": 5605
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 10,
+       "ops": 6704
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1197
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 457
+      }
+     },
+     "n_output_windows": 7,
+     "new": 6374,
+     "output": 5605,
+     "per_class": {
+      "new": {
+       "add": 1487,
+       "cmp": 2243,
+       "div": 0,
+       "mul": 2644
+      },
+      "output": {
+       "add": 1635,
+       "cmp": 798,
+       "div": 402,
+       "mul": 2770
+      },
+      "probe": {
+       "add": 4151,
+       "cmp": 1812,
+       "div": 466,
+       "mul": 4994
+      }
+     },
+     "probe": 11423,
+     "site_lines": {
+      "fp_area": 45,
+      "fp_contain": 168,
+      "fp_scan": 102,
+      "ga5_area": 768,
+      "ga5_contain": 4324,
+      "ga6_scan": 461,
+      "ga8_scan": 506
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 6368,
+     "output": 9133,
+     "probe": 32697
+    },
+    "copied": 41830,
+    "frozen_ops_match": true,
+    "glue_total": 48198,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "3184/24099",
+     "output": "9133/48198",
+     "probe": "10899/16066"
+    },
+    "site_new": 6368,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 3528
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 19,
+       "ops": 21274
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2102
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 963
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 7,
+       "ops": 5605
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 10,
+       "ops": 6704
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1197
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 457
+      }
+     },
+     "n_output_windows": 10,
+     "new": 6368,
+     "output": 9133,
+     "per_class": {
+      "new": {
+       "add": 1487,
+       "cmp": 2237,
+       "div": 0,
+       "mul": 2644
+      },
+      "output": {
+       "add": 2623,
+       "cmp": 1322,
+       "div": 642,
+       "mul": 4546
+      },
+      "probe": {
+       "add": 10141,
+       "cmp": 4852,
+       "div": 1986,
+       "mul": 15718
+      }
+     },
+     "probe": 32697,
+     "site_lines": {
+      "fp_area": 45,
+      "fp_contain": 168,
+      "fp_scan": 102,
+      "ga5_area": 768,
+      "ga5_contain": 4324,
+      "ga6_scan": 461,
+      "ga8_scan": 500
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 15,
+    "attempts_uncut": 17,
+    "cut_total": 22294,
+    "memo_hits": 2,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 352,
+     "cmp": 192,
+     "div": 48,
+     "mul": 516
+    },
+    "savings_cnt_tot": 1108,
+    "savings_copied": {
+     "add": 228,
+     "cmp": 102,
+     "div": 48,
+     "mul": 304
+    },
+    "savings_copied_tot": 682,
+    "savings_site": {
+     "add": 124,
+     "cmp": 90,
+     "div": 0,
+     "mul": 212
+    },
+    "savings_site_tot": 426,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 22294,
+    "new_glue_floor": 11979,
+    "probe_share_floor_exact": "11979/23402"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 6,
+   "n_cells135": 22,
+   "n_glued": 10,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand06",
+   "times_sec": {
+    "total": 1.9106929302215576
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 11,
+     "n_equalterm_pairs": 4,
+     "n_glued_cells": 5,
+     "n_merge_attempts": 4,
+     "n_merges_blocked": 0,
+     "n_merges_done": 4
+    },
+    "classes": {
+     "new": 1269,
+     "output": 1698,
+     "probe": 1469
+    },
+    "copied": 3167,
+    "f1_glue_match_171": true,
+    "glue_total": 4436,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "1269/4436",
+     "output": "849/2218",
+     "probe": "1469/4436"
+    },
+    "site_new": 1269,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 733
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 4,
+       "ops": 1698
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 4,
+       "ops": 335
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 4,
+       "ops": 113
+      }
+     },
+     "n_output_windows": 4,
+     "new": 1269,
+     "output": 1698,
+     "per_class": {
+      "new": {
+       "add": 296,
+       "cmp": 459,
+       "div": 0,
+       "mul": 514
+      },
+      "output": {
+       "add": 551,
+       "cmp": 255,
+       "div": 114,
+       "mul": 778
+      },
+      "probe": {
+       "add": 650,
+       "cmp": 277,
+       "div": 0,
+       "mul": 542
+      }
+     },
+     "probe": 1469,
+     "site_lines": {
+      "fp_scan": 30,
+      "ga5_area": 192,
+      "ga5_contain": 840,
+      "ga6_scan": 97,
+      "ga8_scan": 110
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1259,
+     "output": 2222,
+     "probe": 6046
+    },
+    "copied": 8268,
+    "frozen_ops_match": true,
+    "glue_total": 9527,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "1259/9527",
+     "output": "2222/9527",
+     "probe": "6046/9527"
+    },
+    "site_new": 1259,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 1,
+       "ops": 524
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 8,
+       "ops": 4577
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 733
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 4,
+       "ops": 1698
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 4,
+       "ops": 335
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 4,
+       "ops": 113
+      }
+     },
+     "n_output_windows": 5,
+     "new": 1259,
+     "output": 2222,
+     "per_class": {
+      "new": {
+       "add": 296,
+       "cmp": 449,
+       "div": 0,
+       "mul": 514
+      },
+      "output": {
+       "add": 714,
+       "cmp": 326,
+       "div": 154,
+       "mul": 1028
+      },
+      "probe": {
+       "add": 2020,
+       "cmp": 944,
+       "div": 320,
+       "mul": 2762
+      }
+     },
+     "probe": 6046,
+     "site_lines": {
+      "fp_scan": 28,
+      "ga5_area": 192,
+      "ga5_contain": 840,
+      "ga6_scan": 93,
+      "ga8_scan": 106
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 4,
+    "attempts_uncut": 4,
+    "cut_total": 4436,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 4436,
+    "new_glue_floor": 2967,
+    "probe_share_floor_exact": "2967/4436"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 15,
+   "n_cells135": 9,
+   "n_glued": 5,
+   "n_walked": 9,
+   "n_walls": 4,
+   "net": "rand15",
+   "times_sec": {
+    "total": 0.21062302589416504
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 15,
+     "n_glued_cells": 10,
+     "n_merge_attempts": 18,
+     "n_merges_blocked": 5,
+     "n_merges_done": 12
+    },
+    "classes": {
+     "new": 6778,
+     "output": 4623,
+     "probe": 12805
+    },
+    "copied": 17428,
+    "f1_glue_match_171": true,
+    "glue_total": 24206,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "3389/12103",
+     "output": "4623/24206",
+     "probe": "985/1862"
+    },
+    "site_new": 6778,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2076
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 932
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4623
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 12,
+       "ops": 8199
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1154
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 444
+      }
+     },
+     "n_output_windows": 6,
+     "new": 6778,
+     "output": 4623,
+     "per_class": {
+      "new": {
+       "add": 1590,
+       "cmp": 2362,
+       "div": 0,
+       "mul": 2826
+      },
+      "output": {
+       "add": 1363,
+       "cmp": 656,
+       "div": 330,
+       "mul": 2274
+      },
+      "probe": {
+       "add": 4538,
+       "cmp": 1985,
+       "div": 584,
+       "mul": 5698
+      }
+     },
+     "probe": 12805,
+     "site_lines": {
+      "fp_area": 53,
+      "fp_contain": 224,
+      "fp_scan": 104,
+      "ga5_area": 817,
+      "ga5_contain": 4576,
+      "ga6_scan": 482,
+      "ga8_scan": 522
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 6776,
+     "output": 9183,
+     "probe": 32731
+    },
+    "copied": 41914,
+    "frozen_ops_match": true,
+    "glue_total": 48690,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "3388/24345",
+     "output": "3061/16230",
+     "probe": "32731/48690"
+    },
+    "site_new": 6776,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 4,
+       "ops": 4560
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 18,
+       "ops": 19926
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2076
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 932
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4623
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 12,
+       "ops": 8199
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1154
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 444
+      }
+     },
+     "n_output_windows": 10,
+     "new": 6776,
+     "output": 9183,
+     "per_class": {
+      "new": {
+       "add": 1590,
+       "cmp": 2360,
+       "div": 0,
+       "mul": 2826
+      },
+      "output": {
+       "add": 2628,
+       "cmp": 1317,
+       "div": 650,
+       "mul": 4588
+      },
+      "probe": {
+       "add": 10164,
+       "cmp": 4809,
+       "div": 2024,
+       "mul": 15734
+      }
+     },
+     "probe": 32731,
+     "site_lines": {
+      "fp_area": 53,
+      "fp_contain": 224,
+      "fp_scan": 104,
+      "ga5_area": 817,
+      "ga5_contain": 4576,
+      "ga6_scan": 482,
+      "ga8_scan": 520
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 16,
+    "attempts_uncut": 18,
+    "cut_total": 22710,
+    "memo_hits": 2,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 470,
+     "cmp": 262,
+     "div": 60,
+     "mul": 704
+    },
+    "savings_cnt_tot": 1496,
+    "savings_copied": {
+     "add": 310,
+     "cmp": 144,
+     "div": 60,
+     "mul": 428
+    },
+    "savings_copied_tot": 942,
+    "savings_site": {
+     "add": 160,
+     "cmp": 118,
+     "div": 0,
+     "mul": 276
+    },
+    "savings_site_tot": 554,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 22710,
+    "new_glue_floor": 11401,
+    "probe_share_floor_exact": "877/1862"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 22,
+   "n_cells135": 22,
+   "n_glued": 10,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand22",
+   "times_sec": {
+    "total": 1.876399278640747
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 26,
+     "n_equalterm_pairs": 13,
+     "n_glued_cells": 7,
+     "n_merge_attempts": 15,
+     "n_merges_blocked": 4,
+     "n_merges_done": 11
+    },
+    "classes": {
+     "new": 5526,
+     "output": 3888,
+     "probe": 9723
+    },
+    "copied": 13611,
+    "f1_glue_match_171": true,
+    "glue_total": 19137,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "1842/6379",
+     "output": "1296/6379",
+     "probe": "3241/6379"
+    },
+    "site_new": 5526,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1628
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 3888
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 9,
+       "ops": 6006
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 11,
+       "ops": 1024
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 11,
+       "ops": 369
+      }
+     },
+     "n_output_windows": 6,
+     "new": 5526,
+     "output": 3888,
+     "per_class": {
+      "new": {
+       "add": 1329,
+       "cmp": 1841,
+       "div": 0,
+       "mul": 2356
+      },
+      "output": {
+       "add": 1168,
+       "cmp": 556,
+       "div": 280,
+       "mul": 1884
+      },
+      "probe": {
+       "add": 3461,
+       "cmp": 1528,
+       "div": 428,
+       "mul": 4306
+      }
+     },
+     "probe": 9723,
+     "site_lines": {
+      "fp_scan": 57,
+      "ga5_area": 739,
+      "ga5_contain": 3988,
+      "ga6_scan": 337,
+      "ga8_scan": 405
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 5516,
+     "output": 4867,
+     "probe": 25566
+    },
+    "copied": 30433,
+    "frozen_ops_match": true,
+    "glue_total": 35949,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "5516/35949",
+     "output": "4867/35949",
+     "probe": "8522/11983"
+    },
+    "site_new": 5516,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 1,
+       "ops": 979
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 17,
+       "ops": 15843
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1628
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 3888
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 9,
+       "ops": 6006
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 11,
+       "ops": 1024
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 11,
+       "ops": 369
+      }
+     },
+     "n_output_windows": 7,
+     "new": 5516,
+     "output": 4867,
+     "per_class": {
+      "new": {
+       "add": 1329,
+       "cmp": 1831,
+       "div": 0,
+       "mul": 2356
+      },
+      "output": {
+       "add": 1452,
+       "cmp": 699,
+       "div": 348,
+       "mul": 2368
+      },
+      "probe": {
+       "add": 8013,
+       "cmp": 3779,
+       "div": 1584,
+       "mul": 12190
+      }
+     },
+     "probe": 25566,
+     "site_lines": {
+      "fp_scan": 55,
+      "ga5_area": 739,
+      "ga5_contain": 3988,
+      "ga6_scan": 329,
+      "ga8_scan": 405
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 15,
+    "attempts_uncut": 15,
+    "cut_total": 19137,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 19137,
+    "new_glue_floor": 9414,
+    "probe_share_floor_exact": "3138/6379"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 23,
+   "n_cells135": 18,
+   "n_glued": 7,
+   "n_walked": 18,
+   "n_walls": 6,
+   "net": "rand23",
+   "times_sec": {
+    "total": 0.8526298999786377
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 26,
+     "n_equalterm_pairs": 12,
+     "n_glued_cells": 8,
+     "n_merge_attempts": 14,
+     "n_merges_blocked": 4,
+     "n_merges_done": 10
+    },
+    "classes": {
+     "new": 5293,
+     "output": 4055,
+     "probe": 9044
+    },
+    "copied": 13099,
+    "f1_glue_match_171": true,
+    "glue_total": 18392,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "5293/18392",
+     "output": "4055/18392",
+     "probe": "119/242"
+    },
+    "site_new": 5293,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1620
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4055
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 8,
+       "ops": 5484
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 10,
+       "ops": 904
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 10,
+       "ops": 340
+      }
+     },
+     "n_output_windows": 6,
+     "new": 5293,
+     "output": 4055,
+     "per_class": {
+      "new": {
+       "add": 1254,
+       "cmp": 1817,
+       "div": 0,
+       "mul": 2222
+      },
+      "output": {
+       "add": 1217,
+       "cmp": 576,
+       "div": 292,
+       "mul": 1970
+      },
+      "probe": {
+       "add": 3296,
+       "cmp": 1446,
+       "div": 372,
+       "mul": 3930
+      }
+     },
+     "probe": 9044,
+     "site_lines": {
+      "fp_scan": 73,
+      "ga5_area": 698,
+      "ga5_contain": 3760,
+      "ga6_scan": 367,
+      "ga8_scan": 395
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 5283,
+     "output": 5948,
+     "probe": 23847
+    },
+    "copied": 29795,
+    "frozen_ops_match": true,
+    "glue_total": 35078,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "5283/35078",
+     "output": "2974/17539",
+     "probe": "23847/35078"
+    },
+    "site_new": 5283,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 2,
+       "ops": 1893
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 16,
+       "ops": 14803
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1620
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4055
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 8,
+       "ops": 5484
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 10,
+       "ops": 904
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 10,
+       "ops": 340
+      }
+     },
+     "n_output_windows": 8,
+     "new": 5283,
+     "output": 5948,
+     "per_class": {
+      "new": {
+       "add": 1254,
+       "cmp": 1807,
+       "div": 0,
+       "mul": 2222
+      },
+      "output": {
+       "add": 1762,
+       "cmp": 850,
+       "div": 428,
+       "mul": 2908
+      },
+      "probe": {
+       "add": 7505,
+       "cmp": 3534,
+       "div": 1460,
+       "mul": 11348
+      }
+     },
+     "probe": 23847,
+     "site_lines": {
+      "fp_scan": 71,
+      "ga5_area": 698,
+      "ga5_contain": 3760,
+      "ga6_scan": 359,
+      "ga8_scan": 395
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 14,
+    "attempts_uncut": 14,
+    "cut_total": 18392,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 18392,
+    "new_glue_floor": 9348,
+    "probe_share_floor_exact": "123/242"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 27,
+   "n_cells135": 18,
+   "n_glued": 8,
+   "n_walked": 18,
+   "n_walls": 6,
+   "net": "rand27",
+   "times_sec": {
+    "total": 0.855705976486206
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 11,
+     "n_equalterm_pairs": 3,
+     "n_glued_cells": 6,
+     "n_merge_attempts": 3,
+     "n_merges_blocked": 0,
+     "n_merges_done": 3
+    },
+    "classes": {
+     "new": 1033,
+     "output": 1210,
+     "probe": 1320
+    },
+    "copied": 2530,
+    "f1_glue_match_171": true,
+    "glue_total": 3563,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "1033/3563",
+     "output": "1210/3563",
+     "probe": "1320/3563"
+    },
+    "site_new": 1033,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 725
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1210
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 224
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 83
+      }
+     },
+     "n_output_windows": 3,
+     "new": 1033,
+     "output": 1210,
+     "per_class": {
+      "new": {
+       "add": 216,
+       "cmp": 441,
+       "div": 0,
+       "mul": 376
+      },
+      "output": {
+       "add": 385,
+       "cmp": 175,
+       "div": 84,
+       "mul": 566
+      },
+      "probe": {
+       "add": 589,
+       "cmp": 251,
+       "div": 0,
+       "mul": 480
+      }
+     },
+     "probe": 1320,
+     "site_lines": {
+      "fp_scan": 47,
+      "ga5_area": 139,
+      "ga5_contain": 616,
+      "ga6_scan": 119,
+      "ga8_scan": 112
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1020,
+     "output": 2940,
+     "probe": 4696
+    },
+    "copied": 7636,
+    "frozen_ops_match": true,
+    "glue_total": 8656,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "255/2164",
+     "output": "735/2164",
+     "probe": "587/1082"
+    },
+    "site_new": 1020,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 1730
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 6,
+       "ops": 3376
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 725
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1210
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 224
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 83
+      }
+     },
+     "n_output_windows": 6,
+     "new": 1020,
+     "output": 2940,
+     "per_class": {
+      "new": {
+       "add": 216,
+       "cmp": 428,
+       "div": 0,
+       "mul": 376
+      },
+      "output": {
+       "add": 909,
+       "cmp": 425,
+       "div": 204,
+       "mul": 1402
+      },
+      "probe": {
+       "add": 1600,
+       "cmp": 738,
+       "div": 240,
+       "mul": 2118
+      }
+     },
+     "probe": 4696,
+     "site_lines": {
+      "fp_scan": 45,
+      "ga5_area": 139,
+      "ga5_contain": 616,
+      "ga6_scan": 113,
+      "ga8_scan": 107
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 3,
+    "attempts_uncut": 3,
+    "cut_total": 3563,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 3563,
+    "new_glue_floor": 2243,
+    "probe_share_floor_exact": "2243/3563"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 30,
+   "n_cells135": 9,
+   "n_glued": 6,
+   "n_walked": 9,
+   "n_walls": 4,
+   "net": "rand30",
+   "times_sec": {
+    "total": 0.20722198486328125
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 21,
+     "n_glued_cells": 6,
+     "n_merge_attempts": 24,
+     "n_merges_blocked": 8,
+     "n_merges_done": 16
+    },
+    "classes": {
+     "new": 8729,
+     "output": 4452,
+     "probe": 18992
+    },
+    "copied": 23444,
+    "f1_glue_match_171": true,
+    "glue_total": 32173,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "8729/32173",
+     "output": "4452/32173",
+     "probe": "18992/32173"
+    },
+    "site_new": 8729,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2080
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 923
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4452
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 18,
+       "ops": 13872
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 16,
+       "ops": 1546
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 16,
+       "ops": 571
+      }
+     },
+     "n_output_windows": 6,
+     "new": 8729,
+     "output": 4452,
+     "per_class": {
+      "new": {
+       "add": 2204,
+       "cmp": 2599,
+       "div": 0,
+       "mul": 3926
+      },
+      "output": {
+       "add": 1348,
+       "cmp": 638,
+       "div": 314,
+       "mul": 2152
+      },
+      "probe": {
+       "add": 6478,
+       "cmp": 2936,
+       "div": 946,
+       "mul": 8632
+      }
+     },
+     "probe": 18992,
+     "site_lines": {
+      "fp_scan": 33,
+      "ga5_area": 1180,
+      "ga5_contain": 6696,
+      "ga6_scan": 314,
+      "ga8_scan": 506
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 8730,
+     "output": 4452,
+     "probe": 43548
+    },
+    "copied": 48000,
+    "frozen_ops_match": true,
+    "glue_total": 56730,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "291/1891",
+     "output": "742/9455",
+     "probe": "7258/9455"
+    },
+    "site_new": 8730,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:probe": {
+       "n_windows": 22,
+       "ops": 24556
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2080
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 923
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4452
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 18,
+       "ops": 13872
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 16,
+       "ops": 1546
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 16,
+       "ops": 571
+      }
+     },
+     "n_output_windows": 6,
+     "new": 8730,
+     "output": 4452,
+     "per_class": {
+      "new": {
+       "add": 2204,
+       "cmp": 2600,
+       "div": 0,
+       "mul": 3926
+      },
+      "output": {
+       "add": 1348,
+       "cmp": 638,
+       "div": 314,
+       "mul": 2152
+      },
+      "probe": {
+       "add": 13388,
+       "cmp": 6434,
+       "div": 2706,
+       "mul": 21020
+      }
+     },
+     "probe": 43548,
+     "site_lines": {
+      "fp_scan": 33,
+      "ga5_area": 1180,
+      "ga5_contain": 6696,
+      "ga6_scan": 312,
+      "ga8_scan": 509
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 24,
+    "attempts_uncut": 24,
+    "cut_total": 32173,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 32173,
+    "new_glue_floor": 13181,
+    "probe_share_floor_exact": "13181/32173"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 7,
+   "n_cells135": 22,
+   "n_glued": 6,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand07",
+   "times_sec": {
+    "total": 1.7289278507232666
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 15,
+     "n_glued_cells": 9,
+     "n_merge_attempts": 17,
+     "n_merges_blocked": 4,
+     "n_merges_done": 13
+    },
+    "classes": {
+     "new": 6918,
+     "output": 6673,
+     "probe": 12352
+    },
+    "copied": 19025,
+    "f1_glue_match_171": true,
+    "glue_total": 25943,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "6918/25943",
+     "output": "6673/25943",
+     "probe": "12352/25943"
+    },
+    "site_new": 6918,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2060
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 935
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 8,
+       "ops": 6673
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 9,
+       "ops": 7551
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 13,
+       "ops": 1301
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 13,
+       "ops": 505
+      }
+     },
+     "n_output_windows": 8,
+     "new": 6918,
+     "output": 6673,
+     "per_class": {
+      "new": {
+       "add": 1619,
+       "cmp": 2401,
+       "div": 0,
+       "mul": 2898
+      },
+      "output": {
+       "add": 1976,
+       "cmp": 949,
+       "div": 476,
+       "mul": 3272
+      },
+      "probe": {
+       "add": 4399,
+       "cmp": 1897,
+       "div": 552,
+       "mul": 5504
+      }
+     },
+     "probe": 12352,
+     "site_lines": {
+      "fp_scan": 91,
+      "ga5_area": 833,
+      "ga5_contain": 4980,
+      "ga6_scan": 505,
+      "ga8_scan": 509
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 6916,
+     "output": 7862,
+     "probe": 35717
+    },
+    "copied": 43579,
+    "frozen_ops_match": true,
+    "glue_total": 50495,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "6916/50495",
+     "output": "7862/50495",
+     "probe": "35717/50495"
+    },
+    "site_new": 6916,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 1,
+       "ops": 1189
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 21,
+       "ops": 23365
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2060
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 935
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 8,
+       "ops": 6673
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 9,
+       "ops": 7551
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 13,
+       "ops": 1301
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 13,
+       "ops": 505
+      }
+     },
+     "n_output_windows": 9,
+     "new": 6916,
+     "output": 7862,
+     "per_class": {
+      "new": {
+       "add": 1619,
+       "cmp": 2399,
+       "div": 0,
+       "mul": 2898
+      },
+      "output": {
+       "add": 2312,
+       "cmp": 1126,
+       "div": 556,
+       "mul": 3868
+      },
+      "probe": {
+       "add": 10991,
+       "cmp": 5218,
+       "div": 2232,
+       "mul": 17276
+      }
+     },
+     "probe": 35717,
+     "site_lines": {
+      "fp_scan": 91,
+      "ga5_area": 833,
+      "ga5_contain": 4980,
+      "ga6_scan": 504,
+      "ga8_scan": 508
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 17,
+    "attempts_uncut": 17,
+    "cut_total": 25943,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 25943,
+    "new_glue_floor": 13591,
+    "probe_share_floor_exact": "13591/25943"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 8,
+   "n_cells135": 22,
+   "n_glued": 9,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand08",
+   "times_sec": {
+    "total": 1.887233018875122
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 15,
+     "n_glued_cells": 10,
+     "n_merge_attempts": 19,
+     "n_merges_blocked": 6,
+     "n_merges_done": 12
+    },
+    "classes": {
+     "new": 7257,
+     "output": 5619,
+     "probe": 12735
+    },
+    "copied": 18354,
+    "f1_glue_match_171": true,
+    "glue_total": 25611,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "2419/8537",
+     "output": "1873/8537",
+     "probe": "4245/8537"
+    },
+    "site_new": 7257,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2079
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 935
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 7,
+       "ops": 5619
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 12,
+       "ops": 8135
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1139
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 447
+      }
+     },
+     "n_output_windows": 7,
+     "new": 7257,
+     "output": 5619,
+     "per_class": {
+      "new": {
+       "add": 1713,
+       "cmp": 2502,
+       "div": 0,
+       "mul": 3042
+      },
+      "output": {
+       "add": 1645,
+       "cmp": 798,
+       "div": 402,
+       "mul": 2774
+      },
+      "probe": {
+       "add": 4579,
+       "cmp": 1970,
+       "div": 582,
+       "mul": 5604
+      }
+     },
+     "probe": 12735,
+     "site_lines": {
+      "fp_area": 53,
+      "fp_contain": 192,
+      "fp_scan": 107,
+      "ga5_area": 886,
+      "ga5_contain": 4972,
+      "ga6_scan": 535,
+      "ga8_scan": 512
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 7273,
+     "output": 9166,
+     "probe": 33746
+    },
+    "copied": 42912,
+    "frozen_ops_match": true,
+    "glue_total": 50185,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "7273/50185",
+     "output": "9166/50185",
+     "probe": "33746/50185"
+    },
+    "site_new": 7273,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 3547
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 19,
+       "ops": 21011
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2079
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 935
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 7,
+       "ops": 5619
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 12,
+       "ops": 8135
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1139
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 447
+      }
+     },
+     "n_output_windows": 10,
+     "new": 7273,
+     "output": 9166,
+     "per_class": {
+      "new": {
+       "add": 1713,
+       "cmp": 2518,
+       "div": 0,
+       "mul": 3042
+      },
+      "output": {
+       "add": 2638,
+       "cmp": 1326,
+       "div": 642,
+       "mul": 4560
+      },
+      "probe": {
+       "add": 10502,
+       "cmp": 4940,
+       "div": 2102,
+       "mul": 16202
+      }
+     },
+     "probe": 33746,
+     "site_lines": {
+      "fp_area": 53,
+      "fp_contain": 192,
+      "fp_scan": 111,
+      "ga5_area": 886,
+      "ga5_contain": 4972,
+      "ga6_scan": 548,
+      "ga8_scan": 511
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 17,
+    "attempts_uncut": 19,
+    "cut_total": 24335,
+    "memo_hits": 2,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 428,
+     "cmp": 228,
+     "div": 48,
+     "mul": 572
+    },
+    "savings_cnt_tot": 1276,
+    "savings_copied": {
+     "add": 284,
+     "cmp": 126,
+     "div": 48,
+     "mul": 328
+    },
+    "savings_copied_tot": 786,
+    "savings_site": {
+     "add": 144,
+     "cmp": 102,
+     "div": 0,
+     "mul": 244
+    },
+    "savings_site_tot": 490,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 24335,
+    "new_glue_floor": 12876,
+    "probe_share_floor_exact": "4292/8537"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 9,
+   "n_cells135": 22,
+   "n_glued": 10,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand09",
+   "times_sec": {
+    "total": 1.862701177597046
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 11,
+     "n_equalterm_pairs": 3,
+     "n_glued_cells": 6,
+     "n_merge_attempts": 3,
+     "n_merges_blocked": 0,
+     "n_merges_done": 3
+    },
+    "classes": {
+     "new": 1076,
+     "output": 1273,
+     "probe": 1339
+    },
+    "copied": 2612,
+    "f1_glue_match_171": true,
+    "glue_total": 3688,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "269/922",
+     "output": "1273/3688",
+     "probe": "1339/3688"
+    },
+    "site_new": 1076,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 730
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 276
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1273
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 255
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 78
+      }
+     },
+     "n_output_windows": 3,
+     "new": 1076,
+     "output": 1273,
+     "per_class": {
+      "new": {
+       "add": 227,
+       "cmp": 455,
+       "div": 0,
+       "mul": 394
+      },
+      "output": {
+       "add": 423,
+       "cmp": 192,
+       "div": 84,
+       "mul": 574
+      },
+      "probe": {
+       "add": 593,
+       "cmp": 242,
+       "div": 0,
+       "mul": 504
+      }
+     },
+     "probe": 1339,
+     "site_lines": {
+      "fp_scan": 52,
+      "ga5_area": 147,
+      "ga5_contain": 644,
+      "ga6_scan": 124,
+      "ga8_scan": 109
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1070,
+     "output": 2963,
+     "probe": 4821
+    },
+    "copied": 7784,
+    "frozen_ops_match": true,
+    "glue_total": 8854,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "535/4427",
+     "output": "2963/8854",
+     "probe": "4821/8854"
+    },
+    "site_new": 1070,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 1690
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 6,
+       "ops": 3482
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 730
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 276
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1273
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 255
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 78
+      }
+     },
+     "n_output_windows": 6,
+     "new": 1070,
+     "output": 2963,
+     "per_class": {
+      "new": {
+       "add": 227,
+       "cmp": 449,
+       "div": 0,
+       "mul": 394
+      },
+      "output": {
+       "add": 934,
+       "cmp": 437,
+       "div": 204,
+       "mul": 1388
+      },
+      "probe": {
+       "add": 1643,
+       "cmp": 754,
+       "div": 240,
+       "mul": 2184
+      }
+     },
+     "probe": 4821,
+     "site_lines": {
+      "fp_scan": 50,
+      "ga5_area": 147,
+      "ga5_contain": 644,
+      "ga6_scan": 120,
+      "ga8_scan": 109
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 3,
+    "attempts_uncut": 3,
+    "cut_total": 3688,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 3688,
+    "new_glue_floor": 2349,
+    "probe_share_floor_exact": "2349/3688"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 10,
+   "n_cells135": 9,
+   "n_glued": 6,
+   "n_walked": 9,
+   "n_walls": 4,
+   "net": "rand10",
+   "times_sec": {
+    "total": 0.2074730396270752
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 6,
+     "n_equalterm_pairs": 3,
+     "n_glued_cells": 4,
+     "n_merge_attempts": 5,
+     "n_merges_blocked": 2,
+     "n_merges_done": 2
+    },
+    "classes": {
+     "new": 1060,
+     "output": 227,
+     "probe": 1613
+    },
+    "copied": 1840,
+    "f1_glue_match_171": true,
+    "glue_total": 2900,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "53/145",
+     "output": "227/2900",
+     "probe": "1613/2900"
+    },
+    "site_new": 1060,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 6,
+       "ops": 460
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 6,
+       "ops": 165
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 1,
+       "ops": 227
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 809
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 2,
+       "ops": 139
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 2,
+       "ops": 40
+      }
+     },
+     "n_output_windows": 1,
+     "new": 1060,
+     "output": 227,
+     "per_class": {
+      "new": {
+       "add": 286,
+       "cmp": 300,
+       "div": 0,
+       "mul": 474
+      },
+      "output": {
+       "add": 84,
+       "cmp": 37,
+       "div": 14,
+       "mul": 92
+      },
+      "probe": {
+       "add": 655,
+       "cmp": 284,
+       "div": 50,
+       "mul": 624
+      }
+     },
+     "probe": 1613,
+     "site_lines": {
+      "fp_area": 49,
+      "fp_contain": 128,
+      "fp_scan": 16,
+      "ga5_area": 192,
+      "ga5_contain": 584,
+      "ga6_scan": 42,
+      "ga8_scan": 49
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1058,
+     "output": 1592,
+     "probe": 3004
+    },
+    "copied": 4596,
+    "frozen_ops_match": true,
+    "glue_total": 5654,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "529/2827",
+     "output": "796/2827",
+     "probe": "1502/2827"
+    },
+    "site_new": 1058,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 1365
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 3,
+       "ops": 1391
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 6,
+       "ops": 460
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 6,
+       "ops": 165
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 1,
+       "ops": 227
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 809
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 2,
+       "ops": 139
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 2,
+       "ops": 40
+      }
+     },
+     "n_output_windows": 4,
+     "new": 1058,
+     "output": 1592,
+     "per_class": {
+      "new": {
+       "add": 286,
+       "cmp": 298,
+       "div": 0,
+       "mul": 474
+      },
+      "output": {
+       "add": 488,
+       "cmp": 238,
+       "div": 110,
+       "mul": 756
+      },
+      "probe": {
+       "add": 1081,
+       "cmp": 493,
+       "div": 146,
+       "mul": 1284
+      }
+     },
+     "probe": 3004,
+     "site_lines": {
+      "fp_area": 49,
+      "fp_contain": 128,
+      "fp_scan": 16,
+      "ga5_area": 192,
+      "ga5_contain": 584,
+      "ga6_scan": 42,
+      "ga8_scan": 47
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 3,
+    "attempts_uncut": 5,
+    "cut_total": 2208,
+    "memo_hits": 2,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 240,
+     "cmp": 128,
+     "div": 20,
+     "mul": 304
+    },
+    "savings_cnt_tot": 692,
+    "savings_copied": {
+     "add": 132,
+     "cmp": 58,
+     "div": 20,
+     "mul": 128
+    },
+    "savings_copied_tot": 338,
+    "savings_site": {
+     "add": 108,
+     "cmp": 70,
+     "div": 0,
+     "mul": 176
+    },
+    "savings_site_tot": 354,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 2208,
+    "new_glue_floor": 1287,
+    "probe_share_floor_exact": "1287/2900"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 11,
+   "n_cells135": 6,
+   "n_glued": 4,
+   "n_walked": 6,
+   "n_walls": 3,
+   "net": "rand11",
+   "times_sec": {
+    "total": 0.15435194969177246
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 26,
+     "n_equalterm_pairs": 13,
+     "n_glued_cells": 7,
+     "n_merge_attempts": 15,
+     "n_merges_blocked": 4,
+     "n_merges_done": 11
+    },
+    "classes": {
+     "new": 5560,
+     "output": 3912,
+     "probe": 9866
+    },
+    "copied": 13778,
+    "f1_glue_match_171": true,
+    "glue_total": 19338,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "2780/9669",
+     "output": "652/3223",
+     "probe": "4933/9669"
+    },
+    "site_new": 5560,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1640
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 3912
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 9,
+       "ops": 6147
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 11,
+       "ops": 1014
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 11,
+       "ops": 369
+      }
+     },
+     "n_output_windows": 6,
+     "new": 5560,
+     "output": 3912,
+     "per_class": {
+      "new": {
+       "add": 1339,
+       "cmp": 1847,
+       "div": 0,
+       "mul": 2374
+      },
+      "output": {
+       "add": 1196,
+       "cmp": 560,
+       "div": 280,
+       "mul": 1876
+      },
+      "probe": {
+       "add": 3538,
+       "cmp": 1568,
+       "div": 428,
+       "mul": 4332
+      }
+     },
+     "probe": 9866,
+     "site_lines": {
+      "fp_scan": 57,
+      "ga5_area": 743,
+      "ga5_contain": 4020,
+      "ga6_scan": 337,
+      "ga8_scan": 403
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 5553,
+     "output": 4851,
+     "probe": 25618
+    },
+    "copied": 30469,
+    "frozen_ops_match": true,
+    "glue_total": 36022,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "5553/36022",
+     "output": "693/5146",
+     "probe": "12809/18011"
+    },
+    "site_new": 5553,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 1,
+       "ops": 939
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 17,
+       "ops": 15752
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1640
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 3912
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 9,
+       "ops": 6147
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 11,
+       "ops": 1014
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 11,
+       "ops": 369
+      }
+     },
+     "n_output_windows": 7,
+     "new": 5553,
+     "output": 4851,
+     "per_class": {
+      "new": {
+       "add": 1339,
+       "cmp": 1840,
+       "div": 0,
+       "mul": 2374
+      },
+      "output": {
+       "add": 1464,
+       "cmp": 695,
+       "div": 348,
+       "mul": 2344
+      },
+      "probe": {
+       "add": 8055,
+       "cmp": 3801,
+       "div": 1584,
+       "mul": 12178
+      }
+     },
+     "probe": 25618,
+     "site_lines": {
+      "fp_scan": 55,
+      "ga5_area": 743,
+      "ga5_contain": 4020,
+      "ga6_scan": 331,
+      "ga8_scan": 404
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 15,
+    "attempts_uncut": 15,
+    "cut_total": 19338,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 19338,
+    "new_glue_floor": 9472,
+    "probe_share_floor_exact": "4736/9669"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 12,
+   "n_cells135": 18,
+   "n_glued": 7,
+   "n_walked": 18,
+   "n_walls": 6,
+   "net": "rand12",
+   "times_sec": {
+    "total": 0.8599138259887695
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 6,
+     "n_equalterm_pairs": 3,
+     "n_glued_cells": 4,
+     "n_merge_attempts": 5,
+     "n_merges_blocked": 2,
+     "n_merges_done": 2
+    },
+    "classes": {
+     "new": 1064,
+     "output": 227,
+     "probe": 1625
+    },
+    "copied": 1852,
+    "f1_glue_match_171": true,
+    "glue_total": 2916,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "266/729",
+     "output": "227/2916",
+     "probe": "1625/2916"
+    },
+    "site_new": 1064,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 6,
+       "ops": 446
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 6,
+       "ops": 165
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 1,
+       "ops": 227
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 830
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 2,
+       "ops": 145
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 2,
+       "ops": 39
+      }
+     },
+     "n_output_windows": 1,
+     "new": 1064,
+     "output": 227,
+     "per_class": {
+      "new": {
+       "add": 286,
+       "cmp": 304,
+       "div": 0,
+       "mul": 474
+      },
+      "output": {
+       "add": 84,
+       "cmp": 37,
+       "div": 14,
+       "mul": 92
+      },
+      "probe": {
+       "add": 665,
+       "cmp": 290,
+       "div": 50,
+       "mul": 620
+      }
+     },
+     "probe": 1625,
+     "site_lines": {
+      "fp_area": 49,
+      "fp_contain": 128,
+      "fp_scan": 19,
+      "ga5_area": 192,
+      "ga5_contain": 584,
+      "ga6_scan": 45,
+      "ga8_scan": 47
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1056,
+     "output": 1618,
+     "probe": 3027
+    },
+    "copied": 4645,
+    "frozen_ops_match": true,
+    "glue_total": 5701,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "1056/5701",
+     "output": "1618/5701",
+     "probe": "3027/5701"
+    },
+    "site_new": 1056,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 1391
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 3,
+       "ops": 1402
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 6,
+       "ops": 446
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 6,
+       "ops": 165
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 1,
+       "ops": 227
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 830
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 2,
+       "ops": 145
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 2,
+       "ops": 39
+      }
+     },
+     "n_output_windows": 4,
+     "new": 1056,
+     "output": 1618,
+     "per_class": {
+      "new": {
+       "add": 286,
+       "cmp": 296,
+       "div": 0,
+       "mul": 474
+      },
+      "output": {
+       "add": 510,
+       "cmp": 246,
+       "div": 110,
+       "mul": 752
+      },
+      "probe": {
+       "add": 1099,
+       "cmp": 502,
+       "div": 146,
+       "mul": 1280
+      }
+     },
+     "probe": 3027,
+     "site_lines": {
+      "fp_area": 49,
+      "fp_contain": 128,
+      "fp_scan": 17,
+      "ga5_area": 192,
+      "ga5_contain": 584,
+      "ga6_scan": 41,
+      "ga8_scan": 45
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 3,
+    "attempts_uncut": 5,
+    "cut_total": 2210,
+    "memo_hits": 2,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 248,
+     "cmp": 134,
+     "div": 20,
+     "mul": 304
+    },
+    "savings_cnt_tot": 706,
+    "savings_copied": {
+     "add": 140,
+     "cmp": 64,
+     "div": 20,
+     "mul": 128
+    },
+    "savings_copied_tot": 352,
+    "savings_site": {
+     "add": 108,
+     "cmp": 70,
+     "div": 0,
+     "mul": 176
+    },
+    "savings_site_tot": 354,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 2210,
+    "new_glue_floor": 1291,
+    "probe_share_floor_exact": "1291/2916"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 14,
+   "n_cells135": 6,
+   "n_glued": 4,
+   "n_walked": 6,
+   "n_walls": 3,
+   "net": "rand14",
+   "times_sec": {
+    "total": 0.1519489288330078
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 11,
+     "n_equalterm_pairs": 3,
+     "n_glued_cells": 6,
+     "n_merge_attempts": 3,
+     "n_merges_blocked": 0,
+     "n_merges_done": 3
+    },
+    "classes": {
+     "new": 1033,
+     "output": 1223,
+     "probe": 1311
+    },
+    "copied": 2534,
+    "f1_glue_match_171": true,
+    "glue_total": 3567,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "1033/3567",
+     "output": "1223/3567",
+     "probe": "437/1189"
+    },
+    "site_new": 1033,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 719
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1223
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 221
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 83
+      }
+     },
+     "n_output_windows": 3,
+     "new": 1033,
+     "output": 1223,
+     "per_class": {
+      "new": {
+       "add": 216,
+       "cmp": 441,
+       "div": 0,
+       "mul": 376
+      },
+      "output": {
+       "add": 399,
+       "cmp": 178,
+       "div": 84,
+       "mul": 562
+      },
+      "probe": {
+       "add": 586,
+       "cmp": 251,
+       "div": 0,
+       "mul": 474
+      }
+     },
+     "probe": 1311,
+     "site_lines": {
+      "fp_scan": 47,
+      "ga5_area": 139,
+      "ga5_contain": 616,
+      "ga6_scan": 119,
+      "ga8_scan": 112
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1020,
+     "output": 2960,
+     "probe": 4642
+    },
+    "copied": 7602,
+    "frozen_ops_match": true,
+    "glue_total": 8622,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "170/1437",
+     "output": "1480/4311",
+     "probe": "2321/4311"
+    },
+    "site_new": 1020,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 1737
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 6,
+       "ops": 3331
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 719
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1223
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 221
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 83
+      }
+     },
+     "n_output_windows": 6,
+     "new": 1020,
+     "output": 2960,
+     "per_class": {
+      "new": {
+       "add": 216,
+       "cmp": 428,
+       "div": 0,
+       "mul": 376
+      },
+      "output": {
+       "add": 921,
+       "cmp": 433,
+       "div": 204,
+       "mul": 1402
+      },
+      "probe": {
+       "add": 1579,
+       "cmp": 723,
+       "div": 240,
+       "mul": 2100
+      }
+     },
+     "probe": 4642,
+     "site_lines": {
+      "fp_scan": 45,
+      "ga5_area": 139,
+      "ga5_contain": 616,
+      "ga6_scan": 113,
+      "ga8_scan": 107
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 3,
+    "attempts_uncut": 3,
+    "cut_total": 3567,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 3567,
+    "new_glue_floor": 2256,
+    "probe_share_floor_exact": "752/1189"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 16,
+   "n_cells135": 9,
+   "n_glued": 6,
+   "n_walked": 9,
+   "n_walls": 4,
+   "net": "rand16",
+   "times_sec": {
+    "total": 0.21075677871704102
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 17,
+     "n_glued_cells": 8,
+     "n_merge_attempts": 19,
+     "n_merges_blocked": 5,
+     "n_merges_done": 14
+    },
+    "classes": {
+     "new": 7313,
+     "output": 4345,
+     "probe": 15102
+    },
+    "copied": 19447,
+    "f1_glue_match_171": true,
+    "glue_total": 26760,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "7313/26760",
+     "output": "869/5352",
+     "probe": "2517/4460"
+    },
+    "site_new": 7313,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2068
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 923
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4345
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 13,
+       "ops": 10210
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 14,
+       "ops": 1384
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 14,
+       "ops": 517
+      }
+     },
+     "n_output_windows": 6,
+     "new": 7313,
+     "output": 4345,
+     "per_class": {
+      "new": {
+       "add": 1767,
+       "cmp": 2400,
+       "div": 0,
+       "mul": 3146
+      },
+      "output": {
+       "add": 1303,
+       "cmp": 620,
+       "div": 304,
+       "mul": 2118
+      },
+      "probe": {
+       "add": 5256,
+       "cmp": 2346,
+       "div": 698,
+       "mul": 6802
+      }
+     },
+     "probe": 15102,
+     "site_lines": {
+      "fp_scan": 76,
+      "ga5_area": 947,
+      "ga5_contain": 5364,
+      "ga6_scan": 423,
+      "ga8_scan": 503
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 7318,
+     "output": 6641,
+     "probe": 37502
+    },
+    "copied": 44143,
+    "frozen_ops_match": true,
+    "glue_total": 51461,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "7318/51461",
+     "output": "6641/51461",
+     "probe": "37502/51461"
+    },
+    "site_new": 7318,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 2,
+       "ops": 2296
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 20,
+       "ops": 22400
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2068
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 923
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4345
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 13,
+       "ops": 10210
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 14,
+       "ops": 1384
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 14,
+       "ops": 517
+      }
+     },
+     "n_output_windows": 8,
+     "new": 7318,
+     "output": 6641,
+     "per_class": {
+      "new": {
+       "add": 1767,
+       "cmp": 2405,
+       "div": 0,
+       "mul": 3146
+      },
+      "output": {
+       "add": 1940,
+       "cmp": 953,
+       "div": 464,
+       "mul": 3284
+      },
+      "probe": {
+       "add": 11573,
+       "cmp": 5551,
+       "div": 2298,
+       "mul": 18080
+      }
+     },
+     "probe": 37502,
+     "site_lines": {
+      "fp_scan": 76,
+      "ga5_area": 947,
+      "ga5_contain": 5364,
+      "ga6_scan": 424,
+      "ga8_scan": 507
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 19,
+    "attempts_uncut": 19,
+    "cut_total": 26760,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 26760,
+    "new_glue_floor": 11658,
+    "probe_share_floor_exact": "1943/4460"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 17,
+   "n_cells135": 22,
+   "n_glued": 8,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand17",
+   "times_sec": {
+    "total": 1.6982982158660889
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 26,
+     "n_equalterm_pairs": 18,
+     "n_glued_cells": 7,
+     "n_merge_attempts": 25,
+     "n_merges_blocked": 12,
+     "n_merges_done": 11
+    },
+    "classes": {
+     "new": 7359,
+     "output": 3160,
+     "probe": 12501
+    },
+    "copied": 15661,
+    "f1_glue_match_171": true,
+    "glue_total": 23020,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "7359/23020",
+     "output": "158/1151",
+     "probe": "12501/23020"
+    },
+    "site_new": 7359,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1620
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 5,
+       "ops": 3160
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 20,
+       "ops": 8931
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 11,
+       "ops": 910
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 11,
+       "ops": 344
+      }
+     },
+     "n_output_windows": 5,
+     "new": 7359,
+     "output": 3160,
+     "per_class": {
+      "new": {
+       "add": 1907,
+       "cmp": 2128,
+       "div": 0,
+       "mul": 3324
+      },
+      "output": {
+       "add": 948,
+       "cmp": 460,
+       "div": 224,
+       "mul": 1528
+      },
+      "probe": {
+       "add": 4500,
+       "cmp": 1979,
+       "div": 606,
+       "mul": 5416
+      }
+     },
+     "probe": 12501,
+     "site_lines": {
+      "fp_area": 106,
+      "fp_contain": 376,
+      "fp_scan": 41,
+      "ga5_area": 1099,
+      "ga5_contain": 5092,
+      "ga6_scan": 250,
+      "ga8_scan": 395
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 7349,
+     "output": 5028,
+     "probe": 27337
+    },
+    "copied": 32365,
+    "frozen_ops_match": true,
+    "glue_total": 39714,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "7349/39714",
+     "output": "838/6619",
+     "probe": "27337/39714"
+    },
+    "site_new": 7349,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 2,
+       "ops": 1868
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 16,
+       "ops": 14836
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1620
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 5,
+       "ops": 3160
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 20,
+       "ops": 8931
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 11,
+       "ops": 910
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 11,
+       "ops": 344
+      }
+     },
+     "n_output_windows": 7,
+     "new": 7349,
+     "output": 5028,
+     "per_class": {
+      "new": {
+       "add": 1907,
+       "cmp": 2118,
+       "div": 0,
+       "mul": 3324
+      },
+      "output": {
+       "add": 1477,
+       "cmp": 725,
+       "div": 360,
+       "mul": 2466
+      },
+      "probe": {
+       "add": 8729,
+       "cmp": 4080,
+       "div": 1694,
+       "mul": 12834
+      }
+     },
+     "probe": 27337,
+     "site_lines": {
+      "fp_area": 106,
+      "fp_contain": 376,
+      "fp_scan": 39,
+      "ga5_area": 1099,
+      "ga5_contain": 5092,
+      "ga6_scan": 242,
+      "ga8_scan": 395
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 21,
+    "attempts_uncut": 25,
+    "cut_total": 20820,
+    "memo_hits": 4,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 734,
+     "cmp": 402,
+     "div": 76,
+     "mul": 988
+    },
+    "savings_cnt_tot": 2200,
+    "savings_copied": {
+     "add": 450,
+     "cmp": 202,
+     "div": 76,
+     "mul": 508
+    },
+    "savings_copied_tot": 1236,
+    "savings_site": {
+     "add": 284,
+     "cmp": 200,
+     "div": 0,
+     "mul": 480
+    },
+    "savings_site_tot": 964,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 20820,
+    "new_glue_floor": 10519,
+    "probe_share_floor_exact": "10519/23020"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 18,
+   "n_cells135": 18,
+   "n_glued": 7,
+   "n_walked": 18,
+   "n_walls": 6,
+   "net": "rand18",
+   "times_sec": {
+    "total": 0.9200229644775391
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 15,
+     "n_glued_cells": 9,
+     "n_merge_attempts": 16,
+     "n_merges_blocked": 3,
+     "n_merges_done": 13
+    },
+    "classes": {
+     "new": 6363,
+     "output": 6667,
+     "probe": 11119
+    },
+    "copied": 17786,
+    "f1_glue_match_171": true,
+    "glue_total": 24149,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "6363/24149",
+     "output": "6667/24149",
+     "probe": "11119/24149"
+    },
+    "site_new": 6363,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2067
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 932
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 8,
+       "ops": 6667
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 8,
+       "ops": 6346
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 13,
+       "ops": 1280
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 13,
+       "ops": 494
+      }
+     },
+     "n_output_windows": 8,
+     "new": 6363,
+     "output": 6667,
+     "per_class": {
+      "new": {
+       "add": 1476,
+       "cmp": 2253,
+       "div": 0,
+       "mul": 2634
+      },
+      "output": {
+       "add": 1973,
+       "cmp": 952,
+       "div": 476,
+       "mul": 3266
+      },
+      "probe": {
+       "add": 4048,
+       "cmp": 1751,
+       "div": 454,
+       "mul": 4866
+      }
+     },
+     "probe": 11119,
+     "site_lines": {
+      "fp_scan": 95,
+      "ga5_area": 780,
+      "ga5_contain": 4504,
+      "ga6_scan": 475,
+      "ga8_scan": 509
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 6363,
+     "output": 7859,
+     "probe": 34376
+    },
+    "copied": 42235,
+    "frozen_ops_match": true,
+    "glue_total": 48598,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "6363/48598",
+     "output": "7859/48598",
+     "probe": "17188/24299"
+    },
+    "site_new": 6363,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 1,
+       "ops": 1192
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 21,
+       "ops": 23257
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2067
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 932
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 8,
+       "ops": 6667
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 8,
+       "ops": 6346
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 13,
+       "ops": 1280
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 13,
+       "ops": 494
+      }
+     },
+     "n_output_windows": 9,
+     "new": 6363,
+     "output": 7859,
+     "per_class": {
+      "new": {
+       "add": 1476,
+       "cmp": 2253,
+       "div": 0,
+       "mul": 2634
+      },
+      "output": {
+       "add": 2307,
+       "cmp": 1130,
+       "div": 556,
+       "mul": 3866
+      },
+      "probe": {
+       "add": 10569,
+       "cmp": 5041,
+       "div": 2134,
+       "mul": 16632
+      }
+     },
+     "probe": 34376,
+     "site_lines": {
+      "fp_scan": 95,
+      "ga5_area": 780,
+      "ga5_contain": 4504,
+      "ga6_scan": 475,
+      "ga8_scan": 509
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 16,
+    "attempts_uncut": 16,
+    "cut_total": 24149,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 24149,
+    "new_glue_floor": 13030,
+    "probe_share_floor_exact": "13030/24149"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 19,
+   "n_cells135": 22,
+   "n_glued": 9,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand19",
+   "times_sec": {
+    "total": 1.8774309158325195
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 32,
+     "n_equalterm_pairs": 17,
+     "n_glued_cells": 8,
+     "n_merge_attempts": 19,
+     "n_merges_blocked": 5,
+     "n_merges_done": 14
+    },
+    "classes": {
+     "new": 7234,
+     "output": 4324,
+     "probe": 14995
+    },
+    "copied": 19319,
+    "f1_glue_match_171": true,
+    "glue_total": 26553,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "7234/26553",
+     "output": "4324/26553",
+     "probe": "14995/26553"
+    },
+    "site_new": 7234,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2094
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 923
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4324
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 13,
+       "ops": 10082
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 14,
+       "ops": 1379
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 14,
+       "ops": 517
+      }
+     },
+     "n_output_windows": 6,
+     "new": 7234,
+     "output": 4324,
+     "per_class": {
+      "new": {
+       "add": 1738,
+       "cmp": 2396,
+       "div": 0,
+       "mul": 3100
+      },
+      "output": {
+       "add": 1305,
+       "cmp": 617,
+       "div": 304,
+       "mul": 2098
+      },
+      "probe": {
+       "add": 5210,
+       "cmp": 2327,
+       "div": 698,
+       "mul": 6760
+      }
+     },
+     "probe": 14995,
+     "site_lines": {
+      "fp_scan": 78,
+      "ga5_area": 923,
+      "ga5_contain": 5296,
+      "ga6_scan": 420,
+      "ga8_scan": 517
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 7238,
+     "output": 6552,
+     "probe": 37353
+    },
+    "copied": 43905,
+    "frozen_ops_match": true,
+    "glue_total": 51143,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "7238/51143",
+     "output": "6552/51143",
+     "probe": "37353/51143"
+    },
+    "site_new": 7238,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 2,
+       "ops": 2228
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 20,
+       "ops": 22358
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 22,
+       "ops": 2094
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 22,
+       "ops": 923
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4324
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 13,
+       "ops": 10082
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 14,
+       "ops": 1379
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 14,
+       "ops": 517
+      }
+     },
+     "n_output_windows": 8,
+     "new": 7238,
+     "output": 6552,
+     "per_class": {
+      "new": {
+       "add": 1738,
+       "cmp": 2400,
+       "div": 0,
+       "mul": 3100
+      },
+      "output": {
+       "add": 1925,
+       "cmp": 933,
+       "div": 464,
+       "mul": 3230
+      },
+      "probe": {
+       "add": 11511,
+       "cmp": 5514,
+       "div": 2298,
+       "mul": 18030
+      }
+     },
+     "probe": 37353,
+     "site_lines": {
+      "fp_scan": 78,
+      "ga5_area": 923,
+      "ga5_contain": 5296,
+      "ga6_scan": 421,
+      "ga8_scan": 520
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 19,
+    "attempts_uncut": 19,
+    "cut_total": 26553,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 26553,
+    "new_glue_floor": 11558,
+    "probe_share_floor_exact": "11558/26553"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 20,
+   "n_cells135": 22,
+   "n_glued": 8,
+   "n_walked": 22,
+   "n_walls": 7,
+   "net": "rand20",
+   "times_sec": {
+    "total": 1.7108500003814697
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 15,
+     "n_equalterm_pairs": 6,
+     "n_glued_cells": 7,
+     "n_merge_attempts": 7,
+     "n_merges_blocked": 2,
+     "n_merges_done": 5
+    },
+    "classes": {
+     "new": 2427,
+     "output": 1464,
+     "probe": 4203
+    },
+    "copied": 5667,
+    "f1_glue_match_171": true,
+    "glue_total": 8094,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "809/2698",
+     "output": "244/1349",
+     "probe": "1401/2698"
+    },
+    "site_new": 2427,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1011
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 426
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1464
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 2140
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 5,
+       "ops": 457
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 5,
+       "ops": 169
+      }
+     },
+     "n_output_windows": 3,
+     "new": 2427,
+     "output": 1464,
+     "per_class": {
+      "new": {
+       "add": 554,
+       "cmp": 905,
+       "div": 0,
+       "mul": 968
+      },
+      "output": {
+       "add": 469,
+       "cmp": 213,
+       "div": 100,
+       "mul": 682
+      },
+      "probe": {
+       "add": 1606,
+       "cmp": 691,
+       "div": 144,
+       "mul": 1762
+      }
+     },
+     "probe": 4203,
+     "site_lines": {
+      "fp_scan": 64,
+      "ga5_area": 343,
+      "ga5_contain": 1600,
+      "ga6_scan": 264,
+      "ga8_scan": 156
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 2425,
+     "output": 4343,
+     "probe": 9938
+    },
+    "copied": 14281,
+    "frozen_ops_match": true,
+    "glue_total": 16706,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "2425/16706",
+     "output": "4343/16706",
+     "probe": "4969/8353"
+    },
+    "site_new": 2425,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 4,
+       "ops": 2879
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 8,
+       "ops": 5735
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1011
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 426
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1464
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 2140
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 5,
+       "ops": 457
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 5,
+       "ops": 169
+      }
+     },
+     "n_output_windows": 7,
+     "new": 2425,
+     "output": 4343,
+     "per_class": {
+      "new": {
+       "add": 554,
+       "cmp": 903,
+       "div": 0,
+       "mul": 968
+      },
+      "output": {
+       "add": 1312,
+       "cmp": 631,
+       "div": 300,
+       "mul": 2100
+      },
+      "probe": {
+       "add": 3285,
+       "cmp": 1521,
+       "div": 544,
+       "mul": 4588
+      }
+     },
+     "probe": 9938,
+     "site_lines": {
+      "fp_scan": 66,
+      "ga5_area": 343,
+      "ga5_contain": 1600,
+      "ga6_scan": 266,
+      "ga8_scan": 150
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 7,
+    "attempts_uncut": 7,
+    "cut_total": 8094,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 8094,
+    "new_glue_floor": 3891,
+    "probe_share_floor_exact": "1297/2698"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 21,
+   "n_cells135": 12,
+   "n_glued": 7,
+   "n_walked": 12,
+   "n_walls": 5,
+   "net": "rand21",
+   "times_sec": {
+    "total": 0.4036128520965576
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 15,
+     "n_equalterm_pairs": 6,
+     "n_glued_cells": 7,
+     "n_merge_attempts": 7,
+     "n_merges_blocked": 2,
+     "n_merges_done": 5
+    },
+    "classes": {
+     "new": 2427,
+     "output": 1470,
+     "probe": 4210
+    },
+    "copied": 5680,
+    "f1_glue_match_171": true,
+    "glue_total": 8107,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "2427/8107",
+     "output": "1470/8107",
+     "probe": "4210/8107"
+    },
+    "site_new": 2427,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1011
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 426
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1470
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 2150
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 5,
+       "ops": 454
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 5,
+       "ops": 169
+      }
+     },
+     "n_output_windows": 3,
+     "new": 2427,
+     "output": 1470,
+     "per_class": {
+      "new": {
+       "add": 554,
+       "cmp": 905,
+       "div": 0,
+       "mul": 968
+      },
+      "output": {
+       "add": 471,
+       "cmp": 213,
+       "div": 100,
+       "mul": 686
+      },
+      "probe": {
+       "add": 1612,
+       "cmp": 696,
+       "div": 144,
+       "mul": 1758
+      }
+     },
+     "probe": 4210,
+     "site_lines": {
+      "fp_scan": 64,
+      "ga5_area": 343,
+      "ga5_contain": 1600,
+      "ga6_scan": 264,
+      "ga8_scan": 156
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 2425,
+     "output": 4400,
+     "probe": 9863
+    },
+    "copied": 14263,
+    "frozen_ops_match": true,
+    "glue_total": 16688,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "2425/16688",
+     "output": "275/1043",
+     "probe": "1409/2384"
+    },
+    "site_new": 2425,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 4,
+       "ops": 2930
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 8,
+       "ops": 5653
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 12,
+       "ops": 1011
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 12,
+       "ops": 426
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1470
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 4,
+       "ops": 2150
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 5,
+       "ops": 454
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 5,
+       "ops": 169
+      }
+     },
+     "n_output_windows": 7,
+     "new": 2425,
+     "output": 4400,
+     "per_class": {
+      "new": {
+       "add": 554,
+       "cmp": 903,
+       "div": 0,
+       "mul": 968
+      },
+      "output": {
+       "add": 1327,
+       "cmp": 643,
+       "div": 300,
+       "mul": 2130
+      },
+      "probe": {
+       "add": 3257,
+       "cmp": 1506,
+       "div": 544,
+       "mul": 4556
+      }
+     },
+     "probe": 9863,
+     "site_lines": {
+      "fp_scan": 66,
+      "ga5_area": 343,
+      "ga5_contain": 1600,
+      "ga6_scan": 266,
+      "ga8_scan": 150
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 7,
+    "attempts_uncut": 7,
+    "cut_total": 8107,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 8107,
+    "new_glue_floor": 3897,
+    "probe_share_floor_exact": "3897/8107"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 24,
+   "n_cells135": 12,
+   "n_glued": 7,
+   "n_walked": 12,
+   "n_walls": 5,
+   "net": "rand24",
+   "times_sec": {
+    "total": 0.3998236656188965
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 26,
+     "n_equalterm_pairs": 11,
+     "n_glued_cells": 8,
+     "n_merge_attempts": 12,
+     "n_merges_blocked": 2,
+     "n_merges_done": 10
+    },
+    "classes": {
+     "new": 4599,
+     "output": 3894,
+     "probe": 7806
+    },
+    "copied": 11700,
+    "f1_glue_match_171": true,
+    "glue_total": 16299,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "511/1811",
+     "output": "1298/5433",
+     "probe": "2602/5433"
+    },
+    "site_new": 4599,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1607
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 708
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 3894
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 6,
+       "ops": 4242
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 10,
+       "ops": 911
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 10,
+       "ops": 338
+      }
+     },
+     "n_output_windows": 6,
+     "new": 4599,
+     "output": 3894,
+     "per_class": {
+      "new": {
+       "add": 1061,
+       "cmp": 1656,
+       "div": 0,
+       "mul": 1882
+      },
+      "output": {
+       "add": 1195,
+       "cmp": 557,
+       "div": 280,
+       "mul": 1862
+      },
+      "probe": {
+       "add": 2873,
+       "cmp": 1249,
+       "div": 310,
+       "mul": 3374
+      }
+     },
+     "probe": 7806,
+     "site_lines": {
+      "fp_scan": 75,
+      "ga5_area": 588,
+      "ga5_contain": 3188,
+      "ga6_scan": 349,
+      "ga8_scan": 399
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 4585,
+     "output": 5759,
+     "probe": 22782
+    },
+    "copied": 28541,
+    "frozen_ops_match": true,
+    "glue_total": 33126,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "4585/33126",
+     "output": "5759/33126",
+     "probe": "3797/5521"
+    },
+    "site_new": 4585,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 2,
+       "ops": 1865
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 16,
+       "ops": 14976
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1607
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 708
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 3894
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 6,
+       "ops": 4242
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 10,
+       "ops": 911
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 10,
+       "ops": 338
+      }
+     },
+     "n_output_windows": 8,
+     "new": 4585,
+     "output": 5759,
+     "per_class": {
+      "new": {
+       "add": 1061,
+       "cmp": 1642,
+       "div": 0,
+       "mul": 1882
+      },
+      "output": {
+       "add": 1724,
+       "cmp": 823,
+       "div": 416,
+       "mul": 2796
+      },
+      "probe": {
+       "add": 7175,
+       "cmp": 3387,
+       "div": 1398,
+       "mul": 10822
+      }
+     },
+     "probe": 22782,
+     "site_lines": {
+      "fp_scan": 73,
+      "ga5_area": 588,
+      "ga5_contain": 3188,
+      "ga6_scan": 341,
+      "ga8_scan": 395
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 12,
+    "attempts_uncut": 12,
+    "cut_total": 16299,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 16299,
+    "new_glue_floor": 8493,
+    "probe_share_floor_exact": "2831/5433"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 26,
+   "n_cells135": 18,
+   "n_glued": 8,
+   "n_walked": 18,
+   "n_walls": 6,
+   "net": "rand26",
+   "times_sec": {
+    "total": 0.9171280860900879
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 26,
+     "n_equalterm_pairs": 10,
+     "n_glued_cells": 9,
+     "n_merge_attempts": 11,
+     "n_merges_blocked": 2,
+     "n_merges_done": 9
+    },
+    "classes": {
+     "new": 4260,
+     "output": 4035,
+     "probe": 6725
+    },
+    "copied": 10760,
+    "f1_glue_match_171": true,
+    "glue_total": 15020,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "213/751",
+     "output": "807/3004",
+     "probe": "1345/3004"
+    },
+    "site_new": 4260,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1600
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 708
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4035
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 5,
+       "ops": 3366
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 9,
+       "ops": 742
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 309
+      }
+     },
+     "n_output_windows": 6,
+     "new": 4260,
+     "output": 4035,
+     "per_class": {
+      "new": {
+       "add": 949,
+       "cmp": 1623,
+       "div": 0,
+       "mul": 1688
+      },
+      "output": {
+       "add": 1212,
+       "cmp": 575,
+       "div": 292,
+       "mul": 1956
+      },
+      "probe": {
+       "add": 2518,
+       "cmp": 1077,
+       "div": 254,
+       "mul": 2876
+      }
+     },
+     "probe": 6725,
+     "site_lines": {
+      "fp_scan": 91,
+      "ga5_area": 519,
+      "ga5_contain": 2868,
+      "ga6_scan": 384,
+      "ga8_scan": 398
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 4248,
+     "output": 6858,
+     "probe": 20662
+    },
+    "copied": 27520,
+    "frozen_ops_match": true,
+    "glue_total": 31768,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "531/3971",
+     "output": "3429/15884",
+     "probe": "10331/15884"
+    },
+    "site_new": 4248,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 2823
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 15,
+       "ops": 13937
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1600
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 708
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 6,
+       "ops": 4035
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 5,
+       "ops": 3366
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 9,
+       "ops": 742
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 309
+      }
+     },
+     "n_output_windows": 9,
+     "new": 4248,
+     "output": 6858,
+     "per_class": {
+      "new": {
+       "add": 949,
+       "cmp": 1611,
+       "div": 0,
+       "mul": 1688
+      },
+      "output": {
+       "add": 2017,
+       "cmp": 979,
+       "div": 496,
+       "mul": 3366
+      },
+      "probe": {
+       "add": 6497,
+       "cmp": 3049,
+       "div": 1274,
+       "mul": 9842
+      }
+     },
+     "probe": 20662,
+     "site_lines": {
+      "fp_scan": 89,
+      "ga5_area": 519,
+      "ga5_contain": 2868,
+      "ga6_scan": 376,
+      "ga8_scan": 396
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 11,
+    "attempts_uncut": 11,
+    "cut_total": 15020,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 15020,
+    "new_glue_floor": 8295,
+    "probe_share_floor_exact": "1659/3004"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 29,
+   "n_cells135": 18,
+   "n_glued": 9,
+   "n_walked": 18,
+   "n_walls": 6,
+   "net": "rand29",
+   "times_sec": {
+    "total": 0.9482681751251221
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 11,
+     "n_equalterm_pairs": 3,
+     "n_glued_cells": 6,
+     "n_merge_attempts": 3,
+     "n_merges_blocked": 0,
+     "n_merges_done": 3
+    },
+    "classes": {
+     "new": 1062,
+     "output": 1300,
+     "probe": 1362
+    },
+    "copied": 2662,
+    "f1_glue_match_171": true,
+    "glue_total": 3724,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "531/1862",
+     "output": "325/931",
+     "probe": "681/1862"
+    },
+    "site_new": 1062,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 739
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1300
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 252
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 83
+      }
+     },
+     "n_output_windows": 3,
+     "new": 1062,
+     "output": 1300,
+     "per_class": {
+      "new": {
+       "add": 227,
+       "cmp": 441,
+       "div": 0,
+       "mul": 394
+      },
+      "output": {
+       "add": 433,
+       "cmp": 197,
+       "div": 84,
+       "mul": 586
+      },
+      "probe": {
+       "add": 602,
+       "cmp": 256,
+       "div": 0,
+       "mul": 504
+      }
+     },
+     "probe": 1362,
+     "site_lines": {
+      "fp_scan": 47,
+      "ga5_area": 147,
+      "ga5_contain": 644,
+      "ga6_scan": 114,
+      "ga8_scan": 110
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1052,
+     "output": 2988,
+     "probe": 4808
+    },
+    "copied": 7796,
+    "frozen_ops_match": true,
+    "glue_total": 8848,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "263/2212",
+     "output": "747/2212",
+     "probe": "601/1106"
+    },
+    "site_new": 1052,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 3,
+       "ops": 1688
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 6,
+       "ops": 3446
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 739
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 3,
+       "ops": 1300
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 3,
+       "ops": 252
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 3,
+       "ops": 83
+      }
+     },
+     "n_output_windows": 6,
+     "new": 1052,
+     "output": 2988,
+     "per_class": {
+      "new": {
+       "add": 227,
+       "cmp": 431,
+       "div": 0,
+       "mul": 394
+      },
+      "output": {
+       "add": 944,
+       "cmp": 440,
+       "div": 204,
+       "mul": 1400
+      },
+      "probe": {
+       "add": 1638,
+       "cmp": 758,
+       "div": 240,
+       "mul": 2172
+      }
+     },
+     "probe": 4808,
+     "site_lines": {
+      "fp_scan": 45,
+      "ga5_area": 147,
+      "ga5_contain": 644,
+      "ga6_scan": 110,
+      "ga8_scan": 106
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 3,
+    "attempts_uncut": 3,
+    "cut_total": 3724,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 3724,
+    "new_glue_floor": 2362,
+    "probe_share_floor_exact": "1181/1862"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 1,
+   "n_cells135": 9,
+   "n_glued": 6,
+   "n_walked": 9,
+   "n_walls": 4,
+   "net": "rand01",
+   "times_sec": {
+    "total": 0.20956206321716309
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 26,
+     "n_equalterm_pairs": 18,
+     "n_glued_cells": 7,
+     "n_merge_attempts": 25,
+     "n_merges_blocked": 12,
+     "n_merges_done": 11
+    },
+    "classes": {
+     "new": 7563,
+     "output": 3107,
+     "probe": 12809
+    },
+    "copied": 15916,
+    "f1_glue_match_171": true,
+    "glue_total": 23479,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "7563/23479",
+     "output": "3107/23479",
+     "probe": "12809/23479"
+    },
+    "site_new": 7563,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1600
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 5,
+       "ops": 3107
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 20,
+       "ops": 9250
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 11,
+       "ops": 917
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 11,
+       "ops": 346
+      }
+     },
+     "n_output_windows": 5,
+     "new": 7563,
+     "output": 3107,
+     "per_class": {
+      "new": {
+       "add": 1955,
+       "cmp": 2186,
+       "div": 0,
+       "mul": 3422
+      },
+      "output": {
+       "add": 924,
+       "cmp": 447,
+       "div": 224,
+       "mul": 1512
+      },
+      "probe": {
+       "add": 4498,
+       "cmp": 1973,
+       "div": 646,
+       "mul": 5692
+      }
+     },
+     "probe": 12809,
+     "site_lines": {
+      "fp_area": 98,
+      "fp_contain": 352,
+      "fp_scan": 45,
+      "ga5_area": 1103,
+      "ga5_contain": 5316,
+      "ga6_scan": 250,
+      "ga8_scan": 399
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 7553,
+     "output": 4985,
+     "probe": 27634
+    },
+    "copied": 32619,
+    "frozen_ops_match": true,
+    "glue_total": 40172,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "91/484",
+     "output": "4985/40172",
+     "probe": "13817/20086"
+    },
+    "site_new": 7553,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 2,
+       "ops": 1878
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 16,
+       "ops": 14825
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 18,
+       "ops": 1600
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 18,
+       "ops": 696
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 5,
+       "ops": 3107
+      },
+      "L4_CANDPOLY:probe": {
+       "n_windows": 20,
+       "ops": 9250
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 11,
+       "ops": 917
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 11,
+       "ops": 346
+      }
+     },
+     "n_output_windows": 7,
+     "new": 7553,
+     "output": 4985,
+     "per_class": {
+      "new": {
+       "add": 1955,
+       "cmp": 2176,
+       "div": 0,
+       "mul": 3422
+      },
+      "output": {
+       "add": 1463,
+       "cmp": 716,
+       "div": 360,
+       "mul": 2446
+      },
+      "probe": {
+       "add": 8739,
+       "cmp": 4067,
+       "div": 1734,
+       "mul": 13094
+      }
+     },
+     "probe": 27634,
+     "site_lines": {
+      "fp_area": 98,
+      "fp_contain": 352,
+      "fp_scan": 43,
+      "ga5_area": 1103,
+      "ga5_contain": 5316,
+      "ga6_scan": 242,
+      "ga8_scan": 399
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 21,
+    "attempts_uncut": 25,
+    "cut_total": 21493,
+    "memo_hits": 4,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 628,
+     "cmp": 346,
+     "div": 76,
+     "mul": 936
+    },
+    "savings_cnt_tot": 1986,
+    "savings_copied": {
+     "add": 364,
+     "cmp": 158,
+     "div": 76,
+     "mul": 488
+    },
+    "savings_copied_tot": 1086,
+    "savings_site": {
+     "add": 264,
+     "cmp": 188,
+     "div": 0,
+     "mul": 448
+    },
+    "savings_site_tot": 900,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 21493,
+    "new_glue_floor": 10670,
+    "probe_share_floor_exact": "10670/23479"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 4,
+   "n_cells135": 18,
+   "n_glued": 7,
+   "n_walked": 18,
+   "n_walls": 6,
+   "net": "rand04",
+   "times_sec": {
+    "total": 0.9076001644134521
+   }
+  },
+  {
+   "convA": {
+    "census": {
+     "n_adj_pairs": 11,
+     "n_equalterm_pairs": 4,
+     "n_glued_cells": 5,
+     "n_merge_attempts": 4,
+     "n_merges_blocked": 0,
+     "n_merges_done": 4
+    },
+    "classes": {
+     "new": 1269,
+     "output": 1713,
+     "probe": 1469
+    },
+    "copied": 3182,
+    "f1_glue_match_171": true,
+    "glue_total": 4451,
+    "output_ge_half": false,
+    "probe_ge_half": false,
+    "shares_exact": {
+     "new": "1269/4451",
+     "output": "1713/4451",
+     "probe": "1469/4451"
+    },
+    "site_new": 1269,
+    "taxonomy": {
+     "lines_cls": {
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 733
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 4,
+       "ops": 1713
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 4,
+       "ops": 335
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 4,
+       "ops": 113
+      }
+     },
+     "n_output_windows": 4,
+     "new": 1269,
+     "output": 1713,
+     "per_class": {
+      "new": {
+       "add": 296,
+       "cmp": 459,
+       "div": 0,
+       "mul": 514
+      },
+      "output": {
+       "add": 561,
+       "cmp": 256,
+       "div": 114,
+       "mul": 782
+      },
+      "probe": {
+       "add": 650,
+       "cmp": 277,
+       "div": 0,
+       "mul": 542
+      }
+     },
+     "probe": 1469,
+     "site_lines": {
+      "fp_scan": 30,
+      "ga5_area": 192,
+      "ga5_contain": 840,
+      "ga6_scan": 97,
+      "ga8_scan": 110
+     }
+    }
+   },
+   "convB": {
+    "census_byte_match": true,
+    "classes": {
+     "new": 1259,
+     "output": 2238,
+     "probe": 6022
+    },
+    "copied": 8260,
+    "frozen_ops_match": true,
+    "glue_total": 9519,
+    "output_ge_half": false,
+    "probe_ge_half": true,
+    "shares_exact": {
+     "new": "1259/9519",
+     "output": "746/3173",
+     "probe": "6022/9519"
+    },
+    "site_new": 1259,
+    "taxonomy": {
+     "lines_cls": {
+      "L1_BPOLY:output": {
+       "n_windows": 1,
+       "ops": 525
+      },
+      "L1_BPOLY:probe": {
+       "n_windows": 8,
+       "ops": 4553
+      },
+      "L2_BEDGES:probe": {
+       "n_windows": 9,
+       "ops": 733
+      },
+      "L3_BCKEYS:probe": {
+       "n_windows": 9,
+       "ops": 288
+      },
+      "L4_CANDPOLY:output": {
+       "n_windows": 4,
+       "ops": 1713
+      },
+      "L5A_FEDGES:probe": {
+       "n_windows": 4,
+       "ops": 335
+      },
+      "L5B_FCKEYS:probe": {
+       "n_windows": 4,
+       "ops": 113
+      }
+     },
+     "n_output_windows": 5,
+     "new": 1259,
+     "output": 2238,
+     "per_class": {
+      "new": {
+       "add": 296,
+       "cmp": 449,
+       "div": 0,
+       "mul": 514
+      },
+      "output": {
+       "add": 724,
+       "cmp": 328,
+       "div": 154,
+       "mul": 1032
+      },
+      "probe": {
+       "add": 2004,
+       "cmp": 936,
+       "div": 320,
+       "mul": 2762
+      }
+     },
+     "probe": 6022,
+     "site_lines": {
+      "fp_scan": 28,
+      "ga5_area": 192,
+      "ga5_contain": 840,
+      "ga6_scan": 93,
+      "ga8_scan": 106
+     }
+    }
+   },
+   "cut": {
+    "applied": true,
+    "attempts_fresh": 4,
+    "attempts_uncut": 4,
+    "cut_total": 4451,
+    "memo_hits": 0,
+    "product_identity": true,
+    "savings_cnt": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_cnt_tot": 0,
+    "savings_copied": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_copied_tot": 0,
+    "savings_site": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "savings_site_tot": 0,
+    "struct_identity": true
+   },
+   "floor": {
+    "memo_cut_floor": 4451,
+    "new_glue_floor": 2982,
+    "probe_share_floor_exact": "2982/4451"
+   },
+   "guards": {
+    "battery_cells_of_calls": 1,
+    "enum_guard_clean": true
+   },
+   "k": 25,
+   "n_cells135": 9,
+   "n_glued": 5,
+   "n_walked": 9,
+   "n_walls": 4,
+   "net": "rand25",
+   "times_sec": {
+    "total": 0.21577978134155273
+   }
+  }
+ ],
+ "smoke": false,
+ "unit": 191
+}

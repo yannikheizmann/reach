@@ -1,0 +1,33 @@
+census records: 8821
+atlas rows: 10000
+N = 8821 | Σc = 53550 | mean = 53550/8821 | SS_total = 1950374774/8821 = 221105.85806597891
+
+--- kill-bar (must be Fraction-identical to λ127's stored values) ---
+R²(T)      = 2146013060871195648930966507703063013/4859862958106398896573140177057106720 ≈ 0.44157892503770724 | groups: 24 | == stored: True
+R²(M-code) = 618323133131/496818966181020 ≈ 0.0012445642683168198 | groups: 2 | == stored: True
+
+--- λ131 headline values (mine vs the lane's committed) ---
+R²(n_functional)        = 0.972807818230285 (lane 0.972808) groups 9
+R²(T×n_functional)      = 0.9760262483185612 (lane 0.976026) groups 93
+R²(codes sorted tuple)  = 0.4415613778950877 (lane 0.441561) groups 17
+R²(certified_M)         = 0.2098266894438852 (lane 0.209827) groups 251
+R²(n_dead)              = 0.1305592641097953 (lane 0.130559) groups 3
+R²(flat_rich)           = 0.639092337710742 (lane 0.639092) groups 2
+R²(piece_merge)         = 0.6352661073338745 (lane 0.635266) groups 2
+R²(n_walls)             = 0.9509437106243884 (lane 0.950944) groups 9
+R²(n_lines)             = 0.9553354623487256 (lane 0.955335) groups 9
+
+--- the parameter-side ≤ baseline claim ---
+  PARAM T (class): 0.441579  ≤ baseline 0.441579: True
+  PARAM codes: 0.441561  ≤ baseline 0.441579: True
+  PARAM certified_M: 0.209827  ≤ baseline 0.441579: True
+  PARAM n_dead: 0.130559  ≤ baseline 0.441579: True
+  PARAM L1: 0.048602  ≤ baseline 0.441579: True
+  PARAM n_const_rows: 0.048602  ≤ baseline 0.441579: True
+  PARAM M-code: 0.001245  ≤ baseline 0.441579: True
+  PARAM p2a_kappa: 0.000000  ≤ baseline 0.441579: True
+  PARAM lvl1_kink_present: 0.000000  ≤ baseline 0.441579: True
+
+R²(T×n_functional) == lane's committed exact fraction: True
+lane results-l131.json keys: ['anchor_n_cells_exclusion_note', 'anchors', 'atlas_rows_1_to_10000', 'bars', 'date', 'denominator_N', 'descriptive_anchor_r2_cgeo_on_ncells', 'descriptive_ncells_response', 'determinism', 'features_cgeo', 'killbar', 'lane', 'ranking', 'redgreen', 'side126', 'ss_total_cgeo', 'wallclock_s']
+(exact-fraction comparison against the lane's stored singles below)

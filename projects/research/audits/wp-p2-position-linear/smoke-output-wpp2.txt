@@ -1,0 +1,6 @@
+Sun Nov 22 13:41:35 CET 2026
+WP-P2 standalone SMOKE BATTERY re-run (frozen smoke_battery, executor.py @ 92bafff)
+{"R_corrupt": {"err_curve_diff_points": 8, "stream_changed": true}, "R_e0": "ok", "R_fit_bil": {"u": ["1/2", "1"], "v": ["1", "2"]}, "R_fit_lin": ["1", "1/2", "1/2"], "R_fit_shared": "ok", "R_float": "raised", "R_rt": "ok", "R_tnull_points": 495, "loader_checks": 173}
+smoke done: 741 checks, 0 fails
+smoke_exit=0
+Sun Nov 22 13:41:42 CET 2026

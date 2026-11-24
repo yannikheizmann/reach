@@ -1,0 +1,37 @@
+== 1. orchestrator's detector screen re-run ==
+FLAGGED fold-a0-s1: ['rb2 lam=1/70 A!=B', 'rb2 lam=-272/223 A!=B']
+
+45 nets screened; flagged at-risk: 1 -> ['fold-a0-s1']
+  [PASS] detector screen exits 0
+  [PASS] screen flags exactly fold-a0-s1 (got 1: ['fold-a0-s1:'])
+  [PASS] 44/45 clean recorded
+  [PASS] recorded lambdas + A!=B reproduced by the screen
+== 2. MY OWN detection re-derivation (45 nets) ==
+  [PASS] cohort size 45 (got 45)
+  [PASS] my independent detection flags exactly fold-a0-s1 (got ['fold-a0-s1'])
+  [PASS] fold-a0-s1: all flagged classes A!=B (genuine kinks)
+  [PASS] fold-a0-s1: lambdas ['-272/223', '1/70'] == recorded [1/70, -272/223]
+  [PASS] fold-a0-s1: no level-1 coincidence
+  (my detection pass: 0.7s)
+== 3. fold-a0-s1 build + rescue + grids (first-hand) ==
+  build ok in 0.1s (W=3, P=5)
+  [PASS] class line ('4235/4096', '525/1024', '-3395/4096') rescued: geometric (wall ('121/128', '15/32', '-97/128'), lam=32/35)
+  [PASS] class line ('34119/32768', '-33673/65536', '54189/65536') rescued: geometric (wall ('153/128', '-151/256', '243/256'), lam=256/223)
+  [PASS] all flagged class lines rescued (2/2)
+  certified box M = 219.8522390870334 (recorded: 219.852)
+  [PASS] certified box M 219.8522390870334 == recorded 219.852
+  step-1/2 grid on [-M,M]^2: 0 fails (30.7s)
+  [PASS] certified-box step-1/2 grid clean (0 fails)
+  [PASS] exp-024-box grid clean (0 fails)
+== 4. synthetic coverage probe ==
+  [PASS] corrupt config (a): detector FLAGS (regime-B A!=B classes)
+  [PASS] corrupt config (a): exactly 3 A!=B classes, one per non-degenerate parent ([((0, 1), (0, 1), '2'), ((1, 0), (0, 1), '2'), ((1, 1), (0, 1), '2')])
+  [PASS] corrupt config (a): class line x-y=0 MISSING from wall set (walls: [(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))])
+  [PASS] corrupt config (a): the RESCUED classes' lines x=0, y=0 ARE walled (cross-parent adjacency)
+  [PASS] corrupt config (a): grid FAILS as predicted (496 fails; first: ((Fraction(2, 21), Fraction(2, 63)), Fraction(1, 1), Fraction(25, 21)))
+  [PASS] corrupt config (a): every failing point is on the x>y side of the missing class line, routed to the far side's constant piece (got=1, want=3(x-y)+1) — failure attributed to the class line alone
+  [PASS] dead-member config (b): detector does NOT flag (outw skip)
+  [PASS] dead-member config (b): the live member's own hamming-1 adjacency fires x-y=0 (rescued by the live filter)
+  [PASS] dead-member config (b): build clean (0 fails)
+
+STAGE2: 0 FAILURES

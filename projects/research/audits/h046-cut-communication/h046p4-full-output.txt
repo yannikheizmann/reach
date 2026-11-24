@@ -1,0 +1,147 @@
+SMOKE pencil: cells=2 law=PASS pocket_free
+SMOKE tr-bump-a1-s0: cells=16 pocketed_cls=1 eval=61/61
+SMOKE rnd-[2, 2, 4, 1]: cells=4 eval=15/15
+SMOKE rnd-[2, 3, 8, 1]: cells=9 eval=33/33
+SMOKE CLEAN; firing the preregistered arms
+A     fold-k1z2-s56    k1=2 cells=  9 fp= 3 pocketed_cls=1
+A     fold-k1z2-s58    k1=2 cells=  7 fp= 4 pocketed_cls=1
+A     fold-k1z2-s61    k1=2 cells=  8 fp= 4 pocketed_cls=2
+A     fold-k1z2-s99    k1=2 cells=  2 fp= 1 pocketed_cls=0
+A     bump-k1z2-s8     k1=2 cells=  8 fp= 3 pocketed_cls=1
+A     bump-k1z2-s9     k1=2 cells=  8 fp= 3 pocketed_cls=1
+A     bump-k1z2-s12    k1=2 cells=  6 fp= 2 pocketed_cls=1
+A     bump-k1z2-s19    k1=2 cells=  7 fp= 3 pocketed_cls=1
+A     bump-k1z2-s20    k1=2 cells=  5 fp= 2 pocketed_cls=1
+A     bump-k1z2-s31    k1=2 cells=  9 fp= 4 pocketed_cls=1
+A     bump-k1z2-s43    k1=2 cells=  8 fp= 3 pocketed_cls=1
+A     bump-k1z2-s92    k1=2 cells=  8 fp= 4 pocketed_cls=2
+A     bump-k1z2-s97    k1=2 cells=  5 fp= 2 pocketed_cls=1
+A     bump-k1z2-s99    k1=2 cells=  6 fp= 2 pocketed_cls=0
+B     fold-k13-s31     k1=3 cells= 12 fp= 4 pocketed_cls=1
+B     fold-k13-s37     k1=3 cells=  9 fp= 2 pocketed_cls=1
+B     fold-k13-s45     k1=3 cells=  5 fp= 2 pocketed_cls=1
+B     bump-k13-s4      k1=3 cells=  9 fp= 4 pocketed_cls=1
+B     bump-k13-s24     k1=3 cells= 10 fp= 3 pocketed_cls=1
+B     bump-k13-s45     k1=3 cells=  6 fp= 3 pocketed_cls=1
+B     bump-k13-s49     k1=3 cells=  4 fp= 1 pocketed_cls=0
+B     fold-k14-s0      k1=4 cells=  8 fp= 3 pocketed_cls=1
+B     fold-k14-s11     k1=4 cells= 13 fp= 3 pocketed_cls=1
+B     fold-k14-s31     k1=4 cells= 19 fp= 4 pocketed_cls=1
+B     fold-k14-s32     k1=4 cells= 10 fp= 4 pocketed_cls=1
+B     fold-k14-s40     k1=4 cells= 13 fp= 2 pocketed_cls=1
+B     fold-k14-s41     k1=4 cells=  5 fp= 2 pocketed_cls=1
+B     fold-k14-s43     k1=4 cells= 12 fp= 2 pocketed_cls=1
+B     fold-k14-s46     k1=4 cells= 10 fp= 2 pocketed_cls=1
+B     bump-k14-s0      k1=4 cells= 19 fp= 4 pocketed_cls=1
+B     bump-k14-s32     k1=4 cells=  8 fp= 2 pocketed_cls=1
+B     bump-k14-s49     k1=4 cells=  6 fp= 1 pocketed_cls=0
+C     rnd-[2, 1, 8, 1]-s49 k1=1 cells=  5 fp= 4 pocketed_cls=0
+C     rnd-[2, 2, 3, 1]-s19 k1=2 cells=  5 fp= 2 pocketed_cls=1
+C     rnd-[2, 2, 3, 1]-s20 k1=2 cells=  5 fp= 2 pocketed_cls=1
+C     rnd-[2, 2, 3, 1]-s99 k1=2 cells=  4 fp= 2 pocketed_cls=0
+C     rnd-[2, 2, 4, 1]-s41 k1=2 cells=  6 fp= 3 pocketed_cls=1
+C     rnd-[2, 2, 4, 1]-s44 k1=2 cells=  9 fp= 4 pocketed_cls=1
+C     rnd-[2, 2, 4, 1]-s85 k1=2 cells=  6 fp= 2 pocketed_cls=1
+C     rnd-[2, 2, 4, 1]-s99 k1=2 cells=  7 fp= 2 pocketed_cls=0
+C     rnd-[2, 2, 6, 1]-s26 k1=2 cells=  5 fp= 2 pocketed_cls=1
+C     rnd-[2, 2, 6, 1]-s37 k1=2 cells= 10 fp= 3 pocketed_cls=1
+C     rnd-[2, 2, 6, 1]-s90 k1=2 cells=  6 fp= 3 pocketed_cls=1
+C     rnd-[2, 2, 6, 1]-s99 k1=2 cells=  8 fp= 4 pocketed_cls=0
+C     rnd-[2, 2, 8, 1]-s13 k1=2 cells=  5 fp= 3 pocketed_cls=1
+C     rnd-[2, 2, 8, 1]-s44 k1=2 cells=  6 fp= 3 pocketed_cls=1
+C     rnd-[2, 2, 8, 1]-s99 k1=2 cells=  4 fp= 2 pocketed_cls=0
+C     rnd-[2, 2, 12, 1]-s13 k1=2 cells= 11 fp= 4 pocketed_cls=1
+C     rnd-[2, 2, 12, 1]-s18 k1=2 cells=  5 fp= 2 pocketed_cls=1
+C     rnd-[2, 2, 12, 1]-s19 k1=2 cells=  7 fp= 4 pocketed_cls=1
+D     rnd-[2, 3, 2, 1]-s12 k1=3 cells=  6 fp= 2 pocketed_cls=1
+D     rnd-[2, 3, 2, 1]-s23 k1=3 cells= 13 fp= 4 pocketed_cls=1
+D     rnd-[2, 3, 2, 1]-s48 k1=3 cells=  9 fp= 2 pocketed_cls=1
+D     rnd-[2, 3, 2, 1]-s59 k1=3 cells=  4 fp= 1 pocketed_cls=0
+D     rnd-[2, 3, 2, 1]-s86 k1=3 cells=  8 fp= 2 pocketed_cls=1
+D     rnd-[2, 3, 8, 1]-s24 k1=3 cells= 11 fp= 6 pocketed_cls=1
+D     rnd-[2, 3, 8, 1]-s37 k1=3 cells= 13 fp= 4 pocketed_cls=1
+D     rnd-[2, 3, 8, 1]-s59 k1=3 cells= 10 fp= 3 pocketed_cls=0
+D     rnd-[2, 3, 8, 1]-s78 k1=3 cells= 26 fp=12 pocketed_cls=1
+D     rnd-[2, 4, 2, 1]-s59 k1=4 cells=  7 fp= 1 pocketed_cls=0
+D     rnd-[2, 4, 2, 1]-s84 k1=4 cells=  5 fp= 2 pocketed_cls=1
+D     rnd-[2, 4, 8, 1]-s14 k1=4 cells= 17 fp= 4 pocketed_cls=1
+D     rnd-[2, 4, 8, 1]-s19 k1=4 cells=  8 fp= 3 pocketed_cls=1
+D     rnd-[2, 4, 8, 1]-s29 k1=4 cells= 13 fp= 3 pocketed_cls=1
+D     rnd-[2, 4, 8, 1]-s51 k1=4 cells= 15 fp= 7 pocketed_cls=2
+D     rnd-[2, 4, 8, 1]-s53 k1=4 cells= 16 fp= 3 pocketed_cls=1
+D     rnd-[2, 4, 8, 1]-s59 k1=4 cells= 26 fp=10 pocketed_cls=0
+D     rnd-[2, 4, 8, 1]-s92 k1=4 cells= 26 fp= 8 pocketed_cls=2
+
+AGGREGATES (preregistered): n_nets=1340 eval_ok=1340/1340
+  incidence A: 0.06
+  incidence B: 0.08
+  incidence B_k1_3: 0.06
+  incidence B_k1_4: 0.1
+  incidence C: 0.0241
+  incidence C_[2, 2, 12, 1]: 0.075
+  incidence C_[2, 2, 3, 1]: 0.02
+  incidence C_[2, 2, 4, 1]: 0.03
+  incidence C_[2, 2, 6, 1]: 0.03
+  incidence C_[2, 2, 8, 1]: 0.02
+  incidence C_k1_1: 0.0
+  incidence C_k1_2: 0.0295
+  incidence D: 0.035
+  incidence D_k1_3: 0.035
+  incidence D_k1_4: 0.035
+  pocketed nets: 55
+    A fold-k1z2-s56 k1=2 cells=9 pocketed_cls=1
+    A fold-k1z2-s58 k1=2 cells=7 pocketed_cls=1
+    A fold-k1z2-s61 k1=2 cells=8 pocketed_cls=2
+    A bump-k1z2-s8 k1=2 cells=8 pocketed_cls=1
+    A bump-k1z2-s9 k1=2 cells=8 pocketed_cls=1
+    A bump-k1z2-s12 k1=2 cells=6 pocketed_cls=1
+    A bump-k1z2-s19 k1=2 cells=7 pocketed_cls=1
+    A bump-k1z2-s20 k1=2 cells=5 pocketed_cls=1
+    A bump-k1z2-s31 k1=2 cells=9 pocketed_cls=1
+    A bump-k1z2-s43 k1=2 cells=8 pocketed_cls=1
+    A bump-k1z2-s92 k1=2 cells=8 pocketed_cls=2
+    A bump-k1z2-s97 k1=2 cells=5 pocketed_cls=1
+    B fold-k13-s31 k1=3 cells=12 pocketed_cls=1
+    B fold-k13-s37 k1=3 cells=9 pocketed_cls=1
+    B fold-k13-s45 k1=3 cells=5 pocketed_cls=1
+    B bump-k13-s4 k1=3 cells=9 pocketed_cls=1
+    B bump-k13-s24 k1=3 cells=10 pocketed_cls=1
+    B bump-k13-s45 k1=3 cells=6 pocketed_cls=1
+    B fold-k14-s0 k1=4 cells=8 pocketed_cls=1
+    B fold-k14-s11 k1=4 cells=13 pocketed_cls=1
+    B fold-k14-s31 k1=4 cells=19 pocketed_cls=1
+    B fold-k14-s32 k1=4 cells=10 pocketed_cls=1
+    B fold-k14-s40 k1=4 cells=13 pocketed_cls=1
+    B fold-k14-s41 k1=4 cells=5 pocketed_cls=1
+    B fold-k14-s43 k1=4 cells=12 pocketed_cls=1
+    B fold-k14-s46 k1=4 cells=10 pocketed_cls=1
+    B bump-k14-s0 k1=4 cells=19 pocketed_cls=1
+    B bump-k14-s32 k1=4 cells=8 pocketed_cls=1
+    C rnd-[2, 2, 3, 1]-s19 k1=2 cells=5 pocketed_cls=1
+    C rnd-[2, 2, 3, 1]-s20 k1=2 cells=5 pocketed_cls=1
+    C rnd-[2, 2, 4, 1]-s41 k1=2 cells=6 pocketed_cls=1
+    C rnd-[2, 2, 4, 1]-s44 k1=2 cells=9 pocketed_cls=1
+    C rnd-[2, 2, 4, 1]-s85 k1=2 cells=6 pocketed_cls=1
+    C rnd-[2, 2, 6, 1]-s26 k1=2 cells=5 pocketed_cls=1
+    C rnd-[2, 2, 6, 1]-s37 k1=2 cells=10 pocketed_cls=1
+    C rnd-[2, 2, 6, 1]-s90 k1=2 cells=6 pocketed_cls=1
+    C rnd-[2, 2, 8, 1]-s13 k1=2 cells=5 pocketed_cls=1
+    C rnd-[2, 2, 8, 1]-s44 k1=2 cells=6 pocketed_cls=1
+    C rnd-[2, 2, 12, 1]-s13 k1=2 cells=11 pocketed_cls=1
+    C rnd-[2, 2, 12, 1]-s18 k1=2 cells=5 pocketed_cls=1
+    C rnd-[2, 2, 12, 1]-s19 k1=2 cells=7 pocketed_cls=1
+    D rnd-[2, 3, 2, 1]-s12 k1=3 cells=6 pocketed_cls=1
+    D rnd-[2, 3, 2, 1]-s23 k1=3 cells=13 pocketed_cls=1
+    D rnd-[2, 3, 2, 1]-s48 k1=3 cells=9 pocketed_cls=1
+    D rnd-[2, 3, 2, 1]-s86 k1=3 cells=8 pocketed_cls=1
+    D rnd-[2, 3, 8, 1]-s24 k1=3 cells=11 pocketed_cls=1
+    D rnd-[2, 3, 8, 1]-s37 k1=3 cells=13 pocketed_cls=1
+    D rnd-[2, 3, 8, 1]-s78 k1=3 cells=26 pocketed_cls=1
+    D rnd-[2, 4, 2, 1]-s84 k1=4 cells=5 pocketed_cls=1
+    D rnd-[2, 4, 8, 1]-s14 k1=4 cells=17 pocketed_cls=1
+    D rnd-[2, 4, 8, 1]-s19 k1=4 cells=8 pocketed_cls=1
+    D rnd-[2, 4, 8, 1]-s29 k1=4 cells=13 pocketed_cls=1
+    D rnd-[2, 4, 8, 1]-s51 k1=4 cells=15 pocketed_cls=2
+    D rnd-[2, 4, 8, 1]-s53 k1=4 cells=16 pocketed_cls=1
+    D rnd-[2, 4, 8, 1]-s92 k1=4 cells=26 pocketed_cls=2
+wrote results json; total 56.1s

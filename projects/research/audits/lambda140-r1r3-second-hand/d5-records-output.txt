@@ -1,0 +1,4 @@
+all 32 sliver records: pieces/terms identical, no lost keys, proven, >= 1 unique misroute witnesses each; 247/140/9581+32 tier structures OK
+CATCH (recorded for adjudication): [{"n": 5554, "unique_witnesses": 1, "recorded_list_len": 2, "claim_refuted": "lambda97 (d)/(CRITIC registration) and the orchestrator bfefeda: '>=2 exact misroute witnesses' on every one of the 32 \u2014 n=5554 has 1 unique (duplicated in the list)"}]
+  resolution context: the pre-registered rule (proof by exact point probes + no lost lines) is satisfied; λ140's first-hand re-derivation (d5_n5554.py output) confirms the clean->corrupt move is sound (true kink D2=1/5 and 3/20 at two bases; genuine witness; own-box pre-grid 0 fails; post clean)
+D5 FULL-RECORD MACHINE CHECK: CONFIRMED (with 1 recorded bookkeeping catch) 

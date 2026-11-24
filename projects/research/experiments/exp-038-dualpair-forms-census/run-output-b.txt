@@ -1,0 +1,129 @@
+FC-P3 registered run: dual-pair crossing-point forms census (28 nets x 2 rungs)
+
+NET rand02: 7 walls, 3 triple points
+  forms 22 (walls 7), atoms 971
+  iter 1: consistent over 289 pts (rank 87), ladder fails 49 (9.8s)
+  iter 2: consistent over 338 pts (rank 129), ladder fails 5 (26.0s)
+  iter 3: INCONSISTENT over 343 pts (rank 130) (42.5s)
+  certificate: 40 weights, 971/971 atoms, integral f = 1, verified=True
+  localization: {'support': 40, 'd2_min': '49/4356', 'd2_median': '133369/4356', 'mass_within_quarter': '11480066/129901600969'}
+  forms 32 (walls 7), atoms 2051
+  iter 1: consistent over 289 pts (rank 118), ladder fails 61 (34.8s)
+  iter 2: consistent over 350 pts (rank 177), ladder fails 27 (100.6s)
+  iter 3: consistent over 377 pts (rank 193), ladder fails 130 (180.7s)
+  iter 4: consistent over 507 pts (rank 284), ladder fails 18 (357.5s)
+  iter 5: consistent over 525 pts (rank 288), ladder fails 37 (546.8s)
+  iter 6: INCONSISTENT over 562 pts (rank 297) (747.6s)
+  certificate: 54 weights, 2051/2051 atoms, integral f = 1, verified=True
+  localization: {'support': 54, 'd2_min': '49/4356', 'd2_median': '133369/4356', 'mass_within_quarter': '893447741436250/371158811458326903201'}
+NET rand03: 5 walls, 2 triple points
+  forms 19 (walls 5), atoms 725
+  iter 1: consistent over 289 pts (rank 80), ladder fails 61 (8.0s)
+  iter 2: consistent over 350 pts (rank 100), ladder fails 36 (19.8s)
+  iter 3: consistent over 386 pts (rank 110), ladder fails 5 (34.7s)
+  iter 4: INCONSISTENT over 391 pts (rank 113) (49.7s)
+  certificate: 52 weights, 725/725 atoms, integral f = 1, verified=True
+  localization: {'support': 52, 'd2_min': '1/72', 'd2_median': '173/36', 'mass_within_quarter': '18302796320/40537246740044391'}
+  forms 27 (walls 5), atoms 1461
+  iter 1: consistent over 289 pts (rank 112), ladder fails 93 (20.7s)
+  iter 2: consistent over 382 pts (rank 143), ladder fails 22 (56.4s)
+  iter 3: consistent over 404 pts (rank 158), ladder fails 33 (101.3s)
+  iter 4: INCONSISTENT over 437 pts (rank 175) (152.9s)
+  certificate: 58 weights, 1461/1461 atoms, integral f = 1, verified=True
+  localization: {'support': 58, 'd2_min': '5/576', 'd2_median': '41/9', 'mass_within_quarter': '3244983291876608/26580795478640926089351'}
+NET rand05: 4 walls, 1 triple points
+  forms 15 (walls 4), atoms 453
+  iter 1: consistent over 289 pts (rank 87), ladder fails 16 (4.2s)
+  iter 2: consistent over 305 pts (rank 96), ladder fails 25 (9.1s)
+  iter 3: consistent over 330 pts (rank 103), ladder fails 12 (15.8s)
+  iter 4: INCONSISTENT over 342 pts (rank 109) (21.8s)
+  certificate: 88 weights, 453/453 atoms, integral f = 1, verified=True
+  localization: {'support': 88, 'd2_min': '1/36', 'd2_median': '277/36', 'mass_within_quarter': '866012462900/23470838342213321997'}
+  forms 20 (walls 4), atoms 803
+  iter 1: consistent over 289 pts (rank 121), ladder fails 16 (14.9s)
+  iter 2: consistent over 305 pts (rank 131), ladder fails 36 (31.9s)
+  iter 3: consistent over 341 pts (rank 145), ladder fails 10 (51.8s)
+  iter 4: consistent over 351 pts (rank 151), ladder fails 22 (74.2s)
+  iter 5: INCONSISTENT over 373 pts (rank 166) (98.2s)
+  certificate: 140 weights, 803/803 atoms, integral f = 1, verified=True
+  localization: {'support': 140, 'd2_min': '1/36', 'd2_median': '49/9', 'mass_within_quarter': '52556998483489500000/240238780478173424617804965319'}
+NET rand06: 7 walls, 3 triple points
+  forms 27 (walls 7), atoms 1461
+  iter 1: consistent over 289 pts (rank 108), ladder fails 21 (20.1s)
+  iter 2: consistent over 310 pts (rank 128), ladder fails 46 (46.9s)
+  iter 3: consistent over 356 pts (rank 164), ladder fails 71 (91.7s)
+  iter 4: consistent over 427 pts (rank 211), ladder fails 1 (177.8s)
+  iter 5: consistent over 428 pts (rank 212), ladder fails 0 (264.0s)
+  cell-wise: False over 206 cells (93 bad) (264.4s)
+  iter 6: consistent over 438 pts (rank 222), ladder fails 11 (357.8s)
+  iter 7: consistent over 449 pts (rank 232), ladder fails 50 (451.2s)
+  iter 8: consistent over 499 pts (rank 236), ladder fails 60 (559.7s)
+  iter 9: INCONSISTENT over 559 pts (rank 250) (682.1s)
+  certificate: 110 weights, 1461/1461 atoms, integral f = 1, verified=True
+  localization: {'support': 110, 'd2_min': '1/263538', 'd2_median': '4589/2178', 'mass_within_quarter': '17230591655546556375/6219455587416866298337811'}
+  forms 44 (walls 7), atoms 3875
+  iter 1: consistent over 289 pts (rank 162), ladder fails 68 (92.1s)
+  iter 2: consistent over 357 pts (rank 216), ladder fails 38 (303.7s)
+  iter 3: consistent over 395 pts (rank 252), ladder fails 131 (597.1s)
+  iter 4: consistent over 526 pts (rank 357), ladder fails 8 (1222.0s)
+  iter 5: consistent over 534 pts (rank 365), ladder fails 2 (1866.6s)
+  iter 6: consistent over 536 pts (rank 366), ladder fails 35 (2530.0s)
+  iter 7: consistent over 571 pts (rank 386), ladder fails 49 (3236.7s)
+  iter 8: consistent over 620 pts (rank 392), ladder fails 2 (3974.0s)
+  iter 9: consistent over 622 pts (rank 394), ladder fails 9 (4729.5s)
+  iter 10: consistent over 631 pts (rank 403), ladder fails 87 (5535.2s)
+  iter 11: consistent over 718 pts (rank 487), ladder fails 13 (6710.5s)
+  iter 12: consistent over 731 pts (rank 491), ladder fails 26 (7894.4s)
+  iter 13: consistent over 757 pts (rank 494), ladder fails 101 (9063.6s)
+  iter 14: consistent over 858 pts (rank 555), ladder fails 0 (10526.8s)
+  cell-wise: False over 507 cells (435 bad) (10528.2s)
+  iter 15: INCONSISTENT over 876 pts (rank 569) (12294.2s)
+  certificate: 139 weights, 3875/3875 atoms, integral f = 1, verified=True
+  localization: {'support': 139, 'd2_min': '0', 'd2_median': '97/144', 'mass_within_quarter': '943780186089638216253705/4645160363134733941839002797'}
+NET rand15: 4 walls, 1 triple points
+  forms 15 (walls 4), atoms 453
+  iter 1: consistent over 289 pts (rank 80), ladder fails 31 (10.8s)
+  iter 2: consistent over 320 pts (rank 90), ladder fails 3 (26.2s)
+  iter 3: consistent over 323 pts (rank 91), ladder fails 8 (41.7s)
+  iter 4: consistent over 331 pts (rank 93), ladder fails 18 (59.8s)
+  iter 5: INCONSISTENT over 349 pts (rank 94) (77.8s)
+  certificate: 83 weights, 453/453 atoms, integral f = 1, verified=True
+  localization: {'support': 83, 'd2_min': '25/1296', 'd2_median': '605/162', 'mass_within_quarter': '24103881795066257696925/376793900430170338364993129'}
+  forms 20 (walls 4), atoms 803
+  iter 1: consistent over 289 pts (rank 99), ladder fails 46 (35.4s)
+  iter 2: consistent over 335 pts (rank 130), ladder fails 11 (84.4s)
+  iter 3: consistent over 346 pts (rank 135), ladder fails 1 (149.8s)
+  iter 4: consistent over 347 pts (rank 136), ladder fails 35 (239.6s)
+  iter 5: INCONSISTENT over 382 pts (rank 154) (305.9s)
+  certificate: 138 weights, 803/803 atoms, integral f = 1, verified=True
+  localization: {'support': 138, 'd2_min': '5/2592', 'd2_median': '569/162', 'mass_within_quarter': '958595605524737783605827542551349880000/131798742065246551046445004433844008914397435753'}
+NET rand22: 7 walls, 3 triple points
+  forms 22 (walls 7), atoms 971
+  iter 1: consistent over 289 pts (rank 114), ladder fails 25 (34.3s)
+  iter 2: consistent over 314 pts (rank 132), ladder fails 86 (78.2s)
+  iter 3: consistent over 400 pts (rank 158), ladder fails 69 (173.3s)
+  iter 4: INCONSISTENT over 469 pts (rank 175) (304.4s)
+  certificate: 89 weights, 971/971 atoms, integral f = 1, verified=True
+  localization: {'support': 89, 'd2_min': '137/7200', 'd2_median': '325/36', 'mass_within_quarter': '703127187939676500000/4321438762813918096324684771'}
+  forms 33 (walls 7), atoms 2181
+  iter 1: consistent over 289 pts (rank 162), ladder fails 35 (113.6s)
+  iter 2: consistent over 324 pts (rank 193), ladder fails 111 (276.3s)
+  iter 3: consistent over 435 pts (rank 229), ladder fails 70 (532.5s)
+  iter 4: consistent over 505 pts (rank 275), ladder fails 7 (902.7s)
+  iter 5: consistent over 512 pts (rank 282), ladder fails 8 (1273.5s)
+  iter 6: consistent over 520 pts (rank 283), ladder fails 41 (1672.9s)
+  iter 7: consistent over 561 pts (rank 301), ladder fails 14 (2007.9s)
+  iter 8: consistent over 575 pts (rank 311), ladder fails 8 (2385.6s)
+  iter 9: INCONSISTENT over 583 pts (rank 313) (2777.3s)
+  certificate: 271 weights, 2181/2181 atoms, integral f = 1, verified=True
+  localization: {'support': 271, 'd2_min': '1/225', 'd2_median': '3049/900', 'mass_within_quarter': '189490986504748990956433175241363002130076372582400000/580212802361068745488532035882361124551473988216502198537667'}
+NET rand23: 6 walls, 2 triple points
+  forms 21 (walls 6), atoms 885
+  iter 1: consistent over 289 pts (rank 136), ladder fails 50 (25.0s)
+  iter 2: consistent over 339 pts (rank 159), ladder fails 30 (58.0s)
+  iter 3: consistent over 369 pts (rank 170), ladder fails 6 (103.1s)
+  iter 4: consistent over 375 pts (rank 171), ladder fails 69 (160.3s)
+  iter 5: INCONSISTENT over 444 pts (rank 182) (219.8s)
+  certificate: 64 weights, 885/885 atoms, integral f = 1, verified=True
+  localization: {'support': 64, 'd2_min': '5/72', 'd2_median': '85/36', 'mass_within_quarter': '0'}
+  forms 29 (walls 6), atoms 1685

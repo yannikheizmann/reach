@@ -1,0 +1,9 @@
+{
+ "f2_witness_byte_identical": true,
+ "remeasured_record": "results-l194-witness.json",
+ "remeasured_sha256": "cdace10caa7a971f6ccb8bb5ec840d952b7f6706f39aa53653da8392c1e04135",
+ "pinned_record": "results-l186-witness.json (READ-ONLY)",
+ "pinned_sha256": "cdace10caa7a971f6ccb8bb5ec840d952b7f6706f39aa53653da8392c1e04135",
+ "n_l2_switcher_sites": 2,
+ "note": "the \u03bb186 designed witness re-measured through the byte-copied witness mode \u2014 the F2 positive control; NEVER a bar event (the \u03bb186 skeleton \u00a73 resolution, held)"
+}

@@ -1,0 +1,978 @@
+{
+ "anchors": {
+  "S_433": 433,
+  "T1": 609,
+  "T1capT2capT3": 388,
+  "T2": 607,
+  "T3": 633,
+  "all_six_exact": true,
+  "churned": 45,
+  "cross_checks_vs_results_l200": "T1/T2/S_433 anchors + block3.recurrence_lines 633 + bar_c_CHURN.persistence_count_433capT3 388 \u2014 ALL MATCH"
+ },
+ "band_inexpressibility_measured": {
+  "at_bonferroni_[0,n_c]_of_small": "14 of 15",
+  "at_raw95_[0,n_c]_of_small": "10 of 15",
+  "note": "the amendment's justification 'bands [0, n_c] at any conventional level' is measured IMPRECISE: at the governing Bonferroni level the size-4 class (mass 15) has band [0,3] (k=4 p = 0.000206 < 1/520); at raw-95 only the size-1 classes are [0, n_c] \u2014 the actual bands are carried in the table; the RULE governs the testing"
+ },
+ "churned_identities": [
+  {
+   "line": [
+    "1",
+    "5/4",
+    "-1/4"
+   ],
+   "mass": 13
+  },
+  {
+   "line": [
+    "1",
+    "-1",
+    "5"
+   ],
+   "mass": 11
+  },
+  {
+   "line": [
+    "1",
+    "2",
+    "-5/2"
+   ],
+   "mass": 11
+  },
+  {
+   "line": [
+    "1",
+    "-1/5",
+    "-1/5"
+   ],
+   "mass": 10
+  },
+  {
+   "line": [
+    "1",
+    "2/3",
+    "2/3"
+   ],
+   "mass": 10
+  },
+  {
+   "line": [
+    "1",
+    "2/3",
+    "4/3"
+   ],
+   "mass": 10
+  },
+  {
+   "line": [
+    "1",
+    "4",
+    "-3"
+   ],
+   "mass": 10
+  },
+  {
+   "line": [
+    "1",
+    "-1",
+    "1/4"
+   ],
+   "mass": 9
+  },
+  {
+   "line": [
+    "1",
+    "-1/3",
+    "-1/3"
+   ],
+   "mass": 9
+  },
+  {
+   "line": [
+    "1",
+    "-1/4",
+    "-5/4"
+   ],
+   "mass": 9
+  },
+  {
+   "line": [
+    "1",
+    "-4/5",
+    "4/5"
+   ],
+   "mass": 9
+  },
+  {
+   "line": [
+    "1",
+    "-5",
+    "0"
+   ],
+   "mass": 9
+  },
+  {
+   "line": [
+    "1",
+    "3",
+    "4"
+   ],
+   "mass": 9
+  },
+  {
+   "line": [
+    "1",
+    "-1/5",
+    "1"
+   ],
+   "mass": 8
+  },
+  {
+   "line": [
+    "1",
+    "0",
+    "1/4"
+   ],
+   "mass": 8
+  },
+  {
+   "line": [
+    "1",
+    "1/3",
+    "-1"
+   ],
+   "mass": 8
+  },
+  {
+   "line": [
+    "1",
+    "1/3",
+    "-4/3"
+   ],
+   "mass": 8
+  },
+  {
+   "line": [
+    "1",
+    "-2",
+    "3/2"
+   ],
+   "mass": 7
+  },
+  {
+   "line": [
+    "1",
+    "1",
+    "3/4"
+   ],
+   "mass": 7
+  },
+  {
+   "line": [
+    "1",
+    "1/2",
+    "-3/2"
+   ],
+   "mass": 7
+  },
+  {
+   "line": [
+    "1",
+    "3",
+    "-1"
+   ],
+   "mass": 7
+  },
+  {
+   "line": [
+    "1",
+    "3/2",
+    "-5/2"
+   ],
+   "mass": 7
+  },
+  {
+   "line": [
+    "1",
+    "4",
+    "-2"
+   ],
+   "mass": 7
+  },
+  {
+   "line": [
+    "1",
+    "4/5",
+    "3/5"
+   ],
+   "mass": 7
+  },
+  {
+   "line": [
+    "1",
+    "4/5",
+    "4/5"
+   ],
+   "mass": 7
+  },
+  {
+   "line": [
+    "1",
+    "-1",
+    "-5/4"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "-1/2",
+    "5/2"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "-1/3",
+    "2/3"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "-2/3",
+    "-4/3"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "-3/5",
+    "-2/5"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "-5/4",
+    "3/4"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "1",
+    "-4/3"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "1/3",
+    "-5/3"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "1/5",
+    "0"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "3/2",
+    "-2"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "3/5",
+    "-1"
+   ],
+   "mass": 6
+  },
+  {
+   "line": [
+    "1",
+    "-1",
+    "-4"
+   ],
+   "mass": 5
+  },
+  {
+   "line": [
+    "1",
+    "-2/5",
+    "-4/5"
+   ],
+   "mass": 5
+  },
+  {
+   "line": [
+    "1",
+    "-3/2",
+    "2"
+   ],
+   "mass": 5
+  },
+  {
+   "line": [
+    "1",
+    "-3/5",
+    "2/5"
+   ],
+   "mass": 5
+  },
+  {
+   "line": [
+    "1",
+    "3/4",
+    "1/4"
+   ],
+   "mass": 5
+  },
+  {
+   "line": [
+    "1",
+    "5/2",
+    "1/2"
+   ],
+   "mass": 5
+  },
+  {
+   "line": [
+    "1",
+    "-1/3",
+    "-1/2"
+   ],
+   "mass": 4
+  },
+  {
+   "line": [
+    "1",
+    "-1/3",
+    "0"
+   ],
+   "mass": 4
+  },
+  {
+   "line": [
+    "1",
+    "1/3",
+    "1/12"
+   ],
+   "mass": 4
+  }
+ ],
+ "class_dict_reproduced_exact": true,
+ "class_size_table": {
+  "10": 35,
+  "11": 16,
+  "12": 15,
+  "13": 11,
+  "14": 10,
+  "15": 4,
+  "16": 2,
+  "17": 2,
+  "18": 1,
+  "20": 1,
+  "23": 1,
+  "26": 1,
+  "27": 1,
+  "31": 2,
+  "32": 2,
+  "33": 1,
+  "36": 1,
+  "37": 1,
+  "4": 28,
+  "42": 1,
+  "44": 1,
+  "5": 54,
+  "6": 58,
+  "7": 72,
+  "8": 54,
+  "9": 58
+ },
+ "cost_note": "registered stamps only in l209-cost.json; the wrapper re-run is costed on the isolated $TMPDIR ledger per the standing protocol (\u03bb172 \u00a712.2)",
+ "cpu_seconds": 0.136539,
+ "derivation": {
+  "T1_def": "lines with \u22652 block-1 (ids 1..1000) carriers in the 2,000-net combined table",
+  "T2_def": "lines with \u22652 block-2 (ids 1001..2000) carriers in the 2,000-net combined table",
+  "T3_def": "lines with \u22652 block-3 (ids 2001..3000) carriers in the 3,000-net combined table",
+  "churned_def": "S_433 \\ T3 (register AMENDMENT 1 \u00a7A); S_433 = T1\u2229T2",
+  "classes_field_ignored": "the spanning-lines block name REMOVED from the pin per the amendment (class names, not multiplicities)",
+  "id_blocks": {
+   "block1": [
+    1,
+    1000
+   ],
+   "block2": [
+    1001,
+    2000
+   ],
+   "extension_block": [
+    2001,
+    3000
+   ]
+  },
+  "mass_def": "the 2,000-net combined n_nets (the mass cohort PINNED)"
+ },
+ "governing_test": {
+  "carried_never_tested": 15,
+  "fired_at_bonferroni": 0,
+  "min_p_testable": {
+   "churned": 11,
+   "mass": 6,
+   "n_c": 58,
+   "p_dmt_exact": "19697143044587851095381748644070568182414665966/395455586824289377864427528153321843899548807473",
+   "p_dmt_float": 0.049808736305297856
+  },
+  "raw95_flags_testable": [
+   {
+    "k_c": 11,
+    "mass": 6,
+    "n_c": 58,
+    "p_dmt_float": 0.049808736305297856
+   }
+  ],
+  "registered_verdict_matches_amendment": true,
+  "testable_classes": 11,
+  "verdict": "STRUCTURE-FREE"
+ },
+ "governing_text": "wave-16 register DATED AMENDMENT 1 \u00a7A (audits/lambda208-wave16-register/report.md l.75\u201376); the amendment GOVERNS, never shopped",
+ "lane": "\u03bb209 (unit 225) W16-A CHURN-ANATOMY \u2014 the per-identity churn anatomy of \u03bb200's 45 churned shared-table identities, registered under the pinned Bonferroni construction",
+ "m6_co_datum_report_only": {
+  "churned": 11,
+  "convention_dependence": "raw two-sided p is CONVENTION-DEPENDENT: the pinned doubled-min-tail gives 0.0498087\u2026, the central (point-mass) convention gives 0.0342837\u2026 \u2014 the amendment's frozen range \u2248 0.034\u20130.050 reproduced at BOTH ends; at the 0.05 boundary",
+  "fires_bonferroni": false,
+  "fires_raw95": true,
+  "mass": 6,
+  "n_c": 58,
+  "never_a_structure_verdict": true,
+  "p_central_exact": "244037928059216615645746460586975079083536601209/7118200562837208801559695506759793190191878534514",
+  "p_central_float": 0.03428365440182915,
+  "p_doubled_min_tail_exact": "19697143044587851095381748644070568182414665966/395455586824289377864427528153321843899548807473",
+  "p_doubled_min_tail_float": 0.049808736305297856,
+  "p_one_sided_upper_float": 0.024904368152648928,
+  "report_only": true
+ },
+ "margin_construction": {
+  "band_def": "{k \u2208 [0, n_c] : p(k) > \u03b1}, contiguity machine-asserted",
+  "bonferroni_classes": 26,
+  "churned_K": 45,
+  "family_alpha": "1/20 (0.05)",
+  "per_class_alpha_exact": "1/520 = 0.001923076923\u2026 (the amendment's \u2248 0.00192)",
+  "population_N": 433,
+  "two_sided_convention": "doubled-min-tail, p(k) = min(1, 2\u00b7min(P(X\u2264k), P(X\u2265k))), exact Fractions"
+ },
+ "n_mass_classes": 26,
+ "per_class_table": [
+  {
+   "bonferroni_band": [
+    0,
+    9
+   ],
+   "churned": 3,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 4,
+   "n_c": 28,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    6
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    13
+   ],
+   "churned": 6,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 5,
+   "n_c": 54,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    2,
+    10
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    13
+   ],
+   "churned": 11,
+   "fires_bonferroni": false,
+   "fires_raw95": true,
+   "mass": 6,
+   "n_c": 58,
+   "p_dmt_exact": "19697143044587851095381748644070568182414665966/395455586824289377864427528153321843899548807473",
+   "p_dmt_float": 0.049808736305297856,
+   "raw95_band": [
+    2,
+    10
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    1,
+    15
+   ],
+   "churned": 8,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 7,
+   "n_c": 72,
+   "p_dmt_exact": "34415400219338647991365674897473015832392787/35705251778637733368003030850785660684444671",
+   "p_dmt_float": 0.963875018518402,
+   "raw95_band": [
+    3,
+    12
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    13
+   ],
+   "churned": 4,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 8,
+   "n_c": 54,
+   "p_dmt_exact": "15698930990336197750393708948834940357448523070/25241845967507832629644310307658841099971200477",
+   "p_dmt_float": 0.6219406857384518,
+   "raw95_band": [
+    2,
+    10
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    13
+   ],
+   "churned": 6,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 9,
+   "n_c": 58,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    2,
+    10
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    10
+   ],
+   "churned": 4,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 10,
+   "n_c": 35,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    1,
+    7
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    6
+   ],
+   "churned": 2,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 11,
+   "n_c": 16,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    4
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    6
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 12,
+   "n_c": 15,
+   "p_dmt_exact": "63924653418230139040/170604927931514573447",
+   "p_dmt_float": 0.37469406184967424,
+   "raw95_band": [
+    0,
+    4
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    5
+   ],
+   "churned": 1,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 13,
+   "n_c": 11,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    3
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    5
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 14,
+   "n_c": 10,
+   "p_dmt_exact": "10019538153327608/15194853956624745",
+   "p_dmt_float": 0.6594033862996905,
+   "raw95_band": [
+    0,
+    3
+   ],
+   "tested": true
+  },
+  {
+   "bonferroni_band": [
+    0,
+    3
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 15,
+   "n_c": 4,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    2
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    2
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 16,
+   "n_c": 2,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    2
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 17,
+   "n_c": 2,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 18,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 20,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 23,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 26,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 27,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    2
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 31,
+   "n_c": 2,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    2
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 32,
+   "n_c": 2,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 33,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 36,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 37,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 42,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  },
+  {
+   "bonferroni_band": [
+    0,
+    1
+   ],
+   "churned": 0,
+   "fires_bonferroni": false,
+   "fires_raw95": false,
+   "mass": 44,
+   "n_c": 1,
+   "p_dmt_exact": "1/1",
+   "p_dmt_float": 1.0,
+   "raw95_band": [
+    0,
+    1
+   ],
+   "tested": false
+  }
+ ],
+ "registered_stamp": "Sun Nov 22 08:54:31 CET 2026",
+ "riders": {
+  "incumbent_cap": "incumbent-family named follow-up, adjudication-licensed closeout \u2014 NO NEW INCUMBENT CLAIM",
+  "lambda181_split": "sub-extensivity extends undiluted (1,262 \u226a 1,849 at 3,000 nets; LIVE universality 2,121/2,121 = 100%); saturation falsified \u2014 the 433 a two-block snapshot",
+  "lambda187_scope": "at this sample only (the pinned 433-cohort at the pinned id-block frame); no asymptotic claim, no family law",
+  "mixed_convention_axis": "the same fourth convention (11-int) artifacts read; never a new convention",
+  "per_identity_never_pooled": "every statistic is a per-identity count over the 433-cohort; classes are level-sets of per-identity mass; NO union grid, NO pooled identity"
+ },
+ "small_class_rule": {
+  "amendment_gloss_kill_guard_tail": "16 (register-prose count defect \u2014 declared at skeleton \u00a73, off by measured count)",
+  "amendment_gloss_margin_construction": "18 of 26 (register-prose count defect \u2014 declared at skeleton \u00a73, off by measured count)",
+  "measured": "15 of 26",
+  "measured_small_class_count": 15,
+  "rule": "classes of size \u2264 4 \u2192 carried in the table, NEVER TESTED (executable as frozen)",
+  "verdict_robust_under_every_gloss": "all 15 small classes observe k_c = 0, inside every band at both levels; the m=6 testable p 0.0498 \u226b 1/520"
+ },
+ "substrate_shas": {
+  "l181-grid-l1-lines.jsonl": "c0ddfcee29b97abc7315e4811f5adee66b82b20041c2c5c36b8a125856c268bd",
+  "l200-combined3000-l1-lines.jsonl": "c2b4aa0a83f2a8fd8c90fdd940abc2b1e68ae387ee65e1a1f910320132d3729e",
+  "results-l200.json": "ac19c0f27802bc3a835f07d80add71d3051f9cae4cbc0e150fdd017bab35254e"
+ },
+ "surprises": [
+  "S1: the amendment's small-class prose glosses are count-defective \u2014 measured 15 classes of size \u2264 4 (15 of 26) vs the KILL-guard tail gloss '16' and the margin-construction gloss '(18 of 26)'; the dict, the 26-class Bonferroni denominator, and the m=6 headline all reproduce EXACTLY; declared at the skeleton \u00a73 before the run, recorded never silent, flagged for adjudication (the register is orchestrator text correctable by dated amendment; this lane never edits it)",
+  "S2: the 'band-inexpressible at any conventional level' justification is imprecise for 1 of the 15 small classes at Bonferroni (mass 15, size 4: band [0,3]) and for sizes 2\u20134 at raw-95 \u2014 the actual band columns carry the truth; verdict unaffected (all small classes k_c = 0)",
+  "S3: the churned 45 span 9 of the 26 mass classes with k_c > 0 \u2014 churn is NOT concentrated in the light classes (\u03bb200's surprise (iii) quantified per-identity: every mass class 4..11 and 13 carries churn, the heaviest churned identity has mass 13, none of the 15 small classes (mass \u2265 15) churned)"
+ ],
+ "wall_seconds": 0.137406
+}

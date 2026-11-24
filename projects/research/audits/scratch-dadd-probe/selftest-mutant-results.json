@@ -1,0 +1,79 @@
+{
+ "test_nets": {
+  "17": [
+   "P2a"
+  ],
+  "968": [
+   "rb2-AneB"
+  ],
+  "5287": [
+   "P2a"
+  ],
+  "44": [
+   "P2b"
+  ]
+ },
+ "kinds_by_mutant": {
+  "M0-n17": [],
+  "M0-n968": [],
+  "M0-n5287": [],
+  "M0-n44": [],
+  "M1-n17": [
+   "cell-uncovered",
+   "fd-parent-without-paths",
+   "grid-path-dim-wrong",
+   "trans-missing-nonempty-path"
+  ],
+  "M1-n968": [
+   "cell-uncovered",
+   "fd-parent-without-paths",
+   "grid-path-dim-wrong",
+   "trans-missing-nonempty-path"
+  ],
+  "M1-n5287": [
+   "cell-uncovered",
+   "fd-parent-without-paths",
+   "grid-path-dim-wrong",
+   "trans-missing-nonempty-path"
+  ],
+  "M1-n44": [
+   "cell-uncovered",
+   "fd-parent-without-paths",
+   "grid-path-dim-wrong",
+   "trans-missing-nonempty-path"
+  ],
+  "M2-n17": [
+   "net-eval-mismatch",
+   "term-inequality"
+  ],
+  "M2-n968": [
+   "net-eval-mismatch",
+   "term-inequality"
+  ],
+  "M2-n5287": [
+   "net-eval-mismatch",
+   "term-inequality"
+  ],
+  "M2-n44": [
+   "net-eval-mismatch",
+   "term-inequality"
+  ],
+  "M3-n17": [
+   "feasible2d-dim2d-conflict",
+   "grid-path-dim-wrong"
+  ],
+  "M3-n968": [
+   "feasible2d-dim2d-conflict",
+   "grid-path-dim-wrong"
+  ],
+  "M3-n5287": [
+   "feasible2d-dim2d-conflict",
+   "grid-path-dim-wrong"
+  ],
+  "M3-n44": [
+   "feasible2d-dim2d-conflict",
+   "grid-path-dim-wrong"
+  ]
+ },
+ "failures": []
+}

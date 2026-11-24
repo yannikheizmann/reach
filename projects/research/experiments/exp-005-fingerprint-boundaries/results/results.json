@@ -1,0 +1,169 @@
+{
+ "env": {
+  "arithmetic": "fractions.Fraction (exact)"
+ },
+ "results": {
+  "thinface": {
+   "func_equal": true,
+   "naive_terminal_S": [
+    "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+    "(((Fraction(1, 1), Fraction(0, 1)),), (Fraction(-2, 1),))"
+   ],
+   "naive_terminal_Z": [
+    "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+   ],
+   "naive_terminal_equal": false,
+   "fp_S": [
+    "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+   ],
+   "fp_Z": [
+    "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+   ],
+   "fp_equal": true
+  },
+  "km": {
+   "func_equal_01": true,
+   "func_equal_03": true,
+   "n_feasible_combos": [
+    8,
+    6,
+    4
+   ],
+   "joint_sets_pairwise_different": true,
+   "terminal_sets": [
+    [
+     "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+     "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+    ],
+    [
+     "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+     "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+    ],
+    [
+     "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+     "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+    ]
+   ],
+   "terminal_sets_equal": true,
+   "full_dim_edge_targets": [
+    [
+     "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+     "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+    ],
+    [
+     "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+     "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+    ],
+    [
+     "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+     "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+    ]
+   ],
+   "full_dim_edges_equal": true,
+   "structure_detail": {
+    "K0": {
+     "feasible_bits": [
+      "(0, 0, 0)",
+      "(0, 0, 1)",
+      "(0, 1, 0)",
+      "(0, 1, 1)",
+      "(1, 0, 0)",
+      "(1, 0, 1)",
+      "(1, 1, 0)",
+      "(1, 1, 1)"
+     ],
+     "n_feasible": 8,
+     "n_full_dim": 4,
+     "naive_terminal": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ],
+     "full_dim_edge_targets": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ],
+     "fingerprint": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ]
+    },
+    "K1": {
+     "feasible_bits": [
+      "(0, 0, 0)",
+      "(0, 0, 1)",
+      "(0, 1, 0)",
+      "(0, 1, 1)",
+      "(1, 0, 0)",
+      "(1, 0, 1)"
+     ],
+     "n_feasible": 6,
+     "n_full_dim": 6,
+     "naive_terminal": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ],
+     "full_dim_edge_targets": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ],
+     "fingerprint": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ]
+    },
+    "K3": {
+     "feasible_bits": [
+      "(0, 0, 0)",
+      "(0, 0, 1)",
+      "(0, 1, 0)",
+      "(0, 1, 1)"
+     ],
+     "n_feasible": 4,
+     "n_full_dim": 4,
+     "naive_terminal": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ],
+     "full_dim_edge_targets": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ],
+     "fingerprint": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ]
+    }
+   }
+  },
+  "absbound": {
+   "func_equal": false,
+   "naive_terminal_P": [
+    "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+    "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+    "(((Fraction(1, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+   ],
+   "naive_terminal_M": [
+    "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+    "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+    "(((Fraction(1, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+   ],
+   "naive_terminal_equal": true,
+   "fp_P": [
+    "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+    "(((Fraction(1, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+   ],
+   "fp_M": [
+    "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+    "(((Fraction(1, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+   ],
+   "fp_equal": true,
+   "joint_assignment_differs": true
+  },
+  "replay": {
+   "twins_fp_equal": true,
+   "twins_fp_size": 5,
+   "dupes_fp_equal": true,
+   "dupes_fp_size": 4
+  }
+ }
+}

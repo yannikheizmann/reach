@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/yannikheizmann/github/research/audits/wp-p6-flow-density/executor.py", line 1026, in <module>
+    main()
+  File "/Users/yannikheizmann/github/research/audits/wp-p6-flow-density/executor.py", line 971, in main
+    ser1 = writer(rec1, {})
+           ^^^^^^^^^^^^^^^^
+  File "/Users/yannikheizmann/github/research/audits/wp-p6-flow-density/executor.py", line 942, in writer
+    assert isinstance(F(c[bk]), Fraction)
+                      ^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/fractions.py", line 239, in __new__
+    raise ValueError('Invalid literal for Fraction: %r' %
+ValueError: Invalid literal for Fraction: 'ELIDED(num=149904b,den=149897b)'

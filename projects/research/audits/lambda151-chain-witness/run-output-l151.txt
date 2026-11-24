@@ -1,0 +1,179 @@
+[0.1s] machinery loaded
+[t+0.1s] fd27 machinery loaded (rp/reps/tropics)
+λ151 CHAIN-WITNESS probe — phase plan: --upto substrate
+
+[t+0.1s] PHASE 0: substrate assembly + F2 anchors
+frozen lambda109 chains: 70 (tiers {'C': 31, '2': 38, '4': 1})
+CH-MIN re-derived: sum 8386 B, mean 599/5 ~= 119.8000 B (lambda142 registered 599/5 ~ 119.80 — UNADJUDICATED-FLAGGED)
+CH-TAG re-derived: sum 12869 B, mean 12869/70 ~= 183.8429 B (lambda142 registered 12869/70 ~ 183.84)
+changed-entry str(Fraction) bytes: n=2410, min/mean/max = 1/1.509/4
+E3 calibration on pair 0: equal=True, vertices=39 (frozen record: E3_equal=True, E3_vertices=39)
+pair-16: endpoints byte-verified; param-discontinuous junctions (0-based step k -> k+1): [7] (lambda142 registered step 7->8)
+pair-16 certified box M_rep = 15/4 (registered 15/4)
+pair-87 params byte-matched: rep fs-223 (certified_M 6), vs fs-1705 (certified_M 9/2) — registered 6 / 9/2
+pair-87 input-relabel sibling constructed + f-identity probe-verified (4/4 points)
+fs-891: pre-repair rebuild key c094495d215ef314… (stale-registered c094495d… -> MATCH); current rebuild key 9daeede3191cea0c… (repaired-registered 9daeede3… -> MATCH)
+fs-891 pre-repair grid (step 1/2 on [-13/2,13/2]^2): 27 fails (registered 27); first: [['-13/2', '-5/2'], '-1', '0'] (registered [['-13/2','-5/2'],'-1','0'])
+fs-891 current (repaired) machinery grid: 0 fails (registered 0)
+pair-44 chain vs endpoint byte-equals the stream-rebuilt fs-891 net (the λ142 140/140 endpoint claim, spot-verified)
+PHASE 0 COMPLETE — substrate assembled, anchors byte-verified.
+[PARTIAL — substrate only, per the decomposed mandate; L1/L2/L3 not yet run]
+[0.1s] machinery loaded
+[t+0.1s] fd27 machinery loaded (rp/reps/tropics)
+λ151 CHAIN-WITNESS probe — phase plan: --upto l1
+
+[t+0.1s] PHASE 0: substrate assembly + F2 anchors
+frozen lambda109 chains: 70 (tiers {'C': 31, '2': 38, '4': 1})
+CH-MIN re-derived: sum 8386 B, mean 599/5 ~= 119.8000 B (lambda142 registered 599/5 ~ 119.80 — UNADJUDICATED-FLAGGED)
+CH-TAG re-derived: sum 12869 B, mean 12869/70 ~= 183.8429 B (lambda142 registered 12869/70 ~ 183.84)
+changed-entry str(Fraction) bytes: n=2410, min/mean/max = 1/1.509/4
+E3 calibration on pair 0: equal=True, vertices=39 (frozen record: E3_equal=True, E3_vertices=39)
+pair-16: endpoints byte-verified; param-discontinuous junctions (0-based step k -> k+1): [7] (lambda142 registered step 7->8)
+pair-16 certified box M_rep = 15/4 (registered 15/4)
+pair-87 params byte-matched: rep fs-223 (certified_M 6), vs fs-1705 (certified_M 9/2) — registered 6 / 9/2
+pair-87 input-relabel sibling constructed + f-identity probe-verified (4/4 points)
+fs-891: pre-repair rebuild key c094495d215ef314… (stale-registered c094495d… -> MATCH); current rebuild key 9daeede3191cea0c… (repaired-registered 9daeede3… -> MATCH)
+fs-891 pre-repair grid (step 1/2 on [-13/2,13/2]^2): 27 fails (registered 27); first: [['-13/2', '-5/2'], '-1', '0'] (registered [['-13/2','-5/2'],'-1','0'])
+fs-891 current (repaired) machinery grid: 0 fails (registered 0)
+pair-44 chain vs endpoint byte-equals the stream-rebuilt fs-891 net (the λ142 140/140 endpoint claim, spot-verified)
+PHASE 0 COMPLETE — substrate assembled, anchors byte-verified.
+
+[t+0.5s] PHASE 1 (L1): the overhead table + F1 battery over all steps
+steps: 826 (registered Σ 826); certified_M distinct-net calls: 283
+F1 battery (W-VERT at the lambda109 admission boxes, all steps): 0 step mismatches — F1 DOES NOT FIRE (all clean)
+W-VERT k per junction: min 4 / mean 9.3584 / max 18; Σ k = 7730
+witness bytes per chain (means): W-CORNER 3703/10 ~= 370.30 B; W-INT(17x17) 1276463/35 ~= 36470.37 B; W-VERT 33319/35 ~= 951.97 B; W-VERT+endpoints(full format) 43396/35 ~= 1239.89 B
+overhead ratios vs CH-MIN mean 599/5: W-CORNER 3703/1198 ~= 3.0910x; W-INT 1276463/4193 ~= 304.4271x; W-VERT 33319/4193 ~= 7.9463x; FULL 43396/4193 ~= 10.3496x
+CHEAP threshold: ratio <= 1/10 = 0.1; W-CORNER alone exceeds it: True
+analytic placement bound at this architecture: <= 20 lines/junction -> <= 190 in-box vertices possible; measured max k = 18
+PHASE 1 COMPLETE — L1 overhead table + F1 battery.
+[PARTIAL — through L1, per the decomposed mandate; L2/L3 not yet run]
+[0.1s] machinery loaded
+[t+0.1s] fd27 machinery loaded (rp/reps/tropics)
+λ151 CHAIN-WITNESS probe — phase plan: --upto l2
+
+[t+0.1s] PHASE 0: substrate assembly + F2 anchors
+frozen lambda109 chains: 70 (tiers {'C': 31, '2': 38, '4': 1})
+CH-MIN re-derived: sum 8386 B, mean 599/5 ~= 119.8000 B (lambda142 registered 599/5 ~ 119.80 — UNADJUDICATED-FLAGGED)
+CH-TAG re-derived: sum 12869 B, mean 12869/70 ~= 183.8429 B (lambda142 registered 12869/70 ~ 183.84)
+changed-entry str(Fraction) bytes: n=2410, min/mean/max = 1/1.509/4
+E3 calibration on pair 0: equal=True, vertices=39 (frozen record: E3_equal=True, E3_vertices=39)
+pair-16: endpoints byte-verified; param-discontinuous junctions (0-based step k -> k+1): [7] (lambda142 registered step 7->8)
+pair-16 certified box M_rep = 15/4 (registered 15/4)
+pair-87 params byte-matched: rep fs-223 (certified_M 6), vs fs-1705 (certified_M 9/2) — registered 6 / 9/2
+pair-87 input-relabel sibling constructed + f-identity probe-verified (4/4 points)
+fs-891: pre-repair rebuild key c094495d215ef314… (stale-registered c094495d… -> MATCH); current rebuild key 9daeede3191cea0c… (repaired-registered 9daeede3… -> MATCH)
+fs-891 pre-repair grid (step 1/2 on [-13/2,13/2]^2): 27 fails (registered 27); first: [['-13/2', '-5/2'], '-1', '0'] (registered [['-13/2','-5/2'],'-1','0'])
+fs-891 current (repaired) machinery grid: 0 fails (registered 0)
+pair-44 chain vs endpoint byte-equals the stream-rebuilt fs-891 net (the λ142 140/140 endpoint claim, spot-verified)
+PHASE 0 COMPLETE — substrate assembled, anchors byte-verified.
+
+[t+0.4s] PHASE 1 (L1): the overhead table + F1 battery over all steps
+steps: 826 (registered Σ 826); certified_M distinct-net calls: 283
+F1 battery (W-VERT at the lambda109 admission boxes, all steps): 0 step mismatches — F1 DOES NOT FIRE (all clean)
+W-VERT k per junction: min 4 / mean 9.3584 / max 18; Σ k = 7730
+witness bytes per chain (means): W-CORNER 3703/10 ~= 370.30 B; W-INT(17x17) 1276463/35 ~= 36470.37 B; W-VERT 33319/35 ~= 951.97 B; W-VERT+endpoints(full format) 43396/35 ~= 1239.89 B
+overhead ratios vs CH-MIN mean 599/5: W-CORNER 3703/1198 ~= 3.0910x; W-INT 1276463/4193 ~= 304.4271x; W-VERT 33319/4193 ~= 7.9463x; FULL 43396/4193 ~= 10.3496x
+CHEAP threshold: ratio <= 1/10 = 0.1; W-CORNER alone exceeds it: True
+analytic placement bound at this architecture: <= 20 lines/junction -> <= 190 in-box vertices possible; measured max k = 18
+PHASE 1 COMPLETE — L1 overhead table + F1 battery.
+
+[t+9.1s] PHASE 2 (L2): the detection battery
+pair-16 junction CATCH (M=15/4): W-VERT 2/8 mismatching witnesses (k=8); corners 2/4; W-INT 68/289
+  catching witness (-15/4, -15/4): f_A=2 f_B=11/2
+  catching witness (-15/4, 15/4): f_A=2 f_B=11/2
+pair-16 junction MISS ([−2,2]^2): W-VERT 0/6; corners 0/4; 17x17 grid 0/289 (registered 0/289)
+pair-16 registered 217 reproduction (step-1/4 grid on [−15/4,15/4]^2): 217 (registered 217)
+fs-891 fk witness (M=13/2, k=10): stale artifact MISMATCHES at 2/10 witnesses — CAUGHT at load
+  witness (-13/2, -5/2): stale routed -1 vs true 0
+  witness (13/2, -5/2): stale routed -1 vs true 0
+  ground-box sub-variant ([−2,2]^2 witnesses only): 0/0 mismatch (the certified-box scope is LOAD-BEARING for the fk witness)
+planted class (L3 preview, the L2 first column): mismatch counts per family per box
+  p87 @ M=13/4: corners 0/4, W-INT 0/289, 1/4-grid 0, W-VERT 1/29
+  p87 @ M=15/4: corners 0/4, W-INT 0/289, 1/4-grid 1, W-VERT 1/29
+  p87 @ M=4: corners 0/4, W-INT 0/289, 1/4-grid 2, W-VERT 1/29
+  p87 @ M=9/2: corners 0/4, W-INT 4/289, 1/4-grid 6, W-VERT 1/29
+  p87 @ M=6: corners 0/4, W-INT 4/289, 1/4-grid 30, W-VERT 1/29
+  p87_swap @ M=13/4: corners 0/4, W-INT 0/289, 1/4-grid 0, W-VERT 1/29
+  p87_swap @ M=15/4: corners 0/4, W-INT 0/289, 1/4-grid 1, W-VERT 1/29
+  p87_swap @ M=4: corners 0/4, W-INT 0/289, 1/4-grid 2, W-VERT 1/29
+  p87_swap @ M=9/2: corners 0/4, W-INT 4/289, 1/4-grid 6, W-VERT 1/29
+  p87_swap @ M=6: corners 0/4, W-INT 4/289, 1/4-grid 30, W-VERT 1/29
+PHASE 2 COMPLETE — L2 detection battery.
+[PARTIAL — through L2, per the decomposed mandate; L3 not yet run]
+[0.1s] machinery loaded
+[t+0.1s] fd27 machinery loaded (rp/reps/tropics)
+λ151 CHAIN-WITNESS probe — phase plan: --upto l3
+
+[t+0.1s] PHASE 0: substrate assembly + F2 anchors
+frozen lambda109 chains: 70 (tiers {'C': 31, '2': 38, '4': 1})
+CH-MIN re-derived: sum 8386 B, mean 599/5 ~= 119.8000 B (lambda142 registered 599/5 ~ 119.80 — UNADJUDICATED-FLAGGED)
+CH-TAG re-derived: sum 12869 B, mean 12869/70 ~= 183.8429 B (lambda142 registered 12869/70 ~ 183.84)
+changed-entry str(Fraction) bytes: n=2410, min/mean/max = 1/1.509/4
+E3 calibration on pair 0: equal=True, vertices=39 (frozen record: E3_equal=True, E3_vertices=39)
+pair-16: endpoints byte-verified; param-discontinuous junctions (0-based step k -> k+1): [7] (lambda142 registered step 7->8)
+pair-16 certified box M_rep = 15/4 (registered 15/4)
+pair-87 params byte-matched: rep fs-223 (certified_M 6), vs fs-1705 (certified_M 9/2) — registered 6 / 9/2
+pair-87 input-relabel sibling constructed + f-identity probe-verified (4/4 points)
+fs-891: pre-repair rebuild key c094495d215ef314… (stale-registered c094495d… -> MATCH); current rebuild key 9daeede3191cea0c… (repaired-registered 9daeede3… -> MATCH)
+fs-891 pre-repair grid (step 1/2 on [-13/2,13/2]^2): 27 fails (registered 27); first: [['-13/2', '-5/2'], '-1', '0'] (registered [['-13/2','-5/2'],'-1','0'])
+fs-891 current (repaired) machinery grid: 0 fails (registered 0)
+pair-44 chain vs endpoint byte-equals the stream-rebuilt fs-891 net (the λ142 140/140 endpoint claim, spot-verified)
+PHASE 0 COMPLETE — substrate assembled, anchors byte-verified.
+
+[t+0.5s] PHASE 1 (L1): the overhead table + F1 battery over all steps
+steps: 826 (registered Σ 826); certified_M distinct-net calls: 283
+F1 battery (W-VERT at the lambda109 admission boxes, all steps): 0 step mismatches — F1 DOES NOT FIRE (all clean)
+W-VERT k per junction: min 4 / mean 9.3584 / max 18; Σ k = 7730
+witness bytes per chain (means): W-CORNER 3703/10 ~= 370.30 B; W-INT(17x17) 1276463/35 ~= 36470.37 B; W-VERT 33319/35 ~= 951.97 B; W-VERT+endpoints(full format) 43396/35 ~= 1239.89 B
+overhead ratios vs CH-MIN mean 599/5: W-CORNER 3703/1198 ~= 3.0910x; W-INT 1276463/4193 ~= 304.4271x; W-VERT 33319/4193 ~= 7.9463x; FULL 43396/4193 ~= 10.3496x
+CHEAP threshold: ratio <= 1/10 = 0.1; W-CORNER alone exceeds it: True
+analytic placement bound at this architecture: <= 20 lines/junction -> <= 190 in-box vertices possible; measured max k = 18
+PHASE 1 COMPLETE — L1 overhead table + F1 battery.
+
+[t+9.1s] PHASE 2 (L2): the detection battery
+pair-16 junction CATCH (M=15/4): W-VERT 2/8 mismatching witnesses (k=8); corners 2/4; W-INT 68/289
+  catching witness (-15/4, -15/4): f_A=2 f_B=11/2
+  catching witness (-15/4, 15/4): f_A=2 f_B=11/2
+pair-16 junction MISS ([−2,2]^2): W-VERT 0/6; corners 0/4; 17x17 grid 0/289 (registered 0/289)
+pair-16 registered 217 reproduction (step-1/4 grid on [−15/4,15/4]^2): 217 (registered 217)
+fs-891 fk witness (M=13/2, k=10): stale artifact MISMATCHES at 2/10 witnesses — CAUGHT at load
+  witness (-13/2, -5/2): stale routed -1 vs true 0
+  witness (13/2, -5/2): stale routed -1 vs true 0
+  ground-box sub-variant ([−2,2]^2 witnesses only): 0/0 mismatch (the certified-box scope is LOAD-BEARING for the fk witness)
+planted class (L3 preview, the L2 first column): mismatch counts per family per box
+  p87 @ M=13/4: corners 0/4, W-INT 0/289, 1/4-grid 0, W-VERT 1/29
+  p87 @ M=15/4: corners 0/4, W-INT 0/289, 1/4-grid 1, W-VERT 1/29
+  p87 @ M=4: corners 0/4, W-INT 0/289, 1/4-grid 2, W-VERT 1/29
+  p87 @ M=9/2: corners 0/4, W-INT 4/289, 1/4-grid 6, W-VERT 1/29
+  p87 @ M=6: corners 0/4, W-INT 4/289, 1/4-grid 30, W-VERT 1/29
+  p87_swap @ M=13/4: corners 0/4, W-INT 0/289, 1/4-grid 0, W-VERT 1/29
+  p87_swap @ M=15/4: corners 0/4, W-INT 0/289, 1/4-grid 1, W-VERT 1/29
+  p87_swap @ M=4: corners 0/4, W-INT 0/289, 1/4-grid 2, W-VERT 1/29
+  p87_swap @ M=9/2: corners 0/4, W-INT 4/289, 1/4-grid 6, W-VERT 1/29
+  p87_swap @ M=6: corners 0/4, W-INT 4/289, 1/4-grid 30, W-VERT 1/29
+PHASE 2 COMPLETE — L2 detection battery.
+
+[t+9.5s] PHASE 3 (L3): the blindness certificate
+divergence-region interior witnesses (exact values, f_rep vs f_vs):
+  M=13/4: p87 region {x>1, y<−2x−1} witness ['33/32', '-13/4', '1/4', '3/8']; p87_swap region {y>1, x<−2y−1} witness ['-13/4', '33/32', '1/4', '3/8']
+  M=15/4: p87 region {x>1, y<−2x−1} witness ['33/32', '-15/4', '5/4', '11/8']; p87_swap region {y>1, x<−2y−1} witness ['-15/4', '33/32', '5/4', '11/8']
+  M=4: p87 region {x>1, y<−2x−1} witness ['33/32', '-4', '7/4', '15/8']; p87_swap region {y>1, x<−2y−1} witness ['-4', '33/32', '7/4', '15/8']
+  M=9/2: p87 region {x>1, y<−2x−1} witness ['33/32', '-9/2', '11/4', '23/8']; p87_swap region {y>1, x<−2y−1} witness ['-9/2', '33/32', '11/4', '23/8']
+  M=6: p87 region {x>1, y<−2x−1} witness ['33/32', '-6', '23/4', '47/8']; p87_swap region {y>1, x<−2y−1} witness ['-6', '33/32', '23/4', '47/8']
+corners f-equal at M=6: p87 True (λ136 registered datum), p87_swap True
+pair-87 W-VERT equality by box: {'2': True, '3': True, '13/4': False} (registered: equal exactly on [−3,3]^2)
+the evasion map (a family is EVADED iff f diverges on the box but the family's witnesses all agree):
+  p87 @ M=13/4: diverges=True | evaded: corners True, W-INT True, 1/4-grid True, W-VERT False
+  p87 @ M=15/4: diverges=True | evaded: corners True, W-INT True, 1/4-grid False, W-VERT False
+  p87 @ M=4: diverges=True | evaded: corners True, W-INT True, 1/4-grid False, W-VERT False
+  p87 @ M=9/2: diverges=True | evaded: corners True, W-INT False, 1/4-grid False, W-VERT False
+  p87 @ M=6: diverges=True | evaded: corners True, W-INT False, 1/4-grid False, W-VERT False
+  p87_swap @ M=13/4: diverges=True | evaded: corners True, W-INT True, 1/4-grid True, W-VERT False
+  p87_swap @ M=15/4: diverges=True | evaded: corners True, W-INT True, 1/4-grid False, W-VERT False
+  p87_swap @ M=4: diverges=True | evaded: corners True, W-INT True, 1/4-grid False, W-VERT False
+  p87_swap @ M=9/2: diverges=True | evaded: corners True, W-INT False, 1/4-grid False, W-VERT False
+  p87_swap @ M=6: diverges=True | evaded: corners True, W-INT False, 1/4-grid False, W-VERT False
+W-VERT completeness machine-check: clean-on-equal-boxes True; catches-on-all-divergent-boxes True (the λ78/E3 argument, verified on the planted class)
+PHASE 3 COMPLETE — L3 blindness certificate. [total 10.3s wall, 10.3s CPU]
+[PARTIAL marker: all phases through L3 executed; the bar read + dated results layer follow as report layers per the decomposed mandate]

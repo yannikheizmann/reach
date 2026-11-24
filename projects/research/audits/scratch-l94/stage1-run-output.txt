@@ -1,0 +1,607 @@
+- fold-a0-s0 (build 0.1s)
+  [PASS] fold-a0-s0.task: mine 'fold' == stored 'fold'
+  [PASS] fold-a0-s0.arch: mine 'a0' == stored 'a0'
+  [PASS] fold-a0-s0.seed: mine 1200 == stored 1200
+  [PASS] fold-a0-s0.final_mse: mine 0.020391856687752383 == stored 0.020391856687752383
+  [PASS] fold-a0-s0.drift_f: mine 0.014243287861711362 == stored 0.014243287861711362
+  [PASS] fold-a0-s0.W: mine 2 == stored 2
+  [PASS] fold-a0-s0.P: mine 4 == stored 4
+  [PASS] fold-a0-s0.ck_walls: mine 2 == stored 2
+  [PASS] fold-a0-s0.ck_frac: mine 1.0 == stored 1.0
+  [PASS] fold-a0-s0.n_subsegs: mine 4 == stored 4
+  [PASS] fold-a0-s0.n_nz_segs: mine 4 == stored 4
+  [PASS] fold-a0-s0.n_nz_runs: mine 2 == stored 2
+  [PASS] fold-a0-s0.stratum: mine 'structural-in-pocket' == stored 'structural-in-pocket'
+  [PASS] fold-a0-s0: wall count 2 == 2
+  [PASS] fold-a0-s0: all per-wall fields match (2 walls)
+  [PASS] fold-a0-s0: drift 0.014243287861711362 == stored 0.014243287861711362
+    FLATS: Z1±2 1 | Z1±4 1 | Z3±2 0 | G±2 0 | G±4 0   (stratum=structural-in-pocket)
+- fold-a1-s2 (build 5.4s)
+  [PASS] fold-a1-s2.task: mine 'fold' == stored 'fold'
+  [PASS] fold-a1-s2.arch: mine 'a1' == stored 'a1'
+  [PASS] fold-a1-s2.seed: mine 1212 == stored 1212
+  [PASS] fold-a1-s2.final_mse: mine 6.271992128438155e-07 == stored 6.271992128438155e-07
+  [PASS] fold-a1-s2.drift_f: mine 0.009567100628161795 == stored 0.009567100628161795
+  [PASS] fold-a1-s2.W: mine 8 == stored 8
+  [PASS] fold-a1-s2.P: mine 8 == stored 8
+  [PASS] fold-a1-s2.ck_walls: mine 7 == stored 7
+  [PASS] fold-a1-s2.ck_frac: mine 0.875 == stored 0.875
+  [PASS] fold-a1-s2.n_subsegs: mine 7 == stored 7
+  [PASS] fold-a1-s2.n_nz_segs: mine 7 == stored 7
+  [PASS] fold-a1-s2.n_nz_runs: mine 7 == stored 7
+  [PASS] fold-a1-s2.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] fold-a1-s2: wall count 8 == 8
+  [PASS] fold-a1-s2: all per-wall fields match (8 walls)
+  [PASS] fold-a1-s2: drift 0.009567100628161795 == stored 0.009567100628161795
+    FLATS: Z1±2 2 | Z1±4 3 | Z3±2 0 | G±2 0 | G±4 0   (stratum=mixed)
+- rnd-a0-s0 (build 2.7s)
+  [PASS] rnd-a0-s0.task: mine 'rnd' == stored 'rnd'
+  [PASS] rnd-a0-s0.arch: mine 'a0' == stored 'a0'
+  [PASS] rnd-a0-s0.seed: mine 7000 == stored 7000
+  [PASS] rnd-a0-s0.final_mse: mine None == stored None
+  [PASS] rnd-a0-s0.drift_f: mine 0.0 == stored 0.0
+  [PASS] rnd-a0-s0.W: mine 7 == stored 7
+  [PASS] rnd-a0-s0.P: mine 10 == stored 10
+  [PASS] rnd-a0-s0.ck_walls: mine 0 == stored 0
+  [PASS] rnd-a0-s0.ck_frac: mine 0.0 == stored 0.0
+  [PASS] rnd-a0-s0.n_subsegs: mine 2 == stored 2
+  [PASS] rnd-a0-s0.n_nz_segs: mine 0 == stored 0
+  [PASS] rnd-a0-s0.n_nz_runs: mine 0 == stored 0
+  [PASS] rnd-a0-s0.stratum: mine 'functional-affine' == stored 'functional-affine'
+  [PASS] rnd-a0-s0: wall count 7 == 7
+  [PASS] rnd-a0-s0: all per-wall fields match (7 walls)
+    FLATS: Z1±2 3 | Z1±4 4 | Z3±2 0 | G±2 0 | G±4 0   (stratum=functional-affine)
+- bump-a0-s0 (build 0.1s)
+  [PASS] bump-a0-s0.task: mine 'bump' == stored 'bump'
+  [PASS] bump-a0-s0.arch: mine 'a0' == stored 'a0'
+  [PASS] bump-a0-s0.seed: mine 1300 == stored 1300
+  [PASS] bump-a0-s0.final_mse: mine 0.03043430593998695 == stored 0.03043430593998695
+  [PASS] bump-a0-s0.drift_f: mine 0.0019444654303041875 == stored 0.0019444654303041875
+  [PASS] bump-a0-s0.W: mine 0 == stored 0
+  [PASS] bump-a0-s0.P: mine 1 == stored 1
+  [PASS] bump-a0-s0.ck_walls: mine 0 == stored 0
+  [PASS] bump-a0-s0.ck_frac: mine None == stored None
+  [PASS] bump-a0-s0.n_subsegs: mine 0 == stored 0
+  [PASS] bump-a0-s0.n_nz_segs: mine 0 == stored 0
+  [PASS] bump-a0-s0.n_nz_runs: mine 0 == stored 0
+  [PASS] bump-a0-s0.stratum: mine 'collapsed' == stored 'collapsed'
+  [PASS] bump-a0-s0: wall count 0 == 0
+  [PASS] bump-a0-s0: all per-wall fields match (0 walls)
+  [PASS] bump-a0-s0: drift 0.0019444654303041875 == stored 0.0019444654303041875
+    FLATS: Z1±2 1 | Z1±4 1 | Z3±2 0 | G±2 0 | G±4 0   (stratum=collapsed)
+- fold-a0-s1 (build 0.1s)
+  [PASS] fold-a0-s1.task: mine 'fold' == stored 'fold'
+  [PASS] fold-a0-s1.arch: mine 'a0' == stored 'a0'
+  [PASS] fold-a0-s1.seed: mine 1201 == stored 1201
+  [PASS] fold-a0-s1.final_mse: mine 5.525483047928497e-05 == stored 5.525483047928497e-05
+  [PASS] fold-a0-s1.drift_f: mine 0.007439669848543051 == stored 0.007439669848543051
+  [PASS] fold-a0-s1.W: mine 3 == stored 3
+  [PASS] fold-a0-s1.P: mine 5 == stored 5
+  [PASS] fold-a0-s1.ck_walls: mine 0 == stored 0
+  [PASS] fold-a0-s1.ck_frac: mine 0.0 == stored 0.0
+  [PASS] fold-a0-s1.n_subsegs: mine 6 == stored 6
+  [PASS] fold-a0-s1.n_nz_segs: mine 5 == stored 5
+  [PASS] fold-a0-s1.n_nz_runs: mine 5 == stored 5
+  [PASS] fold-a0-s1.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] fold-a0-s1: wall count 3 == 3
+  [PASS] fold-a0-s1: all per-wall fields match (3 walls)
+  [PASS] fold-a0-s1: drift 0.007439669848543051 == stored 0.007439669848543051
+    FLATS: Z1±2 2 | Z1±4 2 | Z3±2 2 | G±2 1 | G±4 1   (stratum=out-of-pocket)
+- pwl3-a0-s1 (build 0.2s)
+  [PASS] pwl3-a0-s1.task: mine 'pwl3' == stored 'pwl3'
+  [PASS] pwl3-a0-s1.arch: mine 'a0' == stored 'a0'
+  [PASS] pwl3-a0-s1.seed: mine 1001 == stored 1001
+  [PASS] pwl3-a0-s1.final_mse: mine 0.0331824629935138 == stored 0.0331824629935138
+  [PASS] pwl3-a0-s1.drift_f: mine 0.029418664646931214 == stored 0.029418664646931214
+  [PASS] pwl3-a0-s1.W: mine 4 == stored 4
+  [PASS] pwl3-a0-s1.P: mine 6 == stored 6
+  [PASS] pwl3-a0-s1.ck_walls: mine 1 == stored 1
+  [PASS] pwl3-a0-s1.ck_frac: mine 0.25 == stored 0.25
+  [PASS] pwl3-a0-s1.n_subsegs: mine 7 == stored 7
+  [PASS] pwl3-a0-s1.n_nz_segs: mine 5 == stored 5
+  [PASS] pwl3-a0-s1.n_nz_runs: mine 5 == stored 5
+  [PASS] pwl3-a0-s1.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] pwl3-a0-s1: wall count 4 == 4
+  [PASS] pwl3-a0-s1: all per-wall fields match (4 walls)
+  [PASS] pwl3-a0-s1: drift 0.029418664646931214 == stored 0.029418664646931214
+    FLATS: Z1±2 0 | Z1±4 0 | Z3±2 0 | G±2 1 | G±4 1   (stratum=out-of-pocket)
+- pwl3-a0-s2 (build 0.2s)
+  [PASS] pwl3-a0-s2.task: mine 'pwl3' == stored 'pwl3'
+  [PASS] pwl3-a0-s2.arch: mine 'a0' == stored 'a0'
+  [PASS] pwl3-a0-s2.seed: mine 1002 == stored 1002
+  [PASS] pwl3-a0-s2.final_mse: mine 0.02655469715046351 == stored 0.02655469715046351
+  [PASS] pwl3-a0-s2.drift_f: mine 0.0070824556071176215 == stored 0.0070824556071176215
+  [PASS] pwl3-a0-s2.W: mine 4 == stored 4
+  [PASS] pwl3-a0-s2.P: mine 5 == stored 5
+  [PASS] pwl3-a0-s2.ck_walls: mine 2 == stored 2
+  [PASS] pwl3-a0-s2.ck_frac: mine 0.5 == stored 0.5
+  [PASS] pwl3-a0-s2.n_subsegs: mine 3 == stored 3
+  [PASS] pwl3-a0-s2.n_nz_segs: mine 2 == stored 2
+  [PASS] pwl3-a0-s2.n_nz_runs: mine 2 == stored 2
+  [PASS] pwl3-a0-s2.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] pwl3-a0-s2: wall count 4 == 4
+  [PASS] pwl3-a0-s2: all per-wall fields match (4 walls)
+  [PASS] pwl3-a0-s2: drift 0.0070824556071176215 == stored 0.0070824556071176215
+    FLATS: Z1±2 1 | Z1±4 1 | Z3±2 0 | G±2 0 | G±4 0   (stratum=mixed)
+- xor4-a0-s0 (build 0.2s)
+  [PASS] xor4-a0-s0.task: mine 'xor4' == stored 'xor4'
+  [PASS] xor4-a0-s0.arch: mine 'a0' == stored 'a0'
+  [PASS] xor4-a0-s0.seed: mine 1100 == stored 1100
+  [PASS] xor4-a0-s0.final_mse: mine 0.1605874394078274 == stored 0.1605874394078274
+  [PASS] xor4-a0-s0.drift_f: mine 0.006465063161289364 == stored 0.006465063161289364
+  [PASS] xor4-a0-s0.W: mine 4 == stored 4
+  [PASS] xor4-a0-s0.P: mine 5 == stored 5
+  [PASS] xor4-a0-s0.ck_walls: mine 1 == stored 1
+  [PASS] xor4-a0-s0.ck_frac: mine 0.25 == stored 0.25
+  [PASS] xor4-a0-s0.n_subsegs: mine 11 == stored 11
+  [PASS] xor4-a0-s0.n_nz_segs: mine 7 == stored 7
+  [PASS] xor4-a0-s0.n_nz_runs: mine 4 == stored 4
+  [PASS] xor4-a0-s0.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] xor4-a0-s0: wall count 4 == 4
+  [PASS] xor4-a0-s0: all per-wall fields match (4 walls)
+  [PASS] xor4-a0-s0: drift 0.006465063161289364 == stored 0.006465063161289364
+    FLATS: Z1±2 4 | Z1±4 4 | Z3±2 2 | G±2 1 | G±4 1   (stratum=out-of-pocket)
+- xor4-a0-s2 (build 0.7s)
+  [PASS] xor4-a0-s2.task: mine 'xor4' == stored 'xor4'
+  [PASS] xor4-a0-s2.arch: mine 'a0' == stored 'a0'
+  [PASS] xor4-a0-s2.seed: mine 1102 == stored 1102
+  [PASS] xor4-a0-s2.final_mse: mine 0.16838534625514492 == stored 0.16838534625514492
+  [PASS] xor4-a0-s2.drift_f: mine 0.003345827112000793 == stored 0.003345827112000793
+  [PASS] xor4-a0-s2.W: mine 6 == stored 6
+  [PASS] xor4-a0-s2.P: mine 7 == stored 7
+  [PASS] xor4-a0-s2.ck_walls: mine 1 == stored 1
+  [PASS] xor4-a0-s2.ck_frac: mine 0.16666666666666666 == stored 0.16666666666666666
+  [PASS] xor4-a0-s2.n_subsegs: mine 12 == stored 12
+  [PASS] xor4-a0-s2.n_nz_segs: mine 7 == stored 7
+  [PASS] xor4-a0-s2.n_nz_runs: mine 4 == stored 4
+  [PASS] xor4-a0-s2.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] xor4-a0-s2: wall count 6 == 6
+  [PASS] xor4-a0-s2: all per-wall fields match (6 walls)
+  [PASS] xor4-a0-s2: drift 0.003345827112000793 == stored 0.003345827112000793
+    FLATS: Z1±2 5 | Z1±4 8 | Z3±2 2 | G±2 1 | G±4 2   (stratum=out-of-pocket)
+- xor4-a1-s1 (build 0.6s)
+  [PASS] xor4-a1-s1.task: mine 'xor4' == stored 'xor4'
+  [PASS] xor4-a1-s1.arch: mine 'a1' == stored 'a1'
+  [PASS] xor4-a1-s1.seed: mine 1111 == stored 1111
+  [PASS] xor4-a1-s1.final_mse: mine 0.24990000000000004 == stored 0.24990000000000004
+  [PASS] xor4-a1-s1.drift_f: mine 0.0017187499434664355 == stored 0.0017187499434664355
+  [PASS] xor4-a1-s1.W: mine 5 == stored 5
+  [PASS] xor4-a1-s1.P: mine 4 == stored 4
+  [PASS] xor4-a1-s1.ck_walls: mine 0 == stored 0
+  [PASS] xor4-a1-s1.ck_frac: mine 0.0 == stored 0.0
+  [PASS] xor4-a1-s1.n_subsegs: mine 5 == stored 5
+  [PASS] xor4-a1-s1.n_nz_segs: mine 0 == stored 0
+  [PASS] xor4-a1-s1.n_nz_runs: mine 0 == stored 0
+  [PASS] xor4-a1-s1.stratum: mine 'functional-affine' == stored 'functional-affine'
+  [PASS] xor4-a1-s1: wall count 5 == 5
+  [PASS] xor4-a1-s1: all per-wall fields match (5 walls)
+  [PASS] xor4-a1-s1: drift 0.0017187499434664355 == stored 0.0017187499434664355
+    FLATS: Z1±2 5 | Z1±4 7 | Z3±2 0 | G±2 0 | G±4 0   (stratum=functional-affine)
+- bump-a2-s0 (build 0.7s)
+  [PASS] bump-a2-s0.task: mine 'bump' == stored 'bump'
+  [PASS] bump-a2-s0.arch: mine 'a2' == stored 'a2'
+  [PASS] bump-a2-s0.seed: mine 1320 == stored 1320
+  [PASS] bump-a2-s0.final_mse: mine 0.03043430593998695 == stored 0.03043430593998695
+  [PASS] bump-a2-s0.drift_f: mine 0.0019444652539974405 == stored 0.0019444652539974405
+  [PASS] bump-a2-s0.W: mine 3 == stored 3
+  [PASS] bump-a2-s0.P: mine 3 == stored 3
+  [PASS] bump-a2-s0.ck_walls: mine 0 == stored 0
+  [PASS] bump-a2-s0.ck_frac: mine 0.0 == stored 0.0
+  [PASS] bump-a2-s0.n_subsegs: mine 2 == stored 2
+  [PASS] bump-a2-s0.n_nz_segs: mine 0 == stored 0
+  [PASS] bump-a2-s0.n_nz_runs: mine 0 == stored 0
+  [PASS] bump-a2-s0.stratum: mine 'functional-affine' == stored 'functional-affine'
+  [PASS] bump-a2-s0: wall count 3 == 3
+  [PASS] bump-a2-s0: all per-wall fields match (3 walls)
+  [PASS] bump-a2-s0: drift 0.0019444652539974405 == stored 0.0019444652539974405
+    FLATS: Z1±2 3 | Z1±4 4 | Z3±2 0 | G±2 0 | G±4 0   (stratum=functional-affine)
+- fold-a0-s2 (build 0.8s)
+  [PASS] fold-a0-s2.task: mine 'fold' == stored 'fold'
+  [PASS] fold-a0-s2.arch: mine 'a0' == stored 'a0'
+  [PASS] fold-a0-s2.seed: mine 1202 == stored 1202
+  [PASS] fold-a0-s2.final_mse: mine 0.30436824205497326 == stored 0.30436824205497326
+  [PASS] fold-a0-s2.drift_f: mine 0.004798733038298364 == stored 0.004798733038298364
+  [PASS] fold-a0-s2.W: mine 6 == stored 6
+  [PASS] fold-a0-s2.P: mine 8 == stored 8
+  [PASS] fold-a0-s2.ck_walls: mine 3 == stored 3
+  [PASS] fold-a0-s2.ck_frac: mine 0.5 == stored 0.5
+  [PASS] fold-a0-s2.n_subsegs: mine 5 == stored 5
+  [PASS] fold-a0-s2.n_nz_segs: mine 3 == stored 3
+  [PASS] fold-a0-s2.n_nz_runs: mine 3 == stored 3
+  [PASS] fold-a0-s2.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] fold-a0-s2: wall count 6 == 6
+  [PASS] fold-a0-s2: all per-wall fields match (6 walls)
+  [PASS] fold-a0-s2: drift 0.004798733038298364 == stored 0.004798733038298364
+    FLATS: Z1±2 2 | Z1±4 3 | Z3±2 0 | G±2 0 | G±4 0   (stratum=mixed)
+- rnd-a0-s2 (build 0.7s)
+  [PASS] rnd-a0-s2.task: mine 'rnd' == stored 'rnd'
+  [PASS] rnd-a0-s2.arch: mine 'a0' == stored 'a0'
+  [PASS] rnd-a0-s2.seed: mine 7002 == stored 7002
+  [PASS] rnd-a0-s2.final_mse: mine None == stored None
+  [PASS] rnd-a0-s2.drift_f: mine 0.0 == stored 0.0
+  [PASS] rnd-a0-s2.W: mine 6 == stored 6
+  [PASS] rnd-a0-s2.P: mine 8 == stored 8
+  [PASS] rnd-a0-s2.ck_walls: mine 0 == stored 0
+  [PASS] rnd-a0-s2.ck_frac: mine 0.0 == stored 0.0
+  [PASS] rnd-a0-s2.n_subsegs: mine 0 == stored 0
+  [PASS] rnd-a0-s2.n_nz_segs: mine 0 == stored 0
+  [PASS] rnd-a0-s2.n_nz_runs: mine 0 == stored 0
+  [PASS] rnd-a0-s2.stratum: mine 'functional-affine' == stored 'functional-affine'
+  [PASS] rnd-a0-s2: wall count 6 == 6
+  [PASS] rnd-a0-s2: all per-wall fields match (6 walls)
+    FLATS: Z1±2 1 | Z1±4 1 | Z3±2 0 | G±2 0 | G±4 0   (stratum=functional-affine)
+- rnd-a0-s1 (build 3.9s)
+  [PASS] rnd-a0-s1.task: mine 'rnd' == stored 'rnd'
+  [PASS] rnd-a0-s1.arch: mine 'a0' == stored 'a0'
+  [PASS] rnd-a0-s1.seed: mine 7001 == stored 7001
+  [PASS] rnd-a0-s1.final_mse: mine None == stored None
+  [PASS] rnd-a0-s1.drift_f: mine 0.0 == stored 0.0
+  [PASS] rnd-a0-s1.W: mine 8 == stored 8
+  [PASS] rnd-a0-s1.P: mine 10 == stored 10
+  [PASS] rnd-a0-s1.ck_walls: mine 1 == stored 1
+  [PASS] rnd-a0-s1.ck_frac: mine 0.125 == stored 0.125
+  [PASS] rnd-a0-s1.n_subsegs: mine 9 == stored 9
+  [PASS] rnd-a0-s1.n_nz_segs: mine 7 == stored 7
+  [PASS] rnd-a0-s1.n_nz_runs: mine 5 == stored 5
+  [PASS] rnd-a0-s1.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] rnd-a0-s1: wall count 8 == 8
+  [PASS] rnd-a0-s1: all per-wall fields match (8 walls)
+    FLATS: Z1±2 1 | Z1±4 1 | Z3±2 0 | G±2 1 | G±4 2   (stratum=out-of-pocket)
+- pwl3-a0-s0 (build 10.7s)
+  [PASS] pwl3-a0-s0.task: mine 'pwl3' == stored 'pwl3'
+  [PASS] pwl3-a0-s0.arch: mine 'a0' == stored 'a0'
+  [PASS] pwl3-a0-s0.seed: mine 1000 == stored 1000
+  [PASS] pwl3-a0-s0.final_mse: mine 0.03262898889560374 == stored 0.03262898889560374
+  [PASS] pwl3-a0-s0.drift_f: mine 0.013883767614661924 == stored 0.013883767614661924
+  [PASS] pwl3-a0-s0.W: mine 9 == stored 9
+  [PASS] pwl3-a0-s0.P: mine 11 == stored 11
+  [PASS] pwl3-a0-s0.ck_walls: mine 2 == stored 2
+  [PASS] pwl3-a0-s0.ck_frac: mine 0.2222222222222222 == stored 0.2222222222222222
+  [PASS] pwl3-a0-s0.n_subsegs: mine 18 == stored 18
+  [PASS] pwl3-a0-s0.n_nz_segs: mine 8 == stored 8
+  [PASS] pwl3-a0-s0.n_nz_runs: mine 6 == stored 6
+  [PASS] pwl3-a0-s0.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] pwl3-a0-s0: wall count 9 == 9
+  [PASS] pwl3-a0-s0: all per-wall fields match (9 walls)
+  [PASS] pwl3-a0-s0: drift 0.013883767614661924 == stored 0.013883767614661924
+    FLATS: Z1±2 0 | Z1±4 2 | Z3±2 0 | G±2 1 | G±4 1   (stratum=out-of-pocket)
+- fold-a2-s2 (build 39.8s)
+  [PASS] fold-a2-s2.task: mine 'fold' == stored 'fold'
+  [PASS] fold-a2-s2.arch: mine 'a2' == stored 'a2'
+  [PASS] fold-a2-s2.seed: mine 1222 == stored 1222
+  [PASS] fold-a2-s2.final_mse: mine 1.38241461022482e-05 == stored 1.38241461022482e-05
+  [PASS] fold-a2-s2.drift_f: mine 0.007139596251823921 == stored 0.007139596251823921
+  [PASS] fold-a2-s2.W: mine 10 == stored 10
+  [PASS] fold-a2-s2.P: mine 12 == stored 12
+  [PASS] fold-a2-s2.ck_walls: mine 2 == stored 2
+  [PASS] fold-a2-s2.ck_frac: mine 0.2 == stored 0.2
+  [PASS] fold-a2-s2.n_subsegs: mine 23 == stored 23
+  [PASS] fold-a2-s2.n_nz_segs: mine 12 == stored 12
+  [PASS] fold-a2-s2.n_nz_runs: mine 6 == stored 6
+  [PASS] fold-a2-s2.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] fold-a2-s2: wall count 10 == 10
+  [PASS] fold-a2-s2: all per-wall fields match (10 walls)
+  [PASS] fold-a2-s2: drift 0.007139596251823921 == stored 0.007139596251823921
+    FLATS: Z1±2 5 | Z1±4 26 | Z3±2 2 | G±2 1 | G±4 4   (stratum=out-of-pocket)
+- bump-a1-s1 (build 34.1s)
+  [PASS] bump-a1-s1.task: mine 'bump' == stored 'bump'
+  [PASS] bump-a1-s1.arch: mine 'a1' == stored 'a1'
+  [PASS] bump-a1-s1.seed: mine 1311 == stored 1311
+  [PASS] bump-a1-s1.final_mse: mine 0.01730828542383389 == stored 0.01730828542383389
+  [PASS] bump-a1-s1.drift_f: mine 0.009074421334414773 == stored 0.009074421334414773
+  [PASS] bump-a1-s1.W: mine 10 == stored 10
+  [PASS] bump-a1-s1.P: mine 13 == stored 13
+  [PASS] bump-a1-s1.ck_walls: mine 1 == stored 1
+  [PASS] bump-a1-s1.ck_frac: mine 0.1 == stored 0.1
+  [PASS] bump-a1-s1.n_subsegs: mine 26 == stored 26
+  [PASS] bump-a1-s1.n_nz_segs: mine 17 == stored 17
+  [PASS] bump-a1-s1.n_nz_runs: mine 8 == stored 8
+  [PASS] bump-a1-s1.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] bump-a1-s1: wall count 10 == 10
+  [PASS] bump-a1-s1: all per-wall fields match (10 walls)
+  [PASS] bump-a1-s1: drift 0.009074421334414773 == stored 0.009074421334414773
+    FLATS: Z1±2 2 | Z1±4 6 | Z3±2 0 | G±2 2 | G±4 3   (stratum=out-of-pocket)
+- bump-a1-s0 (build 85.8s)
+  [PASS] bump-a1-s0.task: mine 'bump' == stored 'bump'
+  [PASS] bump-a1-s0.arch: mine 'a1' == stored 'a1'
+  [PASS] bump-a1-s0.seed: mine 1310 == stored 1310
+  [PASS] bump-a1-s0.final_mse: mine 0.02263977998040709 == stored 0.02263977998040709
+  [PASS] bump-a1-s0.drift_f: mine 0.004014077344630884 == stored 0.004014077344630884
+  [PASS] bump-a1-s0.W: mine 11 == stored 11
+  [PASS] bump-a1-s0.P: mine 15 == stored 15
+  [PASS] bump-a1-s0.ck_walls: mine 0 == stored 0
+  [PASS] bump-a1-s0.ck_frac: mine 0.0 == stored 0.0
+  [PASS] bump-a1-s0.n_subsegs: mine 80 == stored 80
+  [PASS] bump-a1-s0.n_nz_segs: mine 32 == stored 32
+  [PASS] bump-a1-s0.n_nz_runs: mine 17 == stored 17
+  [PASS] bump-a1-s0.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] bump-a1-s0: wall count 11 == 11
+  [PASS] bump-a1-s0: all per-wall fields match (11 walls)
+  [PASS] bump-a1-s0: drift 0.004014077344630884 == stored 0.004014077344630884
+    FLATS: Z1±2 15 | Z1±4 15 | Z3±2 8 | G±2 5 | G±4 6   (stratum=out-of-pocket)
+- rnd-a1-s1 (build 79.0s)
+  [PASS] rnd-a1-s1.task: mine 'rnd' == stored 'rnd'
+  [PASS] rnd-a1-s1.arch: mine 'a1' == stored 'a1'
+  [PASS] rnd-a1-s1.seed: mine 7011 == stored 7011
+  [PASS] rnd-a1-s1.final_mse: mine None == stored None
+  [PASS] rnd-a1-s1.drift_f: mine 0.0 == stored 0.0
+  [PASS] rnd-a1-s1.W: mine 11 == stored 11
+  [PASS] rnd-a1-s1.P: mine 15 == stored 15
+  [PASS] rnd-a1-s1.ck_walls: mine 3 == stored 3
+  [PASS] rnd-a1-s1.ck_frac: mine 0.2727272727272727 == stored 0.2727272727272727
+  [PASS] rnd-a1-s1.n_subsegs: mine 3 == stored 3
+  [PASS] rnd-a1-s1.n_nz_segs: mine 3 == stored 3
+  [PASS] rnd-a1-s1.n_nz_runs: mine 3 == stored 3
+  [PASS] rnd-a1-s1.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] rnd-a1-s1: wall count 11 == 11
+  [PASS] rnd-a1-s1: all per-wall fields match (11 walls)
+    FLATS: Z1±2 0 | Z1±4 3 | Z3±2 0 | G±2 0 | G±4 1   (stratum=mixed)
+- pwl3-a1-s1 (build 0.6s)
+  [PASS] pwl3-a1-s1.task: mine 'pwl3' == stored 'pwl3'
+  [PASS] pwl3-a1-s1.arch: mine 'a1' == stored 'a1'
+  [PASS] pwl3-a1-s1.seed: mine 1011 == stored 1011
+  [PASS] pwl3-a1-s1.final_mse: mine 1.0360286355320487 == stored 1.0360286355320487
+  [PASS] pwl3-a1-s1.drift_f: mine 0.001626419305657656 == stored 0.001626419305657656
+  [PASS] pwl3-a1-s1.W: mine 5 == stored 5
+  [PASS] pwl3-a1-s1.P: mine 4 == stored 4
+  [PASS] pwl3-a1-s1.ck_walls: mine 0 == stored 0
+  [PASS] pwl3-a1-s1.ck_frac: mine 0.0 == stored 0.0
+  [PASS] pwl3-a1-s1.n_subsegs: mine 4 == stored 4
+  [PASS] pwl3-a1-s1.n_nz_segs: mine 0 == stored 0
+  [PASS] pwl3-a1-s1.n_nz_runs: mine 0 == stored 0
+  [PASS] pwl3-a1-s1.stratum: mine 'functional-affine' == stored 'functional-affine'
+  [PASS] pwl3-a1-s1: wall count 5 == 5
+  [PASS] pwl3-a1-s1: all per-wall fields match (5 walls)
+  [PASS] pwl3-a1-s1: drift 0.001626419305657656 == stored 0.001626419305657656
+    FLATS: Z1±2 5 | Z1±4 6 | Z3±2 0 | G±2 0 | G±4 0   (stratum=functional-affine)
+- pwl3-a2-s0 (build 7.4s)
+  [PASS] pwl3-a2-s0.task: mine 'pwl3' == stored 'pwl3'
+  [PASS] pwl3-a2-s0.arch: mine 'a2' == stored 'a2'
+  [PASS] pwl3-a2-s0.seed: mine 1020 == stored 1020
+  [PASS] pwl3-a2-s0.final_mse: mine 0.034637619751238385 == stored 0.034637619751238385
+  [PASS] pwl3-a2-s0.drift_f: mine 0.007732959034923326 == stored 0.007732959034923326
+  [PASS] pwl3-a2-s0.W: mine 8 == stored 8
+  [PASS] pwl3-a2-s0.P: mine 10 == stored 10
+  [PASS] pwl3-a2-s0.ck_walls: mine 2 == stored 2
+  [PASS] pwl3-a2-s0.ck_frac: mine 0.25 == stored 0.25
+  [PASS] pwl3-a2-s0.n_subsegs: mine 7 == stored 7
+  [PASS] pwl3-a2-s0.n_nz_segs: mine 3 == stored 3
+  [PASS] pwl3-a2-s0.n_nz_runs: mine 2 == stored 2
+  [PASS] pwl3-a2-s0.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] pwl3-a2-s0: wall count 8 == 8
+  [PASS] pwl3-a2-s0: all per-wall fields match (8 walls)
+  [PASS] pwl3-a2-s0: drift 0.007732959034923326 == stored 0.007732959034923326
+    FLATS: Z1±2 2 | Z1±4 6 | Z3±2 0 | G±2 0 | G±4 2   (stratum=mixed)
+- pwl3-a2-s2 (build 18.0s)
+  [PASS] pwl3-a2-s2.task: mine 'pwl3' == stored 'pwl3'
+  [PASS] pwl3-a2-s2.arch: mine 'a2' == stored 'a2'
+  [PASS] pwl3-a2-s2.seed: mine 1022 == stored 1022
+  [PASS] pwl3-a2-s2.final_mse: mine 0.013146774156350712 == stored 0.013146774156350712
+  [PASS] pwl3-a2-s2.drift_f: mine 0.009476666861133548 == stored 0.009476666861133548
+  [PASS] pwl3-a2-s2.W: mine 9 == stored 9
+  [PASS] pwl3-a2-s2.P: mine 12 == stored 12
+  [PASS] pwl3-a2-s2.ck_walls: mine 5 == stored 5
+  [PASS] pwl3-a2-s2.ck_frac: mine 0.5555555555555556 == stored 0.5555555555555556
+  [PASS] pwl3-a2-s2.n_subsegs: mine 22 == stored 22
+  [PASS] pwl3-a2-s2.n_nz_segs: mine 15 == stored 15
+  [PASS] pwl3-a2-s2.n_nz_runs: mine 6 == stored 6
+  [PASS] pwl3-a2-s2.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] pwl3-a2-s2: wall count 9 == 9
+  [PASS] pwl3-a2-s2: all per-wall fields match (9 walls)
+  [PASS] pwl3-a2-s2: drift 0.009476666861133548 == stored 0.009476666861133548
+    FLATS: Z1±2 2 | Z1±4 10 | Z3±2 0 | G±2 0 | G±4 3   (stratum=mixed)
+- fold-a1-s0 (build 0.6s)
+  [PASS] fold-a1-s0.task: mine 'fold' == stored 'fold'
+  [PASS] fold-a1-s0.arch: mine 'a1' == stored 'a1'
+  [PASS] fold-a1-s0.seed: mine 1210 == stored 1210
+  [PASS] fold-a1-s0.final_mse: mine 0.580780133922043 == stored 0.580780133922043
+  [PASS] fold-a1-s0.drift_f: mine 0.023182197447688235 == stored 0.023182197447688235
+  [PASS] fold-a1-s0.W: mine 5 == stored 5
+  [PASS] fold-a1-s0.P: mine 4 == stored 4
+  [PASS] fold-a1-s0.ck_walls: mine 1 == stored 1
+  [PASS] fold-a1-s0.ck_frac: mine 0.2 == stored 0.2
+  [PASS] fold-a1-s0.n_subsegs: mine 11 == stored 11
+  [PASS] fold-a1-s0.n_nz_segs: mine 1 == stored 1
+  [PASS] fold-a1-s0.n_nz_runs: mine 1 == stored 1
+  [PASS] fold-a1-s0.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] fold-a1-s0: wall count 5 == 5
+  [PASS] fold-a1-s0: all per-wall fields match (5 walls)
+  [PASS] fold-a1-s0: drift 0.023182197447688235 == stored 0.023182197447688235
+    FLATS: Z1±2 8 | Z1±4 9 | Z3±2 0 | G±2 0 | G±4 1   (stratum=mixed)
+- fold-a2-s0 (build 98.8s)
+  [PASS] fold-a2-s0.task: mine 'fold' == stored 'fold'
+  [PASS] fold-a2-s0.arch: mine 'a2' == stored 'a2'
+  [PASS] fold-a2-s0.seed: mine 1220 == stored 1220
+  [PASS] fold-a2-s0.final_mse: mine 0.013927657346063164 == stored 0.013927657346063164
+  [PASS] fold-a2-s0.drift_f: mine 0.01088558169709053 == stored 0.01088558169709053
+  [PASS] fold-a2-s0.W: mine 11 == stored 11
+  [PASS] fold-a2-s0.P: mine 11 == stored 11
+  [PASS] fold-a2-s0.ck_walls: mine 6 == stored 6
+  [PASS] fold-a2-s0.ck_frac: mine 0.5454545454545454 == stored 0.5454545454545454
+  [PASS] fold-a2-s0.n_subsegs: mine 17 == stored 17
+  [PASS] fold-a2-s0.n_nz_segs: mine 13 == stored 13
+  [PASS] fold-a2-s0.n_nz_runs: mine 6 == stored 6
+  [PASS] fold-a2-s0.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] fold-a2-s0: wall count 11 == 11
+  [PASS] fold-a2-s0: all per-wall fields match (11 walls)
+  [PASS] fold-a2-s0: drift 0.01088558169709053 == stored 0.01088558169709053
+    FLATS: Z1±2 3 | Z1±4 24 | Z3±2 0 | G±2 0 | G±4 4   (stratum=mixed)
+- fold-a2-s1 (build 1.2s)
+  [PASS] fold-a2-s1.task: mine 'fold' == stored 'fold'
+  [PASS] fold-a2-s1.arch: mine 'a2' == stored 'a2'
+  [PASS] fold-a2-s1.seed: mine 1221 == stored 1221
+  [PASS] fold-a2-s1.final_mse: mine 0.580780133922043 == stored 0.580780133922043
+  [PASS] fold-a2-s1.drift_f: mine 0.0018847688858686373 == stored 0.0018847688858686373
+  [PASS] fold-a2-s1.W: mine 5 == stored 5
+  [PASS] fold-a2-s1.P: mine 5 == stored 5
+  [PASS] fold-a2-s1.ck_walls: mine 0 == stored 0
+  [PASS] fold-a2-s1.ck_frac: mine 0.0 == stored 0.0
+  [PASS] fold-a2-s1.n_subsegs: mine 1 == stored 1
+  [PASS] fold-a2-s1.n_nz_segs: mine 0 == stored 0
+  [PASS] fold-a2-s1.n_nz_runs: mine 0 == stored 0
+  [PASS] fold-a2-s1.stratum: mine 'functional-affine' == stored 'functional-affine'
+  [PASS] fold-a2-s1: wall count 5 == 5
+  [PASS] fold-a2-s1: all per-wall fields match (5 walls)
+  [PASS] fold-a2-s1: drift 0.0018847688858686373 == stored 0.0018847688858686373
+    FLATS: Z1±2 2 | Z1±4 3 | Z3±2 0 | G±2 0 | G±4 0   (stratum=functional-affine)
+- bump-a0-s1 (build 0.7s)
+  [PASS] bump-a0-s1.task: mine 'bump' == stored 'bump'
+  [PASS] bump-a0-s1.arch: mine 'a0' == stored 'a0'
+  [PASS] bump-a0-s1.seed: mine 1301 == stored 1301
+  [PASS] bump-a0-s1.final_mse: mine 0.02823912680450376 == stored 0.02823912680450376
+  [PASS] bump-a0-s1.drift_f: mine 0.003577293576705054 == stored 0.003577293576705054
+  [PASS] bump-a0-s1.W: mine 6 == stored 6
+  [PASS] bump-a0-s1.P: mine 7 == stored 7
+  [PASS] bump-a0-s1.ck_walls: mine 2 == stored 2
+  [PASS] bump-a0-s1.ck_frac: mine 0.3333333333333333 == stored 0.3333333333333333
+  [PASS] bump-a0-s1.n_subsegs: mine 6 == stored 6
+  [PASS] bump-a0-s1.n_nz_segs: mine 3 == stored 3
+  [PASS] bump-a0-s1.n_nz_runs: mine 2 == stored 2
+  [PASS] bump-a0-s1.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] bump-a0-s1: wall count 6 == 6
+  [PASS] bump-a0-s1: all per-wall fields match (6 walls)
+  [PASS] bump-a0-s1: drift 0.003577293576705054 == stored 0.003577293576705054
+    FLATS: Z1±2 4 | Z1±4 4 | Z3±2 0 | G±2 0 | G±4 0   (stratum=mixed)
+- bump-a0-s2 (build 10.8s)
+  [PASS] bump-a0-s2.task: mine 'bump' == stored 'bump'
+  [PASS] bump-a0-s2.arch: mine 'a0' == stored 'a0'
+  [PASS] bump-a0-s2.seed: mine 1302 == stored 1302
+  [PASS] bump-a0-s2.final_mse: mine 0.03043430593998695 == stored 0.03043430593998695
+  [PASS] bump-a0-s2.drift_f: mine 0.00194446547538224 == stored 0.00194446547538224
+  [PASS] bump-a0-s2.W: mine 9 == stored 9
+  [PASS] bump-a0-s2.P: mine 8 == stored 8
+  [PASS] bump-a0-s2.ck_walls: mine 0 == stored 0
+  [PASS] bump-a0-s2.ck_frac: mine 0.0 == stored 0.0
+  [PASS] bump-a0-s2.n_subsegs: mine 2 == stored 2
+  [PASS] bump-a0-s2.n_nz_segs: mine 0 == stored 0
+  [PASS] bump-a0-s2.n_nz_runs: mine 0 == stored 0
+  [PASS] bump-a0-s2.stratum: mine 'functional-affine' == stored 'functional-affine'
+  [PASS] bump-a0-s2: wall count 9 == 9
+  [PASS] bump-a0-s2: all per-wall fields match (9 walls)
+  [PASS] bump-a0-s2: drift 0.00194446547538224 == stored 0.00194446547538224
+    FLATS: Z1±2 3 | Z1±4 4 | Z3±2 0 | G±2 0 | G±4 1   (stratum=functional-affine)
+- bump-a1-s2 (build 0.6s)
+  [PASS] bump-a1-s2.task: mine 'bump' == stored 'bump'
+  [PASS] bump-a1-s2.arch: mine 'a1' == stored 'a1'
+  [PASS] bump-a1-s2.seed: mine 1312 == stored 1312
+  [PASS] bump-a1-s2.final_mse: mine 0.03043430593998695 == stored 0.03043430593998695
+  [PASS] bump-a1-s2.drift_f: mine 0.0019444647652804292 == stored 0.0019444647652804292
+  [PASS] bump-a1-s2.W: mine 5 == stored 5
+  [PASS] bump-a1-s2.P: mine 4 == stored 4
+  [PASS] bump-a1-s2.ck_walls: mine 0 == stored 0
+  [PASS] bump-a1-s2.ck_frac: mine 0.0 == stored 0.0
+  [PASS] bump-a1-s2.n_subsegs: mine 4 == stored 4
+  [PASS] bump-a1-s2.n_nz_segs: mine 0 == stored 0
+  [PASS] bump-a1-s2.n_nz_runs: mine 0 == stored 0
+  [PASS] bump-a1-s2.stratum: mine 'functional-affine' == stored 'functional-affine'
+  [PASS] bump-a1-s2: wall count 5 == 5
+  [PASS] bump-a1-s2: all per-wall fields match (5 walls)
+  [PASS] bump-a1-s2: drift 0.0019444647652804292 == stored 0.0019444647652804292
+    FLATS: Z1±2 4 | Z1±4 5 | Z3±2 0 | G±2 0 | G±4 0   (stratum=functional-affine)
+- xor4-a0-s1 (build 1.9s)
+  [PASS] xor4-a0-s1.task: mine 'xor4' == stored 'xor4'
+  [PASS] xor4-a0-s1.arch: mine 'a0' == stored 'a0'
+  [PASS] xor4-a0-s1.seed: mine 1101 == stored 1101
+  [PASS] xor4-a0-s1.final_mse: mine 0.18445391087373073 == stored 0.18445391087373073
+  [PASS] xor4-a0-s1.drift_f: mine 0.0056432309700404915 == stored 0.0056432309700404915
+  [PASS] xor4-a0-s1.W: mine 7 == stored 7
+  [PASS] xor4-a0-s1.P: mine 7 == stored 7
+  [PASS] xor4-a0-s1.ck_walls: mine 1 == stored 1
+  [PASS] xor4-a0-s1.ck_frac: mine 0.14285714285714285 == stored 0.14285714285714285
+  [PASS] xor4-a0-s1.n_subsegs: mine 12 == stored 12
+  [PASS] xor4-a0-s1.n_nz_segs: mine 6 == stored 6
+  [PASS] xor4-a0-s1.n_nz_runs: mine 4 == stored 4
+  [PASS] xor4-a0-s1.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] xor4-a0-s1: wall count 7 == 7
+  [PASS] xor4-a0-s1: all per-wall fields match (7 walls)
+  [PASS] xor4-a0-s1: drift 0.0056432309700404915 == stored 0.0056432309700404915
+    FLATS: Z1±2 6 | Z1±4 7 | Z3±2 4 | G±2 1 | G±4 1   (stratum=out-of-pocket)
+- xor4-a1-s0 (build 13.1s)
+  [PASS] xor4-a1-s0.task: mine 'xor4' == stored 'xor4'
+  [PASS] xor4-a1-s0.arch: mine 'a1' == stored 'a1'
+  [PASS] xor4-a1-s0.seed: mine 1110 == stored 1110
+  [PASS] xor4-a1-s0.final_mse: mine 0.13317994907129527 == stored 0.13317994907129527
+  [PASS] xor4-a1-s0.drift_f: mine 0.01353739629284828 == stored 0.01353739629284828
+  [PASS] xor4-a1-s0.W: mine 9 == stored 9
+  [PASS] xor4-a1-s0.P: mine 10 == stored 10
+  [PASS] xor4-a1-s0.ck_walls: mine 0 == stored 0
+  [PASS] xor4-a1-s0.ck_frac: mine 0.0 == stored 0.0
+  [PASS] xor4-a1-s0.n_subsegs: mine 50 == stored 50
+  [PASS] xor4-a1-s0.n_nz_segs: mine 20 == stored 20
+  [PASS] xor4-a1-s0.n_nz_runs: mine 11 == stored 11
+  [PASS] xor4-a1-s0.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] xor4-a1-s0: wall count 9 == 9
+  [PASS] xor4-a1-s0: all per-wall fields match (9 walls)
+  [PASS] xor4-a1-s0: drift 0.01353739629284828 == stored 0.01353739629284828
+    FLATS: Z1±2 12 | Z1±4 14 | Z3±2 2 | G±2 3 | G±4 3   (stratum=out-of-pocket)
+- xor4-a1-s2 (build 0.4s)
+  [PASS] xor4-a1-s2.task: mine 'xor4' == stored 'xor4'
+  [PASS] xor4-a1-s2.arch: mine 'a1' == stored 'a1'
+  [PASS] xor4-a1-s2.seed: mine 1112 == stored 1112
+  [PASS] xor4-a1-s2.final_mse: mine 0.20183131558908315 == stored 0.20183131558908315
+  [PASS] xor4-a1-s2.drift_f: mine 0.002874027873196461 == stored 0.002874027873196461
+  [PASS] xor4-a1-s2.W: mine 5 == stored 5
+  [PASS] xor4-a1-s2.P: mine 9 == stored 9
+  [PASS] xor4-a1-s2.ck_walls: mine 2 == stored 2
+  [PASS] xor4-a1-s2.ck_frac: mine 0.4 == stored 0.4
+  [PASS] xor4-a1-s2.n_subsegs: mine 3 == stored 3
+  [PASS] xor4-a1-s2.n_nz_segs: mine 2 == stored 2
+  [PASS] xor4-a1-s2.n_nz_runs: mine 2 == stored 2
+  [PASS] xor4-a1-s2.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] xor4-a1-s2: wall count 5 == 5
+  [PASS] xor4-a1-s2: all per-wall fields match (5 walls)
+  [PASS] xor4-a1-s2: drift 0.002874027873196461 == stored 0.002874027873196461
+    FLATS: Z1±2 2 | Z1±4 2 | Z3±2 0 | G±2 0 | G±4 0   (stratum=mixed)
+- rnd-a1-s0 (build 13.1s)
+  [PASS] rnd-a1-s0.task: mine 'rnd' == stored 'rnd'
+  [PASS] rnd-a1-s0.arch: mine 'a1' == stored 'a1'
+  [PASS] rnd-a1-s0.seed: mine 7010 == stored 7010
+  [PASS] rnd-a1-s0.final_mse: mine None == stored None
+  [PASS] rnd-a1-s0.drift_f: mine 0.0 == stored 0.0
+  [PASS] rnd-a1-s0.W: mine 9 == stored 9
+  [PASS] rnd-a1-s0.P: mine 13 == stored 13
+  [PASS] rnd-a1-s0.ck_walls: mine 1 == stored 1
+  [PASS] rnd-a1-s0.ck_frac: mine 0.1111111111111111 == stored 0.1111111111111111
+  [PASS] rnd-a1-s0.n_subsegs: mine 8 == stored 8
+  [PASS] rnd-a1-s0.n_nz_segs: mine 5 == stored 5
+  [PASS] rnd-a1-s0.n_nz_runs: mine 5 == stored 5
+  [PASS] rnd-a1-s0.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] rnd-a1-s0: wall count 9 == 9
+  [PASS] rnd-a1-s0: all per-wall fields match (9 walls)
+    FLATS: Z1±2 0 | Z1±4 0 | Z3±2 0 | G±2 1 | G±4 1   (stratum=out-of-pocket)
+- rnd-a1-s2 (build 4.9s)
+  [PASS] rnd-a1-s2.task: mine 'rnd' == stored 'rnd'
+  [PASS] rnd-a1-s2.arch: mine 'a1' == stored 'a1'
+  [PASS] rnd-a1-s2.seed: mine 7012 == stored 7012
+  [PASS] rnd-a1-s2.final_mse: mine None == stored None
+  [PASS] rnd-a1-s2.drift_f: mine 0.0 == stored 0.0
+  [PASS] rnd-a1-s2.W: mine 8 == stored 8
+  [PASS] rnd-a1-s2.P: mine 12 == stored 12
+  [PASS] rnd-a1-s2.ck_walls: mine 3 == stored 3
+  [PASS] rnd-a1-s2.ck_frac: mine 0.375 == stored 0.375
+  [PASS] rnd-a1-s2.n_subsegs: mine 7 == stored 7
+  [PASS] rnd-a1-s2.n_nz_segs: mine 7 == stored 7
+  [PASS] rnd-a1-s2.n_nz_runs: mine 3 == stored 3
+  [PASS] rnd-a1-s2.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] rnd-a1-s2: wall count 8 == 8
+  [PASS] rnd-a1-s2: all per-wall fields match (8 walls)
+    FLATS: Z1±2 1 | Z1±4 1 | Z3±2 0 | G±2 0 | G±4 0   (stratum=mixed)
+
+  T1uT3 non-collapsed (14 built): z1_box2-rich 12/14
+  T1uT3 non-collapsed (14 built): z3_box2-rich 2/14
+  T1uT3 non-collapsed (14 built): g_box2-rich 4/14
+  T1uT3 non-collapsed (14 built): g_box4-rich 8/14
+  T4/bump non-collapsed (6 built): z1_box2-rich 6/6
+  T4/bump non-collapsed (6 built): z3_box2-rich 1/6
+  T4/bump non-collapsed (6 built): g_box2-rich 2/6
+  T4/bump non-collapsed (6 built): g_box4-rich 3/6
+  T2/xor4 non-collapsed (6 built): z1_box2-rich 6/6
+  T2/xor4 non-collapsed (6 built): z3_box2-rich 4/6
+  T2/xor4 non-collapsed (6 built): g_box2-rich 4/6
+  T2/xor4 non-collapsed (6 built): g_box4-rich 4/6
+  rnd non-collapsed (6 built): z1_box2-rich 4/6
+  rnd non-collapsed (6 built): z3_box2-rich 0/6
+  rnd non-collapsed (6 built): g_box2-rich 2/6
+  rnd non-collapsed (6 built): g_box4-rich 3/6
+
+STAGE1: 0 FAILURES (441.2s total)

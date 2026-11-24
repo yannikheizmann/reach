@@ -1,0 +1,33 @@
+{
+ "mode": "pins",
+ "wall_seconds": 0.1504979133605957,
+ "verbatim_ast_checks": {
+  "l137_sheaf.py::clip_interval": true,
+  "l137_sheaf.py::seg_of_line": true,
+  "l137_sheaf.py::seg_point": true,
+  "l137_sheaf.py::seg_t": true,
+  "l137_sheaf.py::line_intersect": true,
+  "l137_sheaf.py::fired_mus": true,
+  "l137_sheaf.py::wall_class": true,
+  "l137_sheaf.py::canonical_line": true,
+  "l137_sheaf.py::_gcd3": true,
+  "l137_sheaf.py::norm_line": true,
+  "l137_sheaf.py::state_masked_forms_gen": true,
+  "l137_sheaf.py::origin_lines_gen": true,
+  "l137_sheaf.py::parse_params": true,
+  "base_rate_census.py::_load": true,
+  "base_rate_census.py::universe_net": true,
+  "census_emission_block_l667-684": true,
+  "row_emission_block_l717-721": true,
+  "sheaf_net_line": true,
+  "dead_assert_line": true
+ },
+ "substring_pins": {
+  "census_emission_block_l667-684": true,
+  "row_emission_block_l717-721": true,
+  "sheaf_net_line": true,
+  "dead_assert_line": true
+ },
+ "schema_ok": true,
+ "fails": []
+}

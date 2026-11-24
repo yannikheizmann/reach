@@ -1,0 +1,22 @@
+{
+ "lane": "\u03bb190 W14-A PIECES-CLOSED",
+ "unit": 206,
+ "wrapper": "l190 machine wrapper (\u03bb178/\u03bb183 pattern)",
+ "verdict": "PASS",
+ "method": "sha snapshot -> fresh nice-19 re-run to temp -> byte-compare normalized on the declared timing class {cpu_seconds, wallclock_s, seconds_per_member, projected_total_cpu_s} only -> registered record byte-exact recheck",
+ "sha_registered_before": "04f57b5c04098725e3684648a8e124af23303676cb7062b24cc0ee18e950d080",
+ "sha_registered_after": "04f57b5c04098725e3684648a8e124af23303676cb7062b24cc0ee18e950d080",
+ "sha_rerun_tmp": "4f0e39ee73392d3c3b8ff833ac9485f937bc61f728388fe11f45904ea707c6d5",
+ "byte_equal_mod_timing": true,
+ "raw_diff_lines_are_timing_only": true,
+ "n_normalized_diff_lines": null,
+ "registered_record_untouched": true,
+ "wrapper_cost_isolated": {
+  "note": "wrapper compute never touches the registered record; re-run cost reported separately below",
+  "rerun_subprocess_wall_s": 0.001904000000000003
+ },
+ "timing": {
+  "wrapper_cpu_seconds": 0.12051500000000001,
+  "wrapper_wallclock_s": 42.66638398170471
+ }
+}

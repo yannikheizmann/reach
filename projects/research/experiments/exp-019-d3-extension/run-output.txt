@@ -1,0 +1,11 @@
+[hand] P-A1/P-A2/P-A4/P-A5 (frozen README tables)
+  done (0.2s)
+[pool] P-A3: 80 units, 3240 nets, 125-pt grid
+  classes 3161, sig classes 3161, widths {'0': 40, '1': 160, '2': 3040}, zero 40, pairs 820 (19.5s)
+[B] P-B1 dim3d instances
+[B] P-B2 G1 table
+[B] P-B3 certified-box witness
+[B] P-B4/P-B5 embedded tables
+
+RUN PASS: 79 checks, 0 fails (21.0s)
+results/results.json written (855555 bytes)

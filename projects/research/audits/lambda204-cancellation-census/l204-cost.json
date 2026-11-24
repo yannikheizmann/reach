@@ -1,0 +1,74 @@
+[
+ {
+  "stage": "smoke204:start",
+  "wall_s": 1795331391.911,
+  "cpu_self_s": 0.346,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "smoke204:done",
+  "wall_s": 1795331393.906,
+  "cpu_self_s": 2.327,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run204:start",
+  "wall_s": 1795331402.528,
+  "cpu_self_s": 0.342,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run204:co1-record",
+  "wall_s": 1795331402.539,
+  "cpu_self_s": 0.352,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run204:cohort",
+  "wall_s": 1795331598.796,
+  "cpu_self_s": 196.515,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run204:co1-rerun",
+  "wall_s": 1795331598.801,
+  "cpu_self_s": 196.519,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run204:fm",
+  "wall_s": 1795331598.817,
+  "cpu_self_s": 196.535,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run204:census",
+  "wall_s": 1795331598.817,
+  "cpu_self_s": 196.535,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run204:witness",
+  "wall_s": 1795331600.222,
+  "cpu_self_s": 197.939,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run204:done",
+  "wall_s": 1795331600.224,
+  "cpu_self_s": 197.941,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "wrapper204:start",
+  "wall_s": 1795331616.402,
+  "cpu_self_s": 0.347,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "wrapper204:done",
+  "wall_s": 1795331809.859,
+  "cpu_self_s": 0.372,
+  "cpu_children_s": 193.296
+ }
+]

@@ -1,0 +1,424 @@
+{
+ "bars": {
+  "convention_identity": "ASSERTED-PER-CELL (the s(d)=N(d)/D(d) frame, the record's own class-sum convention, div never folded)",
+  "delta_exact": "64855289533/75772977588",
+  "delta_pp": 85.5916,
+  "reproduction": "REPRODUCED-EXACT",
+  "run_ceiling_cpu_min": 5,
+  "table_complete": true,
+  "verdict_frozen": "DISCIPLINE-SPECIFIC",
+  "verdict_inner_convention_data": "DISCIPLINE-SPECIFIC",
+  "w15x_gate": "W15-X's invariance gate  NOT MET \u2014 W15-X does not fire (its firing condition is \u0394 \u2264 10 pp; the register's HOLD-CONDITIONAL disposition resolved negative, recorded never silently decided)"
+ },
+ "context_l171_phases": {
+  "note": "the 28-primaries six-phase columns, CONTEXT-ONLY \u2014 never a denominator on the trained cohort (cohort mismatch would be convention drift, banned)",
+  "per_phase_cohort_totals": {
+   "assembly": 205978,
+   "d2_gens": 72077,
+   "glue": 433143,
+   "pieces": 5594,
+   "verify": 211477,
+   "walk": 62836
+  }
+ },
+ "coreport_kink_div": {
+  "div_never_folded": {
+   "cohort_div_total": 726,
+   "div_total_is_726": true,
+   "note": "the \u03bb192 headline's own div convention mirrored: walk prefix_total div (the k=0 baseline INCLUDED on the div counter, the record's own formula l.1511\u20131514) + glue remainder div + enum div",
+   "walk_residual_eq_div_attributed": "7043/21"
+  },
+  "kink_pooled": "2726993/50127840",
+  "kink_s_glue": "169/64419",
+  "kink_s_walk": "34173269/164654280",
+  "per_net_range": {
+   "s_glue_max": "7305/7352",
+   "s_glue_max_pp": 99.3607,
+   "s_glue_min": "0",
+   "s_glue_min_pp": 0.0,
+   "s_walk_max": "160757/278112",
+   "s_walk_max_pp": 57.803,
+   "s_walk_min": "0",
+   "s_walk_min_pp": 0.0
+  }
+ },
+ "f1": {
+  "census_cohort_resum": "byte",
+  "glue_site_byte_assert": "24/24",
+  "headline_recompute": "24/24",
+  "k0_baseline": {
+   "add": "216",
+   "cmp": "0",
+   "div": "0",
+   "mul": "0"
+  },
+  "recordless_nets": [
+   "bump-a0-s0",
+   "fold-a0-s0",
+   "fold-a1-s1",
+   "pwl3-a1-s0",
+   "pwl3-a1-s2"
+  ],
+  "recordless_remainder": {
+   "add": "0",
+   "cmp": "77",
+   "div": "0",
+   "mul": "0"
+  },
+  "walk_site_byte_assert": "24/24",
+  "zero_base_nets": [
+   "bump-a0-s0",
+   "fold-a1-s1",
+   "pwl3-a1-s0",
+   "pwl3-a1-s2"
+  ]
+ },
+ "f2_reproduction": {
+  "denominator_exact": "258596",
+  "denominator_is_258596": true,
+  "kink_numerator_exact": "35450909/2520",
+  "kink_share_exact": "2726993/50127840",
+  "kink_target_reproduces": true,
+  "numerator_exact": "6848641430963/35287560",
+  "share_exact": "6848641430963/9125221865760",
+  "share_reproduces_exactly": true,
+  "target_share": "6848641430963/9125221865760",
+  "verdict": "REPRODUCED-EXACT"
+ },
+ "f3_spread": {
+  "bar_threshold_pp": 10,
+  "delta_exact": "64855289533/75772977588",
+  "delta_inner_exact": "20652307073688181/49509305826223320",
+  "delta_inner_pp": 41.714,
+  "delta_pp": 85.5916,
+  "inner_cells": [
+   "s(walk)",
+   "s(glue)",
+   "s(conv-A)"
+  ],
+  "resolution_frozen": "DISCIPLINE-SPECIFIC",
+  "resolution_inner_convention_data": "DISCIPLINE-SPECIFIC"
+ },
+ "f3_table": [
+  {
+   "D_exact": "65339",
+   "N_exact": "72246331/2520",
+   "axis": "walk-vs-glue",
+   "discipline": "walk",
+   "point_valued": true,
+   "provenance": "\u03bb192 census walk layer (walk_cells_173 prefix runs; byte-asserted vs \u03bb173 walk_site)",
+   "s_exact": "72246331/164654280",
+   "s_pp": 43.8776,
+   "whole_base_exact": "72246331/651661920"
+  },
+  {
+   "D_exact": "193257",
+   "N_exact": "64855289533/392084",
+   "axis": "walk-vs-glue",
+   "discipline": "glue",
+   "point_valued": true,
+   "provenance": "\u03bb192 census glue layer (per-pair enumeration + merge-record remainder; byte-asserted vs \u03bb173 glue_site)",
+   "s_exact": "64855289533/75772977588",
+   "s_pp": 85.5916,
+   "whole_base_exact": "64855289533/101391354064"
+  },
+  {
+   "D_exact": "N/A-on-the-pinned-artifact",
+   "N_exact": "0",
+   "axis": "six-pipeline-phases",
+   "discipline": "assembly (asm')",
+   "point_valued": true,
+   "provenance": "\u03bb171 six-phase column asm_glu_prime_total (CONTEXT-ONLY, 28 primaries: 205,978); measured structural zero \u2014 the eq-term segment classes exist only inside walk+glue",
+   "s_exact": "0",
+   "s_pp": 0.0,
+   "whole_base_exact": "0"
+  },
+  {
+   "D_exact": "N/A-on-the-pinned-artifact",
+   "N_exact": "0",
+   "axis": "six-pipeline-phases",
+   "discipline": "d2_gens",
+   "point_valued": true,
+   "provenance": "\u03bb171 six-phase column phases_measured.d2_gens (CONTEXT-ONLY, 28 primaries: 72,077); measured structural zero",
+   "s_exact": "0",
+   "s_pp": 0.0,
+   "whole_base_exact": "0"
+  },
+  {
+   "D_exact": "65339",
+   "N_exact": "72246331/2520",
+   "axis": "six-pipeline-phases",
+   "discipline": "walk (phase)",
+   "point_valued": true,
+   "provenance": "the pipeline's walk phase == the census's walk layer on the trained cohort (the identification stated, skeleton \u00a70.6)",
+   "s_exact": "72246331/164654280",
+   "s_pp": 43.8776,
+   "whole_base_exact": "72246331/651661920"
+  },
+  {
+   "D_exact": "N/A-on-the-pinned-artifact",
+   "N_exact": "0",
+   "axis": "six-pipeline-phases",
+   "discipline": "pieces",
+   "point_valued": true,
+   "provenance": "\u03bb171 six-phase column phases_measured.pieces (CONTEXT-ONLY, 28 primaries: 5,594); measured structural zero",
+   "s_exact": "0",
+   "s_pp": 0.0,
+   "whole_base_exact": "0"
+  },
+  {
+   "D_exact": "193257",
+   "N_exact": "64855289533/392084",
+   "axis": "six-pipeline-phases",
+   "discipline": "glue (phase)",
+   "point_valued": true,
+   "provenance": "the pipeline's glue phase == the census's glue layer on the trained cohort (the identification stated, skeleton \u00a70.6)",
+   "s_exact": "64855289533/75772977588",
+   "s_pp": 85.5916,
+   "whole_base_exact": "64855289533/101391354064"
+  },
+  {
+   "D_exact": "N/A-on-the-pinned-artifact",
+   "N_exact": "0",
+   "axis": "six-pipeline-phases",
+   "discipline": "verify",
+   "point_valued": true,
+   "provenance": "\u03bb171 six-phase column phases_measured.verify (CONTEXT-ONLY, 28 primaries: 211,477); measured structural zero",
+   "s_exact": "0",
+   "s_pp": 0.0,
+   "whole_base_exact": "0"
+  },
+  {
+   "D_exact": "258596",
+   "N_exact": "6848641430963/35287560",
+   "axis": "conv-A-conv-B",
+   "discipline": "conv-A",
+   "point_valued": true,
+   "provenance": "\u03bb175's PRIMARY composite/pipeline op convention (\u03bb171's convention) \u2014 the \u03bb192 census's own counting route (glue over the walked\u2192fitted cells, SITE counters byte-asserted vs \u03bb173)",
+   "s_exact": "6848641430963/9125221865760",
+   "s_pp": 75.0518,
+   "whole_base_exact": "6848641430963/9125221865760"
+  },
+  {
+   "D_exact": "N/A-on-the-pinned-artifact",
+   "N_exact": "N/A-on-the-pinned-artifact",
+   "axis": "conv-A-conv-B",
+   "discipline": "conv-B",
+   "pinned_facts_context_only_28_primaries": {
+    "convA_phase_total": 433143,
+    "convA_site_new": 123400,
+    "convB_total": 838898,
+    "note": "conv-B re-counts the GLUE phase only (walk untouched); the merge census ORDER-ROBUST under both conventions (same merge SET \u2014 the \u03bb175 adjudicated datum), the op counts order-dependent; 28-primaries figures CONTEXT-ONLY, never transferred (the \u03bb173 scope rule)"
+   },
+   "point_valued": false,
+   "provenance": "\u03bb175's co-reported \u03bb158 CENSUS convention (glue re-run over the census window's input reconstruction \u2014 cells135); NOT realizable on the pinned artifact (the skeleton \u00a73.2 axis-3 realizability resolution, frozen at freeze)",
+   "s_exact": "N/A-on-the-pinned-artifact",
+   "s_pp": null,
+   "whole_base_exact": "N/A-on-the-pinned-artifact"
+  }
+ ],
+ "lane": "\u03bb206/unit 222 \u2014 W15-G EQ-TERM DISCIPLINE TABLE",
+ "mode": "registered",
+ "per_net_shares": {
+  "bump-a0-s0": {
+   "recordless": true,
+   "s_glue": "0",
+   "s_glue_pp": 0.0,
+   "s_walk": "0",
+   "s_walk_pp": 0.0,
+   "zero_base": true
+  },
+  "bump-a0-s1": {
+   "recordless": false,
+   "s_glue": "78808/85185",
+   "s_glue_pp": 92.5139,
+   "s_walk": "1851/4570",
+   "s_walk_pp": 40.5033,
+   "zero_base": false
+  },
+  "bump-a0-s2": {
+   "recordless": false,
+   "s_glue": "712843/850916",
+   "s_glue_pp": 83.7736,
+   "s_walk": "1447/2828",
+   "s_walk_pp": 51.1669,
+   "zero_base": false
+  },
+  "bump-a1-s0": {
+   "recordless": false,
+   "s_glue": "1145349/1223018",
+   "s_glue_pp": 93.6494,
+   "s_walk": "160757/278112",
+   "s_walk_pp": 57.803,
+   "zero_base": false
+  },
+  "bump-a1-s1": {
+   "recordless": false,
+   "s_glue": "86759/95920",
+   "s_glue_pp": 90.4493,
+   "s_walk": "62345/166572",
+   "s_walk_pp": 37.4283,
+   "zero_base": false
+  },
+  "bump-a1-s2": {
+   "recordless": false,
+   "s_glue": "62911/108965",
+   "s_glue_pp": 57.7351,
+   "s_walk": "1635/6224",
+   "s_walk_pp": 26.2693,
+   "zero_base": false
+  },
+  "fold-a0-s0": {
+   "recordless": true,
+   "s_glue": "0",
+   "s_glue_pp": 0.0,
+   "s_walk": "0",
+   "s_walk_pp": 0.0,
+   "zero_base": false
+  },
+  "fold-a0-s1": {
+   "recordless": false,
+   "s_glue": "353/371",
+   "s_glue_pp": 95.1482,
+   "s_walk": "237/974",
+   "s_walk_pp": 24.3326,
+   "zero_base": false
+  },
+  "fold-a0-s2": {
+   "recordless": false,
+   "s_glue": "50069/55224",
+   "s_glue_pp": 90.6653,
+   "s_walk": "14467/44000",
+   "s_walk_pp": 32.8795,
+   "zero_base": false
+  },
+  "fold-a1-s0": {
+   "recordless": false,
+   "s_glue": "55752/96653",
+   "s_glue_pp": 57.6826,
+   "s_walk": "2903/6012",
+   "s_walk_pp": 48.2868,
+   "zero_base": false
+  },
+  "fold-a1-s1": {
+   "recordless": true,
+   "s_glue": "0",
+   "s_glue_pp": 0.0,
+   "s_walk": "0",
+   "s_walk_pp": 0.0,
+   "zero_base": true
+  },
+  "fold-a1-s2": {
+   "recordless": false,
+   "s_glue": "20486/22575",
+   "s_glue_pp": 90.7464,
+   "s_walk": "116185/204666",
+   "s_walk_pp": 56.7681,
+   "zero_base": false
+  },
+  "pwl3-a0-s0": {
+   "recordless": false,
+   "s_glue": "7305/7352",
+   "s_glue_pp": 99.3607,
+   "s_walk": "762287/1640240",
+   "s_walk_pp": 46.4741,
+   "zero_base": false
+  },
+  "pwl3-a0-s1": {
+   "recordless": false,
+   "s_glue": "989/1021",
+   "s_glue_pp": 96.8658,
+   "s_walk": "919/5214",
+   "s_walk_pp": 17.6256,
+   "zero_base": false
+  },
+  "pwl3-a0-s2": {
+   "recordless": false,
+   "s_glue": "944/1291",
+   "s_glue_pp": 73.1216,
+   "s_walk": "277/1738",
+   "s_walk_pp": 15.9379,
+   "zero_base": false
+  },
+  "pwl3-a1-s0": {
+   "recordless": true,
+   "s_glue": "0",
+   "s_glue_pp": 0.0,
+   "s_walk": "0",
+   "s_walk_pp": 0.0,
+   "zero_base": true
+  },
+  "pwl3-a1-s1": {
+   "recordless": false,
+   "s_glue": "18535/30462",
+   "s_glue_pp": 60.8463,
+   "s_walk": "3335/6184",
+   "s_walk_pp": 53.9295,
+   "zero_base": false
+  },
+  "pwl3-a1-s2": {
+   "recordless": true,
+   "s_glue": "0",
+   "s_glue_pp": 0.0,
+   "s_walk": "0",
+   "s_walk_pp": 0.0,
+   "zero_base": true
+  },
+  "xor4-a0-s0": {
+   "recordless": false,
+   "s_glue": "3805/5168",
+   "s_glue_pp": 73.6262,
+   "s_walk": "2255/5262",
+   "s_walk_pp": 42.8544,
+   "zero_base": false
+  },
+  "xor4-a0-s1": {
+   "recordless": false,
+   "s_glue": "13619/19322",
+   "s_glue_pp": 70.4844,
+   "s_walk": "64751/191760",
+   "s_walk_pp": 33.7667,
+   "zero_base": false
+  },
+  "xor4-a0-s2": {
+   "recordless": false,
+   "s_glue": "34963/38045",
+   "s_glue_pp": 91.8991,
+   "s_walk": "446/1845",
+   "s_walk_pp": 24.1734,
+   "zero_base": false
+  },
+  "xor4-a1-s0": {
+   "recordless": false,
+   "s_glue": "152053/178108",
+   "s_glue_pp": 85.3712,
+   "s_walk": "170319/384608",
+   "s_walk_pp": 44.2838,
+   "zero_base": false
+  },
+  "xor4-a1-s1": {
+   "recordless": false,
+   "s_glue": "48976/103455",
+   "s_glue_pp": 47.3404,
+   "s_walk": "8759/18084",
+   "s_walk_pp": 48.4351,
+   "zero_base": false
+  },
+  "xor4-a1-s2": {
+   "recordless": false,
+   "s_glue": "2259/2324",
+   "s_glue_pp": 97.2031,
+   "s_walk": "723/6320",
+   "s_walk_pp": 11.4399,
+   "zero_base": false
+  }
+ },
+ "provisional": "\u00a728 \u2014 ALL RESULTS PROVISIONAL until the orchestrator's first-hand adjudication",
+ "substrates": {
+  "results-l171.json": "60598af10fab83657ca1c8a0e99e5e87ec3cbd931b87bef68a51c94b22d405fe",
+  "results-l173.json": "fec36207df87061097168d601bcef358bc34739f5d2a2e38304eeb1acb3baa57",
+  "results-l175.json": "5e6f96c0d67d48501a743c789e3e4ac2ccffc68e2b95c18356e701ba1967e59d",
+  "results-l192.json": "42a0772b733c494e1efea1332a3adbfa99210cc200da6e17896e93a494eda0a7"
+ },
+ "whole_base_completeness_identity_holds": true
+}

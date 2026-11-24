@@ -1,0 +1,4735 @@
+{
+ "bars": {
+  "BAR-CANCEL-STRUCTURAL": {
+   "clause_note": "the frozen bar requires BOTH conjuncts: the count landing AND no designed witness realizing one; the count is measured on the RECOVERED grids (the declared descope, count195's descope_note) \u2014 the composite '\u2265 2 independent rational-coefficient constraints absent from the grids' reading is delivered per class (CO-2 the |A|=1 zero-value constraint; CO-3/CO-4 the |A|\u22652 nonzero-ratio constraints) and the adjudication governs",
+   "co2_lands": true,
+   "co3_lands": false,
+   "co4_lands": true,
+   "count_lands_at_recovered_grids": false,
+   "fires": false,
+   "witness_realizes_one": true
+  },
+  "BAR-CANCEL-WITNESS": {
+   "fires": true,
+   "n_cancellation_pairs": 2,
+   "witness_mechanism_counts": {
+    "cancellation": 2,
+    "isolation": 0,
+    "mixed": 0
+   }
+  }
+ },
+ "count195": {
+  "co1": {
+   "cohort_min_abs": "69/32768",
+   "n_subsets": 238,
+   "n_zero_sum": 0,
+   "per_pair_min_abs": {
+    "bump-a0-s1|10,17": "917/32768",
+    "bump-a0-s2|10,17": "1485/32768",
+    "bump-a0-s2|11,18": "1485/32768",
+    "bump-a0-s2|16,17": "1845/8192",
+    "bump-a0-s2|6,7": "1845/8192",
+    "bump-a0-s2|9,10": "1845/8192",
+    "bump-a0-s2|9,16": "1485/32768",
+    "bump-a1-s0|13,14": "4187/32768",
+    "bump-a1-s0|22,23": "689/8192",
+    "bump-a1-s1|1,2": "9333/65536",
+    "bump-a1-s1|36,37": "9333/65536",
+    "bump-a1-s1|37,38": "3705/16384",
+    "bump-a1-s1|42,43": "3705/16384",
+    "bump-a1-s1|5,6": "3705/16384",
+    "bump-a1-s2|0,1": "851/32768",
+    "bump-a1-s2|3,4": "851/32768",
+    "bump-a1-s2|3,5": "851/32768",
+    "bump-a1-s2|4,6": "851/32768",
+    "bump-a1-s2|5,6": "851/32768",
+    "bump-a1-s2|7,8": "851/32768",
+    "fold-a0-s2|11,12": "69/32768",
+    "fold-a1-s0|0,1": "73225/32768",
+    "fold-a1-s0|0,9": "84335/65536",
+    "fold-a1-s0|1,10": "84335/65536",
+    "fold-a1-s0|2,11": "84335/65536",
+    "fold-a1-s0|3,4": "73225/32768",
+    "fold-a1-s0|9,10": "73225/32768",
+    "fold-a1-s2|12,13": "1521/8192",
+    "fold-a1-s2|13,14": "34055/65536",
+    "fold-a1-s2|17,18": "34055/65536",
+    "fold-a1-s2|9,10": "1521/8192",
+    "pwl3-a0-s2|5,6": "91/16384",
+    "pwl3-a1-s1|1,5": "722535/16384",
+    "pwl3-a1-s1|10,13": "107965/32768",
+    "pwl3-a1-s1|2,3": "107965/32768",
+    "pwl3-a1-s1|2,6": "722535/16384",
+    "pwl3-a1-s1|3,7": "722535/16384",
+    "pwl3-a1-s1|6,7": "107965/32768",
+    "xor4-a0-s0|0,5": "983/8192",
+    "xor4-a0-s1|13,14": "675/32768",
+    "xor4-a0-s1|15,16": "675/32768",
+    "xor4-a0-s1|15,19": "3075/32768",
+    "xor4-a0-s1|16,20": "3075/32768",
+    "xor4-a0-s1|19,20": "675/32768",
+    "xor4-a0-s2|7,8": "155/32768",
+    "xor4-a1-s0|20,21": "18177/65536",
+    "xor4-a1-s0|26,27": "18177/65536",
+    "xor4-a1-s0|26,29": "5913/32768",
+    "xor4-a1-s0|27,30": "5913/32768",
+    "xor4-a1-s0|28,31": "5913/32768",
+    "xor4-a1-s0|29,30": "18177/65536",
+    "xor4-a1-s0|33,34": "18177/65536",
+    "xor4-a1-s1|12,13": "1243/2048",
+    "xor4-a1-s1|4,5": "1243/2048",
+    "xor4-a1-s1|6,11": "39/4096",
+    "xor4-a1-s1|7,12": "39/4096",
+    "xor4-a1-s1|7,8": "1243/2048",
+    "xor4-a1-s1|8,13": "39/4096"
+   },
+   "zero_detail": []
+  },
+  "co2": {
+   "grids": {
+    "bump-a0-s0": [
+     "-127/256",
+     "423/256",
+     "1763/256"
+    ],
+    "bump-a0-s1": [
+     "-139/256",
+     "-5/16",
+     "115/256"
+    ],
+    "bump-a0-s2": [
+     "45/128",
+     "3/4",
+     "21/8"
+    ],
+    "bump-a1-s0": [
+     "-53/128",
+     "-85/256"
+    ],
+    "bump-a1-s1": [
+     "-183/256",
+     "65/128"
+    ],
+    "bump-a1-s2": [
+     "-1549/256",
+     "-23/256"
+    ],
+    "fold-a0-s0": [
+     "13/128",
+     "63/256",
+     "57/128"
+    ],
+    "fold-a0-s1": [
+     "3/64",
+     "203/256",
+     "123/128"
+    ],
+    "fold-a0-s2": [
+     "-7/64",
+     "-1/128",
+     "195/256"
+    ],
+    "fold-a1-s0": [
+     "505/256",
+     "515/64"
+    ],
+    "fold-a1-s1": [
+     "57/16",
+     "131/32"
+    ],
+    "fold-a1-s2": [
+     "-117/128",
+     "-139/256"
+    ],
+    "pwl3-a0-s0": [
+     "-229/256",
+     "47/128",
+     "51/64"
+    ],
+    "pwl3-a0-s1": [
+     "-63/64",
+     "-41/128",
+     "137/256"
+    ],
+    "pwl3-a0-s2": [
+     "-193/256",
+     "-13/64",
+     "27/32"
+    ],
+    "pwl3-a1-s0": [
+     "97/256",
+     "183/128"
+    ],
+    "pwl3-a1-s1": [
+     "1661/256",
+     "791/64"
+    ],
+    "pwl3-a1-s2": [
+     "-371/256",
+     "-103/128"
+    ],
+    "xor4-a0-s0": [
+     "3/8",
+     "101/128",
+     "123/128"
+    ],
+    "xor4-a0-s1": [
+     "-547/256",
+     "-75/128",
+     "123/256"
+    ],
+    "xor4-a0-s2": [
+     "-31/64",
+     "27/128",
+     "33/64"
+    ],
+    "xor4-a1-s0": [
+     "-529/256",
+     "73/256"
+    ],
+    "xor4-a1-s1": [
+     "-349/256",
+     "39/64"
+    ],
+    "xor4-a1-s2": [
+     "-5/128",
+     "89/256"
+    ]
+   },
+   "n_w3_values": 60,
+   "note": "a single active dmap unit k requires w3[k]\u00b7W2[k][i] = 0 with W2[k][i] \u2260 0 (dmap membership, verified: all 132 recovered couplings nonzero) \u2014 i.e. w3[k] = 0; the count of zero values among the realized w3 grids is the |A|=1 hostability count",
+   "union_grid_w3": [
+    "-1549/256",
+    "-547/256",
+    "-529/256",
+    "-371/256",
+    "-349/256",
+    "-63/64",
+    "-117/128",
+    "-229/256",
+    "-103/128",
+    "-193/256",
+    "-183/256",
+    "-75/128",
+    "-139/256",
+    "-127/256",
+    "-31/64",
+    "-53/128",
+    "-85/256",
+    "-41/128",
+    "-5/16",
+    "-13/64",
+    "-7/64",
+    "-23/256",
+    "-5/128",
+    "-1/128",
+    "3/64",
+    "13/128",
+    "27/128",
+    "63/256",
+    "73/256",
+    "89/256",
+    "45/128",
+    "47/128",
+    "3/8",
+    "97/256",
+    "57/128",
+    "115/256",
+    "123/256",
+    "65/128",
+    "33/64",
+    "137/256",
+    "39/64",
+    "3/4",
+    "195/256",
+    "101/128",
+    "203/256",
+    "51/64",
+    "27/32",
+    "123/128",
+    "183/128",
+    "423/256",
+    "505/256",
+    "21/8",
+    "57/16",
+    "131/32",
+    "1661/256",
+    "1763/256",
+    "515/64",
+    "791/64"
+   ],
+   "zero_w3": [],
+   "zero_w3_count": 0
+  },
+  "co3": {
+   "descope_declared": true,
+   "per_net": {
+    "bump-a0-s1": {
+     "grid_couplings": [
+      "-41/128",
+      "17/128",
+      "105/256"
+     ],
+     "grid_w3": [
+      "-139/256",
+      "-5/16",
+      "115/256"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "bump-a0-s2": {
+     "grid_couplings": [
+      "-153/128",
+      "-265/256",
+      "33/256",
+      "33/128",
+      "133/256",
+      "41/64"
+     ],
+     "grid_w3": [
+      "45/128",
+      "3/4",
+      "21/8"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "bump-a1-s0": {
+     "grid_couplings": [
+      "-445/256",
+      "-263/256",
+      "13/64",
+      "79/256"
+     ],
+     "grid_w3": [
+      "-53/128",
+      "-85/256"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "bump-a1-s1": {
+     "grid_couplings": [
+      "-159/256",
+      "-51/256",
+      "57/128",
+      "7/8"
+     ],
+     "grid_w3": [
+      "-183/256",
+      "65/128"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "bump-a1-s2": {
+     "grid_couplings": [
+      "-207/128",
+      "-251/256",
+      "-37/128"
+     ],
+     "grid_w3": [
+      "-1549/256",
+      "-23/256"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "fold-a0-s2": {
+     "grid_couplings": [
+      "-51/256",
+      "69/256",
+      "181/256"
+     ],
+     "grid_w3": [
+      "-7/64",
+      "-1/128",
+      "195/256"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "fold-a1-s0": {
+     "grid_couplings": [
+      "-2787/256",
+      "-177/64",
+      "-145/128",
+      "-167/256"
+     ],
+     "grid_w3": [
+      "505/256",
+      "515/64"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "fold-a1-s2": {
+     "grid_couplings": [
+      "-351/256",
+      "-63/64",
+      "-245/256",
+      "-13/64"
+     ],
+     "grid_w3": [
+      "-117/128",
+      "-139/256"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "pwl3-a0-s2": {
+     "grid_couplings": [
+      "-131/128",
+      "-7/256",
+      "87/128"
+     ],
+     "grid_w3": [
+      "-193/256",
+      "-13/64",
+      "27/32"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "pwl3-a1-s1": {
+     "grid_couplings": [
+      "-435/64",
+      "-1619/256",
+      "-1333/256",
+      "-65/128"
+     ],
+     "grid_w3": [
+      "1661/256",
+      "791/64"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "xor4-a0-s0": {
+     "grid_couplings": [
+      "-97/256",
+      "-1/8",
+      "31/64"
+     ],
+     "grid_w3": [
+      "3/8",
+      "101/128",
+      "123/128"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "xor4-a0-s1": {
+     "grid_couplings": [
+      "-211/256",
+      "-101/128",
+      "-185/256",
+      "9/256",
+      "41/256",
+      "179/256"
+     ],
+     "grid_w3": [
+      "-547/256",
+      "-75/128",
+      "123/256"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "xor4-a0-s2": {
+     "grid_couplings": [
+      "-217/256",
+      "-97/256",
+      "75/128"
+     ],
+     "grid_w3": [
+      "-31/64",
+      "27/128",
+      "33/64"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "xor4-a1-s0": {
+     "grid_couplings": [
+      "-275/256",
+      "-81/128",
+      "49/64",
+      "249/256"
+     ],
+     "grid_w3": [
+      "-529/256",
+      "73/256"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    },
+    "xor4-a1-s1": {
+     "grid_couplings": [
+      "-273/256",
+      "-59/64",
+      "-65/256",
+      "-1/64"
+     ],
+     "grid_w3": [
+      "-349/256",
+      "39/64"
+     ],
+     "hits": [],
+     "ordered_tuples": 0
+    }
+   },
+   "per_net_ordered_tuples": 0,
+   "union": {
+    "grid_couplings": [
+     "-2787/256",
+     "-435/64",
+     "-1619/256",
+     "-1333/256",
+     "-177/64",
+     "-445/256",
+     "-207/128",
+     "-351/256",
+     "-153/128",
+     "-145/128",
+     "-275/256",
+     "-273/256",
+     "-265/256",
+     "-263/256",
+     "-131/128",
+     "-63/64",
+     "-251/256",
+     "-245/256",
+     "-59/64",
+     "-217/256",
+     "-211/256",
+     "-101/128",
+     "-185/256",
+     "-167/256",
+     "-81/128",
+     "-159/256",
+     "-65/128",
+     "-97/256",
+     "-41/128",
+     "-37/128",
+     "-65/256",
+     "-13/64",
+     "-51/256",
+     "-1/8",
+     "-7/256",
+     "-1/64",
+     "9/256",
+     "33/256",
+     "17/128",
+     "41/256",
+     "13/64",
+     "33/128",
+     "69/256",
+     "79/256",
+     "105/256",
+     "57/128",
+     "31/64",
+     "133/256",
+     "75/128",
+     "41/64",
+     "87/128",
+     "179/256",
+     "181/256",
+     "49/64",
+     "7/8",
+     "249/256"
+    ],
+    "grid_w3": [
+     "-1549/256",
+     "-547/256",
+     "-529/256",
+     "-371/256",
+     "-349/256",
+     "-63/64",
+     "-117/128",
+     "-229/256",
+     "-103/128",
+     "-193/256",
+     "-183/256",
+     "-75/128",
+     "-139/256",
+     "-127/256",
+     "-31/64",
+     "-53/128",
+     "-85/256",
+     "-41/128",
+     "-5/16",
+     "-13/64",
+     "-7/64",
+     "-23/256",
+     "-5/128",
+     "-1/128",
+     "3/64",
+     "13/128",
+     "27/128",
+     "63/256",
+     "73/256",
+     "89/256",
+     "45/128",
+     "47/128",
+     "3/8",
+     "97/256",
+     "57/128",
+     "115/256",
+     "123/256",
+     "65/128",
+     "33/64",
+     "137/256",
+     "39/64",
+     "3/4",
+     "195/256",
+     "101/128",
+     "203/256",
+     "51/64",
+     "27/32",
+     "123/128",
+     "183/128",
+     "423/256",
+     "505/256",
+     "21/8",
+     "57/16",
+     "131/32",
+     "1661/256",
+     "1763/256",
+     "515/64",
+     "791/64"
+    ],
+    "hits": [
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-10283/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-6695/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-22919/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-21593/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-20137/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-17901/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-7371/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-7257/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-861/1024"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1703/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-6363/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-189/256"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-741/1024"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1365/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-9555/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-4725/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2301/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-17595/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "-273/512"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-4323/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-8463/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-4095/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-8109/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-7995/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1953/4096"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-3591/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-7111/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1755/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-6877/16384"
+     },
+     {
+      "count_c_u": 3,
+      "count_c_v": 1,
+      "product": "-6565/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-6111/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-11925/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-11895/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-5757/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2835/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-5499/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-21/64"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-5043/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-4823/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2379/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-4537/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-4275/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-4141/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-505/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-123/512"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-3915/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-3705/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1767/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "-819/4096"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-1599/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-3075/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1521/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-6039/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2977/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-351/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-5529/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2691/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1339/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2665/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-663/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2639/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "-1313/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2583/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1271/8192"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-2535/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-5043/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2509/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-39/256"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2405/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2379/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-2145/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1071/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-507/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-7995/65536"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-3977/32768"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-123/1024"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-975/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-917/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1807/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1781/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-3445/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-429/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "-845/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1683/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-3315/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1651/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-51/512"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-403/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "-1599/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1495/16384"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-741/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-689/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1353/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "-1261/16384"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-39/512"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-611/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-585/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1157/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "-1105/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 3,
+      "product": "-533/8192"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-65/1024"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-123/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-949/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-1755/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-435/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-845/16384"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-819/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-351/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-85/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-169/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-21/512"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-505/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-243/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-27/1024"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-429/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-91/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-357/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-169/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-299/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-525/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-27/2048"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-39/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-153/16384"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-65/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-123/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-85/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "-41/8192"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "-13/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "13/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "41/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "85/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "123/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "65/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "153/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "39/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "27/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "525/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "299/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "169/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "357/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "91/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "429/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "27/1024"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "243/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "505/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "21/512"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "169/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "85/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "351/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "819/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "845/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "435/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1755/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "949/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "123/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "65/1024"
+     },
+     {
+      "count_c_u": 3,
+      "count_c_v": 1,
+      "product": "533/8192"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "1105/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1157/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "585/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "611/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "39/512"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "1261/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1353/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "689/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "741/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1495/16384"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "1599/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "403/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "51/512"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1651/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "3315/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1683/16384"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "845/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "429/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "3445/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1781/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1807/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "917/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "975/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "123/1024"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "3977/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "7995/65536"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "507/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1071/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2145/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2379/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2405/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "39/256"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2509/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "5043/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "2535/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1271/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2583/16384"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "1313/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2639/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "663/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2665/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1339/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2691/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "5529/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "351/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2977/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "6039/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1521/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "3075/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "1599/8192"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "819/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1767/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "3705/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "3915/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "123/512"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "505/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "4141/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "4275/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "4537/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2379/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "4823/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "5043/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "21/64"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "5499/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2835/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "5757/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "11895/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "11925/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "6111/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 3,
+      "product": "6565/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "6877/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1755/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "7111/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 2,
+      "product": "3591/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1953/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "7995/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "8109/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "4095/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "8463/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "4323/8192"
+     },
+     {
+      "count_c_u": 2,
+      "count_c_v": 1,
+      "product": "273/512"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "17595/32768"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "2301/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "4725/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "9555/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1365/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "741/1024"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "189/256"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "6363/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "1703/2048"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "861/1024"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "7257/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "7371/8192"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "17901/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "20137/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "21593/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "22919/16384"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "6695/4096"
+     },
+     {
+      "count_c_u": 1,
+      "count_c_v": 1,
+      "product": "10283/4096"
+     }
+    ],
+    "ordered_tuples": 304
+   },
+   "union_ordered_tuples": 304
+  },
+  "co3c": {
+   "detail": [],
+   "n_two_subsets": 90,
+   "one_step_hits": 0
+  },
+  "co4": {
+   "per_net_ordered_tuples": 0,
+   "run": false,
+   "union_ordered_tuples": 0
+  },
+  "descope_note": "the skeleton P2's frozen G_n(W2) (full rationalized W2 matrices) is not record-derivable: the raw matrices exist only via the seeded train_mlp re-run (\u2248170 CPU-s = the out-of-scope cohort re-run per P5(d)); a wrapper-compliant registered stage including it would exceed the 300-CPU-s ceiling. The |A|\u22652 grid legs therefore read on the RECOVERED-COUPLING grids R_n (the exact W2[k][i] values at the measured dmap sites, two-route-verified) \u2014 exactly the realized values of the entries on which the coincidence would have to land. The full-matrix count is named as a wave-15 attachment behind the 186-class cohort re-run. DATED DESCOPE, never silent.",
+  "grids": {
+   "ap_property": {
+    "couplings_all_multiples_of_1_256": true,
+    "w3_all_multiples_of_1_256": true
+   },
+   "coupling_per_net_sizes": {
+    "bump-a0-s1": 3,
+    "bump-a0-s2": 6,
+    "bump-a1-s0": 4,
+    "bump-a1-s1": 4,
+    "bump-a1-s2": 3,
+    "fold-a0-s2": 3,
+    "fold-a1-s0": 4,
+    "fold-a1-s2": 4,
+    "pwl3-a0-s2": 3,
+    "pwl3-a1-s1": 4,
+    "xor4-a0-s0": 3,
+    "xor4-a0-s1": 6,
+    "xor4-a0-s2": 3,
+    "xor4-a1-s0": 4,
+    "xor4-a1-s1": 4
+   },
+   "union_coupling_grid_size": 56,
+   "w3_per_net_sizes": {
+    "bump-a0-s0": 3,
+    "bump-a0-s1": 3,
+    "bump-a0-s2": 3,
+    "bump-a1-s0": 2,
+    "bump-a1-s1": 2,
+    "bump-a1-s2": 2,
+    "fold-a0-s0": 3,
+    "fold-a0-s1": 3,
+    "fold-a0-s2": 3,
+    "fold-a1-s0": 2,
+    "fold-a1-s1": 2,
+    "fold-a1-s2": 2,
+    "pwl3-a0-s0": 3,
+    "pwl3-a0-s1": 3,
+    "pwl3-a0-s2": 3,
+    "pwl3-a1-s0": 2,
+    "pwl3-a1-s1": 2,
+    "pwl3-a1-s2": 2,
+    "xor4-a0-s0": 3,
+    "xor4-a0-s1": 3,
+    "xor4-a0-s2": 3,
+    "xor4-a1-s0": 2,
+    "xor4-a1-s1": 2,
+    "xor4-a1-s2": 2
+   }
+  },
+  "mode": "count195",
+  "recovery": {
+   "couplings": [
+    {
+     "W2ki": "17/128",
+     "cells": [
+      10,
+      17
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-2363/32768",
+     "tag": "bump-a0-s1",
+     "unit": "l2:0",
+     "w3k": "-139/256"
+    },
+    {
+     "W2ki": "-41/128",
+     "cells": [
+      10,
+      17
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "205/2048",
+     "tag": "bump-a0-s1",
+     "unit": "l2:1",
+     "w3k": "-5/16"
+    },
+    {
+     "W2ki": "105/256",
+     "cells": [
+      10,
+      17
+     ],
+     "i": 1,
+     "k": 2,
+     "product": "12075/65536",
+     "tag": "bump-a0-s1",
+     "unit": "l2:2",
+     "w3k": "115/256"
+    },
+    {
+     "W2ki": "133/256",
+     "cells": [
+      6,
+      7
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "2793/2048",
+     "tag": "bump-a0-s2",
+     "unit": "l2:0",
+     "w3k": "21/8"
+    },
+    {
+     "W2ki": "41/64",
+     "cells": [
+      6,
+      7
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "1845/8192",
+     "tag": "bump-a0-s2",
+     "unit": "l2:1",
+     "w3k": "45/128"
+    },
+    {
+     "W2ki": "-265/256",
+     "cells": [
+      6,
+      7
+     ],
+     "i": 1,
+     "k": 2,
+     "product": "-795/1024",
+     "tag": "bump-a0-s2",
+     "unit": "l2:2",
+     "w3k": "3/4"
+    },
+    {
+     "W2ki": "133/256",
+     "cells": [
+      9,
+      10
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "2793/2048",
+     "tag": "bump-a0-s2",
+     "unit": "l2:0",
+     "w3k": "21/8"
+    },
+    {
+     "W2ki": "41/64",
+     "cells": [
+      9,
+      10
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "1845/8192",
+     "tag": "bump-a0-s2",
+     "unit": "l2:1",
+     "w3k": "45/128"
+    },
+    {
+     "W2ki": "-265/256",
+     "cells": [
+      9,
+      10
+     ],
+     "i": 1,
+     "k": 2,
+     "product": "-795/1024",
+     "tag": "bump-a0-s2",
+     "unit": "l2:2",
+     "w3k": "3/4"
+    },
+    {
+     "W2ki": "-153/128",
+     "cells": [
+      9,
+      16
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-3213/1024",
+     "tag": "bump-a0-s2",
+     "unit": "l2:0",
+     "w3k": "21/8"
+    },
+    {
+     "W2ki": "33/256",
+     "cells": [
+      9,
+      16
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "1485/32768",
+     "tag": "bump-a0-s2",
+     "unit": "l2:1",
+     "w3k": "45/128"
+    },
+    {
+     "W2ki": "33/128",
+     "cells": [
+      9,
+      16
+     ],
+     "i": 0,
+     "k": 2,
+     "product": "99/512",
+     "tag": "bump-a0-s2",
+     "unit": "l2:2",
+     "w3k": "3/4"
+    },
+    {
+     "W2ki": "-153/128",
+     "cells": [
+      10,
+      17
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-3213/1024",
+     "tag": "bump-a0-s2",
+     "unit": "l2:0",
+     "w3k": "21/8"
+    },
+    {
+     "W2ki": "33/256",
+     "cells": [
+      10,
+      17
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "1485/32768",
+     "tag": "bump-a0-s2",
+     "unit": "l2:1",
+     "w3k": "45/128"
+    },
+    {
+     "W2ki": "33/128",
+     "cells": [
+      10,
+      17
+     ],
+     "i": 0,
+     "k": 2,
+     "product": "99/512",
+     "tag": "bump-a0-s2",
+     "unit": "l2:2",
+     "w3k": "3/4"
+    },
+    {
+     "W2ki": "-153/128",
+     "cells": [
+      11,
+      18
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-3213/1024",
+     "tag": "bump-a0-s2",
+     "unit": "l2:0",
+     "w3k": "21/8"
+    },
+    {
+     "W2ki": "33/256",
+     "cells": [
+      11,
+      18
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "1485/32768",
+     "tag": "bump-a0-s2",
+     "unit": "l2:1",
+     "w3k": "45/128"
+    },
+    {
+     "W2ki": "33/128",
+     "cells": [
+      11,
+      18
+     ],
+     "i": 0,
+     "k": 2,
+     "product": "99/512",
+     "tag": "bump-a0-s2",
+     "unit": "l2:2",
+     "w3k": "3/4"
+    },
+    {
+     "W2ki": "133/256",
+     "cells": [
+      16,
+      17
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "2793/2048",
+     "tag": "bump-a0-s2",
+     "unit": "l2:0",
+     "w3k": "21/8"
+    },
+    {
+     "W2ki": "41/64",
+     "cells": [
+      16,
+      17
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "1845/8192",
+     "tag": "bump-a0-s2",
+     "unit": "l2:1",
+     "w3k": "45/128"
+    },
+    {
+     "W2ki": "-265/256",
+     "cells": [
+      16,
+      17
+     ],
+     "i": 1,
+     "k": 2,
+     "product": "-795/1024",
+     "tag": "bump-a0-s2",
+     "unit": "l2:2",
+     "w3k": "3/4"
+    },
+    {
+     "W2ki": "-445/256",
+     "cells": [
+      13,
+      14
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "37825/65536",
+     "tag": "bump-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-85/256"
+    },
+    {
+     "W2ki": "79/256",
+     "cells": [
+      13,
+      14
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-4187/32768",
+     "tag": "bump-a1-s0",
+     "unit": "l2:1",
+     "w3k": "-53/128"
+    },
+    {
+     "W2ki": "-263/256",
+     "cells": [
+      22,
+      23
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "22355/65536",
+     "tag": "bump-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-85/256"
+    },
+    {
+     "W2ki": "13/64",
+     "cells": [
+      22,
+      23
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-689/8192",
+     "tag": "bump-a1-s0",
+     "unit": "l2:1",
+     "w3k": "-53/128"
+    },
+    {
+     "W2ki": "-159/256",
+     "cells": [
+      1,
+      2
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "-10335/32768",
+     "tag": "bump-a1-s1",
+     "unit": "l2:0",
+     "w3k": "65/128"
+    },
+    {
+     "W2ki": "-51/256",
+     "cells": [
+      1,
+      2
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "9333/65536",
+     "tag": "bump-a1-s1",
+     "unit": "l2:1",
+     "w3k": "-183/256"
+    },
+    {
+     "W2ki": "57/128",
+     "cells": [
+      5,
+      6
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "3705/16384",
+     "tag": "bump-a1-s1",
+     "unit": "l2:0",
+     "w3k": "65/128"
+    },
+    {
+     "W2ki": "7/8",
+     "cells": [
+      5,
+      6
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-1281/2048",
+     "tag": "bump-a1-s1",
+     "unit": "l2:1",
+     "w3k": "-183/256"
+    },
+    {
+     "W2ki": "-159/256",
+     "cells": [
+      36,
+      37
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "-10335/32768",
+     "tag": "bump-a1-s1",
+     "unit": "l2:0",
+     "w3k": "65/128"
+    },
+    {
+     "W2ki": "-51/256",
+     "cells": [
+      36,
+      37
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "9333/65536",
+     "tag": "bump-a1-s1",
+     "unit": "l2:1",
+     "w3k": "-183/256"
+    },
+    {
+     "W2ki": "57/128",
+     "cells": [
+      37,
+      38
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "3705/16384",
+     "tag": "bump-a1-s1",
+     "unit": "l2:0",
+     "w3k": "65/128"
+    },
+    {
+     "W2ki": "7/8",
+     "cells": [
+      37,
+      38
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-1281/2048",
+     "tag": "bump-a1-s1",
+     "unit": "l2:1",
+     "w3k": "-183/256"
+    },
+    {
+     "W2ki": "57/128",
+     "cells": [
+      42,
+      43
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "3705/16384",
+     "tag": "bump-a1-s1",
+     "unit": "l2:0",
+     "w3k": "65/128"
+    },
+    {
+     "W2ki": "7/8",
+     "cells": [
+      42,
+      43
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-1281/2048",
+     "tag": "bump-a1-s1",
+     "unit": "l2:1",
+     "w3k": "-183/256"
+    },
+    {
+     "W2ki": "-207/128",
+     "cells": [
+      0,
+      1
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "320643/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-1549/256"
+    },
+    {
+     "W2ki": "-37/128",
+     "cells": [
+      0,
+      1
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "851/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-23/256"
+    },
+    {
+     "W2ki": "-207/128",
+     "cells": [
+      3,
+      4
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "320643/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-1549/256"
+    },
+    {
+     "W2ki": "-37/128",
+     "cells": [
+      3,
+      4
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "851/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-23/256"
+    },
+    {
+     "W2ki": "-251/256",
+     "cells": [
+      3,
+      5
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "388799/65536",
+     "tag": "bump-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-1549/256"
+    },
+    {
+     "W2ki": "-37/128",
+     "cells": [
+      3,
+      5
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "851/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-23/256"
+    },
+    {
+     "W2ki": "-251/256",
+     "cells": [
+      4,
+      6
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "388799/65536",
+     "tag": "bump-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-1549/256"
+    },
+    {
+     "W2ki": "-37/128",
+     "cells": [
+      4,
+      6
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "851/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-23/256"
+    },
+    {
+     "W2ki": "-207/128",
+     "cells": [
+      5,
+      6
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "320643/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-1549/256"
+    },
+    {
+     "W2ki": "-37/128",
+     "cells": [
+      5,
+      6
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "851/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-23/256"
+    },
+    {
+     "W2ki": "-251/256",
+     "cells": [
+      7,
+      8
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "388799/65536",
+     "tag": "bump-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-1549/256"
+    },
+    {
+     "W2ki": "-37/128",
+     "cells": [
+      7,
+      8
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "851/32768",
+     "tag": "bump-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-23/256"
+    },
+    {
+     "W2ki": "181/256",
+     "cells": [
+      11,
+      12
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "35295/65536",
+     "tag": "fold-a0-s2",
+     "unit": "l2:0",
+     "w3k": "195/256"
+    },
+    {
+     "W2ki": "-51/256",
+     "cells": [
+      11,
+      12
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "357/16384",
+     "tag": "fold-a0-s2",
+     "unit": "l2:1",
+     "w3k": "-7/64"
+    },
+    {
+     "W2ki": "69/256",
+     "cells": [
+      11,
+      12
+     ],
+     "i": 0,
+     "k": 2,
+     "product": "-69/32768",
+     "tag": "fold-a0-s2",
+     "unit": "l2:2",
+     "w3k": "-1/128"
+    },
+    {
+     "W2ki": "-145/128",
+     "cells": [
+      0,
+      1
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-73225/32768",
+     "tag": "fold-a1-s0",
+     "unit": "l2:0",
+     "w3k": "505/256"
+    },
+    {
+     "W2ki": "-2787/256",
+     "cells": [
+      0,
+      1
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-1435305/16384",
+     "tag": "fold-a1-s0",
+     "unit": "l2:1",
+     "w3k": "515/64"
+    },
+    {
+     "W2ki": "-167/256",
+     "cells": [
+      0,
+      9
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "-84335/65536",
+     "tag": "fold-a1-s0",
+     "unit": "l2:0",
+     "w3k": "505/256"
+    },
+    {
+     "W2ki": "-177/64",
+     "cells": [
+      0,
+      9
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-91155/4096",
+     "tag": "fold-a1-s0",
+     "unit": "l2:1",
+     "w3k": "515/64"
+    },
+    {
+     "W2ki": "-167/256",
+     "cells": [
+      1,
+      10
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "-84335/65536",
+     "tag": "fold-a1-s0",
+     "unit": "l2:0",
+     "w3k": "505/256"
+    },
+    {
+     "W2ki": "-177/64",
+     "cells": [
+      1,
+      10
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-91155/4096",
+     "tag": "fold-a1-s0",
+     "unit": "l2:1",
+     "w3k": "515/64"
+    },
+    {
+     "W2ki": "-167/256",
+     "cells": [
+      2,
+      11
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "-84335/65536",
+     "tag": "fold-a1-s0",
+     "unit": "l2:0",
+     "w3k": "505/256"
+    },
+    {
+     "W2ki": "-177/64",
+     "cells": [
+      2,
+      11
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-91155/4096",
+     "tag": "fold-a1-s0",
+     "unit": "l2:1",
+     "w3k": "515/64"
+    },
+    {
+     "W2ki": "-145/128",
+     "cells": [
+      3,
+      4
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-73225/32768",
+     "tag": "fold-a1-s0",
+     "unit": "l2:0",
+     "w3k": "505/256"
+    },
+    {
+     "W2ki": "-2787/256",
+     "cells": [
+      3,
+      4
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-1435305/16384",
+     "tag": "fold-a1-s0",
+     "unit": "l2:1",
+     "w3k": "515/64"
+    },
+    {
+     "W2ki": "-145/128",
+     "cells": [
+      9,
+      10
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-73225/32768",
+     "tag": "fold-a1-s0",
+     "unit": "l2:0",
+     "w3k": "505/256"
+    },
+    {
+     "W2ki": "-2787/256",
+     "cells": [
+      9,
+      10
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-1435305/16384",
+     "tag": "fold-a1-s0",
+     "unit": "l2:1",
+     "w3k": "515/64"
+    },
+    {
+     "W2ki": "-13/64",
+     "cells": [
+      9,
+      10
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "1521/8192",
+     "tag": "fold-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-117/128"
+    },
+    {
+     "W2ki": "-351/256",
+     "cells": [
+      9,
+      10
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "48789/65536",
+     "tag": "fold-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-139/256"
+    },
+    {
+     "W2ki": "-13/64",
+     "cells": [
+      12,
+      13
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "1521/8192",
+     "tag": "fold-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-117/128"
+    },
+    {
+     "W2ki": "-351/256",
+     "cells": [
+      12,
+      13
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "48789/65536",
+     "tag": "fold-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-139/256"
+    },
+    {
+     "W2ki": "-63/64",
+     "cells": [
+      13,
+      14
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "7371/8192",
+     "tag": "fold-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-117/128"
+    },
+    {
+     "W2ki": "-245/256",
+     "cells": [
+      13,
+      14
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "34055/65536",
+     "tag": "fold-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-139/256"
+    },
+    {
+     "W2ki": "-63/64",
+     "cells": [
+      17,
+      18
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "7371/8192",
+     "tag": "fold-a1-s2",
+     "unit": "l2:0",
+     "w3k": "-117/128"
+    },
+    {
+     "W2ki": "-245/256",
+     "cells": [
+      17,
+      18
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "34055/65536",
+     "tag": "fold-a1-s2",
+     "unit": "l2:1",
+     "w3k": "-139/256"
+    },
+    {
+     "W2ki": "-131/128",
+     "cells": [
+      5,
+      6
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-3537/4096",
+     "tag": "pwl3-a0-s2",
+     "unit": "l2:0",
+     "w3k": "27/32"
+    },
+    {
+     "W2ki": "-7/256",
+     "cells": [
+      5,
+      6
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "91/16384",
+     "tag": "pwl3-a0-s2",
+     "unit": "l2:1",
+     "w3k": "-13/64"
+    },
+    {
+     "W2ki": "87/128",
+     "cells": [
+      5,
+      6
+     ],
+     "i": 0,
+     "k": 2,
+     "product": "-16791/32768",
+     "tag": "pwl3-a0-s2",
+     "unit": "l2:2",
+     "w3k": "-193/256"
+    },
+    {
+     "W2ki": "-1333/256",
+     "cells": [
+      1,
+      5
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-1054403/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:0",
+     "w3k": "791/64"
+    },
+    {
+     "W2ki": "-435/64",
+     "cells": [
+      1,
+      5
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-722535/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:1",
+     "w3k": "1661/256"
+    },
+    {
+     "W2ki": "-1619/256",
+     "cells": [
+      2,
+      3
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-1280629/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:0",
+     "w3k": "791/64"
+    },
+    {
+     "W2ki": "-65/128",
+     "cells": [
+      2,
+      3
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-107965/32768",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:1",
+     "w3k": "1661/256"
+    },
+    {
+     "W2ki": "-1333/256",
+     "cells": [
+      2,
+      6
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-1054403/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:0",
+     "w3k": "791/64"
+    },
+    {
+     "W2ki": "-435/64",
+     "cells": [
+      2,
+      6
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-722535/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:1",
+     "w3k": "1661/256"
+    },
+    {
+     "W2ki": "-1333/256",
+     "cells": [
+      3,
+      7
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-1054403/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:0",
+     "w3k": "791/64"
+    },
+    {
+     "W2ki": "-435/64",
+     "cells": [
+      3,
+      7
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-722535/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:1",
+     "w3k": "1661/256"
+    },
+    {
+     "W2ki": "-1619/256",
+     "cells": [
+      6,
+      7
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-1280629/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:0",
+     "w3k": "791/64"
+    },
+    {
+     "W2ki": "-65/128",
+     "cells": [
+      6,
+      7
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-107965/32768",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:1",
+     "w3k": "1661/256"
+    },
+    {
+     "W2ki": "-1619/256",
+     "cells": [
+      10,
+      13
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-1280629/16384",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:0",
+     "w3k": "791/64"
+    },
+    {
+     "W2ki": "-65/128",
+     "cells": [
+      10,
+      13
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-107965/32768",
+     "tag": "pwl3-a1-s1",
+     "unit": "l2:1",
+     "w3k": "1661/256"
+    },
+    {
+     "W2ki": "31/64",
+     "cells": [
+      0,
+      5
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "3131/8192",
+     "tag": "xor4-a0-s0",
+     "unit": "l2:0",
+     "w3k": "101/128"
+    },
+    {
+     "W2ki": "-1/8",
+     "cells": [
+      0,
+      5
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-123/1024",
+     "tag": "xor4-a0-s0",
+     "unit": "l2:1",
+     "w3k": "123/128"
+    },
+    {
+     "W2ki": "-97/256",
+     "cells": [
+      0,
+      5
+     ],
+     "i": 1,
+     "k": 2,
+     "product": "-291/2048",
+     "tag": "xor4-a0-s0",
+     "unit": "l2:2",
+     "w3k": "3/8"
+    },
+    {
+     "W2ki": "179/256",
+     "cells": [
+      13,
+      14
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-97913/65536",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:0",
+     "w3k": "-547/256"
+    },
+    {
+     "W2ki": "-211/256",
+     "cells": [
+      13,
+      14
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-25953/65536",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:1",
+     "w3k": "123/256"
+    },
+    {
+     "W2ki": "9/256",
+     "cells": [
+      13,
+      14
+     ],
+     "i": 1,
+     "k": 2,
+     "product": "-675/32768",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:2",
+     "w3k": "-75/128"
+    },
+    {
+     "W2ki": "179/256",
+     "cells": [
+      15,
+      16
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-97913/65536",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:0",
+     "w3k": "-547/256"
+    },
+    {
+     "W2ki": "-211/256",
+     "cells": [
+      15,
+      16
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-25953/65536",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:1",
+     "w3k": "123/256"
+    },
+    {
+     "W2ki": "9/256",
+     "cells": [
+      15,
+      16
+     ],
+     "i": 1,
+     "k": 2,
+     "product": "-675/32768",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:2",
+     "w3k": "-75/128"
+    },
+    {
+     "W2ki": "-101/128",
+     "cells": [
+      15,
+      19
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "55247/32768",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:0",
+     "w3k": "-547/256"
+    },
+    {
+     "W2ki": "-185/256",
+     "cells": [
+      15,
+      19
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-22755/65536",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:1",
+     "w3k": "123/256"
+    },
+    {
+     "W2ki": "41/256",
+     "cells": [
+      15,
+      19
+     ],
+     "i": 0,
+     "k": 2,
+     "product": "-3075/32768",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:2",
+     "w3k": "-75/128"
+    },
+    {
+     "W2ki": "-101/128",
+     "cells": [
+      16,
+      20
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "55247/32768",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:0",
+     "w3k": "-547/256"
+    },
+    {
+     "W2ki": "-185/256",
+     "cells": [
+      16,
+      20
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-22755/65536",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:1",
+     "w3k": "123/256"
+    },
+    {
+     "W2ki": "41/256",
+     "cells": [
+      16,
+      20
+     ],
+     "i": 0,
+     "k": 2,
+     "product": "-3075/32768",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:2",
+     "w3k": "-75/128"
+    },
+    {
+     "W2ki": "179/256",
+     "cells": [
+      19,
+      20
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-97913/65536",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:0",
+     "w3k": "-547/256"
+    },
+    {
+     "W2ki": "-211/256",
+     "cells": [
+      19,
+      20
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "-25953/65536",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:1",
+     "w3k": "123/256"
+    },
+    {
+     "W2ki": "9/256",
+     "cells": [
+      19,
+      20
+     ],
+     "i": 1,
+     "k": 2,
+     "product": "-675/32768",
+     "tag": "xor4-a0-s1",
+     "unit": "l2:2",
+     "w3k": "-75/128"
+    },
+    {
+     "W2ki": "-217/256",
+     "cells": [
+      7,
+      8
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "-5859/32768",
+     "tag": "xor4-a0-s2",
+     "unit": "l2:0",
+     "w3k": "27/128"
+    },
+    {
+     "W2ki": "-97/256",
+     "cells": [
+      7,
+      8
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "3007/16384",
+     "tag": "xor4-a0-s2",
+     "unit": "l2:1",
+     "w3k": "-31/64"
+    },
+    {
+     "W2ki": "75/128",
+     "cells": [
+      7,
+      8
+     ],
+     "i": 0,
+     "k": 2,
+     "product": "2475/8192",
+     "tag": "xor4-a0-s2",
+     "unit": "l2:2",
+     "w3k": "33/64"
+    },
+    {
+     "W2ki": "49/64",
+     "cells": [
+      20,
+      21
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-25921/16384",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-529/256"
+    },
+    {
+     "W2ki": "249/256",
+     "cells": [
+      20,
+      21
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "18177/65536",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:1",
+     "w3k": "73/256"
+    },
+    {
+     "W2ki": "49/64",
+     "cells": [
+      26,
+      27
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-25921/16384",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-529/256"
+    },
+    {
+     "W2ki": "249/256",
+     "cells": [
+      26,
+      27
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "18177/65536",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:1",
+     "w3k": "73/256"
+    },
+    {
+     "W2ki": "-275/256",
+     "cells": [
+      26,
+      29
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "145475/65536",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-529/256"
+    },
+    {
+     "W2ki": "-81/128",
+     "cells": [
+      26,
+      29
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-5913/32768",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:1",
+     "w3k": "73/256"
+    },
+    {
+     "W2ki": "-275/256",
+     "cells": [
+      27,
+      30
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "145475/65536",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-529/256"
+    },
+    {
+     "W2ki": "-81/128",
+     "cells": [
+      27,
+      30
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-5913/32768",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:1",
+     "w3k": "73/256"
+    },
+    {
+     "W2ki": "-275/256",
+     "cells": [
+      28,
+      31
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "145475/65536",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-529/256"
+    },
+    {
+     "W2ki": "-81/128",
+     "cells": [
+      28,
+      31
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-5913/32768",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:1",
+     "w3k": "73/256"
+    },
+    {
+     "W2ki": "49/64",
+     "cells": [
+      29,
+      30
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-25921/16384",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-529/256"
+    },
+    {
+     "W2ki": "249/256",
+     "cells": [
+      29,
+      30
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "18177/65536",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:1",
+     "w3k": "73/256"
+    },
+    {
+     "W2ki": "49/64",
+     "cells": [
+      33,
+      34
+     ],
+     "i": 1,
+     "k": 0,
+     "product": "-25921/16384",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:0",
+     "w3k": "-529/256"
+    },
+    {
+     "W2ki": "249/256",
+     "cells": [
+      33,
+      34
+     ],
+     "i": 1,
+     "k": 1,
+     "product": "18177/65536",
+     "tag": "xor4-a1-s0",
+     "unit": "l2:1",
+     "w3k": "73/256"
+    },
+    {
+     "W2ki": "-59/64",
+     "cells": [
+      4,
+      5
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "20591/16384",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:0",
+     "w3k": "-349/256"
+    },
+    {
+     "W2ki": "-273/256",
+     "cells": [
+      4,
+      5
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-10647/16384",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:1",
+     "w3k": "39/64"
+    },
+    {
+     "W2ki": "-65/256",
+     "cells": [
+      6,
+      11
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "22685/65536",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:0",
+     "w3k": "-349/256"
+    },
+    {
+     "W2ki": "-1/64",
+     "cells": [
+      6,
+      11
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-39/4096",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:1",
+     "w3k": "39/64"
+    },
+    {
+     "W2ki": "-59/64",
+     "cells": [
+      7,
+      8
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "20591/16384",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:0",
+     "w3k": "-349/256"
+    },
+    {
+     "W2ki": "-273/256",
+     "cells": [
+      7,
+      8
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-10647/16384",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:1",
+     "w3k": "39/64"
+    },
+    {
+     "W2ki": "-65/256",
+     "cells": [
+      7,
+      12
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "22685/65536",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:0",
+     "w3k": "-349/256"
+    },
+    {
+     "W2ki": "-1/64",
+     "cells": [
+      7,
+      12
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-39/4096",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:1",
+     "w3k": "39/64"
+    },
+    {
+     "W2ki": "-65/256",
+     "cells": [
+      8,
+      13
+     ],
+     "i": 0,
+     "k": 0,
+     "product": "22685/65536",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:0",
+     "w3k": "-349/256"
+    },
+    {
+     "W2ki": "-1/64",
+     "cells": [
+      8,
+      13
+     ],
+     "i": 0,
+     "k": 1,
+     "product": "-39/4096",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:1",
+     "w3k": "39/64"
+    },
+    {
+     "W2ki": "-59/64",
+     "cells": [
+      12,
+      13
+     ],
+     "i": 2,
+     "k": 0,
+     "product": "20591/16384",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:0",
+     "w3k": "-349/256"
+    },
+    {
+     "W2ki": "-273/256",
+     "cells": [
+      12,
+      13
+     ],
+     "i": 2,
+     "k": 1,
+     "product": "-10647/16384",
+     "tag": "xor4-a1-s1",
+     "unit": "l2:1",
+     "w3k": "39/64"
+    }
+   ],
+   "n_distinct_keys": 59,
+   "n_site_rows": 132,
+   "routes": "route1 p_k/w3[k] == route2 (form_B\u2212form_A)/(\u03b4\u00b7M_i) \u2014 132/132 exact"
+  },
+  "zjoin": {
+   "min_abs_z": "2031425129/928088227840",
+   "missing": [],
+   "n_dmap_values": 132,
+   "n_negative": 132,
+   "n_nonnegative": 0,
+   "n_pairs": 58
+  }
+ },
+ "f1repro": {
+  "f1_pass": true,
+  "f2_pass": true,
+  "isolation_sum_split_reproduced": {
+   "sum_full_nonzero": 58,
+   "sum_full_zero": 0
+  },
+  "mechanism_counts_reproduced": {
+   "cancellation": 0,
+   "isolation": 58,
+   "mixed": 0
+  },
+  "mode": "f1repro",
+  "n_dmap_unit_sides_all_bits00": 132,
+  "precheck_fields": {
+   "f1_byte_consistent": true,
+   "f1_const_neg_sides_total": 39,
+   "f1_pairs_2unit": 9,
+   "f1_pairs_3unit": 7,
+   "f2_dead_join": [
+    [
+     "pwl3-a1-s1",
+     [
+      6,
+      7
+     ]
+    ],
+    [
+     "xor4-a1-s1",
+     [
+      12,
+      13
+     ]
+    ],
+    [
+     "fold-a1-s0",
+     [
+      9,
+      10
+     ]
+    ],
+    [
+     "bump-a0-s2",
+     [
+      6,
+      7
+     ]
+    ],
+    [
+     "bump-a0-s2",
+     [
+      9,
+      10
+     ]
+    ],
+    [
+     "bump-a0-s2",
+     [
+      10,
+      17
+     ]
+    ],
+    [
+     "bump-a0-s2",
+     [
+      11,
+      18
+     ]
+    ],
+    [
+     "bump-a1-s2",
+     [
+      3,
+      5
+     ]
+    ],
+    [
+     "bump-a1-s2",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "f2_join_reproduced": true,
+   "f2_piece_local_join": [
+    [
+     "pwl3-a1-s1",
+     [
+      2,
+      6
+     ]
+    ],
+    [
+     "xor4-a0-s1",
+     [
+      13,
+      14
+     ]
+    ],
+    [
+     "xor4-a0-s1",
+     [
+      15,
+      16
+     ]
+    ],
+    [
+     "xor4-a0-s1",
+     [
+      16,
+      20
+     ]
+    ],
+    [
+     "fold-a1-s0",
+     [
+      1,
+      10
+     ]
+    ],
+    [
+     "fold-a1-s0",
+     [
+      2,
+      11
+     ]
+    ],
+    [
+     "fold-a1-s2",
+     [
+      13,
+      14
+     ]
+    ]
+   ]
+  },
+  "problems": [],
+  "record_sha256_verified": true,
+  "sum_full_extremes_reproduced": {
+   "max": "160747/16384",
+   "min": "-888469/8192"
+  }
+ },
+ "kill": null,
+ "lane": "\u03bb195/unit 211 (W14-F COMBO-EPILOGUE)",
+ "mode": "run195",
+ "sha_pins": {
+  "census.py": "cdf43bcbbe707bcb37830479dbbbd746b7d823d851108956073ecef8ae330c9c",
+  "l157_via_l173": "41ba22c0cb66cc003b52a0022f3bcc288b37ccdf17df21ddeef5cda53b393f38",
+  "l158_recorded": "8ebc0ea7ee55e255ff5bfdaf96132b7df43514e0be59df3ad3e1867b48aeccc1",
+  "l173_module": "279849a691b4ddaf2e0a8d53154d1fbf6fca32737709717d90de94a2cf436595",
+  "l176_module": "ab0673d6943882bc86ea01ae00ca081048481c4e454b29f1286d7e1923f06158",
+  "l180_byte_copy_source": "9c28deb05531fdc5950b4d6d83a81b28880735da291f46b5c2726053bbffbac1",
+  "l180_record": "891f4bb9d3d89d18e160f98a128d254710c3012a24aeac96c3f91961fc555f58",
+  "l186_byte_copy_source": "c4a36193354b43a9fc44562eaa4c91a7b54376bcef830a0b24cfdff2d3f26684",
+  "l186_record": "357bdafbc2d72141c85c6ba8a58dba183168004d4dbd1e95c0127b80e1cfad84"
+ },
+ "witness195": {
+  "M_box": "15",
+  "attribution": {
+   "n_combo": 2,
+   "n_dup": 0,
+   "n_exceptions": 0,
+   "n_residual": 15,
+   "pairs": [
+    {
+     "cells": [
+      3,
+      4
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      0
+     ],
+     "parent_B": [
+      1,
+      1,
+      0
+     ],
+     "switchers": [],
+     "wall": 6,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      4,
+      5
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      0
+     ],
+     "parent_B": [
+      1,
+      1,
+      0
+     ],
+     "switchers": [],
+     "wall": 4,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      8,
+      9
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      0,
+      1,
+      1
+     ],
+     "parent_B": [
+      0,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 6,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      8,
+      18
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      0,
+      1,
+      1
+     ],
+     "parent_B": [
+      0,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 0,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      9,
+      13
+     ],
+     "class": "combo",
+     "combo_sums": {
+      "dmap_active_units": [
+       "l2:0",
+       "l2:1"
+      ],
+      "n_dmap_active": 2,
+      "per_unit_products": {
+       "l2:0": "1",
+       "l2:1": "-1"
+      },
+      "sum_active": "0",
+      "sum_full": "0",
+      "switcher": "l1:0",
+      "switcher_idx": 0
+     },
+     "dmap_units": [
+      "l2:0",
+      "l2:1"
+     ],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {
+      "l1:0": {
+       "A": [
+        "1",
+        "0",
+        "0"
+       ],
+       "B": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      "l2:0": {
+       "A": [
+        "1",
+        "1",
+        "-5"
+       ],
+       "B": [
+        "2",
+        "1",
+        "-5"
+       ]
+      },
+      "l2:1": {
+       "A": [
+        "1",
+        "1",
+        "-1"
+       ],
+       "B": [
+        "0",
+        "1",
+        "-1"
+       ]
+      }
+     },
+     "mech": "cancellation",
+     "n_switch": 1,
+     "parent_A": [
+      0,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [
+      [
+       "l1:0",
+       0,
+       1
+      ]
+     ],
+     "wall": 2,
+     "wall_kind": "l1"
+    },
+    {
+     "cells": [
+      9,
+      19
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      0,
+      1,
+      1
+     ],
+     "parent_B": [
+      0,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 0,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      11,
+      12
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 5,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      11,
+      13
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 4,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      12,
+      14
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 4,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      13,
+      14
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 5,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      13,
+      20
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 0,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      14,
+      21
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 0,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      15,
+      16
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      0,
+      0,
+      1
+     ],
+     "parent_B": [
+      0,
+      0,
+      1
+     ],
+     "switchers": [],
+     "wall": 4,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      16,
+      17
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      0,
+      0,
+      1
+     ],
+     "parent_B": [
+      0,
+      0,
+      1
+     ],
+     "switchers": [],
+     "wall": 6,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      18,
+      19
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      0,
+      1,
+      1
+     ],
+     "parent_B": [
+      0,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 6,
+     "wall_kind": "form"
+    },
+    {
+     "cells": [
+      19,
+      20
+     ],
+     "class": "combo",
+     "combo_sums": {
+      "dmap_active_units": [
+       "l2:0",
+       "l2:1"
+      ],
+      "n_dmap_active": 2,
+      "per_unit_products": {
+       "l2:0": "1",
+       "l2:1": "-1"
+      },
+      "sum_active": "0",
+      "sum_full": "0",
+      "switcher": "l1:0",
+      "switcher_idx": 0
+     },
+     "dmap_units": [
+      "l2:0",
+      "l2:1"
+     ],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {
+      "l1:0": {
+       "A": [
+        "1",
+        "0",
+        "0"
+       ],
+       "B": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      "l2:0": {
+       "A": [
+        "1",
+        "1",
+        "-5"
+       ],
+       "B": [
+        "2",
+        "1",
+        "-5"
+       ]
+      },
+      "l2:1": {
+       "A": [
+        "1",
+        "1",
+        "-1"
+       ],
+       "B": [
+        "0",
+        "1",
+        "-1"
+       ]
+      }
+     },
+     "mech": "cancellation",
+     "n_switch": 1,
+     "parent_A": [
+      0,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [
+      [
+       "l1:0",
+       0,
+       1
+      ]
+     ],
+     "wall": 2,
+     "wall_kind": "l1"
+    },
+    {
+     "cells": [
+      20,
+      21
+     ],
+     "class": "residual",
+     "combo_sums": null,
+     "dmap_units": [],
+     "dual": false,
+     "dup_witness": null,
+     "l2_active_bits": {
+      "l2:0": [
+       1,
+       1
+      ],
+      "l2:1": [
+       1,
+       1
+      ]
+     },
+     "maps_switch": {},
+     "n_switch": 0,
+     "parent_A": [
+      1,
+      1,
+      1
+     ],
+     "parent_B": [
+      1,
+      1,
+      1
+     ],
+     "switchers": [],
+     "wall": 5,
+     "wall_kind": "form"
+    }
+   ]
+  },
+  "cancellation_pairs": [
+   {
+    "cells": [
+     9,
+     13
+    ],
+    "dmap_units": [
+     "l2:0",
+     "l2:1"
+    ],
+    "l2_active_bits": {
+     "l2:0": [
+      1,
+      1
+     ],
+     "l2:1": [
+      1,
+      1
+     ]
+    },
+    "n_dmap_active": 2,
+    "per_unit_products": {
+     "l2:0": "1",
+     "l2:1": "-1"
+    },
+    "sum_active": "0",
+    "sum_full": "0",
+    "switcher": "l1:0",
+    "wall": 2,
+    "wall_kind": "l1"
+   },
+   {
+    "cells": [
+     19,
+     20
+    ],
+    "dmap_units": [
+     "l2:0",
+     "l2:1"
+    ],
+    "l2_active_bits": {
+     "l2:0": [
+      1,
+      1
+     ],
+     "l2:1": [
+      1,
+      1
+     ]
+    },
+    "n_dmap_active": 2,
+    "per_unit_products": {
+     "l2:0": "1",
+     "l2:1": "-1"
+    },
+    "sum_active": "0",
+    "sum_full": "0",
+    "switcher": "l1:0",
+    "wall": 2,
+    "wall_kind": "l1"
+   }
+  ],
+  "census": {
+   "n_adj_pairs": 32,
+   "n_equalterm_pairs": 17,
+   "n_glued_cells": 10
+  },
+  "deliverable": {
+   "note": "the designed witness realizes an active-restricted cancellation pair at the frozen architecture \u2014 the cancellation class's first realized members; 0/58 on the trained cohort is genericity, not impossibility. The class is NON-EMPTY in principle (BAR-CANCEL-WITNESS's clause)",
+   "witness_realizes_active_restricted_cancellation": true
+  },
+  "enum_guard_total": 0,
+  "mechanism_counts": {
+   "cancellation": 2,
+   "isolation": 0,
+   "mixed": 0
+  },
+  "mode": "witness195",
+  "n_cancellation_pairs": 2,
+  "n_walls": 7,
+  "net_values": {
+   "W1": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ]
+   ],
+   "W2": [
+    [
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "-1",
+     "1",
+     "1"
+    ]
+   ],
+   "W3": [
+    [
+     "1",
+     "1"
+    ]
+   ],
+   "b1": [
+    "0",
+    "1",
+    "-2"
+   ],
+   "b2": [
+    "-4",
+    "0"
+   ],
+   "b3": [
+    "0"
+   ]
+  },
+  "predicted_geometry": "masked forms z0^s = s0\u00b7x + s1\u00b7(x+1) + s2\u00b7(y\u22122) \u2212 4, z1^s = \u2212s0\u00b7x + s1\u00b7(x+1) + s2\u00b7(y\u22122) + 0. Across the wall L={x=0} (l1:0's line) the parent bit s0 flips alone; on L, z0 = y\u22125 and z1 = 1 (y<2) resp. y\u22121>0 (y>2), so k0 is OFF below y=5 and ON above while k1 is always ON near L. Predicted: L REGISTERS as a wall via the y<5 window segments (k0 off, k1 on \u2192 flanking terms differ by \u2212x\u00b7w3[1]\u00b7W2[1][0] \u2260 0), and TWO equal-term pairs on the y>5 segment (split by the y=6 wall crossing), parents (0,1,1)/(1,1,1); on both: switcher l1:0 alone, dmap {l2:0, l2:1} BOTH ACTIVE (z_k(m) = y_m\u22125 resp. y_m\u22121 > 0 \u2014 bits 1 on both sides), per-unit products 1\u00b71 = 1 and 1\u00b7(\u22121) = \u22121 \u2192 \u03a3_active = 0 exactly, cell outputs 2x+2y\u22126 on both sides",
+  "sha_pins": {
+   "census.py": "cdf43bcbbe707bcb37830479dbbbd746b7d823d851108956073ecef8ae330c9c",
+   "l157_via_l173": "41ba22c0cb66cc003b52a0022f3bcc288b37ccdf17df21ddeef5cda53b393f38",
+   "l173_module": "279849a691b4ddaf2e0a8d53154d1fbf6fca32737709717d90de94a2cf436595",
+   "l176_module": "ab0673d6943882bc86ea01ae00ca081048481c4e454b29f1286d7e1923f06158",
+   "l180_byte_copy_source": "9c28deb05531fdc5950b4d6d83a81b28880735da291f46b5c2726053bbffbac1",
+   "l186_byte_copy_source": "c4a36193354b43a9fc44562eaa4c91a7b54376bcef830a0b24cfdff2d3f26684"
+  },
+  "sizes": [
+   2,
+   3,
+   2,
+   1
+  ],
+  "walk_meta": {
+   "clip_tests": 200,
+   "created": 73,
+   "crossings": 36,
+   "killed": 30
+  },
+  "witness_stratum": "designed synthetic net, sizes [2,3,2,1] (the a1 ARCHS member \u2014 the \u03bb186 witness's architecture; 'at the frozen architectures' per the frozen bar), exact-Fraction constructed values: the skeleton \u00a75 P4 FIRST design REDESIGNED ONCE (the budgeted honest re-design, dated 2026-11-22, recorded in report \u00a712 \u2014 b2 [1,1] \u2192 [\u22124,0] only; the first design's measured failure: 0 pairs, no x=0 wall \u2014 the cancellation made the terms equal at every wall site, so pass-(b) unioned instead of walling); its own declared value stratum (the \u03bb186 \u00a78 two-grids honesty); HERE a bar-relevant instrument per the frozen W14-F bar (BAR-CANCEL-WITNESS's clause reads on it directly)"
+ }
+}

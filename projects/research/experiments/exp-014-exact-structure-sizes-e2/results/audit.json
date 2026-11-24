@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "name": "all_zero_double_covers",
+      "regions": 1,
+      "paths": 16,
+      "cells": 4
+    },
+    {
+      "name": "proportional_parent_boundaries",
+      "regions": 2,
+      "paths": 6,
+      "cells": 2
+    },
+    {
+      "name": "dupe_reader_cancellation",
+      "regions": 1,
+      "paths": 2,
+      "cells": 2
+    },
+    {
+      "name": "absolute_value_real_kink",
+      "regions": 2,
+      "paths": 4,
+      "cells": 2
+    },
+    {
+      "name": "tent_disconnected_same_map",
+      "regions": 4,
+      "paths": 15,
+      "cells": 4
+    },
+    {
+      "name": "origin_fiber_overlap",
+      "regions": 2,
+      "paths": 18,
+      "cells": 4
+    },
+    {
+      "name": "R1_48_algebraic_constant_2",
+      "regions": 1,
+      "paths": 10,
+      "cells": 4
+    }
+  ],
+  "negative_control_rejected": true,
+  "registered_parent_instances": 2814,
+  "net48_certificate": "second row-channel constant 2; output selects only it"
+}

@@ -1,0 +1,670 @@
+{
+ "env": {
+  "arithmetic": "fractions.Fraction (exact)"
+ },
+ "results": {
+  "S0_key_mirror": {
+   "pass": true,
+   "n": 3280,
+   "bad": []
+  },
+  "PA_step_soundness": {
+   "steps_checked": "all states, both modes",
+   "n_bad": 0,
+   "bad": []
+  },
+  "PB_endpoint_canonical": {
+   "pass": true,
+   "n": 3280,
+   "bad": []
+  },
+  "PBm_endpoint_minimized": {
+   "pass": true,
+   "n": 3280,
+   "bad": []
+  },
+  "PD_census": {
+   "canonical_mode": {
+    "D1": {
+     "predicted": 656,
+     "actual": 656,
+     "match": true
+    },
+    "OR": {
+     "predicted": 2560,
+     "actual": 2528,
+     "match": false
+    },
+    "DUPE": {
+     "predicted": 192,
+     "actual": 192,
+     "match": true
+    },
+    "KM": {
+     "predicted": 64,
+     "actual": 288,
+     "match": false
+    },
+    "RAk": {
+     "predicted": 328,
+     "actual": 328,
+     "match": true
+    },
+    "G1": {
+     "predicted": 0,
+     "actual": 0,
+     "match": true
+    },
+    "PERM": {
+     "predicted": "report",
+     "actual": 1802
+    }
+   },
+   "total_moves": 5794,
+   "length_max": 4,
+   "length_mean": 1.7664634146341462,
+   "length_dist": {
+    "2": 1264,
+    "1": 865,
+    "3": 715,
+    "0": 372,
+    "4": 64
+   },
+   "width_gain_dist": {
+    "0": 1776,
+    "1": 1504
+   },
+   "minimized_extension_census": {
+    "OR": 2128,
+    "PERM": 856
+   },
+   "example_grid_chains": {
+    "0": [
+     "D1",
+     "D1"
+    ],
+    "1": [
+     "D1",
+     "D1"
+    ],
+    "2": [
+     "D1",
+     "D1"
+    ],
+    "3": [
+     "D1",
+     "D1"
+    ],
+    "4": [
+     "D1"
+    ],
+    "5": [
+     "D1"
+    ],
+    "6": [
+     "D1"
+    ],
+    "7": [
+     "D1"
+    ],
+    "8": [
+     "D1"
+    ],
+    "9": [
+     "D1"
+    ]
+   }
+  },
+  "PE_completeness_certificates": {
+   "classes_with_ge2_members": 95,
+   "pairs_replayed_end_to_end": 2076,
+   "n_bad": 0,
+   "bad": []
+  },
+  "PC_hand_instances": {
+   "all_ok": true,
+   "instances": {
+    "theta1": {
+     "moves": [
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "expected": [
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((0, 1), Fraction(0, 1), Fraction(1, 1)), ((Fraction(1, 1), Fraction(0, 1)), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+     "moves_min": [
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [
+      {
+       "move": "OR",
+       "old_form": "(-1, 0, Fraction(0, 1))",
+       "chan": "[Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)]",
+       "C": "-3"
+      },
+      {
+       "move": "DUPE",
+       "rows": "(0, 1)"
+      },
+      {
+       "move": "KM",
+       "row": "1"
+      },
+      {
+       "move": "KM",
+       "row": "0"
+      }
+     ],
+     "states": [
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (-1, 0, Fraction(0, 1), Fraction(-1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(-1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(0, 1)), (1, 0, Fraction(0, 1), Fraction(0, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(0, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))"
+     ]
+    },
+    "theta2": {
+     "moves": [
+      "OR",
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "expected": [
+      "OR",
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((0, 1), Fraction(0, 1), Fraction(1, 1)), ((Fraction(1, 1), Fraction(0, 1)), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+     "moves_min": [
+      "OR",
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [
+      {
+       "move": "OR",
+       "old_form": "(0, -1, Fraction(0, 1))",
+       "chan": "[Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1)]",
+       "C": "-3"
+      },
+      {
+       "move": "OR",
+       "old_form": "(-1, -1, Fraction(0, 1))",
+       "chan": "[Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)]",
+       "C": "-3"
+      },
+      {
+       "move": "DUPE",
+       "rows": "(1, 2)"
+      },
+      {
+       "move": "KM",
+       "row": "2"
+      },
+      {
+       "move": "KM",
+       "row": "1"
+      }
+     ],
+     "states": [
+      "(((0, -1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(1, 1)), (-1, -1, Fraction(0, 1), Fraction(-1, 1))), Fraction(0, 1))",
+      "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(1, 1)), (-1, -1, Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(-1, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(-1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(0, 1)), (1, 1, Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))"
+     ]
+    },
+    "x1_inbox": {
+     "moves": [
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "expected": [
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((Fraction(1, 1), Fraction(0, 1)), Fraction(3, 1), Fraction(1, 1)),), Fraction(-3, 1))",
+     "moves_min": [
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [
+      {
+       "move": "OR",
+       "old_form": "(-1, 0, Fraction(0, 1))",
+       "chan": "[Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)]",
+       "C": "-3"
+      },
+      {
+       "move": "DUPE",
+       "rows": "(0, 1)"
+      },
+      {
+       "move": "KM",
+       "row": "1"
+      },
+      {
+       "move": "KM",
+       "row": "0"
+      }
+     ],
+     "states": [
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (-1, 0, Fraction(0, 1), Fraction(-1, 1))), Fraction(0, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(-1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(0, 1)), (1, 0, Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1)),), Fraction(-3, 1))"
+     ]
+    },
+    "x1_left": {
+     "moves": [],
+     "expected": [],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((1, 0), Fraction(3, 1), Fraction(1, 1)),), Fraction(-3, 1))",
+     "moves_min": [],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [],
+     "states": [
+      "(((1, 0, Fraction(3, 1), Fraction(1, 1)),), Fraction(-3, 1))"
+     ]
+    },
+    "x1_right": {
+     "moves": [
+      "RAk"
+     ],
+     "expected": [
+      "RAk"
+     ],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((Fraction(1, 1), Fraction(0, 1)), Fraction(3, 1), Fraction(1, 1)),), Fraction(-3, 1))",
+     "moves_min": [
+      "RAk"
+     ],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [
+      {
+       "move": "RAk",
+       "chan": "[Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)]",
+       "C": "-3"
+      }
+     ],
+     "states": [
+      "(((-1, 0, Fraction(3, 1), Fraction(-1, 1)),), Fraction(3, 1))",
+      "(((Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1)),), Fraction(-3, 1))"
+     ]
+    },
+    "two_kink": {
+     "moves": [
+      "PERM"
+     ],
+     "expected": [
+      "PERM"
+     ],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((0, 1), Fraction(0, 1), Fraction(1, 1)), ((1, 0), Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))",
+     "moves_min": [
+      "PERM"
+     ],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [
+      {
+       "move": "PERM",
+       "order": "[1, 0]"
+      }
+     ],
+     "states": [
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))",
+      "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))"
+     ]
+    },
+    "zero_dead": {
+     "moves": [
+      "D1",
+      "D1"
+     ],
+     "expected": [
+      "D1",
+      "D1"
+     ],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((), Fraction(0, 1))",
+     "moves_min": [
+      "D1",
+      "D1"
+     ],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [
+      {
+       "move": "D1",
+       "row": "1"
+      },
+      {
+       "move": "D1",
+       "row": "0"
+      }
+     ],
+     "states": [
+      "(((1, 0, Fraction(-3, 1), Fraction(1, 1)), (0, -1, Fraction(-3, 1), Fraction(1, 1))), Fraction(0, 1))",
+      "(((1, 0, Fraction(-3, 1), Fraction(1, 1)),), Fraction(0, 1))",
+      "((), Fraction(0, 1))"
+     ]
+    },
+    "scaled_pair": {
+     "moves": [
+      "G1",
+      "G1",
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "expected": [
+      "G1",
+      "G1",
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((Fraction(2, 1), Fraction(0, 1)), Fraction(5, 1), Fraction(1, 1)),), Fraction(-5, 1))",
+     "moves_min": [
+      "G1",
+      "G1",
+      "OR",
+      "DUPE",
+      "KM",
+      "KM"
+     ],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [
+      {
+       "move": "G1",
+       "row": "0",
+       "mu": "1/2"
+      },
+      {
+       "move": "G1",
+       "row": "1",
+       "mu": "1/2"
+      },
+      {
+       "move": "OR",
+       "old_form": "(-1, 0, Fraction(0, 1))",
+       "chan": "[Fraction(2, 1), Fraction(0, 1), Fraction(0, 1)]",
+       "C": "-5"
+      },
+      {
+       "move": "DUPE",
+       "rows": "(0, 1)"
+      },
+      {
+       "move": "KM",
+       "row": "1"
+      },
+      {
+       "move": "KM",
+       "row": "0"
+      }
+     ],
+     "states": [
+      "(((2, 0, Fraction(0, 1), Fraction(1, 1)), (-2, 0, Fraction(0, 1), Fraction(-1, 1))), Fraction(0, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(2, 1)), (-2, 0, Fraction(0, 1), Fraction(-1, 1))), Fraction(0, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(2, 1)), (-1, 0, Fraction(0, 1), Fraction(-2, 1))), Fraction(0, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(2, 1)), (1, 0, Fraction(0, 1), Fraction(-2, 1)), (Fraction(2, 1), Fraction(0, 1), Fraction(5, 1), Fraction(1, 1))), Fraction(-5, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(0, 1)), (1, 0, Fraction(0, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(0, 1), Fraction(5, 1), Fraction(1, 1))), Fraction(-5, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(0, 1), Fraction(5, 1), Fraction(1, 1))), Fraction(-5, 1))",
+      "(((Fraction(2, 1), Fraction(0, 1), Fraction(5, 1), Fraction(1, 1)),), Fraction(-5, 1))"
+     ]
+    },
+    "constant_unit": {
+     "moves": [
+      "RAk"
+     ],
+     "expected": [
+      "RAk"
+     ],
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((), Fraction(22, 1))",
+     "moves_min": [
+      "RAk"
+     ],
+     "expected_min": null,
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_detail": [
+      {
+       "move": "RAk",
+       "chan": "[Fraction(0, 1), Fraction(0, 1), Fraction(22, 1)]",
+       "C": "22"
+      }
+     ],
+     "states": [
+      "(((0, 0, Fraction(5, 1), Fraction(3, 1)),), Fraction(7, 1))",
+      "((), Fraction(22, 1))"
+     ]
+    },
+    "kpaa": {
+     "moves": [
+      "PERM"
+     ],
+     "expected": null,
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((-1, 0), Fraction(3, 1), Fraction(1, 1)), ((1, 0), Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))",
+     "moves_min": [
+      "PERM",
+      "OR"
+     ],
+     "expected_min": [
+      "PERM",
+      "OR"
+     ],
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_min_detail": [
+      {
+       "move": "PERM",
+       "order": "[1, 0]"
+      },
+      {
+       "move": "OR",
+       "ext": "True",
+       "old_form": "(1, 0, Fraction(0, 1))",
+       "chan": "[Fraction(0, 1), Fraction(0, 1), Fraction(3, 1)]",
+       "C": "3"
+      }
+     ],
+     "states_min": [
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (-1, 0, Fraction(3, 1), Fraction(1, 1))), Fraction(0, 1))",
+      "(((-1, 0, Fraction(3, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))",
+      "(((-1, 0, Fraction(0, 1), Fraction(1, 1)),), Fraction(3, 1))"
+     ],
+     "chain_detail": [
+      {
+       "move": "PERM",
+       "order": "[1, 0]"
+      }
+     ],
+     "states": [
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (-1, 0, Fraction(3, 1), Fraction(1, 1))), Fraction(0, 1))",
+      "(((-1, 0, Fraction(3, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))"
+     ]
+    },
+    "flip_absorb": {
+     "moves": [
+      "OR",
+      "PERM"
+     ],
+     "expected": null,
+     "steps_sound": true,
+     "endpoint_ok": true,
+     "expected_moves_ok": true,
+     "endpoint": "((((Fraction(0, 1), Fraction(-1, 1)), Fraction(3, 1), Fraction(1, 1)), ((0, 1), Fraction(0, 1), Fraction(1, 1)), ((1, 0), Fraction(0, 1), Fraction(1, 1))), Fraction(-3, 1))",
+     "moves_min": [
+      "OR",
+      "PERM",
+      "OR"
+     ],
+     "expected_min": [
+      "OR",
+      "PERM",
+      "OR"
+     ],
+     "steps_sound_min": true,
+     "endpoint_ok_min": true,
+     "expected_moves_ok_min": true,
+     "chain_min_detail": [
+      {
+       "move": "OR",
+       "old_form": "(0, -1, Fraction(0, 1))",
+       "chan": "[Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1)]",
+       "C": "-3"
+      },
+      {
+       "move": "PERM",
+       "order": "[2, 1, 0]"
+      },
+      {
+       "move": "OR",
+       "ext": "True",
+       "old_form": "(0, 1, Fraction(0, 1))",
+       "chan": "[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]",
+       "C": "0"
+      }
+     ],
+     "states_min": [
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (0, -1, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(-1, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((Fraction(0, 1), Fraction(-1, 1), Fraction(3, 1), Fraction(1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((0, -1, Fraction(0, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))"
+     ],
+     "chain_detail": [
+      {
+       "move": "OR",
+       "old_form": "(0, -1, Fraction(0, 1))",
+       "chan": "[Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1)]",
+       "C": "-3"
+      },
+      {
+       "move": "PERM",
+       "order": "[2, 1, 0]"
+      }
+     ],
+     "states": [
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (0, -1, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))",
+      "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(-1, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+      "(((Fraction(0, 1), Fraction(-1, 1), Fraction(3, 1), Fraction(1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(1, 1))), Fraction(-3, 1))"
+     ]
+    }
+   }
+  },
+  "E_pair_composite": {
+   "n_moves": 9,
+   "theta1_chain": [
+    "OR",
+    "DUPE",
+    "KM",
+    "KM"
+   ],
+   "theta2_chain": [
+    "OR",
+    "OR",
+    "DUPE",
+    "KM",
+    "KM"
+   ],
+   "all_states_equiv_B": true,
+   "endpoint_bitexact_theta2": true,
+   "states": [
+    "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (-1, 0, Fraction(0, 1), Fraction(-1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1))), Fraction(0, 1))",
+    "(((1, 0, Fraction(0, 1), Fraction(1, 1)), (1, 0, Fraction(0, 1), Fraction(-1, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+    "(((1, 0, Fraction(0, 1), Fraction(0, 1)), (1, 0, Fraction(0, 1), Fraction(0, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+    "(((1, 0, Fraction(0, 1), Fraction(0, 1)), (0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+    "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+    "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+    "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(0, 1)), (1, 1, Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+    "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(-1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+    "(((0, 1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(1, 1)), (-1, -1, Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(-1, 1), Fraction(3, 1), Fraction(1, 1))), Fraction(-3, 1))",
+    "(((0, -1, Fraction(0, 1), Fraction(1, 1)), (1, 1, Fraction(0, 1), Fraction(1, 1)), (-1, -1, Fraction(0, 1), Fraction(-1, 1))), Fraction(0, 1))"
+   ]
+  },
+  "PF_cost": {
+   "wall_seconds": 5.9,
+   "arithmetic": "fractions.Fraction (exact), no sampling"
+  }
+ }
+}

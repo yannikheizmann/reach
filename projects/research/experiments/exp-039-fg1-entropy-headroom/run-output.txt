@@ -1,0 +1,22 @@
+[0.2s] machinery loaded
+{
+ "nets": 10000,
+ "survivors": 9860,
+ "skips": {
+  "TYPEKEY:TypeError": 1968,
+  "AssertionError": 140
+ },
+ "H_par": 13.287712379549449,
+ "H_func": 11.52910086205841,
+ "H_type_prefix2000": 0.0,
+ "distinct_par": 10000,
+ "distinct_func": 7930,
+ "distinct_type": 0,
+ "ratio_func_par": 0.8676512956287613,
+ "ratio_type_par": 0.0,
+ "top_func_share": 0.1524340770791075,
+ "seconds": 2877.863886117935
+}
+P-A (ratio<0.5; strong<=0.35): 0.8676512956287613
+P-B (H_type < H_func, gap<=1bit): 0.0 vs 11.52910086205841
+P-C (top function >=5%): 0.1524340770791075

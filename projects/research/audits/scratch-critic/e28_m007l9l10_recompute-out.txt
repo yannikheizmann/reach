@@ -1,0 +1,28 @@
+VB s(t): t | candidates | LP | registered-table | closed-form | verdict
+  t=-1/2: cand=1/2 lp=1/2 reg=1/2 cf=1/2 -> MATCH
+  t=-1/4: cand=1/4 lp=1/4 reg=1/4 cf=1/4 -> MATCH
+  t=0: cand=0 lp=0 reg=0 cf=0 -> MATCH
+  t=1/4: cand=1/16 lp=1/16 reg=1/16 cf=1/16 -> MATCH
+  t=1/2: cand=1/4 lp=1/4 reg=1/4 cf=1/4 -> MATCH
+VB t_A(t): t | 1d-kept | lp-kept | 1d-ALL | registered | closed-form | verdict(kept)
+  t=-1/2: dom=[-2,1] kept=1/2 lp=1/2 all=1/2 reg=1/2 cf=1/2 vacuous-dropped=[] -> MATCH
+  t=-1/4: dom=[-2,1] kept=1/4 lp=1/4 all=1/4 reg=1/4 cf=1/4 vacuous-dropped=[] -> MATCH
+  t=0: dom=[-2,2] kept=1/2 lp=1/2 all=0 reg=1/2 cf=1/2 vacuous-dropped=['W'] -> MATCH
+  t=1/4: dom=[1,2] kept=1/20 lp=1/20 all=1/20 reg=1/20 cf=1/20 vacuous-dropped=[] -> MATCH
+  t=1/2: dom=[1,2] kept=1/6 lp=1/6 all=1/6 reg=1/6 cf=1/6 vacuous-dropped=[] -> MATCH
+1c t=0 census: W restricted = (Fraction(0, 1), Fraction(0, 1)) -> vacuous=True; B restricted = (Fraction(1, 1), Fraction(0, 1)) -> vacuous=False; C restricted = (Fraction(-1, 1), Fraction(1, 1)) -> vacuous=False; margin with ALL entries = 0, with vacuous dropped = 1/2 -> MATCH
+1b extra: at t=-1/2, -t = 1/2 and t^2/(1+t) = 1/2 -> MATCH
+MC2 s(t): t | candidates | LP | registered | closed-form | verdict
+  t=-1/2: cand=-1/2 lp=-1/2 reg=-1/2 cf=-1/2 -> MATCH
+  t=-1/4: cand=-1/4 lp=-1/4 reg=-1/4 cf=-1/4 -> MATCH
+  t=0: cand=0 lp=0 reg=0 cf=0 -> MATCH
+  t=1/4: cand=0 lp=0 reg=0 cf=0 -> MATCH
+  t=1/2: cand=0 lp=0 reg=0 cf=0 -> MATCH
+MC2b s(t): t | candidates | LP | registered | closed-form | verdict
+  t=-1/2: cand=0 lp=0 reg=0 cf=0 -> MATCH
+  t=-1/4: cand=0 lp=0 reg=0 cf=0 -> MATCH
+  t=0: cand=0 lp=0 reg=0 cf=0 -> MATCH
+  t=1/4: cand=-1/4 lp=-1/4 reg=-1/4 cf=-1/4 -> MATCH
+  t=1/2: cand=-1/2 lp=-1/2 reg=-1/2 cf=-1/2 -> MATCH
+
+SUMMARY: VB s ALL MATCH; VB t_A ALL MATCH; census MATCH; MC2 ALL MATCH; MC2b ALL MATCH; t=-1/2 coincidence MATCH

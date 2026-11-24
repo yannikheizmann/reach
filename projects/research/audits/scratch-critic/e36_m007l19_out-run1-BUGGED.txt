@@ -1,0 +1,27 @@
+MATCH E36-1 root s t=-1/2: computed 0 vs expected 0
+MATCH E36-1 root s = 0 t=-1/2: computed 0 vs expected 0
+MATCH E36-2 root dim t=-1/2: computed 0 vs expected 0
+MATCH E36-3 M' dim t=-1/2: computed 3 vs expected 3
+MATCH E36-3 cross t=-1/2: computed (Fraction(1, 2), Fraction(1, 2), Fraction(-2, 1)) vs expected (Fraction(1, 2), Fraction(1, 2), -2)
+MATCH E36-4 branch_A frame t=-1/2: computed True vs expected True
+MATCH E36-4 branch_A dim t=-1/2: computed 0 vs expected 0
+Traceback (most recent call last):
+  File "/Users/yannikheizmann/github/research/audits/scratch-critic/e36_m007l19_recompute.py", line 545, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/yannikheizmann/github/research/audits/scratch-critic/e36_m007l19_recompute.py", line 336, in main
+    mA = node_margin(entA, x0A, ZA)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yannikheizmann/github/research/audits/scratch-critic/e36_m007l19_recompute.py", line 197, in node_margin
+    res = lp_max(tuple([F(0)] * k) + (F(1),), rows)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yannikheizmann/github/research/audits/scratch-critic/e36_m007l19_recompute.py", line 94, in lp_max
+    x = solve([rows[i][0] for i in idxs], [rows[i][1] for i in idxs])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yannikheizmann/github/research/audits/scratch-critic/e36_m007l19_recompute.py", line 54, in solve
+    return tuple(M[i][n] for i in range(n))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yannikheizmann/github/research/audits/scratch-critic/e36_m007l19_recompute.py", line 54, in <genexpr>
+    return tuple(M[i][n] for i in range(n))
+                 ~~~~^^^
+IndexError: list index out of range

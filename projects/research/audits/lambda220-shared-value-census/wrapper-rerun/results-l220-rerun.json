@@ -1,0 +1,763 @@
+{
+ "lane": "\u03bb220 (unit 236) \u2014 W17-B: the shared-value cross-net census",
+ "unit_arithmetic": "220+16=236 \u2713",
+ "frozen_surface_source": "audits/lambda218-wave17-register/report.md \u00a7B (l.26-34) + DATED AMENDMENT 1 \u00a7S3+N3 (l.117-121) \u2014 the amendment GOVERNS; the superseded \u00a7B draft never fires",
+ "substrates": {
+  "l204_results": {
+   "path": "/Users/yannikheizmann/github/research/audits/lambda204-cancellation-census/results-l204.json",
+   "sha256": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+   "sha_verified": true
+  },
+  "l216_results": {
+   "path": "/Users/yannikheizmann/github/research/audits/lambda216-t3-significance/results-l216.json",
+   "sha256": "430238b7423d22aa8d72d04887269dbbc10a767eaeddfb18aa27691981efafe6",
+   "sha_verified": true,
+   "machinery_sha_pinned_never_imported": "cf54003a84e36cb13c145b52b5e98f7454d4b8c53ba5c5295e7afb8a05bb46db"
+  }
+ },
+ "a6_precheck": {
+  "target_value": "123/256",
+  "fold-a0-s0_grid_W2_contains": true,
+  "xor4-a0-s1_grid_w3_contains": true
+ },
+ "census": {
+  "target_value": "123/256",
+  "nets_total": 24,
+  "carrier_count": 2,
+  "carrier_list": [
+   {
+    "net": "fold-a0-s0",
+    "in_grid_W2": true,
+    "in_grid_w3": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   {
+    "net": "xor4-a0-s1",
+    "in_grid_W2": false,
+    "in_grid_w3": true,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   }
+  ],
+  "per_net": {
+   "bump-a0-s0": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "bump-a0-s1": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "bump-a0-s2": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "bump-a1-s0": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "bump-a1-s1": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "bump-a1-s2": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 5,
+     "w3": 2
+    }
+   },
+   "fold-a0-s0": {
+    "in_grid_W2": true,
+    "in_grid_w3": false,
+    "carrier": true,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "fold-a0-s1": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "fold-a0-s2": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "fold-a1-s0": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "fold-a1-s1": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "fold-a1-s2": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "pwl3-a0-s0": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "pwl3-a0-s1": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "pwl3-a0-s2": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "pwl3-a1-s0": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "pwl3-a1-s1": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "pwl3-a1-s2": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "xor4-a0-s0": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "xor4-a0-s1": {
+    "in_grid_W2": false,
+    "in_grid_w3": true,
+    "carrier": true,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "xor4-a0-s2": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    }
+   },
+   "xor4-a1-s0": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "xor4-a1-s1": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   },
+   "xor4-a1-s2": {
+    "in_grid_W2": false,
+    "in_grid_w3": false,
+    "carrier": false,
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    }
+   }
+  }
+ },
+ "verdict": {
+  "branch": "(A) SHARED-INGREDIENT RARE",
+  "rule": "carriers <= 3 of 24",
+  "registration": "the two hit mechanisms share a rare ingredient; the 'two independent mechanisms' framing is downgraded."
+ },
+ "lattice_baseline": {
+  "report_only": true,
+  "pinned_construction": "the \u03bb216 frozen_null construction VERBATIM (sha-anchored results-l216.json 430238b7423d22aa8d72d04887269dbbc10a767eaeddfb18aa27691981efafe6; the l216 machinery sha cf54003a84e36cb13c145b52b5e98f7454d4b8c53ba5c5295e7afb8a05bb46db pinned per register S2, NEVER imported, NEVER re-run)",
+  "frozen_null_definition_verbatim": "per-net grid-uniform null over the observed dyadic denominator/magnitude structure (skeleton \u00a75.1): per observed reduced denominator d, nonzero reduced dyadics k/d, gcd(|k|,d)=1, |k/d| <= observed max magnitude, drawn without replacement at the observed per-denominator multiplicity; sizes exact; no zeros (zero_in_grid_W2 FALSE x24 + CO-2 0/60 carried)",
+  "target_value_class": "reduced denominator 256 (gcd(123,256)=1; 123 odd)",
+  "derivation": "per net i, per grid g in {grid_W2, grid_w3}: M_{i,g} = the grid's own observed max magnitude; mult_{i,g} = the grid's observed multiplicity of reduced denominator 256; the d=256 pool D_{i,g} = 2*#{odd k in [1, floor(M*256)]}; the gate: 123/256 in the pool iff |123/256| <= M_{i,g}; p_{i,g} = mult/D if gated in else 0; P_i = p_W2 + p_w3 - p_W2*p_w3 (independent pools/draws per the frozen construction); E = sum over the 24 nets. Exact Fractions; the same fixed value 123/256 throughout.",
+  "per_net": {
+   "bump-a0-s0": {
+    "M_W2": "957/128",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 1914,
+    "gated_in_W2": true,
+    "p_W2": "1/638",
+    "M_w3": "1763/256",
+    "mult_d256_w3": 3,
+    "pool_D_d256_w3": 1764,
+    "gated_in_w3": true,
+    "p_w3": "1/588",
+    "P_net": "25/7656",
+    "P_net_decimal": 0.0032654127481713687
+   },
+   "bump-a0-s1": {
+    "M_W2": "193/256",
+    "mult_d256_W2": 4,
+    "pool_D_d256_W2": 194,
+    "gated_in_W2": true,
+    "p_W2": "2/97",
+    "M_w3": "139/256",
+    "mult_d256_w3": 2,
+    "pool_D_d256_w3": 140,
+    "gated_in_w3": true,
+    "p_w3": "1/70",
+    "P_net": "47/1358",
+    "P_net_decimal": 0.03460972017673049
+   },
+   "bump-a0-s2": {
+    "M_W2": "153/128",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 306,
+    "gated_in_W2": true,
+    "p_W2": "1/102",
+    "M_w3": "21/8",
+    "mult_d256_w3": 0,
+    "pool_D_d256_w3": 672,
+    "gated_in_w3": true,
+    "p_w3": "0",
+    "P_net": "1/102",
+    "P_net_decimal": 0.00980392156862745
+   },
+   "bump-a1-s0": {
+    "M_W2": "445/256",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 446,
+    "gated_in_W2": true,
+    "p_W2": "3/446",
+    "M_w3": "53/128",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 106,
+    "gated_in_w3": false,
+    "p_w3": "0",
+    "P_net": "3/446",
+    "P_net_decimal": 0.006726457399103139
+   },
+   "bump-a1-s1": {
+    "M_W2": "2",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 512,
+    "gated_in_W2": true,
+    "p_W2": "3/512",
+    "M_w3": "183/256",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 184,
+    "gated_in_w3": true,
+    "p_w3": "1/184",
+    "P_net": "1061/94208",
+    "P_net_decimal": 0.011262313179347826
+   },
+   "bump-a1-s2": {
+    "M_W2": "2503/256",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 2504,
+    "gated_in_W2": true,
+    "p_W2": "3/2504",
+    "M_w3": "1549/256",
+    "mult_d256_w3": 2,
+    "pool_D_d256_w3": 1550,
+    "gated_in_w3": true,
+    "p_w3": "1/775",
+    "P_net": "2413/970300",
+    "P_net_decimal": 0.0024868597341028546
+   },
+   "fold-a0-s0": {
+    "M_W2": "731/256",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 732,
+    "gated_in_W2": true,
+    "p_W2": "1/244",
+    "M_w3": "57/128",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 114,
+    "gated_in_w3": false,
+    "p_w3": "0",
+    "P_net": "1/244",
+    "P_net_decimal": 0.004098360655737705
+   },
+   "fold-a0-s1": {
+    "M_W2": "147/128",
+    "mult_d256_W2": 2,
+    "pool_D_d256_W2": 294,
+    "gated_in_W2": true,
+    "p_W2": "1/147",
+    "M_w3": "123/128",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 246,
+    "gated_in_w3": true,
+    "p_w3": "1/246",
+    "P_net": "4/369",
+    "P_net_decimal": 0.01084010840108401
+   },
+   "fold-a0-s2": {
+    "M_W2": "161/128",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 322,
+    "gated_in_W2": true,
+    "p_W2": "3/322",
+    "M_w3": "195/256",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 196,
+    "gated_in_w3": true,
+    "p_w3": "1/196",
+    "P_net": "907/63112",
+    "P_net_decimal": 0.014371276460894917
+   },
+   "fold-a1-s0": {
+    "M_W2": "2787/256",
+    "mult_d256_W2": 4,
+    "pool_D_d256_W2": 2788,
+    "gated_in_W2": true,
+    "p_W2": "1/697",
+    "M_w3": "515/64",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 2060,
+    "gated_in_w3": true,
+    "p_w3": "1/2060",
+    "P_net": "689/358955",
+    "P_net_decimal": 0.0019194606566282683
+   },
+   "fold-a1-s1": {
+    "M_W2": "563/64",
+    "mult_d256_W2": 4,
+    "pool_D_d256_W2": 2252,
+    "gated_in_W2": true,
+    "p_W2": "1/563",
+    "M_w3": "131/32",
+    "mult_d256_w3": 0,
+    "pool_D_d256_w3": 1048,
+    "gated_in_w3": true,
+    "p_w3": "0",
+    "P_net": "1/563",
+    "P_net_decimal": 0.0017761989342806395
+   },
+   "fold-a1-s2": {
+    "M_W2": "351/256",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 352,
+    "gated_in_W2": true,
+    "p_W2": "3/352",
+    "M_w3": "117/128",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 234,
+    "gated_in_w3": true,
+    "p_w3": "1/234",
+    "P_net": "1051/82368",
+    "P_net_decimal": 0.012759809634809634
+   },
+   "pwl3-a0-s0": {
+    "M_W2": "297/256",
+    "mult_d256_W2": 2,
+    "pool_D_d256_W2": 298,
+    "gated_in_W2": true,
+    "p_W2": "1/149",
+    "M_w3": "229/256",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 230,
+    "gated_in_w3": true,
+    "p_w3": "1/230",
+    "P_net": "189/17135",
+    "P_net_decimal": 0.01103005544207762
+   },
+   "pwl3-a0-s1": {
+    "M_W2": "159/128",
+    "mult_d256_W2": 2,
+    "pool_D_d256_W2": 318,
+    "gated_in_W2": true,
+    "p_W2": "1/159",
+    "M_w3": "63/64",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 252,
+    "gated_in_w3": true,
+    "p_w3": "1/252",
+    "P_net": "205/20034",
+    "P_net_decimal": 0.010232604572227215
+   },
+   "pwl3-a0-s2": {
+    "M_W2": "275/256",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 276,
+    "gated_in_W2": true,
+    "p_W2": "1/92",
+    "M_w3": "27/32",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 216,
+    "gated_in_w3": true,
+    "p_w3": "1/216",
+    "P_net": "307/19872",
+    "P_net_decimal": 0.015448872785829307
+   },
+   "pwl3-a1-s0": {
+    "M_W2": "401/128",
+    "mult_d256_W2": 5,
+    "pool_D_d256_W2": 802,
+    "gated_in_W2": true,
+    "p_W2": "5/802",
+    "M_w3": "183/128",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 366,
+    "gated_in_w3": true,
+    "p_w3": "1/366",
+    "P_net": "2627/293532",
+    "P_net_decimal": 0.008949620484308354
+   },
+   "pwl3-a1-s1": {
+    "M_W2": "459/64",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 1836,
+    "gated_in_W2": true,
+    "p_W2": "1/612",
+    "M_w3": "791/64",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 3164,
+    "gated_in_w3": true,
+    "p_w3": "1/3164",
+    "P_net": "3775/1936368",
+    "P_net_decimal": 0.0019495261231336192
+   },
+   "pwl3-a1-s2": {
+    "M_W2": "643/256",
+    "mult_d256_W2": 2,
+    "pool_D_d256_W2": 644,
+    "gated_in_W2": true,
+    "p_W2": "1/322",
+    "M_w3": "371/256",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 372,
+    "gated_in_w3": true,
+    "p_w3": "1/372",
+    "P_net": "33/5704",
+    "P_net_decimal": 0.005785413744740533
+   },
+   "xor4-a0-s0": {
+    "M_W2": "157/128",
+    "mult_d256_W2": 2,
+    "pool_D_d256_W2": 314,
+    "gated_in_W2": true,
+    "p_W2": "1/157",
+    "M_w3": "123/128",
+    "mult_d256_w3": 0,
+    "pool_D_d256_w3": 246,
+    "gated_in_w3": true,
+    "p_w3": "0",
+    "P_net": "1/157",
+    "P_net_decimal": 0.006369426751592357
+   },
+   "xor4-a0-s1": {
+    "M_W2": "211/256",
+    "mult_d256_W2": 5,
+    "pool_D_d256_W2": 212,
+    "gated_in_W2": true,
+    "p_W2": "5/212",
+    "M_w3": "547/256",
+    "mult_d256_w3": 2,
+    "pool_D_d256_w3": 548,
+    "gated_in_w3": true,
+    "p_w3": "1/274",
+    "P_net": "1577/58088",
+    "P_net_decimal": 0.027148464398843136
+   },
+   "xor4-a0-s2": {
+    "M_W2": "219/256",
+    "mult_d256_W2": 5,
+    "pool_D_d256_W2": 220,
+    "gated_in_W2": true,
+    "p_W2": "1/44",
+    "M_w3": "33/64",
+    "mult_d256_w3": 0,
+    "pool_D_d256_w3": 132,
+    "gated_in_w3": true,
+    "p_w3": "0",
+    "P_net": "1/44",
+    "P_net_decimal": 0.022727272727272728
+   },
+   "xor4-a1-s0": {
+    "M_W2": "345/256",
+    "mult_d256_W2": 4,
+    "pool_D_d256_W2": 346,
+    "gated_in_W2": true,
+    "p_W2": "2/173",
+    "M_w3": "529/256",
+    "mult_d256_w3": 2,
+    "pool_D_d256_w3": 530,
+    "gated_in_w3": true,
+    "p_w3": "1/265",
+    "P_net": "701/45845",
+    "P_net_decimal": 0.0152906532882539
+   },
+   "xor4-a1-s1": {
+    "M_W2": "273/256",
+    "mult_d256_W2": 2,
+    "pool_D_d256_W2": 274,
+    "gated_in_W2": true,
+    "p_W2": "1/137",
+    "M_w3": "349/256",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 350,
+    "gated_in_w3": true,
+    "p_w3": "1/350",
+    "P_net": "243/23975",
+    "P_net_decimal": 0.01013555787278415
+   },
+   "xor4-a1-s2": {
+    "M_W2": "45/64",
+    "mult_d256_W2": 3,
+    "pool_D_d256_W2": 180,
+    "gated_in_W2": true,
+    "p_W2": "1/60",
+    "M_w3": "89/256",
+    "mult_d256_w3": 1,
+    "pool_D_d256_w3": 90,
+    "gated_in_w3": false,
+    "p_w3": "0",
+    "P_net": "1/60",
+    "P_net_decimal": 0.016666666666666666
+   }
+  },
+  "expected_nets_containing_123/256": "16556871042753162416872454794939523891542953443/62324937318179266466445885819316019843226931200",
+  "expected_decimal": 0.2656540344072479
+ },
+ "secondary_panel": {
+  "report_only": true,
+  "referent": "the Amendment-1 corrected referent: carried by the multiplicity-free census (W17-A deliverable (i)); expected EMPTY; reports as confirmation, never as a new datum",
+  "per_net": {
+   "bump-a0-s0": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "bump-a0-s1": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "bump-a0-s2": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "bump-a1-s0": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "bump-a1-s1": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "bump-a1-s2": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "fold-a0-s0": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "fold-a0-s1": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "fold-a0-s2": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "fold-a1-s0": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "fold-a1-s1": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "fold-a1-s2": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "pwl3-a0-s0": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "pwl3-a0-s1": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "pwl3-a0-s2": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "pwl3-a1-s0": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "pwl3-a1-s1": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "pwl3-a1-s2": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "xor4-a0-s0": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "xor4-a0-s1": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "xor4-a0-s2": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "xor4-a1-s0": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "xor4-a1-s1": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   },
+   "xor4-a1-s2": {
+    "repeats_within_grid_W2": [],
+    "repeats_within_grid_w3": [],
+    "repeats_joint_within_net": []
+   }
+  },
+  "repeated_values_found": [],
+  "cross_net_census": [],
+  "result": "EMPTY \u2014 CONFIRMS the multiplicity-free census (W17-A deliverable (i)): no value is repeated within any single net's grid on any of the three readings (within grid_W2, within grid_w3, joint across the two grids)"
+ },
+ "riders": {
+  "per_net_counts_only": true,
+  "pooling_ban": "no union grid ever constructed; per-net membership only",
+  "lambda187_at_this_sample": "AT THIS SAMPLE (the 24-net \u03bb204 cohort)",
+  "arithmetic_vs_activity": "arithmetic-layer membership only; never an activity-layer claim"
+ },
+ "provisional": "ALL OUTPUT PROVISIONAL \u00a728 \u2014 the orchestrator adjudicates at the machine records",
+ "cost": {
+  "cpu_time_s": 0.005864000000000001,
+  "wall_time_s": 0.005863790982402861,
+  "ceiling_cpu_s": 120.0,
+  "percent_of_ceiling": 0.004886666666666668,
+  "nice": 19,
+  "processes": 1
+ },
+ "utc": "2026-11-22T08:34:37Z"
+}

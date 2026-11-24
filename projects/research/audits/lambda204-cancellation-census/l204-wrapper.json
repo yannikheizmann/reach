@@ -1,0 +1,21 @@
+{
+ "leaf_diffs_cohort_non_timing": 0,
+ "leaf_diffs_cohort_timing_class": 178,
+ "leaf_diffs_cohort_total": 178,
+ "leaf_diffs_f1f2": 0,
+ "leaf_diffs_results": 0,
+ "non_timing_diff_detail": [],
+ "registered_byte_unchanged_after_rerun": {
+  "l204-f1f2-precheck.json": true,
+  "results-l204-cohort.json": true,
+  "results-l204.json": true
+ },
+ "rerun_dir": "/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/l204-wrapper-rerun",
+ "snapshot_sha256_cohort": "32210058f7f727460ae87d441bf5d62c4d1049d75762396886c2af5b5c8a32f6",
+ "snapshot_sha256_f1f2": "1c1938d8ed07c8dbe0cca4ad655eedfe45c1e0c42ef6ae503927ddeca277792c",
+ "snapshot_sha256_results": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+ "wrapper_VERDICT": "PASS",
+ "wrapper_cpu_seconds": 193.296,
+ "wrapper_re-run_note": "the l178-wrapper.json pattern, adapted: snapshot shas \u2192 a FRESH nice-19 subprocess re-ran the FULL registered stage (f1repro + co1 both routes + the 24-net cohort re-run + the FM battery + the census + the witness control + the bars) into an isolated L204_OUTDIR (never touching the registered records) \u2014 niceness per the inherited \u03bb178/\u03bb186/\u03bb195 idiom: inherited from this wrapper process (itself nice 19 via the pinned \u03bb173 module's import) and re-asserted by the pinned module in the child \u2192 leaf-diff census (results + f1f2: ZERO diffs required \u2014 this lane's own records are timing-free by construction; the cohort record: timing-class ONLY, the \u03bb180 precedent) \u2192 the registered records re-hashed byte-unchanged (the sha equality IS the restore verification). The cost ledger is ISOLATED on re-runs: the child's cost entries landed in the rerun dir's own l204-cost.json, never the registered ledger; this wrapper's own compute is post-registration verification compute, reported separately here, recorded never silent. This machine record IS the wrapper verdict.",
+ "wrapper_wall_seconds": 193.435
+}

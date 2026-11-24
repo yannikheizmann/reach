@@ -1,0 +1,35 @@
+{
+ "cost_isolation": "the rerun's cost entries landed in the ISOLATED sandbox's own l235-cost.json, never the registered ledger; the sandbox is removed after the comparison \u2014 nothing untracked added to the repo",
+ "cost_ledger_structural_diffs": [],
+ "cost_ledger_timing_keys_excluded": [
+  "ceiling_fraction",
+  "leg_a_cpu_s",
+  "leg_b_cpu_s",
+  "leg_c_cpu_s",
+  "maxrss_kb",
+  "niceness",
+  "process_cpu_s",
+  "utc",
+  "wall_time_s"
+ ],
+ "first_invocation_note": "first invocation of this wrapper; a FAIL on a timing-class leaf would be corrected by a DATED wrapper addition never touching the registered record, the FAIL record preserved (the \u03bb194/\u03bb223 precedent)",
+ "lane": "lambda235/unit 251 \u2014 W19-C PER-NET NULL ORBIT-COMPOSITION wrapper",
+ "n_diverging_keys_on_results": 0,
+ "protocol": "snapshot shas (executor + results + cost) -> isolated system-temp sandbox -> the UNMODIFIED executor re-run, the rerun subprocess SINGLE-niced (never double-niced \u2014 the macOS EPERM class; the wrapper parent NOT niced) -> byte-compare results-l235.json (byte-identity expected: the results schema is timing-free BY DESIGN) -> structural compare l235-cost.json (divergences allowed ONLY on the declared timing-class keys) -> re-hash the registered records -> verdict declared never silent",
+ "registered_records_rehashed_byte_unchanged": true,
+ "rerun_dir": "/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/l235-wrapper-rerun-00vci308",
+ "rerun_niceness": 19,
+ "rerun_process_cpu_s": 6.769081999999999,
+ "rerun_shas": {
+  "l235-cost.json": "4e618010795dd33913cce3881b132fa36f11aba4f91fa46ca44a85d004fa7706",
+  "results-l235.json": "296fcea9c43e726de7a5886612ca20fc3e35ed12515e8e74541e447afa87ad1c"
+ },
+ "results_byte_identical": true,
+ "snapshot_shas": {
+  "executor": "a87b1c1776f138ea475a3fe538e098622ff5cc43514e8240895fca498bf1a4cf",
+  "l235-cost.json": "3d83bfeaed25c4f41e95977ca1f8018d28cec2447fb9d604e63309757a015047",
+  "results-l235.json": "296fcea9c43e726de7a5886612ca20fc3e35ed12515e8e74541e447afa87ad1c"
+ },
+ "verdict": "PASS",
+ "wrapper_parent_cpu_s": 0.002815999999999999
+}

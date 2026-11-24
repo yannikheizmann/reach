@@ -1,0 +1,12 @@
+exp-018 probe (registered tables, pre-run)
+============================================================
+[D1] pieces=4 walls=2 M=5 d2d=84
+[D1p] pieces=4 walls=2 M=2 d2d=84
+[D2] pieces=4 walls=2 M=5 d2d=81
+[D3] pieces=4 walls=2 M=5 d2d=106
+[D4] pieces=4 walls=2 M=9 d2d=75
+[D5] pieces=1 walls=0 M=4 d2d=91
+family probe nets: 27 (classes/strata: [('CI', '1'), ('CI', 'm'), ('CIII', '1'), ('CIII', 'm'), ('CIIIo', '0'), ('CIIIp', '-1'), ('CIIIp', 'm'), ('CIIa', '1'), ('CIIa', 'm'), ('CIIb', '-1'), ('CIIb', '0'), ('CIIb', '1'), ('CIIb', 'm'), ('CIm', '-1'), ('CIm', 'm'), ('CIo', '0')])
+============================================================
+checks: 447  fails: 0
+PROBE ALL_PASS

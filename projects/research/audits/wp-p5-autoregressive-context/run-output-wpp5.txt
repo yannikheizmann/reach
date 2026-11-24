@@ -1,0 +1,24 @@
+WP-P5 executor — start Sun Nov 22 14:00:21 CET 2026
+python 3.12.0
+SMOKE BATTERY
+smoke done: 65 checks, 0 fails
+REGISTERED RUN
+determinism pass 2 ...
+
+================================================================
+m_seq@1_16: hits25 0/22 (DOES NOT REGISTER), wins 0 (DOES NOT REGISTER), med ratio 3.1354
+m_seq1@1_16: hits25 0/22 (DOES NOT REGISTER), wins 0 (DOES NOT REGISTER), med ratio 3.149
+m1a_plug@1_16: hits25 0/22 (DOES NOT REGISTER), wins 4 (REGISTERS), med ratio 1.0
+m1a_kt@1_16: hits25 0/22 (DOES NOT REGISTER), wins 0 (DOES NOT REGISTER), med ratio 2.7071
+msg_kt@1_16: hits25 0/22 (DOES NOT REGISTER), wins 0 (DOES NOT REGISTER), med ratio 3.0
+m_seq@1_256: hits25 0/22 (DOES NOT REGISTER), wins 0 (DOES NOT REGISTER), med ratio 3.881
+m_seq1@1_256: hits25 0/22 (DOES NOT REGISTER), wins 0 (DOES NOT REGISTER), med ratio 3.881
+m1a_plug@1_256: hits25 0/22 (DOES NOT REGISTER), wins 9 (REGISTERS), med ratio 1.0
+m1a_kt@1_256: hits25 0/22 (DOES NOT REGISTER), wins 0 (DOES NOT REGISTER), med ratio 3.4643
+msg_kt@1_256: hits25 0/22 (DOES NOT REGISTER), wins 0 (DOES NOT REGISTER), med ratio 3.7143
+BAR_C: {"a0": {"m_seq_share_b8": "163/6", "row_zero_share_b8": 7.0, "under": false}, "a1": {"m_seq_share_b8": "179/6", "row_zero_share_b8": 7.75, "under": false}, "a2": {"m_seq_share_b8": "40/1", "row_zero_share_b8": 10.75, "under": false}}
+BAR_K: {"a0": {"min_K_star": null, "n_finite_b": 0}, "a1": {"min_K_star": null, "n_finite_b": 0}, "a2": {"min_K_star": null, "n_finite_b": 0}}
+nonconstant: 22 (frozen list match)
+TOTAL checks 595, FAILS 0
+end Sun Nov 22 14:00:34 CET 2026  wall 13.2s
+ALL PASS

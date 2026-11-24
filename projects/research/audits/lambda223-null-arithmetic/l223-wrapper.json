@@ -1,0 +1,33 @@
+{
+ "cost_isolation": "the rerun's cost entries landed in the ISOLATED sandbox's own l223-cost.json, never the registered ledger; the sandbox is removed after the comparison \u2014 nothing untracked added to the repo",
+ "cost_ledger_structural_diffs": [],
+ "cost_ledger_timing_keys_excluded": [
+  "maxrss_kb",
+  "niceness",
+  "process_cpu_s",
+  "utc",
+  "wall_time_s"
+ ],
+ "first_invocation_note": "invocations 1 and 2 FAILED as recorded above (preserved as evidence); this file is invocation 4's record (invocation 3 also PASSed with this record's earlier, incomplete fail-history wording \u2014 superseded by this complete history, dated never a retro-edit of the registered results/cost records)",
+ "lane": "lambda223/unit 239 \u2014 W17-E NULL-ARITHMETIC wrapper",
+ "protocol": "snapshot sha256 -> isolated mktemp -d nice-19 re-run -> byte-compare results-l223.json (byte-identity expected: the results schema is timing-free BY DESIGN) -> structural compare l223-cost.json (divergences allowed ONLY on the declared timing keys) -> re-hash the registered records -> verdict declared never silent",
+ "registered_records_rehashed_byte_unchanged": true,
+ "rerun_dir": "/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/l223-wrapper-rerun-0krlgavw",
+ "rerun_process_cpu_s": 5.162989,
+ "rerun_shas": {
+  "l223-cost.json": "9f8db0cbdd6d49cea6760d27af61500157523d9c9c607bd55967247fb8b49002",
+  "results-l223.json": "77fd9249964f7df71e309dfb24a4fbed126948da1762bab44183f162e9f9fe77"
+ },
+ "results_byte_identical": true,
+ "snapshot_shas": {
+  "l223-cost.json": "63bfbfb3c1834f363f7e29e7190eda1fc7827999fed64466620b9d2da7a551a5",
+  "results-l223.json": "77fd9249964f7df71e309dfb24a4fbed126948da1762bab44183f162e9f9fe77"
+ },
+ "verdict": "PASS",
+ "wrapper_fail_history": {
+  "correction": "DATED executor/wrapper additions only (2026-11-22), the registered records never touched: (1) the cost-ledger niceness leaf now reads via the defensive read_niceness() (os.nice(0) with a libc.getpriority fallback on PermissionError); (2) the declared timing-key set EXTENDED to the complete measurement-class leaf set {process_cpu_s, wall_time_s, utc, maxrss_kb, niceness} (the lambda216 precedent \u2014 both excluded there; the lambda211 four-leaf lesson). Both FAILs preserved in this record and in the results layer, never silent (the lambda194 precedent)",
+  "invocation_1": "FAIL \u2014 rerun returncode 1: PermissionError [Errno 1] at the cost-ledger niceness leaf \u2014 os.nice(0) is rejected by macOS inside the double-niced rerun subprocess (outer-shell nice 19 + the wrapper's own nice -n 19); the rerun crashed BEFORE writing any output; the registered record byte-untouched throughout",
+  "invocation_2": "FAIL \u2014 rerun returncode 1: the first repair attempt read the niceness leaf via resource.getpriority, which macOS Python's resource module does not expose (AttributeError) \u2014 an auditor-side harness defect; the registered record byte-untouched"
+ },
+ "wrapper_parent_cpu_s": 0.002919999999999999
+}

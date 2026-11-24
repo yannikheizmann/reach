@@ -1,0 +1,29 @@
+net            rz  best_b  code_b  share_b  pred_B  ratio
+pwl3-a0-s0      7   7     21     20      41    5.86
+pwl3-a0-s1      7   6     19     20      39    5.57
+pwl3-a0-s2      7   5     16     20      36    5.14
+pwl3-a2-s0     11   6     23     27      49    4.45
+pwl3-a2-s2     10   5     20     27      46    4.60
+xor4-a0-s0      6   5     14     20      34    5.67
+xor4-a0-s1      7   6     17     20      37    5.29
+xor4-a0-s2      6   3     10     20      30    5.00
+xor4-a1-s0      8   6     17     21      38    4.75
+xor4-a1-s2      7   5     15     21      36    5.14
+xor4-a2-s1     10   6     28     27      54    5.40
+fold-a0-s0      7   4     14     20      33    4.71
+fold-a0-s1      7   6     18     20      38    5.43
+fold-a0-s2      7   5     15     20      35    5.00
+fold-a1-s0      8   5     19     21      40    5.00
+fold-a1-s2      7   6     23     21      43    6.14
+fold-a2-s0     10   6     23     27      50    5.00
+fold-a2-s2     10   6     24     27      50    5.00
+bump-a0-s1      7   3     12     20      32    4.57
+bump-a1-s0      7   4     13     21      34    4.86
+bump-a1-s1      7   4     14     21      35    5.00
+bump-a2-s1     11   6     22     27      48    4.36
+
+median ratio 5.00  (min 4.36 max 6.14)
+ratio >= 3 on 22/22
+
+free-model steelman (code bytes alone vs rz):
+code-alone bytes >= rz bytes on 22/22

@@ -1,0 +1,285 @@
+PASS B1 closed D15 t=-1/2
+PASS B1 table  D15 t=-1/2
+PASS B1 closed D15 t=-1/4
+PASS B1 table  D15 t=-1/4
+PASS B1 closed D15 t=0
+PASS B1 table  D15 t=0
+PASS B1 closed D15 t=1/4
+PASS B1 table  D15 t=1/4
+PASS B1 closed D15 t=1/2
+PASS B1 table  D15 t=1/2
+PASS B1 closed D16 t=-1/2
+PASS B1 table  D16 t=-1/2
+PASS B1 closed D16 t=-1/4
+PASS B1 table  D16 t=-1/4
+PASS B1 closed D16 t=0
+PASS B1 table  D16 t=0
+PASS B1 closed D16 t=1/4
+PASS B1 table  D16 t=1/4
+PASS B1 closed D16 t=1/2
+PASS B1 table  D16 t=1/2
+PASS B1 closed D17 t=-1/2
+PASS B1 table  D17 t=-1/2
+PASS B1 closed D17 t=-1/4
+PASS B1 table  D17 t=-1/4
+PASS B1 closed D17 t=0
+PASS B1 table  D17 t=0
+PASS B1 closed D17 t=1/4
+PASS B1 table  D17 t=1/4
+PASS B1 closed D17 t=1/2
+PASS B1 table  D17 t=1/2
+PASS B1 closed D18 t=-1/2
+PASS B1 table  D18 t=-1/2
+PASS B1 closed D18 t=-1/4
+PASS B1 table  D18 t=-1/4
+PASS B1 closed D18 t=0
+PASS B1 table  D18 t=0
+PASS B1 closed D18 t=1/4
+PASS B1 table  D18 t=1/4
+PASS B1 closed D18 t=1/2
+PASS B1 table  D18 t=1/2
+PASS B1 closed D19 t=-1/2
+PASS B1 table  D19 t=-1/2
+PASS B1 closed D19 t=-1/4
+PASS B1 table  D19 t=-1/4
+PASS B1 closed D19 t=0
+PASS B1 table  D19 t=0
+PASS B1 closed D19 t=1/4
+PASS B1 table  D19 t=1/4
+PASS B1 closed D19 t=1/2
+PASS B1 table  D19 t=1/2
+PASS B2 VR1 D16 t=-1/2
+PASS B2 VR1 D16 t=-1/4
+PASS B2 VR1 D16 t=0
+PASS B2 VR1 D16 t=1/4
+PASS B2 VR1 D16 t=1/2
+PASS B2 VR1 D17 t=-1/2
+PASS B2 VR1 D17 t=-1/4
+PASS B2 VR1 D17 t=0
+PASS B2 VR1 D17 t=1/4
+PASS B2 VR1 D17 t=1/2
+PASS B2 VR1 D18 t=-1/2
+PASS B2 VR1 D18 t=-1/4
+PASS B2 VR1 D18 t=0
+PASS B2 VR1 D18 t=1/4
+PASS B2 VR1 D18 t=1/2
+PASS B2 VR1 D19 t=-1/2
+PASS B2 VR1 D19 t=-1/4
+PASS B2 VR1 D19 t=0
+PASS B2 VR1 D19 t=1/4
+PASS B2 VR1 D19 t=1/2
+PASS B3 D16 coef -1/2
+PASS B3 D16 wallA -1/2
+PASS B3 D16 wallA>=law -1/2
+PASS B3 D16 coef -1/4
+PASS B3 D16 wallA -1/4
+PASS B3 D16 wallA>=law -1/4
+PASS B3 D16 coef 0
+PASS B3 D16 wallA 0
+PASS B3 D16 wallA>=law 0
+PASS B3 D16 coef 1/4
+PASS B3 D16 wallA 1/4
+PASS B3 D16 wallA>=law 1/4
+PASS B3 D16 coef 1/2
+PASS B3 D16 wallA 1/2
+PASS B3 D16 wallA>=law 1/2
+PASS B4 D17 wallzero -1/2
+PASS B4 D17 interior -1/2
+PASS B4 D17 wallzero -1/4
+PASS B4 D17 interior -1/4
+PASS B4 D17 wallzero 0
+PASS B4 D17 interior 0
+PASS B4 D17 wallzero 1/4
+PASS B4 D17 interior 1/4
+PASS B4 D17 wallzero 1/2
+PASS B4 D17 interior 1/2
+PASS B5 D19 wallval -1/2
+PASS B5 D19 offwall -1/2
+PASS B5 D19 wallval -1/4
+PASS B5 D19 offwall -1/4
+PASS B5 D19 wallval 0
+PASS B5 D19 offwall 0
+PASS B5 D19 wallval 1/4
+PASS B5 D19 offwall 1/4
+PASS B5 D19 wallval 1/2
+PASS B5 D19 offwall 1/2
+PASS B6 D18 feasible t=-1/2
+PASS B6 D18 balanced t=-1/2
+PASS B6 D18 value t=-1/2
+PASS B6 D18 vertexmax< t=-1/2
+PASS B6 D18 feasible t=-1/4
+PASS B6 D18 balanced t=-1/4
+PASS B6 D18 value t=-1/4
+PASS B6 D18 vertexmax< t=-1/4
+PASS B7 k D15
+PASS B7 k D15
+PASS B7 k D15
+PASS B7 k D16
+PASS B7 k D16
+PASS B7 k D16
+PASS B7 k D17
+PASS B7 k D17
+PASS B7 k D17
+PASS B7 k D18
+PASS B7 k D18
+PASS B7 k D18
+PASS B7 k D19
+PASS B7 k D19
+PASS B7 k D19
+PASS B8 sum D15
+PASS B8 sum D15
+PASS B8 sum D15
+PASS B8 sum D16
+PASS B8 sum D16
+PASS B8 sum D16
+PASS B8 sum D17
+PASS B8 sum D17
+PASS B8 sum D17
+PASS B8 sum D18
+PASS B8 sum D18
+PASS B8 sum D18
+PASS B8 sum D19
+PASS B8 sum D19
+PASS B8 sum D19
+PASS B9 sup D15
+PASS B9 inf D15
+PASS B9 sup D16
+PASS B9 inf D16
+PASS B9 sup D17
+PASS B9 inf D17
+PASS B9 sup D18
+PASS B9 inf D18
+PASS B9 sup D19
+PASS B9 inf D19
+PASS B10 mu D15
+PASS B10 C0 D15
+PASS B10 closed D15
+PASS B10 mu D17
+PASS B10 C0 D17
+PASS B10 closed D17
+PASS B10 mu D19
+PASS B10 C0 D19
+PASS B10 closed D19
+PASS B11 plane0 D15
+PASS B11 plane0 D15
+PASS B11 plane0 D15
+PASS B11 plane0 D17
+PASS B11 plane0 D17
+PASS B11 plane0 D17
+PASS B11 plane0 D19
+PASS B11 plane0 D19
+PASS B11 plane0 D19
+PASS B12 formid D15 t=-1/2
+PASS B12 formid D15 t=-1/4
+PASS B12 formid D15 t=1/4
+PASS B12 formid D15 t=1/2
+PASS B12 formid D15 t=-1/2
+PASS B12 formid D15 t=-1/4
+PASS B12 formid D15 t=1/4
+PASS B12 formid D15 t=1/2
+PASS B12 formid D15 t=-1/2
+PASS B12 formid D15 t=-1/4
+PASS B12 formid D15 t=1/4
+PASS B12 formid D15 t=1/2
+PASS B12 formid D15 t=-1/2
+PASS B12 formid D15 t=-1/4
+PASS B12 formid D15 t=1/4
+PASS B12 formid D15 t=1/2
+PASS B12 formid D15 t=-1/2
+PASS B12 formid D15 t=-1/4
+PASS B12 formid D15 t=1/4
+PASS B12 formid D15 t=1/2
+PASS B12 formid D17 t=-1/2
+PASS B12 formid D17 t=-1/4
+PASS B12 formid D17 t=1/4
+PASS B12 formid D17 t=1/2
+PASS B12 formid D17 t=-1/2
+PASS B12 formid D17 t=-1/4
+PASS B12 formid D17 t=1/4
+PASS B12 formid D17 t=1/2
+PASS B12 formid D17 t=-1/2
+PASS B12 formid D17 t=-1/4
+PASS B12 formid D17 t=1/4
+PASS B12 formid D17 t=1/2
+PASS B12 formid D17 t=-1/2
+PASS B12 formid D17 t=-1/4
+PASS B12 formid D17 t=1/4
+PASS B12 formid D17 t=1/2
+PASS B12 formid D17 t=-1/2
+PASS B12 formid D17 t=-1/4
+PASS B12 formid D17 t=1/4
+PASS B12 formid D17 t=1/2
+PASS B12 formid D19 t=-1/2
+PASS B12 formid D19 t=-1/4
+PASS B12 formid D19 t=1/4
+PASS B12 formid D19 t=1/2
+PASS B12 formid D19 t=-1/2
+PASS B12 formid D19 t=-1/4
+PASS B12 formid D19 t=1/4
+PASS B12 formid D19 t=1/2
+PASS B12 formid D19 t=-1/2
+PASS B12 formid D19 t=-1/4
+PASS B12 formid D19 t=1/4
+PASS B12 formid D19 t=1/2
+PASS B12 formid D19 t=-1/2
+PASS B12 formid D19 t=-1/4
+PASS B12 formid D19 t=1/4
+PASS B12 formid D19 t=1/2
+PASS B12 formid D19 t=-1/2
+PASS B12 formid D19 t=-1/4
+PASS B12 formid D19 t=1/4
+PASS B12 formid D19 t=1/2
+PASS B13 wall D15 t=-1/2
+PASS B13 wall D15 t=-1/4
+PASS B13 wall D15 t=1/4
+PASS B13 wall D15 t=1/2
+PASS B13 wall D15 t=-1/2
+PASS B13 wall D15 t=-1/4
+PASS B13 wall D15 t=1/4
+PASS B13 wall D15 t=1/2
+PASS B13 wall D15 t=-1/2
+PASS B13 wall D15 t=-1/4
+PASS B13 wall D15 t=1/4
+PASS B13 wall D15 t=1/2
+PASS B13 wall D17 t=-1/2
+PASS B13 wall D17 t=-1/4
+PASS B13 wall D17 t=1/4
+PASS B13 wall D17 t=1/2
+PASS B13 wall D17 t=-1/2
+PASS B13 wall D17 t=-1/4
+PASS B13 wall D17 t=1/4
+PASS B13 wall D17 t=1/2
+PASS B13 wall D17 t=-1/2
+PASS B13 wall D17 t=-1/4
+PASS B13 wall D17 t=1/4
+PASS B13 wall D17 t=1/2
+PASS B13 wall D19 t=-1/2
+PASS B13 wall D19 t=-1/4
+PASS B13 wall D19 t=1/4
+PASS B13 wall D19 t=1/2
+PASS B13 wall D19 t=-1/2
+PASS B13 wall D19 t=-1/4
+PASS B13 wall D19 t=1/4
+PASS B13 wall D19 t=1/2
+PASS B13 wall D19 t=-1/2
+PASS B13 wall D19 t=-1/4
+PASS B13 wall D19 t=1/4
+PASS B13 wall D19 t=1/2
+PASS B14 D15 rate
+PASS B14 D16 rate
+PASS B14 D17 rate
+PASS B14 D19 rate
+PASS B14 D18up rate
+PASS B14 D18down edge inf
+PASS B15 sup D15
+PASS B15 inf D15
+PASS B15 sup D16
+PASS B15 inf D16
+PASS B15 sup D17
+PASS B15 inf D17
+PASS B15 sup D18
+PASS B15 inf D18
+PASS B15 sup D19
+PASS B15 inf D19
+TOTALS checks=283 fails=0 expected=283
+E56 FALLBACK ALL CLEAN

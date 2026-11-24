@@ -1,0 +1,609 @@
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "-1"], "n_nets": 26, "nets": [7, 9, 25, 92, 97, 101, 155, 227, 284, 291, 384, 457, 465, 602, 631, 709, 719, 720, 796, 816, 860, 868, 918, 963, 974, 979]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "1"], "n_nets": 24, "nets": [44, 205, 261, 263, 340, 360, 362, 394, 406, 420, 422, 463, 488, 492, 507, 512, 561, 572, 661, 673, 762, 780, 818, 869]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "0"], "n_nets": 24, "nets": [4, 30, 131, 185, 211, 239, 249, 278, 378, 379, 463, 511, 525, 565, 573, 600, 752, 755, 805, 837, 884, 897, 899, 907]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "0"], "n_nets": 22, "nets": [75, 109, 124, 177, 262, 287, 295, 301, 310, 344, 371, 406, 480, 500, 537, 676, 683, 693, 736, 868, 955, 965]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-1", "-1"], "n_nets": 18, "nets": [39, 82, 119, 287, 331, 357, 421, 486, 538, 546, 563, 591, 665, 710, 729, 737, 897, 915]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "0", "0"], "n_nets": 18, "nets": [81, 125, 136, 158, 248, 280, 301, 318, 346, 448, 503, 519, 535, 539, 664, 729, 930, 967]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "1"], "n_nets": 18, "nets": [22, 45, 72, 134, 153, 167, 182, 196, 206, 335, 437, 586, 648, 727, 772, 834, 852, 865]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "0", "-1"], "n_nets": 17, "nets": [12, 46, 71, 72, 155, 384, 466, 535, 666, 701, 704, 759, 767, 878, 961, 977, 997]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1", "-1"], "n_nets": 17, "nets": [11, 300, 370, 410, 464, 477, 512, 515, 535, 575, 665, 704, 713, 746, 784, 829, 871]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "0", "1"], "n_nets": 16, "nets": [151, 200, 229, 268, 418, 423, 447, 473, 598, 625, 635, 677, 725, 835, 844, 967]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-1", "1"], "n_nets": 14, "nets": [4, 82, 329, 366, 375, 423, 486, 525, 565, 573, 711, 836, 843, 905]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1", "-1/2"], "n_nets": 14, "nets": [82, 154, 206, 288, 291, 370, 515, 526, 640, 744, 758, 789, 854, 911]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "0", "-1/2"], "n_nets": 12, "nets": [111, 155, 323, 387, 487, 623, 719, 767, 863, 878, 888, 969]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "0"], "n_nets": 10, "nets": [137, 273, 421, 470, 600, 617, 730, 757, 758, 792]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "2"], "n_nets": 10, "nets": [24, 134, 239, 333, 369, 545, 600, 640, 810, 885]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "2", "-1"], "n_nets": 10, "nets": [65, 134, 139, 238, 254, 288, 527, 567, 838, 991]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2", "1"], "n_nets": 10, "nets": [1, 268, 410, 415, 444, 452, 607, 714, 880, 923]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-2", "-2"], "n_nets": 9, "nets": [49, 218, 233, 437, 717, 798, 971, 974, 1000]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "-1/2"], "n_nets": 9, "nets": [74, 119, 137, 199, 249, 463, 752, 797, 871]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/2", "1/2"], "n_nets": 9, "nets": [136, 176, 199, 288, 365, 423, 501, 536, 822]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "-2"], "n_nets": 9, "nets": [27, 79, 327, 398, 829, 866, 882, 931, 985]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "-5/3"], "n_nets": 9, "nets": [16, 143, 254, 325, 530, 661, 769, 901, 955]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2", "2"], "n_nets": 9, "nets": [3, 37, 268, 434, 452, 456, 656, 847, 919]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["0", "1", "-1/2"], "n_nets": 8, "nets": [17, 110, 153, 287, 308, 796, 974, 975]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["0", "1", "1/3"], "n_nets": 8, "nets": [160, 274, 283, 409, 500, 592, 792, 955]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "1/2"], "n_nets": 8, "nets": [90, 126, 344, 391, 457, 572, 685, 735]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-2", "5"], "n_nets": 8, "nets": [74, 175, 322, 499, 505, 646, 737, 806]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "1/2"], "n_nets": 8, "nets": [137, 141, 197, 199, 251, 338, 436, 571]}
+{"classes": ["DEGENERATE", "FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/2", "-1"], "n_nets": 8, "nets": [142, 151, 479, 490, 520, 601, 932, 948]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-3/2"], "n_nets": 8, "nets": [12, 242, 274, 338, 441, 544, 628, 936]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "1/2"], "n_nets": 8, "nets": [23, 111, 280, 535, 625, 631, 836, 969]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "3/5", "4/5"], "n_nets": 8, "nets": [3, 40, 67, 145, 621, 841, 847, 942]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "1/2"], "n_nets": 8, "nets": [24, 68, 127, 335, 471, 664, 666, 917]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["0", "1", "-3/2"], "n_nets": 7, "nets": [97, 123, 227, 308, 463, 597, 963]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "5/4"], "n_nets": 7, "nets": [90, 414, 574, 668, 679, 786, 984]}
+{"classes": ["DEGENERATE", "FLAT-RICH"], "line": ["1", "-2", "-5/2"], "n_nets": 7, "nets": [4, 49, 51, 165, 300, 798, 993]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/3", "1"], "n_nets": 7, "nets": [86, 150, 226, 304, 320, 691, 985]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-1", "2/3"], "n_nets": 7, "nets": [48, 162, 236, 425, 529, 652, 817]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-4/5", "-4/5"], "n_nets": 7, "nets": [85, 130, 466, 733, 740, 829, 972]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/2", "-3/2"], "n_nets": 7, "nets": [167, 326, 490, 520, 557, 681, 819]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/2", "1/2"], "n_nets": 7, "nets": [32, 98, 252, 358, 463, 824, 913]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/5", "-1/5"], "n_nets": 7, "nets": [186, 409, 694, 695, 734, 794, 990]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-5/4"], "n_nets": 7, "nets": [159, 242, 286, 441, 544, 571, 719]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/5", "-4/5"], "n_nets": 7, "nets": [187, 290, 554, 642, 855, 951, 956]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/3", "0"], "n_nets": 7, "nets": [76, 84, 121, 298, 488, 589, 658]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2/5", "0"], "n_nets": 7, "nets": [105, 369, 409, 467, 562, 683, 828]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/2", "-1"], "n_nets": 7, "nets": [14, 69, 235, 279, 452, 558, 773]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "3/5", "1/5"], "n_nets": 7, "nets": [18, 605, 690, 715, 805, 808, 966]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/3", "2/3"], "n_nets": 7, "nets": [95, 136, 400, 578, 689, 691, 990]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "2/3", "5/3"], "n_nets": 7, "nets": [12, 89, 369, 508, 574, 575, 728]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1", "-5/2"], "n_nets": 7, "nets": [27, 222, 306, 373, 413, 764, 824]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "-3/2"], "n_nets": 7, "nets": [79, 239, 331, 477, 764, 891, 910]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1", "3/2"], "n_nets": 7, "nets": [99, 129, 167, 590, 640, 648, 862]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/2", "-1"], "n_nets": 7, "nets": [66, 168, 178, 448, 604, 723, 945]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "3/2", "-1/2"], "n_nets": 7, "nets": [145, 275, 445, 504, 564, 723, 921]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2", "0"], "n_nets": 7, "nets": [238, 258, 296, 298, 564, 813, 991]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3", "-2"], "n_nets": 7, "nets": [261, 323, 482, 508, 718, 752, 790]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4", "5"], "n_nets": 7, "nets": [20, 44, 192, 270, 294, 373, 567]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "-5/2"], "n_nets": 6, "nets": [70, 173, 616, 676, 811, 863]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["0", "1", "-2"], "n_nets": 6, "nets": [7, 109, 173, 301, 643, 728]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-2/3"], "n_nets": 6, "nets": [177, 181, 409, 602, 763, 987]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "-3/5"], "n_nets": 6, "nets": [100, 101, 636, 828, 833, 953]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "-1/5"], "n_nets": 6, "nets": [51, 514, 636, 712, 744, 748]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "2"], "n_nets": 6, "nets": [231, 249, 479, 547, 560, 661]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-5", "1"], "n_nets": 6, "nets": [131, 738, 751, 791, 902, 972]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-4", "5"], "n_nets": 6, "nets": [494, 546, 559, 565, 812, 996]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2", "1"], "n_nets": 6, "nets": [2, 84, 111, 115, 248, 748]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "-1/4"], "n_nets": 6, "nets": [57, 259, 285, 443, 574, 897]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "0"], "n_nets": 6, "nets": [52, 183, 485, 558, 577, 799]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1/5", "0"], "n_nets": 6, "nets": [185, 201, 264, 624, 694, 810]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1/5", "2/5"], "n_nets": 6, "nets": [125, 211, 219, 477, 599, 796]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/5", "1"], "n_nets": 6, "nets": [606, 649, 696, 717, 725, 983]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "0", "-5/3"], "n_nets": 6, "nets": [14, 53, 404, 630, 658, 680]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-2/3"], "n_nets": 6, "nets": [81, 401, 448, 623, 848, 977]}
+{"classes": ["DEGENERATE", "FLAT-RICH", "GENERIC"], "line": ["1", "0", "3/2"], "n_nets": 6, "nets": [72, 400, 528, 569, 601, 900]}
+{"classes": ["DEGENERATE", "FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "0", "2"], "n_nets": 6, "nets": [418, 682, 795, 809, 835, 888]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/5", "-3/5"], "n_nets": 6, "nets": [290, 487, 490, 554, 670, 995]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/5", "2/5"], "n_nets": 6, "nets": [96, 247, 303, 353, 467, 813]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/3", "-1"], "n_nets": 6, "nets": [618, 658, 696, 749, 757, 896]}
+{"classes": ["DEGENERATE", "FLAT-RICH"], "line": ["1", "2/5", "-3/5"], "n_nets": 6, "nets": [225, 295, 409, 482, 682, 861]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2/3", "1/3"], "n_nets": 6, "nets": [136, 403, 499, 689, 726, 868]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2/3", "4/3"], "n_nets": 6, "nets": [95, 319, 369, 508, 541, 952]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "3/4", "-3/4"], "n_nets": 6, "nets": [560, 615, 707, 779, 815, 816]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4/5", "-2/5"], "n_nets": 6, "nets": [60, 113, 234, 363, 452, 876]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "-1/4"], "n_nets": 6, "nets": [46, 86, 163, 335, 835, 965]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "1/4"], "n_nets": 6, "nets": [342, 471, 805, 835, 861, 965]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4/3", "0"], "n_nets": 6, "nets": [117, 243, 332, 528, 656, 964]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "2", "-3"], "n_nets": 6, "nets": [216, 299, 505, 565, 567, 838]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "2", "3"], "n_nets": 6, "nets": [258, 344, 579, 607, 831, 894]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2", "4"], "n_nets": 6, "nets": [104, 196, 377, 596, 657, 968]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "4", "-1"], "n_nets": 6, "nets": [8, 105, 204, 469, 566, 644]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4", "3"], "n_nets": 6, "nets": [118, 172, 611, 628, 634, 706]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "5", "-4"], "n_nets": 6, "nets": [122, 378, 389, 604, 747, 826]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5", "-3"], "n_nets": 6, "nets": [235, 424, 559, 662, 961, 977]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "-3/4"], "n_nets": 5, "nets": [88, 441, 634, 768, 920]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "-2/5"], "n_nets": 5, "nets": [30, 517, 712, 828, 869]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "3/5"], "n_nets": 5, "nets": [26, 445, 476, 780, 859]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "3/2"], "n_nets": 5, "nets": [92, 261, 434, 560, 561]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-5", "0"], "n_nets": 5, "nets": [225, 311, 640, 714, 789]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-4", "-1"], "n_nets": 5, "nets": [41, 227, 278, 547, 739]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3", "-1"], "n_nets": 5, "nets": [37, 277, 393, 495, 938]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-3", "5"], "n_nets": 5, "nets": [87, 480, 731, 741, 802]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-2", "-5"], "n_nets": 5, "nets": [11, 51, 440, 481, 861]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-2", "0"], "n_nets": 5, "nets": [59, 293, 481, 904, 911]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5/3", "0"], "n_nets": 5, "nets": [35, 168, 321, 459, 767]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-5/4", "1"], "n_nets": 5, "nets": [312, 365, 548, 720, 912]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "-4/3"], "n_nets": 5, "nets": [211, 357, 493, 675, 922]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "1/5"], "n_nets": 5, "nets": [122, 164, 175, 600, 884]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-1", "3/4"], "n_nets": 5, "nets": [436, 525, 542, 742, 905]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/3", "-1/3"], "n_nets": 5, "nets": [78, 182, 548, 703, 976]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "-5/4"], "n_nets": 5, "nets": [326, 333, 463, 844, 963]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "-3/4"], "n_nets": 5, "nets": [493, 573, 633, 824, 844]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1/2", "1"], "n_nets": 5, "nets": [423, 475, 521, 570, 746]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-1/2", "3/2"], "n_nets": 5, "nets": [637, 671, 688, 881, 928]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2/5", "0"], "n_nets": 5, "nets": [348, 476, 683, 775, 777]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/3", "-4/3"], "n_nets": 5, "nets": [100, 309, 478, 514, 573]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-1/4", "-5/4"], "n_nets": 5, "nets": [339, 516, 657, 786, 989]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/5", "3/5"], "n_nets": 5, "nets": [181, 212, 236, 734, 860]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-5/2"], "n_nets": 5, "nets": [113, 338, 533, 591, 936]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-4/5"], "n_nets": 5, "nets": [89, 92, 582, 597, 701]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "3/5"], "n_nets": 5, "nets": [127, 166, 553, 836, 899]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/5", "-1/5"], "n_nets": 5, "nets": [391, 474, 555, 813, 933]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/5", "4/5"], "n_nets": 5, "nets": [93, 247, 663, 758, 954]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/4", "-3/4"], "n_nets": 5, "nets": [147, 296, 359, 791, 913]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/4", "-1/2"], "n_nets": 5, "nets": [126, 343, 645, 851, 969]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/4", "1"], "n_nets": 5, "nets": [608, 872, 914, 959, 998]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/3", "-4/3"], "n_nets": 5, "nets": [119, 298, 539, 659, 777]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/3", "-2/3"], "n_nets": 5, "nets": [446, 647, 658, 686, 896]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "2/5", "-2/5"], "n_nets": 5, "nets": [71, 105, 453, 621, 781]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "2/5", "2/5"], "n_nets": 5, "nets": [106, 498, 703, 795, 999]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/2", "-2"], "n_nets": 5, "nets": [14, 144, 355, 825, 979]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "3/5", "-3/5"], "n_nets": 5, "nets": [26, 387, 674, 690, 998]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "3/4", "-5/4"], "n_nets": 5, "nets": [33, 638, 684, 736, 823]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/4", "1/2"], "n_nets": 5, "nets": [69, 238, 318, 615, 707]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "4/5", "-1"], "n_nets": 5, "nets": [78, 530, 543, 769, 834]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4/5", "-4/5"], "n_nets": 5, "nets": [73, 98, 221, 507, 769]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "4/5", "0"], "n_nets": 5, "nets": [83, 206, 377, 468, 876]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "4/3"], "n_nets": 5, "nets": [45, 182, 815, 852, 862]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "5/4", "-1/4"], "n_nets": 5, "nets": [174, 404, 540, 885, 965]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "5/4", "0"], "n_nets": 5, "nets": [210, 273, 490, 885, 950]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "1/3"], "n_nets": 5, "nets": [243, 395, 649, 697, 773]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "4/3", "4/3"], "n_nets": 5, "nets": [91, 229, 253, 526, 826]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/2", "1"], "n_nets": 5, "nets": [434, 497, 635, 673, 761]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/3", "1"], "n_nets": 5, "nets": [45, 158, 428, 544, 903]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2", "-5/2"], "n_nets": 5, "nets": [164, 299, 550, 568, 750]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2", "-1/2"], "n_nets": 5, "nets": [139, 288, 564, 623, 909]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "3", "0"], "n_nets": 5, "nets": [13, 170, 508, 668, 748]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3", "1"], "n_nets": 5, "nets": [5, 106, 220, 567, 842]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3", "4"], "n_nets": 5, "nets": [21, 330, 633, 694, 729]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4", "-5"], "n_nets": 5, "nets": [60, 335, 528, 781, 997]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4", "0"], "n_nets": 5, "nets": [117, 172, 204, 254, 419]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "4", "2"], "n_nets": 5, "nets": [68, 270, 319, 626, 634]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "-4"], "n_nets": 4, "nets": [163, 201, 204, 483]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "-4/5"], "n_nets": 4, "nets": [157, 497, 519, 869]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "-1/4"], "n_nets": 4, "nets": [6, 51, 457, 576]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "2/5"], "n_nets": 4, "nets": [412, 625, 744, 950]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "2/3"], "n_nets": 4, "nets": [199, 362, 720, 794]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "3/4"], "n_nets": 4, "nets": [115, 371, 512, 661]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "4/5"], "n_nets": 4, "nets": [26, 492, 676, 869]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5", "-2"], "n_nets": 4, "nets": [20, 385, 553, 789]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5", "2"], "n_nets": 4, "nets": [131, 553, 743, 763]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-4", "0"], "n_nets": 4, "nets": [41, 52, 464, 472]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3", "-5"], "n_nets": 4, "nets": [40, 411, 455, 495]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-3", "-2"], "n_nets": 4, "nets": [63, 203, 853, 938]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-3", "2"], "n_nets": 4, "nets": [122, 277, 384, 742]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-3", "3"], "n_nets": 4, "nets": [407, 731, 922, 937]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-3", "4"], "n_nets": 4, "nets": [203, 480, 812, 937]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2", "-1"], "n_nets": 4, "nets": [114, 293, 354, 469]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2", "3/2"], "n_nets": 4, "nets": [2, 111, 474, 925]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/2", "-3/2"], "n_nets": 4, "nets": [195, 449, 622, 839]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/2", "-1"], "n_nets": 4, "nets": [58, 243, 312, 838]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-3/2", "1/2"], "n_nets": 4, "nets": [241, 481, 650, 743]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/2", "3/2"], "n_nets": 4, "nets": [200, 251, 511, 612]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-4/3", "-5/3"], "n_nets": 4, "nets": [144, 207, 267, 629]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-4/3", "-1"], "n_nets": 4, "nets": [207, 284, 460, 673]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-4/3", "4/3"], "n_nets": 4, "nets": [408, 727, 830, 985]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-4/3", "5/3"], "n_nets": 4, "nets": [29, 262, 803, 971]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1", "-2"], "n_nets": 4, "nets": [222, 408, 922, 942]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1", "-3/4"], "n_nets": 4, "nets": [191, 529, 555, 909]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "-1/5"], "n_nets": 4, "nets": [315, 914, 918, 977]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "1/4"], "n_nets": 4, "nets": [4, 122, 764, 798]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "5/4"], "n_nets": 4, "nets": [251, 329, 375, 739]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "3/2"], "n_nets": 4, "nets": [236, 291, 450, 872]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "2"], "n_nets": 4, "nets": [9, 291, 571, 891]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "4"], "n_nets": 4, "nets": [359, 606, 750, 819]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "5"], "n_nets": 4, "nets": [316, 359, 419, 750]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/5", "-1"], "n_nets": 4, "nets": [280, 466, 829, 972]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-4/5", "-1/5"], "n_nets": 4, "nets": [290, 556, 646, 759]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/5", "1/5"], "n_nets": 4, "nets": [389, 398, 685, 715]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/5", "3/5"], "n_nets": 4, "nets": [3, 27, 188, 679]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/5", "4/5"], "n_nets": 4, "nets": [177, 210, 554, 761]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-3/4", "3/4"], "n_nets": 4, "nets": [339, 581, 735, 901]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2/3", "5/3"], "n_nets": 4, "nets": [38, 372, 420, 830]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-3/5", "-1"], "n_nets": 4, "nets": [190, 454, 905, 994]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/5", "0"], "n_nets": 4, "nets": [426, 473, 534, 984]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-3/5", "3/5"], "n_nets": 4, "nets": [148, 475, 639, 753]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/2", "-1/4"], "n_nets": 4, "nets": [162, 333, 340, 493]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "1/4"], "n_nets": 4, "nets": [183, 395, 671, 987]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "3/4"], "n_nets": 4, "nets": [252, 423, 851, 986]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "5/4"], "n_nets": 4, "nets": [23, 143, 521, 987]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-2/5", "-2/5"], "n_nets": 4, "nets": [314, 569, 903, 951]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1/4", "-3/4"], "n_nets": 4, "nets": [361, 381, 793, 931]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-4/3"], "n_nets": 4, "nets": [12, 503, 630, 846]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "1/4"], "n_nets": 4, "nets": [111, 318, 401, 982]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "5/3"], "n_nets": 4, "nets": [416, 513, 701, 779]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/5", "3/5"], "n_nets": 4, "nets": [195, 447, 958, 980]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/4", "-5/4"], "n_nets": 4, "nets": [15, 495, 850, 875]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/4", "-1/4"], "n_nets": 4, "nets": [351, 744, 851, 914]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/4", "3/4"], "n_nets": 4, "nets": [49, 99, 230, 988]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/3", "-5/3"], "n_nets": 4, "nets": [25, 360, 842, 956]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "2/5", "1/5"], "n_nets": 4, "nets": [498, 594, 700, 795]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "2/5", "1"], "n_nets": 4, "nets": [5, 80, 147, 503]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/2", "-3/4"], "n_nets": 4, "nets": [118, 527, 534, 893]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/2", "1"], "n_nets": 4, "nets": [238, 399, 687, 766]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/5", "-1/5"], "n_nets": 4, "nets": [309, 458, 674, 774]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/5", "0"], "n_nets": 4, "nets": [458, 605, 774, 996]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/3", "-1/3"], "n_nets": 4, "nets": [156, 294, 403, 499]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2/3", "1"], "n_nets": 4, "nets": [107, 150, 691, 990]}
+{"classes": ["DEGENERATE", "FLAT-RICH", "LOW-WALL"], "line": ["1", "3/4", "-1/2"], "n_nets": 4, "nets": [140, 560, 638, 815]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4/5", "-3/5"], "n_nets": 4, "nets": [452, 468, 507, 881]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4/5", "4/5"], "n_nets": 4, "nets": [226, 330, 524, 939]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/5", "1"], "n_nets": 4, "nets": [81, 129, 189, 226]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1", "-5/3"], "n_nets": 4, "nets": [273, 561, 605, 955]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "2/5"], "n_nets": 4, "nets": [18, 34, 238, 437]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "9/4"], "n_nets": 4, "nets": [93, 99, 810, 885]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "3"], "n_nets": 4, "nets": [192, 369, 440, 878]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1", "5"], "n_nets": 4, "nets": [2, 283, 713, 988]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/4", "-1"], "n_nets": 4, "nets": [535, 549, 906, 938]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5/4", "5/4"], "n_nets": 4, "nets": [273, 674, 681, 883]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4/3", "-2/3"], "n_nets": 4, "nets": [367, 528, 630, 754]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "2/3"], "n_nets": 4, "nets": [424, 501, 620, 787]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/2", "1/2"], "n_nets": 4, "nets": [176, 215, 275, 923]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/2", "2"], "n_nets": 4, "nets": [406, 710, 893, 973]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "5/3", "-1"], "n_nets": 4, "nets": [91, 218, 316, 672]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "5/3", "-2/3"], "n_nets": 4, "nets": [91, 142, 237, 584]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "2", "-5"], "n_nets": 4, "nets": [308, 641, 778, 946]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "2", "3/2"], "n_nets": 4, "nets": [276, 393, 556, 991]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "5/2", "-1"], "n_nets": 4, "nets": [21, 58, 733, 831]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "5/2", "3/2"], "n_nets": 4, "nets": [267, 450, 590, 946]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3", "3"], "n_nets": 4, "nets": [21, 95, 219, 729]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "4", "-3"], "n_nets": 4, "nets": [83, 528, 593, 818]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4", "-2"], "n_nets": 4, "nets": [304, 335, 628, 642]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4", "1"], "n_nets": 4, "nets": [254, 270, 626, 908]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5", "-5"], "n_nets": 4, "nets": [55, 122, 941, 977]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5", "-1"], "n_nets": 4, "nets": [170, 350, 412, 496]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "-3"], "n_nets": 3, "nets": [70, 163, 869]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-5/4"], "n_nets": 3, "nets": [291, 332, 405]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "-7/10"], "n_nets": 3, "nets": [517, 636, 754]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["0", "1", "-1/3"], "n_nets": 3, "nets": [9, 228, 987]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["0", "1", "1/4"], "n_nets": 3, "nets": [241, 274, 937]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "4/3"], "n_nets": 3, "nets": [420, 449, 685]}
+{"classes": ["DEGENERATE", "FLAT-RICH", "LOW-WALL"], "line": ["0", "1", "4"], "n_nets": 3, "nets": [165, 479, 585]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5", "-1"], "n_nets": 3, "nets": [222, 225, 553]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5", "4"], "n_nets": 3, "nets": [480, 517, 689]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-5", "5"], "n_nets": 3, "nets": [231, 751, 954]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-4", "1"], "n_nets": 3, "nets": [317, 426, 883]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "-4", "4"], "n_nets": 3, "nets": [245, 494, 920]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-5/2", "-3/2"], "n_nets": 3, "nets": [17, 110, 494]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/2", "1"], "n_nets": 3, "nets": [17, 252, 264]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5/2", "2"], "n_nets": 3, "nets": [269, 325, 719]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5/2", "5/2"], "n_nets": 3, "nets": [509, 771, 896]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2", "-3/2"], "n_nets": 3, "nets": [99, 120, 536]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2", "2"], "n_nets": 3, "nets": [299, 592, 947]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2", "5/2"], "n_nets": 3, "nets": [269, 862, 904]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/3", "-4/3"], "n_nets": 3, "nets": [478, 593, 999]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5/3", "-1"], "n_nets": 3, "nets": [337, 442, 991]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/3", "-1/3"], "n_nets": 3, "nets": [66, 168, 999]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/3", "2/3"], "n_nets": 3, "nets": [927, 936, 991]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/2", "-5/2"], "n_nets": 3, "nets": [207, 376, 865]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/2", "1"], "n_nets": 3, "nets": [577, 821, 910]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/2", "2"], "n_nets": 3, "nets": [562, 910, 964]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/2", "5/2"], "n_nets": 3, "nets": [48, 327, 581]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/3", "-11/6"], "n_nets": 3, "nets": [212, 284, 673]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5/4", "-1"], "n_nets": 3, "nets": [96, 152, 174]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5/4", "0"], "n_nets": 3, "nets": [228, 711, 817]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/4", "1/4"], "n_nets": 3, "nets": [22, 171, 347]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-5/4", "3/4"], "n_nets": 3, "nets": [94, 511, 912]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/4", "5/4"], "n_nets": 3, "nets": [27, 361, 677]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "-4"], "n_nets": 3, "nets": [428, 867, 878]}
+{"classes": ["DEGENERATE", "FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "-7/2"], "n_nets": 3, "nets": [452, 601, 745]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1", "-3/5"], "n_nets": 3, "nets": [349, 358, 529]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "-1/3"], "n_nets": 3, "nets": [28, 397, 640]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1", "1/3"], "n_nets": 3, "nets": [529, 571, 817]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "3/5"], "n_nets": 3, "nets": [367, 584, 598]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "4/3"], "n_nets": 3, "nets": [104, 565, 882]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "-1", "5/3"], "n_nets": 3, "nets": [483, 652, 900]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "3"], "n_nets": 3, "nets": [343, 836, 872]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/5", "-3/5"], "n_nets": 3, "nets": [1, 295, 422]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/5", "2/5"], "n_nets": 3, "nets": [3, 458, 927]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/4", "-3/4"], "n_nets": 3, "nets": [253, 768, 897]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/4", "1/4"], "n_nets": 3, "nets": [198, 247, 843]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/3", "-2/3"], "n_nets": 3, "nets": [78, 263, 897]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2/3", "1/3"], "n_nets": 3, "nets": [76, 217, 582]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/3", "1/2"], "n_nets": 3, "nets": [111, 182, 600]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/3", "4/3"], "n_nets": 3, "nets": [59, 150, 525]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/5", "-2/5"], "n_nets": 3, "nets": [551, 669, 790]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/5", "2/5"], "n_nets": 3, "nets": [148, 328, 760]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-3/5", "1"], "n_nets": 3, "nets": [233, 823, 895]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "-5/2"], "n_nets": 3, "nets": [167, 277, 933]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "-1/2", "-2"], "n_nets": 3, "nets": [326, 599, 753]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "-1/2"], "n_nets": 3, "nets": [190, 479, 844]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/5", "-7/5"], "n_nets": 3, "nets": [14, 26, 270]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/5", "-4/5"], "n_nets": 3, "nets": [436, 647, 880]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2/5", "-3/5"], "n_nets": 3, "nets": [399, 875, 951]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/5", "3/5"], "n_nets": 3, "nets": [173, 346, 418]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/3", "-5/3"], "n_nets": 3, "nets": [242, 350, 514]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1/3", "-1/3"], "n_nets": 3, "nets": [286, 654, 973]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/4", "-3/2"], "n_nets": 3, "nets": [516, 657, 910]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/4", "-1"], "n_nets": 3, "nets": [234, 405, 612]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/4", "-1/2"], "n_nets": 3, "nets": [214, 612, 708]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/4", "-1/4"], "n_nets": 3, "nets": [453, 492, 980]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/4", "0"], "n_nets": 3, "nets": [492, 496, 698]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/4", "1/4"], "n_nets": 3, "nets": [362, 702, 870]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/4", "1/2"], "n_nets": 3, "nets": [806, 813, 870]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/5", "-1"], "n_nets": 3, "nets": [578, 614, 780]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/5", "-2/5"], "n_nets": 3, "nets": [385, 752, 809]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1/5", "4/5"], "n_nets": 3, "nets": [599, 624, 649]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-2"], "n_nets": 3, "nets": [472, 866, 915]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "-3/4"], "n_nets": 3, "nets": [7, 155, 707]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "0", "3/4"], "n_nets": 3, "nets": [356, 607, 902]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "4/5"], "n_nets": 3, "nets": [125, 178, 766]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "5/6"], "n_nets": 3, "nets": [23, 473, 902]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "6/5"], "n_nets": 3, "nets": [166, 553, 725]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "4/3"], "n_nets": 3, "nets": [158, 335, 569]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "0", "4"], "n_nets": 3, "nets": [400, 929, 941]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/5", "0"], "n_nets": 3, "nets": [301, 521, 555]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/4", "-1"], "n_nets": 3, "nets": [147, 347, 403]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/4", "1/2"], "n_nets": 3, "nets": [230, 914, 959]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/3", "1/6"], "n_nets": 3, "nets": [76, 557, 919]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/3", "1/3"], "n_nets": 3, "nets": [488, 690, 760]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/5", "-4/5"], "n_nets": 3, "nets": [55, 71, 861]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "1/2", "-5/2"], "n_nets": 3, "nets": [201, 281, 459]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/2", "-3/2"], "n_nets": 3, "nets": [534, 907, 979]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/2", "-1/2"], "n_nets": 3, "nets": [69, 114, 288]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "1/2", "0"], "n_nets": 3, "nets": [69, 279, 766]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/2", "3/2"], "n_nets": 3, "nets": [159, 329, 639]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "3/5", "-1"], "n_nets": 3, "nets": [10, 381, 648]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/5", "-4/5"], "n_nets": 3, "nets": [26, 85, 648]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/5", "1"], "n_nets": 3, "nets": [40, 166, 400]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/3", "-2/3"], "n_nets": 3, "nets": [90, 299, 953]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/3", "0"], "n_nets": 3, "nets": [220, 578, 666]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/4", "-1/4"], "n_nets": 3, "nets": [94, 160, 417]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/4", "0"], "n_nets": 3, "nets": [94, 700, 724]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/4", "1"], "n_nets": 3, "nets": [557, 700, 723]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/5", "-7/15"], "n_nets": 3, "nets": [113, 221, 620]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4/5", "-1/5"], "n_nets": 3, "nets": [452, 552, 857]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4/5", "2/5"], "n_nets": 3, "nets": [608, 778, 889]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4/5", "3/5"], "n_nets": 3, "nets": [552, 876, 986]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "-3"], "n_nets": 3, "nets": [239, 602, 989]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "-4/3"], "n_nets": 3, "nets": [11, 300, 976]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "-1/5"], "n_nets": 3, "nets": [421, 744, 757]}
+{"classes": ["DEGENERATE", "FLAT-RICH"], "line": ["1", "1", "5/4"], "n_nets": 3, "nets": [140, 326, 643]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "5/3"], "n_nets": 3, "nets": [40, 293, 692]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5/4", "-1/2"], "n_nets": 3, "nets": [139, 506, 841]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5/4", "1/2"], "n_nets": 3, "nets": [210, 615, 820]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "-4/3"], "n_nets": 3, "nets": [63, 254, 443]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4/3", "-1"], "n_nets": 3, "nets": [424, 533, 630]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "5/3"], "n_nets": 3, "nets": [649, 826, 839]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "3/2", "-3/2"], "n_nets": 3, "nets": [80, 145, 169]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/2", "3/2"], "n_nets": 3, "nets": [29, 176, 434]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/3", "-5/3"], "n_nets": 3, "nets": [146, 672, 848]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/3", "4/3"], "n_nets": 3, "nets": [112, 186, 189]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2", "-2"], "n_nets": 3, "nets": [65, 164, 550]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2", "-3/2"], "n_nets": 3, "nets": [410, 516, 838]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2", "5"], "n_nets": 3, "nets": [104, 273, 982]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/2", "-5/2"], "n_nets": 3, "nets": [64, 485, 738]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/2", "-2"], "n_nets": 3, "nets": [522, 677, 961]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/2", "0"], "n_nets": 3, "nets": [314, 349, 733]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/2", "1/2"], "n_nets": 3, "nets": [213, 349, 908]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5/2", "1"], "n_nets": 3, "nets": [256, 414, 684]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/2", "2"], "n_nets": 3, "nets": [572, 774, 908]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "3", "-1"], "n_nets": 3, "nets": [454, 748, 894]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3", "-1/3"], "n_nets": 3, "nets": [261, 453, 842]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3", "2"], "n_nets": 3, "nets": [482, 694, 697]}
+{"classes": ["FLAT-RICH", "GENERIC", "LOW-WALL"], "line": ["1", "3", "5"], "n_nets": 3, "nets": [216, 429, 694]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4", "4"], "n_nets": 3, "nets": [44, 846, 934]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5", "-2"], "n_nets": 3, "nets": [84, 429, 949]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5", "0"], "n_nets": 3, "nets": [336, 412, 867]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "5", "1"], "n_nets": 3, "nets": [208, 741, 859]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5", "4"], "n_nets": 3, "nets": [215, 645, 650]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-7/2"], "n_nets": 2, "nets": [155, 284]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["0", "1", "-11/4"], "n_nets": 2, "nets": [70, 539]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-5/3"], "n_nets": 2, "nets": [545, 913]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-4/3"], "n_nets": 2, "nets": [193, 348]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-13/10"], "n_nets": 2, "nets": [719, 918]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-9/10"], "n_nets": 2, "nets": [101, 796]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-8/9"], "n_nets": 2, "nets": [25, 763]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-7/8"], "n_nets": 2, "nets": [441, 597]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "-13/16"], "n_nets": 2, "nets": [17, 974]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "1/5"], "n_nets": 2, "nets": [112, 262]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "3/7"], "n_nets": 2, "nets": [95, 234]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "11/8"], "n_nets": 2, "nets": [668, 786]}
+{"classes": ["FLAT-RICH"], "line": ["0", "1", "7/5"], "n_nets": 2, "nets": [26, 488]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["0", "1", "5/3"], "n_nets": 2, "nets": [449, 566]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["0", "1", "5/2"], "n_nets": 2, "nets": [626, 965]}
+{"classes": ["GENERIC"], "line": ["0", "1", "3"], "n_nets": 2, "nets": [547, 957]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-8", "3"], "n_nets": 2, "nets": [66, 227]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-6", "-3"], "n_nets": 2, "nets": [13, 914]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-5", "-5"], "n_nets": 2, "nets": [311, 640]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-5", "-3"], "n_nets": 2, "nets": [289, 580]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5", "3"], "n_nets": 2, "nets": [239, 245]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5", "16/3"], "n_nets": 2, "nets": [8, 895]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4", "-4"], "n_nets": 2, "nets": [464, 724]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-4", "-3"], "n_nets": 2, "nets": [179, 787]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4", "-5/2"], "n_nets": 2, "nets": [724, 787]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "-4", "-2"], "n_nets": 2, "nets": [289, 975]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-4", "2"], "n_nets": 2, "nets": [306, 547]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4", "11/3"], "n_nets": 2, "nets": [306, 559]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3", "-7"], "n_nets": 2, "nets": [40, 198]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3", "-4"], "n_nets": 2, "nets": [449, 455]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3", "-3"], "n_nets": 2, "nets": [393, 952]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-3", "1"], "n_nets": 2, "nets": [742, 832]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3", "5/2"], "n_nets": 2, "nets": [480, 802]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-3", "22/5"], "n_nets": 2, "nets": [87, 812]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5/2", "-2"], "n_nets": 2, "nets": [109, 456]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "-5/2", "-1"], "n_nets": 2, "nets": [56, 494]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-5/2", "0"], "n_nets": 2, "nets": [56, 252]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/2", "1/2"], "n_nets": 2, "nets": [79, 500]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2", "-3"], "n_nets": 2, "nets": [114, 440]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2", "-11/4"], "n_nets": 2, "nets": [218, 974]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2", "-1/3"], "n_nets": 2, "nets": [354, 911]}
+{"classes": ["LOW-WALL"], "line": ["1", "-2", "21/8"], "n_nets": 2, "nets": [269, 732]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2", "3"], "n_nets": 2, "nets": [299, 806]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2", "9/2"], "n_nets": 2, "nets": [863, 947]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2", "11/2"], "n_nets": 2, "nets": [322, 505]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/3", "-7/3"], "n_nets": 2, "nets": [593, 633]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/3", "-2"], "n_nets": 2, "nets": [478, 670]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/3", "-1/6"], "n_nets": 2, "nets": [66, 137]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/3", "1/3"], "n_nets": 2, "nets": [24, 66]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/2", "-2"], "n_nets": 2, "nets": [449, 838]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/2", "-5/4"], "n_nets": 2, "nets": [473, 492]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/2", "-1/2"], "n_nets": 2, "nets": [602, 910]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/2", "-1/4"], "n_nets": 2, "nets": [312, 922]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/2", "0"], "n_nets": 2, "nets": [224, 743]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-4/3", "-2/3"], "n_nets": 2, "nets": [370, 504]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/3", "0"], "n_nets": 2, "nets": [370, 944]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-4/3", "1/3"], "n_nets": 2, "nets": [803, 939]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-4/3", "13/12"], "n_nets": 2, "nets": [226, 408]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "-5/4", "-3/4"], "n_nets": 2, "nets": [87, 152]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "-5/4", "-1/2"], "n_nets": 2, "nets": [87, 695]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-5/4", "-1/4"], "n_nets": 2, "nets": [624, 740]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "-5"], "n_nets": 2, "nets": [364, 498]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "-5/2"], "n_nets": 2, "nets": [222, 364]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "-8/5"], "n_nets": 2, "nets": [32, 915]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "-3/2"], "n_nets": 2, "nets": [922, 942]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "-5/4"], "n_nets": 2, "nets": [180, 378]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "-7/6"], "n_nets": 2, "nets": [546, 555]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "-4/5"], "n_nets": 2, "nets": [119, 914]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "-2/3"], "n_nets": 2, "nets": [358, 511]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "-11/20"], "n_nets": 2, "nets": [349, 871]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "2/5"], "n_nets": 2, "nets": [48, 321]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1", "7/15"], "n_nets": 2, "nets": [321, 425]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "4/5"], "n_nets": 2, "nets": [121, 321]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1", "17/20"], "n_nets": 2, "nets": [843, 905]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1", "13/15"], "n_nets": 2, "nets": [121, 635]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1", "17/12"], "n_nets": 2, "nets": [39, 711]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-9/11", "0"], "n_nets": 2, "nets": [600, 718]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/5", "0"], "n_nets": 2, "nets": [398, 685]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-4/5", "6/5"], "n_nets": 2, "nets": [177, 221]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/4", "-5/4"], "n_nets": 2, "nets": [74, 924]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/4", "-1"], "n_nets": 2, "nets": [580, 587]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/4", "-1/2"], "n_nets": 2, "nets": [693, 935]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/4", "-1/4"], "n_nets": 2, "nets": [247, 654]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/4", "1"], "n_nets": 2, "nets": [581, 966]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "-2/3", "-5/3"], "n_nets": 2, "nets": [569, 632]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/3", "-4/3"], "n_nets": 2, "nets": [320, 371]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-2/3", "-1"], "n_nets": 2, "nets": [652, 703]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/3", "-5/9"], "n_nets": 2, "nets": [78, 703]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2/3", "2/3"], "n_nets": 2, "nets": [446, 607]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-3/5", "-9/5"], "n_nets": 2, "nets": [242, 994]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/5", "-3/5"], "n_nets": 2, "nets": [611, 771]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/5", "-1/5"], "n_nets": 2, "nets": [13, 790]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/5", "1/10"], "n_nets": 2, "nets": [473, 639]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-3/5", "4/5"], "n_nets": 2, "nets": [148, 237]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/2", "5/6"], "n_nets": 2, "nets": [143, 423]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1/2", "19/10"], "n_nets": 2, "nets": [485, 928]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/2", "5/2"], "n_nets": 2, "nets": [484, 884]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/5", "-1"], "n_nets": 2, "nets": [305, 549]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/5", "-1/5"], "n_nets": 2, "nets": [875, 951]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/5", "1/5"], "n_nets": 2, "nets": [348, 777]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-2/5", "4/5"], "n_nets": 2, "nets": [187, 770]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/5", "1"], "n_nets": 2, "nets": [197, 559]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/3", "-2"], "n_nets": 2, "nets": [242, 842]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/3", "-2/3"], "n_nets": 2, "nets": [100, 887]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/3", "-1/2"], "n_nets": 2, "nets": [286, 654]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/3", "0"], "n_nets": 2, "nets": [146, 518]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/3", "1/3"], "n_nets": 2, "nets": [93, 444]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "-1/3", "2/3"], "n_nets": 2, "nets": [146, 973]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/3", "1"], "n_nets": 2, "nets": [411, 754]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-2/7", "-3/7"], "n_nets": 2, "nets": [243, 911]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/4", "-1/12"], "n_nets": 2, "nets": [496, 698]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/4", "3/4"], "n_nets": 2, "nets": [388, 806]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/4", "5/4"], "n_nets": 2, "nets": [407, 702]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/5", "-9/5"], "n_nets": 2, "nets": [300, 578]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/5", "-4/5"], "n_nets": 2, "nets": [18, 780]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "-1/5", "-3/5"], "n_nets": 2, "nets": [825, 949]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/5", "8/25"], "n_nets": 2, "nets": [219, 796]}
+{"classes": ["FLAT-RICH"], "line": ["1", "-1/5", "1/2"], "n_nets": 2, "nets": [185, 477]}
+{"classes": ["LOW-WALL"], "line": ["1", "0", "-4"], "n_nets": 2, "nets": [260, 925]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "0", "-3"], "n_nets": 2, "nets": [958, 961]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-13/8"], "n_nets": 2, "nets": [472, 936]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "-7/8"], "n_nets": 2, "nets": [666, 704]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "-3/5"], "n_nets": 2, "nets": [92, 128]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "-1/3"], "n_nets": 2, "nets": [503, 873]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "0", "-1/4"], "n_nets": 2, "nets": [576, 596]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "3/8"], "n_nets": 2, "nets": [310, 318]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "2/5"], "n_nets": 2, "nets": [301, 924]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "0", "2/3"], "n_nets": 2, "nets": [659, 899]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "7/10"], "n_nets": 2, "nets": [467, 598]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "5/4"], "n_nets": 2, "nets": [268, 982]}
+{"classes": ["FLAT-RICH"], "line": ["1", "0", "19/15"], "n_nets": 2, "nets": [635, 844]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "0", "5/2"], "n_nets": 2, "nets": [522, 605]}
+{"classes": ["DEGENERATE", "LOW-WALL"], "line": ["1", "0", "3"], "n_nets": 2, "nets": [682, 702]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/8", "23/16"], "n_nets": 2, "nets": [151, 205]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/5", "-1"], "n_nets": 2, "nets": [642, 956]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/5", "-8/15"], "n_nets": 2, "nets": [470, 657]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/5", "-2/5"], "n_nets": 2, "nets": [470, 921]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/5", "13/25"], "n_nets": 2, "nets": [214, 958]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/5", "7/10"], "n_nets": 2, "nets": [570, 954]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/5", "1"], "n_nets": 2, "nets": [93, 758]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/5", "7/5"], "n_nets": 2, "nets": [34, 929]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/4", "-17/16"], "n_nets": 2, "nets": [347, 850]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/4", "1/4"], "n_nets": 2, "nets": [99, 645]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/3", "-3"], "n_nets": 2, "nets": [277, 777]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/3", "-19/12"], "n_nets": 2, "nets": [25, 360]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/3", "-1/3"], "n_nets": 2, "nets": [270, 638]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/3", "1/12"], "n_nets": 2, "nets": [12, 760]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/3", "11/9"], "n_nets": 2, "nets": [148, 686]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/3", "5/3"], "n_nets": 2, "nets": [112, 148]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/5", "-1"], "n_nets": 2, "nets": [870, 944]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/5", "-9/10"], "n_nets": 2, "nets": [155, 814]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/5", "1/10"], "n_nets": 2, "nets": [467, 828]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/5", "3/5"], "n_nets": 2, "nets": [80, 700]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/5", "4/5"], "n_nets": 2, "nets": [57, 703]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/2", "-17/10"], "n_nets": 2, "nets": [977, 979]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/2", "-1/4"], "n_nets": 2, "nets": [288, 536]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/2", "1/4"], "n_nets": 2, "nets": [176, 276]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1/2", "7/16"], "n_nets": 2, "nets": [501, 887]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1/2", "5/4"], "n_nets": 2, "nets": [65, 255]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1/2", "2"], "n_nets": 2, "nets": [159, 852]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "2/3", "-5/3"], "n_nets": 2, "nets": [356, 957]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/3", "-4/3"], "n_nets": 2, "nets": [299, 371]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2/3", "1/2"], "n_nets": 2, "nets": [835, 868]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "2/3", "5/6"], "n_nets": 2, "nets": [107, 691]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/7", "-9/7"], "n_nets": 2, "nets": [63, 495]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/4", "-1"], "n_nets": 2, "nets": [484, 614]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/4", "1/20"], "n_nets": 2, "nets": [375, 724]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/4", "1/4"], "n_nets": 2, "nets": [375, 484]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "3/4", "3/4"], "n_nets": 2, "nets": [238, 726]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/4", "5/4"], "n_nets": 2, "nets": [101, 700]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "-5"], "n_nets": 2, "nets": [524, 821]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "-4"], "n_nets": 2, "nets": [455, 910]}
+{"classes": ["GENERIC"], "line": ["1", "1", "-5/4"], "n_nets": 2, "nets": [154, 784]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "-7/6"], "n_nets": 2, "nets": [300, 561]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "-11/10"], "n_nets": 2, "nets": [665, 926]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "-4/5"], "n_nets": 2, "nets": [535, 832]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "-3/4"], "n_nets": 2, "nets": [82, 911]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "-3/5"], "n_nets": 2, "nets": [379, 629]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "-2/5"], "n_nets": 2, "nets": [217, 552]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "1/3"], "n_nets": 2, "nets": [332, 415]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "3/5"], "n_nets": 2, "nets": [18, 551]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "1", "2/3"], "n_nets": 2, "nets": [260, 332]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "7/10"], "n_nets": 2, "nets": [18, 834]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "3/4"], "n_nets": 2, "nets": [171, 672]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "4/5"], "n_nets": 2, "nets": [550, 692]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "10/9"], "n_nets": 2, "nets": [196, 293]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "13/10"], "n_nets": 2, "nets": [72, 692]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "7/5"], "n_nets": 2, "nets": [129, 865]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "13/8"], "n_nets": 2, "nets": [268, 545]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "1", "5/2"], "n_nets": 2, "nets": [440, 885]}
+{"classes": ["FLAT-RICH"], "line": ["1", "1", "4"], "n_nets": 2, "nets": [333, 369]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5/4", "-3/4"], "n_nets": 2, "nets": [765, 797]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "-26/15"], "n_nets": 2, "nets": [661, 769]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "-1/3"], "n_nets": 2, "nets": [183, 799]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "-1/9"], "n_nets": 2, "nets": [117, 697]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4/3", "7/3"], "n_nets": 2, "nets": [124, 700]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "3/2", "-5/2"], "n_nets": 2, "nets": [442, 837]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "3/2", "-2"], "n_nets": 2, "nets": [275, 788]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/2", "0"], "n_nets": 2, "nets": [604, 889]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3/2", "3/8"], "n_nets": 2, "nets": [310, 643]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3/2", "7/4"], "n_nets": 2, "nets": [761, 973]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/3", "-1/3"], "n_nets": 2, "nets": [564, 712]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/3", "7/6"], "n_nets": 2, "nets": [45, 625]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/3", "5/3"], "n_nets": 2, "nets": [112, 625]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "2", "-4"], "n_nets": 2, "nets": [308, 946]}
+{"classes": ["GENERIC"], "line": ["1", "2", "-10/3"], "n_nets": 2, "nets": [91, 946]}
+{"classes": ["LOW-WALL"], "line": ["1", "2", "1/2"], "n_nets": 2, "nets": [537, 585]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2", "2/3"], "n_nets": 2, "nets": [434, 923]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2", "11/8"], "n_nets": 2, "nets": [342, 444]}
+{"classes": ["FLAT-RICH"], "line": ["1", "2", "5/2"], "n_nets": 2, "nets": [456, 880]}
+{"classes": ["FLAT-RICH"], "line": ["1", "11/5", "0"], "n_nets": 2, "nets": [495, 760]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/2", "-3/2"], "n_nets": 2, "nets": [522, 738]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "5/2", "-7/6"], "n_nets": 2, "nets": [407, 831]}
+{"classes": ["FLAT-RICH"], "line": ["1", "5/2", "-1/2"], "n_nets": 2, "nets": [407, 774]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5/2", "5/3"], "n_nets": 2, "nets": [256, 572]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "5/2", "5/2"], "n_nets": 2, "nets": [355, 572]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3", "-11/2"], "n_nets": 2, "nets": [141, 308]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3", "-4"], "n_nets": 2, "nets": [363, 594]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3", "-3"], "n_nets": 2, "nets": [119, 594]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3", "-3/2"], "n_nets": 2, "nets": [323, 842]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3", "5/2"], "n_nets": 2, "nets": [342, 536]}
+{"classes": ["FLAT-RICH"], "line": ["1", "3", "13/5"], "n_nets": 2, "nets": [95, 219]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "3", "6"], "n_nets": 2, "nets": [216, 697]}
+{"classes": ["FLAT-RICH", "LOW-WALL"], "line": ["1", "4", "-4"], "n_nets": 2, "nets": [133, 781]}
+{"classes": ["FLAT-RICH"], "line": ["1", "4", "-15/4"], "n_nets": 2, "nets": [305, 709]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4", "-5/2"], "n_nets": 2, "nets": [419, 818]}
+{"classes": ["FLAT-RICH", "GENERIC"], "line": ["1", "4", "7/3"], "n_nets": 2, "nets": [634, 706]}
+{"classes": ["GENERIC", "LOW-WALL"], "line": ["1", "5", "2"], "n_nets": 2, "nets": [747, 840]}
+{"classes": ["FLAT-RICH"], "line": ["1", "7", "12"], "n_nets": 2, "nets": [2, 810]}

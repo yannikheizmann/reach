@@ -1,0 +1,51 @@
+ITEM 1: universe re-derived from prereg lists: MATCHES executor's 144 exactly
+ITEM 1: predicted-class census from the LIST:
+   calm                     52
+   edge+                    16
+   edge++kink               4
+   edge++reader             4
+   edge-                    16
+   edge-+kink               4
+   edge-+reader             4
+   kink+tilted              4
+   kink-dead                8
+   kink-live                8
+   reader-nonsliver         8
+   reader-sliver            4
+   tilted                   12
+   jump pts: 92  calm: 52
+
+ITEM 2/5: MY re-execution of the 144 fresh-w points (115s):
+   exact 144/144   K1=0 K2=0 K3=0 K4=0
+ITEM 5: vocabulary ever emitted (all dirs, all points):
+    big_globP_R2/Q_R2/ref_R2/f_R2 IN-VOCAB
+    parent(0, 0).cells IN-VOCAB
+    parent(0, 1).cells IN-VOCAB
+    parent(0, 1).survP IN-VOCAB
+    parent(0, 1).survQ IN-VOCAB
+    parent(1, 0).cells IN-VOCAB
+    parent(1, 1).cells IN-VOCAB
+    parent(1, 1).survP IN-VOCAB
+    parent(1, 1).survQ IN-VOCAB
+    small_globP_B/Q_B/ref_B/f_B IN-VOCAB
+   frozen results-e031.json observed unions vs mine: IDENTICAL (144/144)
+   my prereg-transcribed predicted() vs executor's frozen 'predicted' fields: IDENTICAL (144/144)
+
+ITEM 4: sliver conditional |delta| <= 2W at nu=0:
+   edge+-and-reader nu=0 points: 8 (boundary, |delta|=2W exactly)
+   parent(1,1).cells PRESENT at 8/8 boundary points -> non-strict is LOAD-BEARING
+   strict-reading counterexample count: 0
+   kink u1-live conditional delta > -2W at nu=1:
+     boundary 3,-6: small_glob in full union: True  in n+-/n- dirs: True
+     boundary 1/2,-1: small_glob in full union: True  in n+-/n- dirs: True
+     boundary -1/2,-1: small_glob in full union: True  in n+-/n- dirs: True
+     boundary -3,-6: small_glob in full union: True  in n+-/n- dirs: True
+
+ITEM 3: fb2-calibration.json consistency (ANALYSIS addendum):
+   entries: 144
+   all in-grid w (in e13.WS): True
+   in-grid law deviations (my predicted vs frozen unions): 0/144
+   reader-sign sliver separator: with-correct 31, without-correct 20 (ANALYSIS claims 25/20, 0 wrong)
+   reader pure small_glob-always: 45 (ANALYSIS claims 45/45)
+   kink u1-live: live-with 38, dead-without 10 (ANALYSIS claims 33/8)
+   calibration vocabulary vs 10-name VOCAB: IDENTICAL

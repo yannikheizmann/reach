@@ -1,0 +1,21 @@
+{
+ "F2_LIMIT_CPU_MIN": "13",
+ "F2_fired": true,
+ "build": {
+  "cpu_seconds": 90.233926,
+  "label": "pilot",
+  "max_cpu_per_net": 3.5865950000000026,
+  "mean_cpu_per_net": 0.45110042000000006,
+  "n_build_fail": 0,
+  "n_flagged_ok": 11,
+  "n_new_built": 200,
+  "n_requested": 200
+ },
+ "cost_spent_before_pilot_min": "2142157/30000000",
+ "cpu_seconds": 90.316231,
+ "decided_cohort_n": 1000,
+ "pilot_mean_cpu_per_net_s": "22555021000000003/50000000000000000",
+ "pilot_n": 200,
+ "projected_total_1000_cpu_min": "27280933000000003/3000000000000000",
+ "projected_total_2000_cpu_min": "24917977000000003/1500000000000000"
+}

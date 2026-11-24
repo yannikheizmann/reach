@@ -1,0 +1,18 @@
+### (ii) independent cell-wise verification
+fam_w1_d-7_nu-2: walls=1 | my full-dim cells=2 (degenerate skipped=0) | table=2 | support=1 | M(cert box)=16 | PASS
+   support kinds: {'s': 1}
+fam_w1_d2_nu1/2: walls=1 | my full-dim cells=2 (degenerate skipped=0) | table=2 | support=1 | M(cert box)=8 | PASS
+   support kinds: {'s': 1}
+fam_w2_d7_nu2: walls=1 | my full-dim cells=2 (degenerate skipped=0) | table=2 | support=1 | M(cert box)=25/2 | PASS
+   support kinds: {'s': 1}
+D1: walls=2 | my full-dim cells=4 (degenerate skipped=0) | table=4 | support=2 | M(cert box)=5 | PASS
+   support kinds: {'s': 2}
+D4: walls=2 | my full-dim cells=4 (degenerate skipped=0) | table=4 | support=2 | M(cert box)=9 | PASS
+   support kinds: {'s': 2}
+D5: walls=0 | my full-dim cells=1 (degenerate skipped=0) | table=1 | support=1 | M(cert box)=4 | PASS
+   support kinds: {'c': 1}
+rand13: walls=2 | my full-dim cells=4 (degenerate skipped=0) | table=4 | support=3 | M(cert box)=347/36 | PASS
+   support kinds: {'c': 1, 's': 2}
+rand28: walls=2 | my full-dim cells=4 (degenerate skipped=0) | table=4 | support=3 | M(cert box)=19/2 | PASS
+   support kinds: {'c': 1, 's': 2}
+ALL CASES ABOVE: assertions passed (no CELL-WISE FAILURE raised).

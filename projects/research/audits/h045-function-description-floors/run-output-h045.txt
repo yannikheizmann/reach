@@ -1,0 +1,4 @@
+[P-M45] pins verified, machinery loaded
+[P-M45] pass 1 done, cpu 273.4s
+[P-M45] pass 2 done, cpu 544.4s
+[P-M45] DONE: stats cohort: n=45, gap_canon max 13 mean 22/45, gap_param max 436 mean -14326/45, >=K_mach(64): canon 0/45, param 17/45; l78: n=103, gap_canon max 0 mean 0/1, gap_param max 43 mean 3037/103, >=K_mach(64): canon 0/103, param 0/103; nu: n=12, gap_canon max 0 mean 0/1, gap_param max 22 mean 19/1, >=K_mach(64): canon 0/12, param 0/12; twins 91/91

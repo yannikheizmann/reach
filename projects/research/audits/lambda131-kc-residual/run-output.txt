@@ -1,0 +1,24 @@
+=== λ131 kcresid: pure joins, exact Fractions ===
+V0 anchors: {"PASS": true, "census_records_ok": true, "census_set_equality": true, "expected": {"box_exceeds_clean": 1067, "build_fail": 140, "built_ok": 9860, "clean": 8821, "complete_clean": 7754}, "l105_ids_1_to_10000": true, "match": true, "observed": {"box_exceeds_clean": 1067, "build_fail": 140, "built_ok": 9860, "clean": 8821, "complete_clean": 7754}}
+atlas rows 1..10000: True
+V1 kill-bar: R2(T) recomputed 2146013060871195648930966507703063013/4859862958106398896573140177057106720 == stored 2146013060871195648930966507703063013/4859862958106398896573140177057106720 : True
+           R2(M) recomputed 618323133131/496818966181020 == stored 618323133131/496818966181020 : True
+V2 red/green: {"constant_R2_is_0": true, "corrupt_T_R2_differs": true, "singleton_R2_is_1": true}
+V3 determinism (full re-run, fresh loads): byte-match: True
+V3 determinism (subsample 300, twice): byte-match: True
+descriptive anchor R2(c_geo | n_cells) = 47450857051647628732892577262/60369434047817088553843458975 (10 groups)
+SS_total(c_geo) = 1950374774/8821; ranking top 8:
+  T x n_functional             pair   42918370503077386665698813169102665857282551486913/43972557681737094148998722080112577912628231633200 ≈ 0.976026
+  n_functional                 single 2710279647988747497718883957/2786038102488979750325201288 ≈ 0.972808
+  T x n_lines                  pair   59996228694011746035752143931426054979940671426727/62635650537232186144218649553318126488755093987360 ≈ 0.957861
+  T x n_onbox                  pair   59996228694011746035752143931426054979940671426727/62635650537232186144218649553318126488755093987360 ≈ 0.957861
+  n_lines                      single 74023666984893510737/77484475246950158625 ≈ 0.955335
+  n_onbox                      single 74023666984893510737/77484475246950158625 ≈ 0.955335
+  T x n_walls                  pair   8385069502157562194206749421944359608474402892597384351/8793168401475373627150415895190077171884677999226587200 ≈ 0.953589
+  n_walls                      single 2540690059294692815306513/2671756520295485228349744 ≈ 0.950944
+best alternative: pair T x n_functional = 42918370503077386665698813169102665857282551486913/43972557681737094148998722080112577912628231633200 ≈ 0.976026 (margin vs class 427460035708623224594072921486861719808292545537497459549307380339/799816964344662692164665691058288888282335625901801069660292725600 ≈ 0.534447)
+BAR-BETTER-KEY fires iff best >= 3/5      : True
+BAR-NO-STRUCTURE fires iff best <= R2+1/20: False  (threshold 2389006208776515593759623516555918349/4859862958106398896573140177057106720 ≈ 0.491579)
+BRANCH: BAR-BETTER-KEY
+λ126 side read: {"lcg_n": 28, "overlap_with_calibration": 28, "table": [{"R2": "1", "feature": "n_walls", "n": 28, "n_groups": 5}, {"R2": "5309/8745", "feature": "supp", "n": 28, "n_groups": 6}, {"R2": "202963/236115", "feature": "used_lines", "n": 28, "n_groups": 6}, {"R2": "1", "feature": "ops_sc1", "n": 28, "n_groups": 12}, {"R2": "0", "feature": "ops_d", "n": 28, "n_groups": 1}], "trained_n": 36}
+wrote audits/lambda131-kc-residual/results-l131.json in 1.13s

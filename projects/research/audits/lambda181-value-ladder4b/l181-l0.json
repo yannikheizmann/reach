@@ -1,0 +1,44 @@
+{
+ "ast_diff_bringup_note": "the first pins invocation FAILED its own gate (exit 3) on a diff-HEADER-label mismatch ('AST-l181' vs the registered 'AST-l178'); all 14 substantive lines were byte-identical (the ONE declared grid expression); fixed to the registered labels \u2014 the byte-exact re-pin is the point: the generator is UNCHANGED; the two failed invocations' \u2248 0.67 CPU-s charged honestly in this ledger's pins_bringup_failed_runs key",
+ "ast_diff_line_count": 14,
+ "ast_diff_reproduces_l178_registered": true,
+ "ast_diff_vs_l172_line_count": 14,
+ "cpu_seconds": 0.33505599999999996,
+ "engine_sha256": "18f7c247da783ab36d2b6585f7333d8b724bd5a114314e5e84c8ea20a5973e91",
+ "engine_sha_pin_OK": true,
+ "frozen_substrate_sha_repins": {
+  "census-records-grid11.jsonl": true,
+  "l178-grid-l1-lines.jsonl": true,
+  "l178-grid-l1.json": true,
+  "l178-grid-l2.json": true,
+  "l178-l0.json": true
+ },
+ "frozen_substrates_all_OK": true,
+ "generator_l172copy_sha256": "e841d4889a3734819b8ba50647af0f756fb7275828346297a7e795162211b1b6",
+ "generator_l178copy_sha256": "179f9eec6a711016116af1f7df77b0c1a8acc4a74b3ddf5dd0e55d17a73b2fbb",
+ "generator_original_sha256": "b4bca89279f13fbe67857f8c15d980be2655ca9c155a886116e9a1dc5915a864",
+ "generator_shas_match_l178_registered": true,
+ "newids_grid_battery_VERDICT": "PASS",
+ "newids_grid_battery_out_of_grid": 0,
+ "newids_grid_battery_total_values": 14000,
+ "newids_grid_value_histogram": {
+  "-1": 1335,
+  "-2": 1297,
+  "-3": 1225,
+  "-4": 1282,
+  "-5": 1276,
+  "0": 1234,
+  "1": 1280,
+  "2": 1257,
+  "3": 1271,
+  "4": 1280,
+  "5": 1263
+ },
+ "pipeline_control_on_frozen_subset": {
+  "VERDICT": "PASS",
+  "l1_equal_mod_cpu_seconds": true,
+  "l2_equal_mod_cpu_seconds": true,
+  "lines_jsonl_byte_identical": true,
+  "note": "the reused l178_executor L1/L2 machinery on the frozen \u03bb178 1,000-net subset reproduces the frozen columns byte-exactly \u2014 the machinery leg of F1, run BEFORE any build spend; the join leg re-runs on the combined file after the build"
+ }
+}

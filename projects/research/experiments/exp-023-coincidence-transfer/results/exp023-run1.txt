@@ -1,0 +1,178 @@
+== exp-023: the coincidence-law transfer sample (FROZEN v2,
+   instrument v2 pre-run revision; eps = 1/2^20; exact Fractions)
+== E23-0: fresh engine vs the frozen machinery (fd sets,
+   terminal merge partitions, zero groups) — 3 grids
+[PASS] E23-0 U4 grid 8x8: engine == machinery everywhere — failures []
+[PASS] E23-0 U3 grid 8x8: engine == machinery everywhere — failures []
+[FAIL] E23-0 U1 grid 17x8: engine == machinery everywhere — failures [(('4', '-2'), (True, True, False)), (('4', '-1'), (True, True, False)), (('4', '-1/2'), (True, True, False)), (('4', '0'), (True, True, False))]
+== E23-P1: the global wall nu2=nu1-1 is a ZERO-MERGE
+   (p11(1,1,1) terminal (nu2-nu1+1)x2 == 0), not a tie
+[FAIL] P1 (-3/2,-5/2): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=False
+[FAIL] P1 (-1,-2): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=False
+[FAIL] P1 (-1/2,-3/2): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=False
+[PASS] P1 (1/2,-1/2): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=True
+[PASS] P1 (3/2,1/2): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=True
+[PASS] P1 (2,1): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=True
+== E23-P2: the dupe wall nu2=nu1 in (+,+) is a TRUE TIE
+   (z1 == z2; live-set 3->2 derived) — crossed TRANSVERSALLY
+[PASS] P2 dupe (1/2,1/2): z1==z2, live 2 at wall, 3/flip flanks — eqf=True live11=[((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))] 3p=True flip=True mixed_dim=1
+[PASS] P2 dupe (1,1): z1==z2, live 2 at wall, 3/flip flanks — eqf=True live11=[((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))] 3p=True flip=True mixed_dim=1
+[PASS] P2 dupe (3/2,3/2): z1==z2, live 2 at wall, 3/flip flanks — eqf=True live11=[((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))] 3p=True flip=True mixed_dim=1
+[PASS] P2 dupe (2,2): z1==z2, live 2 at wall, 3/flip flanks — eqf=True live11=[((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))] 3p=True flip=True mixed_dim=1
+== E23-P3: the p01 wall nu2=-1 in (+,-) is a ZERO-MERGE
+[PASS] P3 (1/2,-1): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=True
+[PASS] P3 (1,-1): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=True
+[PASS] P3 (3/2,-1): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=True
+[PASS] P3 (2,-1): zero at wall, live, clean flanks, no tie — term=((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)) live=True flanks_ok=True no_tie=True
+== E23-P4: the dupe is INERT in (-,-) (cone-gating)
+[PASS] P4 (-1/2,-1/2): no wall, semidefinite, singleton live — no_wall=True min_v1=0 live11=[((1, 1), (1, 1, 1))] types=[]
+[PASS] P4 (-1,-1): no wall, semidefinite, singleton live — no_wall=True min_v1=0 live11=[((1, 1), (1, 1, 1))] types=[]
+[PASS] P4 (-3/2,-3/2): no wall, semidefinite, singleton live — no_wall=True min_v1=0 live11=[((1, 1), (1, 1, 1))] types=[]
+[PASS] P4 (-2,-2): no wall, semidefinite, singleton live — no_wall=True min_v1=0 live11=[((1, 1), (1, 1, 1))] types=[]
+== E23-P5: strength/corner walls are feasibility flips,
+   NOT ties (no wall-time tie among live terminals)
+[PASS] P5 nu=-2 strength d1=-4: parent flip, no tie — parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)] ties=[] types=['feasibility']
+[PASS] P5 nu=-2 strength d1=4: parent flip, no tie — parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)] ties=[] types=['feasibility']
+[PASS] P5 nu=-1 strength d1=-4: parent flip, no tie — parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)] ties=[] types=['feasibility']
+[PASS] P5 nu=-1 strength d1=4: parent flip, no tie — parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)] ties=[] types=['feasibility']
+[PASS] P5 nu=-1/2 strength d1=-4: parent flip, no tie — parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)] ties=[] types=['feasibility']
+[PASS] P5 nu=-1/2 strength d1=4: parent flip, no tie — parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)] ties=[] types=['feasibility']
+[PASS] P5 nu=0 strength d1=-4: parent flip, no tie — parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)] ties=[] types=['feasibility']
+[PASS] P5 nu=0 strength d1=4: parent flip, no tie — parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)] ties=[] types=['feasibility']
+[PASS] P5 nu=1/2 strength d1=-4: parent flip, no tie — parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)] ties=[] types=['feasibility']
+[PASS] P5 nu=1/2 strength d1=4: parent flip, no tie — parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)] ties=[] types=['feasibility']
+[PASS] P5 nu=1 strength d1=-4: parent flip, no tie — parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)] ties=[] types=['feasibility']
+[PASS] P5 nu=1 strength d1=4: parent flip, no tie — parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)] ties=[] types=['feasibility']
+[PASS] P5 nu=3/2 strength d1=-4: parent flip, no tie — parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)] ties=[] types=['feasibility']
+[PASS] P5 nu=3/2 strength d1=4: parent flip, no tie — parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)] ties=[] types=['feasibility']
+[PASS] P5 nu=2 strength d1=-4: parent flip, no tie — parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)] ties=[] types=['feasibility']
+[PASS] P5 nu=2 strength d1=4: parent flip, no tie — parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)] ties=[] types=['feasibility']
+[PASS] P5 nu=3/2 corner d1=+6: bit-region flip, no tie — ties=[] types=['feasibility'] dims 2 ->(0)-> None
+[PASS] P5 nu=3/2 shadowing: class(-6) == class(-5)
+== E23-P5x: the vertex-gate face (fresh gate vs the
+   machinery-measured wall presence; exploratory label kept)
+[PASS] P5x nu=-3/2: gate(False) == wall(False) — c=6 min=0 argmins=[(Fraction(0, 1), Fraction(0, 1))] vertex_attained=False measured=False
+[PASS] P5x nu=-5/4: gate(False) == wall(False) — c=5 min=0 argmins=[(Fraction(0, 1), Fraction(0, 1))] vertex_attained=False measured=False
+[FAIL] P5x nu=-1/2: gate(False) == wall(True) — c=4 min=0 argmins=[(Fraction(0, 1), Fraction(0, 1))] vertex_attained=False measured=True
+[PASS] P5x nu=1/2: gate(True) == wall(True) — c=4 min=-2 argmins=[(Fraction(2, 1), Fraction(-2, 1))] vertex_attained=True measured=True
+[PASS] P5x nu=3/2: gate(True) == wall(True) — c=6 min=-6 argmins=[(Fraction(2, 1), Fraction(-2, 1))] vertex_attained=True measured=True
+[PASS] P5x nu=2: gate(True) == wall(True) — c=8 min=-8 argmins=[(Fraction(2, 1), Fraction(-2, 1))] vertex_attained=True measured=True
+== E23-P6: the coincidence walls are ON-WALL SPIKES
+   (class(w-eps) == class(w+eps) != class(w))
+[PASS] P6 global (-3/2,-5/2): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 global (-1,-2): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 global (-1/2,-3/2): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 global (1/2,-1/2): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 global (3/2,1/2): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 global (2,1): spike — spike=True types=['tie', 'zero-merge']
+[FAIL] P6 dupe (1/2,1/2): spike — spike=False types=['tie']
+[FAIL] P6 dupe (1,1): spike — spike=False types=['tie']
+[FAIL] P6 dupe (3/2,3/2): spike — spike=False types=['tie']
+[FAIL] P6 dupe (2,2): spike — spike=False types=['tie']
+[PASS] P6 p01 (1/2,-1): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 p01 (1,-1): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 p01 (3/2,-1): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 p01 (2,-1): spike — spike=True types=['tie', 'zero-merge']
+[PASS] P6 u3-p01 (2,-1): spike — spike=True types=['tie', 'zero-merge']
+== E23-C: completeness — every registered wall line
+   classifies into EXACTLY ONE dictionary type (transversal)
+[FAIL] C U4-global (-3/2,-5/2): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(12, 12, 12) blooms=[] zmerges=[((0, 1), (1, 1, 1)), ((1, 1), (1, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 1))), (((1, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-global (-1,-2): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(12, 12, 12) blooms=[] zmerges=[((0, 1), (1, 1, 1)), ((1, 1), (1, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 1))), (((1, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-global (-1/2,-3/2): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(12, 12, 12) blooms=[] zmerges=[((0, 1), (1, 1, 1)), ((1, 1), (1, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 1))), (((1, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-global (1/2,-1/2): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(13, 13, 13) blooms=[] zmerges=[((1, 1), (1, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-global (3/2,1/2): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(14, 14, 14) blooms=[] zmerges=[((1, 1), (1, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-global (2,1): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(14, 14, 14) blooms=[] zmerges=[((1, 1), (1, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[PASS] C U4-dupe (1/2,1/2): exactly one type == tie — types=['tie'] fd_sizes=(14, 13, 14) blooms=[] zmerges=[] ties=[(((0, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[PASS] C U4-dupe (1,1): exactly one type == tie — types=['tie'] fd_sizes=(14, 13, 14) blooms=[] zmerges=[] ties=[(((0, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[PASS] C U4-dupe (3/2,3/2): exactly one type == tie — types=['tie'] fd_sizes=(14, 13, 14) blooms=[] zmerges=[] ties=[(((0, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[PASS] C U4-dupe (2,2): exactly one type == tie — types=['tie'] fd_sizes=(14, 13, 14) blooms=[] zmerges=[] ties=[(((0, 1), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((1, 1), (0, 0, 1)), ((1, 1), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-p01 (1/2,-1): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(13, 13, 13) blooms=[] zmerges=[((0, 1), (0, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-p01 (1,-1): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(13, 13, 13) blooms=[] zmerges=[((0, 1), (0, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-p01 (3/2,-1): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(13, 13, 13) blooms=[] zmerges=[((0, 1), (0, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 1)))] parent_flip=[]
+[FAIL] C U4-p01 (2,-1): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(13, 13, 13) blooms=[] zmerges=[((0, 1), (0, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 1)))] parent_flip=[]
+[PASS] C U4-bloom-nu2 (-2,0): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 13, 13) blooms=[((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu2 (-1,0): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 13, 13) blooms=[((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu2 (-1/2,0): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 13, 13) blooms=[((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu2 (1/2,0): exactly one type == bloom — types=['bloom'] fd_sizes=(13, 14, 14) blooms=[((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu2 (3/2,0): exactly one type == bloom — types=['bloom'] fd_sizes=(13, 14, 14) blooms=[((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu2 (2,0): exactly one type == bloom — types=['bloom'] fd_sizes=(13, 14, 14) blooms=[((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu1 (0,-2): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 13, 13) blooms=[((0, 1), 0)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu1 (0,-1/2): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 13, 13) blooms=[((0, 1), 0)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu1 (0,1/2): exactly one type == bloom — types=['bloom'] fd_sizes=(13, 14, 14) blooms=[((0, 1), 0)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu1 (0,3/2): exactly one type == bloom — types=['bloom'] fd_sizes=(13, 14, 14) blooms=[((0, 1), 0)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U4-bloom-nu1 (0,2): exactly one type == bloom — types=['bloom'] fd_sizes=(13, 14, 14) blooms=[((0, 1), 0)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U1-strength (-4,-2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(9, 9, 12) blooms=[] zmerges=[] ties=[] parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)]
+[PASS] C U1-strength (4,-2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(12, 3, 3) blooms=[] zmerges=[] ties=[] parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)]
+[PASS] C U1-strength (-4,-1): exactly one type == feasibility — types=['feasibility'] fd_sizes=(9, 9, 12) blooms=[] zmerges=[] ties=[] parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)]
+[PASS] C U1-strength (4,-1): exactly one type == feasibility — types=['feasibility'] fd_sizes=(12, 3, 3) blooms=[] zmerges=[] ties=[] parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)]
+[PASS] C U1-strength (-4,-1/2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(9, 9, 12) blooms=[] zmerges=[] ties=[] parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)]
+[PASS] C U1-strength (4,-1/2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(12, 3, 3) blooms=[] zmerges=[] ties=[] parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)]
+[PASS] C U1-strength (-4,0): exactly one type == feasibility — types=['feasibility'] fd_sizes=(12, 12, 15) blooms=[] zmerges=[] ties=[] parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)]
+[PASS] C U1-strength (4,0): exactly one type == feasibility — types=['feasibility'] fd_sizes=(15, 3, 3) blooms=[] zmerges=[] ties=[] parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)]
+[PASS] C U1-strength (-4,1/2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(9, 9, 13) blooms=[] zmerges=[] ties=[] parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)]
+[PASS] C U1-strength (4,1/2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(13, 3, 3) blooms=[] zmerges=[] ties=[] parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)]
+[PASS] C U1-strength (-4,1): exactly one type == feasibility — types=['feasibility'] fd_sizes=(9, 9, 13) blooms=[] zmerges=[] ties=[] parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)]
+[PASS] C U1-strength (4,1): exactly one type == feasibility — types=['feasibility'] fd_sizes=(13, 3, 3) blooms=[] zmerges=[] ties=[] parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)]
+[PASS] C U1-strength (-4,3/2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(9, 9, 13) blooms=[] zmerges=[] ties=[] parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)]
+[PASS] C U1-strength (4,3/2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(13, 4, 4) blooms=[] zmerges=[] ties=[] parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)]
+[PASS] C U1-strength (-4,2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(9, 9, 13) blooms=[] zmerges=[] ties=[] parent_flip=[((1, 0), None, 2), ((1, 1), None, 2)]
+[PASS] C U1-strength (4,2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(13, 4, 4) blooms=[] zmerges=[] ties=[] parent_flip=[((0, 0), 2, None), ((0, 1), 2, None)]
+[PASS] C U1-corner (6,3/2): exactly one type == feasibility — types=['feasibility'] fd_sizes=(4, 3, 3) blooms=[] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U3-dupe-line (0,0): exactly one type == bloom — types=['bloom'] fd_sizes=(9, 12, 9) blooms=[((0, 1), 0), ((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U3-off-0 (0,1): exactly one type == bloom — types=['bloom'] fd_sizes=(9, 10, 9) blooms=[((0, 1), 0)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U3-off-1 (1,0): exactly one type == bloom — types=['bloom'] fd_sizes=(9, 10, 9) blooms=[((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[FAIL] C U3-off-2 (2,-1): exactly one type == zero-merge — types=['tie', 'zero-merge'] fd_sizes=(9, 9, 9) blooms=[] zmerges=[((0, 1), (0, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (0, 1, 1)))] parent_flip=[]
+[PASS] C U5-bloom (-3,0): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 15, 13) blooms=[((0, 1), 0), ((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U5-bloom (-1,0): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 15, 13) blooms=[((0, 1), 0), ((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U5-bloom (1,0): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 15, 13) blooms=[((0, 1), 0), ((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+[PASS] C U5-bloom (3,0): exactly one type == bloom — types=['bloom'] fd_sizes=(12, 15, 13) blooms=[((0, 1), 0), ((0, 1), 1)] zmerges=[] ties=[] parent_flip=[]
+== E23-S: soundness — fresh-predicted == machinery-
+   measured == registered wall sets on every line
+[PASS] S U4 sweep nu1=1 == {-1,0,1} — brackets [('-8388609/8388608', '-1'), ('-1', '-8388607/8388608'), ('-1/8388608', '0'), ('0', '1/8388608'), ('8388607/8388608', '1'), ('1', '8388609/8388608')]; predicted [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)]; unmatched []; missing []
+[PASS] S U4 sweep nu1=-1 == {-2,0} (dupe gated out) — brackets [('-16777217/8388608', '-2'), ('-2', '-16777215/8388608'), ('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(-2, 1), Fraction(0, 1)]; unmatched []; missing []
+[PASS] S U3 dupe-line == {0} — brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched []; missing []
+[PASS] S U3 off-diagonal == {0,1,2} — brackets [('-1/8388608', '0'), ('0', '1/8388608'), ('8388607/8388608', '1'), ('1', '8388609/8388608'), ('16777215/8388608', '2'), ('2', '16777217/8388608')]; predicted [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1)]; unmatched []; missing []
+[PASS] S U1 d1-line nu=-2 — brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched []; missing []
+[PASS] S U1 d1-line nu=-1 — brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched []; missing []
+[PASS] S U1 d1-line nu=-1/2 — brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched []; missing []
+[PASS] S U1 d1-line nu=0 — brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched []; missing []
+[PASS] S U1 d1-line nu=1/2 — brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched []; missing []
+[PASS] S U1 d1-line nu=1 — brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched []; missing []
+[PASS] S U1 d1-line nu=3/2 — brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576'), ('3145727/524288', '6')]; predicted [Fraction(-4, 1), Fraction(4, 1), Fraction(6, 1)]; unmatched []; missing []
+[PASS] S U1 d1-line nu=2 — brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched []; missing []
+[PASS] S U5 nu-line d1=-3 == {0} — brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched []; missing []
+[PASS] S U5 nu-line d1=-1 == {0} — brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched []; missing []
+[PASS] S U5 nu-line d1=1 == {0} — brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched []; missing []
+[PASS] S U5 nu-line d1=3 == {0} — brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched []; missing []
+[PASS] S U2 rotation == {1/2} — brackets [('4194303/8388608', '1/2'), ('1/2', '4194305/8388608')]; predicted [Fraction(1, 2)]; unmatched []; missing []
+[PASS] S U2 wall mechanism: max_B m1 == 0 at t=1/2 — max_parent=0 max_box=0
+== intersection records (the frozen collision clause; honest
+   multi-type events at wall-line crossings)
+[RECORDED] U4 (1,0) via nu2: bloom x global (double) — types=['bloom', 'tie', 'zero-merge'] blooms=[((0, 1), 1)] zmerges=[((1, 1), (1, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)))]
+[RECORDED] U4 (0,-1) via nu2: p01 x global (double) — types=['tie', 'zero-merge'] blooms=[] zmerges=[((0, 1), (0, 1, 1)), ((0, 1), (1, 1, 1)), ((1, 1), (1, 1, 1))] ties=[(((0, 0), (0, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 0, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 0, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (0, 1, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (0, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 0, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 0, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 0, 1)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 0)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (0, 1, 1))), (((0, 0), (1, 1, 1)), ((0, 1), (1, 1, 1))), (((0, 0), (1, 1, 1)), ((1, 1), (1, 1, 1))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (0, 1, 1)), ((1, 0), (1, 1, 1))), (((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 0))), (((0, 1), (1, 1, 1)), ((1, 0), (1, 1, 1))), (((1, 0), (1, 1, 0)), ((1, 1), (1, 1, 1))), (((1, 0), (1, 1, 1)), ((1, 1), (1, 1, 1)))]
+[RECORDED] U4 (0,0) via nu2: bloom-nu2 crossing bloom-nu1 — types=['bloom'] blooms=[((0, 1), 1)] zmerges=[] ties=[]
+[RECORDED] U3 (1,0) via nu2: bloom alone (global carrier dead) — types=['bloom'] blooms=[((0, 1), 1)] zmerges=[] ties=[]
+
+================================================================
+TOTAL checks 128 (expected 128 static)
+  FAIL: E23-0 U1 grid 17x8: engine == machinery everywhere
+  FAIL: P1 (-3/2,-5/2): zero at wall, live, clean flanks, no tie
+  FAIL: P1 (-1,-2): zero at wall, live, clean flanks, no tie
+  FAIL: P1 (-1/2,-3/2): zero at wall, live, clean flanks, no tie
+  FAIL: P5x nu=-1/2: gate(False) == wall(True)
+  FAIL: P6 dupe (1/2,1/2): spike
+  FAIL: P6 dupe (1,1): spike
+  FAIL: P6 dupe (3/2,3/2): spike
+  FAIL: P6 dupe (2,2): spike
+  FAIL: C U4-global (-3/2,-5/2): exactly one type == zero-merge
+  FAIL: C U4-global (-1,-2): exactly one type == zero-merge
+  FAIL: C U4-global (-1/2,-3/2): exactly one type == zero-merge
+  FAIL: C U4-global (1/2,-1/2): exactly one type == zero-merge
+  FAIL: C U4-global (3/2,1/2): exactly one type == zero-merge
+  FAIL: C U4-global (2,1): exactly one type == zero-merge
+  FAIL: C U4-p01 (1/2,-1): exactly one type == zero-merge
+  FAIL: C U4-p01 (1,-1): exactly one type == zero-merge
+  FAIL: C U4-p01 (3/2,-1): exactly one type == zero-merge
+  FAIL: C U4-p01 (2,-1): exactly one type == zero-merge
+  FAIL: C U3-off-2 (2,-1): exactly one type == zero-merge
+FAILED: 20

@@ -1,0 +1,50 @@
+[
+ {
+  "stage": "smoke:pwl3-a0-s1:start",
+  "wall_s": 1795321934.095,
+  "cpu_self_s": 0.329,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "smoke:pwl3-a0-s1:done",
+  "wall_s": 1795321934.647,
+  "cpu_self_s": 0.864,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "witness:start",
+  "wall_s": 1795321937.451,
+  "cpu_self_s": 0.313,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "witness:done",
+  "wall_s": 1795321937.828,
+  "cpu_self_s": 0.69,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run:start",
+  "wall_s": 1795321946.25,
+  "cpu_self_s": 0.318,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "run:done",
+  "wall_s": 1795322132.644,
+  "cpu_self_s": 186.645,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "wrapper-run:start",
+  "wall_s": 1795322167.135,
+  "cpu_self_s": 0.318,
+  "cpu_children_s": 0.0
+ },
+ {
+  "stage": "wrapper-run:done",
+  "wall_s": 1795322354.808,
+  "cpu_self_s": 187.939,
+  "cpu_children_s": 0.0
+ }
+]

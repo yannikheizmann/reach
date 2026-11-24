@@ -1,0 +1,21 @@
+{
+ "byte_identical_after_normalization": true,
+ "cost_structural_match": true,
+ "diverging_keys": [],
+ "protocol": "snapshot -> nice-19 isolated re-run -> timing-class-only normalized byte-compare -> registered re-hash byte-unchanged",
+ "registered_byte_unchanged": true,
+ "registered_cost_sha256_after": "c8d80e826795af8ac48e086250684d0869b7892dd8a4712c340fe870cb8cd617",
+ "registered_cost_sha256_before": "c8d80e826795af8ac48e086250684d0869b7892dd8a4712c340fe870cb8cd617",
+ "registered_cpu_s": 0.257,
+ "registered_results_sha256_after": "04b8495057dda6465e8322b38cef2a3ad86c4cfe43ff264ea15d86e812f44beb",
+ "registered_results_sha256_before": "04b8495057dda6465e8322b38cef2a3ad86c4cfe43ff264ea15d86e812f44beb",
+ "rerun_cpu_s": 0.248,
+ "rerun_returncode": 0,
+ "timing_class_fields_normalized": [
+  "meta/seconds",
+  "meta/cpu_seconds"
+ ],
+ "verdict": "WRAPPED-OK",
+ "wrapper_cpu_s": 0.037148,
+ "wrapper_wall_s": 0.366
+}

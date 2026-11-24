@@ -1,0 +1,19 @@
+{
+ "cost": {
+  "cpu_s": 42.253,
+  "wall_s": 42.265
+ },
+ "first_divergence": null,
+ "lane": "lambda185",
+ "mode": "wrapper-verdict",
+ "normalization_rule": "stripped top-level keys ('cost', 'stamp_clock_read', 'mode') + per-net 'times_sec'; nothing else",
+ "registered_path": "/Users/yannikheizmann/github/research/audits/lambda185-cost-minimal-plurality/results-l185.json",
+ "registered_sha256_after": "3c1a66092b4d20eba3f924883e71e787ce419494ce262a266226ff23f72b05b2",
+ "registered_sha256_before": "3c1a66092b4d20eba3f924883e71e787ce419494ce262a266226ff23f72b05b2",
+ "rerun_path": "/Users/yannikheizmann/github/research/audits/lambda185-cost-minimal-plurality/results-l185.wrapper.json",
+ "restore_byte_exact": true,
+ "stamp_clock_read": "Sun Nov 22 05:18:26 CET 2026",
+ "timing_normalized_byte_equal": true,
+ "unit": 201,
+ "verdict": "PASS"
+}

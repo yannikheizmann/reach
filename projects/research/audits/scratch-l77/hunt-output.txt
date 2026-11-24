@@ -1,0 +1,15 @@
+recorded universes: fam 24, combos30 16, exp-040 pairs 40
+k=22: redraw collision (2,-1/2)
+k=43: redraw collision (-1,-2)
+k=52: redraw collision (1,1)
+fresh hunt universe: 211 members over 60 NEW pairs (seeds 1000k+91037)
+  ... 25 clean (1s, falsifiers 0)
+  ... 50 clean (2s, falsifiers 0)
+  ... 75 clean (3s, falsifiers 0)
+  ... 100 clean (3s, falsifiers 0)
+  ... 125 clean (4s, falsifiers 0)
+
+HUNT RESULT: clean 144, boundary 67
+changed entries 3543, pass 3543, FALSIFIERS 0
+no falsifier found — the law SURVIVES this fresh universe (F-40.1 not refuted here)
+elapsed 5s

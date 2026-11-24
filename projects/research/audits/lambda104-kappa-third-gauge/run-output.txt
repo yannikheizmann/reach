@@ -1,0 +1,69 @@
+λ104 κ third-gauge probe — 2026-11-21 15:08:44
+exact Fractions; floats nowhere in verdict paths; frozen artifacts read-only; probe_l92.py / join_seed.py NOT imported (copied verbatim)
+
+[0] building the pinned LCG stream (seed 20261120) ...
+[0] par_key reproduction: 10000/10000 match; stored skip nets: 140
+[0] frozen phaseB records: 140; frozen P2b builders (followup file): [44, 64, 88, 134, 167, 189]
+
+[B] universe census: level-1 row taxonomy, box positions, gauge pools, κ-domain ...
+[B] row-kind combos over 10,000 nets: {"('const', 'const')": 6, "('const', 'dead')": 1, "('const', 'line')": 317, "('dead', 'const')": 2, "('dead', 'dead')": 1, "('dead', 'line')": 83, "('line', 'const')": 332, "('line', 'dead')": 85, "('line', 'line')": 9173}
+[B] proper-line level-1 walls, exact box position on [−4,4]^2: {'crossing': 19163, 'off-box-inactive': 0, 'off-box-active': 0, 'grazing': 0}
+[B] const (bias-only) rows: {'neg': 331, 'pos': 333}
+[B] nets with a const level-1 row (κ UNDEFINED under the frozen λ99 convention, prediction P3): 658 (first 5: [19, 22, 46, 54, 60])
+[B] P2b-stratum nets total (>=1 dead row, by combo): 172; witness pool (one dead row + other row a proper line + outw != 0 + κ(N) defined): 165
+[B] P2a nets: κ>0 92 (κ≠1 26, κ=1 61), κ<0 105; G3d witness pool (κ>0, κ≠1, outw != 0): 26
+[B] outw=(0,0) nets (f≡0 stratum; excluded from witnesses): 400
+[B] census time 0s
+[B] P3 spot check n=19: κ status=UNDEFINED TypeError: 'NoneType' object is not iterable
+[B] P3 spot check n=22: κ status=UNDEFINED TypeError: 'NoneType' object is not iterable
+[B] P3 spot check n=46: κ status=UNDEFINED TypeError: 'NoneType' object is not iterable
+
+[C] design-phase admission verification (per report.md §5): a candidate gauge is REAL iff a sample frozen witness pair passes the exact f|_box equality check (0 mismatches on 17x17 AND 33x33) with par_key changing ...
+[C] G3a-via-P2b/M1: sample witness n=44: f-equal 17x17: 0 mismatches; 33x33: 0; par_key differs: True => ADMITTED (REAL)
+[C] G3b-O/M2: sample witness n=44: f-equal 17x17: 0 mismatches; 33x33: 0; par_key differs: True => ADMITTED (REAL)
+[C] G3b-C/M3: sample witness n=44: f-equal 17x17: 0 mismatches; 33x33: 0; par_key differs: True => ADMITTED (REAL)
+[C] G3d/M4: sample witness n=618: f-equal 17x17: 0 mismatches; 33x33: 0; par_key differs: True => ADMITTED (REAL)
+
+[D] witness battery: per REAL gauge, the first FOUR admitting frozen nets (pre-registered rule): par_key change, exact f|_box equality on 17x17 + 33x33, two-engine check, κ both ways (λ99 convention), hashed-core diff ...
+[D] G3a-via-P2b/M1: 4 f-equal witness twins (pool 165)
+[D] G3a-via-P2b/M1 n=44: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:ff8d53416024bd01 κ(N')=OK:be7e064d966e69d2 => BREAK; core diff: lvl1 2 entries, states 4 records
+[D] G3a-via-P2b/M1 n=64: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:1f078a3cc523b845 κ(N')=OK:e25ae1683a6722f9 => BREAK; core diff: lvl1 2 entries, states 4 records
+[D] G3a-via-P2b/M1 n=88: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:7238c5418a20b846 κ(N')=OK:d935ca3aebd96e4a => BREAK; core diff: lvl1 2 entries, states 4 records
+[D] G3a-via-P2b/M1 n=134: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:e18c85fa10fc8fc0 κ(N')=OK:7de99441ef9927a5 => BREAK; core diff: lvl1 2 entries, states 4 records
+[D] G3b-O/M2: 4 f-equal witness twins (pool 165)
+[D] G3b-O/M2 n=44: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:ff8d53416024bd01 κ(N')=UNDE:TypeError: 'None => DOMAIN-FAILURE; core diff: lvl1 UNDEFINED-summand, states 4 records
+[D] G3b-O/M2 n=64: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:1f078a3cc523b845 κ(N')=UNDE:TypeError: 'None => DOMAIN-FAILURE; core diff: lvl1 UNDEFINED-summand, states 4 records
+[D] G3b-O/M2 n=88: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:7238c5418a20b846 κ(N')=UNDE:TypeError: 'None => DOMAIN-FAILURE; core diff: lvl1 UNDEFINED-summand, states 4 records
+[D] G3b-O/M2 n=134: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:e18c85fa10fc8fc0 κ(N')=UNDE:TypeError: 'None => DOMAIN-FAILURE; core diff: lvl1 UNDEFINED-summand, states 4 records
+[D] G3b-C/M3: 4 f-equal witness twins (pool 165)
+[D] G3b-C/M3 n=44: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:ff8d53416024bd01 κ(N')=OK:ff8d53416024bd01 => SURVIVE; core diff: lvl1 0 entries, states 0 records
+[D] G3b-C/M3 n=64: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:1f078a3cc523b845 κ(N')=OK:1f078a3cc523b845 => SURVIVE; core diff: lvl1 0 entries, states 0 records
+[D] G3b-C/M3 n=88: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:7238c5418a20b846 κ(N')=OK:7238c5418a20b846 => SURVIVE; core diff: lvl1 0 entries, states 0 records
+[D] G3b-C/M3 n=134: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:e18c85fa10fc8fc0 κ(N')=OK:e18c85fa10fc8fc0 => SURVIVE; core diff: lvl1 0 entries, states 0 records
+[D] G3d/M4: 4 f-equal witness twins (pool 26)
+[D] G3d/M4 n=618: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:b7c8bfe2e15d8137 κ(N')=OK:fbd683778444bffa => BREAK; core diff: lvl1 0 entries, states 4 records
+[D] G3d/M4 n=1299: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:9ecb37e27d733a34 κ(N')=OK:4b8521dc22e76c59 => BREAK; core diff: lvl1 0 entries, states 4 records
+[D] G3d/M4 n=1789: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:b35615ec13741fda κ(N')=OK:a9d3d5905c948402 => BREAK; core diff: lvl1 0 entries, states 4 records
+[D] G3d/M4 n=2254: par_key differs=True; f-eq 0/289 + 0/1089; engines 0/0; κ(N)=OK:1c8029d8437c2fb4 κ(N')=OK:f3017a5ba8ca20a3 => BREAK; core diff: lvl1 0 entries, states 4 records
+[D] battery time 1s
+
+[E] verdict, read against the FROZEN bars (report.md §6): ...
+[E] f-equal witness pairs: 16; SURVIVE 4, BREAK 8, DOMAIN-FAILURE 4
+[E] real gauge moves: ['M1', 'M2', 'M3', 'M4']; vacuous candidates: []; dropped (not f-preserving): []
+[E] VERDICT: BAR-BREAKS (per the frozen logic: SURVIVES iff every f-equal admitted pair is κ-defined both sides and byte-equal; BREAKS iff any f-equal pair is κ-defined both sides and unequal; BREAKS-BY-DOMAIN-FAILURE iff neither and a domain failure exists; VACUOUS iff no gauge admitted)
+[E] BREAK pair: G3a-via-P2b/M1 n=44; lvl1 diff: [('N-only', 'ZERO'), ("N'-only", 'LINE:1,0,-5')]; state records changed: 4
+[E] BREAK pair: G3a-via-P2b/M1 n=64; lvl1 diff: [('N-only', 'ZERO'), ("N'-only", 'LINE:1,0,-5')]; state records changed: 4
+[E] BREAK pair: G3a-via-P2b/M1 n=88; lvl1 diff: [('N-only', 'ZERO'), ("N'-only", 'LINE:1,0,-5')]; state records changed: 4
+[E] BREAK pair: G3a-via-P2b/M1 n=134; lvl1 diff: [('N-only', 'ZERO'), ("N'-only", 'LINE:1,0,-5')]; state records changed: 4
+[E] BREAK pair: G3d/M4 n=618; lvl1 diff: []; state records changed: 4
+[E] BREAK pair: G3d/M4 n=1299; lvl1 diff: []; state records changed: 4
+[E] BREAK pair: G3d/M4 n=1789; lvl1 diff: []; state records changed: 4
+[E] BREAK pair: G3d/M4 n=2254; lvl1 diff: []; state records changed: 4
+[E] DOMAIN-FAILURE pair: G3b-O/M2 n=44: κ(N)=OK, κ(N')=UNDEFINED (TypeError: 'NoneType' object is not iterable)
+[E] DOMAIN-FAILURE pair: G3b-O/M2 n=64: κ(N)=OK, κ(N')=UNDEFINED (TypeError: 'NoneType' object is not iterable)
+[E] DOMAIN-FAILURE pair: G3b-O/M2 n=88: κ(N)=OK, κ(N')=UNDEFINED (TypeError: 'NoneType' object is not iterable)
+[E] DOMAIN-FAILURE pair: G3b-O/M2 n=134: κ(N)=OK, κ(N')=UNDEFINED (TypeError: 'NoneType' object is not iterable)
+
+no anomalies
+
+total 2s; results.json written

@@ -1,0 +1,630 @@
+--- P48-0: s(0,0) == 0 for MP1, MP2
+PASS P0 MP1 s(0,0) == 0 got=0 want=0
+PASS P0 MP2 s(0,0) == 0 got=0 want=0
+--- P48-A: the two 2-parameter walk tables (11 faces x 25 cells x 2 families)
+PASS PA MP1 (-1/2,-1/2) root s got=1/4 want=1/4
+PASS PA MP1 (-1/2,-1/2) root dim got=3 want=3
+PASS PA MP1 (-1/2,-1/2) node A frame got=True want=True
+PASS PA MP1 (-1/2,-1/2) node A dim got=2 want=2
+PASS PA MP1 (-1/2,-1/2) node A margin got=1/10 want=1/10
+PASS PA MP1 (-1/2,-1/2) node B frame got=True want=True
+PASS PA MP1 (-1/2,-1/2) node B dim got=2 want=2
+PASS PA MP1 (-1/2,-1/2) node B margin got=1/10 want=1/10
+PASS PA MP1 (-1/2,-1/2) node C frame got=True want=True
+PASS PA MP1 (-1/2,-1/2) node C dim got=1 want=1
+PASS PA MP1 (-1/2,-1/2) node C margin got=1/6 want=1/6
+PASS PA MP1 (-1/2,-1/4) root s got=1/16 want=1/16
+PASS PA MP1 (-1/2,-1/4) root dim got=3 want=3
+PASS PA MP1 (-1/2,-1/4) node A frame got=True want=True
+PASS PA MP1 (-1/2,-1/4) node A dim got=2 want=2
+PASS PA MP1 (-1/2,-1/4) node A margin got=1/36 want=1/36
+PASS PA MP1 (-1/2,-1/4) node B frame got=True want=True
+PASS PA MP1 (-1/2,-1/4) node B dim got=2 want=2
+PASS PA MP1 (-1/2,-1/4) node B margin got=1/20 want=1/20
+PASS PA MP1 (-1/2,-1/4) node C frame got=True want=True
+PASS PA MP1 (-1/2,-1/4) node C dim got=1 want=1
+PASS PA MP1 (-1/2,-1/4) node C margin got=1/20 want=1/20
+PASS PA MP1 (-1/2,0) root s got=0 want=0
+PASS PA MP1 (-1/2,0) root dim got=2 want=2
+PASS PA MP1 (-1/2,0) node A frame got=True want=True
+PASS PA MP1 (-1/2,0) node A dim got=1 want=1
+PASS PA MP1 (-1/2,0) node A margin got=0 want=0
+PASS PA MP1 (-1/2,0) node B frame got=True want=True
+PASS PA MP1 (-1/2,0) node B dim got=2 want=2
+PASS PA MP1 (-1/2,0) node B margin got=1/10 want=1/10
+PASS PA MP1 (-1/2,0) node C frame got=True want=True
+PASS PA MP1 (-1/2,0) node C dim got=1 want=1
+PASS PA MP1 (-1/2,0) node C margin got=1/6 want=1/6
+PASS PA MP1 (-1/2,1/4) root s got=1/16 want=1/16
+PASS PA MP1 (-1/2,1/4) root dim got=3 want=3
+PASS PA MP1 (-1/2,1/4) node A frame got=True want=True
+PASS PA MP1 (-1/2,1/4) node A dim got=2 want=2
+PASS PA MP1 (-1/2,1/4) node A margin got=1/28 want=1/28
+PASS PA MP1 (-1/2,1/4) node B frame got=True want=True
+PASS PA MP1 (-1/2,1/4) node B dim got=2 want=2
+PASS PA MP1 (-1/2,1/4) node B margin got=1/12 want=1/12
+PASS PA MP1 (-1/2,1/4) node C frame got=True want=True
+PASS PA MP1 (-1/2,1/4) node C dim got=1 want=1
+PASS PA MP1 (-1/2,1/4) node C margin got=1/12 want=1/12
+PASS PA MP1 (-1/2,1/2) root s got=1/4 want=1/4
+PASS PA MP1 (-1/2,1/2) root dim got=3 want=3
+PASS PA MP1 (-1/2,1/2) node A frame got=True want=True
+PASS PA MP1 (-1/2,1/2) node A dim got=2 want=2
+PASS PA MP1 (-1/2,1/2) node A margin got=1/6 want=1/6
+PASS PA MP1 (-1/2,1/2) node B frame got=True want=True
+PASS PA MP1 (-1/2,1/2) node B dim got=2 want=2
+PASS PA MP1 (-1/2,1/2) node B margin got=1/10 want=1/10
+PASS PA MP1 (-1/2,1/2) node C frame got=True want=True
+PASS PA MP1 (-1/2,1/2) node C dim got=1 want=1
+PASS PA MP1 (-1/2,1/2) node C margin got=1/6 want=1/6
+PASS PA MP1 (-1/4,-1/2) root s got=1/16 want=1/16
+PASS PA MP1 (-1/4,-1/2) root dim got=3 want=3
+PASS PA MP1 (-1/4,-1/2) node A frame got=True want=True
+PASS PA MP1 (-1/4,-1/2) node A dim got=2 want=2
+PASS PA MP1 (-1/4,-1/2) node A margin got=1/20 want=1/20
+PASS PA MP1 (-1/4,-1/2) node B frame got=True want=True
+PASS PA MP1 (-1/4,-1/2) node B dim got=2 want=2
+PASS PA MP1 (-1/4,-1/2) node B margin got=1/36 want=1/36
+PASS PA MP1 (-1/4,-1/2) node C frame got=True want=True
+PASS PA MP1 (-1/4,-1/2) node C dim got=1 want=1
+PASS PA MP1 (-1/4,-1/2) node C margin got=1/20 want=1/20
+PASS PA MP1 (-1/4,-1/4) root s got=1/16 want=1/16
+PASS PA MP1 (-1/4,-1/4) root dim got=3 want=3
+PASS PA MP1 (-1/4,-1/4) node A frame got=True want=True
+PASS PA MP1 (-1/4,-1/4) node A dim got=2 want=2
+PASS PA MP1 (-1/4,-1/4) node A margin got=1/36 want=1/36
+PASS PA MP1 (-1/4,-1/4) node B frame got=True want=True
+PASS PA MP1 (-1/4,-1/4) node B dim got=2 want=2
+PASS PA MP1 (-1/4,-1/4) node B margin got=1/36 want=1/36
+PASS PA MP1 (-1/4,-1/4) node C frame got=True want=True
+PASS PA MP1 (-1/4,-1/4) node C dim got=1 want=1
+PASS PA MP1 (-1/4,-1/4) node C margin got=1/20 want=1/20
+PASS PA MP1 (-1/4,0) root s got=0 want=0
+PASS PA MP1 (-1/4,0) root dim got=2 want=2
+PASS PA MP1 (-1/4,0) node A frame got=True want=True
+PASS PA MP1 (-1/4,0) node A dim got=1 want=1
+PASS PA MP1 (-1/4,0) node A margin got=0 want=0
+PASS PA MP1 (-1/4,0) node B frame got=True want=True
+PASS PA MP1 (-1/4,0) node B dim got=2 want=2
+PASS PA MP1 (-1/4,0) node B margin got=1/36 want=1/36
+PASS PA MP1 (-1/4,0) node C frame got=True want=True
+PASS PA MP1 (-1/4,0) node C dim got=1 want=1
+PASS PA MP1 (-1/4,0) node C margin got=1/20 want=1/20
+PASS PA MP1 (-1/4,1/4) root s got=1/16 want=1/16
+PASS PA MP1 (-1/4,1/4) root dim got=3 want=3
+PASS PA MP1 (-1/4,1/4) node A frame got=True want=True
+PASS PA MP1 (-1/4,1/4) node A dim got=2 want=2
+PASS PA MP1 (-1/4,1/4) node A margin got=1/28 want=1/28
+PASS PA MP1 (-1/4,1/4) node B frame got=True want=True
+PASS PA MP1 (-1/4,1/4) node B dim got=2 want=2
+PASS PA MP1 (-1/4,1/4) node B margin got=1/36 want=1/36
+PASS PA MP1 (-1/4,1/4) node C frame got=True want=True
+PASS PA MP1 (-1/4,1/4) node C dim got=1 want=1
+PASS PA MP1 (-1/4,1/4) node C margin got=1/20 want=1/20
+PASS PA MP1 (-1/4,1/2) root s got=1/16 want=1/16
+PASS PA MP1 (-1/4,1/2) root dim got=3 want=3
+PASS PA MP1 (-1/4,1/2) node A frame got=True want=True
+PASS PA MP1 (-1/4,1/2) node A dim got=2 want=2
+PASS PA MP1 (-1/4,1/2) node A margin got=1/20 want=1/20
+PASS PA MP1 (-1/4,1/2) node B frame got=True want=True
+PASS PA MP1 (-1/4,1/2) node B dim got=2 want=2
+PASS PA MP1 (-1/4,1/2) node B margin got=1/36 want=1/36
+PASS PA MP1 (-1/4,1/2) node C frame got=True want=True
+PASS PA MP1 (-1/4,1/2) node C dim got=1 want=1
+PASS PA MP1 (-1/4,1/2) node C margin got=1/20 want=1/20
+PASS PA MP1 (0,-1/2) root s got=0 want=0
+PASS PA MP1 (0,-1/2) root dim got=2 want=2
+PASS PA MP1 (0,-1/2) node A frame got=True want=True
+PASS PA MP1 (0,-1/2) node A dim got=2 want=2
+PASS PA MP1 (0,-1/2) node A margin got=1/10 want=1/10
+PASS PA MP1 (0,-1/2) node B frame got=True want=True
+PASS PA MP1 (0,-1/2) node B dim got=1 want=1
+PASS PA MP1 (0,-1/2) node B margin got=0 want=0
+PASS PA MP1 (0,-1/2) node C frame got=True want=True
+PASS PA MP1 (0,-1/2) node C dim got=1 want=1
+PASS PA MP1 (0,-1/2) node C margin got=1/6 want=1/6
+PASS PA MP1 (0,-1/4) root s got=0 want=0
+PASS PA MP1 (0,-1/4) root dim got=2 want=2
+PASS PA MP1 (0,-1/4) node A frame got=True want=True
+PASS PA MP1 (0,-1/4) node A dim got=2 want=2
+PASS PA MP1 (0,-1/4) node A margin got=1/36 want=1/36
+PASS PA MP1 (0,-1/4) node B frame got=True want=True
+PASS PA MP1 (0,-1/4) node B dim got=1 want=1
+PASS PA MP1 (0,-1/4) node B margin got=0 want=0
+PASS PA MP1 (0,-1/4) node C frame got=True want=True
+PASS PA MP1 (0,-1/4) node C dim got=1 want=1
+PASS PA MP1 (0,-1/4) node C margin got=1/20 want=1/20
+PASS PA MP1 (0,0) root s got=0 want=0
+PASS PA MP1 (0,0) root dim got=1 want=1
+PASS PA MP1 (0,0) node A frame got=True want=True
+PASS PA MP1 (0,0) node A dim got=1 want=1
+PASS PA MP1 (0,0) node A margin got=0 want=0
+PASS PA MP1 (0,0) node B frame got=True want=True
+PASS PA MP1 (0,0) node B dim got=1 want=1
+PASS PA MP1 (0,0) node B margin got=0 want=0
+PASS PA MP1 (0,0) node C frame got=True want=True
+PASS PA MP1 (0,0) node C dim got=1 want=1
+PASS PA MP1 (0,0) node C margin got=2 want=2
+PASS PA MP1 (0,1/4) root s got=0 want=0
+PASS PA MP1 (0,1/4) root dim got=2 want=2
+PASS PA MP1 (0,1/4) node A frame got=True want=True
+PASS PA MP1 (0,1/4) node A dim got=2 want=2
+PASS PA MP1 (0,1/4) node A margin got=1/28 want=1/28
+PASS PA MP1 (0,1/4) node B frame got=True want=True
+PASS PA MP1 (0,1/4) node B dim got=1 want=1
+PASS PA MP1 (0,1/4) node B margin got=0 want=0
+PASS PA MP1 (0,1/4) node C frame got=True want=True
+PASS PA MP1 (0,1/4) node C dim got=1 want=1
+PASS PA MP1 (0,1/4) node C margin got=1/12 want=1/12
+PASS PA MP1 (0,1/2) root s got=0 want=0
+PASS PA MP1 (0,1/2) root dim got=2 want=2
+PASS PA MP1 (0,1/2) node A frame got=True want=True
+PASS PA MP1 (0,1/2) node A dim got=2 want=2
+PASS PA MP1 (0,1/2) node A margin got=1/6 want=1/6
+PASS PA MP1 (0,1/2) node B frame got=True want=True
+PASS PA MP1 (0,1/2) node B dim got=1 want=1
+PASS PA MP1 (0,1/2) node B margin got=0 want=0
+PASS PA MP1 (0,1/2) node C frame got=True want=True
+PASS PA MP1 (0,1/2) node C dim got=1 want=1
+PASS PA MP1 (0,1/2) node C margin got=1/2 want=1/2
+PASS PA MP1 (1/4,-1/2) root s got=1/16 want=1/16
+PASS PA MP1 (1/4,-1/2) root dim got=3 want=3
+PASS PA MP1 (1/4,-1/2) node A frame got=True want=True
+PASS PA MP1 (1/4,-1/2) node A dim got=2 want=2
+PASS PA MP1 (1/4,-1/2) node A margin got=1/12 want=1/12
+PASS PA MP1 (1/4,-1/2) node B frame got=True want=True
+PASS PA MP1 (1/4,-1/2) node B dim got=2 want=2
+PASS PA MP1 (1/4,-1/2) node B margin got=1/28 want=1/28
+PASS PA MP1 (1/4,-1/2) node C frame got=True want=True
+PASS PA MP1 (1/4,-1/2) node C dim got=1 want=1
+PASS PA MP1 (1/4,-1/2) node C margin got=1/12 want=1/12
+PASS PA MP1 (1/4,-1/4) root s got=1/16 want=1/16
+PASS PA MP1 (1/4,-1/4) root dim got=3 want=3
+PASS PA MP1 (1/4,-1/4) node A frame got=True want=True
+PASS PA MP1 (1/4,-1/4) node A dim got=2 want=2
+PASS PA MP1 (1/4,-1/4) node A margin got=1/36 want=1/36
+PASS PA MP1 (1/4,-1/4) node B frame got=True want=True
+PASS PA MP1 (1/4,-1/4) node B dim got=2 want=2
+PASS PA MP1 (1/4,-1/4) node B margin got=1/28 want=1/28
+PASS PA MP1 (1/4,-1/4) node C frame got=True want=True
+PASS PA MP1 (1/4,-1/4) node C dim got=1 want=1
+PASS PA MP1 (1/4,-1/4) node C margin got=1/20 want=1/20
+PASS PA MP1 (1/4,0) root s got=0 want=0
+PASS PA MP1 (1/4,0) root dim got=2 want=2
+PASS PA MP1 (1/4,0) node A frame got=True want=True
+PASS PA MP1 (1/4,0) node A dim got=1 want=1
+PASS PA MP1 (1/4,0) node A margin got=0 want=0
+PASS PA MP1 (1/4,0) node B frame got=True want=True
+PASS PA MP1 (1/4,0) node B dim got=2 want=2
+PASS PA MP1 (1/4,0) node B margin got=1/28 want=1/28
+PASS PA MP1 (1/4,0) node C frame got=True want=True
+PASS PA MP1 (1/4,0) node C dim got=1 want=1
+PASS PA MP1 (1/4,0) node C margin got=1/12 want=1/12
+PASS PA MP1 (1/4,1/4) root s got=1/16 want=1/16
+PASS PA MP1 (1/4,1/4) root dim got=3 want=3
+PASS PA MP1 (1/4,1/4) node A frame got=True want=True
+PASS PA MP1 (1/4,1/4) node A dim got=2 want=2
+PASS PA MP1 (1/4,1/4) node A margin got=1/28 want=1/28
+PASS PA MP1 (1/4,1/4) node B frame got=True want=True
+PASS PA MP1 (1/4,1/4) node B dim got=2 want=2
+PASS PA MP1 (1/4,1/4) node B margin got=1/28 want=1/28
+PASS PA MP1 (1/4,1/4) node C frame got=True want=True
+PASS PA MP1 (1/4,1/4) node C dim got=1 want=1
+PASS PA MP1 (1/4,1/4) node C margin got=1/12 want=1/12
+PASS PA MP1 (1/4,1/2) root s got=1/16 want=1/16
+PASS PA MP1 (1/4,1/2) root dim got=3 want=3
+PASS PA MP1 (1/4,1/2) node A frame got=True want=True
+PASS PA MP1 (1/4,1/2) node A dim got=2 want=2
+PASS PA MP1 (1/4,1/2) node A margin got=1/12 want=1/12
+PASS PA MP1 (1/4,1/2) node B frame got=True want=True
+PASS PA MP1 (1/4,1/2) node B dim got=2 want=2
+PASS PA MP1 (1/4,1/2) node B margin got=1/28 want=1/28
+PASS PA MP1 (1/4,1/2) node C frame got=True want=True
+PASS PA MP1 (1/4,1/2) node C dim got=1 want=1
+PASS PA MP1 (1/4,1/2) node C margin got=1/12 want=1/12
+PASS PA MP1 (1/2,-1/2) root s got=1/4 want=1/4
+PASS PA MP1 (1/2,-1/2) root dim got=3 want=3
+PASS PA MP1 (1/2,-1/2) node A frame got=True want=True
+PASS PA MP1 (1/2,-1/2) node A dim got=2 want=2
+PASS PA MP1 (1/2,-1/2) node A margin got=1/10 want=1/10
+PASS PA MP1 (1/2,-1/2) node B frame got=True want=True
+PASS PA MP1 (1/2,-1/2) node B dim got=2 want=2
+PASS PA MP1 (1/2,-1/2) node B margin got=1/6 want=1/6
+PASS PA MP1 (1/2,-1/2) node C frame got=True want=True
+PASS PA MP1 (1/2,-1/2) node C dim got=1 want=1
+PASS PA MP1 (1/2,-1/2) node C margin got=1/6 want=1/6
+PASS PA MP1 (1/2,-1/4) root s got=1/16 want=1/16
+PASS PA MP1 (1/2,-1/4) root dim got=3 want=3
+PASS PA MP1 (1/2,-1/4) node A frame got=True want=True
+PASS PA MP1 (1/2,-1/4) node A dim got=2 want=2
+PASS PA MP1 (1/2,-1/4) node A margin got=1/36 want=1/36
+PASS PA MP1 (1/2,-1/4) node B frame got=True want=True
+PASS PA MP1 (1/2,-1/4) node B dim got=2 want=2
+PASS PA MP1 (1/2,-1/4) node B margin got=1/20 want=1/20
+PASS PA MP1 (1/2,-1/4) node C frame got=True want=True
+PASS PA MP1 (1/2,-1/4) node C dim got=1 want=1
+PASS PA MP1 (1/2,-1/4) node C margin got=1/20 want=1/20
+PASS PA MP1 (1/2,0) root s got=0 want=0
+PASS PA MP1 (1/2,0) root dim got=2 want=2
+PASS PA MP1 (1/2,0) node A frame got=True want=True
+PASS PA MP1 (1/2,0) node A dim got=1 want=1
+PASS PA MP1 (1/2,0) node A margin got=0 want=0
+PASS PA MP1 (1/2,0) node B frame got=True want=True
+PASS PA MP1 (1/2,0) node B dim got=2 want=2
+PASS PA MP1 (1/2,0) node B margin got=1/6 want=1/6
+PASS PA MP1 (1/2,0) node C frame got=True want=True
+PASS PA MP1 (1/2,0) node C dim got=1 want=1
+PASS PA MP1 (1/2,0) node C margin got=1/2 want=1/2
+PASS PA MP1 (1/2,1/4) root s got=1/16 want=1/16
+PASS PA MP1 (1/2,1/4) root dim got=3 want=3
+PASS PA MP1 (1/2,1/4) node A frame got=True want=True
+PASS PA MP1 (1/2,1/4) node A dim got=2 want=2
+PASS PA MP1 (1/2,1/4) node A margin got=1/28 want=1/28
+PASS PA MP1 (1/2,1/4) node B frame got=True want=True
+PASS PA MP1 (1/2,1/4) node B dim got=2 want=2
+PASS PA MP1 (1/2,1/4) node B margin got=1/12 want=1/12
+PASS PA MP1 (1/2,1/4) node C frame got=True want=True
+PASS PA MP1 (1/2,1/4) node C dim got=1 want=1
+PASS PA MP1 (1/2,1/4) node C margin got=1/12 want=1/12
+PASS PA MP1 (1/2,1/2) root s got=1/4 want=1/4
+PASS PA MP1 (1/2,1/2) root dim got=3 want=3
+PASS PA MP1 (1/2,1/2) node A frame got=True want=True
+PASS PA MP1 (1/2,1/2) node A dim got=2 want=2
+PASS PA MP1 (1/2,1/2) node A margin got=1/6 want=1/6
+PASS PA MP1 (1/2,1/2) node B frame got=True want=True
+PASS PA MP1 (1/2,1/2) node B dim got=2 want=2
+PASS PA MP1 (1/2,1/2) node B margin got=1/6 want=1/6
+PASS PA MP1 (1/2,1/2) node C frame got=True want=True
+PASS PA MP1 (1/2,1/2) node C dim got=1 want=1
+PASS PA MP1 (1/2,1/2) node C margin got=1/2 want=1/2
+PASS PA MP2 (-1/2,-1/2) root s got=0 want=0
+PASS PA MP2 (-1/2,-1/2) root dim got=2 want=2
+PASS PA MP2 (-1/2,-1/2) node A frame got=True want=True
+PASS PA MP2 (-1/2,-1/2) node A dim got=1 want=1
+PASS PA MP2 (-1/2,-1/2) node A margin got=0 want=0
+PASS PA MP2 (-1/2,-1/2) node B frame got=True want=True
+PASS PA MP2 (-1/2,-1/2) node B dim got=2 want=2
+PASS PA MP2 (-1/2,-1/2) node B margin got=1 want=1
+PASS PA MP2 (-1/2,-1/2) node C frame got=True want=True
+PASS PA MP2 (-1/2,-1/2) node C dim got=1 want=1
+PASS PA MP2 (-1/2,-1/2) node C margin got=3/2 want=3/2
+PASS PA MP2 (-1/2,-1/4) root s got=1/4 want=1/4
+PASS PA MP2 (-1/2,-1/4) root dim got=3 want=3
+PASS PA MP2 (-1/2,-1/4) node A frame got=True want=True
+PASS PA MP2 (-1/2,-1/4) node A dim got=2 want=2
+PASS PA MP2 (-1/2,-1/4) node A margin got=1/8 want=1/8
+PASS PA MP2 (-1/2,-1/4) node B frame got=True want=True
+PASS PA MP2 (-1/2,-1/4) node B dim got=2 want=2
+PASS PA MP2 (-1/2,-1/4) node B margin got=1/4 want=1/4
+PASS PA MP2 (-1/2,-1/4) node C frame got=True want=True
+PASS PA MP2 (-1/2,-1/4) node C dim got=1 want=1
+PASS PA MP2 (-1/2,-1/4) node C margin got=1/4 want=1/4
+PASS PA MP2 (-1/2,0) root s got=1/2 want=1/2
+PASS PA MP2 (-1/2,0) root dim got=3 want=3
+PASS PA MP2 (-1/2,0) node A frame got=True want=True
+PASS PA MP2 (-1/2,0) node A dim got=2 want=2
+PASS PA MP2 (-1/2,0) node A margin got=1/4 want=1/4
+PASS PA MP2 (-1/2,0) node B frame got=True want=True
+PASS PA MP2 (-1/2,0) node B dim got=2 want=2
+PASS PA MP2 (-1/2,0) node B margin got=1/2 want=1/2
+PASS PA MP2 (-1/2,0) node C frame got=True want=True
+PASS PA MP2 (-1/2,0) node C dim got=1 want=1
+PASS PA MP2 (-1/2,0) node C margin got=1/2 want=1/2
+PASS PA MP2 (-1/2,1/4) root s got=3/4 want=3/4
+PASS PA MP2 (-1/2,1/4) root dim got=3 want=3
+PASS PA MP2 (-1/2,1/4) node A frame got=True want=True
+PASS PA MP2 (-1/2,1/4) node A dim got=2 want=2
+PASS PA MP2 (-1/2,1/4) node A margin got=3/8 want=3/8
+PASS PA MP2 (-1/2,1/4) node B frame got=True want=True
+PASS PA MP2 (-1/2,1/4) node B dim got=2 want=2
+PASS PA MP2 (-1/2,1/4) node B margin got=3/4 want=3/4
+PASS PA MP2 (-1/2,1/4) node C frame got=True want=True
+PASS PA MP2 (-1/2,1/4) node C dim got=1 want=1
+PASS PA MP2 (-1/2,1/4) node C margin got=3/4 want=3/4
+PASS PA MP2 (-1/2,1/2) root s got=1 want=1
+PASS PA MP2 (-1/2,1/2) root dim got=3 want=3
+PASS PA MP2 (-1/2,1/2) node A frame got=True want=True
+PASS PA MP2 (-1/2,1/2) node A dim got=2 want=2
+PASS PA MP2 (-1/2,1/2) node A margin got=1/2 want=1/2
+PASS PA MP2 (-1/2,1/2) node B frame got=True want=True
+PASS PA MP2 (-1/2,1/2) node B dim got=2 want=2
+PASS PA MP2 (-1/2,1/2) node B margin got=1 want=1
+PASS PA MP2 (-1/2,1/2) node C frame got=True want=True
+PASS PA MP2 (-1/2,1/2) node C dim got=1 want=1
+PASS PA MP2 (-1/2,1/2) node C margin got=1 want=1
+PASS PA MP2 (-1/4,-1/2) root s got=None want=None
+PASS PA MP2 (-1/4,-1/2) root dim got=None want=None
+PASS PA MP2 (-1/4,-1/2) node A frame got=True want=True
+PASS PA MP2 (-1/4,-1/2) node A dim got=None want=None
+PASS PA MP2 (-1/4,-1/2) node A margin got=-1/8 want=-1/8
+PASS PA MP2 (-1/4,-1/2) node B frame got=True want=True
+PASS PA MP2 (-1/4,-1/2) node B dim got=None want=None
+PASS PA MP2 (-1/4,-1/2) node B margin got=-1/4 want=-1/4
+PASS PA MP2 (-1/4,-1/2) node C frame got=True want=True
+PASS PA MP2 (-1/4,-1/2) node C dim got=None want=None
+PASS PA MP2 (-1/4,-1/2) node C margin got=-1/4 want=-1/4
+PASS PA MP2 (-1/4,-1/4) root s got=0 want=0
+PASS PA MP2 (-1/4,-1/4) root dim got=2 want=2
+PASS PA MP2 (-1/4,-1/4) node A frame got=True want=True
+PASS PA MP2 (-1/4,-1/4) node A dim got=1 want=1
+PASS PA MP2 (-1/4,-1/4) node A margin got=0 want=0
+PASS PA MP2 (-1/4,-1/4) node B frame got=True want=True
+PASS PA MP2 (-1/4,-1/4) node B dim got=2 want=2
+PASS PA MP2 (-1/4,-1/4) node B margin got=1 want=1
+PASS PA MP2 (-1/4,-1/4) node C frame got=True want=True
+PASS PA MP2 (-1/4,-1/4) node C dim got=1 want=1
+PASS PA MP2 (-1/4,-1/4) node C margin got=7/4 want=7/4
+PASS PA MP2 (-1/4,0) root s got=1/4 want=1/4
+PASS PA MP2 (-1/4,0) root dim got=3 want=3
+PASS PA MP2 (-1/4,0) node A frame got=True want=True
+PASS PA MP2 (-1/4,0) node A dim got=2 want=2
+PASS PA MP2 (-1/4,0) node A margin got=1/8 want=1/8
+PASS PA MP2 (-1/4,0) node B frame got=True want=True
+PASS PA MP2 (-1/4,0) node B dim got=2 want=2
+PASS PA MP2 (-1/4,0) node B margin got=1/4 want=1/4
+PASS PA MP2 (-1/4,0) node C frame got=True want=True
+PASS PA MP2 (-1/4,0) node C dim got=1 want=1
+PASS PA MP2 (-1/4,0) node C margin got=1/4 want=1/4
+PASS PA MP2 (-1/4,1/4) root s got=1/2 want=1/2
+PASS PA MP2 (-1/4,1/4) root dim got=3 want=3
+PASS PA MP2 (-1/4,1/4) node A frame got=True want=True
+PASS PA MP2 (-1/4,1/4) node A dim got=2 want=2
+PASS PA MP2 (-1/4,1/4) node A margin got=1/4 want=1/4
+PASS PA MP2 (-1/4,1/4) node B frame got=True want=True
+PASS PA MP2 (-1/4,1/4) node B dim got=2 want=2
+PASS PA MP2 (-1/4,1/4) node B margin got=1/2 want=1/2
+PASS PA MP2 (-1/4,1/4) node C frame got=True want=True
+PASS PA MP2 (-1/4,1/4) node C dim got=1 want=1
+PASS PA MP2 (-1/4,1/4) node C margin got=1/2 want=1/2
+PASS PA MP2 (-1/4,1/2) root s got=3/4 want=3/4
+PASS PA MP2 (-1/4,1/2) root dim got=3 want=3
+PASS PA MP2 (-1/4,1/2) node A frame got=True want=True
+PASS PA MP2 (-1/4,1/2) node A dim got=2 want=2
+PASS PA MP2 (-1/4,1/2) node A margin got=3/8 want=3/8
+PASS PA MP2 (-1/4,1/2) node B frame got=True want=True
+PASS PA MP2 (-1/4,1/2) node B dim got=2 want=2
+PASS PA MP2 (-1/4,1/2) node B margin got=3/4 want=3/4
+PASS PA MP2 (-1/4,1/2) node C frame got=True want=True
+PASS PA MP2 (-1/4,1/2) node C dim got=1 want=1
+PASS PA MP2 (-1/4,1/2) node C margin got=3/4 want=3/4
+PASS PA MP2 (0,-1/2) root s got=None want=None
+PASS PA MP2 (0,-1/2) root dim got=None want=None
+PASS PA MP2 (0,-1/2) node A frame got=True want=True
+PASS PA MP2 (0,-1/2) node A dim got=None want=None
+PASS PA MP2 (0,-1/2) node A margin got=-1/4 want=-1/4
+PASS PA MP2 (0,-1/2) node B frame got=True want=True
+PASS PA MP2 (0,-1/2) node B dim got=None want=None
+PASS PA MP2 (0,-1/2) node B margin got=-1/2 want=-1/2
+PASS PA MP2 (0,-1/2) node C frame got=True want=True
+PASS PA MP2 (0,-1/2) node C dim got=None want=None
+PASS PA MP2 (0,-1/2) node C margin got=-1/2 want=-1/2
+PASS PA MP2 (0,-1/4) root s got=None want=None
+PASS PA MP2 (0,-1/4) root dim got=None want=None
+PASS PA MP2 (0,-1/4) node A frame got=True want=True
+PASS PA MP2 (0,-1/4) node A dim got=None want=None
+PASS PA MP2 (0,-1/4) node A margin got=-1/8 want=-1/8
+PASS PA MP2 (0,-1/4) node B frame got=True want=True
+PASS PA MP2 (0,-1/4) node B dim got=None want=None
+PASS PA MP2 (0,-1/4) node B margin got=-1/4 want=-1/4
+PASS PA MP2 (0,-1/4) node C frame got=True want=True
+PASS PA MP2 (0,-1/4) node C dim got=None want=None
+PASS PA MP2 (0,-1/4) node C margin got=-1/4 want=-1/4
+PASS PA MP2 (0,0) root s got=0 want=0
+PASS PA MP2 (0,0) root dim got=2 want=2
+PASS PA MP2 (0,0) node A frame got=True want=True
+PASS PA MP2 (0,0) node A dim got=1 want=1
+PASS PA MP2 (0,0) node A margin got=0 want=0
+PASS PA MP2 (0,0) node B frame got=True want=True
+PASS PA MP2 (0,0) node B dim got=2 want=2
+PASS PA MP2 (0,0) node B margin got=1 want=1
+PASS PA MP2 (0,0) node C frame got=True want=True
+PASS PA MP2 (0,0) node C dim got=1 want=1
+PASS PA MP2 (0,0) node C margin got=2 want=2
+PASS PA MP2 (0,1/4) root s got=1/4 want=1/4
+PASS PA MP2 (0,1/4) root dim got=3 want=3
+PASS PA MP2 (0,1/4) node A frame got=True want=True
+PASS PA MP2 (0,1/4) node A dim got=2 want=2
+PASS PA MP2 (0,1/4) node A margin got=1/8 want=1/8
+PASS PA MP2 (0,1/4) node B frame got=True want=True
+PASS PA MP2 (0,1/4) node B dim got=2 want=2
+PASS PA MP2 (0,1/4) node B margin got=1/4 want=1/4
+PASS PA MP2 (0,1/4) node C frame got=True want=True
+PASS PA MP2 (0,1/4) node C dim got=1 want=1
+PASS PA MP2 (0,1/4) node C margin got=1/4 want=1/4
+PASS PA MP2 (0,1/2) root s got=1/2 want=1/2
+PASS PA MP2 (0,1/2) root dim got=3 want=3
+PASS PA MP2 (0,1/2) node A frame got=True want=True
+PASS PA MP2 (0,1/2) node A dim got=2 want=2
+PASS PA MP2 (0,1/2) node A margin got=1/4 want=1/4
+PASS PA MP2 (0,1/2) node B frame got=True want=True
+PASS PA MP2 (0,1/2) node B dim got=2 want=2
+PASS PA MP2 (0,1/2) node B margin got=1/2 want=1/2
+PASS PA MP2 (0,1/2) node C frame got=True want=True
+PASS PA MP2 (0,1/2) node C dim got=1 want=1
+PASS PA MP2 (0,1/2) node C margin got=1/2 want=1/2
+PASS PA MP2 (1/4,-1/2) root s got=None want=None
+PASS PA MP2 (1/4,-1/2) root dim got=None want=None
+PASS PA MP2 (1/4,-1/2) node A frame got=True want=True
+PASS PA MP2 (1/4,-1/2) node A dim got=None want=None
+PASS PA MP2 (1/4,-1/2) node A margin got=-3/8 want=-3/8
+PASS PA MP2 (1/4,-1/2) node B frame got=True want=True
+PASS PA MP2 (1/4,-1/2) node B dim got=None want=None
+PASS PA MP2 (1/4,-1/2) node B margin got=-3/4 want=-3/4
+PASS PA MP2 (1/4,-1/2) node C frame got=True want=True
+PASS PA MP2 (1/4,-1/2) node C dim got=None want=None
+PASS PA MP2 (1/4,-1/2) node C margin got=-3/4 want=-3/4
+PASS PA MP2 (1/4,-1/4) root s got=None want=None
+PASS PA MP2 (1/4,-1/4) root dim got=None want=None
+PASS PA MP2 (1/4,-1/4) node A frame got=True want=True
+PASS PA MP2 (1/4,-1/4) node A dim got=None want=None
+PASS PA MP2 (1/4,-1/4) node A margin got=-1/4 want=-1/4
+PASS PA MP2 (1/4,-1/4) node B frame got=True want=True
+PASS PA MP2 (1/4,-1/4) node B dim got=None want=None
+PASS PA MP2 (1/4,-1/4) node B margin got=-1/2 want=-1/2
+PASS PA MP2 (1/4,-1/4) node C frame got=True want=True
+PASS PA MP2 (1/4,-1/4) node C dim got=None want=None
+PASS PA MP2 (1/4,-1/4) node C margin got=-1/2 want=-1/2
+PASS PA MP2 (1/4,0) root s got=None want=None
+PASS PA MP2 (1/4,0) root dim got=None want=None
+PASS PA MP2 (1/4,0) node A frame got=True want=True
+PASS PA MP2 (1/4,0) node A dim got=None want=None
+PASS PA MP2 (1/4,0) node A margin got=-1/8 want=-1/8
+PASS PA MP2 (1/4,0) node B frame got=True want=True
+PASS PA MP2 (1/4,0) node B dim got=None want=None
+PASS PA MP2 (1/4,0) node B margin got=-1/4 want=-1/4
+PASS PA MP2 (1/4,0) node C frame got=True want=True
+PASS PA MP2 (1/4,0) node C dim got=None want=None
+PASS PA MP2 (1/4,0) node C margin got=-1/4 want=-1/4
+PASS PA MP2 (1/4,1/4) root s got=0 want=0
+PASS PA MP2 (1/4,1/4) root dim got=2 want=2
+PASS PA MP2 (1/4,1/4) node A frame got=True want=True
+PASS PA MP2 (1/4,1/4) node A dim got=1 want=1
+PASS PA MP2 (1/4,1/4) node A margin got=0 want=0
+PASS PA MP2 (1/4,1/4) node B frame got=True want=True
+PASS PA MP2 (1/4,1/4) node B dim got=2 want=2
+PASS PA MP2 (1/4,1/4) node B margin got=1 want=1
+PASS PA MP2 (1/4,1/4) node C frame got=True want=True
+PASS PA MP2 (1/4,1/4) node C dim got=1 want=1
+PASS PA MP2 (1/4,1/4) node C margin got=5/3 want=5/3
+PASS PA MP2 (1/4,1/2) root s got=1/4 want=1/4
+PASS PA MP2 (1/4,1/2) root dim got=3 want=3
+PASS PA MP2 (1/4,1/2) node A frame got=True want=True
+PASS PA MP2 (1/4,1/2) node A dim got=2 want=2
+PASS PA MP2 (1/4,1/2) node A margin got=1/8 want=1/8
+PASS PA MP2 (1/4,1/2) node B frame got=True want=True
+PASS PA MP2 (1/4,1/2) node B dim got=2 want=2
+PASS PA MP2 (1/4,1/2) node B margin got=1/4 want=1/4
+PASS PA MP2 (1/4,1/2) node C frame got=True want=True
+PASS PA MP2 (1/4,1/2) node C dim got=1 want=1
+PASS PA MP2 (1/4,1/2) node C margin got=1/4 want=1/4
+PASS PA MP2 (1/2,-1/2) root s got=None want=None
+PASS PA MP2 (1/2,-1/2) root dim got=None want=None
+PASS PA MP2 (1/2,-1/2) node A frame got=True want=True
+PASS PA MP2 (1/2,-1/2) node A dim got=None want=None
+PASS PA MP2 (1/2,-1/2) node A margin got=-1/2 want=-1/2
+PASS PA MP2 (1/2,-1/2) node B frame got=True want=True
+PASS PA MP2 (1/2,-1/2) node B dim got=None want=None
+PASS PA MP2 (1/2,-1/2) node B margin got=-1 want=-1
+PASS PA MP2 (1/2,-1/2) node C frame got=True want=True
+PASS PA MP2 (1/2,-1/2) node C dim got=None want=None
+PASS PA MP2 (1/2,-1/2) node C margin got=-1 want=-1
+PASS PA MP2 (1/2,-1/4) root s got=None want=None
+PASS PA MP2 (1/2,-1/4) root dim got=None want=None
+PASS PA MP2 (1/2,-1/4) node A frame got=True want=True
+PASS PA MP2 (1/2,-1/4) node A dim got=None want=None
+PASS PA MP2 (1/2,-1/4) node A margin got=-3/8 want=-3/8
+PASS PA MP2 (1/2,-1/4) node B frame got=True want=True
+PASS PA MP2 (1/2,-1/4) node B dim got=None want=None
+PASS PA MP2 (1/2,-1/4) node B margin got=-3/4 want=-3/4
+PASS PA MP2 (1/2,-1/4) node C frame got=True want=True
+PASS PA MP2 (1/2,-1/4) node C dim got=None want=None
+PASS PA MP2 (1/2,-1/4) node C margin got=-3/4 want=-3/4
+PASS PA MP2 (1/2,0) root s got=None want=None
+PASS PA MP2 (1/2,0) root dim got=None want=None
+PASS PA MP2 (1/2,0) node A frame got=True want=True
+PASS PA MP2 (1/2,0) node A dim got=None want=None
+PASS PA MP2 (1/2,0) node A margin got=-1/4 want=-1/4
+PASS PA MP2 (1/2,0) node B frame got=True want=True
+PASS PA MP2 (1/2,0) node B dim got=None want=None
+PASS PA MP2 (1/2,0) node B margin got=-1/2 want=-1/2
+PASS PA MP2 (1/2,0) node C frame got=True want=True
+PASS PA MP2 (1/2,0) node C dim got=None want=None
+PASS PA MP2 (1/2,0) node C margin got=-1/2 want=-1/2
+PASS PA MP2 (1/2,1/4) root s got=None want=None
+PASS PA MP2 (1/2,1/4) root dim got=None want=None
+PASS PA MP2 (1/2,1/4) node A frame got=True want=True
+PASS PA MP2 (1/2,1/4) node A dim got=None want=None
+PASS PA MP2 (1/2,1/4) node A margin got=-1/8 want=-1/8
+PASS PA MP2 (1/2,1/4) node B frame got=True want=True
+PASS PA MP2 (1/2,1/4) node B dim got=None want=None
+PASS PA MP2 (1/2,1/4) node B margin got=-1/4 want=-1/4
+PASS PA MP2 (1/2,1/4) node C frame got=True want=True
+PASS PA MP2 (1/2,1/4) node C dim got=None want=None
+PASS PA MP2 (1/2,1/4) node C margin got=-1/4 want=-1/4
+PASS PA MP2 (1/2,1/2) root s got=0 want=0
+PASS PA MP2 (1/2,1/2) root dim got=2 want=2
+PASS PA MP2 (1/2,1/2) node A frame got=True want=True
+PASS PA MP2 (1/2,1/2) node A dim got=1 want=1
+PASS PA MP2 (1/2,1/2) node A margin got=0 want=0
+PASS PA MP2 (1/2,1/2) node B frame got=True want=True
+PASS PA MP2 (1/2,1/2) node B dim got=2 want=2
+PASS PA MP2 (1/2,1/2) node B margin got=1 want=1
+PASS PA MP2 (1/2,1/2) node C frame got=True want=True
+PASS PA MP2 (1/2,1/2) node C dim got=1 want=1
+PASS PA MP2 (1/2,1/2) node C margin got=1 want=1
+--- P48-B: the census / ray / jet composites (the draft SS5-SS6 faces)
+PASS PB MP1 the child FIRES at depth 2 in EVERY direction (2 > all 24 nonzero cells) got=True want=True
+PASS PB MP1 branch_A silent everywhere (m >= m(th0)) got=True want=True
+PASS PB MP1 branch_B silent everywhere (m >= m(th0)) got=True want=True
+PASS PB MP1 s > 0 iff BOTH parameters move (the axes the s-quiet lines) got=True want=True
+PASS PB MP1 s == 0 identically on the axes (the kernel directions) got=True want=True
+PASS PB MP2 the REAL cone = {t2 >= t1} (None crossed) got=True want=True
+PASS PB MP2 the tie diagonal: branches constant (0, 1) got=True want=True
+PASS PB MP2 the child drift-fires on the diagonal (depth-2 deferral) got=True want=True
+PASS PB MP2 depth-1 W-jump along the widened ray (0,1) (normalized d2-d1=1; REAL side) got=True want=True
+PASS PB MP2 the OPPOSITE side of the ray (0,1) is the crossed cone (s = None) got=True want=True
+PASS PB MP2 depth-1 W-jump along the widened ray (1,2) (normalized d2-d1=1; REAL side) got=True want=True
+PASS PB MP2 the OPPOSITE side of the ray (1,2) is the crossed cone (s = None) got=True want=True
+PASS PB MP2 depth-1 W-jump along the widened ray (-1,0) (normalized d2-d1=1; REAL side) got=True want=True
+PASS PB MP2 the OPPOSITE side of the ray (-1,0) is the crossed cone (s = None) got=True want=True
+PASS PB MP2 depth-1 W-jump along the widened ray (-2,-1) (normalized d2-d1=1; REAL side) got=True want=True
+PASS PB MP2 the OPPOSITE side of the ray (-2,-1) is the crossed cone (s = None) got=True want=True
+PASS PB MP2 depth-1 W-jump along the widened ray (2,3) (normalized d2-d1=1; REAL side) got=True want=True
+PASS PB MP2 the OPPOSITE side of the ray (2,3) is the crossed cone (s = None) got=True want=True
+PASS PB MP2 the crossed ray (1,0): s = None for s > 0 (not REAL) got=True want=True
+PASS PB MP2 the crossed ray (2,1): s = None for s > 0 (not REAL) got=True want=True
+PASS PB jet MP2 R1-const == s(d2-d1) along (0,1) s=1/4 (LINEAR tracking) got=True want=True
+PASS PB jet MP2 R1-const == s(d2-d1) along (0,1) s=-1/4 (LINEAR tracking) got=True want=True
+PASS PB jet MP2 R1-const == s(d2-d1) along (1,2) s=1/4 (LINEAR tracking) got=True want=True
+PASS PB jet MP2 R1-const == s(d2-d1) along (1,2) s=-1/4 (LINEAR tracking) got=True want=True
+PASS PB jet MP2 R1-const == s(d2-d1) along (1,1) s=1/4 (LINEAR tracking) got=True want=True
+PASS PB jet MP2 R1-const == s(d2-d1) along (1,1) s=-1/4 (LINEAR tracking) got=True want=True
+PASS PB jet MP2 the tie ray (1,1): R1 tracks to all orders (ba_m == 0 identically) got=True want=True
+PASS PB jet MP1 RA-const*(1-s d1) == s^2 d1^2 along (1,1) s=1/4 (no first-order term) got=True want=True
+PASS PB jet MP1 RA-const*(1-s d1) == s^2 d1^2 along (1,1) s=-1/4 (no first-order term) got=True want=True
+PASS PB jet MP1 RA-const*(1-s d1) == s^2 d1^2 along (1,0) s=1/4 (no first-order term) got=True want=True
+PASS PB jet MP1 RA-const*(1-s d1) == s^2 d1^2 along (1,0) s=-1/4 (no first-order term) got=True want=True
+--- P48-C: the diagonal recovery — the MP2 engine vs the FROZEN probe-47 MD3 tables
+PASS PC root_s t=-1/2 got=0 want=0
+PASS PC root_d t=-1/2 got=2 want=2
+PASS PC ba_m t=-1/2 got=0 want=0
+PASS PC ba_d t=-1/2 got=1 want=1
+PASS PC bb_m t=-1/2 got=1 want=1
+PASS PC bb_d t=-1/2 got=2 want=2
+PASS PC ch_m t=-1/2 got=3/2 want=3/2
+PASS PC ch_d t=-1/2 got=1 want=1
+PASS PC root_s t=-1/4 got=0 want=0
+PASS PC root_d t=-1/4 got=2 want=2
+PASS PC ba_m t=-1/4 got=0 want=0
+PASS PC ba_d t=-1/4 got=1 want=1
+PASS PC bb_m t=-1/4 got=1 want=1
+PASS PC bb_d t=-1/4 got=2 want=2
+PASS PC ch_m t=-1/4 got=7/4 want=7/4
+PASS PC ch_d t=-1/4 got=1 want=1
+PASS PC root_s t=0 got=0 want=0
+PASS PC root_d t=0 got=2 want=2
+PASS PC ba_m t=0 got=0 want=0
+PASS PC ba_d t=0 got=1 want=1
+PASS PC bb_m t=0 got=1 want=1
+PASS PC bb_d t=0 got=2 want=2
+PASS PC ch_m t=0 got=2 want=2
+PASS PC ch_d t=0 got=1 want=1
+PASS PC root_s t=1/4 got=0 want=0
+PASS PC root_d t=1/4 got=2 want=2
+PASS PC ba_m t=1/4 got=0 want=0
+PASS PC ba_d t=1/4 got=1 want=1
+PASS PC bb_m t=1/4 got=1 want=1
+PASS PC bb_d t=1/4 got=2 want=2
+PASS PC ch_m t=1/4 got=5/3 want=5/3
+PASS PC ch_d t=1/4 got=1 want=1
+PASS PC root_s t=1/2 got=0 want=0
+PASS PC root_d t=1/2 got=2 want=2
+PASS PC ba_m t=1/2 got=0 want=0
+PASS PC ba_d t=1/2 got=1 want=1
+PASS PC bb_m t=1/2 got=1 want=1
+PASS PC bb_d t=1/2 got=2 want=2
+PASS PC ch_m t=1/2 got=1 want=1
+PASS PC ch_d t=1/2 got=1 want=1
+count contract: 623 == 623 OK
+runtime: 2.80 s
+VERDICT: ALL PASS

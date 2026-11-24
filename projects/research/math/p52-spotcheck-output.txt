@@ -1,0 +1,68 @@
+P52 PRE-REGISTRATION SPOT-CHECK (throwaway)
+-- MC0
+   t=-1/2  s=1        hand=1        OK 
+      census t=-1/2: x2max=1/2 x3max=0
+   t=-1/4  s=3/4      hand=3/4      OK 
+      census t=-1/4: x2max=3/4 x3max=1/4
+   t=0     s=0        hand=0        OK 
+      census t=0: x2max=1 x3max=1/2
+   t=1/4   s=-1/16    hand=-1/16    OK 
+      census t=1/4: x2max=5/4 x3max=3/4
+   t=1/2   s=0        hand=0        OK 
+      census t=1/2: x2max=3/2 x3max=1
+-- MC1
+   t=-1/2  s=1        hand=1        OK 
+      census t=-1/2: x2max=1/2 x3max=1/2
+   t=-1/4  s=3/4      hand=3/4      OK 
+      census t=-1/4: x2max=3/4 x3max=3/4
+   t=0     s=0        hand=0        OK 
+      census t=0: x2max=1 x3max=1
+   t=1/4   s=1/32     hand=1/32     OK 
+      census t=1/4: x2max=5/4 x3max=9/8
+   t=1/2   s=1/8      hand=1/8      OK 
+      census t=1/2: x2max=3/2 x3max=5/4
+-- MC2
+   t=-1/2  s=1        hand=1        OK 
+      census t=-1/2: x2max=1/2 x3max=-1/2
+   t=-1/4  s=3/4      hand=3/4      OK 
+      census t=-1/4: x2max=3/4 x3max=1/4
+   t=0     s=0        hand=0        OK 
+      census t=0: x2max=1 x3max=1
+   t=1/4   s=1/32     hand=1/32     OK 
+      census t=1/4: x2max=5/4 x3max=9/8
+   t=1/2   s=1/8      hand=1/8      OK 
+      census t=1/2: x2max=3/2 x3max=5/4
+-- MC3
+   t=-1/2  s=1        hand=1        OK 
+      census t=-1/2: x2max=1/2 x3max=1/2
+   t=-1/4  s=3/4      hand=3/4      OK 
+      census t=-1/4: x2max=3/4 x3max=3/4
+   t=0     s=0        hand=0        OK 
+      census t=0: x2max=1 x3max=1
+   t=1/4   s=-1/4     hand=-1/4     OK 
+      census t=1/4: x2max=0 x3max=5/4
+   t=1/2   s=-3/2     hand=-3/2     OK 
+      census t=1/2: x2max=-1 x3max=3/2
+-- MC4
+   t=-1/2  s=1        hand=1        OK 
+      census t=-1/2: x2max=1/2 x3max=1/2
+   t=-1/4  s=3/4      hand=3/4      OK 
+      census t=-1/4: x2max=3/4 x3max=3/4
+   t=0     s=0        hand=0        OK 
+      census t=0: x2max=1 x3max=1
+   t=1/4   s=1/16     hand=1/16     OK 
+      census t=1/4: x2max=5/4 x3max=5/4
+   t=1/2   s=1/4      hand=1/4      OK 
+      census t=1/2: x2max=3/2 x3max=3/2
+-- MC5
+   t=-1/2  s=0        hand=0        OK 
+      census t=-1/2: x2max=0 x3max=1/2
+   t=-1/4  s=0        hand=0        OK 
+      census t=-1/4: x2max=1/2 x3max=3/4
+   t=0     s=0        hand=0        OK 
+      census t=0: x2max=1 x3max=1
+   t=1/4   s=0        hand=0        OK 
+      census t=1/4: x2max=5/4 x3max=5/4
+   t=1/2   s=0        hand=0        OK 
+      census t=1/2: x2max=3/2 x3max=3/2
+TOTAL CATCHES: 0

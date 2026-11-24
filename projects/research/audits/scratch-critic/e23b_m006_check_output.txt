@@ -1,0 +1,49 @@
+family: 145 primitive triples in [-3,3]^3; sandwich over all 342 nonzero triples
+grid sanity [box1]: sectors sampled: 6/6
+grid sanity [box2]: sectors sampled: 6/6
+== P1/P1b evaluator validation ==
+P1: 288 (tree, point) verdicts agree with Fractions
+P1b: 6 hand-computed evaluator unit tests + Fraction twins all agree
+== P2 exhaustive 3-leaf tree search (best-case ties) ==
+  [box1=[-1,1]^2] 15660 trees, 0 survivors (0.0s)
+  [box1=[-1,1]^2] 469800 trees, 0 survivors (0.8s)
+  [box1=[-1,1]^2] 923940 trees, 0 survivors (1.5s)
+  [box1=[-1,1]^2] 1378080 trees, 0 survivors (2.2s)
+  [box1=[-1,1]^2] 1832220 trees, 0 survivors (2.9s)
+P2 [box1=[-1,1]^2]: 2270700 trees searched; grid-exact 3-leaf trees: 0 (3.6s)
+  [box2=[-2,0.5]x[-0.5,3]] 15660 trees, 0 survivors (0.0s)
+  [box2=[-2,0.5]x[-0.5,3]] 469800 trees, 0 survivors (0.8s)
+  [box2=[-2,0.5]x[-0.5,3]] 923940 trees, 0 survivors (1.3s)
+  [box2=[-2,0.5]x[-0.5,3]] 1378080 trees, 0 survivors (2.0s)
+  [box2=[-2,0.5]x[-0.5,3]] 1832220 trees, 0 survivors (2.5s)
+P2 [box2=[-2,0.5]x[-0.5,3]]: 2270700 trees searched; grid-exact 3-leaf trees: 0 (2.9s)
+P2 TOTAL: exact 3-leaf trees (grid+probe verified): 0 (expected 0)
+== P3 sandwich (A)+(B) over all coefficient triples ==
+P3 [box1] grid-level (#A-pass, #B-pass, #Bp-pass) per (piece, s): {('0', 1): (115, 53, 53), ('0', -1): (115, 53, 53), ('x2', 1): (91, 56, 56), ('x2', -1): (91, 56, 56), ('x3', 1): (91, 56, 56), ('x3', -1): (91, 56, 56)}
+P3 [box1]: (A)+(B) full sandwich passes (grid+probe): []
+P3 [box1]: (A)+(B') grid-level passes: []
+P3 [box2] grid-level (#A-pass, #B-pass, #Bp-pass) per (piece, s): {('0', 1): (110, 46, 46), ('0', -1): (110, 46, 46), ('x2', 1): (141, 52, 49), ('x2', -1): (141, 52, 49), ('x3', 1): (65, 78, 74), ('x3', -1): (65, 78, 74)}
+P3 [box2]: (A)+(B) full sandwich passes (grid+probe): []
+P3 [box2]: (A)+(B') grid-level passes: []
+P3 TOTAL: (A)+(B) passes: 0; (A)+(B') grid passes: 0 (expected 0,0)
+== P4 4-leaf tree exactness (closed grids, incl. ties) ==
+P4 [box1]: 4-leaf tree exact at all 289 closed-grid points (incl. ties); fails: 0; leaf->piece: {'0': '0', 'x3': 'x3', 'x2': 'x2'}
+P4 [box2]: 4-leaf tree exact at all 609 closed-grid points (incl. ties); fails: 0; leaf->piece: {'0': '0', 'x3': 'x3', 'x2': 'x2'}
+== P5 3-leaf DAG (scope note) ==
+P5 [box1]: 3-leaf DAG (the 4-leaf tree with its two x3 leaves merged into one node) exact at all 289 points; fails: 0. Leaf count 3 = #terms (Prop 2a tight) < 4 (min tree) < 6 (oblivious): the no-3-leaf claim is TREE-specific; DAGs evade Prop 2b via non-convex leaf regions
+P5 [box2]: 3-leaf DAG (the 4-leaf tree with its two x3 leaves merged into one node) exact at all 609 points; fails: 0. Leaf count 3 = #terms (Prop 2a tight) < 4 (min tree) < 6 (oblivious): the no-3-leaf claim is TREE-specific; DAGs evade Prop 2b via non-convex leaf regions
+== P6 straddle / patterns ==
+P6 [box1]: generic points 182, realized strict-sign patterns: 6 (expected 6); per-piece sets match note: True
+P6 [box2]: generic points 462, realized strict-sign patterns: 6 (expected 6); per-piece sets match note: True
+== P7 identities ==
+P7 [box1]: sigma(x2)+sigma(x3-sigma(x2)) == max on grid: True; straddle_check.py docstring identity sigma(x2)+sigma(x3)-sigma(x2+x3) mismatches at 136/289 pts (e.g. (-0.875, 1.0)) -> docstring typo (code implements the correct identity)
+== P8 box precondition ==
+P8 [box1]: 0 interior on both axes: True; pieces present: ['0', 'x2', 'x3'] (need all 3)
+P8 [box2]: 0 interior on both axes: True; pieces present: ['0', 'x2', 'x3'] (need all 3)
+
+E23b SUMMARY:
+  exhaustive 3-leaf search: 0 exact trees (2x2270700 trees): True
+  sandwich (A)+(B) / (A)+(B'): 0 passes: True
+  6 patterns / 3 pieces on both boxes: True
+  4-leaf tree exact everywhere: True (P4)
+E23b: PASS (corroborates NO-3-LEAF-TREE)

@@ -1,0 +1,86 @@
+{
+ "verdict": "REGISTERED: the 8-key vector + the ENTIRE recorded derived vocabulary (the five recorded extras) UNDER-DETERMINES the pieces value \u2014 all 8 mismatch draws carry extras byte-identical to their classes' agreeing draws; the \u03bb203 measured extension law SHARPENED from 'the 8 keys' to 'the 8 keys + all five recorded extras'",
+ "registered": true,
+ "k1_passed": true,
+ "k2_passed": true,
+ "n_pairwise_comparisons": 85,
+ "n_pairwise_byte_identical": 85,
+ "falsifiers": 0,
+ "per_class": [
+  {
+   "class": [
+    4,
+    4,
+    5,
+    27,
+    8,
+    6,
+    9,
+    9
+   ],
+   "agree/mism": [
+    15,
+    5
+   ],
+   "values": [
+    55,
+    61,
+    67
+   ],
+   "pairwise": [
+    75,
+    75
+   ]
+  },
+  {
+   "class": [
+    6,
+    6,
+    6,
+    27,
+    8,
+    9,
+    18,
+    18
+   ],
+   "agree/mism": [
+    2,
+    1
+   ],
+   "values": [
+    158,
+    188
+   ],
+   "pairwise": [
+    2,
+    2
+   ]
+  },
+  {
+   "class": [
+    7,
+    7,
+    7,
+    27,
+    8,
+    9,
+    22,
+    22
+   ],
+   "agree/mism": [
+    4,
+    2
+   ],
+   "values": [
+    327,
+    363
+   ],
+   "pairwise": [
+    8,
+    8
+   ]
+  }
+ ],
+ "cpu_seconds": 0.005075,
+ "results_sha256": "a5187a785c96ab08c11da42e40896e93a89b91235e37118b92f03b6f0af19e52"
+}

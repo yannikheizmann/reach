@@ -1,0 +1,6 @@
+SMOKE a0: cells=4 distinct_terms=1 eval=16/16 certified(walls=0 keys=1 pieces=1) -> CLEAN
+tr-bump-a0-s0  sizes=[2, 2, 3, 1] cells=4 fp=1 maxclass=4 vis=0 invis=4 law=PASS terms=1<=keys1=True eval=16/16 CC=2 intr=0 extra=2 0.0s
+tr-bump-a1-s0  sizes=[2, 3, 2, 1] cells=16 fp=4 maxclass=6 vis=11 invis=14 law=FAIL terms=14<=keys42=True eval=64/64 CC=4 intr=2 extra=2 0.0s
+tr-bump-a2-s1  sizes=[2, 4, 2, 1] cells=17 fp=3 maxclass=7 vis=8 invis=19 law=PASS terms=14<=keys59=True eval=67/67 CC=5 intr=2 extra=3 0.0s
+EVAL AGREEMENT: 3/3 | TERMS<=KEYS: 3/3 | LAW: 2/3
+wrote results json; total 0.1s

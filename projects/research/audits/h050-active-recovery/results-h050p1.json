@@ -1,0 +1,727 @@
+{
+ "unit": "H050-P1",
+ "skeleton": "audits/h050-active-recovery/skeleton.md (as amended \u00a78, acb9339)",
+ "caps": {
+  "armA": 16384,
+  "armR": 262144
+ },
+ "r_seed": 20261123,
+ "r_grid": 1048576,
+ "smoke": "green (pencil2 + bump-1/2, legs 1-3 + leg 5)",
+ "p_det": "byte-identical double pass, timings excluded",
+ "universe": [
+  {
+   "name": "pencil2",
+   "D": 1,
+   "n_candidates": 3,
+   "G": 4,
+   "armA": {
+    "total_queries": 5,
+    "distinct_queries": 5,
+    "phases": {
+     "detection": 3,
+     "exclusion": 2,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 4,
+    "G": 4,
+    "status": "halted-certified",
+    "log_digest": "b6efad62aef68c27246db4a2d9a2a073ef5134b9b7ad25ef2456e7961a3f5ed8",
+    "seconds": 0.001,
+    "walls_observed": [
+     "-1",
+     "0",
+     "1"
+    ],
+    "recovered_walls": [
+     "-1",
+     "0",
+     "1"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "-1",
+      "0",
+      "0"
+     ],
+     [
+      "-1",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "-1",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    "leg1": "pass",
+    "leg5": "pass"
+   },
+   "armR": {
+    "total_queries": 5,
+    "distinct_queries": 5,
+    "phases": {
+     "detection": 5,
+     "exclusion": 0,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 4,
+    "G": 4,
+    "status": "halted-certified",
+    "log_digest": "91f001c34a37be0aae88657c52ff7b561ebde9b82ee6d922a83950c91c6f5796",
+    "seconds": 0.0,
+    "walls_observed": [
+     "-1",
+     "0",
+     "1"
+    ],
+    "recovered_walls": [
+     "-1",
+     "0",
+     "1"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "-1",
+      "0",
+      "0"
+     ],
+     [
+      "-1",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "-1",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   }
+  },
+  {
+   "name": "bump-1/2",
+   "D": 48,
+   "n_candidates": 2847,
+   "G": 2848,
+   "armA": {
+    "total_queries": 2849,
+    "distinct_queries": 2849,
+    "phases": {
+     "detection": 11,
+     "exclusion": 2838,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 2848,
+    "G": 2848,
+    "status": "halted-certified",
+    "log_digest": "3c5c4b1363adb67a1ae357657b82d8ea912aa59ff3a2a779fd293e7139336323",
+    "seconds": 0.291,
+    "walls_observed": [
+     "-1",
+     "-23/48",
+     "0",
+     "1/48",
+     "25/48",
+     "1"
+    ],
+    "recovered_walls": [
+     "-1",
+     "-23/48",
+     "0",
+     "1/48",
+     "25/48",
+     "1"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "-1",
+      "0",
+      "0"
+     ],
+     [
+      "-1",
+      "-23/48",
+      "1",
+      "1"
+     ],
+     [
+      "-23/48",
+      "0",
+      "2",
+      "71/48"
+     ],
+     [
+      "0",
+      "1/48",
+      "0",
+      "71/48"
+     ],
+     [
+      "1/48",
+      "25/48",
+      "-2",
+      "73/48"
+     ],
+     [
+      "25/48",
+      "1",
+      "-1",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   },
+   "armR": {
+    "total_queries": 20074,
+    "distinct_queries": 20033,
+    "phases": {
+     "detection": 699,
+     "exclusion": 19375,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 2848,
+    "G": 2848,
+    "status": "halted-certified",
+    "log_digest": "f273f3936f2afbed4d40741374239973401e1ad160094949bd415116b91d4794",
+    "seconds": 1.844,
+    "walls_observed": [
+     "-1",
+     "-23/48",
+     "0",
+     "1/48",
+     "25/48",
+     "1"
+    ],
+    "recovered_walls": [
+     "-1",
+     "-23/48",
+     "0",
+     "1/48",
+     "25/48",
+     "1"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "-1",
+      "0",
+      "0"
+     ],
+     [
+      "-1",
+      "-23/48",
+      "1",
+      "1"
+     ],
+     [
+      "-23/48",
+      "0",
+      "2",
+      "71/48"
+     ],
+     [
+      "0",
+      "1/48",
+      "0",
+      "71/48"
+     ],
+     [
+      "1/48",
+      "25/48",
+      "-2",
+      "73/48"
+     ],
+     [
+      "25/48",
+      "1",
+      "-1",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   }
+  },
+  {
+   "name": "bump-1/8",
+   "D": 48,
+   "n_candidates": 2847,
+   "G": 2848,
+   "armA": {
+    "total_queries": 2849,
+    "distinct_queries": 2849,
+    "phases": {
+     "detection": 11,
+     "exclusion": 2838,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 2848,
+    "G": 2848,
+    "status": "halted-certified",
+    "log_digest": "3c5c4b1363adb67a1ae357657b82d8ea912aa59ff3a2a779fd293e7139336323",
+    "seconds": 0.312,
+    "walls_observed": [
+     "-1",
+     "-5/48",
+     "0",
+     "1/48",
+     "7/48",
+     "1"
+    ],
+    "recovered_walls": [
+     "-1",
+     "-5/48",
+     "0",
+     "1/48",
+     "7/48",
+     "1"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "-1",
+      "0",
+      "0"
+     ],
+     [
+      "-1",
+      "-5/48",
+      "1",
+      "1"
+     ],
+     [
+      "-5/48",
+      "0",
+      "2",
+      "53/48"
+     ],
+     [
+      "0",
+      "1/48",
+      "0",
+      "53/48"
+     ],
+     [
+      "1/48",
+      "7/48",
+      "-2",
+      "55/48"
+     ],
+     [
+      "7/48",
+      "1",
+      "-1",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   },
+   "armR": {
+    "total_queries": 20074,
+    "distinct_queries": 20033,
+    "phases": {
+     "detection": 707,
+     "exclusion": 19367,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 2848,
+    "G": 2848,
+    "status": "halted-certified",
+    "log_digest": "f273f3936f2afbed4d40741374239973401e1ad160094949bd415116b91d4794",
+    "seconds": 1.908,
+    "walls_observed": [
+     "-1",
+     "-5/48",
+     "0",
+     "1/48",
+     "7/48",
+     "1"
+    ],
+    "recovered_walls": [
+     "-1",
+     "-5/48",
+     "0",
+     "1/48",
+     "7/48",
+     "1"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "-1",
+      "0",
+      "0"
+     ],
+     [
+      "-1",
+      "-5/48",
+      "1",
+      "1"
+     ],
+     [
+      "-5/48",
+      "0",
+      "2",
+      "53/48"
+     ],
+     [
+      "0",
+      "1/48",
+      "0",
+      "53/48"
+     ],
+     [
+      "1/48",
+      "7/48",
+      "-2",
+      "55/48"
+     ],
+     [
+      "7/48",
+      "1",
+      "-1",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   }
+  },
+  {
+   "name": "bump-1/32",
+   "D": 96,
+   "n_candidates": 11223,
+   "G": 11224,
+   "armA": {
+    "total_queries": 11225,
+    "distinct_queries": 11225,
+    "phases": {
+     "detection": 11,
+     "exclusion": 11214,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 11224,
+    "G": 11224,
+    "status": "halted-certified",
+    "log_digest": "aa43033630680ae7fc3824f584f7249a41d1c6c5403a397c74da790b1c4c89eb",
+    "seconds": 1.214,
+    "walls_observed": [
+     "-1",
+     "-1/96",
+     "0",
+     "1/48",
+     "5/96",
+     "1"
+    ],
+    "recovered_walls": [
+     "-1",
+     "-1/96",
+     "0",
+     "1/48",
+     "5/96",
+     "1"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "-1",
+      "0",
+      "0"
+     ],
+     [
+      "-1",
+      "-1/96",
+      "1",
+      "1"
+     ],
+     [
+      "-1/96",
+      "0",
+      "2",
+      "97/96"
+     ],
+     [
+      "0",
+      "1/48",
+      "0",
+      "97/96"
+     ],
+     [
+      "1/48",
+      "5/96",
+      "-2",
+      "101/96"
+     ],
+     [
+      "5/96",
+      "1",
+      "-1",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   },
+   "armR": {
+    "total_queries": 117605,
+    "distinct_queries": 115976,
+    "phases": {
+     "detection": 1974,
+     "exclusion": 115631,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 11224,
+    "G": 11224,
+    "status": "halted-certified",
+    "log_digest": "98bf4d4f311e5011aec95a54a635cacb0b32c6c8c24ab4af3099e6302c2b351a",
+    "seconds": 10.987,
+    "walls_observed": [
+     "-1",
+     "-1/96",
+     "0",
+     "1/48",
+     "5/96",
+     "1"
+    ],
+    "recovered_walls": [
+     "-1",
+     "-1/96",
+     "0",
+     "1/48",
+     "5/96",
+     "1"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "-1",
+      "0",
+      "0"
+     ],
+     [
+      "-1",
+      "-1/96",
+      "1",
+      "1"
+     ],
+     [
+      "-1/96",
+      "0",
+      "2",
+      "97/96"
+     ],
+     [
+      "0",
+      "1/48",
+      "0",
+      "97/96"
+     ],
+     [
+      "1/48",
+      "5/96",
+      "-2",
+      "101/96"
+     ],
+     [
+      "5/96",
+      "1",
+      "-1",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   }
+  },
+  {
+   "name": "bump-1/128",
+   "D": 384,
+   "n_candidates": 179759,
+   "G": 179760,
+   "armA": {
+    "total_queries": 16384,
+    "distinct_queries": 16384,
+    "phases": {
+     "detection": 0,
+     "exclusion": 16384,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 16379,
+    "G": 179760,
+    "status": "CAP-EXHAUSTED",
+    "log_digest": "732d64d18a6f4a6646f706d4641210f576cb29abe4e378bc39fdfea67d5e9d7e",
+    "seconds": 3.3,
+    "walls_observed": [],
+    "largest_pinned_gap_run": 16379,
+    "leg1": "n/a (cap-exhausted; no certified claim)"
+   },
+   "armR": {
+    "total_queries": 262144,
+    "distinct_queries": 254058,
+    "phases": {
+     "detection": 1079,
+     "exclusion": 261065,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 124998,
+    "G": 179760,
+    "status": "CAP-EXHAUSTED",
+    "log_digest": "18592b935418f5569c5e582d006bc42aed89e512eadb3bd2c84a5cb7849527bb",
+    "seconds": 27.494,
+    "walls_observed": [
+     "-1",
+     "0",
+     "5/384",
+     "1/48",
+     "11/384",
+     "1"
+    ],
+    "largest_pinned_gap_run": 101,
+    "leg1": "n/a (cap-exhausted; no certified claim)"
+   }
+  },
+  {
+   "name": "nu-1|-7|0",
+   "D": 1,
+   "n_candidates": 3,
+   "G": 4,
+   "armA": {
+    "total_queries": 5,
+    "distinct_queries": 5,
+    "phases": {
+     "detection": 1,
+     "exclusion": 4,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 4,
+    "G": 4,
+    "status": "halted-certified",
+    "log_digest": "b6efad62aef68c27246db4a2d9a2a073ef5134b9b7ad25ef2456e7961a3f5ed8",
+    "seconds": 0.001,
+    "walls_observed": [
+     "0"
+    ],
+    "recovered_walls": [
+     "0"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "2",
+      "1",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   },
+   "armR": {
+    "total_queries": 5,
+    "distinct_queries": 5,
+    "phases": {
+     "detection": 2,
+     "exclusion": 3,
+     "location": 0,
+     "terms": 0
+    },
+    "pinned_gaps": 4,
+    "G": 4,
+    "status": "halted-certified",
+    "log_digest": "91f001c34a37be0aae88657c52ff7b561ebde9b82ee6d922a83950c91c6f5796",
+    "seconds": 0.0,
+    "walls_observed": [
+     "0"
+    ],
+    "recovered_walls": [
+     "0"
+    ],
+    "recovered_pieces": [
+     [
+      "-2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "2",
+      "1",
+      "0"
+     ]
+    ],
+    "leg1": "pass"
+   }
+  }
+ ],
+ "wall_seconds": 97.666
+}

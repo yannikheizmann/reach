@@ -1,0 +1,3135 @@
+[PASS] geometry: unit square has 4 vertices
+[PASS] geometry: unit square area == 1
+[PASS] geometry: unit square is a CCW rotation of the canonical cycle
+[PASS] geometry: right triangle area == 1/2
+[PASS] geometry: rational-vertex triangle area == independent cross-product value
+[PASS] geometry: clip keeps (0,0),(1,0) and cuts at (0,1/2)
+[PASS] geometry: clip area equals exact integral 1/4
+[PASS] geometry L2: CW ring has negative signed area
+[PASS] geometry L2: ccw_order fixes CW input
+[PASS] cache L1: value-equal keys hit one entry (content-keyed, no id())
+[PASS] cache L1: repeated key hits
+[PASS] geometry: wall_intersection x=1 & y=2 -> (1,2)
+[PASS] geometry: wall_intersection x=1 & x+y=3 -> (1,2)
+[PASS] geometry: wall_intersection y=2 & x+y=3 -> (1,2)
+[PASS] geometry: wall_intersection x-y=0 & x+y=3 -> (3/2,3/2)
+[PASS] geometry: parallel walls -> None
+[PASS] factor merge: constant factor chain spans the domain
+[PASS] factor merge: trailing merge ends at domain end
+[PASS] factor merge: mid merge chain [-4,3,8] slopes [0,1]
+[PASS] factor merge: reconstruction exact on merged pieces
+[PASS] control (i): relu(x1)+relu(x2) CERTIFIED separable
+[PASS] control (i): coverage identity exact on the separable control
+[PASS] control (i): LB == 0 on the separable control
+[PASS] control (i): u factor has breakpoints [-M,0,M] slopes [0,1]
+[PASS] control (i): byte accounting present (bytes_sep/bytes_region)
+[PASS] control (i): separable control is NOT a kink-escape
+[PASS] control (ii): mixed net REJECTED
+[PASS] control (ii): witness is exact and nonzero
+[PASS] control (ii): LB_rect >= 1/2 (known rectangle)
+[PASS] control (ii): LB_H >= 1/2 (known H value 2 at (1,1))
+[PASS] control (ii): LB > 0 rigorous
+[PASS] control (ii): coverage identity exact on the mixed net
+[PASS] universe: 28 cohort + 408 family + 6 D-nets = 414+28
+== SELF-TEST BATTERY: 33/33 cases PASS ==
+exp-049 H016 certified additive-separability census (frozen prereg 1870ad1)
+== stratum 1: the 28-net cohort ==
+  [rand02] stage build done at 1.22s
+  [rand02] stage strips done at 1.22s
+  [rand02] stage refine_certify_coverage done at 1.24s
+  [rand02] stage rect_lb done at 1.25s
+  [rand02] stage bounds done at 1.25s
+  [rand02] stage factors_bytes done at 1.25s
+[rand02] separable=False  nu=23/288  beta=1291/5832  (1.25s)
+  [rand03] stage build done at 0.18s
+  [rand03] stage strips done at 0.18s
+  [rand03] stage refine_certify_coverage done at 0.20s
+  [rand03] stage rect_lb done at 0.20s
+  [rand03] stage bounds done at 0.20s
+  [rand03] stage factors_bytes done at 0.20s
+[rand03] separable=False  nu=11/864  beta=55/23832  (0.20s)
+  [rand05] stage build done at 0.08s
+  [rand05] stage strips done at 0.08s
+  [rand05] stage refine_certify_coverage done at 0.10s
+  [rand05] stage rect_lb done at 0.10s
+  [rand05] stage bounds done at 0.10s
+  [rand05] stage factors_bytes done at 0.10s
+[rand05] separable=False  nu=5/72  beta=5/72  (0.10s)
+  [rand06] stage build done at 1.20s
+  [rand06] stage strips done at 1.20s
+  [rand06] stage refine_certify_coverage done at 1.22s
+  [rand06] stage rect_lb done at 1.23s
+  [rand06] stage bounds done at 1.23s
+  [rand06] stage factors_bytes done at 1.23s
+[rand06] separable=False  nu=83/1152  beta=16901/143808  (1.23s)
+  [rand15] stage build done at 0.09s
+  [rand15] stage strips done at 0.09s
+  [rand15] stage refine_certify_coverage done at 0.10s
+  [rand15] stage rect_lb done at 0.11s
+  [rand15] stage bounds done at 0.11s
+  [rand15] stage factors_bytes done at 0.11s
+[rand15] separable=False  nu=61/1728  beta=619/10656  (0.11s)
+  [rand22] stage build done at 1.22s
+  [rand22] stage strips done at 1.22s
+  [rand22] stage refine_certify_coverage done at 1.24s
+  [rand22] stage rect_lb done at 1.25s
+  [rand22] stage bounds done at 1.25s
+  [rand22] stage factors_bytes done at 1.25s
+[rand22] separable=False  nu=1/12  beta=1045/12888  (1.25s)
+  [rand23] stage build done at 0.42s
+  [rand23] stage strips done at 0.42s
+  [rand23] stage refine_certify_coverage done at 0.44s
+  [rand23] stage rect_lb done at 0.45s
+  [rand23] stage bounds done at 0.45s
+  [rand23] stage factors_bytes done at 0.45s
+[rand23] separable=False  nu=163/1152  beta=6839/38832  (0.45s)
+  [rand27] stage build done at 0.42s
+  [rand27] stage strips done at 0.42s
+  [rand27] stage refine_certify_coverage done at 0.44s
+  [rand27] stage rect_lb done at 0.45s
+  [rand27] stage bounds done at 0.45s
+  [rand27] stage factors_bytes done at 0.45s
+[rand27] separable=False  nu=121/288  beta=5467/14240  (0.45s)
+  [rand30] stage build done at 0.08s
+  [rand30] stage strips done at 0.08s
+  [rand30] stage refine_certify_coverage done at 0.10s
+  [rand30] stage rect_lb done at 0.10s
+  [rand30] stage bounds done at 0.10s
+  [rand30] stage factors_bytes done at 0.10s
+[rand30] separable=False  nu=7/144  beta=7/144  (0.10s)
+  [rand07] stage build done at 1.08s
+  [rand07] stage strips done at 1.08s
+  [rand07] stage refine_certify_coverage done at 1.10s
+  [rand07] stage rect_lb done at 1.11s
+  [rand07] stage bounds done at 1.11s
+  [rand07] stage factors_bytes done at 1.11s
+[rand07] separable=False  nu=25/432  beta=63511/338976  (1.11s)
+  [rand08] stage build done at 1.25s
+  [rand08] stage strips done at 1.25s
+  [rand08] stage refine_certify_coverage done at 1.26s
+  [rand08] stage rect_lb done at 1.28s
+  [rand08] stage bounds done at 1.28s
+  [rand08] stage factors_bytes done at 1.28s
+[rand08] separable=False  nu=23/432  beta=733/12624  (1.28s)
+  [rand09] stage build done at 1.20s
+  [rand09] stage strips done at 1.20s
+  [rand09] stage refine_certify_coverage done at 1.22s
+  [rand09] stage rect_lb done at 1.23s
+  [rand09] stage bounds done at 1.23s
+  [rand09] stage factors_bytes done at 1.23s
+[rand09] separable=False  nu=47/768  beta=391/8064  (1.23s)
+  [rand10] stage build done at 0.08s
+  [rand10] stage strips done at 0.08s
+  [rand10] stage refine_certify_coverage done at 0.09s
+  [rand10] stage rect_lb done at 0.10s
+  [rand10] stage bounds done at 0.10s
+  [rand10] stage factors_bytes done at 0.10s
+[rand10] separable=False  nu=5/1152  beta=25/1504  (0.10s)
+  [rand11] stage build done at 0.11s
+  [rand11] stage strips done at 0.11s
+  [rand11] stage refine_certify_coverage done at 0.12s
+  [rand11] stage rect_lb done at 0.13s
+  [rand11] stage bounds done at 0.13s
+  [rand11] stage factors_bytes done at 0.13s
+[rand11] separable=False  nu=49/3456  beta=13/270  (0.13s)
+  [rand12] stage build done at 0.42s
+  [rand12] stage strips done at 0.42s
+  [rand12] stage refine_certify_coverage done at 0.44s
+  [rand12] stage rect_lb done at 0.45s
+  [rand12] stage bounds done at 0.45s
+  [rand12] stage factors_bytes done at 0.45s
+[rand12] separable=False  nu=269/1728  beta=100835/238272  (0.45s)
+  [rand14] stage build done at 0.07s
+  [rand14] stage strips done at 0.07s
+  [rand14] stage refine_certify_coverage done at 0.09s
+  [rand14] stage rect_lb done at 0.09s
+  [rand14] stage bounds done at 0.09s
+  [rand14] stage factors_bytes done at 0.09s
+[rand14] separable=False  nu=35/144  beta=847/2568  (0.09s)
+  [rand16] stage build done at 0.08s
+  [rand16] stage strips done at 0.08s
+  [rand16] stage refine_certify_coverage done at 0.10s
+  [rand16] stage rect_lb done at 0.10s
+  [rand16] stage bounds done at 0.10s
+  [rand16] stage factors_bytes done at 0.10s
+[rand16] separable=False  nu=1/32  beta=1/32  (0.10s)
+  [rand17] stage build done at 1.07s
+  [rand17] stage strips done at 1.07s
+  [rand17] stage refine_certify_coverage done at 1.08s
+  [rand17] stage rect_lb done at 1.10s
+  [rand17] stage bounds done at 1.10s
+  [rand17] stage factors_bytes done at 1.10s
+[rand17] separable=False  nu=1/16  beta=201/9088  (1.10s)
+  [rand18] stage build done at 0.45s
+  [rand18] stage strips done at 0.45s
+  [rand18] stage refine_certify_coverage done at 0.46s
+  [rand18] stage rect_lb done at 0.48s
+  [rand18] stage bounds done at 0.48s
+  [rand18] stage factors_bytes done at 0.48s
+[rand18] separable=False  nu=113/1728  beta=56587/378720  (0.48s)
+  [rand19] stage build done at 1.25s
+  [rand19] stage strips done at 1.25s
+  [rand19] stage refine_certify_coverage done at 1.27s
+  [rand19] stage rect_lb done at 1.28s
+  [rand19] stage bounds done at 1.28s
+  [rand19] stage factors_bytes done at 1.28s
+[rand19] separable=False  nu=7/128  beta=4135/84192  (1.28s)
+  [rand20] stage build done at 1.08s
+  [rand20] stage strips done at 1.08s
+  [rand20] stage refine_certify_coverage done at 1.10s
+  [rand20] stage rect_lb done at 1.11s
+  [rand20] stage bounds done at 1.11s
+  [rand20] stage factors_bytes done at 1.11s
+[rand20] separable=False  nu=49/768  beta=275/4992  (1.11s)
+  [rand21] stage build done at 0.18s
+  [rand21] stage strips done at 0.18s
+  [rand21] stage refine_certify_coverage done at 0.20s
+  [rand21] stage rect_lb done at 0.20s
+  [rand21] stage bounds done at 0.20s
+  [rand21] stage factors_bytes done at 0.20s
+[rand21] separable=False  nu=119/3456  beta=1/432  (0.20s)
+  [rand24] stage build done at 0.17s
+  [rand24] stage strips done at 0.17s
+  [rand24] stage refine_certify_coverage done at 0.19s
+  [rand24] stage rect_lb done at 0.19s
+  [rand24] stage bounds done at 0.19s
+  [rand24] stage factors_bytes done at 0.19s
+[rand24] separable=False  nu=5/72  beta=25/1494  (0.19s)
+  [rand26] stage build done at 0.49s
+  [rand26] stage strips done at 0.49s
+  [rand26] stage refine_certify_coverage done at 0.50s
+  [rand26] stage rect_lb done at 0.52s
+  [rand26] stage bounds done at 0.52s
+  [rand26] stage factors_bytes done at 0.52s
+[rand26] separable=False  nu=319/2304  beta=1557/9472  (0.52s)
+  [rand29] stage build done at 0.49s
+  [rand29] stage strips done at 0.49s
+  [rand29] stage refine_certify_coverage done at 0.51s
+  [rand29] stage rect_lb done at 0.53s
+  [rand29] stage bounds done at 0.53s
+  [rand29] stage factors_bytes done at 0.53s
+[rand29] separable=False  nu=91/2304  beta=5439/76672  (0.53s)
+  [rand01] stage build done at 0.08s
+  [rand01] stage strips done at 0.08s
+  [rand01] stage refine_certify_coverage done at 0.10s
+  [rand01] stage rect_lb done at 0.10s
+  [rand01] stage bounds done at 0.10s
+  [rand01] stage factors_bytes done at 0.10s
+[rand01] separable=False  nu=1331/6912  beta=5489/25548  (0.10s)
+  [rand04] stage build done at 0.43s
+  [rand04] stage strips done at 0.43s
+  [rand04] stage refine_certify_coverage done at 0.45s
+  [rand04] stage rect_lb done at 0.46s
+  [rand04] stage bounds done at 0.46s
+  [rand04] stage factors_bytes done at 0.46s
+[rand04] separable=False  nu=1031/11520  beta=983/7808  (0.46s)
+  [rand25] stage build done at 0.10s
+  [rand25] stage strips done at 0.10s
+  [rand25] stage refine_certify_coverage done at 0.14s
+  [rand25] stage rect_lb done at 0.15s
+  [rand25] stage bounds done at 0.15s
+  [rand25] stage factors_bytes done at 0.15s
+[rand25] separable=False  nu=7/36  beta=7/36  (0.15s)
+== stratum 2: the 414-net degenerate universe ==
+  [fam(w=1,d=-7,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=-7,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=-7,nu=-2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-7,nu=-2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-7,nu=-2)] stage bounds done at 0.05s
+  [fam(w=1,d=-7,nu=-2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-7,nu=-2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-7,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=-7,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=-7,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-7,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=1,d=-7,nu=-1)] stage bounds done at 0.03s
+  [fam(w=1,d=-7,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=1,d=-7,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=-7,nu=-1/2)] stage build done at 0.03s
+  [fam(w=1,d=-7,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=1,d=-7,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-7,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-7,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=-7,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-7,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-7,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=-7,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=-7,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-7,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=1,d=-7,nu=0)] stage bounds done at 0.03s
+  [fam(w=1,d=-7,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=1,d=-7,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=-7,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=-7,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=-7,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-7,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-7,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=1,d=-7,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-7,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-7,nu=1)] stage build done at 0.05s
+  [fam(w=1,d=-7,nu=1)] stage strips done at 0.05s
+  [fam(w=1,d=-7,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-7,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-7,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=-7,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-7,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-7,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=-7,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=-7,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-7,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-7,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=1,d=-7,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-7,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-7,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=-7,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=-7,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-7,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-7,nu=2)] stage bounds done at 0.05s
+  [fam(w=1,d=-7,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-7,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-5,nu=-2)] stage build done at 0.03s
+  [fam(w=1,d=-5,nu=-2)] stage strips done at 0.03s
+  [fam(w=1,d=-5,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-5,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-5,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=-5,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-5,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-5,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=-5,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=-5,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-5,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=1,d=-5,nu=-1)] stage bounds done at 0.03s
+  [fam(w=1,d=-5,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=1,d=-5,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=-5,nu=-1/2)] stage build done at 0.03s
+  [fam(w=1,d=-5,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=1,d=-5,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-5,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-5,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=-5,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-5,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-5,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=-5,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=-5,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-5,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=1,d=-5,nu=0)] stage bounds done at 0.03s
+  [fam(w=1,d=-5,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=1,d=-5,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=-5,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=-5,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=-5,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-5,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-5,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=1,d=-5,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-5,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-5,nu=1)] stage build done at 0.05s
+  [fam(w=1,d=-5,nu=1)] stage strips done at 0.05s
+  [fam(w=1,d=-5,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-5,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-5,nu=1)] stage bounds done at 0.05s
+  [fam(w=1,d=-5,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-5,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-5,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=-5,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=-5,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-5,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-5,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=1,d=-5,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-5,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-5,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=-5,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=-5,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-5,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-5,nu=2)] stage bounds done at 0.05s
+  [fam(w=1,d=-5,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-5,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-4,nu=-2)] stage build done at 0.03s
+  [fam(w=1,d=-4,nu=-2)] stage strips done at 0.03s
+  [fam(w=1,d=-4,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-4,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-4,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=-4,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-4,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-4,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=-4,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=-4,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-4,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=1,d=-4,nu=-1)] stage bounds done at 0.03s
+  [fam(w=1,d=-4,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=1,d=-4,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=-4,nu=-1/2)] stage build done at 0.03s
+  [fam(w=1,d=-4,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=1,d=-4,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-4,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-4,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=-4,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-4,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-4,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=-4,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=-4,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-4,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=1,d=-4,nu=0)] stage bounds done at 0.03s
+  [fam(w=1,d=-4,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=1,d=-4,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=-4,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=-4,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=-4,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-4,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-4,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=1,d=-4,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-4,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-4,nu=1)] stage build done at 0.05s
+  [fam(w=1,d=-4,nu=1)] stage strips done at 0.05s
+  [fam(w=1,d=-4,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-4,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-4,nu=1)] stage bounds done at 0.05s
+  [fam(w=1,d=-4,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-4,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-4,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=-4,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=-4,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-4,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-4,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=1,d=-4,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-4,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-4,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=-4,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=-4,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-4,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-4,nu=2)] stage bounds done at 0.05s
+  [fam(w=1,d=-4,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-4,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-3,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=-3,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=-3,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-3,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-3,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=-3,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-3,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-3,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=-3,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=-3,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-3,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=1,d=-3,nu=-1)] stage bounds done at 0.03s
+  [fam(w=1,d=-3,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=1,d=-3,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=-3,nu=-1/2)] stage build done at 0.03s
+  [fam(w=1,d=-3,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=1,d=-3,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-3,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-3,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=-3,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-3,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-3,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=-3,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=-3,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-3,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=1,d=-3,nu=0)] stage bounds done at 0.03s
+  [fam(w=1,d=-3,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=1,d=-3,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=-3,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=-3,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=-3,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-3,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-3,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=1,d=-3,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-3,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-3,nu=1)] stage build done at 0.05s
+  [fam(w=1,d=-3,nu=1)] stage strips done at 0.05s
+  [fam(w=1,d=-3,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-3,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-3,nu=1)] stage bounds done at 0.05s
+  [fam(w=1,d=-3,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-3,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-3,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=-3,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=-3,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-3,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-3,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=1,d=-3,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-3,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-3,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=-3,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=-3,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=-3,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=-3,nu=2)] stage bounds done at 0.05s
+  [fam(w=1,d=-3,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=-3,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=-2,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=-2,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=-2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=-2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-2,nu=-1)] stage build done at 0.04s
+  [fam(w=1,d=-2,nu=-1)] stage strips done at 0.04s
+  [fam(w=1,d=-2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=-2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=-2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=-2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=-2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-2,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=-2,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=-2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-2,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=-2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-2,nu=1/2)] stage build done at 0.06s
+  [fam(w=1,d=-2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=1,d=-2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=-2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-2,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=-2,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=-2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-2,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=-2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-2,nu=3/2)] stage build done at 0.06s
+  [fam(w=1,d=-2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=1,d=-2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=-2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-2,nu=2)] stage build done at 0.06s
+  [fam(w=1,d=-2,nu=2)] stage strips done at 0.06s
+  [fam(w=1,d=-2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-2,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=-2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-3/2,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=-3/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=-3/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-3/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-3/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=-3/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-3/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-3/2,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=-3/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=-3/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-3/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-3/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=-3/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-3/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-3/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=-3/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=-3/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-3/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-3/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=-3/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-3/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-3/2,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=-3/2,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=-3/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-3/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-3/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=-3/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-3/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-3/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=1,d=-3/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=1,d=-3/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-3/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-3/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=-3/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-3/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-3/2,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=-3/2,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=-3/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-3/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-3/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=-3/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-3/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-3/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=1,d=-3/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=1,d=-3/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-3/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-3/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=-3/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-3/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-3/2,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=-3/2,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=-3/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-3/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-3/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=-3/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-3/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-1,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=-1,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=-1,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-1,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-1,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=-1,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-1,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-1,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=-1,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=-1,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-1,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-1,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=-1,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-1,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-1,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=-1,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=-1,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-1,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-1,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=-1,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-1,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-1,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=-1,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=-1,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=-1,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-1,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=-1,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-1,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-1,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=-1,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=-1,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-1,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-1,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=-1,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-1,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-1,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=-1,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=-1,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-1,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-1,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=-1,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-1,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-1,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=-1,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=-1,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-1,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-1,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=-1,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-1,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-1,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=-1,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=-1,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-1,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-1,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=-1,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-1,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-1/2,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=-1/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=-1/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-1/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-1/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=-1/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-1/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-1/2,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=-1/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=-1/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-1/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-1/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=-1/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-1/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-1/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=-1/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=-1/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-1/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-1/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=-1/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-1/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-1/2,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=-1/2,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=-1/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=-1/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=-1/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=-1/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=-1/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=-1/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=1,d=-1/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=1,d=-1/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-1/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-1/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=-1/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-1/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-1/2,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=-1/2,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=-1/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-1/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-1/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=-1/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-1/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-1/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=1,d=-1/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=1,d=-1/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-1/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-1/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=-1/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-1/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=-1/2,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=-1/2,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=-1/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=-1/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=-1/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=-1/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=-1/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=0,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=0,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=0,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=0,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=0,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=0,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=0,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=0,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=0,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=0,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=0,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=0,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=0,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=0,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=0,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=0,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=0,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=0,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=0,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=0,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=0,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=0,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=0,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=0,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=0,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=0,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=0,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=0,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=0,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=0,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=0,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=0,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=0,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=0,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=0,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=0,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=0,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=0,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=0,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=0,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=0,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=0,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=0,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=0,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=0,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=0,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=0,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=0,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=0,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=0,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=0,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=0,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=0,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=0,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=0,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=0,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=1/2,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=1/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=1/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=1/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=1/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=1/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=1/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=1/2,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=1/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=1/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=1/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=1/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=1/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=1/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=1/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=1/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=1/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=1/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=1/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=1/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=1/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=1/2,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=1/2,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=1/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=1/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=1/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=1/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=1/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=1/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=1,d=1/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=1,d=1/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=1/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=1/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=1/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=1/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=1/2,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=1/2,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=1/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=1/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=1/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=1/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=1/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=1/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=1,d=1/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=1,d=1/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=1/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=1/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=1/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=1/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=1/2,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=1/2,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=1/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=1/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=1/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=1/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=1/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=1,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=1,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=1,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=1,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=1,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=1,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=1,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=1,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=1,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=1,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=1,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=1,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=1,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=1,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=1,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=1,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=1,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=1,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=1,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=1,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=1,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=1,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=1,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=1,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=1,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=1,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=1,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=1,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=1,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=1,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=1,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=1,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=1,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=1,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=1,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=1,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=1,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=1,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=1,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=1,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=1,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=1,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=1,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=1,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=1,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=1,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=1,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=1,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=1,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=1,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=1,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=1,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=1,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=1,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=1,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=1,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=3/2,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=3/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=3/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=3/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=3/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=3/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=3/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=3/2,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=3/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=3/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=3/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=3/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=3/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=3/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=3/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=3/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=3/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=3/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=3/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=3/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=3/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=3/2,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=3/2,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=3/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=3/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=3/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=3/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=3/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=3/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=1,d=3/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=1,d=3/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=3/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=3/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=3/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=3/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=3/2,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=3/2,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=3/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=3/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=3/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=3/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=3/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=3/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=1,d=3/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=1,d=3/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=3/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=3/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=3/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=3/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=3/2,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=3/2,nu=2)] stage strips done at 0.06s
+  [fam(w=1,d=3/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=3/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=3/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=3/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=3/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=2,nu=-2)] stage build done at 0.04s
+  [fam(w=1,d=2,nu=-2)] stage strips done at 0.04s
+  [fam(w=1,d=2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=2,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=2,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=1,d=2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=1,d=2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=1,d=2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=1,d=2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=1,d=2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=2,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=2,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=1,d=2,nu=0)] stage bounds done at 0.04s
+  [fam(w=1,d=2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=1,d=2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=2,nu=1/2)] stage build done at 0.06s
+  [fam(w=1,d=2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=1,d=2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=1,d=2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=2,nu=1)] stage build done at 0.06s
+  [fam(w=1,d=2,nu=1)] stage strips done at 0.06s
+  [fam(w=1,d=2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=2,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=2,nu=3/2)] stage build done at 0.06s
+  [fam(w=1,d=2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=1,d=2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=1,d=2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=2,nu=2)] stage build done at 0.06s
+  [fam(w=1,d=2,nu=2)] stage strips done at 0.06s
+  [fam(w=1,d=2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=1,d=2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=2,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=3,nu=-2)] stage build done at 0.03s
+  [fam(w=1,d=3,nu=-2)] stage strips done at 0.03s
+  [fam(w=1,d=3,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=3,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=3,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=3,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=3,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=3,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=3,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=3,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=3,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=1,d=3,nu=-1)] stage bounds done at 0.03s
+  [fam(w=1,d=3,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=1,d=3,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=3,nu=-1/2)] stage build done at 0.03s
+  [fam(w=1,d=3,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=1,d=3,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=3,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=3,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=3,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=3,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=3,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=3,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=3,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=3,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=1,d=3,nu=0)] stage bounds done at 0.03s
+  [fam(w=1,d=3,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=1,d=3,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=3,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=3,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=3,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=3,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=3,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=1,d=3,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=3,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=3,nu=1)] stage build done at 0.05s
+  [fam(w=1,d=3,nu=1)] stage strips done at 0.05s
+  [fam(w=1,d=3,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=3,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=1,d=3,nu=1)] stage bounds done at 0.06s
+  [fam(w=1,d=3,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=1,d=3,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=3,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=3,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=3,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=3,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=3,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=1,d=3,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=3,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=3,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=3,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=3,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=3,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=3,nu=2)] stage bounds done at 0.05s
+  [fam(w=1,d=3,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=3,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=4,nu=-2)] stage build done at 0.03s
+  [fam(w=1,d=4,nu=-2)] stage strips done at 0.03s
+  [fam(w=1,d=4,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=4,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=4,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=4,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=4,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=4,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=4,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=4,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=4,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=1,d=4,nu=-1)] stage bounds done at 0.03s
+  [fam(w=1,d=4,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=1,d=4,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=4,nu=-1/2)] stage build done at 0.03s
+  [fam(w=1,d=4,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=1,d=4,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=4,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=4,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=4,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=4,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=4,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=4,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=4,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=4,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=1,d=4,nu=0)] stage bounds done at 0.03s
+  [fam(w=1,d=4,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=1,d=4,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=4,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=4,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=4,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=4,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=4,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=1,d=4,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=4,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=4,nu=1)] stage build done at 0.05s
+  [fam(w=1,d=4,nu=1)] stage strips done at 0.05s
+  [fam(w=1,d=4,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=4,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=1,d=4,nu=1)] stage bounds done at 0.05s
+  [fam(w=1,d=4,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=1,d=4,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=4,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=4,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=4,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=4,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=4,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=1,d=4,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=4,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=4,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=4,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=4,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=4,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=4,nu=2)] stage bounds done at 0.05s
+  [fam(w=1,d=4,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=4,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=5,nu=-2)] stage build done at 0.03s
+  [fam(w=1,d=5,nu=-2)] stage strips done at 0.03s
+  [fam(w=1,d=5,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=5,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=5,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=5,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=5,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=5,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=5,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=5,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=5,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=1,d=5,nu=-1)] stage bounds done at 0.03s
+  [fam(w=1,d=5,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=1,d=5,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=5,nu=-1/2)] stage build done at 0.03s
+  [fam(w=1,d=5,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=1,d=5,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=5,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=5,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=5,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=5,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=5,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=5,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=5,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=5,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=1,d=5,nu=0)] stage bounds done at 0.03s
+  [fam(w=1,d=5,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=1,d=5,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=5,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=5,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=5,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=5,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=5,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=1,d=5,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=5,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=5,nu=1)] stage build done at 0.05s
+  [fam(w=1,d=5,nu=1)] stage strips done at 0.05s
+  [fam(w=1,d=5,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=5,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=1,d=5,nu=1)] stage bounds done at 0.05s
+  [fam(w=1,d=5,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=1,d=5,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=5,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=5,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=5,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=5,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=5,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=1,d=5,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=5,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=5,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=5,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=5,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=5,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=1,d=5,nu=2)] stage bounds done at 0.06s
+  [fam(w=1,d=5,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=1,d=5,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=1,d=7,nu=-2)] stage build done at 0.03s
+  [fam(w=1,d=7,nu=-2)] stage strips done at 0.03s
+  [fam(w=1,d=7,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=7,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=7,nu=-2)] stage bounds done at 0.04s
+  [fam(w=1,d=7,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=7,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=7,nu=-1)] stage build done at 0.03s
+  [fam(w=1,d=7,nu=-1)] stage strips done at 0.03s
+  [fam(w=1,d=7,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=7,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=1,d=7,nu=-1)] stage bounds done at 0.03s
+  [fam(w=1,d=7,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=1,d=7,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=7,nu=-1/2)] stage build done at 0.03s
+  [fam(w=1,d=7,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=1,d=7,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=1,d=7,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=1,d=7,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=1,d=7,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=1,d=7,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=1,d=7,nu=0)] stage build done at 0.03s
+  [fam(w=1,d=7,nu=0)] stage strips done at 0.03s
+  [fam(w=1,d=7,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=1,d=7,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=1,d=7,nu=0)] stage bounds done at 0.03s
+  [fam(w=1,d=7,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=1,d=7,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=1,d=7,nu=1/2)] stage build done at 0.05s
+  [fam(w=1,d=7,nu=1/2)] stage strips done at 0.05s
+  [fam(w=1,d=7,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=7,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=7,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=1,d=7,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=7,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=7,nu=1)] stage build done at 0.05s
+  [fam(w=1,d=7,nu=1)] stage strips done at 0.05s
+  [fam(w=1,d=7,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=7,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=1,d=7,nu=1)] stage bounds done at 0.05s
+  [fam(w=1,d=7,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=1,d=7,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=7,nu=3/2)] stage build done at 0.05s
+  [fam(w=1,d=7,nu=3/2)] stage strips done at 0.05s
+  [fam(w=1,d=7,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=7,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=7,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=1,d=7,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=7,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=1,d=7,nu=2)] stage build done at 0.05s
+  [fam(w=1,d=7,nu=2)] stage strips done at 0.05s
+  [fam(w=1,d=7,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=1,d=7,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=1,d=7,nu=2)] stage bounds done at 0.05s
+  [fam(w=1,d=7,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=1,d=7,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-7,nu=-2)] stage build done at 0.03s
+  [fam(w=-1,d=-7,nu=-2)] stage strips done at 0.03s
+  [fam(w=-1,d=-7,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-7,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-7,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-7,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-7,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-7,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=-7,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=-7,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=-7,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=-7,nu=-1)] stage bounds done at 0.03s
+  [fam(w=-1,d=-7,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=-7,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=-7,nu=-1/2)] stage build done at 0.03s
+  [fam(w=-1,d=-7,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=-1,d=-7,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-7,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-7,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-7,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-7,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-7,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=-7,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=-7,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=-7,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=-7,nu=0)] stage bounds done at 0.03s
+  [fam(w=-1,d=-7,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=-7,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=-7,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=-7,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-7,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-7,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-7,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-7,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-7,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-7,nu=1)] stage build done at 0.05s
+  [fam(w=-1,d=-7,nu=1)] stage strips done at 0.05s
+  [fam(w=-1,d=-7,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-7,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-7,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=-7,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-7,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-7,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=-7,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-7,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-7,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-7,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-7,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-7,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-7,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=-7,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=-7,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-7,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-7,nu=2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-7,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-7,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-5,nu=-2)] stage build done at 0.03s
+  [fam(w=-1,d=-5,nu=-2)] stage strips done at 0.03s
+  [fam(w=-1,d=-5,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-5,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-5,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-5,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-5,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-5,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=-5,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=-5,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=-5,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=-5,nu=-1)] stage bounds done at 0.03s
+  [fam(w=-1,d=-5,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=-5,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=-5,nu=-1/2)] stage build done at 0.03s
+  [fam(w=-1,d=-5,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=-1,d=-5,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-5,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-5,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-5,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-5,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-5,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=-5,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=-5,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=-5,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=-5,nu=0)] stage bounds done at 0.03s
+  [fam(w=-1,d=-5,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=-5,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=-5,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=-5,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-5,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-5,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-5,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-5,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-5,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-5,nu=1)] stage build done at 0.05s
+  [fam(w=-1,d=-5,nu=1)] stage strips done at 0.05s
+  [fam(w=-1,d=-5,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-5,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-5,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=-5,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-5,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-5,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=-5,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-5,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-5,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-5,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-5,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-5,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-5,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=-5,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=-5,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-5,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-5,nu=2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-5,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-5,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-4,nu=-2)] stage build done at 0.03s
+  [fam(w=-1,d=-4,nu=-2)] stage strips done at 0.03s
+  [fam(w=-1,d=-4,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-4,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-4,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-4,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-4,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-4,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=-4,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=-4,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=-4,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=-4,nu=-1)] stage bounds done at 0.03s
+  [fam(w=-1,d=-4,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=-4,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=-4,nu=-1/2)] stage build done at 0.03s
+  [fam(w=-1,d=-4,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=-1,d=-4,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-4,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-4,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-4,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-4,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-4,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=-4,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=-4,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=-4,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=-4,nu=0)] stage bounds done at 0.03s
+  [fam(w=-1,d=-4,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=-4,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=-4,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=-4,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-4,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-4,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-4,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-4,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-4,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-4,nu=1)] stage build done at 0.05s
+  [fam(w=-1,d=-4,nu=1)] stage strips done at 0.05s
+  [fam(w=-1,d=-4,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-4,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-4,nu=1)] stage bounds done at 0.05s
+  [fam(w=-1,d=-4,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-4,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-4,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=-4,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-4,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-4,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-4,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-4,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-4,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-4,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=-4,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=-4,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-4,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-4,nu=2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-4,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-4,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-3,nu=-2)] stage build done at 0.03s
+  [fam(w=-1,d=-3,nu=-2)] stage strips done at 0.03s
+  [fam(w=-1,d=-3,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-3,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-3,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-3,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-3,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-3,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=-3,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=-3,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=-3,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=-3,nu=-1)] stage bounds done at 0.03s
+  [fam(w=-1,d=-3,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=-3,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=-3,nu=-1/2)] stage build done at 0.03s
+  [fam(w=-1,d=-3,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=-1,d=-3,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-3,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-3,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-3,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-3,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-3,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=-3,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=-3,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=-3,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=-3,nu=0)] stage bounds done at 0.03s
+  [fam(w=-1,d=-3,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=-3,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=-3,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=-3,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-3,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-3,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-3,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-3,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-3,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-3,nu=1)] stage build done at 0.05s
+  [fam(w=-1,d=-3,nu=1)] stage strips done at 0.05s
+  [fam(w=-1,d=-3,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-3,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-3,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=-3,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-3,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-3,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=-3,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-3,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-3,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-3,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-3,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-3,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-3,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=-3,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=-3,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=-3,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=-3,nu=2)] stage bounds done at 0.05s
+  [fam(w=-1,d=-3,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=-3,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=-2,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=-2,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=-2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-2,nu=-1)] stage build done at 0.04s
+  [fam(w=-1,d=-2,nu=-1)] stage strips done at 0.04s
+  [fam(w=-1,d=-2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=-2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=-2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=-2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-2,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=-2,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=-2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-2,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=-2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-2,nu=1/2)] stage build done at 0.06s
+  [fam(w=-1,d=-2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=-1,d=-2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-2,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=-2,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=-2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-2,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=-2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-2,nu=3/2)] stage build done at 0.06s
+  [fam(w=-1,d=-2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=-1,d=-2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-2,nu=2)] stage build done at 0.06s
+  [fam(w=-1,d=-2,nu=2)] stage strips done at 0.06s
+  [fam(w=-1,d=-2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-2,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-3/2,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-3/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-3/2,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=-3/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=-3/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-3/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-3/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-3/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-3/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-3/2,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=-3/2,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=-3/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-3/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-3/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=-3/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-3/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-3/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-3/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-3/2,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=-3/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-3/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-3/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=-1,d=-3/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=-1,d=-3/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-3/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-3/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-3/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-3/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-3/2,nu=2)] stage build done at 0.06s
+  [fam(w=-1,d=-3/2,nu=2)] stage strips done at 0.06s
+  [fam(w=-1,d=-3/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-3/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-3/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-3/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-3/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-1,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=-1,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=-1,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-1,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-1,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-1,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-1,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-1,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=-1,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=-1,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-1,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-1,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=-1,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-1,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-1,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=-1,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=-1,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-1,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-1,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-1,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-1,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-1,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=-1,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=-1,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-1,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-1,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=-1,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-1,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-1,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=-1,nu=1/2)] stage strips done at 0.06s
+  [fam(w=-1,d=-1,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-1,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-1,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-1,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-1,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-1,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=-1,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=-1,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-1,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-1,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=-1,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-1,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-1,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=-1,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=-1,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-1,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-1,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-1,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-1,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-1,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=-1,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=-1,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-1,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-1,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-1,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-1,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-1/2,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-1/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-1/2,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=-1/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=-1/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-1/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-1/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=-1/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-1/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-1/2,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=-1/2,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=-1/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=-1/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=-1/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=-1/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=-1/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=-1/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-1/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-1/2,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=-1/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-1/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-1/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=-1,d=-1/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=-1,d=-1/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-1/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-1/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-1/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-1/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=-1/2,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=-1/2,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=-1/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=-1/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=-1/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=-1/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=-1/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=0,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=0,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=0,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=0,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=0,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=0,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=0,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=0,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=0,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=0,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=0,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=0,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=0,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=0,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=0,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=0,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=0,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=0,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=0,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=0,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=0,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=0,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=0,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=0,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=0,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=0,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=0,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=0,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=0,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=0,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=0,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=0,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=0,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=0,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=0,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=0,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=0,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=0,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=0,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=0,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=0,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=0,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=0,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=0,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=0,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=0,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=0,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=0,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=0,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=0,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=0,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=0,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=0,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=0,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=0,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=0,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=1/2,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=1/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=1/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=1/2,nu=-2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=1/2,nu=-2)] stage bounds done at 0.05s
+  [fam(w=-1,d=1/2,nu=-2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=1/2,nu=-2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=1/2,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=1/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=1/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=1/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=1/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=1/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=1/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=1/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=1/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=1/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=1/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=1/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=1/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=1/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=1/2,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=1/2,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=1/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=1/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=1/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=1/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=1/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=1/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=-1,d=1/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=-1,d=1/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=1/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=1/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=1/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=1/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=1/2,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=1/2,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=1/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=1/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=1/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=1/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=1/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=1/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=-1,d=1/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=-1,d=1/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=1/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=1/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=1/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=1/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=1/2,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=1/2,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=1/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=1/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=1/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=1/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=1/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=1,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=1,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=1,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=1,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=1,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=1,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=1,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=1,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=1,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=1,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=1,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=1,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=1,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=1,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=1,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=1,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=1,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=1,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=1,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=1,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=1,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=1,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=1,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=1,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=1,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=1,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=1,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=1,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=1,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=1,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=1,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=1,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=1,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=1,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=1,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=1,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=1,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=1,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=1,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=1,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=1,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=1,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=1,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=1,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=1,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=1,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=1,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=1,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=1,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=1,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=1,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=1,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=1,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=1,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=1,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=1,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=3/2,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=3/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=3/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=3/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=3/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=3/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=3/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=3/2,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=3/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=3/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=3/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=3/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=3/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=3/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=3/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=3/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=3/2,nu=-1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=3/2,nu=-1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=3/2,nu=-1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=3/2,nu=-1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=3/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=3/2,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=3/2,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=3/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=3/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=3/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=3/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=3/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=3/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=-1,d=3/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=-1,d=3/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=3/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=3/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=3/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=3/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=3/2,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=3/2,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=3/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=3/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=3/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=3/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=3/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=3/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=-1,d=3/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=-1,d=3/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=3/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=3/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=3/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=3/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=3/2,nu=2)] stage build done at 0.06s
+  [fam(w=-1,d=3/2,nu=2)] stage strips done at 0.06s
+  [fam(w=-1,d=3/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=3/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=3/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=3/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=3/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=2,nu=-2)] stage build done at 0.04s
+  [fam(w=-1,d=2,nu=-2)] stage strips done at 0.04s
+  [fam(w=-1,d=2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=2,nu=-1)] stage build done at 0.04s
+  [fam(w=-1,d=2,nu=-1)] stage strips done at 0.04s
+  [fam(w=-1,d=2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=-1,d=2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=-1,d=2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=-1,d=2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=2,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=2,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=2,nu=0)] stage bounds done at 0.04s
+  [fam(w=-1,d=2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=2,nu=1/2)] stage build done at 0.06s
+  [fam(w=-1,d=2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=-1,d=2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=2,nu=1)] stage build done at 0.06s
+  [fam(w=-1,d=2,nu=1)] stage strips done at 0.06s
+  [fam(w=-1,d=2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=2,nu=1)] stage bounds done at 0.06s
+  [fam(w=-1,d=2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=2,nu=3/2)] stage build done at 0.06s
+  [fam(w=-1,d=2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=-1,d=2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=-1,d=2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=2,nu=2)] stage build done at 0.06s
+  [fam(w=-1,d=2,nu=2)] stage strips done at 0.06s
+  [fam(w=-1,d=2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=-1,d=2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=-1,d=2,nu=2)] stage bounds done at 0.06s
+  [fam(w=-1,d=2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=-1,d=2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=3,nu=-2)] stage build done at 0.03s
+  [fam(w=-1,d=3,nu=-2)] stage strips done at 0.03s
+  [fam(w=-1,d=3,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=3,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=3,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=3,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=3,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=3,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=3,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=3,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=3,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=3,nu=-1)] stage bounds done at 0.03s
+  [fam(w=-1,d=3,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=3,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=3,nu=-1/2)] stage build done at 0.03s
+  [fam(w=-1,d=3,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=-1,d=3,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=3,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=3,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=3,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=3,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=3,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=3,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=3,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=3,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=3,nu=0)] stage bounds done at 0.03s
+  [fam(w=-1,d=3,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=3,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=3,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=3,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=3,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=3,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=3,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=3,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=3,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=3,nu=1)] stage build done at 0.05s
+  [fam(w=-1,d=3,nu=1)] stage strips done at 0.05s
+  [fam(w=-1,d=3,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=3,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=3,nu=1)] stage bounds done at 0.05s
+  [fam(w=-1,d=3,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=3,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=-1,d=3,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=3,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=3,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=3,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=3,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=3,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=3,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=3,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=3,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=3,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=3,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=3,nu=2)] stage bounds done at 0.05s
+  [fam(w=-1,d=3,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=3,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=4,nu=-2)] stage build done at 0.03s
+  [fam(w=-1,d=4,nu=-2)] stage strips done at 0.03s
+  [fam(w=-1,d=4,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=4,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=4,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=4,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=4,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=4,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=4,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=4,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=4,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=4,nu=-1)] stage bounds done at 0.03s
+  [fam(w=-1,d=4,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=4,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=4,nu=-1/2)] stage build done at 0.03s
+  [fam(w=-1,d=4,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=-1,d=4,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=4,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=4,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=4,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=4,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=4,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=4,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=4,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=4,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=4,nu=0)] stage bounds done at 0.03s
+  [fam(w=-1,d=4,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=4,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=4,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=4,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=4,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=4,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=4,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=4,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=4,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=4,nu=1)] stage build done at 0.05s
+  [fam(w=-1,d=4,nu=1)] stage strips done at 0.05s
+  [fam(w=-1,d=4,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=4,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=4,nu=1)] stage bounds done at 0.05s
+  [fam(w=-1,d=4,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=4,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=4,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=4,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=4,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=4,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=4,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=4,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=4,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=4,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=4,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=4,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=4,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=4,nu=2)] stage bounds done at 0.05s
+  [fam(w=-1,d=4,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=4,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=5,nu=-2)] stage build done at 0.03s
+  [fam(w=-1,d=5,nu=-2)] stage strips done at 0.03s
+  [fam(w=-1,d=5,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=5,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=5,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=5,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=5,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=5,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=5,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=5,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=5,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=5,nu=-1)] stage bounds done at 0.03s
+  [fam(w=-1,d=5,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=5,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=5,nu=-1/2)] stage build done at 0.03s
+  [fam(w=-1,d=5,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=-1,d=5,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=5,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=5,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=5,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=5,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=5,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=5,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=5,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=5,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=5,nu=0)] stage bounds done at 0.03s
+  [fam(w=-1,d=5,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=5,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=5,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=5,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=5,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=5,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=5,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=5,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=5,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=5,nu=1)] stage build done at 0.05s
+  [fam(w=-1,d=5,nu=1)] stage strips done at 0.05s
+  [fam(w=-1,d=5,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=5,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=5,nu=1)] stage bounds done at 0.05s
+  [fam(w=-1,d=5,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=5,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=5,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=5,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=5,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=5,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=5,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=5,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=5,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=5,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=5,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=5,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=5,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=5,nu=2)] stage bounds done at 0.05s
+  [fam(w=-1,d=5,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=5,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=7,nu=-2)] stage build done at 0.03s
+  [fam(w=-1,d=7,nu=-2)] stage strips done at 0.03s
+  [fam(w=-1,d=7,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=7,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=7,nu=-2)] stage bounds done at 0.04s
+  [fam(w=-1,d=7,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=7,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=7,nu=-1)] stage build done at 0.03s
+  [fam(w=-1,d=7,nu=-1)] stage strips done at 0.03s
+  [fam(w=-1,d=7,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=7,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=7,nu=-1)] stage bounds done at 0.03s
+  [fam(w=-1,d=7,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=7,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=7,nu=-1/2)] stage build done at 0.03s
+  [fam(w=-1,d=7,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=-1,d=7,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=-1,d=7,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=-1,d=7,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=-1,d=7,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=-1,d=7,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=-1,d=7,nu=0)] stage build done at 0.03s
+  [fam(w=-1,d=7,nu=0)] stage strips done at 0.03s
+  [fam(w=-1,d=7,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=-1,d=7,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=-1,d=7,nu=0)] stage bounds done at 0.03s
+  [fam(w=-1,d=7,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=-1,d=7,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=-1,d=7,nu=1/2)] stage build done at 0.05s
+  [fam(w=-1,d=7,nu=1/2)] stage strips done at 0.05s
+  [fam(w=-1,d=7,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=7,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=7,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=7,nu=1/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=7,nu=1/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=7,nu=1)] stage build done at 0.05s
+  [fam(w=-1,d=7,nu=1)] stage strips done at 0.05s
+  [fam(w=-1,d=7,nu=1)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=7,nu=1)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=7,nu=1)] stage bounds done at 0.05s
+  [fam(w=-1,d=7,nu=1)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=7,nu=1)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=7,nu=3/2)] stage build done at 0.05s
+  [fam(w=-1,d=7,nu=3/2)] stage strips done at 0.05s
+  [fam(w=-1,d=7,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=7,nu=3/2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=7,nu=3/2)] stage bounds done at 0.05s
+  [fam(w=-1,d=7,nu=3/2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=7,nu=3/2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=-1,d=7,nu=2)] stage build done at 0.05s
+  [fam(w=-1,d=7,nu=2)] stage strips done at 0.05s
+  [fam(w=-1,d=7,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=-1,d=7,nu=2)] stage rect_lb done at 0.05s
+  [fam(w=-1,d=7,nu=2)] stage bounds done at 0.05s
+  [fam(w=-1,d=7,nu=2)] stage factors_bytes done at 0.05s
+[fam(w=-1,d=7,nu=2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=2,d=-7,nu=-2)] stage build done at 0.03s
+  [fam(w=2,d=-7,nu=-2)] stage strips done at 0.03s
+  [fam(w=2,d=-7,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-7,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-7,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=-7,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-7,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-7,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=-7,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=-7,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=2,d=-7,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=2,d=-7,nu=-1)] stage bounds done at 0.03s
+  [fam(w=2,d=-7,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=2,d=-7,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=2,d=-7,nu=-1/2)] stage build done at 0.03s
+  [fam(w=2,d=-7,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=2,d=-7,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-7,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-7,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=-7,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-7,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-7,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=-7,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=-7,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=2,d=-7,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=2,d=-7,nu=0)] stage bounds done at 0.03s
+  [fam(w=2,d=-7,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=2,d=-7,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=2,d=-7,nu=1/2)] stage build done at 0.05s
+  [fam(w=2,d=-7,nu=1/2)] stage strips done at 0.05s
+  [fam(w=2,d=-7,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-7,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-7,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-7,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-7,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-7,nu=1)] stage build done at 0.05s
+  [fam(w=2,d=-7,nu=1)] stage strips done at 0.05s
+  [fam(w=2,d=-7,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-7,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-7,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=-7,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-7,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-7,nu=3/2)] stage build done at 0.05s
+  [fam(w=2,d=-7,nu=3/2)] stage strips done at 0.05s
+  [fam(w=2,d=-7,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=-7,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-7,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-7,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-7,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-7,nu=2)] stage build done at 0.05s
+  [fam(w=2,d=-7,nu=2)] stage strips done at 0.05s
+  [fam(w=2,d=-7,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=-7,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-7,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=-7,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-7,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-5,nu=-2)] stage build done at 0.03s
+  [fam(w=2,d=-5,nu=-2)] stage strips done at 0.03s
+  [fam(w=2,d=-5,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-5,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-5,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=-5,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-5,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-5,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=-5,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=-5,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=2,d=-5,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=2,d=-5,nu=-1)] stage bounds done at 0.03s
+  [fam(w=2,d=-5,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=2,d=-5,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=2,d=-5,nu=-1/2)] stage build done at 0.03s
+  [fam(w=2,d=-5,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=2,d=-5,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-5,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-5,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=-5,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-5,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-5,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=-5,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=-5,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=2,d=-5,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=2,d=-5,nu=0)] stage bounds done at 0.03s
+  [fam(w=2,d=-5,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=2,d=-5,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=2,d=-5,nu=1/2)] stage build done at 0.05s
+  [fam(w=2,d=-5,nu=1/2)] stage strips done at 0.05s
+  [fam(w=2,d=-5,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=-5,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-5,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-5,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-5,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-5,nu=1)] stage build done at 0.05s
+  [fam(w=2,d=-5,nu=1)] stage strips done at 0.05s
+  [fam(w=2,d=-5,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-5,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-5,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=-5,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-5,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-5,nu=3/2)] stage build done at 0.05s
+  [fam(w=2,d=-5,nu=3/2)] stage strips done at 0.05s
+  [fam(w=2,d=-5,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=-5,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-5,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-5,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-5,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-5,nu=2)] stage build done at 0.05s
+  [fam(w=2,d=-5,nu=2)] stage strips done at 0.05s
+  [fam(w=2,d=-5,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=-5,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-5,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=-5,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-5,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-4,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=-4,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=-4,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-4,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-4,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=-4,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-4,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-4,nu=-1)] stage build done at 0.04s
+  [fam(w=2,d=-4,nu=-1)] stage strips done at 0.04s
+  [fam(w=2,d=-4,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-4,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-4,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=-4,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-4,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-4,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=-4,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=-4,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-4,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-4,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=-4,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-4,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-4,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=-4,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=-4,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-4,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-4,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=-4,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-4,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-4,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=-4,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=-4,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-4,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-4,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-4,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-4,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-4,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=-4,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=-4,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-4,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-4,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=-4,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-4,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-4,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=-4,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=-4,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-4,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-4,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-4,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-4,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-4,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=-4,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=-4,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-4,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-4,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=-4,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-4,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-3,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=-3,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=-3,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-3,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-3,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=-3,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-3,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-3,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=-3,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=-3,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-3,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-3,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=-3,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-3,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-3,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=-3,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=-3,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-3,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-3,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=-3,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-3,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-3,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=-3,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=-3,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-3,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-3,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=-3,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-3,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-3,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=-3,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=-3,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-3,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-3,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-3,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-3,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-3,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=-3,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=-3,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-3,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-3,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=-3,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-3,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-3,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=-3,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=-3,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-3,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-3,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-3,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-3,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-3,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=-3,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=-3,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-3,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-3,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=-3,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-3,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-2,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=-2,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=-2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=-2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-2,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=-2,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=-2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=-2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=-2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=-2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=-2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-2,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=-2,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=-2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-2,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=-2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-2,nu=1/2)] stage build done at 0.05s
+  [fam(w=2,d=-2,nu=1/2)] stage strips done at 0.05s
+  [fam(w=2,d=-2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-2,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=-2,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=-2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-2,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=-2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-2,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=-2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=-2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-2,nu=2)] stage build done at 0.05s
+  [fam(w=2,d=-2,nu=2)] stage strips done at 0.05s
+  [fam(w=2,d=-2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-2,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=-2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-3/2,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=-3/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=-3/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-3/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-3/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=-3/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-3/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-3/2,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=-3/2,nu=-1)] stage strips done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-3/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-3/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=-3/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-3/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-3/2,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=-3/2,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=-3/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-3/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-3/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=-3/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-3/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-3/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=-3/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=-3/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-3/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-3/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-3/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-3/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-3/2,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=-3/2,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=-3/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-3/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-3/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=-3/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-3/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-3/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=-3/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=-3/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-3/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-3/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-3/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-3/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-3/2,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=-3/2,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=-3/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-3/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-3/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=-3/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-3/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-1,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=-1,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=-1,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-1,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-1,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=-1,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-1,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-1,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=-1,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=-1,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-1,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-1,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=-1,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-1,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-1,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=-1,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=-1,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-1,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-1,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=-1,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-1,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-1,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=-1,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=-1,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-1,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-1,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=-1,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-1,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-1,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=-1,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=-1,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-1,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-1,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-1,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-1,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-1,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=-1,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=-1,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-1,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-1,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=-1,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-1,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-1,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=-1,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=-1,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-1,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-1,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-1,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-1,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-1,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=-1,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=-1,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-1,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-1,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=-1,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-1,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-1/2,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=-1/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=-1/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-1/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-1/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=-1/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-1/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-1/2,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=-1/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=-1/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-1/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-1/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=-1/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-1/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-1/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=-1/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=-1/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-1/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-1/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=-1/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-1/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-1/2,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=-1/2,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=-1/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=-1/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=-1/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=-1/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=-1/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=-1/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=-1/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=-1/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-1/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-1/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-1/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-1/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-1/2,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=-1/2,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=-1/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-1/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-1/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=-1/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-1/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-1/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=-1/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=-1/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-1/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-1/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=-1/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-1/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=-1/2,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=-1/2,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=-1/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=-1/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=-1/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=-1/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=-1/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=0,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=0,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=0,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=0,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=0,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=0,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=0,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=0,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=0,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=0,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=0,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=0,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=0,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=0,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=0,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=0,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=0,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=0,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=0,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=0,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=0,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=0,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=0,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=0,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=0,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=0,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=0,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=0,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=0,nu=1/2)] stage build done at 0.05s
+  [fam(w=2,d=0,nu=1/2)] stage strips done at 0.05s
+  [fam(w=2,d=0,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=0,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=0,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=0,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=0,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=0,nu=1)] stage build done at 0.05s
+  [fam(w=2,d=0,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=0,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=0,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=0,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=0,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=0,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=0,nu=3/2)] stage build done at 0.05s
+  [fam(w=2,d=0,nu=3/2)] stage strips done at 0.05s
+  [fam(w=2,d=0,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=0,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=0,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=0,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=0,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=0,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=0,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=0,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=0,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=0,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=0,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=0,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=1/2,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=1/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=1/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=1/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=1/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=1/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=1/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=1/2,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=1/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=1/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=1/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=1/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=1/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=1/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=1/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=1/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=1/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=1/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=1/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=1/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=1/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=1/2,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=1/2,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=1/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=1/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=1/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=1/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=1/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=1/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=1/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=1/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=1/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=1/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=1/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=1/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=1/2,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=1/2,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=1/2,nu=1)] stage refine_certify_coverage done at 0.07s
+  [fam(w=2,d=1/2,nu=1)] stage rect_lb done at 0.07s
+  [fam(w=2,d=1/2,nu=1)] stage bounds done at 0.07s
+  [fam(w=2,d=1/2,nu=1)] stage factors_bytes done at 0.07s
+[fam(w=2,d=1/2,nu=1)] separable=True  nu=0  beta=0  (0.07s)
+  [fam(w=2,d=1/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=1/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=1/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=1/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=1/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=1/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=1/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=1/2,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=1/2,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=1/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=1/2,nu=2)] stage rect_lb done at 0.07s
+  [fam(w=2,d=1/2,nu=2)] stage bounds done at 0.07s
+  [fam(w=2,d=1/2,nu=2)] stage factors_bytes done at 0.07s
+[fam(w=2,d=1/2,nu=2)] separable=True  nu=0  beta=0  (0.07s)
+  [fam(w=2,d=1,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=1,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=1,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=1,nu=-2)] stage rect_lb done at 0.05s
+  [fam(w=2,d=1,nu=-2)] stage bounds done at 0.05s
+  [fam(w=2,d=1,nu=-2)] stage factors_bytes done at 0.05s
+[fam(w=2,d=1,nu=-2)] separable=True  nu=0  beta=0  (0.05s)
+  [fam(w=2,d=1,nu=-1)] stage build done at 0.04s
+  [fam(w=2,d=1,nu=-1)] stage strips done at 0.04s
+  [fam(w=2,d=1,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=1,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=1,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=1,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=1,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=1,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=1,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=1,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=1,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=1,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=1,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=1,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=1,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=1,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=1,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=1,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=1,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=1,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=1,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=1,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=1,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=1,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=1,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=1,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=1,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=1,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=1,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=1,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=1,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=1,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=1,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=1,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=1,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=1,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=1,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=1,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=1,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=1,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=1,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=1,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=1,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=1,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=1,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=1,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=1,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=1,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=1,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=3/2,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=3/2,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=3/2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=3/2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=3/2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=3/2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=3/2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=3/2,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=3/2,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=3/2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=3/2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=3/2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=3/2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=3/2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=3/2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=3/2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=3/2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=3/2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=3/2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=3/2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=3/2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=3/2,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=3/2,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=3/2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=3/2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=3/2,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=3/2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=3/2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=3/2,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=3/2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=3/2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=3/2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=3/2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=3/2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=3/2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=3/2,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=3/2,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=3/2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=3/2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=3/2,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=3/2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=3/2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=3/2,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=3/2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=3/2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=3/2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=3/2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=3/2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=3/2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=3/2,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=3/2,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=3/2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=3/2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=3/2,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=3/2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=3/2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=2,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=2,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=2,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=2,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=2,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=2,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=2,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=2,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=2,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=2,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=2,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=2,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=2,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=2,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=2,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=2,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=2,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=2,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=2,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=2,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=2,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=2,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=2,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=2,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=2,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=2,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=2,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=2,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=2,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=2,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=2,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=2,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=2,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=2,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=2,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=2,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=2,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=2,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=2,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=2,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=2,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=2,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=2,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=2,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=2,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=2,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=2,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=2,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=2,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=2,nu=2)] stage build done at 0.05s
+  [fam(w=2,d=2,nu=2)] stage strips done at 0.05s
+  [fam(w=2,d=2,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=2,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=2,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=2,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=2,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=3,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=3,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=3,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=3,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=3,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=3,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=3,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=3,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=3,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=3,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=3,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=3,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=3,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=3,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=3,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=3,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=3,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=3,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=3,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=3,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=3,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=3,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=3,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=3,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=3,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=3,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=3,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=3,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=3,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=3,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=3,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=3,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=3,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=3,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=3,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=3,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=3,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=3,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=3,nu=1)] stage rect_lb done at 0.07s
+  [fam(w=2,d=3,nu=1)] stage bounds done at 0.07s
+  [fam(w=2,d=3,nu=1)] stage factors_bytes done at 0.07s
+[fam(w=2,d=3,nu=1)] separable=True  nu=0  beta=0  (0.07s)
+  [fam(w=2,d=3,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=3,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=3,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=3,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=3,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=3,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=3,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=3,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=3,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=3,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=3,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=3,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=3,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=3,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=4,nu=-2)] stage build done at 0.04s
+  [fam(w=2,d=4,nu=-2)] stage strips done at 0.04s
+  [fam(w=2,d=4,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=4,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=4,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=4,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=4,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=4,nu=-1)] stage build done at 0.04s
+  [fam(w=2,d=4,nu=-1)] stage strips done at 0.04s
+  [fam(w=2,d=4,nu=-1)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=4,nu=-1)] stage rect_lb done at 0.04s
+  [fam(w=2,d=4,nu=-1)] stage bounds done at 0.04s
+  [fam(w=2,d=4,nu=-1)] stage factors_bytes done at 0.04s
+[fam(w=2,d=4,nu=-1)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=4,nu=-1/2)] stage build done at 0.04s
+  [fam(w=2,d=4,nu=-1/2)] stage strips done at 0.04s
+  [fam(w=2,d=4,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=4,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=4,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=4,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=4,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=4,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=4,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=4,nu=0)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=4,nu=0)] stage rect_lb done at 0.04s
+  [fam(w=2,d=4,nu=0)] stage bounds done at 0.04s
+  [fam(w=2,d=4,nu=0)] stage factors_bytes done at 0.04s
+[fam(w=2,d=4,nu=0)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=4,nu=1/2)] stage build done at 0.06s
+  [fam(w=2,d=4,nu=1/2)] stage strips done at 0.06s
+  [fam(w=2,d=4,nu=1/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=4,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=4,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=4,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=4,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=4,nu=1)] stage build done at 0.06s
+  [fam(w=2,d=4,nu=1)] stage strips done at 0.06s
+  [fam(w=2,d=4,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=4,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=4,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=4,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=4,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=4,nu=3/2)] stage build done at 0.06s
+  [fam(w=2,d=4,nu=3/2)] stage strips done at 0.06s
+  [fam(w=2,d=4,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=4,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=4,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=4,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=4,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=4,nu=2)] stage build done at 0.06s
+  [fam(w=2,d=4,nu=2)] stage strips done at 0.06s
+  [fam(w=2,d=4,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=4,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=4,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=4,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=4,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=5,nu=-2)] stage build done at 0.03s
+  [fam(w=2,d=5,nu=-2)] stage strips done at 0.03s
+  [fam(w=2,d=5,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=5,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=5,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=5,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=5,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=5,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=5,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=5,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=2,d=5,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=2,d=5,nu=-1)] stage bounds done at 0.03s
+  [fam(w=2,d=5,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=2,d=5,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=2,d=5,nu=-1/2)] stage build done at 0.03s
+  [fam(w=2,d=5,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=2,d=5,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=5,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=5,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=5,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=5,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=5,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=5,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=5,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=2,d=5,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=2,d=5,nu=0)] stage bounds done at 0.03s
+  [fam(w=2,d=5,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=2,d=5,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=2,d=5,nu=1/2)] stage build done at 0.05s
+  [fam(w=2,d=5,nu=1/2)] stage strips done at 0.05s
+  [fam(w=2,d=5,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=5,nu=1/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=5,nu=1/2)] stage bounds done at 0.06s
+  [fam(w=2,d=5,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=5,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=5,nu=1)] stage build done at 0.05s
+  [fam(w=2,d=5,nu=1)] stage strips done at 0.05s
+  [fam(w=2,d=5,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=5,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=5,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=5,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=5,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=5,nu=3/2)] stage build done at 0.05s
+  [fam(w=2,d=5,nu=3/2)] stage strips done at 0.05s
+  [fam(w=2,d=5,nu=3/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=5,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=5,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=5,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=5,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=5,nu=2)] stage build done at 0.05s
+  [fam(w=2,d=5,nu=2)] stage strips done at 0.05s
+  [fam(w=2,d=5,nu=2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=5,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=5,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=5,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=5,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=7,nu=-2)] stage build done at 0.03s
+  [fam(w=2,d=7,nu=-2)] stage strips done at 0.03s
+  [fam(w=2,d=7,nu=-2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=7,nu=-2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=7,nu=-2)] stage bounds done at 0.04s
+  [fam(w=2,d=7,nu=-2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=7,nu=-2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=7,nu=-1)] stage build done at 0.03s
+  [fam(w=2,d=7,nu=-1)] stage strips done at 0.03s
+  [fam(w=2,d=7,nu=-1)] stage refine_certify_coverage done at 0.03s
+  [fam(w=2,d=7,nu=-1)] stage rect_lb done at 0.03s
+  [fam(w=2,d=7,nu=-1)] stage bounds done at 0.03s
+  [fam(w=2,d=7,nu=-1)] stage factors_bytes done at 0.03s
+[fam(w=2,d=7,nu=-1)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=2,d=7,nu=-1/2)] stage build done at 0.03s
+  [fam(w=2,d=7,nu=-1/2)] stage strips done at 0.03s
+  [fam(w=2,d=7,nu=-1/2)] stage refine_certify_coverage done at 0.04s
+  [fam(w=2,d=7,nu=-1/2)] stage rect_lb done at 0.04s
+  [fam(w=2,d=7,nu=-1/2)] stage bounds done at 0.04s
+  [fam(w=2,d=7,nu=-1/2)] stage factors_bytes done at 0.04s
+[fam(w=2,d=7,nu=-1/2)] separable=True  nu=0  beta=0  (0.04s)
+  [fam(w=2,d=7,nu=0)] stage build done at 0.03s
+  [fam(w=2,d=7,nu=0)] stage strips done at 0.03s
+  [fam(w=2,d=7,nu=0)] stage refine_certify_coverage done at 0.03s
+  [fam(w=2,d=7,nu=0)] stage rect_lb done at 0.03s
+  [fam(w=2,d=7,nu=0)] stage bounds done at 0.03s
+  [fam(w=2,d=7,nu=0)] stage factors_bytes done at 0.03s
+[fam(w=2,d=7,nu=0)] separable=True  nu=0  beta=0  (0.03s)
+  [fam(w=2,d=7,nu=1/2)] stage build done at 0.05s
+  [fam(w=2,d=7,nu=1/2)] stage strips done at 0.05s
+  [fam(w=2,d=7,nu=1/2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=7,nu=1/2)] stage rect_lb done at 0.05s
+  [fam(w=2,d=7,nu=1/2)] stage bounds done at 0.05s
+  [fam(w=2,d=7,nu=1/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=7,nu=1/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=7,nu=1)] stage build done at 0.05s
+  [fam(w=2,d=7,nu=1)] stage strips done at 0.05s
+  [fam(w=2,d=7,nu=1)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=7,nu=1)] stage rect_lb done at 0.06s
+  [fam(w=2,d=7,nu=1)] stage bounds done at 0.06s
+  [fam(w=2,d=7,nu=1)] stage factors_bytes done at 0.06s
+[fam(w=2,d=7,nu=1)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=7,nu=3/2)] stage build done at 0.05s
+  [fam(w=2,d=7,nu=3/2)] stage strips done at 0.05s
+  [fam(w=2,d=7,nu=3/2)] stage refine_certify_coverage done at 0.06s
+  [fam(w=2,d=7,nu=3/2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=7,nu=3/2)] stage bounds done at 0.06s
+  [fam(w=2,d=7,nu=3/2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=7,nu=3/2)] separable=True  nu=0  beta=0  (0.06s)
+  [fam(w=2,d=7,nu=2)] stage build done at 0.05s
+  [fam(w=2,d=7,nu=2)] stage strips done at 0.05s
+  [fam(w=2,d=7,nu=2)] stage refine_certify_coverage done at 0.05s
+  [fam(w=2,d=7,nu=2)] stage rect_lb done at 0.06s
+  [fam(w=2,d=7,nu=2)] stage bounds done at 0.06s
+  [fam(w=2,d=7,nu=2)] stage factors_bytes done at 0.06s
+[fam(w=2,d=7,nu=2)] separable=True  nu=0  beta=0  (0.06s)
+  [D1] stage build done at 0.03s
+  [D1] stage strips done at 0.03s
+  [D1] stage refine_certify_coverage done at 0.03s
+  [D1] stage rect_lb done at 0.03s
+  [D1] stage bounds done at 0.03s
+  [D1] stage factors_bytes done at 0.03s
+[D1] separable=True  nu=0  beta=0  (0.03s)
+  [D1p] stage build done at 0.03s
+  [D1p] stage strips done at 0.03s
+  [D1p] stage refine_certify_coverage done at 0.03s
+  [D1p] stage rect_lb done at 0.03s
+  [D1p] stage bounds done at 0.03s
+  [D1p] stage factors_bytes done at 0.03s
+[D1p] separable=True  nu=0  beta=0  (0.03s)
+  [D2] stage build done at 0.03s
+  [D2] stage strips done at 0.03s
+  [D2] stage refine_certify_coverage done at 0.03s
+  [D2] stage rect_lb done at 0.03s
+  [D2] stage bounds done at 0.03s
+  [D2] stage factors_bytes done at 0.03s
+[D2] separable=True  nu=0  beta=0  (0.03s)
+  [D3] stage build done at 0.04s
+  [D3] stage strips done at 0.04s
+  [D3] stage refine_certify_coverage done at 0.04s
+  [D3] stage rect_lb done at 0.04s
+  [D3] stage bounds done at 0.04s
+  [D3] stage factors_bytes done at 0.04s
+[D3] separable=True  nu=0  beta=0  (0.04s)
+  [D4] stage build done at 0.03s
+  [D4] stage strips done at 0.03s
+  [D4] stage refine_certify_coverage done at 0.03s
+  [D4] stage rect_lb done at 0.03s
+  [D4] stage bounds done at 0.03s
+  [D4] stage factors_bytes done at 0.03s
+[D4] separable=True  nu=0  beta=0  (0.03s)
+  [D5] stage build done at 0.03s
+  [D5] stage strips done at 0.03s
+  [D5] stage refine_certify_coverage done at 0.03s
+  [D5] stage rect_lb done at 0.03s
+  [D5] stage bounds done at 0.03s
+  [D5] stage factors_bytes done at 0.03s
+[D5] separable=True  nu=0  beta=0  (0.03s)
+== stratum 3: trained differential — DESIGN ONLY, not run (prereg §1.3) ==
+== BRANCH: FOLD (F): pocket = degeneracy pocket ==
+results -> /Users/yannikheizmann/github/research/experiments/exp-049-h016-separability-census/results-e049.json
+total wall-clock: 35.8s

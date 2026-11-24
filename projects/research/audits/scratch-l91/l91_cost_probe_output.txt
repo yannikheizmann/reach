@@ -1,0 +1,20 @@
+per-row configs: 343
+full ordered product: 117649
+row-swap-quotient product: 58996
+sample cells: 240
+per-cell seconds: min 0.002224 | median 0.003506 | p90 0.003872 | max 0.004110
+sample total: 0.823 s over 240 cells => 0.0034 s/cell avg
+projection full ordered product: 403 s (~6.7 min) serial 1-CPU
+projection row-swap quotient: 202 s (~3.4 min)
+W1-negative ((1,1);0 zero-bias same-sign row): hits: 0
+   (l79 (v) expects: no D2.ii hit; any hit must be D1a-family (sigma(00)=00) or exempt)
+W1: eps2!=0 hits: 2 (expect 2)
+  B_(0, 0) = {(1, 0): 2, (1, 1): 2}
+  B_(0, 1) = {(1, 0): 2, (1, 1): 1}
+  B_(1, 0) = {(1, 0): 1, (1, 1): 2}
+  B_(1, 1) = {(1, 0): 2, (1, 1): 2}
+  duplicate lam: None (expect None)
+  |T0|: 2 (expect 2)
+  hit ((0, 0), (1, 0), (0, 1), (0, 1)) | sigma(00) = (0, 0)
+  hit ((1, 1), (0, 1), (0, 1), (0, 1)) | sigma(00) = (1, 1)
+DONE

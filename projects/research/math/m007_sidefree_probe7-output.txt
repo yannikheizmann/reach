@@ -1,0 +1,81 @@
+M007 §6.7 probe 7: per-level completeness lemmas (pre-registered predictions in the module docstring)
+Part A: L-I2 slice-lemma (bias case)
+   A1 t=-1/2: e1 non-constant on slice: PASS
+   A2 t=-1/2: e2 slice-constant, value == t: PASS
+   A3 t=-1/2: e2 vacuous iff t == 0; e1 never: PASS
+   A1 t=-1/4: e1 non-constant on slice: PASS
+   A2 t=-1/4: e2 slice-constant, value == t: PASS
+   A3 t=-1/4: e2 vacuous iff t == 0; e1 never: PASS
+   A1 t=0: e1 non-constant on slice: PASS
+   A2 t=0: e2 slice-constant, value == t: PASS
+   A3 t=0: e2 vacuous iff t == 0; e1 never: PASS
+   A1 t=1/4: e1 non-constant on slice: PASS
+   A2 t=1/4: e2 slice-constant, value == t: PASS
+   A3 t=1/4: e2 vacuous iff t == 0; e1 never: PASS
+   A1 t=1/2: e1 non-constant on slice: PASS
+   A2 t=1/2: e2 slice-constant, value == t: PASS
+   A3 t=1/2: e2 vacuous iff t == 0; e1 never: PASS
+Part B: node taxonomy battery + the value-based-vacuity trap
+   B1 t=-1/4: node margin -1/4 (want -1/4): PASS
+   B2 t=-1/4: region dim None (want None): PASS
+   B3 t=-1/4: t_node > 0 ⟺ dim k; < 0 ⟺ empty: PASS
+   B1 t=0: node margin 1 (want 1): PASS
+   B2 t=0: region dim 1 (want 1): PASS
+   B3 t=0: t_node > 0 ⟺ dim k; < 0 ⟺ empty: PASS
+   B1 t=1/4: node margin 1/4 (want 1/4): PASS
+   B2 t=1/4: region dim 1 (want 1): PASS
+   B3 t=1/4: t_node > 0 ⟺ dim k; < 0 ⟺ empty: PASS
+   B4 ε=1/8: firing slope -9 (want -9): PASS
+   B4 ε=1/4: firing slope -5 (want -5): PASS
+   B5: registered test KEEPS e2 at t=−1/4: PASS
+   B5: gradient-only margin at t=−1/4 = 1 (wrongly > 0; region is EMPTY): PASS
+   B5: gradient-only at t=+1/4 loses the cap: 1 vs registered 1/4: PASS
+Part C: L-I1 cone/segment PL firing (direct LPs)
+   C1: v(0,0) = 0: PASS
+   C1 λ=1/8: v(λ,0) = −λ/2: PASS
+   C1 λ=1/8: v(0,λ) = +λ/2: PASS
+   C1 λ=1/8: v(λ,λ) = 0 (silent direction): PASS
+   C1 λ=1/4: v(λ,0) = −λ/2: PASS
+   C1 λ=1/4: v(0,λ) = +λ/2: PASS
+   C1 λ=1/4: v(λ,λ) = 0 (silent direction): PASS
+   C2: v2(0,0) = 0 (cap inactive): PASS
+   C2 λ=1/8: v2(λ,0) = −λ/2: PASS
+   C2 λ=1/4: v2(λ,0) = −λ/2: PASS
+   C2: v2(0,1) = 1/4 (cap active): PASS
+   C2 δ=1/8: v2(δ,1) = 1/4+δ (slope +1 in θ1): PASS
+   C2 δ=1/8: v2(0,1+δ) = 1/4+δ (slope +1 in θ2): PASS
+   C2 δ=1/16: v2(δ,1) = 1/4+δ (slope +1 in θ1): PASS
+   C2 δ=1/16: v2(0,1+δ) = 1/4+δ (slope +1 in θ2): PASS
+   C2: v2(1/8,7/8) = 1/4 (silent level direction (1,−1)): PASS
+   C2: v2(−1,1/4) = 0 (wall binds at the box boundary): PASS
+Part D: L-leaf firing (moving point, crossing constant)
+   D1 t=3/8: leaf margin -1/8 (want -1/8): PASS
+   D2 t=3/8: leaf dim None (want None): PASS
+   D1 t=1/2: leaf margin 3/2 (want 3/2): PASS
+   D2 t=1/2: leaf dim 0 (want 0): PASS
+   D1 t=5/8: leaf margin 1/8 (want 1/8): PASS
+   D2 t=5/8: leaf dim 0 (want 0): PASS
+   D3 ε=1/8: firing slope -13 (want 13; direction −1): PASS
+   D3 ε=1/4: firing slope -7 (want 7; direction −1): PASS
+Part E: L-root / H1 smoke test (bias pair family)
+   E1 t=-1/2: s = -1/4 (want -1/4): PASS
+   E2 t=-1/2: dim = None (want None): PASS
+   E4 t=-1/2: s-dim taxonomy: PASS
+   E1 t=-1/4: s = -1/8 (want -1/8): PASS
+   E2 t=-1/4: dim = None (want None): PASS
+   E4 t=-1/4: s-dim taxonomy: PASS
+   E1 t=0: s = 0 (want 0): PASS
+   E2 t=0: dim = 1 (want 1): PASS
+   E4 t=0: s-dim taxonomy: PASS
+   E1 t=1/4: s = 1/8 (want 1/8): PASS
+   E2 t=1/4: dim = 2 (want 2): PASS
+   E4 t=1/4: s-dim taxonomy: PASS
+   E1 t=1/2: s = 1/4 (want 1/4): PASS
+   E2 t=1/2: dim = 2 (want 2): PASS
+   E4 t=1/2: s-dim taxonomy: PASS
+   E3 ε=1/4: s(ε)/ε = 1/2: PASS
+   E3 ε=1/4: s(−ε)/(−ε) = 1/2 (two-sided!): PASS
+   E3 ε=1/2: s(ε)/ε = 1/2: PASS
+   E3 ε=1/2: s(−ε)/(−ε) = 1/2 (two-sided!): PASS
+
+RESULT: ALL PASS

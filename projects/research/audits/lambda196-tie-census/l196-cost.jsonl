@@ -1,0 +1,30 @@
+{"stage": "f1_l185_control", "cpu_s": 0.0067, "pid_note": "nice 19 foreground"}
+{"stage": "primary_ident_tables", "cpu_s": 0.0035, "pid_note": "nice 19 foreground"}
+{"stage": "l181_keys", "cpu_s": 0.0068, "pid_note": "nice 19 foreground"}
+{"stage": "corpus_aggregate", "cpu_s": 0.0011, "pid_note": "nice 19 foreground"}
+{"stage": "run:bringup", "cpu_s": 15.5323, "pid_note": "nice 19 foreground"}
+{"stage": "f1_l185_control", "cpu_s": 0.0071, "pid_note": "nice 19 foreground"}
+{"stage": "primary_ident_tables", "cpu_s": 0.0034, "pid_note": "nice 19 foreground"}
+{"stage": "l181_keys", "cpu_s": 0.0067, "pid_note": "nice 19 foreground"}
+{"stage": "corpus_aggregate", "cpu_s": 0.0013, "pid_note": "nice 19 foreground"}
+{"stage": "run:bringup", "cpu_s": 15.6576, "pid_note": "nice 19 foreground"}
+{"stage": "f1_l185_control", "cpu_s": 0.0064, "pid_note": "nice 19 foreground"}
+{"stage": "primary_ident_tables", "cpu_s": 0.0035, "pid_note": "nice 19 foreground"}
+{"stage": "l181_keys", "cpu_s": 0.0068, "pid_note": "nice 19 foreground"}
+{"stage": "cost-check sec_w5_i0", "cpu_s": 189.3381, "pid_note": "nice 19 foreground"}
+{"stage": "f1_l185_control", "cpu_s": 0.0072, "pid_note": "nice 19 foreground"}
+{"stage": "primary_ident_tables", "cpu_s": 0.0035, "pid_note": "nice 19 foreground"}
+{"stage": "l181_keys", "cpu_s": 0.0068, "pid_note": "nice 19 foreground"}
+{"stage": "corpus_aggregate", "cpu_s": 0.0011, "pid_note": "nice 19 foreground"}
+{"stage": "run:bringup", "cpu_s": 11.5864, "pid_note": "nice 19 foreground"}
+{"stage": "f1_l185_control", "cpu_s": 0.0065, "pid_note": "nice 19 foreground"}
+{"stage": "primary_ident_tables", "cpu_s": 0.0035, "pid_note": "nice 19 foreground"}
+{"stage": "l181_keys", "cpu_s": 0.0067, "pid_note": "nice 19 foreground"}
+{"stage": "corpus_aggregate", "cpu_s": 0.0018, "pid_note": "nice 19 foreground"}
+{"stage": "run:run", "cpu_s": 631.5755, "pid_note": "nice 19 foreground"}
+{"stage": "f1_l185_control", "cpu_s": 0.0064, "pid_note": "nice 19 foreground"}
+{"stage": "primary_ident_tables", "cpu_s": 0.0035, "pid_note": "nice 19 foreground"}
+{"stage": "l181_keys", "cpu_s": 0.0067, "pid_note": "nice 19 foreground"}
+{"stage": "run:run ATTEMPT-1 KILLED (the full 12-net registered attempt; killed by an unguarded 900-s shell timeout mid-flight, results-l196.json never written; the process-table entry was lost at the kill so TRUE CPU-s is unmeasurable — charged at the honest conservative WALL-BOUND, never a CPU measurement; contention with exp-045 + the concurrent lambda192 lane means true CPU likely LOWER)", "cpu_s": 888.0, "pid_note": "nice 19 foreground, wall-bound conservative charge (sunk, registered as the lane cost defect)"}
+{"stage": "corpus_aggregate", "cpu_s": 0.002, "pid_note": "nice 19 foreground"}
+{"stage": "run:wrapper", "cpu_s": 620.5788, "pid_note": "nice 19 foreground"}

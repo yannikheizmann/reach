@@ -1,0 +1,14 @@
+{
+ "diff_detail": [],
+ "leaf_diffs_f1f2": 0,
+ "leaf_diffs_results": 0,
+ "registered_byte_unchanged_after_rerun": true,
+ "registered_f1f2_byte_unchanged_after_rerun": true,
+ "rerun_dir": "/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/l195-wrapper-rerun",
+ "snapshot_sha256_f1f2": "1c1938d8ed07c8dbe0cca4ad655eedfe45c1e0c42ef6ae503927ddeca277792c",
+ "snapshot_sha256_results": "f06d0684eecd327b15c5382774c10e82980172a30cb1b203fa755bd030a6d13a",
+ "wrapper_VERDICT": "PASS",
+ "wrapper_cpu_seconds": 1.838,
+ "wrapper_re-run_note": "the l178-wrapper.json pattern, adapted: snapshot sha \u2192 a FRESH nice-19 subprocess re-ran the FULL registered stage (f1repro + count195 + witness195) into an isolated L195_OUTDIR (never touching the registered record) \u2014 niceness per the inherited \u03bb178/\u03bb186 idiom: inherited from this wrapper process (itself nice 19 via the pinned \u03bb173 module's import) and re-asserted by the pinned module in the child \u2192 leaf-diff census (this lane's outputs are timing-free by construction, so ZERO diffs of any class are required) \u2192 the registered records re-hashed byte-unchanged (the sha equality IS the restore verification). The cost ledger (l195-cost.json) accumulates every leg honestly \u2014 wrapper compute is post-registration verification, reported separately here. This machine record IS the wrapper verdict.",
+ "wrapper_wall_seconds": 1.852
+}

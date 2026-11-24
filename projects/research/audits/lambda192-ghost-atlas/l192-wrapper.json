@@ -1,0 +1,20 @@
+{
+ "pattern": "the l178/l180 wrapper idiom (the \u03bb176 \u00a712.4(a) prose-only gap never repeats)",
+ "snapshot_registered_sha256": "42a0772b733c494e1efea1332a3adbfa99210cc200da6e17896e93a494eda0a7",
+ "rerun_path": "/Users/yannikheizmann/github/research/audits/lambda192-ghost-atlas/results-l192-wrapper-rerun.json",
+ "registered_sha256_after": "42a0772b733c494e1efea1332a3adbfa99210cc200da6e17896e93a494eda0a7",
+ "registered_record_untouched": true,
+ "n_leaf_diffs": 215,
+ "n_timing_class_diffs": 215,
+ "n_nontiming_diffs": 0,
+ "timing_class_keys": [
+  "drift_f",
+  "drift_frozen",
+  "site_stage_sec",
+  "times"
+ ],
+ "cost_ledger_isolated": true,
+ "cost_ledger_isolation_note": "STRUCTURAL: no persistent cost ledger exists in this pipeline (the frozen conversion precedent + freshly measured overheads only) \u2014 the \u03bb172 stale-cost-ledger artifact class cannot arise; the wrapper re-run wrote only its own separate-path record",
+ "diff_examples_nontiming": [],
+ "verdict": "PASS"
+}

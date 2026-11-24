@@ -1,0 +1,156 @@
+{
+ "P1_map": {
+  "n_points": 408,
+  "n_bad": 0,
+  "pass": true,
+  "bad": []
+ },
+ "P2_census": {
+  "predicted_total": {
+   "CI": 100,
+   "CIo": 25,
+   "CIm": 75,
+   "CIIa": 28,
+   "CIIb": 76,
+   "CIII": 52,
+   "CIIIo": 13,
+   "CIIIp": 39
+  },
+  "observed_total": {
+   "CIIIp": 39,
+   "CIIIo": 13,
+   "CIII": 52,
+   "CIm": 75,
+   "CIo": 25,
+   "CI": 100,
+   "CIIb": 76,
+   "CIIa": 28
+  },
+  "pass": true
+ },
+ "P3_within_class": {
+  "CI": {
+   "n_members": 100,
+   "pairs": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIII": {
+   "n_members": 52,
+   "pairs": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIIIo": {
+   "n_members": 13,
+   "pairs": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIIIp": {
+   "n_members": 39,
+   "pairs": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIIa": {
+   "n_members": 28,
+   "pairs": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIIb": {
+   "n_members": 76,
+   "pairs": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIm": {
+   "n_members": 75,
+   "pairs": 30,
+   "n_bad": 0,
+   "bad": []
+  },
+  "CIo": {
+   "n_members": 25,
+   "pairs": 30,
+   "n_bad": 0,
+   "bad": []
+  }
+ },
+ "P4_complement": {
+  "pairs_checked": 10,
+  "n_bad": 0,
+  "bad": [],
+  "unit_matching_transports_found": 0,
+  "note": "Hamming-weight obstruction: wt((0,0,1))=1 != 3=wt((1,1,1))"
+ },
+ "P5_separation": {
+  "signature_to_classes": {
+   "(frozenset({(1, 0), (0, 1), (1, 1), (0, 0)}), 13, (1, 2, 2, 8))": [
+    "CI"
+   ],
+   "(frozenset({(1, 0), (1, 1), (0, 0), (0, 1)}), 15, (1, 2, 4, 8))": [
+    "CIo"
+   ],
+   "(frozenset({(1, 0), (0, 1), (1, 1), (0, 0)}), 12, (1, 1, 2, 8))": [
+    "CIm"
+   ],
+   "(frozenset({(1, 0), (1, 1)}), 4, (2, 2))": [
+    "CIIa"
+   ],
+   "(frozenset({(1, 0), (1, 1)}), 3, (1, 2))": [
+    "CIIb"
+   ],
+   "(frozenset({(0, 1), (0, 0)}), 9, (1, 8))": [
+    "CIII",
+    "CIIIp"
+   ],
+   "(frozenset({(0, 1), (0, 0)}), 12, (4, 8))": [
+    "CIIIo"
+   ]
+  },
+  "only_collision_is_CIII_CIIIp": true
+ },
+ "P6_function": {
+  "n": 408,
+  "n_bad": 0,
+  "pass": true,
+  "bad": []
+ },
+ "P7_fingerprint": {
+  "n": 408,
+  "n_bad": 0,
+  "pass": true,
+  "bad": []
+ },
+ "P8_wmirror": {
+  "n_pairs": 136,
+  "n_bad": 0,
+  "pass": true,
+  "bad": []
+ },
+ "P9_naive_sizes": [
+  2,
+  4,
+  5,
+  6,
+  9,
+  11,
+  12
+ ],
+ "class_member_counts": {
+  "CIIIp": 39,
+  "CIIIo": 13,
+  "CIII": 52,
+  "CIm": 75,
+  "CIo": 25,
+  "CI": 100,
+  "CIIb": 76,
+  "CIIa": 28
+ },
+ "cost": {
+  "wall_seconds": 11.9,
+  "arithmetic": "fractions.Fraction (exact)"
+ }
+}

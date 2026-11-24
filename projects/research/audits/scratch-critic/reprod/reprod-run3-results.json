@@ -1,0 +1,198 @@
+{
+ "checks": [
+  {
+   "name": "v1/P-3 U1 class count = 14",
+   "pass": true,
+   "detail": "measured 14 classes over 136 points"
+  },
+  {
+   "name": "v1/P-1 U1 wall set at nu=-2",
+   "pass": true,
+   "detail": "measured brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U1 wall set at nu=-1",
+   "pass": true,
+   "detail": "measured brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U1 wall set at nu=-1/2",
+   "pass": true,
+   "detail": "measured brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U1 wall set at nu=0",
+   "pass": true,
+   "detail": "measured brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U1 wall set at nu=1/2",
+   "pass": true,
+   "detail": "measured brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U1 wall set at nu=1",
+   "pass": true,
+   "detail": "measured brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U1 wall set at nu=3/2",
+   "pass": true,
+   "detail": "measured brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576'), ('3145727/524288', '6')]; predicted [Fraction(-4, 1), Fraction(4, 1), Fraction(6, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U1 shadowing: class(-6) == class(-5) at nu=3/2",
+   "pass": true,
+   "detail": "same"
+  },
+  {
+   "name": "v1/P-1 U1 wall set at nu=2",
+   "pass": true,
+   "detail": "measured brackets [('-4194305/1048576', '-4'), ('-4', '-4194303/1048576'), ('4194303/1048576', '4'), ('4', '4194305/1048576')]; predicted [Fraction(-4, 1), Fraction(4, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U5 wall set on nu-line at d1=-3",
+   "pass": true,
+   "detail": "measured brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U5 wall set on nu-line at d1=-1",
+   "pass": true,
+   "detail": "measured brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U5 wall set on nu-line at d1=1",
+   "pass": true,
+   "detail": "measured brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-1 U5 wall set on nu-line at d1=3",
+   "pass": true,
+   "detail": "measured brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-2 U2 rotation wall set",
+   "pass": true,
+   "detail": "measured brackets [('4194303/8388608', '1/2'), ('1/2', '4194305/8388608')]; predicted [Fraction(1, 2)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-3 U3 class count = 12",
+   "pass": true,
+   "detail": "measured 12 classes over 64 points"
+  },
+  {
+   "name": "v1/P-3 U3 dupe-line walls (amended: exactly {0})",
+   "pass": true,
+   "detail": "measured brackets [('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(0, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-3 U3 off-diagonal walls",
+   "pass": true,
+   "detail": "measured brackets [('-1/8388608', '0'), ('0', '1/8388608'), ('8388607/8388608', '1'), ('1', '8388609/8388608'), ('16777215/8388608', '2')]; predicted [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v1/P-4 U3 FD set (9 paths)",
+   "pass": true,
+   "detail": "9/9 as predicted"
+  },
+  {
+   "name": "v1/P-4 U3 p(0,0) ONE terminal, disjoint from p(0,1)",
+   "pass": true,
+   "detail": "|p00 terms|=1, disjoint=True"
+  },
+  {
+   "name": "v2-5 anatomy FD set at (1/4,3/2)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "v2-5 group-size profile at (1/4,3/2)",
+   "pass": true,
+   "detail": "machinery [1, 1, 2, 10], predicted [1, 1, 2, 10]"
+  },
+  {
+   "name": "v2-2 zero-terminal group (10 paths) at (1/4,3/2)",
+   "pass": true,
+   "detail": "sizes [1, 1, 2, 10]"
+  },
+  {
+   "name": "v2-3 p01 merge with p11(0, 0, 1) at (1/4,3/2)",
+   "pass": true,
+   "detail": "sizes [1, 1, 2, 10]"
+  },
+  {
+   "name": "v2-5 anatomy FD set at (-3/2,1/2)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "v2-5 group-size profile at (-3/2,1/2)",
+   "pass": true,
+   "detail": "machinery [1, 1, 1, 10], predicted [1, 1, 1, 10]"
+  },
+  {
+   "name": "v2-2 zero-terminal group (10 paths) at (-3/2,1/2)",
+   "pass": true,
+   "detail": "sizes [1, 1, 1, 10]"
+  },
+  {
+   "name": "v2-3 p01 terminal singleton at (-3/2,1/2)",
+   "pass": true,
+   "detail": "sizes [1, 1, 1, 10]"
+  },
+  {
+   "name": "v2-5 anatomy FD set at (3/2,-1/2)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "v2-5 group-size profile at (3/2,-1/2)",
+   "pass": true,
+   "detail": "machinery [1, 1, 1, 10], predicted [1, 1, 1, 10]"
+  },
+  {
+   "name": "v2-2 zero-terminal group (10 paths) at (3/2,-1/2)",
+   "pass": true,
+   "detail": "sizes [1, 1, 1, 10]"
+  },
+  {
+   "name": "v2-3 p01 terminal singleton at (3/2,-1/2)",
+   "pass": true,
+   "detail": "sizes [1, 1, 1, 10]"
+  },
+  {
+   "name": "v2-5 anatomy FD set at (-1/2,-2)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "v2-5 group-size profile at (-1/2,-2)",
+   "pass": true,
+   "detail": "machinery [2, 10], predicted [2, 10]"
+  },
+  {
+   "name": "v2-2 zero-terminal group (10 paths) at (-1/2,-2)",
+   "pass": true,
+   "detail": "sizes [2, 10]"
+  },
+  {
+   "name": "v2-3 p01 merge with p11(1, 1, 1) at (-1/2,-2)",
+   "pass": true,
+   "detail": "sizes [2, 10]"
+  },
+  {
+   "name": "v3-2 sweep nu1=1 walls",
+   "pass": true,
+   "detail": "measured brackets [('-8388609/8388608', '-1'), ('-1', '-8388607/8388608'), ('-1/8388608', '0'), ('0', '1/8388608'), ('8388607/8388608', '1'), ('1', '8388609/8388608')]; predicted [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)]; unmatched brackets []; unmatched predictions []"
+  },
+  {
+   "name": "v3-2 sweep nu1=-1 walls",
+   "pass": true,
+   "detail": "measured brackets [('-2', '-16777215/8388608'), ('-1/8388608', '0'), ('0', '1/8388608')]; predicted [Fraction(-2, 1), Fraction(0, 1)]; unmatched brackets []; unmatched predictions []"
+  }
+ ],
+ "u4_grid_classes": 17,
+ "u1_grid_classes": 14,
+ "u3_grid_classes": 12,
+ "seconds": 28.293780088424683
+}

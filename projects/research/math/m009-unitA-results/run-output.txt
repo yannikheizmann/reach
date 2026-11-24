@@ -1,0 +1,6 @@
+M009 UNIT A RUN -- the d=3 port + parity gate
+static count contract: 1715 (frozen EXPECTED 1715)
+checks run: 1715 (contract 1715)
+PASS 1715 / 1715  FAIL 0
+wall-clock: 29.8 s
+EXIT=0

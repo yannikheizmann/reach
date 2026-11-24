@@ -1,0 +1,41 @@
+=== exp-016 smoke probe ===
+[D1] dims1 == 2 everywhere: PASS
+[D1p] dims1 == 2 everywhere: PASS
+[D2] dims1 == 2 everywhere: PASS
+[D3] dims1 == 2 everywhere: PASS
+[D1] block tables: FAIL [((0, 0), (0, 0), 0, 2), ((0, 0), (1, 0), 0, 2), ((0, 1), (0, 0), 0, 1), ((0, 1), (1, 0), 0, 1), ((0, 1), (1, 1), 2, 1), ((1, 0), (0, 0), 0, 1), ((1, 0), (0, 1), 2, 1), ((1, 0), (1, 0), 0, 1)] (16 slots checked)
+[D1p] block tables: FAIL [((0, 1), (0, 0), 0, 1), ((0, 1), (1, 0), 0, 1), ((0, 1), (1, 1), 2, 1), ((1, 0), (0, 0), 0, 1), ((1, 0), (0, 1), 2, 1), ((1, 0), (1, 0), 0, 1)] (16 slots checked)
+[D2] block tables: FAIL [((0, 0), (1, 0), 0, 2), ((0, 1), (0, 0), 0, None), ((0, 1), (1, 0), 0, 1), ((1, 0), (1, 0), 0, 1), ((1, 1), (0, 0), 0, None)] (16 slots checked)
+[D3] block tables: FAIL [((0, 0), (0, 0, 0), 0, 2), ((0, 0), (0, 1, 0), 0, 2), ((0, 0), (1, 0, 0), 0, 2), ((0, 0), (1, 1, 0), 0, 2), ((0, 1), (0, 0, 0), 0, 1), ((0, 1), (0, 1, 0), 0, 1), ((0, 1), (0, 1, 1), 0, 1), ((0, 1), (1, 0, 0), 0, 1), ((0, 1), (1, 0, 1), 2, 1), ((0, 1), (1, 1, 0), 0, 1), ((1, 0), (0, 0, 0), 0, 1), ((1, 0), (0, 0, 1), 2, 1), ((1, 0), (0, 1, 0), 0, 1), ((1, 0), (0, 1, 1), 2, 1), ((1, 0), (1, 0, 0), 0, 1), ((1, 0), (1, 0, 1), 2, 1), ((1, 0), (1, 1, 0), 0, 1), ((1, 1), (0, 1, 0), None, 0), ((1, 1), (1, 0, 1), 2, 0), ((1, 1), (1, 1, 0), None, 0)] (32 slots checked)
+[D1] FD set: FAIL mach-only=[((0, 0), (0, 0)), ((0, 0), (1, 0))] hand-only=[((0, 1), (1, 1)), ((1, 0), (0, 1))] (|mach|=8, |hand|=8)
+[D1p] FD set: FAIL mach-only=[] hand-only=[((0, 1), (1, 1)), ((1, 0), (0, 1))] (|mach|=8, |hand|=10)
+[D2] FD set: FAIL mach-only=[((0, 0), (1, 0))] hand-only=[] (|mach|=7, |hand|=6)
+[D3] FD set: FAIL mach-only=[((0, 0), (0, 0, 0)), ((0, 0), (0, 1, 0)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 1, 0))] hand-only=[((0, 1), (1, 0, 1)), ((1, 0), (0, 0, 1)), ((1, 0), (0, 1, 1)), ((1, 0), (1, 0, 1)), ((1, 1), (1, 0, 1))] (|mach|=13, |hand|=14)
+[D1] terms: within-parent uniform PASS, across-parent distinct PASS (4 parents)
+[D1p] terms: within-parent uniform PASS, across-parent distinct PASS (4 parents)
+[D2] terms: within-parent uniform PASS, across-parent distinct PASS (4 parents)
+[D3] terms: within-parent uniform PASS, across-parent distinct PASS (4 parents)
+[D1] row-form claim FAIL: parent (0, 0) row 1 claim fpos
+[D1] row-form claim FAIL: parent (0, 1) row 0 claim cut
+[D1] row-form claim FAIL: parent (1, 0) row 0 claim cut
+[D1] row-form attributions: FAIL (8 claims, 576 sample points/parent)
+[D1p] row-form claim FAIL: parent (0, 1) row 0 claim cut
+[D1p] row-form claim FAIL: parent (1, 0) row 0 claim cut
+[D1p] row-form attributions: FAIL (8 claims, 256 sample points/parent)
+[D2] row-form claim FAIL: parent (0, 0) row 1 claim fpos
+[D2] row-form attributions: FAIL (8 claims, 576 sample points/parent)
+[D3] row-form claim FAIL: parent (0, 0) row 2 claim fpos
+[D3] row-form claim FAIL: parent (0, 1) row 0 claim cut
+[D3] row-form claim FAIL: parent (1, 0) row 0 claim cut
+[D3] row-form claim FAIL: parent (1, 0) row 1 claim cut
+[D3] row-form attributions: FAIL (12 claims, 576 sample points/parent)
+[D1] live-row corner touch (z=0 at (Fraction(-1, 1), Fraction(-1, 1))): PASS
+[D1p] live-row corner touch (z=0 at (Fraction(0, 1), Fraction(0, 1))): PASS
+[D2] live-row corner touch (z=0 at (Fraction(-1, 1), Fraction(-1, 1))): PASS
+[D3] live-row corner touch (z=0 at (Fraction(-1, 1), Fraction(-1, 1))): PASS
+[D1] (0,0)-slot witness (exactly the corner): FAIL (strict-inside hits=64, corner weak-feasible=True)
+[D1] function claim (f = max(x1+1,0)+max(x2+1,0)): PASS (289 points)
+[D2] function claim (f = max(x1+1,0)+max(x2+1,0)): PASS (289 points)
+[D3] function claim (f = max(x1+1,0)+max(x2+1,0)): PASS (289 points)
+[D1p] function claim (f = max(x1+0,0)+max(x2+0,0)): PASS (289 points)
+=== VERDICT: FAILURES: [('D1', 'blocks', [((0, 0), (0, 0), 0, 2), ((0, 0), (1, 0), 0, 2), ((0, 1), (0, 0), 0, 1), ((0, 1), (1, 0), 0, 1), ((0, 1), (1, 1), 2, 1), ((1, 0), (0, 0), 0, 1), ((1, 0), (0, 1), 2, 1), ((1, 0), (1, 0), 0, 1)]), ('D1p', 'blocks', [((0, 1), (0, 0), 0, 1), ((0, 1), (1, 0), 0, 1), ((0, 1), (1, 1), 2, 1), ((1, 0), (0, 0), 0, 1), ((1, 0), (0, 1), 2, 1), ((1, 0), (1, 0), 0, 1)]), ('D2', 'blocks', [((0, 0), (1, 0), 0, 2), ((0, 1), (0, 0), 0, None), ((0, 1), (1, 0), 0, 1), ((1, 0), (1, 0), 0, 1), ((1, 1), (0, 0), 0, None)]), ('D3', 'blocks', [((0, 0), (0, 0, 0), 0, 2), ((0, 0), (0, 1, 0), 0, 2), ((0, 0), (1, 0, 0), 0, 2), ((0, 0), (1, 1, 0), 0, 2), ((0, 1), (0, 0, 0), 0, 1), ((0, 1), (0, 1, 0), 0, 1), ((0, 1), (0, 1, 1), 0, 1), ((0, 1), (1, 0, 0), 0, 1), ((0, 1), (1, 0, 1), 2, 1), ((0, 1), (1, 1, 0), 0, 1), ((1, 0), (0, 0, 0), 0, 1), ((1, 0), (0, 0, 1), 2, 1), ((1, 0), (0, 1, 0), 0, 1), ((1, 0), (0, 1, 1), 2, 1), ((1, 0), (1, 0, 0), 0, 1), ((1, 0), (1, 0, 1), 2, 1), ((1, 0), (1, 1, 0), 0, 1), ((1, 1), (0, 1, 0), None, 0), ((1, 1), (1, 0, 1), 2, 0), ((1, 1), (1, 1, 0), None, 0)]), ('D1', 'fd', ([((0, 0), (0, 0)), ((0, 0), (1, 0))], [((0, 1), (1, 1)), ((1, 0), (0, 1))])), ('D1p', 'fd', ([], [((0, 1), (1, 1)), ((1, 0), (0, 1))])), ('D2', 'fd', ([((0, 0), (1, 0))], [])), ('D3', 'fd', ([((0, 0), (0, 0, 0)), ((0, 0), (0, 1, 0)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 1, 0))], [((0, 1), (1, 0, 1)), ((1, 0), (0, 0, 1)), ((1, 0), (0, 1, 1)), ((1, 0), (1, 0, 1)), ((1, 1), (1, 0, 1))])), ('D1', 'claim', (((0, 0), 1), 'fpos')), ('D1', 'claim', (((0, 1), 0), 'cut')), ('D1', 'claim', (((1, 0), 0), 'cut')), ('D1p', 'claim', (((0, 1), 0), 'cut')), ('D1p', 'claim', (((1, 0), 0), 'cut')), ('D2', 'claim', (((0, 0), 1), 'fpos')), ('D3', 'claim', (((0, 0), 2), 'fpos')), ('D3', 'claim', (((0, 1), 0), 'cut')), ('D3', 'claim', (((1, 0), 0), 'cut')), ('D3', 'claim', (((1, 0), 1), 'cut')), ('D1', 'slotwitness', (64, True))] ===

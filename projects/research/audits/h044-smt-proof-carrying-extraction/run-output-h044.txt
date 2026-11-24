@@ -1,0 +1,4 @@
+[P-C44] pins verified; machinery + Z3 5.4.1 loaded
+[P-C44] pass 1 done, cpu 267.9s
+[P-C44] pass 2 done, cpu 535.8s
+[P-C44] DONE: nu-1|-7|-2 agree=True; nu-1|-7|-1 agree=True; nu-1|-7|-1/2 agree=True; nu-1|-7|0 agree=True; tr-bump-a0-s0 agree=True; tr-bump-a1-s0 agree=True; tr-bump-a2-s1 agree=True; pencil agree=True; pencil2 agree=True

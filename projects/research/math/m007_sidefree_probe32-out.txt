@@ -1,0 +1,661 @@
+m007_sidefree_probe32 — the (r2) all-leaves-kept-min-≤0 unit ((λ31)): the Q1′ θ₀ census + the D8 contrast; the third-pin leaf census (the β* dichotomy + the Q3 actives); the all-≤0 absence composite; the quiet-flip + depth-2 firing chains + the P4 census — run 1 (registered 2026-11-19; second hands: E49 silent, the e49_recompute fallback 859/859)
+PASS P32-1 {B,F} D4 c0=2 θ₀ margin == anchor
+PASS P32-1 {B,F} D4 c0=2 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D4 c0=2 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D4 c0=2 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D4 c0=2 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D4 c0=2 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D4 c0=2 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D4 c0=0 θ₀ margin == anchor
+PASS P32-1 {B,F} D4 c0=0 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D4 c0=0 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D4 c0=0 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D4 c0=0 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D4 c0=0 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D4 c0=0 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D4 c0=-1 θ₀ margin == anchor
+PASS P32-1 {B,F} D4 c0=-1 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D4 c0=-1 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D4 c0=-1 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D4 c0=-1 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D4 c0=-1 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D4 c0=-1 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D4 c0=-2 θ₀ margin == anchor
+PASS P32-1 {B,F} D4 c0=-2 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D4 c0=-2 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D4 c0=-2 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D4 c0=-2 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D4 c0=-2 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D4 c0=-2 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D6 c0=2 θ₀ margin == anchor
+PASS P32-1 {B,F} D6 c0=2 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D6 c0=2 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D6 c0=2 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D6 c0=2 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D6 c0=2 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D6 c0=2 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D6 c0=0 θ₀ margin == anchor
+PASS P32-1 {B,F} D6 c0=0 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D6 c0=0 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D6 c0=0 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D6 c0=0 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D6 c0=0 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D6 c0=0 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D6 c0=-1 θ₀ margin == anchor
+PASS P32-1 {B,F} D6 c0=-1 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D6 c0=-1 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D6 c0=-1 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D6 c0=-1 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D6 c0=-1 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D6 c0=-1 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D6 c0=-2 θ₀ margin == anchor
+PASS P32-1 {B,F} D6 c0=-2 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D6 c0=-2 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D6 c0=-2 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D6 c0=-2 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D6 c0=-2 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D6 c0=-2 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D7 c0=2 θ₀ margin == anchor
+PASS P32-1 {B,F} D7 c0=2 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D7 c0=2 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D7 c0=2 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D7 c0=2 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D7 c0=2 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D7 c0=2 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D7 c0=0 θ₀ margin == anchor
+PASS P32-1 {B,F} D7 c0=0 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D7 c0=0 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D7 c0=0 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D7 c0=0 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D7 c0=0 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D7 c0=0 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D7 c0=-1 θ₀ margin == anchor
+PASS P32-1 {B,F} D7 c0=-1 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D7 c0=-1 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D7 c0=-1 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D7 c0=-1 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D7 c0=-1 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D7 c0=-1 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,F} D7 c0=-2 θ₀ margin == anchor
+PASS P32-1 {B,F} D7 c0=-2 θ₀ dim == anchor (V=0 ⟹ dim 0 — Q1′)
+PASS P32-1 {B,F} D7 c0=-2 θ₀ dropped == {x3+2}
+PASS P32-1 {B,F} D7 c0=-2 θ₀ region == (0,0) (the single attainer p*)
+PASS P32-1 {B,F} D7 c0=-2 θ₀ actives {A, x1+2, x2+2} vanish at p* (the Q3 candidates)
+PASS P32-1 {B,F} D7 c0=-2 θ₀ G == 2 at p*
+PASS P32-1 {B,F} D7 c0=-2 θ₀ A-slope == 2 (the Q3 nonzero restricted slope)
+PASS P32-1 {B,G} D4 c0=2 θ₀ margin == anchor
+PASS P32-1 {B,G} D4 c0=2 θ₀ dim == anchor
+PASS P32-1 {B,G} D4 c0=0 θ₀ margin == anchor
+PASS P32-1 {B,G} D4 c0=0 θ₀ dim == anchor
+PASS P32-1 {B,G} D4 c0=-1 θ₀ margin == anchor
+PASS P32-1 {B,G} D4 c0=-1 θ₀ dim == anchor
+PASS P32-1 {B,G} D4 c0=-2 θ₀ margin == anchor
+PASS P32-1 {B,G} D4 c0=-2 θ₀ dim == anchor
+PASS P32-1 {B,G} D6 c0=2 θ₀ margin == anchor
+PASS P32-1 {B,G} D6 c0=2 θ₀ dim == anchor
+PASS P32-1 {B,G} D6 c0=0 θ₀ margin == anchor
+PASS P32-1 {B,G} D6 c0=0 θ₀ dim == anchor
+PASS P32-1 {B,G} D6 c0=-1 θ₀ margin == anchor
+PASS P32-1 {B,G} D6 c0=-1 θ₀ dim == anchor
+PASS P32-1 {B,G} D6 c0=-2 θ₀ margin == anchor
+PASS P32-1 {B,G} D6 c0=-2 θ₀ dim == anchor
+PASS P32-1 D8-{A,E1} c0=2 θ₀ V == 1 (the trichotomy contrast arm)
+PASS P32-1 D8-{A,E1} c0=2 θ₀ dim == 1
+PASS P32-1 D8-{A,E1} c0=2 θ₀ dropped == {B, x1+2, x2+2}
+PASS P32-1 D8-{A,E1} c0=0 θ₀ V == 1 (the trichotomy contrast arm)
+PASS P32-1 D8-{A,E1} c0=0 θ₀ dim == 1
+PASS P32-1 D8-{A,E1} c0=0 θ₀ dropped == {B, x1+2, x2+2}
+PASS P32-1 D8-{A,E1} c0=-1 θ₀ V == 1 (the trichotomy contrast arm)
+PASS P32-1 D8-{A,E1} c0=-1 θ₀ dim == 1
+PASS P32-1 D8-{A,E1} c0=-1 θ₀ dropped == {B, x1+2, x2+2}
+PASS P32-1 D8-{A,E1} c0=-2 θ₀ V == 1 (the trichotomy contrast arm)
+PASS P32-1 D8-{A,E1} c0=-2 θ₀ dim == 1
+PASS P32-1 D8-{A,E1} c0=-2 θ₀ dropped == {B, x1+2, x2+2}
+PASS P32-2 {B,F} (D4,0) pin A verdict == OK
+PASS P32-2 {B,F} (D4,0) pin G verdict == NOSOLVE
+PASS P32-2 {B,F} (D4,0) pin x1p verdict == OK
+PASS P32-2 {B,F} (D4,0) pin x2p verdict == OK
+PASS P32-2 {B,F} (D4,0) pin x3p verdict == DEGEN
+PASS P32-2 {B,F} (D4,0) pin x1m verdict == OK
+PASS P32-2 {B,F} (D4,0) pin x2m verdict == OK
+PASS P32-2 {B,F} (D4,0) pin x3m verdict == NOSOLVE
+PASS P32-2 {B,F} (D4,0) pin A point
+PASS P32-2 {B,F} (D4,0) pin A in-region
+PASS P32-2 {B,F} (D4,0) pin A kept list
+PASS P32-2 {B,F} (D4,0) pin A β* == 2
+PASS P32-2 {B,F} (D4,0) pin A dichotomy (β*>0 ⟺ in-region; β*≠0; dim 0 ⟺ in; dim None ⟺ outside)
+PASS P32-2 {B,F} (D4,0) pin x1p point
+PASS P32-2 {B,F} (D4,0) pin x1p in-region
+PASS P32-2 {B,F} (D4,0) pin x1p kept list
+PASS P32-2 {B,F} (D4,0) pin x1p β* == 2
+PASS P32-2 {B,F} (D4,0) pin x1p dichotomy (β*>0 ⟺ in-region; β*≠0; dim 0 ⟺ in; dim None ⟺ outside)
+PASS P32-2 {B,F} (D4,0) pin x2p point
+PASS P32-2 {B,F} (D4,0) pin x2p in-region
+PASS P32-2 {B,F} (D4,0) pin x2p kept list
+PASS P32-2 {B,F} (D4,0) pin x2p β* == 2
+PASS P32-2 {B,F} (D4,0) pin x2p dichotomy (β*>0 ⟺ in-region; β*≠0; dim 0 ⟺ in; dim None ⟺ outside)
+PASS P32-2 {B,F} (D4,0) pin x1m point
+PASS P32-2 {B,F} (D4,0) pin x1m in-region
+PASS P32-2 {B,F} (D4,0) pin x1m kept list
+PASS P32-2 {B,F} (D4,0) pin x1m β* == -4
+PASS P32-2 {B,F} (D4,0) pin x1m dichotomy (β*>0 ⟺ in-region; β*≠0; dim 0 ⟺ in; dim None ⟺ outside)
+PASS P32-2 {B,F} (D4,0) pin x2m point
+PASS P32-2 {B,F} (D4,0) pin x2m in-region
+PASS P32-2 {B,F} (D4,0) pin x2m kept list
+PASS P32-2 {B,F} (D4,0) pin x2m β* == -8
+PASS P32-2 {B,F} (D4,0) pin x2m dichotomy (β*>0 ⟺ in-region; β*≠0; dim 0 ⟺ in; dim None ⟺ outside)
+PASS P32-2 {B,F} (D4,0) pin A active slope ≠ 0 along the θ₀ slice (Q3)
+PASS P32-2 {B,F} (D4,0) pin x1p active slope ≠ 0 along the θ₀ slice (Q3)
+PASS P32-2 {B,F} (D4,0) pin x2p active slope ≠ 0 along the θ₀ slice (Q3)
+PASS P32-2 {B,F} (D4,0) pin x3p machine-tie: parent θ₀ margin == 0
+PASS P32-2 {B,F} (D4,0) pin x3p machine-tie: parent θ₀ dim == 0
+PASS P32-2 {A,E1} (D8,0) pin B verdict == DEGEN
+PASS P32-2 {A,E1} (D8,0) pin F verdict == OK
+PASS P32-2 {A,E1} (D8,0) pin G verdict == OK
+PASS P32-2 {A,E1} (D8,0) pin x3p verdict == OK
+PASS P32-2 {A,E1} (D8,0) pin x2p verdict == DEGEN
+PASS P32-2 {A,E1} (D8,0) pin x1m verdict == NOSOLVE
+PASS P32-2 {A,E1} (D8,0) pin x2m verdict == NOSOLVE
+PASS P32-2 {A,E1} (D8,0) pin x3m verdict == OK
+PASS P32-2 {A,E1} (D8,0) pin F point
+PASS P32-2 {A,E1} (D8,0) pin F in-region
+PASS P32-2 {A,E1} (D8,0) pin F kept list
+PASS P32-2 {A,E1} (D8,0) pin F β* == 2
+PASS P32-2 {A,E1} (D8,0) pin F dichotomy
+PASS P32-2 {A,E1} (D8,0) pin G point
+PASS P32-2 {A,E1} (D8,0) pin G in-region
+PASS P32-2 {A,E1} (D8,0) pin G kept list
+PASS P32-2 {A,E1} (D8,0) pin G β* == 2
+PASS P32-2 {A,E1} (D8,0) pin G dichotomy
+PASS P32-2 {A,E1} (D8,0) pin x3p point
+PASS P32-2 {A,E1} (D8,0) pin x3p in-region
+PASS P32-2 {A,E1} (D8,0) pin x3p kept list
+PASS P32-2 {A,E1} (D8,0) pin x3p β* == 2
+PASS P32-2 {A,E1} (D8,0) pin x3p dichotomy
+PASS P32-2 {A,E1} (D8,0) pin x3m point
+PASS P32-2 {A,E1} (D8,0) pin x3m in-region
+PASS P32-2 {A,E1} (D8,0) pin x3m kept list
+PASS P32-2 {A,E1} (D8,0) pin x3m β* == -2
+PASS P32-2 {A,E1} (D8,0) pin x3m dichotomy
+PASS P32-2 {A,E1} (D8,0) pin F active slope ≠ 0 along the edge
+PASS P32-2 {A,E1} (D8,0) pin G active slope ≠ 0 along the edge
+PASS P32-2 {A,E1} (D8,0) pin x3p active slope ≠ 0 along the edge
+PASS P32-2 {A,E1} (D8,0) pin B machine-tie: parent θ₀ margin == 1
+PASS P32-2 {A,E1} (D8,0) pin B machine-tie: parent θ₀ dim == 1
+PASS P32-2 {A,E1} (D8,0) pin x2p machine-tie: parent θ₀ margin == 1
+PASS P32-2 {A,E1} (D8,0) pin x2p machine-tie: parent θ₀ dim == 1
+PASS P32-2 {B,F} (D4,2) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,2) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,2) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,2) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D4,2) pin x2m β* == -8 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-1) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-1) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-1) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-1) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-1) pin x2m β* == -8 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-2) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-2) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-2) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-2) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D4,-2) pin x2m β* == -8 (c0/family-free census)
+PASS P32-2 {B,F} (D6,2) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,2) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,2) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,2) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D6,2) pin x2m β* == -8 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-1) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-1) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-1) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-1) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-1) pin x2m β* == -8 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-2) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-2) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-2) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-2) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D6,-2) pin x2m β* == -8 (c0/family-free census)
+PASS P32-2 {B,F} (D7,2) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,2) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,2) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,2) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D7,2) pin x2m β* == -8 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-1) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-1) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-1) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-1) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-1) pin x2m β* == -8 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-2) pin A β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-2) pin x1p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-2) pin x2p β* == 2 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-2) pin x1m β* == -4 (c0/family-free census)
+PASS P32-2 {B,F} (D7,-2) pin x2m β* == -8 (c0/family-free census)
+PASS P32-3 {B,F} (D4,2) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D4,2) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D4,0) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D4,0) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D4,-1) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D4,-1) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D4,-2) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D4,-2) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D6,2) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D6,2) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D6,0) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D6,0) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D6,-1) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D6,-1) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D6,-2) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D6,-2) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D7,2) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D7,2) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D7,0) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D7,0) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D7,-1) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D7,-1) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D7,-2) composite: NO alive genuine leaf with β* ≤ 0 (Q3) ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {B,F} (D7,-2) β* ≠ 0 over every censused leaf
+PASS P32-3 {A,E1} (D8,2) composite: NO alive genuine leaf with β* ≤ 0 ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {A,E1} (D8,2) β* ≠ 0 over every censused leaf
+PASS P32-3 {A,E1} (D8,0) composite: NO alive genuine leaf with β* ≤ 0 ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {A,E1} (D8,0) β* ≠ 0 over every censused leaf
+PASS P32-3 {A,E1} (D8,-1) composite: NO alive genuine leaf with β* ≤ 0 ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {A,E1} (D8,-1) β* ≠ 0 over every censused leaf
+PASS P32-3 {A,E1} (D8,-2) composite: NO alive genuine leaf with β* ≤ 0 ∧ the dichotomy ∧ dim consistency
+PASS P32-3 {A,E1} (D8,-2) β* ≠ 0 over every censused leaf
+PASS P32-3 {B,F} (D4,0) outside leaf x1m DEAD at θ₀ (dim None — the k=0 kept-negative rule)
+PASS P32-3 {B,F} (D4,0) outside leaf x2m DEAD at θ₀ (dim None — the k=0 kept-negative rule)
+PASS P32-3 {B,F} (D6,0) outside leaf x1m DEAD at θ₀ (dim None — the k=0 kept-negative rule)
+PASS P32-3 {B,F} (D6,0) outside leaf x2m DEAD at θ₀ (dim None — the k=0 kept-negative rule)
+PASS P32-3 {B,F} (D7,0) outside leaf x1m DEAD at θ₀ (dim None — the k=0 kept-negative rule)
+PASS P32-3 {B,F} (D7,0) outside leaf x2m DEAD at θ₀ (dim None — the k=0 kept-negative rule)
+PASS P32-4a D4-{B,F} (0) parent margin == NFM_TAB[0] (t=-1/2, L1-sanctioned)
+PASS P32-4a D4-{B,F} (0) parent dim == NFDIM[0] (t=-1/2)
+PASS P32-4a D4-{B,F} (0) leaf margin == LFM_TAB[0] (t=-1/2)
+PASS P32-4a D4-{B,F} (0) leaf dim == LFDIM[0] (t=-1/2)
+PASS P32-4a D4-{B,F} (0) parent margin == NFM_TAB[0] (t=-1/4, L1-sanctioned)
+PASS P32-4a D4-{B,F} (0) parent dim == NFDIM[0] (t=-1/4)
+PASS P32-4a D4-{B,F} (0) leaf margin == LFM_TAB[0] (t=-1/4)
+PASS P32-4a D4-{B,F} (0) leaf dim == LFDIM[0] (t=-1/4)
+PASS P32-4a D4-{B,F} (0) parent margin == NFM_TAB[0] (t=0, L1-sanctioned)
+PASS P32-4a D4-{B,F} (0) parent dim == NFDIM[0] (t=0)
+PASS P32-4a D4-{B,F} (0) leaf margin == LFM_TAB[0] (t=0)
+PASS P32-4a D4-{B,F} (0) leaf dim == LFDIM[0] (t=0)
+PASS P32-4a D4-{B,F} (0) parent margin == NFM_TAB[0] (t=1/4, L1-sanctioned)
+PASS P32-4a D4-{B,F} (0) parent dim == NFDIM[0] (t=1/4)
+PASS P32-4a D4-{B,F} (0) leaf margin == LFM_TAB[0] (t=1/4)
+PASS P32-4a D4-{B,F} (0) leaf dim == LFDIM[0] (t=1/4)
+PASS P32-4a D4-{B,F} (0) parent margin == NFM_TAB[0] (t=1/2, L1-sanctioned)
+PASS P32-4a D4-{B,F} (0) parent dim == NFDIM[0] (t=1/2)
+PASS P32-4a D4-{B,F} (0) leaf margin == LFM_TAB[0] (t=1/2)
+PASS P32-4a D4-{B,F} (0) leaf dim == LFDIM[0] (t=1/2)
+PASS P32-4a D4-{B,F} (0) up parent m == t²/3 (t=1/4)
+PASS P32-4a D4-{B,F} (0) up quiet flag |m/t| == t/3 (the second-order law, t=1/4)
+PASS P32-4a D4-{B,F} (0) up flip dim == 1 (t=1/4)
+PASS P32-4a D4-{B,F} (0) up leaf m1 == t²/2 (t=1/4)
+PASS P32-4a D4-{B,F} (0) up leaf W ratio > 2 (t=1/4)
+PASS P32-4a D4-{B,F} (0) up parent m == t²/3 (t=1/2)
+PASS P32-4a D4-{B,F} (0) up quiet flag |m/t| == t/3 (the second-order law, t=1/2)
+PASS P32-4a D4-{B,F} (0) up flip dim == 1 (t=1/2)
+PASS P32-4a D4-{B,F} (0) up leaf m1 == t²/2 (t=1/2)
+PASS P32-4a D4-{B,F} (0) up leaf W ratio > 2 (t=1/2)
+PASS P32-4a D4-{B,F} (0) down leaf m1 == t < 0 (t=-1/4)
+PASS P32-4a D4-{B,F} (0) down leaf dim None (t=-1/4)
+PASS P32-4a D4-{B,F} (0) down leaf m1 == t < 0 (t=-1/2)
+PASS P32-4a D4-{B,F} (0) down leaf dim None (t=-1/2)
+PASS P32-4a D4-{B,F} (0) leaf ratio (t=-1/2) == the (λ27) registered tuple
+PASS P32-4a D4-{B,F} (0) leaf ratio (t=-1/4) == the (λ27) registered tuple
+PASS P32-4a D4-{B,F} (0) leaf ratio (t=1/4) == the (λ27) registered tuple
+PASS P32-4a D4-{B,F} (0) leaf ratio (t=1/2) == the (λ27) registered tuple
+PASS P32-4b D6-{B,F} (2) parent margin == BFM6 (t=-1/2)
+PASS P32-4b D6-{B,F} (2) parent dim == BFD6 (t=-1/2)
+PASS P32-4b D6-{B,F} (2) leaf margin == LFM6 (t=-1/2)
+PASS P32-4b D6-{B,F} (2) leaf dim == LFD6 (t=-1/2)
+PASS P32-4b D6-{B,F} (2) parent margin == BFM6 (t=-1/4)
+PASS P32-4b D6-{B,F} (2) parent dim == BFD6 (t=-1/4)
+PASS P32-4b D6-{B,F} (2) leaf margin == LFM6 (t=-1/4)
+PASS P32-4b D6-{B,F} (2) leaf dim == LFD6 (t=-1/4)
+PASS P32-4b D6-{B,F} (2) parent margin == BFM6 (t=0)
+PASS P32-4b D6-{B,F} (2) parent dim == BFD6 (t=0)
+PASS P32-4b D6-{B,F} (2) leaf margin == LFM6 (t=0)
+PASS P32-4b D6-{B,F} (2) leaf dim == LFD6 (t=0)
+PASS P32-4b D6-{B,F} (2) parent margin == BFM6 (t=1/4)
+PASS P32-4b D6-{B,F} (2) parent dim == BFD6 (t=1/4)
+PASS P32-4b D6-{B,F} (2) leaf margin == LFM6 (t=1/4)
+PASS P32-4b D6-{B,F} (2) leaf dim == LFD6 (t=1/4)
+PASS P32-4b D6-{B,F} (2) parent margin == BFM6 (t=1/2)
+PASS P32-4b D6-{B,F} (2) parent dim == BFD6 (t=1/2)
+PASS P32-4b D6-{B,F} (2) leaf margin == LFM6 (t=1/2)
+PASS P32-4b D6-{B,F} (2) leaf dim == LFD6 (t=1/2)
+PASS P32-4b D6-{B,F} (2) up parent m == (1+c0)t²/3 (t=1/4)
+PASS P32-4b D6-{B,F} (2) up quiet flag |m/t| == (1+c0)|t|/3 (t=1/4)
+PASS P32-4b D6-{B,F} (2) up flip dim == 1 (t=1/4)
+PASS P32-4b D6-{B,F} (2) up leaf m1 == (1+c0)t²/2 (t=1/4)
+PASS P32-4b D6-{B,F} (2) up leaf W ratio > 2 (t=1/4)
+PASS P32-4b D6-{B,F} (2) up parent m == (1+c0)t²/3 (t=1/2)
+PASS P32-4b D6-{B,F} (2) up quiet flag |m/t| == (1+c0)|t|/3 (t=1/2)
+PASS P32-4b D6-{B,F} (2) up flip dim == 1 (t=1/2)
+PASS P32-4b D6-{B,F} (2) up leaf m1 == (1+c0)t²/2 (t=1/2)
+PASS P32-4b D6-{B,F} (2) up leaf W ratio > 2 (t=1/2)
+PASS P32-4b D6-{B,F} (2) down leaf m1 == t < 0 (t=-1/4)
+PASS P32-4b D6-{B,F} (2) down leaf dim None (t=-1/4)
+PASS P32-4b D6-{B,F} (2) down leaf m1 == t < 0 (t=-1/2)
+PASS P32-4b D6-{B,F} (2) down leaf dim None (t=-1/2)
+PASS P32-4b D6-{B,F} (0) parent margin == BFM6 (t=-1/2)
+PASS P32-4b D6-{B,F} (0) parent dim == BFD6 (t=-1/2)
+PASS P32-4b D6-{B,F} (0) leaf margin == LFM6 (t=-1/2)
+PASS P32-4b D6-{B,F} (0) leaf dim == LFD6 (t=-1/2)
+PASS P32-4b D6-{B,F} (0) parent margin == BFM6 (t=-1/4)
+PASS P32-4b D6-{B,F} (0) parent dim == BFD6 (t=-1/4)
+PASS P32-4b D6-{B,F} (0) leaf margin == LFM6 (t=-1/4)
+PASS P32-4b D6-{B,F} (0) leaf dim == LFD6 (t=-1/4)
+PASS P32-4b D6-{B,F} (0) parent margin == BFM6 (t=0)
+PASS P32-4b D6-{B,F} (0) parent dim == BFD6 (t=0)
+PASS P32-4b D6-{B,F} (0) leaf margin == LFM6 (t=0)
+PASS P32-4b D6-{B,F} (0) leaf dim == LFD6 (t=0)
+PASS P32-4b D6-{B,F} (0) parent margin == BFM6 (t=1/4)
+PASS P32-4b D6-{B,F} (0) parent dim == BFD6 (t=1/4)
+PASS P32-4b D6-{B,F} (0) leaf margin == LFM6 (t=1/4)
+PASS P32-4b D6-{B,F} (0) leaf dim == LFD6 (t=1/4)
+PASS P32-4b D6-{B,F} (0) parent margin == BFM6 (t=1/2)
+PASS P32-4b D6-{B,F} (0) parent dim == BFD6 (t=1/2)
+PASS P32-4b D6-{B,F} (0) leaf margin == LFM6 (t=1/2)
+PASS P32-4b D6-{B,F} (0) leaf dim == LFD6 (t=1/2)
+PASS P32-4b D6-{B,F} (0) up parent m == (1+c0)t²/3 (t=1/4)
+PASS P32-4b D6-{B,F} (0) up quiet flag |m/t| == (1+c0)|t|/3 (t=1/4)
+PASS P32-4b D6-{B,F} (0) up flip dim == 1 (t=1/4)
+PASS P32-4b D6-{B,F} (0) up leaf m1 == (1+c0)t²/2 (t=1/4)
+PASS P32-4b D6-{B,F} (0) up leaf W ratio > 2 (t=1/4)
+PASS P32-4b D6-{B,F} (0) up parent m == (1+c0)t²/3 (t=1/2)
+PASS P32-4b D6-{B,F} (0) up quiet flag |m/t| == (1+c0)|t|/3 (t=1/2)
+PASS P32-4b D6-{B,F} (0) up flip dim == 1 (t=1/2)
+PASS P32-4b D6-{B,F} (0) up leaf m1 == (1+c0)t²/2 (t=1/2)
+PASS P32-4b D6-{B,F} (0) up leaf W ratio > 2 (t=1/2)
+PASS P32-4b D6-{B,F} (0) down leaf m1 == t < 0 (t=-1/4)
+PASS P32-4b D6-{B,F} (0) down leaf dim None (t=-1/4)
+PASS P32-4b D6-{B,F} (0) down leaf m1 == t < 0 (t=-1/2)
+PASS P32-4b D6-{B,F} (0) down leaf dim None (t=-1/2)
+PASS P32-4c D6-{B,F} (−1) parent margin == BFM6 (t=-1/2; up FROZEN m ≡ 0, down the box exit)
+PASS P32-4c D6-{B,F} (−1) parent dim == BFD6 (t=-1/2)
+PASS P32-4c D6-{B,F} (−1) leaf margin == LFM6 (t=-1/2)
+PASS P32-4c D6-{B,F} (−1) leaf dim == LFD6 (t=-1/2)
+PASS P32-4c D6-{B,F} (−1) parent margin == BFM6 (t=-1/4; up FROZEN m ≡ 0, down the box exit)
+PASS P32-4c D6-{B,F} (−1) parent dim == BFD6 (t=-1/4)
+PASS P32-4c D6-{B,F} (−1) leaf margin == LFM6 (t=-1/4)
+PASS P32-4c D6-{B,F} (−1) leaf dim == LFD6 (t=-1/4)
+PASS P32-4c D6-{B,F} (−1) parent margin == BFM6 (t=0; up FROZEN m ≡ 0, down the box exit)
+PASS P32-4c D6-{B,F} (−1) parent dim == BFD6 (t=0)
+PASS P32-4c D6-{B,F} (−1) leaf margin == LFM6 (t=0)
+PASS P32-4c D6-{B,F} (−1) leaf dim == LFD6 (t=0)
+PASS P32-4c D6-{B,F} (−1) parent margin == BFM6 (t=1/4; up FROZEN m ≡ 0, down the box exit)
+PASS P32-4c D6-{B,F} (−1) parent dim == BFD6 (t=1/4)
+PASS P32-4c D6-{B,F} (−1) leaf margin == LFM6 (t=1/4)
+PASS P32-4c D6-{B,F} (−1) leaf dim == LFD6 (t=1/4)
+PASS P32-4c D6-{B,F} (−1) parent margin == BFM6 (t=1/2; up FROZEN m ≡ 0, down the box exit)
+PASS P32-4c D6-{B,F} (−1) parent dim == BFD6 (t=1/2)
+PASS P32-4c D6-{B,F} (−1) leaf margin == LFM6 (t=1/2)
+PASS P32-4c D6-{B,F} (−1) leaf dim == LFD6 (t=1/2)
+PASS P32-4c D6-{B,F} (−1) up leaf W-jump firing-not-demanded (m1 == t ∧ dim 0 ∧ ratio > 2, t=1/4)
+PASS P32-4c D6-{B,F} (−1) up leaf W-jump firing-not-demanded (m1 == t ∧ dim 0 ∧ ratio > 2, t=1/2)
+PASS P32-4c D6-{B,F} (−1) down leaf m1 == t < 0 (t=-1/4)
+PASS P32-4c D6-{B,F} (−1) down leaf dim None (t=-1/4)
+PASS P32-4c D6-{B,F} (−1) down leaf m1 == t < 0 (t=-1/2)
+PASS P32-4c D6-{B,F} (−1) down leaf dim None (t=-1/2)
+PASS P32-4d D6-{B,G} (2) parent margin == BGM6 (t=-1/2)
+PASS P32-4d D6-{B,G} (2) parent dim == BGD6 (t=-1/2)
+PASS P32-4d D6-{B,G} (2) leaf margin == LGM6 (t=-1/2)
+PASS P32-4d D6-{B,G} (2) leaf dim == LGD6 (t=-1/2)
+PASS P32-4d D6-{B,G} (2) parent margin == BGM6 (t=-1/4)
+PASS P32-4d D6-{B,G} (2) parent dim == BGD6 (t=-1/4)
+PASS P32-4d D6-{B,G} (2) leaf margin == LGM6 (t=-1/4)
+PASS P32-4d D6-{B,G} (2) leaf dim == LGD6 (t=-1/4)
+PASS P32-4d D6-{B,G} (2) parent margin == BGM6 (t=0)
+PASS P32-4d D6-{B,G} (2) parent dim == BGD6 (t=0)
+PASS P32-4d D6-{B,G} (2) leaf margin == LGM6 (t=0)
+PASS P32-4d D6-{B,G} (2) leaf dim == LGD6 (t=0)
+PASS P32-4d D6-{B,G} (2) parent margin == BGM6 (t=1/4)
+PASS P32-4d D6-{B,G} (2) parent dim == BGD6 (t=1/4)
+PASS P32-4d D6-{B,G} (2) leaf margin == LGM6 (t=1/4)
+PASS P32-4d D6-{B,G} (2) leaf dim == LGD6 (t=1/4)
+PASS P32-4d D6-{B,G} (2) parent margin == BGM6 (t=1/2)
+PASS P32-4d D6-{B,G} (2) parent dim == BGD6 (t=1/2)
+PASS P32-4d D6-{B,G} (2) leaf margin == LGM6 (t=1/2)
+PASS P32-4d D6-{B,G} (2) leaf dim == LGD6 (t=1/2)
+PASS P32-4d D6-{B,G} (2) m == (1+c0)t²/3 BOTH sides (t=-1/2)
+PASS P32-4d D6-{B,G} (2) dim == 1 (t=-1/2)
+PASS P32-4d D6-{B,G} (2) leaf m1 == (1+c0)t²/2 (t=-1/2)
+PASS P32-4d D6-{B,G} (2) leaf W ratio > 2 (t=-1/2)
+PASS P32-4d D6-{B,G} (2) m == (1+c0)t²/3 BOTH sides (t=-1/4)
+PASS P32-4d D6-{B,G} (2) dim == 1 (t=-1/4)
+PASS P32-4d D6-{B,G} (2) leaf m1 == (1+c0)t²/2 (t=-1/4)
+PASS P32-4d D6-{B,G} (2) leaf W ratio > 2 (t=-1/4)
+PASS P32-4d D6-{B,G} (2) m == (1+c0)t²/3 BOTH sides (t=1/4)
+PASS P32-4d D6-{B,G} (2) dim == 1 (t=1/4)
+PASS P32-4d D6-{B,G} (2) leaf m1 == (1+c0)t²/2 (t=1/4)
+PASS P32-4d D6-{B,G} (2) leaf W ratio > 2 (t=1/4)
+PASS P32-4d D6-{B,G} (2) m == (1+c0)t²/3 BOTH sides (t=1/2)
+PASS P32-4d D6-{B,G} (2) dim == 1 (t=1/2)
+PASS P32-4d D6-{B,G} (2) leaf m1 == (1+c0)t²/2 (t=1/2)
+PASS P32-4d D6-{B,G} (2) leaf W ratio > 2 (t=1/2)
+PASS P32-4d D6-{B,G} (0) parent margin == BGM6 (t=-1/2)
+PASS P32-4d D6-{B,G} (0) parent dim == BGD6 (t=-1/2)
+PASS P32-4d D6-{B,G} (0) leaf margin == LGM6 (t=-1/2)
+PASS P32-4d D6-{B,G} (0) leaf dim == LGD6 (t=-1/2)
+PASS P32-4d D6-{B,G} (0) parent margin == BGM6 (t=-1/4)
+PASS P32-4d D6-{B,G} (0) parent dim == BGD6 (t=-1/4)
+PASS P32-4d D6-{B,G} (0) leaf margin == LGM6 (t=-1/4)
+PASS P32-4d D6-{B,G} (0) leaf dim == LGD6 (t=-1/4)
+PASS P32-4d D6-{B,G} (0) parent margin == BGM6 (t=0)
+PASS P32-4d D6-{B,G} (0) parent dim == BGD6 (t=0)
+PASS P32-4d D6-{B,G} (0) leaf margin == LGM6 (t=0)
+PASS P32-4d D6-{B,G} (0) leaf dim == LGD6 (t=0)
+PASS P32-4d D6-{B,G} (0) parent margin == BGM6 (t=1/4)
+PASS P32-4d D6-{B,G} (0) parent dim == BGD6 (t=1/4)
+PASS P32-4d D6-{B,G} (0) leaf margin == LGM6 (t=1/4)
+PASS P32-4d D6-{B,G} (0) leaf dim == LGD6 (t=1/4)
+PASS P32-4d D6-{B,G} (0) parent margin == BGM6 (t=1/2)
+PASS P32-4d D6-{B,G} (0) parent dim == BGD6 (t=1/2)
+PASS P32-4d D6-{B,G} (0) leaf margin == LGM6 (t=1/2)
+PASS P32-4d D6-{B,G} (0) leaf dim == LGD6 (t=1/2)
+PASS P32-4d D6-{B,G} (0) m == (1+c0)t²/3 BOTH sides (t=-1/2)
+PASS P32-4d D6-{B,G} (0) dim == 1 (t=-1/2)
+PASS P32-4d D6-{B,G} (0) leaf m1 == (1+c0)t²/2 (t=-1/2)
+PASS P32-4d D6-{B,G} (0) leaf W ratio > 2 (t=-1/2)
+PASS P32-4d D6-{B,G} (0) m == (1+c0)t²/3 BOTH sides (t=-1/4)
+PASS P32-4d D6-{B,G} (0) dim == 1 (t=-1/4)
+PASS P32-4d D6-{B,G} (0) leaf m1 == (1+c0)t²/2 (t=-1/4)
+PASS P32-4d D6-{B,G} (0) leaf W ratio > 2 (t=-1/4)
+PASS P32-4d D6-{B,G} (0) m == (1+c0)t²/3 BOTH sides (t=1/4)
+PASS P32-4d D6-{B,G} (0) dim == 1 (t=1/4)
+PASS P32-4d D6-{B,G} (0) leaf m1 == (1+c0)t²/2 (t=1/4)
+PASS P32-4d D6-{B,G} (0) leaf W ratio > 2 (t=1/4)
+PASS P32-4d D6-{B,G} (0) m == (1+c0)t²/3 BOTH sides (t=1/2)
+PASS P32-4d D6-{B,G} (0) dim == 1 (t=1/2)
+PASS P32-4d D6-{B,G} (0) leaf m1 == (1+c0)t²/2 (t=1/2)
+PASS P32-4d D6-{B,G} (0) leaf W ratio > 2 (t=1/2)
+PASS P32-4d D6-{B,G} (−1) parent margin == BGM6 FROZEN ≡ 0 (t=-1/2)
+PASS P32-4d D6-{B,G} (−1) parent dim == BGD6 (t=-1/2)
+PASS P32-4d D6-{B,G} (−1) leaf margin == LGM6 (t=-1/2)
+PASS P32-4d D6-{B,G} (−1) leaf dim == LGD6 (t=-1/2)
+PASS P32-4d D6-{B,G} (−1) parent margin == BGM6 FROZEN ≡ 0 (t=-1/4)
+PASS P32-4d D6-{B,G} (−1) parent dim == BGD6 (t=-1/4)
+PASS P32-4d D6-{B,G} (−1) leaf margin == LGM6 (t=-1/4)
+PASS P32-4d D6-{B,G} (−1) leaf dim == LGD6 (t=-1/4)
+PASS P32-4d D6-{B,G} (−1) parent margin == BGM6 FROZEN ≡ 0 (t=0)
+PASS P32-4d D6-{B,G} (−1) parent dim == BGD6 (t=0)
+PASS P32-4d D6-{B,G} (−1) leaf margin == LGM6 (t=0)
+PASS P32-4d D6-{B,G} (−1) leaf dim == LGD6 (t=0)
+PASS P32-4d D6-{B,G} (−1) parent margin == BGM6 FROZEN ≡ 0 (t=1/4)
+PASS P32-4d D6-{B,G} (−1) parent dim == BGD6 (t=1/4)
+PASS P32-4d D6-{B,G} (−1) leaf margin == LGM6 (t=1/4)
+PASS P32-4d D6-{B,G} (−1) leaf dim == LGD6 (t=1/4)
+PASS P32-4d D6-{B,G} (−1) parent margin == BGM6 FROZEN ≡ 0 (t=1/2)
+PASS P32-4d D6-{B,G} (−1) parent dim == BGD6 (t=1/2)
+PASS P32-4d D6-{B,G} (−1) leaf margin == LGM6 (t=1/2)
+PASS P32-4d D6-{B,G} (−1) leaf dim == LGD6 (t=1/2)
+PASS P32-4d D6-{B,G} (−1) up leaf m1 == 2−2t (t=1/4)
+PASS P32-4d D6-{B,G} (−1) up leaf m1 == 2−2t (t=1/2)
+PASS P32-4d D6-{B,G} (−1) down leaf m1 == 2+t (t=-1/4)
+PASS P32-4d D6-{B,G} (−1) down leaf m1 == 2+t (t=-1/2)
+PASS P32-4d D6-{B,G} (−1) SMOOTH ratio ∈ [1,2] (t=-1/2)
+PASS P32-4d D6-{B,G} (−1) SMOOTH ratio ∈ [1,2] (t=-1/4)
+PASS P32-4d D6-{B,G} (−1) SMOOTH ratio ∈ [1,2] (t=1/4)
+PASS P32-4d D6-{B,G} (−1) SMOOTH ratio ∈ [1,2] (t=1/2)
+PASS P32-4e D7-{B,F} (2) parent margin == D7M (t=-1/2)
+PASS P32-4e D7-{B,F} (2) parent dim == D7D (t=-1/2)
+PASS P32-4e D7-{B,F} (2) leaf margin == D7LM (t=-1/2)
+PASS P32-4e D7-{B,F} (2) leaf dim == D7LD (t=-1/2)
+PASS P32-4e D7-{B,F} (2) parent margin == D7M (t=-1/4)
+PASS P32-4e D7-{B,F} (2) parent dim == D7D (t=-1/4)
+PASS P32-4e D7-{B,F} (2) leaf margin == D7LM (t=-1/4)
+PASS P32-4e D7-{B,F} (2) leaf dim == D7LD (t=-1/4)
+PASS P32-4e D7-{B,F} (2) parent margin == D7M (t=0)
+PASS P32-4e D7-{B,F} (2) parent dim == D7D (t=0)
+PASS P32-4e D7-{B,F} (2) leaf margin == D7LM (t=0)
+PASS P32-4e D7-{B,F} (2) leaf dim == D7LD (t=0)
+PASS P32-4e D7-{B,F} (2) parent margin == D7M (t=1/4)
+PASS P32-4e D7-{B,F} (2) parent dim == D7D (t=1/4)
+PASS P32-4e D7-{B,F} (2) leaf margin == D7LM (t=1/4)
+PASS P32-4e D7-{B,F} (2) leaf dim == D7LD (t=1/4)
+PASS P32-4e D7-{B,F} (2) parent margin == D7M (t=1/2)
+PASS P32-4e D7-{B,F} (2) parent dim == D7D (t=1/2)
+PASS P32-4e D7-{B,F} (2) leaf margin == D7LM (t=1/2)
+PASS P32-4e D7-{B,F} (2) leaf dim == D7LD (t=1/2)
+PASS P32-4e D7-{B,F} (0) parent margin == D7M (t=-1/2)
+PASS P32-4e D7-{B,F} (0) parent dim == D7D (t=-1/2)
+PASS P32-4e D7-{B,F} (0) leaf margin == D7LM (t=-1/2)
+PASS P32-4e D7-{B,F} (0) leaf dim == D7LD (t=-1/2)
+PASS P32-4e D7-{B,F} (0) parent margin == D7M (t=-1/4)
+PASS P32-4e D7-{B,F} (0) parent dim == D7D (t=-1/4)
+PASS P32-4e D7-{B,F} (0) leaf margin == D7LM (t=-1/4)
+PASS P32-4e D7-{B,F} (0) leaf dim == D7LD (t=-1/4)
+PASS P32-4e D7-{B,F} (0) parent margin == D7M (t=0)
+PASS P32-4e D7-{B,F} (0) parent dim == D7D (t=0)
+PASS P32-4e D7-{B,F} (0) leaf margin == D7LM (t=0)
+PASS P32-4e D7-{B,F} (0) leaf dim == D7LD (t=0)
+PASS P32-4e D7-{B,F} (0) parent margin == D7M (t=1/4)
+PASS P32-4e D7-{B,F} (0) parent dim == D7D (t=1/4)
+PASS P32-4e D7-{B,F} (0) leaf margin == D7LM (t=1/4)
+PASS P32-4e D7-{B,F} (0) leaf dim == D7LD (t=1/4)
+PASS P32-4e D7-{B,F} (0) parent margin == D7M (t=1/2)
+PASS P32-4e D7-{B,F} (0) parent dim == D7D (t=1/2)
+PASS P32-4e D7-{B,F} (0) leaf margin == D7LM (t=1/2)
+PASS P32-4e D7-{B,F} (0) leaf dim == D7LD (t=1/2)
+PASS P32-4e D7-{B,F} (-1) parent margin == D7M (t=-1/2)
+PASS P32-4e D7-{B,F} (-1) parent dim == D7D (t=-1/2)
+PASS P32-4e D7-{B,F} (-1) leaf margin == D7LM (t=-1/2)
+PASS P32-4e D7-{B,F} (-1) leaf dim == D7LD (t=-1/2)
+PASS P32-4e D7-{B,F} (-1) parent margin == D7M (t=-1/4)
+PASS P32-4e D7-{B,F} (-1) parent dim == D7D (t=-1/4)
+PASS P32-4e D7-{B,F} (-1) leaf margin == D7LM (t=-1/4)
+PASS P32-4e D7-{B,F} (-1) leaf dim == D7LD (t=-1/4)
+PASS P32-4e D7-{B,F} (-1) parent margin == D7M (t=0)
+PASS P32-4e D7-{B,F} (-1) parent dim == D7D (t=0)
+PASS P32-4e D7-{B,F} (-1) leaf margin == D7LM (t=0)
+PASS P32-4e D7-{B,F} (-1) leaf dim == D7LD (t=0)
+PASS P32-4e D7-{B,F} (-1) parent margin == D7M (t=1/4)
+PASS P32-4e D7-{B,F} (-1) parent dim == D7D (t=1/4)
+PASS P32-4e D7-{B,F} (-1) leaf margin == D7LM (t=1/4)
+PASS P32-4e D7-{B,F} (-1) leaf dim == D7LD (t=1/4)
+PASS P32-4e D7-{B,F} (-1) parent margin == D7M (t=1/2)
+PASS P32-4e D7-{B,F} (-1) parent dim == D7D (t=1/2)
+PASS P32-4e D7-{B,F} (-1) leaf margin == D7LM (t=1/2)
+PASS P32-4e D7-{B,F} (-1) leaf dim == D7LD (t=1/2)
+PASS P32-4e D7-{B,F} (-2) parent margin == D7M (t=-1/2)
+PASS P32-4e D7-{B,F} (-2) parent dim == D7D (t=-1/2)
+PASS P32-4e D7-{B,F} (-2) leaf margin == D7LM (t=-1/2)
+PASS P32-4e D7-{B,F} (-2) leaf dim == D7LD (t=-1/2)
+PASS P32-4e D7-{B,F} (-2) parent margin == D7M (t=-1/4)
+PASS P32-4e D7-{B,F} (-2) parent dim == D7D (t=-1/4)
+PASS P32-4e D7-{B,F} (-2) leaf margin == D7LM (t=-1/4)
+PASS P32-4e D7-{B,F} (-2) leaf dim == D7LD (t=-1/4)
+PASS P32-4e D7-{B,F} (-2) parent margin == D7M (t=0)
+PASS P32-4e D7-{B,F} (-2) parent dim == D7D (t=0)
+PASS P32-4e D7-{B,F} (-2) leaf margin == D7LM (t=0)
+PASS P32-4e D7-{B,F} (-2) leaf dim == D7LD (t=0)
+PASS P32-4e D7-{B,F} (-2) parent margin == D7M (t=1/4)
+PASS P32-4e D7-{B,F} (-2) parent dim == D7D (t=1/4)
+PASS P32-4e D7-{B,F} (-2) leaf margin == D7LM (t=1/4)
+PASS P32-4e D7-{B,F} (-2) leaf dim == D7LD (t=1/4)
+PASS P32-4e D7-{B,F} (-2) parent margin == D7M (t=1/2)
+PASS P32-4e D7-{B,F} (-2) parent dim == D7D (t=1/2)
+PASS P32-4e D7-{B,F} (-2) leaf margin == D7LM (t=1/2)
+PASS P32-4e D7-{B,F} (-2) leaf dim == D7LD (t=1/2)
+PASS P32-4e D7-{B,F} (2) up parent m == 2t/3 (first-order, t=1/4)
+PASS P32-4e D7-{B,F} (2) up parent m == 2t/3 (first-order, t=1/2)
+PASS P32-4e D7-{B,F} (-1) down parent m == c0t/3 (first-order, t=-1/4)
+PASS P32-4e D7-{B,F} (-1) down parent m == c0t/3 (first-order, t=-1/2)
+PASS P32-4e D7-{B,F} (-2) down parent m == c0t/3 (first-order, t=-1/4)
+PASS P32-4e D7-{B,F} (-2) down parent m == c0t/3 (first-order, t=-1/2)
+PASS P32-4e D7-{B,F} (0) parent m ≡ 0 FROZEN (t=-1/2)
+PASS P32-4e D7-{B,F} (0) parent m ≡ 0 FROZEN (t=-1/4)
+PASS P32-4e D7-{B,F} (0) parent m ≡ 0 FROZEN (t=0)
+PASS P32-4e D7-{B,F} (0) parent m ≡ 0 FROZEN (t=1/4)
+PASS P32-4e D7-{B,F} (0) parent m ≡ 0 FROZEN (t=1/2)
+PASS P32-4e D7-{B,F} (2) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=-1/2)
+PASS P32-4e D7-{B,F} (2) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=-1/4)
+PASS P32-4e D7-{B,F} (2) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=1/4)
+PASS P32-4e D7-{B,F} (2) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=1/2)
+PASS P32-4e D7-{B,F} (0) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=-1/2)
+PASS P32-4e D7-{B,F} (0) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=-1/4)
+PASS P32-4e D7-{B,F} (0) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=1/4)
+PASS P32-4e D7-{B,F} (0) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=1/2)
+PASS P32-4e D7-{B,F} (-1) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=-1/2)
+PASS P32-4e D7-{B,F} (-1) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=-1/4)
+PASS P32-4e D7-{B,F} (-1) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=1/4)
+PASS P32-4e D7-{B,F} (-1) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=1/2)
+PASS P32-4e D7-{B,F} (-2) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=-1/2)
+PASS P32-4e D7-{B,F} (-2) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=-1/4)
+PASS P32-4e D7-{B,F} (-2) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=1/4)
+PASS P32-4e D7-{B,F} (-2) child closed form m1 == min(2−t, c0t/2, 4−c0t/2, 4) (t=1/2)
+PASS P32-4e D7 c0=0 ALL-QUIET-CHAIN composite: parent FROZEN (m ≡ 0, dims ≡ 0) ∧ leaf SMOOTH swallow-quiet (m1 == 2−t, ratio == 1) ∧ NO node fires — the registered quiet-flip instance
+PASS P32-4f (D4,0) side +1 leaf verdict == 'W' (swallow sense, row-checked)
+PASS P32-4f (D4,0) side +1 parent flag == 'flip'
+PASS P32-4f (D4,0) side +1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D4,0) side -1 leaf verdict == 'death' (swallow sense, row-checked)
+PASS P32-4f (D4,0) side -1 parent flag == 'exit'
+PASS P32-4f (D4,0) side -1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D6,2) side +1 leaf verdict == 'W' (swallow sense, row-checked)
+PASS P32-4f (D6,2) side +1 parent flag == 'flip'
+PASS P32-4f (D6,2) side +1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D6,2) side -1 leaf verdict == 'death' (swallow sense, row-checked)
+PASS P32-4f (D6,2) side -1 parent flag == 'exit'
+PASS P32-4f (D6,2) side -1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D6,0) side +1 leaf verdict == 'W' (swallow sense, row-checked)
+PASS P32-4f (D6,0) side +1 parent flag == 'flip'
+PASS P32-4f (D6,0) side +1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D6,0) side -1 leaf verdict == 'death' (swallow sense, row-checked)
+PASS P32-4f (D6,0) side -1 parent flag == 'exit'
+PASS P32-4f (D6,0) side -1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D6,-1) side +1 leaf verdict == 'W' (swallow sense, row-checked)
+PASS P32-4f (D6,-1) side +1 parent flag == 'frozen'
+PASS P32-4f (D6,-1) side +1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D6,-1) side -1 leaf verdict == 'death' (swallow sense, row-checked)
+PASS P32-4f (D6,-1) side -1 parent flag == 'exit'
+PASS P32-4f (D6,-1) side -1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D7,2) side +1 leaf verdict == 'W' (swallow sense, row-checked)
+PASS P32-4f (D7,2) side +1 parent flag == 'flip'
+PASS P32-4f (D7,2) side +1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D7,2) side -1 leaf verdict == 'death' (swallow sense, row-checked)
+PASS P32-4f (D7,2) side -1 parent flag == 'exit'
+PASS P32-4f (D7,2) side -1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D7,0) side +1 leaf verdict == 'quiet' (swallow sense, row-checked)
+PASS P32-4f (D7,0) side +1 parent flag == 'frozen'
+PASS P32-4f (D7,0) side +1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D7,0) side -1 leaf verdict == 'quiet' (swallow sense, row-checked)
+PASS P32-4f (D7,0) side -1 parent flag == 'frozen'
+PASS P32-4f (D7,0) side -1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D7,-1) side +1 leaf verdict == 'death' (swallow sense, row-checked)
+PASS P32-4f (D7,-1) side +1 parent flag == 'exit'
+PASS P32-4f (D7,-1) side +1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D7,-1) side -1 leaf verdict == 'W' (swallow sense, row-checked)
+PASS P32-4f (D7,-1) side -1 parent flag == 'flip'
+PASS P32-4f (D7,-1) side -1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D7,-2) side +1 leaf verdict == 'death' (swallow sense, row-checked)
+PASS P32-4f (D7,-2) side +1 parent flag == 'exit'
+PASS P32-4f (D7,-2) side +1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f (D7,-2) side -1 leaf verdict == 'W' (swallow sense, row-checked)
+PASS P32-4f (D7,-2) side -1 parent flag == 'flip'
+PASS P32-4f (D7,-2) side -1 P4 IMPLICATION: leaf quiet ⟹ parent non-flip
+PASS P32-4f THE P4 CENSUS COMPOSITE: no counterexample over the 16 (r2) side-cells; the quiet cells (D7,0) both sides under FROZEN parents
+
+probe 32: 657 PASS, 0 FAIL (expected 657)
+ALL PASS 657

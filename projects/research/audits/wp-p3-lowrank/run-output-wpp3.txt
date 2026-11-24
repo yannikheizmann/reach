@@ -1,0 +1,8 @@
+WP-P3 executor — start 2026-11-22T14:00:14.385951
+SMOKE: 18 checks this pass, 0 fails
+WROTE results-wpp3.json — end 2026-11-22T14:02:43.160359 wall 148.8s
+S3: bar1 hits 0/11  wins 0  median 3.7142857142857144  structural 22
+S1: bar1 hits 0/11  wins 0  median 3.857142857142857  structural 22
+X: bar1 hits 0/11  wins 0  median 4.142857142857143  structural 22
+S2: bar1 hits 0/11  wins 0  median 5.428571428571429  structural 22
+S4: bar-S hits 0/11  wins 0  median 3.142857142857143

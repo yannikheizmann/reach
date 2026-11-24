@@ -1,0 +1,161 @@
+{
+ "net": 6941,
+ "par_key": "ed68c4a79298dd925dac998af05b01614cd1d595034b8dec230edd3a4236bac8",
+ "params": [
+  [
+   [
+    "2",
+    "1"
+   ],
+   [
+    "1",
+    "2"
+   ]
+  ],
+  [
+   "-1",
+   "2"
+  ],
+  [
+   [
+    "2",
+    "2"
+   ],
+   [
+    "2",
+    "-1"
+   ]
+  ],
+  [
+   "0",
+   "2"
+  ],
+  [
+   "1",
+   "-1"
+  ]
+ ],
+ "stratum": {
+  "regimeB_candidates": [],
+  "lvl1_config": null,
+  "flagged": false
+ },
+ "status": "ok",
+ "census": {
+  "n_walls": 4,
+  "n_onbox": 4,
+  "n_functional": 4,
+  "n_dead_on_box": 0,
+  "n_off_box": 0,
+  "n_anomalous_subseg": 0,
+  "n_undetermined_walls": 0,
+  "undetermined_walls": [],
+  "origin_violations": [],
+  "piece_merge_walls": 3,
+  "piece_merge_net": true,
+  "flats_func": [
+   {
+    "xy": [
+     "2/3",
+     "-1/3"
+    ],
+    "k": 3,
+    "walls": [
+     0,
+     2,
+     3
+    ],
+    "origins": [
+     [
+      "L2"
+     ],
+     [
+      "L1"
+     ],
+     [
+      "L2"
+     ]
+    ],
+    "cross_axis": true,
+    "axes": [
+     "L1",
+     "L2"
+    ],
+    "k_allwalls": 3
+   }
+  ],
+  "n_flats_func": 1,
+  "n_flats_all": 1,
+  "flat_rich": true,
+  "certified_M": "17/3",
+  "census_box_exceeds_certified": false,
+  "oracle_check": {
+   "n_checked": 10,
+   "n_match": 10
+  },
+  "walls": [
+   {
+    "line": [
+     "1",
+     "2",
+     "0"
+    ],
+    "on_box": true,
+    "n_subseg": 2,
+    "n_zero_jump_subseg": 1,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L2"
+    ]
+   },
+   {
+    "line": [
+     "1",
+     "2",
+     "2"
+    ],
+    "on_box": true,
+    "n_subseg": 3,
+    "n_zero_jump_subseg": 0,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L1"
+    ]
+   },
+   {
+    "line": [
+     "2",
+     "1",
+     "-1"
+    ],
+    "on_box": true,
+    "n_subseg": 3,
+    "n_zero_jump_subseg": 2,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L1"
+    ]
+   },
+   {
+    "line": [
+     "3",
+     "0",
+     "-2"
+    ],
+    "on_box": true,
+    "n_subseg": 3,
+    "n_zero_jump_subseg": 2,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L2"
+    ]
+   }
+  ],
+  "build_seconds": 0.094,
+  "census_seconds": 0.095
+ }
+}

@@ -1,0 +1,77 @@
+total 444 | ERROR 0 | consistent 423 | INCONSISTENT 21
+
+== family (n=408) ==
+  stages: {'pruned': 408}
+  support: min=1 med=1 max=1
+  ops_atom(prereg): min=12 med=12 max=12
+  bytes_dedup: min=120 med=120 max=120
+  nets with hinge atoms: 408/408
+== six (n=6) ==
+  stages: {'pruned': 6}
+  support: min=1 med=2 max=2
+  ops_atom(prereg): min=4 med=20 max=20
+  bytes_dedup: min=56 med=184 max=184
+  nets with hinge atoms: 5/6
+== random (n=9) ==
+  stages: {'full': 6, 'pruned': 3}
+  support: min=3 med=12 max=47
+  ops_atom(prereg): min=20 med=140 max=608
+  bytes_dedup: min=184 med=504 max=1192
+  nets with hinge atoms: 9/9
+
+== randoms detail ==
+  rand01  walls=4 pieces=6 stage=full-escalated-heldout consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=25  bR=504  minimized=None
+  rand02  walls=7 pieces=7 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=40  bR=808  minimized=None
+  rand03  walls=5 pieces=7 stage=full     consistent=True rref_sup=23   sup=23   (s=5 p=15) ops_prereg=269   bytes=712   opN=24 bN=256  opR=30  bR=616  minimized=True
+  rand04  walls=6 pieces=5 stage=pruned   consistent=True rref_sup=10   sup=10   (s=2 p=8) ops_prereg=140   bytes=504   opN=24 bN=256  opR=35  bR=600  minimized=False
+  rand05  walls=4 pieces=6 stage=full-escalated-heldout consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=25  bR=504  minimized=None
+  rand06  walls=7 pieces=9 stage=full     consistent=True rref_sup=31   sup=31   (s=4 p=25) ops_prereg=411   bytes=904   opN=24 bN=256  opR=40  bR=904  minimized=True
+  rand07  walls=7 pieces=6 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=40  bR=760  minimized=None
+  rand08  walls=7 pieces=9 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=40  bR=904  minimized=None
+  rand09  walls=7 pieces=9 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=40  bR=904  minimized=None
+  rand10  walls=4 pieces=6 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=25  bR=504  minimized=None
+  rand11  walls=3 pieces=3 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=20  bR=304  minimized=None
+  rand12  walls=6 pieces=7 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=35  bR=696  minimized=None
+  rand13  walls=2 pieces=4 stage=pruned   consistent=True rref_sup=3    sup=3    (s=2 p=0) ops_prereg=20    bytes=184   opN=24 bN=256  opR=15  bR=300  minimized=False
+  rand14  walls=3 pieces=3 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=20  bR=304  minimized=None
+  rand15  walls=4 pieces=5 stage=full     consistent=True rref_sup=47   sup=47   (s=8 p=36) ops_prereg=608   bytes=1192  opN=24 bN=256  opR=25  bR=456  minimized=True
+  rand16  walls=4 pieces=6 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=25  bR=504  minimized=None
+  rand17  walls=7 pieces=8 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=40  bR=856  minimized=None
+  rand18  walls=6 pieces=5 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=35  bR=600  minimized=None
+  rand19  walls=7 pieces=9 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=40  bR=904  minimized=None
+  rand20  walls=7 pieces=8 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=40  bR=856  minimized=None
+  rand21  walls=5 pieces=7 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=30  bR=616  minimized=None
+  rand22  walls=7 pieces=9 stage=full     consistent=True rref_sup=22   sup=22   (s=4 p=16) ops_prereg=276   bytes=760   opN=24 bN=256  opR=40  bR=904  minimized=True
+  rand23  walls=6 pieces=7 stage=full-escalated-heldout consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=35  bR=696  minimized=None
+  rand24  walls=5 pieces=7 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=30  bR=616  minimized=None
+  rand25  walls=4 pieces=5 stage=full     consistent=True rref_sup=12   sup=12   (s=3 p=7) ops_prereg=133   bytes=504   opN=24 bN=256  opR=25  bR=456  minimized=False
+  rand26  walls=6 pieces=8 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=35  bR=744  minimized=None
+  rand27  walls=6 pieces=8 stage=full-escalated-heldout consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=35  bR=744  minimized=None
+  rand28  walls=2 pieces=4 stage=pruned   consistent=True rref_sup=3    sup=3    (s=2 p=0) ops_prereg=20    bytes=184   opN=24 bN=256  opR=15  bR=300  minimized=False
+  rand29  walls=6 pieces=9 stage=full     consistent=False rref_sup=None sup=None (s=None p=None) ops_prereg=None  bytes=None  opN=24 bN=256  opR=35  bR=792  minimized=None
+  rand30  walls=4 pieces=6 stage=full     consistent=True rref_sup=10   sup=10   (s=3 p=6) ops_prereg=118   bytes=440   opN=24 bN=256  opR=25  bR=504  minimized=False
+
+== verification ==
+held-out eval fails (consistent nets): 132
+route mismatches INSIDE certified boxes: 0
+route mismatches OUTSIDE certified boxes: 0
+route None (unassigned patterns): 0
+decomposition exact everywhere: True
+G-1 asserts passed on all registered classes (no assertion raised in run)
+
+== P-FC adjudication ==
+P-FC-1: consistent 423/444; FAILURES: [('random', 'rand01', 'full-escalated-heldout'), ('random', 'rand02', 'full'), ('random', 'rand05', 'full-escalated-heldout'), ('random', 'rand07', 'full'), ('random', 'rand08', 'full'), ('random', 'rand09', 'full'), ('random', 'rand10', 'full'), ('random', 'rand11', 'full'), ('random', 'rand12', 'full'), ('random', 'rand14', 'full'), ('random', 'rand16', 'full'), ('random', 'rand17', 'full'), ('random', 'rand18', 'full'), ('random', 'rand19', 'full'), ('random', 'rand20', 'full'), ('random', 'rand21', 'full'), ('random', 'rand23', 'full-escalated-heldout'), ('random', 'rand24', 'full'), ('random', 'rand26', 'full'), ('random', 'rand27', 'full-escalated-heldout'), ('random', 'rand29', 'full')]
+P-FC-1 randoms: 9/30 consistent; failure rate 70%
+P-FC-2 family supports == {1}: True
+P-FC-2 D1 support == 2 (both singles): True
+P-FC-2 dead-row atoms used anywhere: 0
+P-FC-2 supports<=15: family 408/408, six 6/6, randoms 5/9
+P-FC-3 randoms ops_atom(prereg) >= 24: 7/9
+P-FC-3 randoms ops_atom(prereg) vs ops_REGION wins: 0/9
+P-FC-4 decomposition exact: True (vacuous-content note: wall recovery is by-construction for pruned-stage nets)
+P-FC-5 distinct expansions: family 1, six 4, core-414 5
+
+== storage (bytes_atom_dedup) vs REGION / NET ==
+  family: expansion < REGION bytes 408/408; < NET bytes 408/408
+  six: expansion < REGION bytes 6/6; < NET bytes 6/6
+  random: expansion < REGION bytes 5/9; < NET bytes 2/9

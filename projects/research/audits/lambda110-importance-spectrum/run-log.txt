@@ -1,0 +1,51 @@
+λ110 — exact unit-deletion importance spectrum σ(N) + U_eff(N), primary cohort (exp-038 28-net LCG, frozen order)
+box B = [−4,4]^2; deletion = frozen LEO row+column convention; all values exact Fractions
+
+C1  PASS  synthetic control spectrum (u1,u2,u3,u4) = (4, 0, 4, 0) — expected (4, 0, 4, 0), U_eff = 2 (expected 2)
+C1b  PASS  control certificates: u2=zero-outgoing-column (W2 col all zero), u4=never-active-on-box (max z <= 0); load-bearing u1/u3: None/None (None)
+rand02  M_cert=81  W=7  R=59/12  σ(N)={59/12, 14/3, 55/18, 55/18}  Σd=565/36  C2=69/113  U_eff=4  U_eff16=4    [1.99s]
+rand03  M_cert=331/15  W=5  R=155/36  σ(N)={139/36, 10/3, 17/12, 4/9}  Σd=163/18  C2=259/326  U_eff=4  U_eff16=4    [0.89s]
+rand05  M_cert=607/21  W=4  R=745/54  σ(N)={211/18, 95/9, 50/9, 50/9}  Σd=601/18  C2=401/601  U_eff=4  U_eff16=4    [0.69s]
+rand06  M_cert=1498/75  W=7  R=5/2  σ(N)={5/2, 5/2, 83/36, 7/36}  Σd=15/2  C2=2/3  U_eff=4  U_eff16=4    [1.97s]
+rand15  M_cert=74/3  W=4  R=185/54  σ(N)={185/54, 85/27, 7/3, 0}  Σd=481/54  C2=355/481  U_eff=3  U_eff16=3    [0.71s]
+rand22  M_cert=179/6  W=7  R=55/18  σ(N)={65/18, 10/3, 8/3, 25/18}  Σd=11  C2=125/198  U_eff=4  U_eff16=4    [1.98s]
+rand23  M_cert=809/45  W=6  R=125/18  σ(N)={241/36, 59/9, 55/9, 5/6}  Σd=727/36  C2=477/727  U_eff=4  U_eff16=4    [1.08s]
+rand27  M_cert=445/33  W=6  R=1157/36  σ(N)={1057/36, 325/18, 605/36, 46/3}  Σd=716/9  C2=1707/2864  U_eff=4  U_eff16=4    [1.09s]
+rand30  M_cert=217/30  W=4  R=1561/216  σ(N)={1925/216, 1015/216, 119/27, 343/108}  Σd=763/36  C2=70/109  U_eff=4  U_eff16=4    [0.69s]
+rand07  M_cert=1177/56  W=7  R=35/4  σ(N)={35/4, 293/36, 28/9, 5/2}  Σd=45/2  C2=304/405  U_eff=4  U_eff16=4    [1.84s]
+rand08  M_cert=263/15  W=7  R=55/27  σ(N)={55/27, 83/54, 65/54, 1/2}  Σd=95/18  C2=193/285  U_eff=4  U_eff16=4    [2.01s]
+rand09  M_cert=126/11  W=7  R=91/36  σ(N)={91/36, 55/36, 55/36, 1}  Σd=79/12  C2=146/237  U_eff=4  U_eff16=4    [1.95s]
+rand10  M_cert=47/3  W=4  R=11/3  σ(N)={13/3, 85/36, 13/9, 5/36}  Σd=149/18  C2=241/298  U_eff=4  U_eff16=3    [0.68s]
+rand11  M_cert=595/2  W=3  R=77/108  σ(N)={77/108, 77/108, 77/108, 0}  Σd=77/36  C2=2/3  U_eff=3  U_eff16=3    [0.7s]
+rand12  M_cert=4964/63  W=6  R=263/12  σ(N)={115/6, 1727/108, 35/4, 160/27}  Σd=299/6  C2=3797/5382  U_eff=4  U_eff16=4    [1.08s]
+rand14  M_cert=107/3  W=3  R=29/3  σ(N)={29/3, 29/3, 70/9, 0}  Σd=244/9  C2=87/122  U_eff=3  U_eff16=3    [0.69s]
+rand16  M_cert=3314/51  W=4  R=3059/216  σ(N)={2825/216, 1835/216, 85/12, 25/6}  Σd=3545/108  C2=466/709  U_eff=4  U_eff16=4    [0.69s]
+rand17  M_cert=142/3  W=7  R=307/24  σ(N)={103/8, 307/24, 8/3, 5/2}  Σd=185/6  C2=154/185  U_eff=4  U_eff16=4    [1.84s]
+rand18  M_cert=2630/147  W=6  R=5/3  σ(N)={5/3, 5/3, 5/3, 23/54}  Σd=293/54  C2=180/293  U_eff=4  U_eff16=4    [1.09s]
+rand19  M_cert=877/60  W=7  R=377/72  σ(N)={65/12, 10/3, 221/72, 3}  Σd=1067/72  C2=630/1067  U_eff=4  U_eff16=4    [2.02s]
+rand20  M_cert=78/5  W=7  R=65/24  σ(N)={65/24, 65/24, 49/24, 1}  Σd=203/24  C2=130/203  U_eff=4  U_eff16=4    [1.86s]
+rand21  M_cert=147/2  W=5  R=443/36  σ(N)={179/18, 329/36, 5, 187/54}  Σd=2975/108  C2=2061/2975  U_eff=4  U_eff16=4    [0.91s]
+rand24  M_cert=83/5  W=5  R=1285/216  σ(N)={1105/216, 1075/216, 115/36, 20/9}  Σd=1675/108  C2=218/335  U_eff=4  U_eff16=4    [0.88s]
+rand26  M_cert=148/3  W=6  R=89/18  σ(N)={89/18, 40/9, 295/72, 61/72}  Σd=43/3  C2=169/258  U_eff=4  U_eff16=4    [1.15s]
+rand29  M_cert=599/75  W=6  R=3829/216  σ(N)={3689/288, 203/18, 203/27, 1393/216}  Σd=32879/864  C2=2973/4697  U_eff=4  U_eff16=4    [1.17s]
+rand01  M_cert=2129/36  W=4  R=5213/216  σ(N)={5075/216, 4301/216, 107/9, 265/36}  Σd=6767/108  C2=4688/6767  U_eff=4  U_eff16=4    [0.7s]
+rand04  M_cert=488/21  W=6  R=539/54  σ(N)={175/18, 175/18, 175/54, 7/27}  Σd=413/18  C2=50/59  U_eff=4  U_eff16=3    [1.08s]
+rand25  M_cert=521/66  W=4  R=91/9  σ(N)={91/9, 77/9, 217/27, 0}  Σd=721/27  C2=72/103  U_eff=3  U_eff16=3    [0.72s]
+
+---- verification protocol
+V1  PASS  two-engine vertex agreement on all deletions (3264 routable-vertex checks, 0 skips; failures: [])
+V2  PASS  fresh-grid (step 1/8, 4225 pts) |f−f_-i| <= d_i on all 112 deletions; violations: []
+V3  PASS  4 d_i = 0 units cross-checked (vertex equality both engines + grid identically zero); failures: []
+    zero stratum: 4 parameter-certified, 0 function-side-only []
+C2  PASS  cohort negative control: max_i d_i > 0 on all 28 nets; violations: []
+C3  PASS  4 parameter-certifiable dead units all give d = 0; violations: []
+
+---- pre-registered bars (frozen at commit f536219)
+BAR-CONCENTRATION  FAIL  0/28 nets CONCENTRATED (C2>=15/16 and U_eff16<=2 and Σd>0); fires iff >= 15
+BAR-FLAT  FAIL  0/28 nets FLAT (U_eff=4 and U_eff16=4 and C2<=9/16); fires iff >= 15
+    medians (descriptive): U_eff=4, U_eff16=4, C2=2/3, Σd=727/36
+    BAR-ZERO (measurement): cohort d_i=0 stratum = 4 units of 112; per-net U_eff histogram: {3: 4, 4: 24}
+
+total wall time 34.1s
+
+L110 MACHINE VERDICT: BAR FAILURES ['BAR-CONCENTRATION', 'BAR-FLAT'] — recorded, not retro-fitted

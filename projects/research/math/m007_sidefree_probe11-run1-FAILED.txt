@@ -1,0 +1,113 @@
+M007 §6.7 probe 11: the I4-extension audit — families
+Q (matrix, moving gradients, empty side) and Q2
+(quadratic-constant descent) — pre-registered
+predictions in the module docstring
+Family Q (matrix class, moving gradients, empty side:
+  silent-negative t_N; sign-flip child firing at m=2)
+   Q0 t=-1/2: zeros w1=1 w2=1/2: PASS
+   Q1 t=-1/2: t_N = 1/6 (want -1/6): FAIL
+   Q2 t=-1/2: dim = None: PASS
+   Q3 t=-1/2: PEAK IDENTITY t_N == κ·g: FAIL
+   Q4 t=-1/2: z1 = 1: PASS
+   Q5 t=-1/2: m1 = -1/2 (want -1/2): PASS
+   Q0 t=-1/4: zeros w1=1/3 w2=1/4: PASS
+   Q1 t=-1/4: t_N = 1/28 (want -1/28): FAIL
+   Q2 t=-1/4: dim = None: PASS
+   Q3 t=-1/4: PEAK IDENTITY t_N == κ·g: FAIL
+   Q4 t=-1/4: z1 = 1/3: PASS
+   Q5 t=-1/4: m1 = -1/12 (want -1/12): PASS
+   Q0 t=0: zeros w1=0 w2=0: PASS
+   Q1 t=0: t_N = 0 (want 0): PASS
+   Q2 t=0: dim = 0: PASS
+   Q3 t=0: PEAK IDENTITY t_N == κ·g: PASS
+   Q4 t=0: z1 = 0: PASS
+   Q5 t=0: m1 = 2 (want 2): PASS
+   Q0 t=1/4: zeros w1=-1/5 w2=-1/4: PASS
+   Q1 t=1/4: t_N = 1/36 (want -1/36): FAIL
+   Q2 t=1/4: dim = None: PASS
+   Q3 t=1/4: PEAK IDENTITY t_N == κ·g: FAIL
+   Q4 t=1/4: z1 = -1/5: PASS
+   Q5 t=1/4: m1 = -1/20 (want -1/20): PASS
+   Q0 t=1/2: zeros w1=-1/3 w2=-1/2: PASS
+   Q1 t=1/2: t_N = 1/10 (want -1/10): FAIL
+   Q2 t=1/2: dim = None: PASS
+   Q3 t=1/2: PEAK IDENTITY t_N == κ·g: FAIL
+   Q4 t=1/2: z1 = -1/3: PASS
+   Q5 t=1/2: m1 = -1/6 (want -1/6): PASS
+   Q1b t=-1/2: t_N/t = 1/3: FAIL
+   Q1b t=-1/4: t_N/t = 1/7: FAIL
+   Q1b t=1/4: t_N/t = -1/9: FAIL
+   Q1b t=1/2: t_N/t = -1/5: FAIL
+   Q5b t=-1/2: slope 5 (want 5): PASS
+   Q5b t=-1/4: slope 25/3 (want 25/3): PASS
+   Q5b t=1/4: slope 41/5 (want 41/5): PASS
+   Q5b t=1/2: slope 13/3 (want 13/3): PASS
+   Q6 t=0: e1, e2 vacuous at z1: PASS
+   Q6 t=1/4: e2 kept at z1: PASS
+Family Q2 (QUADRATIC-CONSTANT descent specimen:
+  silent-positive t_N, dim flip; vacuity-jump child)
+   R0 t=-1/2: zeros w1=-1/2 w2=1/6: PASS
+   R1 t=-1/2: t_N = -1/4 (want 1/4): FAIL
+   R2 t=-1/2: dim = 1: PASS
+   R3 t=-1/2: PEAK IDENTITY t_N == κ·g: FAIL
+   R4 t=-1/2: z1 = -1/2: PASS
+   R5 t=-1/2: m1 = 1 (want 1): PASS
+   R0 t=-1/4: zeros w1=-1/12 w2=1/20: PASS
+   R1 t=-1/4: t_N = -1/16 (want 1/16): FAIL
+   R2 t=-1/4: dim = 1: PASS
+   R3 t=-1/4: PEAK IDENTITY t_N == κ·g: FAIL
+   R4 t=-1/4: z1 = -1/12: PASS
+   R5 t=-1/4: m1 = 1/6 (want 1/6): PASS
+   R0 t=0: zeros w1=0 w2=0: PASS
+   R1 t=0: t_N = 0 (want 0): PASS
+   R2 t=0: dim = 0: PASS
+   R3 t=0: PEAK IDENTITY t_N == κ·g: PASS
+   R4 t=0: z1 = 0: PASS
+   R5 t=0: m1 = 2 (want 2): PASS
+   R0 t=1/4: zeros w1=-1/20 w2=1/12: PASS
+   R1 t=1/4: t_N = -1/16 (want 1/16): FAIL
+   R2 t=1/4: dim = 1: PASS
+   R3 t=1/4: PEAK IDENTITY t_N == κ·g: FAIL
+   R4 t=1/4: z1 = -1/20: PASS
+   R5 t=1/4: m1 = 1/10 (want 1/10): PASS
+   R0 t=1/2: zeros w1=-1/6 w2=1/2: PASS
+   R1 t=1/2: t_N = -1/4 (want 1/4): FAIL
+   R2 t=1/2: dim = 1: PASS
+   R3 t=1/2: PEAK IDENTITY t_N == κ·g: FAIL
+   R4 t=1/2: z1 = -1/6: PASS
+   R5 t=1/2: m1 = 1/3 (want 1/3): PASS
+   R1b t=1/4: t_N/t = 1/4: FAIL
+   R1b t=1/2: t_N/t = 1/2: FAIL
+   R1b t=-1/4: t_N/t = -1/4: FAIL
+   R1b t=-1/2: t_N/t = -1/2: FAIL
+   R5b t=-1/2: slope 2 (want 2): PASS
+   R5b t=-1/4: slope 22/3 (want 22/3): PASS
+   R5b t=1/4: slope 38/5 (want 38/5): PASS
+   R5b t=1/2: slope 10/3 (want 10/3): PASS
+   R6 t=0: e1, e2 vacuous at z1: PASS
+   R6 t=1/4: e2 kept at z1: PASS
+FAIL (24):
+  Q1 t=-1/2: t_N = 1/6 (want -1/6)
+  Q3 t=-1/2: PEAK IDENTITY t_N == κ·g
+  Q1 t=-1/4: t_N = 1/28 (want -1/28)
+  Q3 t=-1/4: PEAK IDENTITY t_N == κ·g
+  Q1 t=1/4: t_N = 1/36 (want -1/36)
+  Q3 t=1/4: PEAK IDENTITY t_N == κ·g
+  Q1 t=1/2: t_N = 1/10 (want -1/10)
+  Q3 t=1/2: PEAK IDENTITY t_N == κ·g
+  Q1b t=-1/2: t_N/t = 1/3
+  Q1b t=-1/4: t_N/t = 1/7
+  Q1b t=1/4: t_N/t = -1/9
+  Q1b t=1/2: t_N/t = -1/5
+  R1 t=-1/2: t_N = -1/4 (want 1/4)
+  R3 t=-1/2: PEAK IDENTITY t_N == κ·g
+  R1 t=-1/4: t_N = -1/16 (want 1/16)
+  R3 t=-1/4: PEAK IDENTITY t_N == κ·g
+  R1 t=1/4: t_N = -1/16 (want 1/16)
+  R3 t=1/4: PEAK IDENTITY t_N == κ·g
+  R1 t=1/2: t_N = -1/4 (want 1/4)
+  R3 t=1/2: PEAK IDENTITY t_N == κ·g
+  R1b t=1/4: t_N/t = 1/4
+  R1b t=1/2: t_N/t = 1/2
+  R1b t=-1/4: t_N/t = -1/4
+  R1b t=-1/2: t_N/t = -1/2

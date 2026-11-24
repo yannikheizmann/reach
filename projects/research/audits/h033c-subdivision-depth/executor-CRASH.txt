@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/yannikheizmann/github/research/audits/h033c-subdivision-depth/executor.py", line 698, in <module>
+    main()
+  File "/Users/yannikheizmann/github/research/audits/h033c-subdivision-depth/executor.py", line 643, in main
+    ser1 = writer(rec1, {})
+           ^^^^^^^^^^^^^^^^
+  File "/Users/yannikheizmann/github/research/audits/h033c-subdivision-depth/executor.py", line 601, in writer
+    assert st in ("certified", "cap", "precondition")
+AssertionError

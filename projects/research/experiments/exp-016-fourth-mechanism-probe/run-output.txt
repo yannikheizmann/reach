@@ -1,0 +1,32 @@
+=== exp-016 registered run ===
+cross-validation transports vs stage mirror: PASS
+--- full-level transport counts ---
+        D1      D1p     D2      D3      D4      D5      
+D1      1       0       0       0       0       0       
+D1p     0       1       0       0       0       0       
+D2      0       0       1       0       0       0       
+D3      0       0       0       1       0       0       
+D4      0       0       0       0       2       0       
+D5      0       0       0       0       0       4       
+--- fd-level transport counts ---
+        D1      D1p     D2      D3      D4      D5      
+D1      1       0       0       0       0       0       
+D1p     0       1       0       0       0       0       
+D2      0       0       1       0       0       0       
+D3      0       0       0       1       0       0       
+D4      0       0       0       0       2       0       
+D5      0       0       0       0       0       4       
+self D1: full [(0, 0)]  fd [(0, 0)]  eps2-set [[0, 0]]
+self D1p: full [(0, 0)]  fd [(0, 0)]  eps2-set [[0, 0]]
+self D2: full [(0, 0)]  fd [(0, 0)]  eps2-set [[0, 0]]
+self D3: full [(0, 0, 0)]  fd [(0, 0, 0)]  eps2-set [[0, 0, 0]]
+self D4: full [(0, 0), (1, 0)]  fd [(0, 0), (1, 0)]  eps2-set [[0, 0], [1, 0]]
+self D5: full [(0, 0), (1, 0), (0, 0), (1, 0)]  fd [(0, 0), (1, 0), (0, 0), (1, 0)]  eps2-set [[0, 0], [1, 0]]
+P1 self sets exact:      True
+P2 mechanism verdict:    True (D4 flip=True)
+P3 kill attribution:     True
+P4 coset law:            True
+P5 decoupling:           True
+P6 T3 load-bearing:      True
+cost: 0.10s, 3968 stage checks
+=== VERDICT: ALL_PREDICTIONS_PASS ===

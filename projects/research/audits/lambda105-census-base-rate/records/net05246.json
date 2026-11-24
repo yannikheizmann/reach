@@ -1,0 +1,132 @@
+{
+ "net": 5246,
+ "par_key": "08d91d39a59b659c8dbd282b9c2d09f13722068ef25b21616bd7bb9e6bf8e29e",
+ "params": [
+  [
+   [
+    "1",
+    "-2"
+   ],
+   [
+    "-1",
+    "2"
+   ]
+  ],
+  [
+   "1",
+   "0"
+  ],
+  [
+   [
+    "-1",
+    "-2"
+   ],
+   [
+    "1",
+    "-2"
+   ]
+  ],
+  [
+   "2",
+   "0"
+  ],
+  [
+   "2",
+   "1"
+  ]
+ ],
+ "stratum": {
+  "regimeB_candidates": [],
+  "lvl1_config": null,
+  "flagged": false
+ },
+ "status": "ok",
+ "census": {
+  "n_walls": 4,
+  "n_onbox": 4,
+  "n_functional": 4,
+  "n_dead_on_box": 0,
+  "n_off_box": 0,
+  "n_anomalous_subseg": 0,
+  "n_undetermined_walls": 0,
+  "undetermined_walls": [],
+  "origin_violations": [],
+  "piece_merge_walls": 0,
+  "piece_merge_net": false,
+  "flats_func": [],
+  "n_flats_func": 0,
+  "n_flats_all": 0,
+  "flat_rich": false,
+  "certified_M": "5",
+  "census_box_exceeds_certified": false,
+  "oracle_check": {
+   "n_checked": 10,
+   "n_match": 10
+  },
+  "walls": [
+   {
+    "line": [
+     "1",
+     "-2",
+     "-1"
+    ],
+    "on_box": true,
+    "n_subseg": 1,
+    "n_zero_jump_subseg": 0,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L2"
+    ]
+   },
+   {
+    "line": [
+     "1",
+     "-2",
+     "0"
+    ],
+    "on_box": true,
+    "n_subseg": 1,
+    "n_zero_jump_subseg": 0,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L1"
+    ]
+   },
+   {
+    "line": [
+     "1",
+     "-2",
+     "1"
+    ],
+    "on_box": true,
+    "n_subseg": 1,
+    "n_zero_jump_subseg": 0,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L1",
+     "L2"
+    ]
+   },
+   {
+    "line": [
+     "3",
+     "-6",
+     "1"
+    ],
+    "on_box": true,
+    "n_subseg": 1,
+    "n_zero_jump_subseg": 0,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L2"
+    ]
+   }
+  ],
+  "build_seconds": 0.061,
+  "census_seconds": 0.062
+ }
+}

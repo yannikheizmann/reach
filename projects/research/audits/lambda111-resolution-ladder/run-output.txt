@@ -1,0 +1,446 @@
+lambda-111 W4-3 certified resolution ladder — executor (prereg frozen at commit ba926bc; PROVISIONAL per §28)
+== V0: the lambda-96 hand-pair re-verification (before any census bar) ==
+  [V0[tie256]]  PASS  every nonzero hand weight an exact tie at 1/512
+  [V0[bound64]]  PASS  max |rat_64(v)-v| = 3/512 <= 1/128
+  [V0[rat paths]]  PASS  E1 rat_g == E2 hand_rat_g on every hand weight
+  [V0[anchor D]]  PASS  delta_D^256 == 269091/134217728 (E1, E2, frozen lambda-96, production)
+  [V0[anchor W]]  PASS  delta_W^256 == 269779/134217728
+  [V0[new-grid D64]]  PASS  delta_D^64 == 271023/33554432 (E1 == E2 == prereg hand derivation)
+  [V0[brute64]]  PASS  brute exact-grid drift 787071/134217728 <= delta_D^64
+  [V0[handfwd]]  PASS  hand_forward == net_eval on the hand pair (spot points)
+
+== cohort ladder pass (45 nets; V0 0.1s) ==
+  [join[mse:pwl3-a0-s0]]  PASS  final_mse byte-join (0.03262898889560374)
+  [join[drift:pwl3-a0-s0]]  PASS  drift_f byte-join (0.013883767614661924)
+  [join[core256:pwl3-a0-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a0-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a0-s0]]  PASS  fresh battery within the tube at rungs [64, 256] (max fresh drift 316401631931404036933421821696959920146732225539/23749401606627172420809878531639599069408903823360 .. 1284062569265274007843917214992557232535286377469/23749401606627172420809878531639599069408903823360)
+  [V3[agree:pwl3-a0-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:pwl3-a0-s0:g2]]  PASS  witness (-2, -2): |drift| = 66138708001466149210956420457134954180109543679/91343852333181432387730302044767688728495783936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s0:g4]]  PASS  witness (2, 2): |drift| = 353010407659337283439480871855620858676728018299/365375409332725729550921208179070754913983135744 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s0:g8]]  PASS  witness (-2, -2): |drift| = 8613389904008499559471307192782353587936810753/91343852333181432387730302044767688728495783936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s0:g16]]  PASS  witness (10/63, 2): |drift| = 2824666351278156724715788636603786840705394442451/23018650787961720961708036115281457559580937551872 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s0:g32]]  PASS  witness (2, 2): |drift| = 26726681581242167414589338891035441047106505349/365375409332725729550921208179070754913983135744 > 1/16 (hand-path re-verified, exact)
+[pwl3-a0-s0] r=64 r_cf=1024 d*_256=0.01388 delta_D^256=0.1347
+  [join[mse:pwl3-a0-s1]]  PASS  final_mse byte-join (0.0331824629935138)
+  [join[drift:pwl3-a0-s1]]  PASS  drift_f byte-join (0.029418664646931214)
+  [join[core256:pwl3-a0-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a0-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a0-s1]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 21813956434470068850496853870898454554095068608839/759980851412069517465916113012467170221084922347520 .. 38089413817839793007127241789558295641214801377607/759980851412069517465916113012467170221084922347520)
+  [V3[agree:pwl3-a0-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:pwl3-a0-s1:g2]]  PASS  witness (-2, -2): |drift| = 23911675272705069739643783484469432673574020173191/11692013098647223345629478661730264157247460343808 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s1:g4]]  PASS  witness (-2, -2): |drift| = 7510609929909343001735440418930652249028529500793/11692013098647223345629478661730264157247460343808 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s1:g8]]  PASS  witness (2, 2): |drift| = 16577138926091997520348644825665030575385683905/45671926166590716193865151022383844364247891968 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s1:g16]]  PASS  witness (-14/9, 82/63): |drift| = 38385505350553604914390863045160262658414253917901/245532275071591690258219051896335547302196667219968 > 1/16 (hand-path re-verified, exact)
+[pwl3-a0-s1] r=32 r_cf=1024 d*_256=0.02942 delta_D^256=0.1415
+  [join[mse:pwl3-a0-s2]]  PASS  final_mse byte-join (0.02655469715046351)
+  [join[drift:pwl3-a0-s2]]  PASS  drift_f byte-join (0.0070824556071176215)
+  [join[core256:pwl3-a0-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a0-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a0-s2]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 41542823116936102692057668034787886815882982843/5937350401656793105202469632909899767352225955840 .. 20938811036818184543420951136928953404370352011/742168800207099138150308704113737470919028244480)
+  [V3[agree:pwl3-a0-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:pwl3-a0-s2:g2]]  PASS  witness (-86/63, 2): |drift| = 159928941287606566909814573102377211059493417309/639406966332270026714112114313373821099470487552 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s2:g4]]  PASS  witness (-86/63, -2): |drift| = 209863811958413484162987922426533656414778644403/639406966332270026714112114313373821099470487552 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s2:g8]]  PASS  witness (-2, -2): |drift| = 31411347975542098249918271624439738467341571083/91343852333181432387730302044767688728495783936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s2:g16]]  PASS  witness (-2, 2): |drift| = 6502604372517343745530543668573316723983836795/91343852333181432387730302044767688728495783936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a0-s2:g64]]  PASS  witness (-2, -2): |drift| = 6512565961382657512393642173027842845914436619/91343852333181432387730302044767688728495783936 > 1/16 (hand-path re-verified, exact)
+[pwl3-a0-s2] r=32 r_cf=1024 d*_256=0.007082 delta_D^256=0.153
+  [join[mse:pwl3-a1-s0]]  PASS  final_mse byte-join (1.036028635532049)
+  [join[drift:pwl3-a1-s0]]  PASS  drift_f byte-join (0.0016264185420601374)
+  [join[core256:pwl3-a1-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a1-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a1-s0]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 14649475879941/9007199254740992 .. 266825500830715/9007199254740992)
+  [V3[agree:pwl3-a1-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+[pwl3-a1-s0] r=2 r_cf=1024 d*_256=0.001626 delta_D^256=0.2306
+  [join[mse:pwl3-a1-s1]]  PASS  final_mse byte-join (1.0360286355320487)
+  [join[drift:pwl3-a1-s1]]  PASS  drift_f byte-join (0.001626419305657656)
+  [join[core256:pwl3-a1-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a1-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a1-s1]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 1831185344727/1125899906842624 .. 33353186744105/1125899906842624)
+  [V3[agree:pwl3-a1-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+[pwl3-a1-s1] r=2 r_cf=None d*_256=0.001626 delta_D^256=7.417
+  [join[mse:pwl3-a1-s2]]  PASS  final_mse byte-join (1.0360286355320487)
+  [join[drift:pwl3-a1-s2]]  PASS  drift_f byte-join (0.0016264183056027282)
+  [join[core256:pwl3-a1-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a1-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a1-s2]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 7324736875061/4503599627370496 .. 133412751480267/4503599627370496)
+  [V3[agree:pwl3-a1-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+[pwl3-a1-s2] r=2 r_cf=None d*_256=0.001626 delta_D^256=0.272
+  [join[mse:pwl3-a2-s0]]  PASS  final_mse byte-join (0.034637619751238385)
+  [join[drift:pwl3-a2-s0]]  PASS  drift_f byte-join (0.007732959034923326)
+  [join[core256:pwl3-a2-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a2-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a2-s0]]  PASS  fresh battery within the tube at rungs [64, 256] (max fresh drift 89124359316464231788848272565965427987838294033/11874700803313586210404939265819799534704451911680 .. 222601756541081435321997001943185900327160666129/11874700803313586210404939265819799534704451911680)
+  [V3[agree:pwl3-a2-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:pwl3-a2-s0:g2]]  PASS  witness (2, 2/7): |drift| = 609553149300675738677180257730267199305008158415/1278813932664540053428224228626747642198940975104 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a2-s0:g4]]  PASS  witness (2, -2/7): |drift| = 643352383033896401766940970642269368853736882439/1278813932664540053428224228626747642198940975104 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a2-s0:g8]]  PASS  witness (-2, 2): |drift| = 36044543368648463728250589763060157781909004089/182687704666362864775460604089535377456991567872 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a2-s0:g16]]  PASS  witness (-2, -2): |drift| = 18590893285841144363678568203421298207679277055/182687704666362864775460604089535377456991567872 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a2-s0:g32]]  PASS  witness (-2, -2): |drift| = 19543381003646221208347510042807399967547234305/182687704666362864775460604089535377456991567872 > 1/16 (hand-path re-verified, exact)
+[pwl3-a2-s0] r=64 r_cf=1024 d*_256=0.007733 delta_D^256=0.1712
+  [join[mse:pwl3-a2-s1]]  PASS  final_mse byte-join (1.0360286355320487)
+  [join[drift:pwl3-a2-s1]]  PASS  drift_f byte-join (0.001626418804161145)
+  [join[core256:pwl3-a2-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a2-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a2-s1]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 14649478240737/9007199254740992 .. 266825498469919/9007199254740992)
+  [V3[agree:pwl3-a2-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+[pwl3-a2-s1] r=2 r_cf=1024 d*_256=0.001626 delta_D^256=0.1459
+  [join[mse:pwl3-a2-s2]]  PASS  final_mse byte-join (0.013146774156350712)
+  [join[drift:pwl3-a2-s2]]  PASS  drift_f byte-join (0.009476666861133548)
+  [join[core256:pwl3-a2-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:pwl3-a2-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:pwl3-a2-s2]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 11103618688773686094341806700470082871160751849/1187470080331358621040493926581979953470445191168 .. 274297193315099836590547586418810325824101064051/5937350401656793105202469632909899767352225955840)
+  [V3[agree:pwl3-a2-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:pwl3-a2-s2:g2]]  PASS  witness (-2, -2): |drift| = 164434266482903287412782297667592572275955624307/91343852333181432387730302044767688728495783936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a2-s2:g4]]  PASS  witness (2/3, -2): |drift| = 5738997240315885802123650873551769055948672475827/8769009823985417509222108996297698117935595257856 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a2-s2:g8]]  PASS  witness (-10/21, -2): |drift| = 23270606554483866883286542527847121363080068440923/61383068767897922564554762974083886825549166804992 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:pwl3-a2-s2:g16]]  PASS  witness (-2, -2): |drift| = 13213469768591656532691234092324275480684369549/91343852333181432387730302044767688728495783936 > 1/16 (hand-path re-verified, exact)
+[pwl3-a2-s2] r=32 r_cf=512 d*_256=0.009477 delta_D^256=0.07097
+  [join[mse:xor4-a0-s0]]  PASS  final_mse byte-join (0.1605874394078274)
+  [join[drift:xor4-a0-s0]]  PASS  drift_f byte-join (0.006465063161289364)
+  [join[core256:xor4-a0-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a0-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a0-s0]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 151741327285318843608791565620692621109855475741/23749401606627172420809878531639599069408903823360 .. 743755703846345424825125394823804128669101157025/37999042570603475873295805650623358511054246117376)
+  [V3[agree:xor4-a0-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:xor4-a0-s0:g2]]  PASS  witness (2, 94/63): |drift| = 78162286210201979355131688825105626399947219738045/184149206303693767693664288922251660476647500414976 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a0-s0:g4]]  PASS  witness (2, 2): |drift| = 617495394738938322675702330640221952964291803525/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a0-s0:g8]]  PASS  witness (-2/63, 2): |drift| = 2590888966368430669263115815795363558067009259869/20461022922632640854851587658027962275183055601664 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a0-s0:g16]]  PASS  witness (2, 110/63): |drift| = 14102869625906954688737694345871706580817927026749/184149206303693767693664288922251660476647500414976 > 1/16 (hand-path re-verified, exact)
+[xor4-a0-s0] r=32 r_cf=512 d*_256=0.006465 delta_D^256=0.09243
+  [join[mse:xor4-a0-s1]]  PASS  final_mse byte-join (0.18445391087373073)
+  [join[drift:xor4-a0-s1]]  PASS  drift_f byte-join (0.0056432309700404915)
+  [join[core256:xor4-a0-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a0-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a0-s1]]  PASS  fresh battery within the tube at rungs [64, 256] (max fresh drift 1029393095068619300046033836536681041603457001467/189995212853017379366479028253116792555271230586880 .. 69078852845203418267081205164198982153593824791/2374940160662717242080987853163959906940890382336)
+  [V3[agree:xor4-a0-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:xor4-a0-s1:g2]]  PASS  witness (-2, 22/63): |drift| = 1085234496343707528751324612332462983797599469863/1278813932664540053428224228626747642198940975104 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a0-s1:g4]]  PASS  witness (-2, 2): |drift| = 2702840161626950732776817725410724437386466684271/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a0-s1:g8]]  PASS  witness (-2, 2): |drift| = 1298428432004286209815464331472421223185844006255/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a0-s1:g16]]  PASS  witness (-2, 2): |drift| = 526287430250361914162931622000244354402778082671/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a0-s1:g32]]  PASS  witness (-2, 2): |drift| = 203749764568736564998381651373172407856996815505/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+[xor4-a0-s1] r=64 r_cf=512 d*_256=0.005643 delta_D^256=0.1201
+  [join[mse:xor4-a0-s2]]  PASS  final_mse byte-join (0.16838534625514492)
+  [join[drift:xor4-a0-s2]]  PASS  drift_f byte-join (0.003345827112000793)
+  [join[core256:xor4-a0-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a0-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a0-s2]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 78529751419043733856225005345387847384946672789/23749401606627172420809878531639599069408903823360 .. 1260560966013843061790108124249/40564819207303340847894502572032)
+  [V3[agree:xor4-a0-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:xor4-a0-s2:g2]]  PASS  witness (2, -2): |drift| = 36894407669483518425/73786976294838206464 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a0-s2:g4]]  PASS  witness (2, -10/21): |drift| = 263009711166711213329754244677907907614338823577/2192252455996354377305527249074424529483898814464 > 1/16 (hand-path re-verified, exact)
+[xor4-a0-s2] r=8 r_cf=512 d*_256=0.003346 delta_D^256=0.08249
+  [join[mse:xor4-a1-s0]]  PASS  final_mse byte-join (0.13317994907129527)
+  [join[drift:xor4-a1-s0]]  PASS  drift_f byte-join (0.01353739629284828)
+  [join[core256:xor4-a1-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a1-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a1-s0]]  PASS  fresh battery within the tube at rungs [128, 256] (max fresh drift 9940668913106197038180955649113415482582417671943/759980851412069517465916113012467170221084922347520 .. 4372209443554534719487109089977033404748298794139/151996170282413903493183222602493434044216984469504)
+  [V3[agree:xor4-a1-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:xor4-a1-s0:g2]]  PASS  witness (2, 2/63): |drift| = 2770606494224736841654202132409304612479834226230085/1473193650429550141549314311378013283813180003319808 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a1-s0:g4]]  PASS  witness (2, -10/63): |drift| = 826551022268806231752065311931636182662927470811791/1473193650429550141549314311378013283813180003319808 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a1-s0:g8]]  PASS  witness (2/63, -2): |drift| = 125018407465407192734481030178825490907638932661545/368298412607387535387328577844503320953295000829952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a1-s0:g16]]  PASS  witness (2, 2): |drift| = 3926828680977060322461804778374034148837426287657/23384026197294446691258957323460528314494920687616 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a1-s0:g32]]  PASS  witness (2, 2/63): |drift| = 241077388575661106002843073449036357636036438457531/1473193650429550141549314311378013283813180003319808 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a1-s0:g64]]  PASS  witness (2, -2): |drift| = 868026230553165085905652703693731120599437386719/11692013098647223345629478661730264157247460343808 > 1/16 (hand-path re-verified, exact)
+[xor4-a1-s0] r=128 r_cf=1024 d*_256=0.01354 delta_D^256=0.1571
+  [join[mse:xor4-a1-s1]]  PASS  final_mse byte-join (0.24990000000000004)
+  [join[drift:xor4-a1-s1]]  PASS  drift_f byte-join (0.0017187499434664355)
+  [join[core256:xor4-a1-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a1-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a1-s1]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 15481123209877/9007199254740992 .. 90071993056619/9007199254740992)
+  [V3[agree:xor4-a1-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+[xor4-a1-s1] r=2 r_cf=512 d*_256=0.001719 delta_D^256=0.08604
+  [join[mse:xor4-a1-s2]]  PASS  final_mse byte-join (0.20183131558908315)
+  [join[drift:xor4-a1-s2]]  PASS  drift_f byte-join (0.002874027873196461)
+  [join[core256:xor4-a1-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a1-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a1-s2]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 131660209596856817220507950231057261813435545061/47498803213254344841619757063279198138817807646720 .. 184868966206365284623354425104691613110783867541/9499760642650868968323951412655839627763561529344)
+  [V3[agree:xor4-a1-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:xor4-a1-s2:g2]]  PASS  witness (2, 2): |drift| = 428667268118198997953257347269068088582006709487/730750818665451459101842416358141509827966271488 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a1-s2:g4]]  PASS  witness (2, 2): |drift| = 302083550547252461148585069089073421245959562001/730750818665451459101842416358141509827966271488 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a1-s2:g8]]  PASS  witness (2, 2): |drift| = 138935986498889142098425295470820575896309144815/730750818665451459101842416358141509827966271488 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a1-s2:g16]]  PASS  witness (2, 2): |drift| = 101470734565357695220645288772771328566262045935/730750818665451459101842416358141509827966271488 > 1/16 (hand-path re-verified, exact)
+[xor4-a1-s2] r=32 r_cf=256 d*_256=0.002874 delta_D^256=0.03616
+  [join[mse:xor4-a2-s0]]  PASS  final_mse byte-join (0.24989999999999998)
+  [join[drift:xor4-a2-s0]]  PASS  drift_f byte-join (0.0017187503691474815)
+  [join[core256:xor4-a2-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a2-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a2-s0]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 15481127044071/9007199254740992 .. 90071989222425/9007199254740992)
+  [V3[agree:xor4-a2-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+[xor4-a2-s0] r=2 r_cf=None d*_256=0.001719 delta_D^256=1.099
+  [join[mse:xor4-a2-s1]]  PASS  final_mse byte-join (0.07064123216354973)
+  [join[drift:xor4-a2-s1]]  PASS  drift_f byte-join (0.010069360760947443)
+  [join[core256:xor4-a2-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a2-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a2-s1]]  PASS  fresh battery within the tube at rungs [64, 256] (max fresh drift 3586407976260572632958327204682294555047849113011/379990425706034758732958056506233585110542461173760 .. 4063197243025471124210950682690317245213787496201/75998085141206951746591611301246717022108492234752)
+  [V3[agree:xor4-a2-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:xor4-a2-s1:g2]]  PASS  witness (2, 2): |drift| = 5346701282696625941263478423659535052465858725261/5846006549323611672814739330865132078623730171904 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a2-s1:g4]]  PASS  witness (-2, 2/7): |drift| = 23771942751355147888018658924773070312425667645317/40922045845265281709703175316055924550366111203328 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a2-s1:g8]]  PASS  witness (-2, 2): |drift| = 2362994351714771095218497798276507326872594276077/5846006549323611672814739330865132078623730171904 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a2-s1:g16]]  PASS  witness (-2, 2): |drift| = 2104290926454883332493937286100412450005402657043/5846006549323611672814739330865132078623730171904 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:xor4-a2-s1:g32]]  PASS  witness (-2, 2): |drift| = 598901422573272147947710159823557454905700655379/5846006549323611672814739330865132078623730171904 > 1/16 (hand-path re-verified, exact)
+[xor4-a2-s1] r=64 r_cf=1024 d*_256=0.01007 delta_D^256=0.1411
+  [join[mse:xor4-a2-s2]]  PASS  final_mse byte-join (0.24989999999999998)
+  [join[drift:xor4-a2-s2]]  PASS  drift_f byte-join (0.0017187510862761157)
+  [join[core256:xor4-a2-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:xor4-a2-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:xor4-a2-s2]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 30962267006783/18014398509481984 .. 180143965526209/18014398509481984)
+  [V3[agree:xor4-a2-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+[xor4-a2-s2] r=2 r_cf=None d*_256=0.001719 delta_D^256=8.231
+  [join[mse:fold-a0-s0]]  PASS  final_mse byte-join (0.020391856687752383)
+  [join[drift:fold-a0-s0]]  PASS  drift_f byte-join (0.014243287861711362)
+  [join[core256:fold-a0-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a0-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a0-s0]]  PASS  fresh battery within the tube at rungs [16, 256] (max fresh drift 2576932287547516718183316393036997846464466775657/189995212853017379366479028253116792555271230586880 .. 5443583628503289396613863518090314295101388576669/94997606426508689683239514126558396277635615293440)
+  [V3[agree:fold-a0-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:fold-a0-s0:g2]]  PASS  witness (-86/63, 2): |drift| = 6464368101015824506813168647643447460576687319019/10230511461316320427425793829013981137591527800832 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s0:g4]]  PASS  witness (2, -2): |drift| = 2220763038305327132139589521940885439515641951177/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s0:g8]]  PASS  witness (2, -2): |drift| = 1672699924306238537813207709672279307144667247561/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s0:g32]]  PASS  witness (2, -2): |drift| = 377006168381108096371623228203376895593004747831/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+[fold-a0-s0] r=16 r_cf=1024 d*_256=0.01424 delta_D^256=0.223
+  [join[mse:fold-a0-s1]]  PASS  final_mse byte-join (5.525483047928497e-05)
+  [join[drift:fold-a0-s1]]  PASS  drift_f byte-join (0.007439669848543051)
+  [join[core256:fold-a0-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a0-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a0-s1]]  PASS  fresh battery within the tube at rungs [64, 256] (max fresh drift 686886878144446146159139301819897145200207611429/94997606426508689683239514126558396277635615293440 .. 433926164576085444151117872323976872549333848673/18999521285301737936647902825311679255527123058688)
+  [V3[agree:fold-a0-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:fold-a0-s1:g2]]  PASS  witness (-2/63, 2): |drift| = 1654764785619120080059538331814431395/10467670466806212499117480599707713536 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s1:g4]]  PASS  witness (2, -2): |drift| = 4272547573300640260575147713694891550996432675/11417981541647679048466287755595961091061972992 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s1:g8]]  PASS  witness (-2, -2): |drift| = 10700294251985133539677914298242189682542327259/22835963083295358096932575511191922182123945984 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s1:g16]]  PASS  witness (-2, -2): |drift| = 4609167326806139246986356295930910491313228325/22835963083295358096932575511191922182123945984 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s1:g32]]  PASS  witness (2, -2): |drift| = 871683930524720231490950677116016421334419235/11417981541647679048466287755595961091061972992 > 1/16 (hand-path re-verified, exact)
+[fold-a0-s1] r=64 r_cf=512 d*_256=0.00744 delta_D^256=0.1064
+  [join[mse:fold-a0-s2]]  PASS  final_mse byte-join (0.30436824205497326)
+  [join[drift:fold-a0-s2]]  PASS  drift_f byte-join (0.004798733038298364)
+  [join[core256:fold-a0-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a0-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a0-s2]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 1441126555094447055912397072791772070463916391411/303992340564827806986366445204986868088433968939008 .. 45865433945997182927646213742406319187113452131393/1519961702824139034931832226024934340442169844695040)
+  [V3[agree:fold-a0-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:fold-a0-s2:g2]]  PASS  witness (-2, -26/63): |drift| = 1760078409513198155245659013909597/5111167220120220946834707324076032 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s2:g4]]  PASS  witness (-2, -34/63): |drift| = 46276318740842555924797842716743411756902790769813/491064550143183380516438103792671094604393334439936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s2:g8]]  PASS  witness (-2, -34/63): |drift| = 46276318740842555924797842716743411756902790769813/491064550143183380516438103792671094604393334439936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a0-s2:g16]]  PASS  witness (2, -2): |drift| = 1701869607451948424486739854686533394757771294721/23384026197294446691258957323460528314494920687616 > 1/16 (hand-path re-verified, exact)
+[fold-a0-s2] r=32 r_cf=256 d*_256=0.004799 delta_D^256=0.05616
+  [join[mse:fold-a1-s0]]  PASS  final_mse byte-join (0.580780133922043)
+  [join[drift:fold-a1-s0]]  PASS  drift_f byte-join (0.023182197447688235)
+  [join[core256:fold-a1-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a1-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a1-s0]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 16976495978601/9007199254740992 .. 123760992376727/9007199254740992)
+  [V3[agree:fold-a1-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:fold-a1-s0:g2]]  PASS  witness (2, 2): |drift| = 14439913184118204799618958254406585714106303021/22835963083295358096932575511191922182123945984 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a1-s0:g4]]  PASS  witness (2, 2): |drift| = 8396049899177153297313617256785336468017642963/22835963083295358096932575511191922182123945984 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a1-s0:g8]]  PASS  witness (2, 2): |drift| = 12299041645059264978031529300232343009532183085/22835963083295358096932575511191922182123945984 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a1-s0:g16]]  PASS  witness (110/63, 2): |drift| = 58021059538262670112179411998222538612990653707/159851741583067506678528028578343455274867621888 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a1-s0:g64]]  PASS  witness (2, 2): |drift| = 1772031676926104142304335938612752839444397523/22835963083295358096932575511191922182123945984 > 1/16 (hand-path re-verified, exact)
+[fold-a1-s0] r=32 r_cf=None d*_256=0.02318 delta_D^256=3.089
+  [join[mse:fold-a1-s1]]  PASS  final_mse byte-join (0.580780133922043)
+  [join[drift:fold-a1-s1]]  PASS  drift_f byte-join (0.0018847695538628528)
+  [join[core256:fold-a1-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a1-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a1-s1]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 1061030932557/562949953421312 .. 7735062089651/562949953421312)
+  [V3[agree:fold-a1-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+[fold-a1-s1] r=2 r_cf=None d*_256=0.001885 delta_D^256=2.614
+  [join[mse:fold-a1-s2]]  PASS  final_mse byte-join (6.271992128438155e-07)
+  [join[drift:fold-a1-s2]]  PASS  drift_f byte-join (0.009567100628161795)
+  [join[core256:fold-a1-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a1-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a1-s2]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 444290028704829404846016875064175210552011801921/47498803213254344841619757063279198138817807646720 .. 2430928701831914998965923229050287751377119462953589/38911019592297959294254904986238319115319548024193024)
+  [V3[agree:fold-a1-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:fold-a1-s2:g2]]  PASS  witness (-2, 2): |drift| = 2993121118437534142301647191514748939910032332671607/2993155353253689176481146537402947624255349848014848 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a1-s2:g4]]  PASS  witness (2, 2): |drift| = 319777925682453665283983140773641575890069422431/730750818665451459101842416358141509827966271488 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a1-s2:g8]]  PASS  witness (-2, 2): |drift| = 660632974889723153207564890275958609229799024768393/2993155353253689176481146537402947624255349848014848 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a1-s2:g16]]  PASS  witness (-2/9, -2): |drift| = 1246713535203219262103981533400347758989551819021561/8979466059761067529443439612208842872766049544044544 > 1/16 (hand-path re-verified, exact)
+[fold-a1-s2] r=32 r_cf=1024 d*_256=0.009567 delta_D^256=0.1253
+  [join[mse:fold-a2-s0]]  PASS  final_mse byte-join (0.013927657346063164)
+  [join[drift:fold-a2-s0]]  PASS  drift_f byte-join (0.01088558169709053)
+  [join[core256:fold-a2-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a2-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a2-s0]]  PASS  fresh battery within the tube at rungs [64, 256] (max fresh drift 1894893133492967622393517010641341668503219689/182687704666362864775460604089535377456991567872 .. 120129716694419496426613844990820590040632027947/2374940160662717242080987853163959906940890382336)
+  [V3[agree:fold-a2-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:fold-a2-s0:g2]]  PASS  witness (2, 2): |drift| = 123917841015295281838545708655539964168395756733/91343852333181432387730302044767688728495783936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a2-s0:g4]]  PASS  witness (-2, 2): |drift| = 187765846278037003542467180819508908417633668179/182687704666362864775460604089535377456991567872 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a2-s0:g8]]  PASS  witness (38/63, -2): |drift| = 5390349361771145316331115062533798602316927664937/11509325393980860480854018057640728779790468775936 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a2-s0:g16]]  PASS  witness (-2, 2): |drift| = 22753188396092078913629999674291624198821458861/182687704666362864775460604089535377456991567872 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a2-s0:g32]]  PASS  witness (14/9, -122/63): |drift| = 843710450117239574541048806718328449720482950159/5754662696990430240427009028820364389895234387968 > 1/16 (hand-path re-verified, exact)
+[fold-a2-s0] r=64 r_cf=None d*_256=0.01089 delta_D^256=0.2786
+  [join[mse:fold-a2-s1]]  PASS  final_mse byte-join (0.580780133922043)
+  [join[drift:fold-a2-s1]]  PASS  drift_f byte-join (0.0018847688858686373)
+  [join[core256:fold-a2-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a2-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a2-s1]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 16976488904155/9007199254740992 .. 123760999451173/9007199254740992)
+  [V3[agree:fold-a2-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+[fold-a2-s1] r=2 r_cf=1024 d*_256=0.001885 delta_D^256=0.1945
+  [join[mse:fold-a2-s2]]  PASS  final_mse byte-join (1.38241461022482e-05)
+  [join[drift:fold-a2-s2]]  PASS  drift_f byte-join (0.007139596251823921)
+  [join[core256:fold-a2-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:fold-a2-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:fold-a2-s2]]  PASS  fresh battery within the tube at rungs [64, 256] (max fresh drift 10584216045267593577551435602927956974553973530519/1519961702824139034931832226024934340442169844695040 .. 76661690376535948930280760539564845978235484627049/1519961702824139034931832226024934340442169844695040)
+  [V3[agree:fold-a2-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:fold-a2-s2:g2]]  PASS  witness (2, -2): |drift| = 731168934294955298916020824885840837781846408851/365375409332725729550921208179070754913983135744 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a2-s2:g4]]  PASS  witness (2, 2): |drift| = 233774209096268124676755438191670807409273755341/365375409332725729550921208179070754913983135744 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a2-s2:g8]]  PASS  witness (2, -2): |drift| = 52390049000616675784978172341931992092281487725/365375409332725729550921208179070754913983135744 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a2-s2:g16]]  PASS  witness (-2, -2): |drift| = 4324880317656184137318353488667808932779850816973/23384026197294446691258957323460528314494920687616 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:fold-a2-s2:g32]]  PASS  witness (-26/21, -2): |drift| = 46331745244548322172764481290024129786060266044975/491064550143183380516438103792671094604393334439936 > 1/16 (hand-path re-verified, exact)
+[fold-a2-s2] r=64 r_cf=None d*_256=0.00714 delta_D^256=0.3476
+  [join[mse:bump-a0-s0]]  PASS  final_mse byte-join (0.03043430593998695)
+  [join[drift:bump-a0-s0]]  PASS  drift_f byte-join (0.0019444654303041875)
+  [join[core256:bump-a0-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a0-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a0-s0]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 35028375149411/18014398509481984 .. 879765299160221/18014398509481984)
+  [V3[agree:bump-a0-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a0-s0:g2]]  PASS  witness (-2, -2): |drift| = 3131565112845469/18014398509481984 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a0-s0:g4]]  PASS  witness (-2, -2): |drift| = 1372034514525027/18014398509481984 > 1/16 (hand-path re-verified, exact)
+  [slice[d*:bump-a0-s0]]  PASS  d*_256 byte-join to frozen slice
+  [slice[delta_D:bump-a0-s0]]  PASS  delta_D^256 byte-join to frozen slice
+  [slice[delta_W:bump-a0-s0]]  PASS  delta_W^256 byte-join to frozen slice (E1 == E2)
+[bump-a0-s0] r=8 r_cf=None d*_256=0.001944 delta_D^256=2.129
+  [join[mse:bump-a0-s1]]  PASS  final_mse byte-join (0.02823912680450376)
+  [join[drift:bump-a0-s1]]  PASS  drift_f byte-join (0.003577293576705054)
+  [join[core256:bump-a0-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a0-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a0-s1]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 14788165763853335600686090197669/4218741197559547448181028267491328 .. 663534463676363/18014398509481984)
+  [V3[agree:bump-a0-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a0-s1:g2]]  PASS  witness (2, -2/63): |drift| = 31362016474340727049068621012867479382462274276039/92074603151846883846832144461125830238323750207488 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a0-s1:g4]]  PASS  witness (122/63, -2/63): |drift| = 2024162485480909748921507356333351145425812664213/13153514735978126263833163494446547176903392886784 > 1/16 (hand-path re-verified, exact)
+[bump-a0-s1] r=8 r_cf=256 d*_256=0.003577 delta_D^256=0.0374
+  [join[mse:bump-a0-s2]]  PASS  final_mse byte-join (0.03043430593998695)
+  [join[drift:bump-a0-s2]]  PASS  drift_f byte-join (0.00194446547538224)
+  [join[core256:bump-a0-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a0-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a0-s2]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 35028375961465/18014398509481984 .. 879765298348167/18014398509481984)
+  [V3[agree:bump-a0-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a0-s2:g2]]  PASS  witness (-2, -2): |drift| = 12138764366774407/18014398509481984 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a0-s2:g4]]  PASS  witness (-2, -94/63): |drift| = 1372034515337081/18014398509481984 > 1/16 (hand-path re-verified, exact)
+[bump-a0-s2] r=8 r_cf=1024 d*_256=0.001944 delta_D^256=0.1766
+  [join[mse:bump-a1-s0]]  PASS  final_mse byte-join (0.02263977998040709)
+  [join[drift:bump-a1-s0]]  PASS  drift_f byte-join (0.004014077344630884)
+  [join[core256:bump-a1-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a1-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a1-s0]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 11542676031441490739209420055861366691111821032391/3039923405648278069863664452049868680884339689390080 .. 19198539158086770015505445858801586620501447429251/379990425706034758732958056506233585110542461173760)
+  [V3[agree:bump-a1-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a1-s0:g2]]  PASS  witness (-2, -2): |drift| = 2567695701322181256770273417851052043356406210595/5846006549323611672814739330865132078623730171904 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a1-s0:g4]]  PASS  witness (14/9, -110/63): |drift| = 88072938193393377246918422652371344414628744045477/368298412607387535387328577844503320953295000829952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a1-s0:g8]]  PASS  witness (2, 2): |drift| = 5764221235005902812953948528427706345747622172153/46768052394588893382517914646921056628989841375232 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a1-s0:g16]]  PASS  witness (14/9, -34/21): |drift| = 30922751359283306205585808824054483869773046816303/420912471551300040442661231822289509660908572377088 > 1/16 (hand-path re-verified, exact)
+[bump-a1-s0] r=32 r_cf=512 d*_256=0.004014 delta_D^256=0.07631
+  [join[mse:bump-a1-s1]]  PASS  final_mse byte-join (0.01730828542383389)
+  [join[drift:bump-a1-s1]]  PASS  drift_f byte-join (0.009074421334414773)
+  [join[core256:bump-a1-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a1-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a1-s1]]  PASS  fresh battery within the tube at rungs [32, 256] (max fresh drift 333646738318949266828217624802454565630270913579/37999042570603475873295805650623358511054246117376 .. 10087041238329680017492567444684765584358397894359/189995212853017379366479028253116792555271230586880)
+  [V3[agree:bump-a1-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a1-s1:g2]]  PASS  witness (2, 2): |drift| = 1401230868182349078773950423899330667590894601895/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a1-s1:g4]]  PASS  witness (2, 38/63): |drift| = 6770132650320344586004378283772047259550602426277/26307029471956252527666326988893094353806785773568 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a1-s1:g8]]  PASS  witness (2/9, 2): |drift| = 1286284783041890273835506023919717408314522055627/8769009823985417509222108996297698117935595257856 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a1-s1:g16]]  PASS  witness (2, 2): |drift| = 183788586304165300231232491958911316256411731623/2923003274661805836407369665432566039311865085952 > 1/16 (hand-path re-verified, exact)
+[bump-a1-s1] r=32 r_cf=512 d*_256=0.009074 delta_D^256=0.08766
+  [join[mse:bump-a1-s2]]  PASS  final_mse byte-join (0.03043430593998695)
+  [join[drift:bump-a1-s2]]  PASS  drift_f byte-join (0.0019444647652804292)
+  [join[core256:bump-a1-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a1-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a1-s2]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 273659087261/140737488355328 .. 6873166493283/140737488355328)
+  [V3[agree:bump-a1-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a1-s2:g2]]  PASS  witness (-2, -2): |drift| = 24465352537699/140737488355328 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a1-s2:g4]]  PASS  witness (-2, -2): |drift| = 10719019551133/140737488355328 > 1/16 (hand-path re-verified, exact)
+[bump-a1-s2] r=8 r_cf=None d*_256=0.001944 delta_D^256=0.9857
+  [join[mse:bump-a2-s0]]  PASS  final_mse byte-join (0.03043430593998695)
+  [join[drift:bump-a2-s0]]  PASS  drift_f byte-join (0.0019444652539974405)
+  [join[core256:bump-a2-s0]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a2-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a2-s0]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 35028371973351/18014398509481984 .. 879765302336281/18014398509481984)
+  [V3[agree:bump-a2-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a2-s0:g2]]  PASS  witness (-2, -2): |drift| = 3131565116021529/18014398509481984 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a2-s0:g4]]  PASS  witness (-2, -2): |drift| = 1372034511348967/18014398509481984 > 1/16 (hand-path re-verified, exact)
+[bump-a2-s0] r=8 r_cf=512 d*_256=0.001944 delta_D^256=0.09234
+  [join[mse:bump-a2-s1]]  PASS  final_mse byte-join (0.004333413514672843)
+  [join[drift:bump-a2-s1]]  PASS  drift_f byte-join (0.0060022586302386285)
+  [join[core256:bump-a2-s1]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a2-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a2-s1]]  PASS  fresh battery within the tube at rungs [16, 256] (max fresh drift 1068696700625746183962625271007253210818833046781/189995212853017379366479028253116792555271230586880 .. 8823586769925471769216949310431406591862179661371/151996170282413903493183222602493434044216984469504)
+  [V3[agree:bump-a2-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a2-s1:g2]]  PASS  witness (2, -2): |drift| = 10497667327589177009215730115241331344546781227925/11692013098647223345629478661730264157247460343808 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a2-s1:g4]]  PASS  witness (-74/63, 2): |drift| = 76319254733512592487432808751972343376765985882843/184149206303693767693664288922251660476647500414976 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a2-s1:g8]]  PASS  witness (10/7, 34/63): |drift| = 115883808969032571350351390574916776594780199701/1278813932664540053428224228626747642198940975104 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a2-s1:g32]]  PASS  witness (2, -2): |drift| = 770974301798060419803511233443021990098362985365/11692013098647223345629478661730264157247460343808 > 1/16 (hand-path re-verified, exact)
+[bump-a2-s1] r=16 r_cf=512 d*_256=0.006002 delta_D^256=0.09282
+  [join[mse:bump-a2-s2]]  PASS  final_mse byte-join (0.03043430593998695)
+  [join[drift:bump-a2-s2]]  PASS  drift_f byte-join (0.0019444650689101062)
+  [join[core256:bump-a2-s2]]  PASS  rat_g(v,256) == frozen rationalized layers
+  [V1[prod256:bump-a2-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:bump-a2-s2]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 17514184319557/9007199254740992 .. 439882652835259/9007199254740992)
+  [V3[agree:bump-a2-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:bump-a2-s2:g2]]  PASS  witness (-2, -2): |drift| = 1565782559677883/9007199254740992 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:bump-a2-s2:g4]]  PASS  witness (-2, -2): |drift| = 686017254007365/9007199254740992 > 1/16 (hand-path re-verified, exact)
+[bump-a2-s2] r=8 r_cf=1024 d*_256=0.001944 delta_D^256=0.1666
+  [join[drift:rnd-a0-s0]]  PASS  drift_f byte-join (0.0)
+  [V1[prod256:rnd-a0-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a0-s0]]  PASS  fresh battery within the tube at rungs [4, 256] (max fresh drift 0 .. 1/32)
+  [V3[agree:rnd-a0-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:rnd-a0-s0:g2]]  PASS  witness (-2, -2): |drift| = 7/32 > 1/16 (hand-path re-verified, exact)
+[rnd-a0-s0] r=4 r_cf=128 d*_256=0 delta_D^256=0.02321
+  [join[drift:rnd-a0-s1]]  PASS  drift_f byte-join (1.1102230246251565e-16)
+  [V1[prod256:rnd-a0-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a0-s1]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 493566371662138803/299759591197780213760 .. 412192331195053502033/9592306918328966840320)
+  [V3[agree:rnd-a0-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:rnd-a0-s1:g2]]  PASS  witness (-2, -2): |drift| = 23354166467667602843/73786976294838206464 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a0-s1:g4]]  PASS  witness (2, 2): |drift| = 1471621546987487177/4611686018427387904 > 1/16 (hand-path re-verified, exact)
+[rnd-a0-s1] r=8 r_cf=128 d*_256=0.001678 delta_D^256=0.021
+  [join[drift:rnd-a0-s2]]  PASS  drift_f byte-join (0.0)
+  [V1[prod256:rnd-a0-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a0-s2]]  PASS  fresh battery within the tube at rungs [2, 256] (max fresh drift 0 .. 253/4096)
+  [V3[agree:rnd-a0-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+[rnd-a0-s2] r=2 r_cf=128 d*_256=0 delta_D^256=0.01998
+  [join[drift:rnd-a1-s0]]  PASS  drift_f byte-join (1.1102230246251565e-16)
+  [V1[prod256:rnd-a1-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a1-s0]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 3726541041664541709/4796153459164483420160 .. 136508871015205391429/3836922767331586736128)
+  [V3[agree:rnd-a1-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:rnd-a1-s0:g2]]  PASS  witness (2, 2): |drift| = 27980301534899471455/73786976294838206464 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a1-s0:g4]]  PASS  witness (2, 2): |drift| = 5454422098699090849/73786976294838206464 > 1/16 (hand-path re-verified, exact)
+[rnd-a1-s0] r=8 r_cf=128 d*_256=0.0008068 delta_D^256=0.01727
+  [join[drift:rnd-a1-s1]]  PASS  drift_f byte-join (1.1102230246251565e-16)
+  [V1[prod256:rnd-a1-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a1-s1]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 0 .. 41989/3407872)
+  [V3[agree:rnd-a1-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:rnd-a1-s1:g2]]  PASS  witness (2, 2): |drift| = 17603/262144 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a1-s1:g4]]  PASS  witness (2, 2): |drift| = 17603/262144 > 1/16 (hand-path re-verified, exact)
+[rnd-a1-s1] r=8 r_cf=64 d*_256=0 delta_D^256=0.009176
+  [join[drift:rnd-a1-s2]]  PASS  drift_f byte-join (1.1102230246251565e-16)
+  [V1[prod256:rnd-a1-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a1-s2]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 76932365334587839233/76738455346631734722560 .. 32483320620130501973/599519182395560427520)
+  [V3[agree:rnd-a1-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:rnd-a1-s2:g2]]  PASS  witness (2, 26/63): |drift| = 41265949755952508029/193690812773950291968 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a1-s2:g4]]  PASS  witness (-2, -2): |drift| = 6068600497881743207/36893488147419103232 > 1/16 (hand-path re-verified, exact)
+[rnd-a1-s2] r=8 r_cf=128 d*_256=0.001069 delta_D^256=0.01578
+  [join[drift:rnd-a2-s0]]  PASS  drift_f byte-join (2.220446049250313e-16)
+  [V1[prod256:rnd-a2-s0]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a2-s0]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 0 .. 199673/8519680)
+  [V3[agree:rnd-a2-s0]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:rnd-a2-s0:g2]]  PASS  witness (-2, 2): |drift| = 53601/131072 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a2-s0:g4]]  PASS  witness (2, -2): |drift| = 17351/131072 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a2-s0:g16]]  PASS  witness (2, -2): |drift| = 8359/131072 > 1/16 (hand-path re-verified, exact)
+[rnd-a2-s0] r=8 r_cf=128 d*_256=0 delta_D^256=0.02945
+  [join[drift:rnd-a2-s1]]  PASS  drift_f byte-join (8.326672684688674e-17)
+  [V1[prod256:rnd-a2-s1]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a2-s1]]  PASS  fresh battery within the tube at rungs [8, 256] (max fresh drift 0 .. 6987829/136314880)
+  [V3[agree:rnd-a2-s1]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:rnd-a2-s1:g2]]  PASS  witness (-2, 2): |drift| = 36087/131072 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a2-s1:g4]]  PASS  witness (-2, -2): |drift| = 158363/2097152 > 1/16 (hand-path re-verified, exact)
+[rnd-a2-s1] r=8 r_cf=128 d*_256=0 delta_D^256=0.01691
+  [join[drift:rnd-a2-s2]]  PASS  drift_f byte-join (5.551115123125783e-17)
+  [V1[prod256:rnd-a2-s2]]  PASS  g=256 generalization == frozen production delta_D
+  [V3[tube:rnd-a2-s2]]  PASS  fresh battery within the tube at rungs [16, 256] (max fresh drift 0 .. 1602639/68157440)
+  [V3[agree:rnd-a2-s2]]  PASS  hand_forward == net_eval (spot points, both nets)
+  [V4[wit:rnd-a2-s2:g2]]  PASS  witness (-2, -2): |drift| = 148701/1048576 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a2-s2:g4]]  PASS  witness (2, 2): |drift| = 136753/2097152 > 1/16 (hand-path re-verified, exact)
+  [V4[wit:rnd-a2-s2:g8]]  PASS  witness (2, -2): |drift| = 21791/262144 > 1/16 (hand-path re-verified, exact)
+[rnd-a2-s2] r=16 r_cf=128 d*_256=0 delta_D^256=0.02196
+
+== adjudication (bars frozen at the skeleton commit) ==
+  denominator: 45 (majority = 23)
+  r(N) histogram: g=2: 10, g=4: 1, g=8: 13, g=16: 3, g=32: 10, g=64: 7, g=128: 1, g=256: 0
+  headroom count (r <= 64): 44; floor count (r = 256): 0
+  SECONDARY closed-form ladder (descriptive, no bars): r_cf >= 256 on 26/45, r_cf = inf on 10/45
+  non-monotone (cert at coarser, fail at finer) pairs: 5 (recorded, never massaged)
+
+VERDICT: BAR-HEADROOM (r(N) <= 64 on 44/45 >= majority 23): certified-storage headroom is REAL — the exact certificates survive grids coarser than the 1/256 training convention on a majority of the cohort
+
+checks run: 385; FAILS: none
+wall: 71.6s

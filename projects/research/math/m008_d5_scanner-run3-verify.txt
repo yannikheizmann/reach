@@ -1,0 +1,18 @@
+M008 run-3 first-hand verification (2026-11-18)
+V3-A: parent (1,0,0,0,0,1) c=2: own enumeration -> 1 vertex (x1=2) (PASS)
+   tight ids ('bx1n', 'u1', 'u2', 'u3', 'u4', 'u5') (PASS)
+   strictly positive dependence mu=(Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) (PASS)
+   every 5-subset dependence-free (minimality): [False, False, False, False, False, False] (PASS)
+   [V3-A done 0.2s]
+
+V3-B: path ('T',(1,1,0,0,0,1),(0,)) c=2: own enumeration -> 1 vertex (PASS)
+   tight ids ('bx2n', 'u0', 'u2', 'u3', 'u4', 'u5', 'z0') — 7 entries incl. the opposed {u0,z0} pair (PASS)
+   u0/z0 inward normals opposed: (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) vs (Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) (PASS)
+   z-side 6-subset dependence (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) (positive: True); u-side dependence exists: False (PASS)
+   [V3-B done 0.3s]
+
+cross-check A: machinery cert ('conc', ('P', (1, 0, 0, 0, 0, 1)), ('bx1n', 'u1', 'u2', 'u3', 'u4', 'u5')) attrs (5, 6, True, 1) (PASS)
+cross-check B: machinery cert ('conc', ('T', (1, 1, 0, 0, 0, 1), (0,)), ('bx2n', 'u2', 'u3', 'u4', 'u5', 'z0')) attrs (5, 6, True, 1) (PASS)
+   [cross-checks done 21.8s]
+
+RESULT: ALL PASS

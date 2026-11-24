@@ -1,0 +1,55 @@
+- xor4-a2-s1 (build 534.4s)
+  [PASS] xor4-a2-s1.task: mine 'xor4' == stored 'xor4'
+  [PASS] xor4-a2-s1.arch: mine 'a2' == stored 'a2'
+  [PASS] xor4-a2-s1.seed: mine 1121 == stored 1121
+  [PASS] xor4-a2-s1.final_mse: mine 0.07064123216354973 == stored 0.07064123216354973
+  [PASS] xor4-a2-s1.drift_f: mine 0.010069360760947443 == stored 0.010069360760947443
+  [PASS] xor4-a2-s1.W: mine 13 == stored 13
+  [PASS] xor4-a2-s1.P: mine 16 == stored 16
+  [PASS] xor4-a2-s1.ck_walls: mine 3 == stored 3
+  [PASS] xor4-a2-s1.ck_frac: mine 0.23076923076923078 == stored 0.23076923076923078
+  [PASS] xor4-a2-s1.n_subsegs: mine 32 == stored 32
+  [PASS] xor4-a2-s1.n_nz_segs: mine 13 == stored 13
+  [PASS] xor4-a2-s1.n_nz_runs: mine 5 == stored 5
+  [PASS] xor4-a2-s1.stratum: mine 'mixed' == stored 'mixed'
+  [PASS] xor4-a2-s1: wall count 13 == 13
+  [PASS] xor4-a2-s1: all per-wall fields match (13 walls)
+  [PASS] xor4-a2-s1: drift 0.010069360760947443 == stored 0.010069360760947443
+    FLATS: Z1±2 3 | Z1±4 3 | Z3±2 0 | G±2 0 | G±4 0   (stratum=mixed)
+- bump-a2-s1 (build 2664.6s)
+  [PASS] bump-a2-s1.task: mine 'bump' == stored 'bump'
+  [PASS] bump-a2-s1.arch: mine 'a2' == stored 'a2'
+  [PASS] bump-a2-s1.seed: mine 1321 == stored 1321
+  [PASS] bump-a2-s1.final_mse: mine 0.004333413514672843 == stored 0.004333413514672843
+  [PASS] bump-a2-s1.drift_f: mine 0.0060022586302386285 == stored 0.0060022586302386285
+  [PASS] bump-a2-s1.W: mine 15 == stored 15
+  [PASS] bump-a2-s1.P: mine 19 == stored 19
+  [PASS] bump-a2-s1.ck_walls: mine 1 == stored 1
+  [PASS] bump-a2-s1.ck_frac: mine 0.06666666666666667 == stored 0.06666666666666667
+  [PASS] bump-a2-s1.n_subsegs: mine 117 == stored 117
+  [PASS] bump-a2-s1.n_nz_segs: mine 35 == stored 35
+  [PASS] bump-a2-s1.n_nz_runs: mine 16 == stored 16
+  [PASS] bump-a2-s1.stratum: mine 'out-of-pocket' == stored 'out-of-pocket'
+  [PASS] bump-a2-s1: wall count 15 == 15
+  [PASS] bump-a2-s1: all per-wall fields match (15 walls)
+  [PASS] bump-a2-s1: drift 0.0060022586302386285 == stored 0.0060022586302386285
+    FLATS: Z1±2 14 | Z1±4 14 | Z3±2 7 | G±2 7 | G±4 8   (stratum=out-of-pocket)
+
+  T1uT3 non-collapsed (0 built): z1_box2-rich 0/0
+  T1uT3 non-collapsed (0 built): z3_box2-rich 0/0
+  T1uT3 non-collapsed (0 built): g_box2-rich 0/0
+  T1uT3 non-collapsed (0 built): g_box4-rich 0/0
+  T4/bump non-collapsed (1 built): z1_box2-rich 1/1
+  T4/bump non-collapsed (1 built): z3_box2-rich 1/1
+  T4/bump non-collapsed (1 built): g_box2-rich 1/1
+  T4/bump non-collapsed (1 built): g_box4-rich 1/1
+  T2/xor4 non-collapsed (1 built): z1_box2-rich 1/1
+  T2/xor4 non-collapsed (1 built): z3_box2-rich 0/1
+  T2/xor4 non-collapsed (1 built): g_box2-rich 0/1
+  T2/xor4 non-collapsed (1 built): g_box4-rich 0/1
+  rnd non-collapsed (0 built): z1_box2-rich 0/0
+  rnd non-collapsed (0 built): z3_box2-rich 0/0
+  rnd non-collapsed (0 built): g_box2-rich 0/0
+  rnd non-collapsed (0 built): g_box4-rich 0/0
+
+STAGE1-EXT2: 0 FAILURES (3199.5s total)

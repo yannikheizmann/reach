@@ -1,0 +1,133 @@
+# The `research-visualization` project format (v1)
+
+A research project is a **folder tree**. The framework turns it into an
+interactive graph: **folders are nodes**, the tree gives the skeleton,
+and small **index files** add everything a plain tree cannot express —
+types, statuses, plain-language summaries, and cross-links between
+nodes that live in different branches.
+
+Nothing else is required: an existing repo can be visualized as-is
+(folder names become node titles, every file stays reachable). Index
+files are strictly additive — they refine, they never replace content.
+
+## The project root
+
+```
+<project-root>/
+  GOAL.md      REQUIRED. The overarching goal. Rendered as the root
+               node's content and shown as the project's charter.
+  GRAPH.json   OPTIONAL. Project-level index (see below).
+  ...          subfolders (nested arbitrarily deep; depths may differ
+               per branch — the tree is the hierarchy)
+```
+
+## Nodes
+
+- Every **subfolder** is a node (its path from the project root is its id).
+  A folder containing subfolders is a *direction*; a leaf folder is an
+  *atomic unit*. Both are just nodes — depth is meaning, not kind.
+- The crawler may also declare **file-nodes** via `GRAPH.json` — for
+  flat collections of records that live as files (e.g. one file per
+  hypothesis). A file-node's id is the file's path.
+
+## Node metadata (three ways, later wins)
+
+1. **Convention (always on):** title = folder name; the node's *content*
+   is its `README.md` if present, else the first `.md` file inside it,
+   else nothing (the file list is always shown).
+2. **`node.json`** (optional, inside any folder):
+   ```json
+   {
+     "type": "hypothesis",
+     "title": "Exact input-symmetry discovery",
+     "status": "landed: X fired by the letter, diagnosed benign",
+     "summary": "One plain-language sentence.",
+     "doc": "skeleton.md"
+   }
+   ```
+   `doc` names the file inside the folder whose text should be inlined
+   as this node's content. `type` and `status` are free strings, but
+   see the suggested vocabularies below.
+3. **`GRAPH.json`** at the project root (optional) — a project-level
+   index. Handy for restructured/legacy repos: metadata and edges for
+   many nodes in one place, no per-folder files needed.
+
+```json
+{
+  "meta": {
+    "title": "Optional project title override",
+    "subtitle": "Optional subtitle",
+    "ignore": ["logs", "oversight"]
+  },
+  "nodes": {
+    "audits/h040-input-symmetry-discovery": {
+      "type": "test",
+      "status": "landed: X-S40 fired, diagnosed benign",
+      "summary": "...",
+      "doc": "skeleton.md",
+      "hide": false
+    },
+    "hypotheses/H040-exact-input-symmetry-discovery.md": {
+      "type": "hypothesis",
+      "title": "H040 — exact input-symmetry discovery",
+      "status": "P1 landed + adjudicated"
+    }
+  },
+  "edges": [
+    {"from": "hypotheses/H040-...md", "to": "audits/h040-...",
+     "type": "tested-by", "note": "P1 run of record"}
+  ]
+}
+```
+
+Keys of `nodes` are project-root-relative paths — folders or files.
+Entries for folders merge with (and override) any `node.json`.
+
+## Edges
+
+- **`contains`** — automatic, parent → child, one per tree relation.
+- **`edges.json`** (optional, inside any folder): a list of
+  `{"to": "<root-relative path>", "type": "...", "note": "..."}`.
+- **`GRAPH.json` `edges`** — same shape, plus `from`.
+- Edge endpoints must exist (folder or declared file-node); the
+  crawler reports dangling edges instead of guessing.
+
+### Suggested edge vocabulary
+
+`records` · `tested-by` · `informs` · `answers` · `asks` · `amends` ·
+`contradicts` · `supersedes` · `reuses` · `limits` · `follows` ·
+`same-family`
+
+### Suggested node types
+
+`direction` · `hypothesis` · `test` · `experiment` · `proven` ·
+`idea` · `open-question` · `limitation` · `note` · `record` · `tool` ·
+`finding`
+
+### Suggested statuses (free text, the webapp colorizes known stems)
+
+`registered` (not yet run) · `in-flight` · `landed clean` ·
+`landed: W fires` · `landed: K fires` · `landed: X fired, diagnosed
+benign` · `held / user-gated` · `superseded`
+
+## Crawler output
+
+`python3 crawler.py <project-root> -o <webapp-dir>` writes:
+
+- `graph.json` — the full graph, machine-readable;
+- `graph-data.js` — the same graph as `window.GRAPH_DATA = {...}`
+  so the webapp runs by **double-clicking `index.html`** (no server,
+  no build step; a `--serve` convenience flag exists for live edits).
+
+Each node carries: id, title, type, status, summary, depth, parent,
+file list, and the inlined text of its content doc. Each edge carries:
+from, to, type, note, and origin (`tree` or `index`).
+
+## Design rules
+
+- **Additive only.** The framework reads; it never rewrites your
+  project. Index files are ignored if absent; a project with only a
+  `GOAL.md` still renders.
+- **No information dropped.** Every file of a folder is listed on its
+  node; the chosen content doc is inlined in full.
+- **Generic.** Nothing is hardcoded to any one research project.

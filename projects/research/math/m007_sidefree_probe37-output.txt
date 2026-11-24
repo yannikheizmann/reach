@@ -1,0 +1,217 @@
+--- P37-1: the Z0 + cone census
+PASS P37-1 F3a dim L == 2 (Z0 pts + rank): got (True, 2), want (True, 2)
+PASS P37-1 F3b dim L == 2 (Z0 pts + rank): got (True, 2), want (True, 2)
+PASS P37-1 F3c dim L == 1 (Z0 pts + rank): got (True, 1), want (True, 1)
+PASS P37-1 D11 dim L == 2 (Z0 pts + rank): got (True, 2), want (True, 2)
+PASS P37-1 D12 dim L == 2 (Z0 pts + rank): got (True, 2), want (True, 2)
+PASS P37-1 D13 dim L == 2 (Z0 pts + rank): got (True, 2), want (True, 2)
+PASS P37-1 D14 dim L == 1 (Z0 pts + rank): got (True, 1), want (True, 1)
+PASS P37-1 D14w dim L == 1 (Z0 pts + rank): got (True, 1), want (True, 1)
+PASS P37-1 P3 dim L == 1 (Z0 pts + rank): got (True, 1), want (True, 1)
+PASS P37-1 C3 dim L == 1 (Z0 pts + rank): got (True, 1), want (True, 1)
+PASS P37-1 D15 dim L == 2 (Z0 pts + rank): got (True, 2), want (True, 2)
+PASS P37-1 F3a zero-branch census (up witness): got ('A',), want ('A',)
+PASS P37-1 F3b zero-branch census (up witness): got ('A',), want ('A',)
+PASS P37-1 F3c zero-branch census (up witness): got ('A', 'B'), want ('A', 'B')
+PASS P37-1 D11 zero-branch census (up witness): got ('A',), want ('A',)
+PASS P37-1 D12 zero-branch census (up witness): got ('A',), want ('A',)
+PASS P37-1 D13 zero-branch census (up witness): got ('A',), want ('A',)
+PASS P37-1 D14 zero-branch census (up witness): got ('A',), want ('A',)
+PASS P37-1 D14w zero-branch census (up witness): got ('A',), want ('A',)
+PASS P37-1 P3 zero-branch census (up witness): got ('A', 'B'), want ('A', 'B')
+PASS P37-1 C3 zero-branch census (up witness): got ('A', 'B'), want ('A', 'B')
+PASS P37-1 D15 zero-branch census (up witness): got ('B',), want ('B',)
+PASS P37-1 F3a up sampled bindrate sup/inf == S: got 1, want 1
+PASS P37-1 F3a dn sampled bindrate sup/inf == S: got -3, want -3
+PASS P37-1 F3b up sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 F3b dn sampled bindrate sup/inf == S: got -3, want -3
+PASS P37-1 F3c up sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 F3c dn sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 D11 up sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 D11 dn sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 D12 up sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 D12 dn sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 D13 up sampled bindrate sup/inf == S: got -1, want -1
+PASS P37-1 D13 dn sampled bindrate sup/inf == S: got -5, want -5
+PASS P37-1 D14 up sampled bindrate sup/inf == S: got 1, want 1
+PASS P37-1 D14 dn sampled bindrate sup/inf == S: got -3, want -3
+PASS P37-1 D14w up sampled bindrate sup/inf == S: got 1, want 1
+PASS P37-1 D14w dn sampled bindrate sup/inf == S: got -5/2, want -5/2
+PASS P37-1 P3 up sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 P3 dn sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 C3 up sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 C3 dn sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 D15 up sampled bindrate sup/inf == S: got 0, want 0
+PASS P37-1 D15 dn sampled bindrate sup/inf == S: got 0, want 0
+--- P37-2: the exact forcing
+PASS P37-2 F3a up pushed path feasible (composite): got True, want True
+PASS P37-2 F3a dn pushed path feasible (composite): got True, want True
+PASS P37-2 F3b up pushed path feasible (composite): got True, want True
+PASS P37-2 F3b dn pushed path feasible (composite): got True, want True
+PASS P37-2 F3c up pushed path feasible (composite): got True, want True
+PASS P37-2 F3c dn pushed path feasible (composite): got True, want True
+PASS P37-2 D11 up pushed path feasible (composite): got True, want True
+PASS P37-2 D11 dn pushed path feasible (composite): got True, want True
+PASS P37-2 D12 up pushed path feasible (composite): got True, want True
+PASS P37-2 D12 dn pushed path feasible (composite): got True, want True
+PASS P37-2 D13 up pushed path feasible (composite): got True, want True
+PASS P37-2 D13 dn pushed path feasible (composite): got True, want True
+PASS P37-2 D14 up pushed path feasible (composite): got True, want True
+PASS P37-2 D14 dn pushed path feasible (composite): got True, want True
+PASS P37-2 D14w up pushed path feasible (composite): got True, want True
+PASS P37-2 D14w dn pushed path feasible (composite): got True, want True
+PASS P37-2 P3 up pushed path feasible (composite): got True, want True
+PASS P37-2 P3 dn pushed path feasible (composite): got True, want True
+PASS P37-2 C3 up pushed path feasible (composite): got True, want True
+PASS P37-2 C3 dn pushed path feasible (composite): got True, want True
+PASS P37-2 D15 up pushed path feasible (composite): got True, want True
+PASS P37-2 D15 dn pushed path feasible (composite): got True, want True
+PASS P37-2 F3a up expansion identity (composite): got True, want True
+PASS P37-2 F3a dn expansion identity (composite): got True, want True
+PASS P37-2 F3b up expansion identity (composite): got True, want True
+PASS P37-2 F3b dn expansion identity (composite): got True, want True
+PASS P37-2 F3c up expansion identity (composite): got True, want True
+PASS P37-2 F3c dn expansion identity (composite): got True, want True
+PASS P37-2 D11 up expansion identity (composite): got True, want True
+PASS P37-2 D11 dn expansion identity (composite): got True, want True
+PASS P37-2 D12 up expansion identity (composite): got True, want True
+PASS P37-2 D12 dn expansion identity (composite): got True, want True
+PASS P37-2 D13 up expansion identity (composite): got True, want True
+PASS P37-2 D13 dn expansion identity (composite): got True, want True
+PASS P37-2 D14 up expansion identity (composite): got True, want True
+PASS P37-2 D14 dn expansion identity (composite): got True, want True
+PASS P37-2 D14w up expansion identity (composite): got True, want True
+PASS P37-2 D14w dn expansion identity (composite): got True, want True
+PASS P37-2 P3 up expansion identity (composite): got True, want True
+PASS P37-2 P3 dn expansion identity (composite): got True, want True
+PASS P37-2 C3 up expansion identity (composite): got True, want True
+PASS P37-2 C3 dn expansion identity (composite): got True, want True
+PASS P37-2 D15 up expansion identity (composite): got True, want True
+PASS P37-2 D15 dn expansion identity (composite): got True, want True
+PASS P37-2 D15 retreat-cancellation composite: got True, want True
+--- P37-3: the tables + VR-1 + the reduction
+PASS P37-3 table F3a t=-1/2: got 1, want 1
+PASS P37-3 table F3a t=-1/4: got 3/4, want 3/4
+PASS P37-3 table F3a t=0: got 0, want 0
+PASS P37-3 table F3a t=1/4: got 1/4, want 1/4
+PASS P37-3 table F3a t=1/2: got 1/2, want 1/2
+PASS P37-3 table F3b t=-1/2: got 1, want 1
+PASS P37-3 table F3b t=-1/4: got 3/4, want 3/4
+PASS P37-3 table F3b t=0: got 0, want 0
+PASS P37-3 table F3b t=1/4: got 1/16, want 1/16
+PASS P37-3 table F3b t=1/2: got 1/4, want 1/4
+PASS P37-3 table F3c t=-1/2: got 0, want 0
+PASS P37-3 table F3c t=-1/4: got 0, want 0
+PASS P37-3 table F3c t=0: got 0, want 0
+PASS P37-3 table F3c t=1/4: got 0, want 0
+PASS P37-3 table F3c t=1/2: got 0, want 0
+PASS P37-3 table D11 t=-1/2: got 0, want 0
+PASS P37-3 table D11 t=-1/4: got 0, want 0
+PASS P37-3 table D11 t=0: got 0, want 0
+PASS P37-3 table D11 t=1/4: got 0, want 0
+PASS P37-3 table D11 t=1/2: got 0, want 0
+PASS P37-3 table D12 t=-1/2: got 0, want 0
+PASS P37-3 table D12 t=-1/4: got 0, want 0
+PASS P37-3 table D12 t=0: got 0, want 0
+PASS P37-3 table D12 t=1/4: got 0, want 0
+PASS P37-3 table D12 t=1/2: got -1/2, want -1/2
+PASS P37-3 table D13 t=-1/2: got 1, want 1
+PASS P37-3 table D13 t=-1/4: got 1, want 1
+PASS P37-3 table D13 t=0: got 0, want 0
+PASS P37-3 table D13 t=1/4: got -1/4, want -1/4
+PASS P37-3 table D13 t=1/2: got -1/2, want -1/2
+PASS P37-3 table D14 t=-1/2: got 3/2, want 3/2
+PASS P37-3 table D14 t=-1/4: got 3/4, want 3/4
+PASS P37-3 table D14 t=0: got 0, want 0
+PASS P37-3 table D14 t=1/4: got 1/4, want 1/4
+PASS P37-3 table D14 t=1/2: got 1/2, want 1/2
+PASS P37-3 table D14w t=-1/2: got 5/4, want 5/4
+PASS P37-3 table D14w t=-1/4: got 5/8, want 5/8
+PASS P37-3 table D14w t=0: got 0, want 0
+PASS P37-3 table D14w t=1/4: got 1/4, want 1/4
+PASS P37-3 table D14w t=1/2: got 1/2, want 1/2
+PASS P37-3 table P3 t=-1/2: got 1/4, want 1/4
+PASS P37-3 table P3 t=-1/4: got 1/16, want 1/16
+PASS P37-3 table P3 t=0: got 0, want 0
+PASS P37-3 table P3 t=1/4: got 1/16, want 1/16
+PASS P37-3 table P3 t=1/2: got 1/4, want 1/4
+PASS P37-3 table C3 t=-1/2: got 1/4, want 1/4
+PASS P37-3 table C3 t=-1/4: got 1/16, want 1/16
+PASS P37-3 table C3 t=0: got 0, want 0
+PASS P37-3 table C3 t=1/4: got 1/16, want 1/16
+PASS P37-3 table C3 t=1/2: got 1/4, want 1/4
+PASS P37-3 table D15 t=-1/2: got 1/4, want 1/4
+PASS P37-3 table D15 t=-1/4: got 1/16, want 1/16
+PASS P37-3 table D15 t=0: got 0, want 0
+PASS P37-3 table D15 t=1/4: got 1/16, want 1/16
+PASS P37-3 table D15 t=1/2: got 1/4, want 1/4
+PASS P37-3 VR-1 D14 t=-1/2: got 3/2, want 3/2
+PASS P37-3 VR-1 D14 t=-1/4: got 3/4, want 3/4
+PASS P37-3 VR-1 D14 t=0: got 0, want 0
+PASS P37-3 VR-1 D14 t=1/4: got 1/4, want 1/4
+PASS P37-3 VR-1 D14 t=1/2: got 1/2, want 1/2
+PASS P37-3 VR-1 D14w t=-1/2: got 5/4, want 5/4
+PASS P37-3 VR-1 D14w t=-1/4: got 5/8, want 5/8
+PASS P37-3 VR-1 D14w t=0: got 0, want 0
+PASS P37-3 VR-1 D14w t=1/4: got 1/4, want 1/4
+PASS P37-3 VR-1 D14w t=1/2: got 1/2, want 1/2
+PASS P37-3 VR-1 D15 t=-1/2: got 1/4, want 1/4
+PASS P37-3 VR-1 D15 t=-1/4: got 1/16, want 1/16
+PASS P37-3 VR-1 D15 t=0: got 0, want 0
+PASS P37-3 VR-1 D15 t=1/4: got 1/16, want 1/16
+PASS P37-3 VR-1 D15 t=1/2: got 1/4, want 1/4
+PASS P37-3 reduction F3a piece grid == (1, -3): got (Fraction(1, 1), Fraction(-3, 1)), want (Fraction(1, 1), Fraction(-3, 1))
+PASS P37-3 reduction F3b piece grid == (open sup, -3): got (Fraction(-1, 4), Fraction(-3, 1)), want (Fraction(-1, 4), Fraction(-3, 1))
+PASS P37-3 reduction D11 A1 == 0 on the piece: got (Fraction(0, 1), Fraction(0, 1)), want (Fraction(0, 1), Fraction(0, 1))
+PASS P37-3 reduction D12 A1 == 0 on the piece: got (Fraction(0, 1), Fraction(0, 1)), want (Fraction(0, 1), Fraction(0, 1))
+PASS P37-3 reduction D13 piece grid == (-1, -5): got (Fraction(-1, 1), Fraction(-5, 1)), want (Fraction(-1, 1), Fraction(-5, 1))
+PASS P37-3 reduction F3c boundary: the B0>0 piece EMPTY: got True, want True
+--- P37-4: the new-specimen laws
+PASS P37-4 D14 closed form t=-1/2: got 3/2, want 3/2
+PASS P37-4 D14 closed form t=-1/4: got 3/4, want 3/4
+PASS P37-4 D14 closed form t=1/4: got 1/4, want 1/4
+PASS P37-4 D14 closed form t=1/2: got 1/2, want 1/2
+PASS P37-4 D14w closed form t=-1/2: got 5/4, want 5/4
+PASS P37-4 D14w closed form t=-1/4: got 5/8, want 5/8
+PASS P37-4 D14w closed form t=1/4: got 1/4, want 1/4
+PASS P37-4 D14w closed form t=1/2: got 1/2, want 1/2
+PASS P37-4 D15 closed form t=-1/2: got 1/4, want 1/4
+PASS P37-4 D15 closed form t=-1/4: got 1/16, want 1/16
+PASS P37-4 D15 closed form t=1/4: got 1/16, want 1/16
+PASS P37-4 D15 closed form t=1/2: got 1/4, want 1/4
+PASS P37-4 D14w 3t/2 candidate infeasible (composite): got True, want True
+PASS P37-4 D14w (2,2,-2) infeasible down (composite): got True, want True
+PASS P37-4 D14w wedge-edge attainer composite: got True, want True
+PASS P37-4 D15 attainer composite: got True, want True
+PASS P37-4 D15 vertex bound == t^2 (composite): got True, want True
+PASS P37-4 D15 lumped-form demo (shorthand 10 != true 0): got (True, True, Fraction(0, 1)), want (True, True, Fraction(0, 1))
+PASS P37-4 D15 locus composite (dim-2 slice + edge): got True, want True
+--- P37-5: the verdicts + the census + scope
+PASS P37-5 F3a up verdict: got FIRES, want FIRES
+PASS P37-5 F3a down verdict (mirror): got FIRES, want FIRES
+PASS P37-5 F3b up verdict: got QUIET, want QUIET
+PASS P37-5 F3b down verdict (mirror): got FIRES, want FIRES
+PASS P37-5 F3c up verdict: got QUIET, want QUIET
+PASS P37-5 F3c down verdict (mirror): got QUIET, want QUIET
+PASS P37-5 D11 up verdict: got QUIET, want QUIET
+PASS P37-5 D11 down verdict (mirror): got QUIET, want QUIET
+PASS P37-5 D12 up verdict: got QUIET, want QUIET
+PASS P37-5 D12 down verdict (mirror): got QUIET, want QUIET
+PASS P37-5 D13 up verdict: got DIES, want DIES
+PASS P37-5 D13 down verdict (mirror): got FIRES, want FIRES
+PASS P37-5 D14 up verdict: got FIRES, want FIRES
+PASS P37-5 D14 down verdict (mirror): got FIRES, want FIRES
+PASS P37-5 D14w up verdict: got FIRES, want FIRES
+PASS P37-5 D14w down verdict (mirror): got FIRES, want FIRES
+PASS P37-5 P3 up verdict: got QUIET, want QUIET
+PASS P37-5 P3 down verdict (mirror): got QUIET, want QUIET
+PASS P37-5 C3 up verdict: got QUIET, want QUIET
+PASS P37-5 C3 down verdict (mirror): got QUIET, want QUIET
+PASS P37-5 D15 up verdict: got QUIET, want QUIET
+PASS P37-5 D15 down verdict (mirror): got QUIET, want QUIET
+PASS P37-5 (beta)-census: REAL == {P3, C3, D15} (dim 1 + the row-riding dim 2) and s<=0-near quiet == {D11, D12, F3c}: got ({'D15', 'C3', 'P3'}, {'F3c', 'D12', 'D11'}), want ({'D15', 'C3', 'P3'}, {'F3c', 'D12', 'D11'})
+PASS P37-5 scope: D12 finite-distance death s(1/2) == min(0,2-5t): got -1/2, want -1/2
+PASS P37-5 scope: the S=0 second-order t^2 remnant triple: got (Fraction(1, 16), Fraction(1, 16), Fraction(1, 16)), want (Fraction(1, 16), Fraction(1, 16), Fraction(1, 16))
+PASS P37-5 scope: F3c matched exact zero at all five t: got (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), want (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+TOTALS: 210 PASS / 0 FAIL / count 210
+COUNT CONTRACT: 210 == 210 OK

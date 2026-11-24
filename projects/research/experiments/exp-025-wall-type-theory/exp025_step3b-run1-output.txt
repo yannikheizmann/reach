@@ -1,0 +1,15 @@
+[PASS] P-S3b-1 nu=-3/2: law WALLS == measured census set — law=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] measured=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] (l1=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] l2=[])
+[PASS] P-S3b-1 nu=-1: law WALLS == measured census set — law=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] measured=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] (l1=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] l2=[])
+[PASS] P-S3b-1 nu=0: law WALLS == measured census set — law=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] measured=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] (l1=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] l2=[])
+[PASS] P-S3b-3 nu=0: L2 contributes no locus outside L1 — l2=[] l1=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)]
+[FAIL] P-S3b-1 nu=1/2: law WALLS == measured census set — law=[Fraction(-4, 1), Fraction(-3, 1), Fraction(-201326591, 67108864), Fraction(3, 1), Fraction(4, 1)] measured=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] (l1=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] l2=[Fraction(-201326591, 67108864), Fraction(3, 1)])
+[FAIL] P-S3b-1 nu=1: law WALLS == measured census set — law=[Fraction(-4, 1), Fraction(-3, 1), Fraction(-201326591, 67108864), Fraction(3, 1), Fraction(4, 1), Fraction(6, 1)] measured=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1), Fraction(6, 1)] (l1=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] l2=[Fraction(-201326591, 67108864), Fraction(6, 1)])
+[RECORD] P-S3b-2 nu=1 L2 attributions — loci (region, form, locus): [((1, 1), 1, '-201326591/67108864'), ((1, 1), 1, '6')]
+[FAIL] P-S3b-1 nu=3/2: law WALLS == measured census set — law=[Fraction(-4, 1), Fraction(-3, 1), Fraction(-201326591, 67108864), Fraction(3, 1), Fraction(4, 1)] measured=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] (l1=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] l2=[Fraction(-201326591, 67108864)])
+[FAIL] P-S3b-1 nu=2: law WALLS == measured census set — law=[Fraction(-4, 1), Fraction(-3, 1), Fraction(-201326591, 67108864), Fraction(3, 1), Fraction(4, 1)] measured=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] (l1=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] l2=[Fraction(-201326591, 67108864)])
+
+SUMMARY: 4/8 checks PASS
+  FAILED: P-S3b-1 nu=1/2: law WALLS == measured census set
+  FAILED: P-S3b-1 nu=1: law WALLS == measured census set
+  FAILED: P-S3b-1 nu=3/2: law WALLS == measured census set
+  FAILED: P-S3b-1 nu=2: law WALLS == measured census set

@@ -1,0 +1,9 @@
+family A: done (213528 checks so far, 0 fails)
+family B: done (400928 checks so far, 0 fails)
+family C: done (462882 checks so far, 0 fails)
+family A bytesC distribution: {727: 102, 661: 102, 791: 204}
+family B bytesC distribution: {727: 102, 661: 102, 791: 204}
+family C bytesC distribution: {1579: 34, 1381: 34, 1771: 68}
+
+B21 checks: 462882  fails: 0
+B21: INDEPENDENT_RECOMPUTE_PASS

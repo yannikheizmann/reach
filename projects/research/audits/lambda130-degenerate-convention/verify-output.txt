@@ -1,0 +1,38 @@
+=== Per-pair first-hand verification of the 7 degenerates ===
+pair 17: rep=frozen-sub#197 vs=frozen-sub#1339
+  rep: constant=True value=2 (E3 vertices 18); grid17 values=['2']
+  vs : constant=True value=2 (E3 vertices 4); grid17 values=['2']
+  SAME constant: True; E3 rep=vs on box (own recompute): True; frozen flags: E3_equal=True l78=True f_box_constant=True fk_differs=False
+pair 20: rep=frozen-sub#197 vs=fresh#486
+  rep: constant=True value=2 (E3 vertices 18); grid17 values=['2']
+  vs : constant=True value=2 (E3 vertices 7); grid17 values=['2']
+  SAME constant: True; E3 rep=vs on box (own recompute): True; frozen flags: E3_equal=True l78=True f_box_constant=True fk_differs=False
+pair 21: rep=frozen-sub#197 vs=fresh#488
+  rep: constant=True value=2 (E3 vertices 18); grid17 values=['2']
+  vs : constant=True value=2 (E3 vertices 4); grid17 values=['2']
+  SAME constant: True; E3 rep=vs on box (own recompute): True; frozen flags: E3_equal=True l78=True f_box_constant=True fk_differs=False
+pair 32: rep=frozen-sub#137 vs=fresh#796
+  rep: constant=True value=-2 (E3 vertices 14); grid17 values=['-2']
+  vs : constant=True value=-2 (E3 vertices 6); grid17 values=['-2']
+  SAME constant: True; E3 rep=vs on box (own recompute): True; frozen flags: E3_equal=True l78=True f_box_constant=True fk_differs=False
+pair 48: rep=frozen-sub#181 vs=frozen-sub#1405
+  rep: constant=True value=-1 (E3 vertices 13); grid17 values=['-1']
+  vs : constant=True value=-1 (E3 vertices 6); grid17 values=['-1']
+  SAME constant: True; E3 rep=vs on box (own recompute): True; frozen flags: E3_equal=True l78=True f_box_constant=True fk_differs=True
+pair 63: rep=frozen-sub#372 vs=fresh#1274
+  rep: constant=True value=-4 (E3 vertices 9); grid17 values=['-4']
+  vs : constant=True value=-4 (E3 vertices 6); grid17 values=['-4']
+  SAME constant: True; E3 rep=vs on box (own recompute): True; frozen flags: E3_equal=True l78=True f_box_constant=True fk_differs=True
+pair 70: rep=frozen-sub#940 vs=fresh#185
+  rep: constant=True value=4 (E3 vertices 11); grid17 values=['4']
+  vs : constant=True value=4 (E3 vertices 8); grid17 values=['4']
+  SAME constant: True; E3 rep=vs on box (own recompute): True; frozen flags: E3_equal=True l78=True f_box_constant=True fk_differs=False
+
+=== Full-91 recount of the rep-side constant flag (first-hand) ===
+rep-side f_box_constant: 74/91 (frozen flag count: 74/91); flag mismatches vs frozen: 0
+
+=== How many UNCONNECTED pairs are constant-flagged (the 7) ===
+unconnected (UNCONNECTED-* or WITNESS-CANDIDATE-(a)): [17, 20, 21, 32, 48, 63, 70, 74, 76, 77, 79, 80, 82, 83, 84, 85, 86, 87, 88, 89, 90]
+verdict x constancy: Counter({('SCOPE-ARTIFACT-(b)', True): 39, ('CONNECTED-ALL-TIERS', True): 28, ('WITNESS-CANDIDATE-(a)', False): 14, ('UNCONNECTED-DEGENERATE (never a witness)', True): 7, ('CONNECTED-ALL-TIERS', False): 3})
+  degenerate (constant-flagged): [17, 20, 21, 32, 48, 63, 70]
+  witnesses (non-constant): [74, 76, 77, 79, 80, 82, 83, 84, 85, 86, 87, 88, 89, 90]

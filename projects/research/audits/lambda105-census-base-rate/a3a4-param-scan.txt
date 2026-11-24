@@ -1,0 +1,8 @@
+=== A3/A4: parameter-level stratum scan (10,000 nets) ===
+regime-B candidate nets: 828 (lambda92 recorded 828)
+P2a nets: 203 (recorded 203); P2b nets: 172 (recorded 172)
+flagged total: 1179; clean: 8821
+frozen 140 skip ids: 140; of them NOT flagged by my detectors: 0 (A3 requires 0)
+par_key spot-checks: 43 nets, mismatches: 0 (A3 requires 0)
+scan wall-clock: 0.8s
+wrote scan-params.json

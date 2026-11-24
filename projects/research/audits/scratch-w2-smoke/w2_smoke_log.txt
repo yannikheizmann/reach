@@ -1,0 +1,46 @@
+  [  0.01s] analyze: cells=4 pieces=4 walls=2 M=2
+  [  0.01s] H016 selftest-separable done
+self-test separable net -> certified: True
+  [  0.01s] analyze: cells=5 pieces=4 walls=3 M=2
+  [  0.01s] H016 selftest-nonsep done
+self-test non-separable net -> certified: False LB: 1/2
+self-tests OK (0.1s)
+== W2 probe-smoke: rand02 rand11 rand25 ==
+
+== rand02 ==
+  [  0.04s] analyze: cells=10 pieces=7 walls=7 M=81
+== budget check after rand02 analyze: 0.2s elapsed
+  [  0.06s] H016 rand02 done
+== budget check after rand02 H016: 0.2s elapsed
+  [  0.00s] H013 rand02 done
+== budget check after rand02 H013: 0.2s elapsed
+  [  0.03s] H014 rand02 done (area check 26244 vs (2M)^2=26244)
+== budget check after rand02 H014: 0.2s elapsed
+  [  0.00s] H015 rand02 done
+== budget check after rand02 H015: 0.3s elapsed
+
+== rand11 ==
+  [  0.02s] analyze: cells=6 pieces=3 walls=3 M=595/2
+== budget check after rand11 analyze: 0.3s elapsed
+  [  0.02s] H016 rand11 done
+== budget check after rand11 H016: 0.3s elapsed
+  [  0.00s] H013 rand11 done
+== budget check after rand11 H013: 0.3s elapsed
+  [  0.02s] H014 rand11 done (area check 354025 vs (2M)^2=354025)
+== budget check after rand11 H014: 0.3s elapsed
+  [  0.00s] H015 rand11 done
+== budget check after rand11 H015: 0.3s elapsed
+
+== rand25 ==
+  [  0.02s] analyze: cells=6 pieces=5 walls=4 M=521/66
+== budget check after rand25 analyze: 0.3s elapsed
+  [  0.03s] H016 rand25 done
+== budget check after rand25 H016: 0.4s elapsed
+  [  0.00s] H013 rand25 done
+== budget check after rand25 H013: 0.4s elapsed
+  [  0.02s] H014 rand25 done (area check 271441/1089 vs (2M)^2=271441/1089)
+== budget check after rand25 H014: 0.4s elapsed
+  [  0.00s] H015 rand25 done
+== budget check after rand25 H015: 0.4s elapsed
+
+wrote w2_smoke_output.json; total 0.4s

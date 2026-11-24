@@ -1,0 +1,37 @@
+[
+ {
+  "net": 12,
+  "green_dis": 0,
+  "red_perturbed_wall_dis": 6,
+  "red_flipped_flag_dis": 1,
+  "rejected": true
+ },
+ {
+  "net": 13,
+  "green_dis": 0,
+  "red_perturbed_wall_dis": 6,
+  "red_flipped_flag_dis": 1,
+  "rejected": true
+ },
+ {
+  "net": 19,
+  "green_dis": 0,
+  "red_perturbed_wall_dis": 6,
+  "red_flipped_flag_dis": 1,
+  "rejected": true
+ },
+ {
+  "net": 27,
+  "green_dis": 0,
+  "red_perturbed_wall_dis": 6,
+  "red_flipped_flag_dis": 1,
+  "rejected": true
+ },
+ {
+  "net": 37,
+  "green_dis": 0,
+  "red_perturbed_wall_dis": 1,
+  "red_flipped_flag_dis": 1,
+  "rejected": true
+ }
+]

@@ -1,0 +1,40 @@
+[0.1s] machinery loaded
+... 500/10000 skips=6 corrupt=11 81s
+... 1000/10000 skips=13 corrupt=25 160s
+... 1500/10000 skips=22 corrupt=35 230s
+... 2000/10000 skips=32 corrupt=42 304s
+... 2500/10000 skips=42 corrupt=55 378s
+... 3000/10000 skips=48 corrupt=71 444s
+... 3500/10000 skips=51 corrupt=78 530s
+... 4000/10000 skips=61 corrupt=93 606s
+... 4500/10000 skips=71 corrupt=107 691s
+... 5000/10000 skips=74 corrupt=115 769s
+... 5500/10000 skips=83 corrupt=129 848s
+... 6000/10000 skips=88 corrupt=144 915s
+... 6500/10000 skips=97 corrupt=156 979s
+... 7000/10000 skips=105 corrupt=170 1049s
+... 7500/10000 skips=109 corrupt=180 1133s
+... 8000/10000 skips=119 corrupt=194 1209s
+... 8500/10000 skips=123 corrupt=208 1290s
+... 9000/10000 skips=127 corrupt=225 1370s
+... 9500/10000 skips=133 corrupt=240 1440s
+... 10000/10000 skips=140 corrupt=247 1514s
+Traceback (most recent call last):
+  File "/Users/yannikheizmann/github/research/audits/scratch-l92/integrity_sweep_exp039.py", line 150, in <module>
+    json.dump(res, open(out, "w"), indent=1)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Fraction is not JSON serializable

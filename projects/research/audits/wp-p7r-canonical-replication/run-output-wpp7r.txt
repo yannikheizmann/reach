@@ -1,0 +1,90 @@
+WP-P7-R executor — start Sun Nov 22 15:14:47 CET 2026
+python 3.12.0, numpy 2.5.5
+SMOKE BATTERY (imported, frozen)
+smoke done: 168 checks, 0 fails
+REGISTERED RUN
+  P-REPRO: original corpus reproduced (36 trained + 9 random)
+  done pwl3-a0-s0-r
+  done pwl3-a0-s1-r
+  done pwl3-a0-s2-r
+  done pwl3-a1-s0-r
+  done pwl3-a1-s1-r
+  done pwl3-a1-s2-r
+  done pwl3-a2-s0-r
+  done pwl3-a2-s1-r
+  done pwl3-a2-s2-r
+  done xor4-a0-s0-r
+  done xor4-a0-s1-r
+  done xor4-a0-s2-r
+  done xor4-a1-s0-r
+  done xor4-a1-s1-r
+  done xor4-a1-s2-r
+  done xor4-a2-s0-r
+  done xor4-a2-s1-r
+  done xor4-a2-s2-r
+  done fold-a0-s0-r
+  done fold-a0-s1-r
+  done fold-a0-s2-r
+  done fold-a1-s0-r
+  done fold-a1-s1-r
+  done fold-a1-s2-r
+  done fold-a2-s0-r
+  done fold-a2-s1-r
+  done fold-a2-s2-r
+  done bump-a0-s0-r
+  done bump-a0-s1-r
+  done bump-a0-s2-r
+  done bump-a1-s0-r
+  done bump-a1-s1-r
+  done bump-a1-s2-r
+  done bump-a2-s0-r
+  done bump-a2-s1-r
+  done bump-a2-s2-r
+  classification: 15 const / 21 nonconstant (attrition 0)
+determinism pass 2 ...
+  P-REPRO: original corpus reproduced (36 trained + 9 random)
+  done pwl3-a0-s0-r
+  done pwl3-a0-s1-r
+  done pwl3-a0-s2-r
+  done pwl3-a1-s0-r
+  done pwl3-a1-s1-r
+  done pwl3-a1-s2-r
+  done pwl3-a2-s0-r
+  done pwl3-a2-s1-r
+  done pwl3-a2-s2-r
+  done xor4-a0-s0-r
+  done xor4-a0-s1-r
+  done xor4-a0-s2-r
+  done xor4-a1-s0-r
+  done xor4-a1-s1-r
+  done xor4-a1-s2-r
+  done xor4-a2-s0-r
+  done xor4-a2-s1-r
+  done xor4-a2-s2-r
+  done fold-a0-s0-r
+  done fold-a0-s1-r
+  done fold-a0-s2-r
+  done fold-a1-s0-r
+  done fold-a1-s1-r
+  done fold-a1-s2-r
+  done fold-a2-s0-r
+  done fold-a2-s1-r
+  done fold-a2-s2-r
+  done bump-a0-s0-r
+  done bump-a0-s1-r
+  done bump-a0-s2-r
+  done bump-a1-s0-r
+  done bump-a1-s1-r
+  done bump-a1-s2-r
+  done bump-a2-s0-r
+  done bump-a2-s1-r
+  done bump-a2-s2-r
+  classification: 15 const / 21 nonconstant (attrition 0)
+
+================================================================
+corpus: 36 fresh survivors, attrition 0; const 15, nonconst 21
+R-WIN (primary): REPLICATES (REGISTERS) — strict wins 15/21 vs T=11, ge25 5, eq 1, worse 5, infeas 0, median b8 ratio 0.6874530497260715
+R-WIN-25 (secondary): DOES NOT REGISTER — ge25 5/21 vs T=11
+TOTAL checks 1348, FAILS 0
+end Sun Nov 22 15:15:12 CET 2026  wall 24.2s
+ALL PASS

@@ -1,0 +1,30 @@
+M008 run 2: d = 4 (registered; predictions in M008 §7 run-2 registration, 2026-11-18)
+PHASE 0: probe
+   R2-A simplex5 {-e_i}+{(1,1,1,1)}: PASS (got True, want True)
+   R2-A {e_i}+{-(1,1,1,1)}: PASS (got True, want True)
+   R2-A {-e1,-e2,-e3,-e4}: PASS (got False, want False)
+   R2-A {-e1,-e2,-e3,(1,1,1,1)}: PASS (got False, want False)
+   R2-A cross {+-e1,+-e2} (FM): PASS (got True, want True)
+   R2-A {e1,e2,e3,e4}: PASS (got False, want False)
+   R2-A pair {e1,-e1}: PASS (got True, want True)
+   R2-A {e1,e2,e3,e4,-e1,-e2,-e3} (FM neg): PASS (got False, want False)
+   R2-A {e1,e2,e3,e4,-e1-e2,-e3} (FM neg): PASS (got False, want False)
+   R2-A {e1,e2,e3,e4,-e1-e2,-e3-e4} (FM pos): FAIL (got False, want True)
+   R2-B d4 box: PASS (got 4, want 4, 16 pts)
+   R2-B d4 x1=0: PASS (got 3, want 3, 8 pts)
+   R2-B d4 x1=x2=0: PASS (got 2, want 2, 4 pts)
+   R2-B d4 x1=x2=x3=0: PASS (got 1, want 1, 2 pts)
+   R2-B d4 point: PASS (got 0, want 0, 1 pts)
+   R2-B d4 empty: PASS (got None, want None, 0 pts)
+   R2-B d4 vacuous const: PASS (got 4, want 4, 16 pts)
+   R2-B d4 infeasible const: PASS (got None, want None, 0 pts)
+   R2-B d4 simplex5 origin pinch: FAIL (got 4, want 0, 16 pts)
+   [R2-A+R2-B done 0.1s]
+   R2-C extrusion d3->d4 dims: 96 masks, 0 mismatches -> PASS
+   [R2-C done 0.8s]
+
+PROBE FAIL (2): registered run BLOCKED
+   R2-A {e1,e2,e3,e4,-e1-e2,-e3-e4} (FM pos)
+   R2-B d4 simplex5 origin pinch
+
+RESULT: PROBE FAIL

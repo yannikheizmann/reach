@@ -1,0 +1,1303 @@
+{
+ "mode": "det",
+ "cohort": "a0a1",
+ "sha_pins": {
+  "census.py": "cdf43bcbbe707bcb37830479dbbbd746b7d823d851108956073ecef8ae330c9c",
+  "l173_module": "279849a691b4ddaf2e0a8d53154d1fbf6fca32737709717d90de94a2cf436595",
+  "l157_via_l173": "41ba22c0cb66cc003b52a0022f3bcc288b37ccdf17df21ddeef5cda53b393f38",
+  "l158_recorded": "8ebc0ea7ee55e255ff5bfdaf96132b7df43514e0be59df3ad3e1867b48aeccc1"
+ },
+ "nets": {
+  "pwl3-a0-s1": {
+   "tag": "pwl3-a0-s1",
+   "sizes": [
+    2,
+    2,
+    3,
+    1
+   ],
+   "seed": 1001,
+   "drift_f": 0.029418664646931214,
+   "drift_frozen": 0.029418664646931214,
+   "b3": "-7/32",
+   "f1_control": {
+    "W": 4,
+    "n_cells": 6,
+    "ops_net": 31,
+    "dead_units": [
+     [
+      "l2",
+      0
+     ]
+    ],
+    "P": 6,
+    "M_box": "15379894715/17493588",
+    "clean": true
+   },
+   "n_pieces": 6,
+   "walk_meta": {
+    "created": 22,
+    "killed": 5,
+    "clip_tests": 50,
+    "crossings": 14
+   },
+   "n_derived_cells": 9,
+   "census": {
+    "n_adj_pairs": 11,
+    "n_equalterm_pairs": 3,
+    "n_merge_attempts": 3,
+    "n_merges_done": 3,
+    "n_merges_blocked_nonconvex": 0,
+    "n_glued_cells": 6
+   },
+   "equalterm_pairs": [
+    {
+     "cells": [
+      2,
+      7
+     ],
+     "wall": 0,
+     "same_piece": true,
+     "piece": 4,
+     "term": [
+      "3459935/8388608",
+      "2112129/8388608",
+      "4053267/4194304"
+     ]
+    },
+    {
+     "cells": [
+      3,
+      5
+     ],
+     "wall": 1,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "-302085/1048576",
+      "-261807/1048576",
+      "552483/1048576"
+     ]
+    },
+    {
+     "cells": [
+      4,
+      6
+     ],
+     "wall": 1,
+     "same_piece": true,
+     "piece": 0,
+     "term": [
+      "0",
+      "0",
+      "33751/65536"
+     ]
+    }
+   ],
+   "wall_kinds": {
+    "0": "form",
+    "1": "form",
+    "2": "l1",
+    "3": "l1"
+   },
+   "n_walls": 4,
+   "map_anatomy": {
+    "dup_l1_units": [],
+    "n_states_with_dup_rows": 0,
+    "n_dup_form_pairs": 0,
+    "n_cross_state_form_coincidences": 0,
+    "cross_state_examples": [],
+    "n_l1_l2_map_coincidences": 0,
+    "l1_l2_examples": []
+   },
+   "attribution": {
+    "pairs": [
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       1
+      ],
+      "parent_B": [
+       1,
+       1
+      ],
+      "maps_switch": {},
+      "cells": [
+       2,
+       7
+      ],
+      "wall": 0,
+      "wall_kind": "form",
+      "piece": 4,
+      "term": [
+       "3459935/8388608",
+       "2112129/8388608",
+       "4053267/4194304"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       0,
+       1
+      ],
+      "parent_B": [
+       0,
+       1
+      ],
+      "maps_switch": {},
+      "cells": [
+       3,
+       5
+      ],
+      "wall": 1,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "-302085/1048576",
+       "-261807/1048576",
+       "552483/1048576"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       0,
+       0
+      ],
+      "parent_B": [
+       0,
+       0
+      ],
+      "maps_switch": {},
+      "cells": [
+       4,
+       6
+      ],
+      "wall": 1,
+      "wall_kind": "form",
+      "piece": 0,
+      "term": [
+       "0",
+       "0",
+       "33751/65536"
+      ]
+     }
+    ],
+    "n_dup": 0,
+    "n_combo": 0,
+    "n_residual": 3,
+    "n_exceptions": 0,
+    "n_dual": 0,
+    "n_dmap_only": 0
+   },
+   "times": {
+    "train_drift": 0.1279,
+    "convert": 0.1834,
+    "dead_units": 0.181,
+    "pieces": 0.0141,
+    "derive_fit_glue": 0.0135,
+    "f1_pairs": 0.0027,
+    "attribution": 0.0028,
+    "total": 0.5255
+   },
+   "status": "OK"
+  },
+  "bump-a1-s2": {
+   "tag": "bump-a1-s2",
+   "sizes": [
+    2,
+    3,
+    2,
+    1
+   ],
+   "seed": 1312,
+   "drift_f": 0.0019444647652804292,
+   "drift_frozen": 0.0019444647652804292,
+   "b3": "83/256",
+   "f1_control": {
+    "W": 5,
+    "n_cells": 10,
+    "ops_net": 33,
+    "dead_units": [
+     [
+      "l1",
+      0
+     ],
+     [
+      "l1",
+      1
+     ],
+     [
+      "l1",
+      2
+     ],
+     [
+      "l2",
+      0
+     ],
+     [
+      "l2",
+      1
+     ]
+    ],
+    "P": 4,
+    "M_box": "17673561203067324548/59610616370645717",
+    "clean": true
+   },
+   "n_pieces": 4,
+   "walk_meta": {
+    "created": 38,
+    "killed": 11,
+    "clip_tests": 94,
+    "crossings": 22
+   },
+   "n_derived_cells": 14,
+   "census": {
+    "n_adj_pairs": 19,
+    "n_equalterm_pairs": 14,
+    "n_merge_attempts": 21,
+    "n_merges_done": 8,
+    "n_merges_blocked_nonconvex": 11,
+    "n_glued_cells": 6
+   },
+   "equalterm_pairs": [
+    {
+     "cells": [
+      0,
+      1
+     ],
+     "wall": 4,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      0,
+      3
+     ],
+     "wall": 1,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      0,
+      9
+     ],
+     "wall": 0,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      1,
+      2
+     ],
+     "wall": 2,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      1,
+      4
+     ],
+     "wall": 1,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      2,
+      7
+     ],
+     "wall": 1,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      3,
+      4
+     ],
+     "wall": 4,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      3,
+      5
+     ],
+     "wall": 3,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      4,
+      6
+     ],
+     "wall": 3,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      4,
+      7
+     ],
+     "wall": 2,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      5,
+      6
+     ],
+     "wall": 4,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      6,
+      8
+     ],
+     "wall": 2,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      7,
+      8
+     ],
+     "wall": 3,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    },
+    {
+     "cells": [
+      8,
+      13
+     ],
+     "wall": 0,
+     "same_piece": true,
+     "piece": 1,
+     "term": [
+      "0",
+      "0",
+      "83/256"
+     ]
+    }
+   ],
+   "wall_kinds": {
+    "0": "form",
+    "1": "form",
+    "2": "form",
+    "3": "l1",
+    "4": "l1"
+   },
+   "n_walls": 5,
+   "map_anatomy": {
+    "dup_l1_units": [],
+    "n_states_with_dup_rows": 0,
+    "n_dup_form_pairs": 0,
+    "n_cross_state_form_coincidences": 0,
+    "cross_state_examples": [],
+    "n_l1_l2_map_coincidences": 0,
+    "l1_l2_examples": []
+   },
+   "attribution": {
+    "pairs": [
+     {
+      "class": "combo",
+      "dual": false,
+      "n_switch": 1,
+      "switchers": [
+       [
+        "l1:2",
+        0,
+        1
+       ]
+      ],
+      "dmap_units": [
+       "l2:0",
+       "l2:1"
+      ],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       1,
+       0
+      ],
+      "parent_B": [
+       1,
+       1,
+       1
+      ],
+      "maps_switch": {
+       "l1:2": {
+        "A": [
+         "251/256",
+         "11/32",
+         "77/128"
+        ],
+        "B": [
+         "251/256",
+         "11/32",
+         "77/128"
+        ]
+       },
+       "l2:0": {
+        "A": [
+         "-224133/65536",
+         "-168081/32768",
+         "1670271/65536"
+        ],
+        "B": [
+         "-328047/65536",
+         "-186297/32768",
+         "1606515/65536"
+        ]
+       },
+       "l2:1": {
+        "A": [
+         "24057/65536",
+         "10875/65536",
+         "-18353/16384"
+        ],
+        "B": [
+         "5483/65536",
+         "4363/65536",
+         "-10601/8192"
+        ]
+       }
+      },
+      "cells": [
+       0,
+       1
+      ],
+      "wall": 4,
+      "wall_kind": "l1",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       0,
+       0
+      ],
+      "parent_B": [
+       1,
+       0,
+       0
+      ],
+      "maps_switch": {},
+      "cells": [
+       0,
+       3
+      ],
+      "wall": 1,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       1,
+       0
+      ],
+      "parent_B": [
+       1,
+       1,
+       0
+      ],
+      "maps_switch": {},
+      "cells": [
+       0,
+       9
+      ],
+      "wall": 0,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       1,
+       1
+      ],
+      "parent_B": [
+       1,
+       1,
+       1
+      ],
+      "maps_switch": {},
+      "cells": [
+       1,
+       2
+      ],
+      "wall": 2,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       1,
+       1
+      ],
+      "parent_B": [
+       1,
+       1,
+       1
+      ],
+      "maps_switch": {},
+      "cells": [
+       1,
+       4
+      ],
+      "wall": 1,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       1,
+       1
+      ],
+      "parent_B": [
+       1,
+       1,
+       1
+      ],
+      "maps_switch": {},
+      "cells": [
+       2,
+       7
+      ],
+      "wall": 1,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "combo",
+      "dual": false,
+      "n_switch": 1,
+      "switchers": [
+       [
+        "l1:2",
+        0,
+        1
+       ]
+      ],
+      "dmap_units": [
+       "l2:0",
+       "l2:1"
+      ],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       0,
+       0
+      ],
+      "parent_B": [
+       1,
+       0,
+       1
+      ],
+      "maps_switch": {
+       "l1:2": {
+        "A": [
+         "251/256",
+         "11/32",
+         "77/128"
+        ],
+        "B": [
+         "251/256",
+         "11/32",
+         "77/128"
+        ]
+       },
+       "l2:0": {
+        "A": [
+         "24347/32768",
+         "-3263/65536",
+         "-136895/65536"
+        ],
+        "B": [
+         "-13805/16384",
+         "-39695/65536",
+         "-200651/65536"
+        ]
+       },
+       "l2:1": {
+        "A": [
+         "3589/16384",
+         "-481/32768",
+         "-4577/32768"
+        ],
+        "B": [
+         "-2109/32768",
+         "-3737/32768",
+         "-10275/32768"
+        ]
+       }
+      },
+      "cells": [
+       3,
+       4
+      ],
+      "wall": 4,
+      "wall_kind": "l1",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "combo",
+      "dual": false,
+      "n_switch": 1,
+      "switchers": [
+       [
+        "l1:0",
+        1,
+        0
+       ]
+      ],
+      "dmap_units": [
+       "l2:0",
+       "l2:1"
+      ],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       0,
+       0
+      ],
+      "parent_B": [
+       0,
+       0,
+       0
+      ],
+      "maps_switch": {
+       "l1:0": {
+        "A": [
+         "-97/128",
+         "13/256",
+         "13/256"
+        ],
+        "B": [
+         "-97/128",
+         "13/256",
+         "13/256"
+        ]
+       },
+       "l2:0": {
+        "A": [
+         "24347/32768",
+         "-3263/65536",
+         "-136895/65536"
+        ],
+        "B": [
+         "0",
+         "0",
+         "-261/128"
+        ]
+       },
+       "l2:1": {
+        "A": [
+         "3589/16384",
+         "-481/32768",
+         "-4577/32768"
+        ],
+        "B": [
+         "0",
+         "0",
+         "-1/8"
+        ]
+       }
+      },
+      "cells": [
+       3,
+       5
+      ],
+      "wall": 3,
+      "wall_kind": "l1",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "combo",
+      "dual": false,
+      "n_switch": 1,
+      "switchers": [
+       [
+        "l1:0",
+        1,
+        0
+       ]
+      ],
+      "dmap_units": [
+       "l2:0",
+       "l2:1"
+      ],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       0,
+       1
+      ],
+      "parent_B": [
+       0,
+       0,
+       1
+      ],
+      "maps_switch": {
+       "l1:0": {
+        "A": [
+         "-97/128",
+         "13/256",
+         "13/256"
+        ],
+        "B": [
+         "-97/128",
+         "13/256",
+         "13/256"
+        ]
+       },
+       "l2:0": {
+        "A": [
+         "-13805/16384",
+         "-39695/65536",
+         "-200651/65536"
+        ],
+        "B": [
+         "-51957/32768",
+         "-2277/4096",
+         "-49347/16384"
+        ]
+       },
+       "l2:1": {
+        "A": [
+         "-2109/32768",
+         "-3737/32768",
+         "-10275/32768"
+        ],
+        "B": [
+         "-9287/32768",
+         "-407/4096",
+         "-4897/16384"
+        ]
+       }
+      },
+      "cells": [
+       4,
+       6
+      ],
+      "wall": 3,
+      "wall_kind": "l1",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       1,
+       1
+      ],
+      "parent_B": [
+       1,
+       1,
+       1
+      ],
+      "maps_switch": {},
+      "cells": [
+       4,
+       7
+      ],
+      "wall": 2,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "combo",
+      "dual": false,
+      "n_switch": 1,
+      "switchers": [
+       [
+        "l1:2",
+        0,
+        1
+       ]
+      ],
+      "dmap_units": [
+       "l2:0",
+       "l2:1"
+      ],
+      "dup_witness": null,
+      "parent_A": [
+       0,
+       0,
+       0
+      ],
+      "parent_B": [
+       0,
+       0,
+       1
+      ],
+      "maps_switch": {
+       "l1:2": {
+        "A": [
+         "251/256",
+         "11/32",
+         "77/128"
+        ],
+        "B": [
+         "251/256",
+         "11/32",
+         "77/128"
+        ]
+       },
+       "l2:0": {
+        "A": [
+         "0",
+         "0",
+         "-261/128"
+        ],
+        "B": [
+         "-51957/32768",
+         "-2277/4096",
+         "-49347/16384"
+        ]
+       },
+       "l2:1": {
+        "A": [
+         "0",
+         "0",
+         "-1/8"
+        ],
+        "B": [
+         "-9287/32768",
+         "-407/4096",
+         "-4897/16384"
+        ]
+       }
+      },
+      "cells": [
+       5,
+       6
+      ],
+      "wall": 4,
+      "wall_kind": "l1",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       0,
+       0,
+       1
+      ],
+      "parent_B": [
+       0,
+       0,
+       1
+      ],
+      "maps_switch": {},
+      "cells": [
+       6,
+       8
+      ],
+      "wall": 2,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "combo",
+      "dual": false,
+      "n_switch": 1,
+      "switchers": [
+       [
+        "l1:0",
+        1,
+        0
+       ]
+      ],
+      "dmap_units": [
+       "l2:0",
+       "l2:1"
+      ],
+      "dup_witness": null,
+      "parent_A": [
+       1,
+       1,
+       1
+      ],
+      "parent_B": [
+       0,
+       1,
+       1
+      ],
+      "maps_switch": {
+       "l1:0": {
+        "A": [
+         "-97/128",
+         "13/256",
+         "13/256"
+        ],
+        "B": [
+         "-97/128",
+         "13/256",
+         "13/256"
+        ]
+       },
+       "l2:0": {
+        "A": [
+         "-328047/65536",
+         "-186297/32768",
+         "1606515/65536"
+        ],
+        "B": [
+         "-376741/65536",
+         "-369331/65536",
+         "804889/32768"
+        ]
+       },
+       "l2:1": {
+        "A": [
+         "5483/65536",
+         "4363/65536",
+         "-10601/8192"
+        ],
+        "B": [
+         "-8873/65536",
+         "5325/65536",
+         "-41923/32768"
+        ]
+       }
+      },
+      "cells": [
+       7,
+       8
+      ],
+      "wall": 3,
+      "wall_kind": "l1",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     },
+     {
+      "class": "residual",
+      "dual": false,
+      "n_switch": 0,
+      "switchers": [],
+      "dmap_units": [],
+      "dup_witness": null,
+      "parent_A": [
+       0,
+       0,
+       1
+      ],
+      "parent_B": [
+       0,
+       0,
+       1
+      ],
+      "maps_switch": {},
+      "cells": [
+       8,
+       13
+      ],
+      "wall": 0,
+      "wall_kind": "form",
+      "piece": 1,
+      "term": [
+       "0",
+       "0",
+       "83/256"
+      ]
+     }
+    ],
+    "n_dup": 0,
+    "n_combo": 6,
+    "n_residual": 8,
+    "n_exceptions": 0,
+    "n_dual": 0,
+    "n_dmap_only": 0
+   },
+   "times": {
+    "train_drift": 0.1103,
+    "convert": 0.6955,
+    "dead_units": 0.5432,
+    "pieces": 0.0654,
+    "derive_fit_glue": 0.0346,
+    "f1_pairs": 0.0068,
+    "attribution": 0.0182,
+    "total": 1.4741
+   },
+   "status": "OK"
+  }
+ },
+ "kill": null,
+ "aggregates": {
+  "cohort": "a0a1",
+  "n_processed": 2,
+  "n_ok": 2,
+  "n_exceptions_nets": 0,
+  "exception_nets": [],
+  "n_pairs_measured": 17,
+  "n_dup": 0,
+  "n_combo": 6,
+  "n_residual": 11,
+  "n_witness_ambiguous": 0,
+  "n_dual": 0,
+  "n_dmap_only_residual": 0,
+  "bars": {
+   "BAR-DUPLICATE-UNIT": {
+    "fires": false,
+    "n_dup": 0,
+    "denominator": 370,
+    "comparison": "3*0 >= 2*370 = 740",
+    "holds": false
+   },
+   "BAR-COMBO-REDUNDANCY": {
+    "fires": false,
+    "n_dup": 0,
+    "n_combo": 6,
+    "denominator": 370,
+    "comparison": "3*0 < 370 AND 3*6 >= 740",
+    "holds_dup_lt_third": true,
+    "holds_combo_ge_two_thirds": false
+   },
+   "graded_middle": true
+  },
+  "cross_tabs": {
+   "class_by_wallkind": {
+    "residual": {
+     "form": 11
+    },
+    "combo": {
+     "l1": 6
+    }
+   },
+   "class_by_task": {
+    "residual": {
+     "pwl3": 3,
+     "bump": 8
+    },
+    "combo": {
+     "bump": 6
+    }
+   },
+   "class_by_arch": {
+    "residual": {
+     "a0": 3,
+     "a1": 8
+    },
+    "combo": {
+     "a1": 6
+    }
+   },
+   "switch_count_hist": {
+    "residual:0": 11,
+    "combo:1": 6
+   }
+  }
+ },
+ "enum_guard_total": 0,
+ "det_byte_match": {
+  "tags": [
+   "pwl3-a0-s1",
+   "bump-a1-s2"
+  ],
+  "mismatch": [],
+  "clean": true
+ }
+}

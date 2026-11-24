@@ -1,0 +1,179 @@
+{
+ "audit10": [
+  85,
+  1618,
+  2821,
+  3656,
+  4342,
+  6238,
+  7792,
+  8547,
+  9114,
+  9895
+ ],
+ "byte_identity_gate": {
+  "box4_conc_not_cc4_zero": true,
+  "c4_abs": [
+   3902,
+   3838
+  ],
+  "c4_fraction": "1919/1951",
+  "l3v_targets_equal": true,
+  "n_exceptions": 64,
+  "pairwise_i_not_ii": {
+   "count": 64,
+   "fraction": {
+    "d": 8821,
+    "n": 64,
+    "str": "64/8821"
+   }
+  },
+  "targets_sorted": true
+ },
+ "control10": [
+  2,
+  3,
+  4,
+  6,
+  9,
+  11,
+  16,
+  18,
+  24,
+  26
+ ],
+ "gate_membership": {
+  "all_flags_exception_class": true,
+  "all_flat_rich_true": true,
+  "all_in_l1_join": true,
+  "all_in_l2_cells": true
+ },
+ "lane": "lambda156-c4-residue",
+ "mode": "l0",
+ "seconds": 0.5,
+ "substrate_facts": {
+  "denominator": 8821,
+  "marginals": {
+   "concurrence": {
+    "count": 3902,
+    "fraction": {
+     "d": 8821,
+     "n": 3902,
+     "str": "3902/8821"
+    }
+   },
+   "constant_cell": {
+    "count": 8579,
+    "fraction": {
+     "d": 8821,
+     "n": 8579,
+     "str": "8579/8821"
+    }
+   },
+   "pocket": {
+    "count": 784,
+    "fraction": {
+     "d": 8821,
+     "n": 784,
+     "str": "784/8821"
+    }
+   }
+  },
+  "n_functional_bands": {
+   "0": {
+    "marginals": {
+     "concurrence": 0,
+     "constant_cell": 1572,
+     "pocket": 0
+    },
+    "n": 1572,
+    "table": {
+     "000": 0,
+     "001": 0,
+     "010": 1572,
+     "011": 0,
+     "100": 0,
+     "101": 0,
+     "110": 0,
+     "111": 0
+    }
+   },
+   "1-2": {
+    "marginals": {
+     "concurrence": 0,
+     "constant_cell": 2704,
+     "pocket": 48
+    },
+    "n": 2846,
+    "table": {
+     "000": 142,
+     "001": 0,
+     "010": 2656,
+     "011": 48,
+     "100": 0,
+     "101": 0,
+     "110": 0,
+     "111": 0
+    }
+   },
+   "3-4": {
+    "marginals": {
+     "concurrence": 2112,
+     "constant_cell": 2529,
+     "pocket": 277
+    },
+    "n": 2601,
+    "table": {
+     "000": 36,
+     "001": 0,
+     "010": 402,
+     "011": 51,
+     "100": 36,
+     "101": 0,
+     "110": 1850,
+     "111": 226
+    }
+   },
+   "5+": {
+    "marginals": {
+     "concurrence": 1790,
+     "constant_cell": 1774,
+     "pocket": 459
+    },
+    "n": 1802,
+    "table": {
+     "000": 0,
+     "001": 0,
+     "010": 9,
+     "011": 3,
+     "100": 28,
+     "101": 0,
+     "110": 1306,
+     "111": 456
+    }
+   }
+  }
+ },
+ "verbatim_battery": {
+  "chain_closure": "l149 copies == sources",
+  "functions": [
+   "_gcd3",
+   "boundary_xs",
+   "canonical_line",
+   "clip_interval",
+   "f2s",
+   "flat_cells",
+   "flats_of",
+   "grad_exact",
+   "norm_line",
+   "origin_lines",
+   "origin_lines_gen",
+   "parse_params",
+   "seg_of_line",
+   "state_masked_forms",
+   "state_masked_forms_gen",
+   "universe_net"
+  ],
+  "n_copies": 16
+ }
+}

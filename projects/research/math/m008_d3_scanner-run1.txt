@@ -1,0 +1,115 @@
+M008 d=3 wall-law scanner, run 1 (registered; predictions in M008 §7, 2026-11-18)
+PHASE 0: probe
+   P-A {e1,e2}: PASS (got False, want False)
+   P-A {e1,e2,-e1-e2}: PASS (got True, want True)
+   P-A {e1,e2,-e1}: PASS (got False, want False)
+   P-A {+-e1,+-e2} cross4: PASS (got True, want True)
+   P-A simplex4: PASS (got True, want True)
+   P-A 5-set w/ pair (FM): PASS (got True, want True)
+   P-A {e1,e2,-e1,e3}: PASS (got False, want False)
+   P-A {e1,-e1} pair: PASS (got True, want True)
+   P-A {e1,2e1}: PASS (got False, want False)
+   P-A 6th: {e1,e2,e3,-e1,-e2} (FM): PASS (got False, want False)
+   P-B d2 box: PASS (got 2, want 2, 4 pts)
+   P-B d2 slit x1<=0: PASS (got 2, want 2, 4 pts)
+   P-B d2 x1=0: PASS (got 1, want 1, 2 pts)
+   P-B d2 point: PASS (got 0, want 0, 1 pts)
+   P-B d2 empty: PASS (got None, want None, 0 pts)
+   P-B d2 vacuous const: PASS (got 2, want 2, 4 pts)
+   P-B d2 infeasible const: PASS (got None, want None, 0 pts)
+   P-B d3 box: PASS (got 3, want 3, 8 pts)
+   P-B d3 x1=0: PASS (got 2, want 2, 4 pts)
+   P-B d3 x1=x2=0: PASS (got 1, want 1, 2 pts)
+   P-B d3 point: PASS (got 0, want 0, 1 pts)
+   P-B d3 empty: PASS (got None, want None, 0 pts)
+   [P-A+P-B done 0.0s]
+   P-C dim vs d3mach.dim3d over 4 lines x probe params: 500 masks, 0 mismatches -> PASS
+   [P-C done 1.8s]
+   P-D L-P: 49 nets, 0 mismatches
+   P-D L-B: 57 nets, 0 mismatches
+   P-D L-C: 33 nets, 0 mismatches
+   P-D L-D: 33 nets, 0 mismatches
+   P-D L-E: 41 nets, 0 mismatches
+   P-D L-F: 33 nets, 0 mismatches
+   P-D L-G: 41 nets, 0 mismatches
+   P-D L-I: 33 nets, 0 mismatches
+   P-D total: 320 nets, 0 mismatches -> PASS
+   [P-D done 8.0s]
+PHASE 0: ALL PASS
+
+PHASE 1: registered lines
+
+== D3-1 bloom/dupe [3,2,1,1]: brackets=2 (expected 2), unmatched=[], missing=[] -> PASS
+   wall 0: non-persisting 5, types=['pair', 'term', 'zero']; expected ['pair', 'term', 'zero'] -> PASS
+      e.g. ('pair', ('T', (1, 1), (0,)), 'u0', 'z0')
+      e.g. ('term', frozenset({((0, 0), (1,)), ((0, 1), (0,)), ((0, 0), (0,)), ((0, 1), (1,))}))
+      e.g. ('term', frozenset({((1, 1), (1,)), ((1, 0), (1,))}))
+   P2: 0 exception(s) (predicted 0): []
+   completeness: 0 degenerate mask(s) without certificate (predicted 0)
+
+== D3-2 extruded L-P [3,3,1,1]: brackets=10 (expected 10), unmatched=[], missing=[] -> PASS
+   wall -4: non-persisting 4, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=2,size=3,pairfree=True,nulldim=1); attr {'rank': 2, 'size': 3, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (0, 0, 0)), ('bx1p', 'bx2p', 'u2'))
+      e.g. ('conc', ('T', (0, 0, 0), (0,)), ('bx1p', 'bx2p', 'u2'))
+      e.g. ('conc', ('T', (0, 0, 0), (1,)), ('bx1p', 'bx2p', 'u2'))
+   wall -2: non-persisting 9, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=2,size=3,pairfree=True,nulldim=1); attr {'rank': 2, 'size': 3, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (0, 1, 0)), ('bx1p', 'u1', 'u2'))
+      e.g. ('conc', ('P', (1, 0, 0)), ('bx2p', 'u0', 'u2'))
+      e.g. ('conc', ('T', (0, 1, 0), (0,)), ('bx1p', 'u1', 'u2'))
+   wall 0: non-persisting 10, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=2,size=3,pairfree=True,nulldim=1); attr {'rank': 2, 'size': 3, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (0, 0, 1)), ('u0', 'u1', 'u2'))
+      e.g. ('conc', ('P', (1, 1, 0)), ('u0', 'u1', 'u2'))
+      e.g. ('conc', ('T', (0, 0, 1), (0,)), ('u0', 'u1', 'u2'))
+   wall 2: non-persisting 8, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=2,size=3,pairfree=True,nulldim=1); attr {'rank': 2, 'size': 3, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (0, 1, 1)), ('bx2n', 'u0', 'u2'))
+      e.g. ('conc', ('P', (1, 0, 1)), ('bx1n', 'u1', 'u2'))
+      e.g. ('conc', ('T', (0, 1, 1), (0,)), ('bx2n', 'u0', 'u2'))
+   wall 4: non-persisting 3, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=2,size=3,pairfree=True,nulldim=1); attr {'rank': 2, 'size': 3, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (1, 1, 1)), ('bx1n', 'bx2n', 'u2'))
+      e.g. ('conc', ('T', (1, 1, 1), (1,)), ('bx1n', 'bx2n', 'u2'))
+      e.g. ('term', frozenset({((1, 0, 0), (1,)), ((1, 1, 0), (1,))}))
+   P2: 0 exception(s) (predicted 0): []
+   completeness: 0 degenerate mask(s) without certificate (predicted 0)
+
+== D3-3 simplex-4 [3,3,1,1]: brackets=12 (expected 12), unmatched=[], missing=[] -> PASS
+   wall -6: non-persisting 4, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=3,size=4,pairfree=True,nulldim=1); attr {'rank': 3, 'size': 4, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (0, 0, 0)), ('bx1p', 'bx2p', 'bx3p', 'u2'))
+      e.g. ('conc', ('T', (0, 0, 0), (0,)), ('bx1p', 'bx2p', 'bx3p', 'u2'))
+      e.g. ('conc', ('T', (0, 0, 0), (1,)), ('bx1p', 'bx2p', 'bx3p', 'u2'))
+   wall -4: non-persisting 9, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=3,size=4,pairfree=True,nulldim=1); attr {'rank': 3, 'size': 4, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (0, 1, 0)), ('bx1p', 'bx3p', 'u1', 'u2'))
+      e.g. ('conc', ('P', (1, 0, 0)), ('bx2p', 'bx3p', 'u0', 'u2'))
+      e.g. ('conc', ('T', (0, 1, 0), (0,)), ('bx1p', 'bx3p', 'u1', 'u2'))
+   wall -2: non-persisting 5, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=3,size=4,pairfree=True,nulldim=1); attr {'rank': 3, 'size': 4, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (1, 1, 0)), ('bx3p', 'u0', 'u1', 'u2'))
+      e.g. ('conc', ('T', (1, 1, 0), (0,)), ('bx3p', 'u0', 'u1', 'u2'))
+      e.g. ('conc', ('T', (1, 1, 0), (1,)), ('bx3p', 'u0', 'u1', 'u2'))
+   wall 2: non-persisting 5, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=3,size=4,pairfree=True,nulldim=1); attr {'rank': 3, 'size': 4, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (0, 0, 1)), ('bx3n', 'u0', 'u1', 'u2'))
+      e.g. ('conc', ('T', (0, 0, 1), (0,)), ('bx3n', 'u0', 'u1', 'u2'))
+      e.g. ('conc', ('T', (0, 0, 1), (1,)), ('bx3n', 'u0', 'u1', 'u2'))
+   wall 4: non-persisting 8, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=3,size=4,pairfree=True,nulldim=1); attr {'rank': 3, 'size': 4, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (0, 1, 1)), ('bx2n', 'bx3n', 'u0', 'u2'))
+      e.g. ('conc', ('P', (1, 0, 1)), ('bx1n', 'bx3n', 'u1', 'u2'))
+      e.g. ('conc', ('T', (0, 1, 1), (0,)), ('bx2n', 'bx3n', 'u0', 'u2'))
+   wall 6: non-persisting 3, types=['conc', 'term']; expected ['conc', 'term']; conc attr hit (rank=3,size=4,pairfree=True,nulldim=1); attr {'rank': 3, 'size': 4, 'pairfree': True} HIT -> PASS
+      e.g. ('conc', ('P', (1, 1, 1)), ('bx1n', 'bx2n', 'bx3n', 'u2'))
+      e.g. ('conc', ('T', (1, 1, 1), (1,)), ('bx1n', 'bx2n', 'bx3n', 'u2'))
+      e.g. ('term', frozenset({((1, 0, 0), (1,)), ((1, 1, 0), (1,))}))
+   P2: 0 exception(s) (predicted 0): []
+   completeness: 0 degenerate mask(s) without certificate (predicted 0)
+
+== D3-4 cross bloom [3,3,2,1]: brackets=2 (expected 2), unmatched=[], missing=[] -> PASS
+   wall 0: non-persisting 29, types=['conc', 'pair', 'term', 'zero']; expected ['conc', 'pair', 'term', 'zero']; conc attr hit (rank=2,size=4,pairfree=False,nulldim=2); attr {'rank': 2, 'size': 4, 'pairfree': False} HIT -> PASS
+      e.g. ('conc', ('T', (1, 1, 1), (0, 0)), ('u0', 'u1', 'z0', 'z1'))
+      e.g. ('pair', ('T', (0, 1, 1), (0, 0)), 'u1', 'z1')
+      e.g. ('pair', ('T', (0, 1, 1), (1, 0)), 'u1', 'z1')
+   P2: 0 exception(s) (predicted 0): []
+   completeness: 0 degenerate mask(s) without certificate (predicted 0)
+
+   [PHASE 1 done 32.4s; total 42.2s; dim calls=28536, pos_span calls=2378]
+
+== CORRECTIONS to the M008 §7 hand registration (data, not failures):
+   (none)
+
+RESULT: ALL PASS

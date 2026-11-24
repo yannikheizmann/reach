@@ -1,0 +1,4200 @@
+{
+ "nets": {
+  "1": {
+   "meta": {
+    "b1": [
+     "11/6",
+     "-1/6"
+    ],
+    "W2": [
+     [
+      "2/3",
+      "2"
+     ],
+     [
+      "11/6",
+      "-1"
+     ]
+    ],
+    "b2": [
+     "1/3",
+     "1/6"
+    ],
+    "outw": [
+     "1",
+     "11/6"
+    ]
+   },
+   "events_in_range": [
+    "-8",
+    "-4",
+    "-36/11",
+    "-5/2",
+    "-28/13",
+    "-23/11",
+    "-2",
+    "-12/11",
+    "8/11",
+    "3/2",
+    "24/13",
+    "21/11",
+    "2",
+    "32/11",
+    "4",
+    "8"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "23/8",
+      "47/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "32/11"
+     ],
+     "walls": [
+      "32/11"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "2": {
+   "meta": {
+    "b1": [
+     "-5/3",
+     "-2"
+    ],
+    "W2": [
+     [
+      "-1",
+      "5/3"
+     ],
+     [
+      "11/6",
+      "1/6"
+     ]
+    ],
+    "b2": [
+     "-5/3",
+     "-4/3"
+    ],
+    "outw": [
+     "-11/6",
+     "-3/2"
+    ]
+   },
+   "events_in_range": [
+    "-31/3",
+    "-19/3",
+    "-11/3",
+    "-2",
+    "-81/58",
+    "-14/11",
+    "-10/11",
+    "1/3",
+    "2",
+    "151/58",
+    "30/11",
+    "34/11"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-21/16",
+      "-5/4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-14/11"
+     ],
+     "walls": [
+      "-14/11"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "43/16",
+      "11/4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "30/11"
+     ],
+     "walls": [
+      "30/11"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "3": {
+   "meta": {
+    "b1": [
+     "-5/3",
+     "1/3"
+    ],
+    "W2": [
+     [
+      "5/6",
+      "4/3"
+     ],
+     [
+      "-7/6",
+      "-1/6"
+     ]
+    ],
+    "b2": [
+     "0",
+     "2/3"
+    ],
+    "outw": [
+     "1/2",
+     "-2/3"
+    ]
+   },
+   "events_in_range": [
+    "-86/15",
+    "-2",
+    "-37/21",
+    "-26/15",
+    "-10/7",
+    "-70/51",
+    "-25/21",
+    "2/3",
+    "2",
+    "47/21",
+    "18/7",
+    "134/51",
+    "59/21",
+    "14/3"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-29/16",
+      "-7/4"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-37/21"
+     ],
+     "walls": [
+      "-37/21"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-23/16",
+      "-11/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-10/7"
+     ],
+     "walls": [
+      "-10/7"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "41/16",
+      "21/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "18/7"
+     ],
+     "walls": [
+      "18/7"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "4": {
+   "meta": {
+    "b1": [
+     "-5/3",
+     "2"
+    ],
+    "W2": [
+     [
+      "-5/6",
+      "1"
+     ],
+     [
+      "7/6",
+      "-3/2"
+     ]
+    ],
+    "b2": [
+     "-1/6",
+     "-7/6"
+    ],
+    "outw": [
+     "5/3",
+     "-1/6"
+    ]
+   },
+   "events_in_range": [
+    "-11/5",
+    "-2",
+    "-1",
+    "9/5",
+    "2",
+    "13/5",
+    "3",
+    "29/7",
+    "33/5",
+    "57/7"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-1",
+      "-15/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-1"
+     ],
+     "walls": [
+      "-1"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "105/16",
+      "53/8"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "33/5"
+     ],
+     "walls": [
+      "33/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "65/8",
+      "131/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "57/7"
+     ],
+     "walls": [
+      "57/7"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "5": {
+   "meta": {
+    "b1": [
+     "-1",
+     "1/6"
+    ],
+    "W2": [
+     [
+      "5/3",
+      "4/3"
+     ],
+     [
+      "4/3",
+      "-1/3"
+     ]
+    ],
+    "b2": [
+     "7/6",
+     "-2/3"
+    ],
+    "outw": [
+     "1",
+     "5/3"
+    ]
+   },
+   "events_in_range": [
+    "-133/30",
+    "-27/10",
+    "-2",
+    "-47/24",
+    "-25/14",
+    "-3/2",
+    "-37/30",
+    "-23/24",
+    "-13/30",
+    "13/10",
+    "2",
+    "49/24",
+    "31/14",
+    "5/2",
+    "83/30",
+    "73/24"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2",
+      "-47/24"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-3/2",
+      "-23/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-3/2"
+     ],
+     "walls": [
+      "-3/2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "39/16",
+      "5/2"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "5/2"
+     ],
+     "walls": [
+      "5/2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "3",
+      "49/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "73/24"
+     ],
+     "walls": [
+      "73/24"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "6": {
+   "meta": {
+    "b1": [
+     "-1",
+     "-5/3"
+    ],
+    "W2": [
+     [
+      "-2/3",
+      "1"
+     ],
+     [
+      "-11/6",
+      "-1/2"
+     ]
+    ],
+    "b2": [
+     "-2/3",
+     "7/6"
+    ],
+    "outw": [
+     "3/2",
+     "1/6"
+    ]
+   },
+   "events_in_range": [
+    "-17/2",
+    "-9/2",
+    "-3",
+    "-5/2",
+    "-2",
+    "-21/13",
+    "-16/11",
+    "-15/11",
+    "-4/11",
+    "1",
+    "3/2",
+    "2",
+    "31/13",
+    "28/11",
+    "29/11",
+    "40/11"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-3/2",
+      "-23/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-16/11"
+     ],
+     "walls": [
+      "-16/11"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-11/8",
+      "-21/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells"
+     ],
+     "cand_events": [
+      "-15/11"
+     ],
+     "walls": [
+      "-15/11"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "21/8",
+      "43/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "29/11"
+     ],
+     "walls": [
+      "29/11"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "7": {
+   "meta": {
+    "b1": [
+     "-1",
+     "0"
+    ],
+    "W2": [
+     [
+      "11/6",
+      "2/3"
+     ],
+     [
+      "7/6",
+      "-2"
+     ]
+    ],
+    "b2": [
+     "-2/3",
+     "-11/6"
+    ],
+    "outw": [
+     "-7/6",
+     "-3/2"
+    ]
+   },
+   "events_in_range": [
+    "-27/7",
+    "-26/11",
+    "-2",
+    "-18/11",
+    "-57/40",
+    "-10/11",
+    "-3/7",
+    "1/7",
+    "18/11",
+    "2",
+    "26/11",
+    "103/40",
+    "3",
+    "34/11",
+    "25/7",
+    "7"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-27/16",
+      "-13/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-18/11"
+     ],
+     "walls": [
+      "-18/11"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-7/16",
+      "-3/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-3/7"
+     ],
+     "walls": [
+      "-3/7"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "37/16",
+      "19/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "26/11"
+     ],
+     "walls": [
+      "26/11"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "57/16",
+      "29/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "25/7"
+     ],
+     "walls": [
+      "25/7"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "111/16",
+      "7"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "7"
+     ],
+     "walls": [
+      "7"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "8": {
+   "meta": {
+    "b1": [
+     "-1/3",
+     "-11/6"
+    ],
+    "W2": [
+     [
+      "1/6",
+      "1/3"
+     ],
+     [
+      "-2/3",
+      "5/6"
+     ]
+    ],
+    "b2": [
+     "-5/6",
+     "1/2"
+    ],
+    "outw": [
+     "-1",
+     "2/3"
+    ]
+   },
+   "events_in_range": [
+    "-145/24",
+    "-49/24",
+    "-2",
+    "-5/4",
+    "-25/24",
+    "5/13",
+    "2",
+    "8/3",
+    "11/4",
+    "71/24",
+    "3",
+    "57/13",
+    "20/3",
+    "7",
+    "32/3"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-5/4",
+      "-19/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-5/4"
+     ],
+     "walls": [
+      "-5/4"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "21/8",
+      "43/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "8/3"
+     ],
+     "walls": [
+      "8/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "43/16",
+      "11/4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "11/4"
+     ],
+     "walls": [
+      "11/4"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "47/16",
+      "3"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "71/24",
+      "3"
+     ],
+     "walls": [
+      "71/24",
+      "3"
+     ],
+     "resolved": false,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "3",
+      "49/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "3"
+     ],
+     "walls": [
+      "3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "111/16",
+      "7"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "7"
+     ],
+     "walls": [
+      "7"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "9": {
+   "meta": {
+    "b1": [
+     "-1/3",
+     "1/2"
+    ],
+    "W2": [
+     [
+      "2",
+      "-11/6"
+     ],
+     [
+      "-1/2",
+      "-1"
+     ]
+    ],
+    "b2": [
+     "-4/3",
+     "11/6"
+    ],
+    "outw": [
+     "1/6",
+     "-5/6"
+    ]
+   },
+   "events_in_range": [
+    "-10/3",
+    "-65/24",
+    "-2",
+    "-4/3",
+    "-41/105",
+    "2/3",
+    "23/24",
+    "31/24",
+    "5/3",
+    "2",
+    "8/3",
+    "379/105",
+    "14/3",
+    "119/24",
+    "17/3",
+    "26/3"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-11/8",
+      "-21/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-4/3"
+     ],
+     "walls": [
+      "-4/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-7/16",
+      "-3/8"
+     ],
+     "mech": [
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-41/105"
+     ],
+     "walls": [
+      "-41/105"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "13/8",
+      "27/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "5/3"
+     ],
+     "walls": [
+      "5/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "21/8",
+      "43/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "8/3"
+     ],
+     "walls": [
+      "8/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "57/16",
+      "29/8"
+     ],
+     "mech": [
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "379/105"
+     ],
+     "walls": [
+      "379/105"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "79/16",
+      "5"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "119/24"
+     ],
+     "walls": [
+      "119/24"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "45/8",
+      "91/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "17/3"
+     ],
+     "walls": [
+      "17/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "10": {
+   "meta": {
+    "b1": [
+     "1/3",
+     "-2"
+    ],
+    "W2": [
+     [
+      "1/3",
+      "-1/3"
+     ],
+     [
+      "1/2",
+      "5/3"
+     ]
+    ],
+    "b2": [
+     "-7/6",
+     "1"
+    ],
+    "outw": [
+     "-1/2",
+     "2/3"
+    ]
+   },
+   "events_in_range": [
+    "-4",
+    "-5/2",
+    "-2",
+    "0",
+    "3/13",
+    "3/2",
+    "2",
+    "55/13",
+    "11/2",
+    "28/3"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "3/2",
+      "25/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "3/2"
+     ],
+     "walls": [
+      "3/2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "87/16",
+      "11/2"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "11/2"
+     ],
+     "walls": [
+      "11/2"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "11": {
+   "meta": {
+    "b1": [
+     "1/3",
+     "1/3"
+    ],
+    "W2": [
+     [
+      "-4/3",
+      "-2/3"
+     ],
+     [
+      "-2/3",
+      "1/3"
+     ]
+    ],
+    "b2": [
+     "-4/3",
+     "-5/6"
+    ],
+    "outw": [
+     "2/3",
+     "7/6"
+    ]
+   },
+   "events_in_range": [
+    "-25/6",
+    "-49/12",
+    "-13/4",
+    "-25/8",
+    "-3",
+    "-13/6",
+    "-25/12",
+    "-2",
+    "-1/6",
+    "-1/12",
+    "3/4",
+    "7/8",
+    "1",
+    "11/6",
+    "23/12",
+    "2"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "12": {
+   "meta": {
+    "b1": [
+     "1/3",
+     "-3/2"
+    ],
+    "W2": [
+     [
+      "7/6",
+      "-1"
+     ],
+     [
+      "5/3",
+      "-1"
+     ]
+    ],
+    "b2": [
+     "-3/2",
+     "3/2"
+    ],
+    "outw": [
+     "-5/3",
+     "-11/6"
+    ]
+   },
+   "events_in_range": [
+    "-8",
+    "-5",
+    "-4",
+    "-26/7",
+    "-29/10",
+    "-13/5",
+    "-2",
+    "-1",
+    "-5/7",
+    "-2/7",
+    "2/7",
+    "11/10",
+    "7/5",
+    "2",
+    "23/7",
+    "26/7"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-3/4",
+      "-11/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-5/7"
+     ],
+     "walls": [
+      "-5/7"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "13/4",
+      "53/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "23/7"
+     ],
+     "walls": [
+      "23/7"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "59/16",
+      "15/4"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "26/7"
+     ],
+     "walls": [
+      "26/7"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "13": {
+   "meta": {
+    "b1": [
+     "1",
+     "5/6"
+    ],
+    "W2": [
+     [
+      "-7/6",
+      "-4/3"
+     ],
+     [
+      "1/2",
+      "11/6"
+     ]
+    ],
+    "b2": [
+     "-5/3",
+     "1/3"
+    ],
+    "outw": [
+     "1/6",
+     "-4/3"
+    ]
+   },
+   "events_in_range": [
+    "-163/18",
+    "-20/3",
+    "-200/53",
+    "-24/7",
+    "-8/3",
+    "-44/21",
+    "-2",
+    "12/53",
+    "4/7",
+    "4/3",
+    "29/18",
+    "40/21",
+    "2",
+    "101/18"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "14": {
+   "meta": {
+    "b1": [
+     "1",
+     "-5/3"
+    ],
+    "W2": [
+     [
+      "4/3",
+      "-5/3"
+     ],
+     [
+      "-4/3",
+      "-1/6"
+     ]
+    ],
+    "b2": [
+     "-11/6",
+     "-3/2"
+    ],
+    "outw": [
+     "2",
+     "-1/6"
+    ]
+   },
+   "events_in_range": [
+    "-125/24",
+    "-19/6",
+    "-25/8",
+    "-255/88",
+    "-8/3",
+    "-2",
+    "-29/24",
+    "-5/8",
+    "-5/24",
+    "5/6",
+    "7/8",
+    "97/88",
+    "4/3",
+    "2",
+    "27/8",
+    "91/24"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-5/8",
+      "-9/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-5/8"
+     ],
+     "walls": [
+      "-5/8"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "53/16",
+      "27/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells"
+     ],
+     "cand_events": [
+      "27/8"
+     ],
+     "walls": [
+      "27/8"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "15/4",
+      "61/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "91/24"
+     ],
+     "walls": [
+      "91/24"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "15": {
+   "meta": {
+    "b1": [
+     "5/3",
+     "2/3"
+    ],
+    "W2": [
+     [
+      "-1/3",
+      "-2"
+     ],
+     [
+      "5/3",
+      "-3/2"
+     ]
+    ],
+    "b2": [
+     "-2",
+     "5/6"
+    ],
+    "outw": [
+     "-1",
+     "1/3"
+    ]
+   },
+   "events_in_range": [
+    "-8",
+    "-4",
+    "-37/10",
+    "-74/23",
+    "-5/2",
+    "-2",
+    "-1/10",
+    "0",
+    "3/10",
+    "18/23",
+    "3/2",
+    "2",
+    "39/10",
+    "4"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/8",
+      "63/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "39/10"
+     ],
+     "walls": [
+      "39/10"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "16": {
+   "meta": {
+    "b1": [
+     "5/3",
+     "-7/6"
+    ],
+    "W2": [
+     [
+      "3/2",
+      "11/6"
+     ],
+     [
+      "-1/6",
+      "4/3"
+     ]
+    ],
+    "b2": [
+     "2",
+     "-1"
+    ],
+    "outw": [
+     "5/6",
+     "3/2"
+    ]
+   },
+   "events_in_range": [
+    "-8",
+    "-235/54",
+    "-4",
+    "-328/83",
+    "-10/3",
+    "-2",
+    "-4/3",
+    "-19/54",
+    "4/83",
+    "29/54",
+    "2/3",
+    "2",
+    "8/3",
+    "245/54"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "21/8",
+      "43/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "8/3"
+     ],
+     "walls": [
+      "8/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "17": {
+   "meta": {
+    "b1": [
+     "5/3",
+     "1/2"
+    ],
+    "W2": [
+     [
+      "-1/6",
+      "3/2"
+     ],
+     [
+      "-2",
+      "-2/3"
+     ]
+    ],
+    "b2": [
+     "11/6",
+     "4/3"
+    ],
+    "outw": [
+     "-3/2",
+     "2"
+    ]
+   },
+   "events_in_range": [
+    "-9/2",
+    "-13/6",
+    "-2",
+    "-4/3",
+    "-27/28",
+    "-5/6",
+    "-1/2",
+    "11/6",
+    "2",
+    "8/3",
+    "85/28",
+    "19/6",
+    "9"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-11/8",
+      "-21/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-4/3"
+     ],
+     "walls": [
+      "-4/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "21/8",
+      "43/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "8/3"
+     ],
+     "walls": [
+      "8/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "9",
+      "145/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "9"
+     ],
+     "walls": [
+      "9"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "18": {
+   "meta": {
+    "b1": [
+     "-11/6",
+     "-4/3"
+    ],
+    "W2": [
+     [
+      "-11/6",
+      "7/6"
+     ],
+     [
+      "1",
+      "-2"
+     ]
+    ],
+    "b2": [
+     "-11/6",
+     "-1/2"
+    ],
+    "outw": [
+     "-1/3",
+     "-1"
+    ]
+   },
+   "events_in_range": [
+    "-49/6",
+    "-169/33",
+    "-25/6",
+    "-37/10",
+    "-3",
+    "-85/33",
+    "-2",
+    "-3/2",
+    "-37/33",
+    "-1/6",
+    "3/10",
+    "1",
+    "47/33",
+    "2",
+    "5/2",
+    "23/6"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-3/2",
+      "-23/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-3/2"
+     ],
+     "walls": [
+      "-3/2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "39/16",
+      "5/2"
+     ],
+     "mech": [
+      "parent(1, 0).cells"
+     ],
+     "cand_events": [
+      "5/2"
+     ],
+     "walls": [
+      "5/2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "61/16",
+      "31/8"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "23/6"
+     ],
+     "walls": [
+      "23/6"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "19": {
+   "meta": {
+    "b1": [
+     "-11/6",
+     "1"
+    ],
+    "W2": [
+     [
+      "2/3",
+      "5/6"
+     ],
+     [
+      "-5/6",
+      "5/6"
+     ]
+    ],
+    "b2": [
+     "-2",
+     "11/6"
+    ],
+    "outw": [
+     "3/2",
+     "-1/2"
+    ]
+   },
+   "events_in_range": [
+    "-11/4",
+    "-2",
+    "-4/5",
+    "1/5",
+    "5/9",
+    "1",
+    "5/4",
+    "2",
+    "9/4",
+    "16/5",
+    "21/5",
+    "41/9",
+    "5",
+    "25/4",
+    "36/5"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "3/16",
+      "1/4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "1/5"
+     ],
+     "walls": [
+      "1/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "1/2",
+      "9/16"
+     ],
+     "mech": [
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "5/9"
+     ],
+     "walls": [
+      "5/9"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "1",
+      "17/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "1"
+     ],
+     "walls": [
+      "1"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "67/16",
+      "17/4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "21/5"
+     ],
+     "walls": [
+      "21/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "9/2",
+      "73/16"
+     ],
+     "mech": [
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "41/9"
+     ],
+     "walls": [
+      "41/9"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "79/16",
+      "5"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "5"
+     ],
+     "walls": [
+      "5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "115/16",
+      "29/4"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "36/5"
+     ],
+     "walls": [
+      "36/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "20": {
+   "meta": {
+    "b1": [
+     "-11/6",
+     "-3/2"
+    ],
+    "W2": [
+     [
+      "-5/3",
+      "1/2"
+     ],
+     [
+      "-2",
+      "-1/2"
+     ]
+    ],
+    "b2": [
+     "2",
+     "2/3"
+    ],
+    "outw": [
+     "-5/6",
+     "3/2"
+    ]
+   },
+   "events_in_range": [
+    "-2",
+    "-37/20",
+    "-43/24",
+    "-5/3",
+    "-14/11",
+    "-4/5",
+    "-19/24",
+    "-13/20",
+    "2",
+    "43/20",
+    "53/24",
+    "7/3",
+    "30/11",
+    "16/5",
+    "77/24",
+    "67/20"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-29/16",
+      "-7/4"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-43/24"
+     ],
+     "walls": [
+      "-43/24"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-27/16",
+      "-13/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-5/3"
+     ],
+     "walls": [
+      "-5/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-13/16",
+      "-3/4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-4/5",
+      "-19/24"
+     ],
+     "walls": [
+      "-4/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "37/16",
+      "19/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "7/3"
+     ],
+     "walls": [
+      "7/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "51/16",
+      "13/4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "16/5",
+      "77/24"
+     ],
+     "walls": [
+      "16/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "53/16",
+      "27/8"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "67/20"
+     ],
+     "walls": [
+      "67/20"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "21": {
+   "meta": {
+    "b1": [
+     "-7/6",
+     "5/6"
+    ],
+    "W2": [
+     [
+      "5/6",
+      "1/6"
+     ],
+     [
+      "1/3",
+      "5/3"
+     ]
+    ],
+    "b2": [
+     "11/6",
+     "-7/6"
+    ],
+    "outw": [
+     "1",
+     "7/6"
+    ]
+   },
+   "events_in_range": [
+    "-26/3",
+    "-143/30",
+    "-71/16",
+    "-21/5",
+    "-119/30",
+    "-2",
+    "-23/30",
+    "-7/16",
+    "-1/5",
+    "1/30",
+    "3/2",
+    "2",
+    "11/2",
+    "22/3",
+    "34/3"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "3/2",
+      "25/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "3/2"
+     ],
+     "walls": [
+      "3/2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "87/16",
+      "11/2"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "11/2"
+     ],
+     "walls": [
+      "11/2"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "22": {
+   "meta": {
+    "b1": [
+     "-7/6",
+     "-1"
+    ],
+    "W2": [
+     [
+      "-5/6",
+      "-1/6"
+     ],
+     [
+      "-5/6",
+      "1/3"
+     ]
+    ],
+    "b2": [
+     "5/3",
+     "7/6"
+    ],
+    "outw": [
+     "-2",
+     "5/3"
+    ]
+   },
+   "events_in_range": [
+    "-2",
+    "-9/5",
+    "-3/5",
+    "-1/5",
+    "0",
+    "3/5",
+    "2",
+    "11/5",
+    "17/5",
+    "19/5",
+    "4",
+    "23/5"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-5/8",
+      "-9/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-3/5"
+     ],
+     "walls": [
+      "-3/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-1/4",
+      "-3/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-1/5"
+     ],
+     "walls": [
+      "-1/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "0",
+      "1/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells"
+     ],
+     "cand_events": [
+      "0"
+     ],
+     "walls": [
+      "0"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "27/8",
+      "55/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "17/5"
+     ],
+     "walls": [
+      "17/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "15/4",
+      "61/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "19/5"
+     ],
+     "walls": [
+      "19/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "63/16",
+      "4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "4"
+     ],
+     "walls": [
+      "4"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "23": {
+   "meta": {
+    "b1": [
+     "-1/2",
+     "4/3"
+    ],
+    "W2": [
+     [
+      "1",
+      "-1/2"
+     ],
+     [
+      "3/2",
+      "-1"
+     ]
+    ],
+    "b2": [
+     "3/2",
+     "-2/3"
+    ],
+    "outw": [
+     "-1/6",
+     "-4/3"
+    ]
+   },
+   "events_in_range": [
+    "-28/3",
+    "-16/3",
+    "-23/6",
+    "-7/2",
+    "-2",
+    "-11/6",
+    "-14/9",
+    "1/6",
+    "1/2",
+    "2/3",
+    "2",
+    "13/6",
+    "22/9",
+    "14/3"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-25/16",
+      "-3/2"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-14/9"
+     ],
+     "walls": [
+      "-14/9"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "17/8",
+      "35/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "13/6"
+     ],
+     "walls": [
+      "13/6"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "39/16",
+      "5/2"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "22/9"
+     ],
+     "walls": [
+      "22/9"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "37/8",
+      "75/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "14/3"
+     ],
+     "walls": [
+      "14/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "24": {
+   "meta": {
+    "b1": [
+     "-1/2",
+     "-7/6"
+    ],
+    "W2": [
+     [
+      "-2/3",
+      "-5/6"
+     ],
+     [
+      "1/3",
+      "7/6"
+     ]
+    ],
+    "b2": [
+     "4/3",
+     "5/3"
+    ],
+    "outw": [
+     "5/3",
+     "-5/6"
+    ]
+   },
+   "events_in_range": [
+    "-119/12",
+    "-7",
+    "-71/12",
+    "-3",
+    "-2",
+    "-25/24",
+    "0",
+    "2",
+    "71/24",
+    "35/9",
+    "95/24",
+    "4",
+    "49/12",
+    "71/9",
+    "191/24",
+    "97/12"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-17/16",
+      "-1"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-25/24"
+     ],
+     "walls": [
+      "-25/24"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "0",
+      "1/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "0"
+     ],
+     "walls": [
+      "0"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "63/16",
+      "4"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "95/24",
+      "4"
+     ],
+     "walls": [
+      "4"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "25": {
+   "meta": {
+    "b1": [
+     "-1/2",
+     "7/6"
+    ],
+    "W2": [
+     [
+      "11/6",
+      "-7/6"
+     ],
+     [
+      "-3/2",
+      "-1/6"
+     ]
+    ],
+    "b2": [
+     "7/6",
+     "-1/6"
+    ],
+    "outw": [
+     "-4/3",
+     "1/3"
+    ]
+   },
+   "events_in_range": [
+    "-19/6",
+    "-29/11",
+    "-133/54",
+    "-81/37",
+    "-19/9",
+    "-109/54",
+    "-2",
+    "-41/66",
+    "5/6",
+    "15/11",
+    "83/54",
+    "67/37",
+    "17/9",
+    "107/54",
+    "2",
+    "223/66"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "107/54",
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "27/8",
+      "55/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "223/66"
+     ],
+     "walls": [
+      "223/66"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "26": {
+   "meta": {
+    "b1": [
+     "1/6",
+     "-2/3"
+    ],
+    "W2": [
+     [
+      "1/6",
+      "-3/2"
+     ],
+     [
+      "3/2",
+      "-3/2"
+     ]
+    ],
+    "b2": [
+     "1",
+     "-4/3"
+    ],
+    "outw": [
+     "1/2",
+     "5/6"
+    ]
+   },
+   "events_in_range": [
+    "-8",
+    "-4",
+    "-34/9",
+    "-2",
+    "-10/9",
+    "-1/4",
+    "2/9",
+    "2",
+    "26/9",
+    "15/4",
+    "4",
+    "38/9",
+    "8"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-9/8",
+      "-17/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-10/9"
+     ],
+     "walls": [
+      "-10/9"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-1/4",
+      "-3/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-1/4"
+     ],
+     "walls": [
+      "-1/4"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "23/8",
+      "47/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "26/9"
+     ],
+     "walls": [
+      "26/9"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "59/16",
+      "15/4"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "15/4"
+     ],
+     "walls": [
+      "15/4"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "67/16",
+      "17/4"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "38/9"
+     ],
+     "walls": [
+      "38/9"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "127/16",
+      "8"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "8"
+     ],
+     "walls": [
+      "8"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "27": {
+   "meta": {
+    "b1": [
+     "1/6",
+     "1"
+    ],
+    "W2": [
+     [
+      "2",
+      "-11/6"
+     ],
+     [
+      "-1/3",
+      "4/3"
+     ]
+    ],
+    "b2": [
+     "5/6",
+     "1"
+    ],
+    "outw": [
+     "-11/6",
+     "2"
+    ]
+   },
+   "events_in_range": [
+    "-127/37",
+    "-10/3",
+    "-3",
+    "-29/12",
+    "-2",
+    "1/3",
+    "21/37",
+    "2/3",
+    "1",
+    "19/12",
+    "2",
+    "13/3",
+    "5"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "1",
+      "17/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "1"
+     ],
+     "walls": [
+      "1"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "69/16",
+      "35/8"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "13/3"
+     ],
+     "walls": [
+      "13/3"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "79/16",
+      "5"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "5"
+     ],
+     "walls": [
+      "5"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "28": {
+   "meta": {
+    "b1": [
+     "5/6",
+     "-5/6"
+    ],
+    "W2": [
+     [
+      "1/3",
+      "2"
+     ],
+     [
+      "-3/2",
+      "-2/3"
+     ]
+    ],
+    "b2": [
+     "2/3",
+     "-5/6"
+    ],
+    "outw": [
+     "-5/3",
+     "2/3"
+    ]
+   },
+   "events_in_range": [
+    "-11",
+    "-7",
+    "-4",
+    "-83/27",
+    "-23/9",
+    "-61/25",
+    "-2",
+    "-35/27",
+    "0",
+    "25/27",
+    "13/9",
+    "39/25",
+    "2",
+    "73/27"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "29": {
+   "meta": {
+    "b1": [
+     "5/6",
+     "3/2"
+    ],
+    "W2": [
+     [
+      "-4/3",
+      "5/3"
+     ],
+     [
+      "5/6",
+      "-2"
+     ]
+    ],
+    "b2": [
+     "1/2",
+     "3/2"
+    ],
+    "outw": [
+     "7/6",
+     "-7/6"
+    ]
+   },
+   "events_in_range": [
+    "-5",
+    "-19/5",
+    "-9/4",
+    "-2",
+    "-13/8",
+    "-1",
+    "1/5",
+    "17/23",
+    "7/4",
+    "2",
+    "19/8",
+    "11/4",
+    "23/5",
+    "109/23",
+    "27/4",
+    "43/5"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "-13/8",
+      "-25/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-13/8"
+     ],
+     "walls": [
+      "-13/8"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "11/16",
+      "3/4"
+     ],
+     "mech": [
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "17/23"
+     ],
+     "walls": [
+      "17/23"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "37/16",
+      "19/8"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "19/8"
+     ],
+     "walls": [
+      "19/8"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "75/16",
+      "19/4"
+     ],
+     "mech": [
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "109/23"
+     ],
+     "walls": [
+      "109/23"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "107/16",
+      "27/4"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "27/4"
+     ],
+     "walls": [
+      "27/4"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "137/16",
+      "69/8"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "43/5"
+     ],
+     "walls": [
+      "43/5"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  },
+  "30": {
+   "meta": {
+    "b1": [
+     "5/6",
+     "-1/3"
+    ],
+    "W2": [
+     [
+      "1/2",
+      "4/3"
+     ],
+     [
+      "-1/3",
+      "5/6"
+     ]
+    ],
+    "b2": [
+     "1/3",
+     "-1/3"
+    ],
+    "outw": [
+     "-7/6",
+     "7/6"
+    ]
+   },
+   "events_in_range": [
+    "-53/6",
+    "-64/9",
+    "-29/6",
+    "-28/9",
+    "-3",
+    "-88/31",
+    "-8/3",
+    "-2",
+    "1",
+    "36/31",
+    "7/6",
+    "4/3",
+    "2",
+    "32/9",
+    "31/6",
+    "68/9"
+   ],
+   "jumps": [
+    {
+     "interval": [
+      "-2",
+      "-31/16"
+     ],
+     "mech": [
+      "parent(1, 0).cells",
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "-2"
+     ],
+     "walls": [
+      "-2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "31/16",
+      "2"
+     ],
+     "mech": [
+      "parent(0, 0).cells",
+      "parent(0, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "2"
+     ],
+     "walls": [
+      "2"
+     ],
+     "resolved": true,
+     "unattached": []
+    },
+    {
+     "interval": [
+      "41/8",
+      "83/16"
+     ],
+     "mech": [
+      "parent(1, 1).cells",
+      "small_globP_B/Q_B/ref_B/f_B"
+     ],
+     "cand_events": [
+      "31/6"
+     ],
+     "walls": [
+      "31/6"
+     ],
+     "resolved": true,
+     "unattached": []
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "k1_fails": [
+   [
+    8,
+    "47/16",
+    "3",
+    [
+     "71/24",
+     "3"
+    ]
+   ]
+  ],
+  "k2_fails": [],
+  "jumps": 154,
+  "walls": 155,
+  "events_in_range": 436,
+  "calm_events": 282,
+  "text": "REFUTED/SCOPED: 1 K1 fails, 0 K2 fails"
+ }
+}

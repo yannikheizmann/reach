@@ -1,0 +1,31 @@
+rand02 params: {'b1': ['-5/3', '-2'], 'W2': [['-1', '5/3'], ['11/6', '1/6']], 'b2': ['-5/3', '-4/3'], 'outw': ['-11/6', '-3/2']}
+walls (7):
+    (Fraction(0, 1), Fraction(1, 6), Fraction(-5, 3))
+    (Fraction(0, 1), Fraction(1, 1), Fraction(-2, 1))
+    (Fraction(0, 1), Fraction(5, 3), Fraction(-5, 1))
+    (Fraction(1, 1), Fraction(-5, 3), Fraction(10, 3))
+    (Fraction(1, 1), Fraction(0, 1), Fraction(-5, 3))
+    (Fraction(11, 6), Fraction(0, 1), Fraction(-79, 18))
+    (Fraction(11, 6), Fraction(1, 6), Fraction(-85, 18))
+M_cert = 81  pieces = 7
+D1 route==net on (-4,4,1/2): 0 fails over 289 pts
+D1 route==net on (-4,4,1/4): 0 fails over 1089 pts
+full library lines: 11
+    L1:0 (Fraction(1, 1), Fraction(0, 1), Fraction(-5, 3))
+    L1:1 (Fraction(0, 1), Fraction(1, 1), Fraction(-2, 1))
+    L2:0:(0,) (Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1))
+    L2:0:(1,) (Fraction(0, 1), Fraction(5, 3), Fraction(-5, 1))
+    L2:0:(0, 1) (Fraction(-1, 1), Fraction(5, 3), Fraction(-10, 3))
+    L2:1:(0,) (Fraction(11, 6), Fraction(0, 1), Fraction(-79, 18))
+    L2:1:(1,) (Fraction(0, 1), Fraction(1, 6), Fraction(-5, 3))
+    L2:1:(0, 1) (Fraction(11, 6), Fraction(1, 6), Fraction(-85, 18))
+    L3:(0,) (Fraction(11, 6), Fraction(-55, 18), Fraction(55, 9))
+    L3:(1,) (Fraction(-11, 4), Fraction(-1, 4), Fraction(85, 12))
+    L3:(0, 1) (Fraction(-11, 12), Fraction(-119, 36), Fraction(475, 36))
+D2/D3 full K<=2 on 1/2-grid: consistent=False rank=45 (1.2s)
+D2/D3 full K<=2 on 1/3-grid(−3,3): consistent=False rank=31 (1.4s)
+D3-pruned wall K<=2 on 1/3-grid: consistent=False rank=26 (0.5s)
+D4 atoms: 245 (K<=2 full) + 280 wall triples = 525
+D4 K=3(wall)+K<=2(full) on 1/2-grid: consistent=True rank=68 (4.1s)
+D4 held-out (1/4): 41 fails / 1089 pts; support=20
+total 8.7s

@@ -1,0 +1,252 @@
+e45_recompute — the probe-28 laws against fresh code (the E45 main-agent fallback after the silent return)
+PASS (3) BG margin c0=2 t=-1/2
+PASS (5) BG dim c0=2 t=-1/2
+PASS (3) BG margin c0=2 t=-1/4
+PASS (5) BG dim c0=2 t=-1/4
+PASS (3) BG margin c0=2 t=0
+PASS (5) BG dim c0=2 t=0
+PASS (2) BG dom == [−2, min(2,J−2)] c0=2 t=0
+PASS (3) BG margin c0=2 t=1/4
+PASS (5) BG dim c0=2 t=1/4
+PASS (2) BG dom == [−2, min(2,J−2)] c0=2 t=1/4
+PASS (3) BG margin c0=2 t=1/2
+PASS (5) BG dim c0=2 t=1/2
+PASS (2) BG dom == [−2, min(2,J−2)] c0=2 t=1/2
+PASS (3) BG margin c0=-1 t=-1/2
+PASS (5) BG dim c0=-1 t=-1/2
+PASS (3) BG margin c0=-1 t=-1/4
+PASS (5) BG dim c0=-1 t=-1/4
+PASS (3) BG margin c0=-1 t=0
+PASS (5) BG dim c0=-1 t=0
+PASS (2) BG dom == [−2, min(2,J−2)] c0=-1 t=0
+PASS (3) BG margin c0=-1 t=1/4
+PASS (5) BG dim c0=-1 t=1/4
+PASS (2) BG dom == [−2, min(2,J−2)] c0=-1 t=1/4
+PASS (3) BG margin c0=-1 t=1/2
+PASS (5) BG dim c0=-1 t=1/2
+PASS (2) BG dom == [−2, min(2,J−2)] c0=-1 t=1/2
+PASS (3) BG margin c0=0 t=-1/2
+PASS (5) BG dim c0=0 t=-1/2
+PASS (3) BG margin c0=0 t=-1/4
+PASS (5) BG dim c0=0 t=-1/4
+PASS (3) BG margin c0=0 t=0
+PASS (5) BG dim c0=0 t=0
+PASS (2) BG dom == [−2, min(2,J−2)] c0=0 t=0
+PASS (3) BG margin c0=0 t=1/4
+PASS (5) BG dim c0=0 t=1/4
+PASS (2) BG dom == [−2, min(2,J−2)] c0=0 t=1/4
+PASS (3) BG margin c0=0 t=1/2
+PASS (5) BG dim c0=0 t=1/2
+PASS (2) BG dom == [−2, min(2,J−2)] c0=0 t=1/2
+PASS (3) BG margin c0=-2 t=-1/2
+PASS (5) BG dim c0=-2 t=-1/2
+PASS (3) BG margin c0=-2 t=-1/4
+PASS (5) BG dim c0=-2 t=-1/4
+PASS (3) BG margin c0=-2 t=0
+PASS (5) BG dim c0=-2 t=0
+PASS (2) BG dom == [−2, min(2,J−2)] c0=-2 t=0
+PASS (3) BG margin c0=-2 t=1/4
+PASS (5) BG dim c0=-2 t=1/4
+PASS (3) BG margin c0=-2 t=1/2
+PASS (5) BG dim c0=-2 t=1/2
+PASS (1) BG restricted forms c0=2
+PASS (1) BG restricted forms c0=-1
+PASS (1) BG restricted forms c0=0
+PASS (1) BG restricted forms c0=-2
+PASS (4) BG tent c0=2 t=1/4: A == x2+2 == J/3 at x* ∧ caps strictly above
+PASS (4) BG tent c0=2 t=1/2: A == x2+2 == J/3 at x* ∧ caps strictly above
+PASS (4) BG tent c0=-1 t=1/4: A == x2+2 == J/3 at x* ∧ caps strictly above
+PASS (4) BG tent c0=-1 t=1/2: A == x2+2 == J/3 at x* ∧ caps strictly above
+PASS (4) BG tent c0=0 t=1/4: A == x2+2 == J/3 at x* ∧ caps strictly above
+PASS (4) BG tent c0=0 t=1/2: A == x2+2 == J/3 at x* ∧ caps strictly above
+PASS (8) BF margin c0=2 t=-1/2
+PASS (10) BF dim c0=2 t=-1/2
+PASS (8) BF margin c0=2 t=-1/4
+PASS (10) BF dim c0=2 t=-1/4
+PASS (8) BF margin c0=2 t=0
+PASS (10) BF dim c0=2 t=0
+PASS (8) BF margin c0=2 t=1/4
+PASS (10) BF dim c0=2 t=1/4
+PASS (8) BF margin c0=2 t=1/2
+PASS (10) BF dim c0=2 t=1/2
+PASS (8) BF margin c0=-1 t=-1/2
+PASS (10) BF dim c0=-1 t=-1/2
+PASS (8) BF margin c0=-1 t=-1/4
+PASS (10) BF dim c0=-1 t=-1/4
+PASS (8) BF margin c0=-1 t=0
+PASS (10) BF dim c0=-1 t=0
+PASS (8) BF margin c0=-1 t=1/4
+PASS (10) BF dim c0=-1 t=1/4
+PASS (8) BF margin c0=-1 t=1/2
+PASS (10) BF dim c0=-1 t=1/2
+PASS (8) BF margin c0=0 t=-1/2
+PASS (10) BF dim c0=0 t=-1/2
+PASS (8) BF margin c0=0 t=-1/4
+PASS (10) BF dim c0=0 t=-1/4
+PASS (8) BF margin c0=0 t=0
+PASS (10) BF dim c0=0 t=0
+PASS (8) BF margin c0=0 t=1/4
+PASS (10) BF dim c0=0 t=1/4
+PASS (8) BF margin c0=0 t=1/2
+PASS (10) BF dim c0=0 t=1/2
+PASS (8) BF margin c0=-2 t=-1/2
+PASS (10) BF dim c0=-2 t=-1/2
+PASS (8) BF margin c0=-2 t=-1/4
+PASS (10) BF dim c0=-2 t=-1/4
+PASS (8) BF margin c0=-2 t=0
+PASS (10) BF dim c0=-2 t=0
+PASS (8) BF margin c0=-2 t=1/4
+PASS (10) BF dim c0=-2 t=1/4
+PASS (8) BF margin c0=-2 t=1/2
+PASS (10) BF dim c0=-2 t=1/2
+PASS (6) BF restricted forms c0=2 (x3+2 = t const, 2−x3 = 4−t const)
+PASS (6) BF restricted forms c0=-1 (x3+2 = t const, 2−x3 = 4−t const)
+PASS (6) BF restricted forms c0=0 (x3+2 = t const, 2−x3 = 4−t const)
+PASS (6) BF restricted forms c0=-2 (x3+2 = t const, 2−x3 = 4−t const)
+PASS (9) BF tent c0=2 t=1/4
+PASS (9) BF tent c0=2 t=1/2
+PASS (9) BF tent c0=0 t=1/4
+PASS (9) BF tent c0=0 t=1/2
+PASS (7) BF down dead at c0=2
+PASS (7) BF down dead at c0=-1
+PASS (7) BF down dead at c0=0
+PASS (7) BF down dead at c0=-2
+PASS (7) BF up dead at c0=-1 (JF < 0)
+PASS (7) BF up dead at c0=-2 (JF < 0)
+PASS (11) ABG margin c0=2 t=-1/2
+PASS (11) ABG dim c0=2 t=-1/2
+PASS (11) ABG margin c0=2 t=-1/4
+PASS (11) ABG dim c0=2 t=-1/4
+PASS (11) ABG margin c0=2 t=0
+PASS (11) ABG dim c0=2 t=0
+PASS (11) ABG margin c0=2 t=1/4
+PASS (11) ABG dim c0=2 t=1/4
+PASS (11) ABG margin c0=2 t=1/2
+PASS (11) ABG dim c0=2 t=1/2
+PASS (11) ABG margin c0=-1 t=-1/2
+PASS (11) ABG dim c0=-1 t=-1/2
+PASS (11) ABG margin c0=-1 t=-1/4
+PASS (11) ABG dim c0=-1 t=-1/4
+PASS (11) ABG margin c0=-1 t=0
+PASS (11) ABG dim c0=-1 t=0
+PASS (11) ABG margin c0=-1 t=1/4
+PASS (11) ABG dim c0=-1 t=1/4
+PASS (11) ABG margin c0=-1 t=1/2
+PASS (11) ABG dim c0=-1 t=1/2
+PASS (11) ABG margin c0=0 t=-1/2
+PASS (11) ABG dim c0=0 t=-1/2
+PASS (11) ABG margin c0=0 t=-1/4
+PASS (11) ABG dim c0=0 t=-1/4
+PASS (11) ABG margin c0=0 t=0
+PASS (11) ABG dim c0=0 t=0
+PASS (11) ABG margin c0=0 t=1/4
+PASS (11) ABG dim c0=0 t=1/4
+PASS (11) ABG margin c0=0 t=1/2
+PASS (11) ABG dim c0=0 t=1/2
+PASS (11) ABG margin c0=-2 t=-1/2
+PASS (11) ABG dim c0=-2 t=-1/2
+PASS (11) ABG margin c0=-2 t=-1/4
+PASS (11) ABG dim c0=-2 t=-1/4
+PASS (11) ABG margin c0=-2 t=0
+PASS (11) ABG dim c0=-2 t=0
+PASS (11) ABG margin c0=-2 t=1/4
+PASS (11) ABG dim c0=-2 t=1/4
+PASS (11) ABG margin c0=-2 t=1/2
+PASS (11) ABG dim c0=-2 t=1/2
+PASS (11) ABG point c0=2: == (J/2−2, J/2−2, −t)
+PASS (11) ABG point c0=-1: == (J/2−2, J/2−2, −t)
+PASS (11) ABG point c0=0: == (J/2−2, J/2−2, −t)
+PASS (11) ABG point c0=-2: == (J/2−2, J/2−2, −t)
+PASS (11) ABG t=0 drops == [x1+2, x2+2]
+PASS (11) ABG t=0 kept-min == 2
+PASS (12) ABF margin c0=2 t=-1/2
+PASS (12) ABF dim c0=2 t=-1/2
+PASS (12) ABF margin c0=2 t=-1/4
+PASS (12) ABF dim c0=2 t=-1/4
+PASS (12) ABF margin c0=2 t=0
+PASS (12) ABF dim c0=2 t=0
+PASS (12) ABF margin c0=2 t=1/4
+PASS (12) ABF dim c0=2 t=1/4
+PASS (12) ABF margin c0=2 t=1/2
+PASS (12) ABF dim c0=2 t=1/2
+PASS (12) ABF margin c0=-1 t=-1/2
+PASS (12) ABF dim c0=-1 t=-1/2
+PASS (12) ABF margin c0=-1 t=-1/4
+PASS (12) ABF dim c0=-1 t=-1/4
+PASS (12) ABF margin c0=-1 t=0
+PASS (12) ABF dim c0=-1 t=0
+PASS (12) ABF margin c0=-1 t=1/4
+PASS (12) ABF dim c0=-1 t=1/4
+PASS (12) ABF margin c0=-1 t=1/2
+PASS (12) ABF dim c0=-1 t=1/2
+PASS (12) ABF margin c0=0 t=-1/2
+PASS (12) ABF dim c0=0 t=-1/2
+PASS (12) ABF margin c0=0 t=-1/4
+PASS (12) ABF dim c0=0 t=-1/4
+PASS (12) ABF margin c0=0 t=0
+PASS (12) ABF dim c0=0 t=0
+PASS (12) ABF margin c0=0 t=1/4
+PASS (12) ABF dim c0=0 t=1/4
+PASS (12) ABF margin c0=0 t=1/2
+PASS (12) ABF dim c0=0 t=1/2
+PASS (12) ABF margin c0=-2 t=-1/2
+PASS (12) ABF dim c0=-2 t=-1/2
+PASS (12) ABF margin c0=-2 t=-1/4
+PASS (12) ABF dim c0=-2 t=-1/4
+PASS (12) ABF margin c0=-2 t=0
+PASS (12) ABF dim c0=-2 t=0
+PASS (12) ABF margin c0=-2 t=1/4
+PASS (12) ABF dim c0=-2 t=1/4
+PASS (12) ABF margin c0=-2 t=1/2
+PASS (12) ABF dim c0=-2 t=1/2
+PASS (12) ABF point c0=2: == (JF/2−2, JF/2−2, t−2)
+PASS (12) ABF point c0=-1: == (JF/2−2, JF/2−2, t−2)
+PASS (12) ABF point c0=0: == (JF/2−2, JF/2−2, t−2)
+PASS (12) ABF point c0=-2: == (JF/2−2, JF/2−2, t−2)
+PASS (12) ABF t=0 drops == [x1+2, x2+2, x3+2]
+PASS (12) ABF t=0 kept-min == 2
+PASS (13) ABG ratio c0=2 t=-1/2
+PASS (13) ABF ratio c0=2 t=-1/2
+PASS (13) ABG ratio c0=2 t=-1/4
+PASS (13) ABF ratio c0=2 t=-1/4
+PASS (13) ABG ratio c0=2 t=1/4
+PASS (13) ABF ratio c0=2 t=1/4
+PASS (13) ABG ratio c0=2 t=1/2
+PASS (13) ABF ratio c0=2 t=1/2
+PASS (13) ABG ratio c0=-1 t=-1/2
+PASS (13) ABF ratio c0=-1 t=-1/2
+PASS (13) ABG ratio c0=-1 t=-1/4
+PASS (13) ABF ratio c0=-1 t=-1/4
+PASS (13) ABG ratio c0=-1 t=1/4
+PASS (13) ABF ratio c0=-1 t=1/4
+PASS (13) ABG ratio c0=-1 t=1/2
+PASS (13) ABF ratio c0=-1 t=1/2
+PASS (13) ABG ratio c0=0 t=-1/2
+PASS (13) ABF ratio c0=0 t=-1/2
+PASS (13) ABG ratio c0=0 t=-1/4
+PASS (13) ABF ratio c0=0 t=-1/4
+PASS (13) ABG ratio c0=0 t=1/4
+PASS (13) ABF ratio c0=0 t=1/4
+PASS (13) ABG ratio c0=0 t=1/2
+PASS (13) ABF ratio c0=0 t=1/2
+PASS (13) ABG ratio c0=-2 t=-1/2
+PASS (13) ABF ratio c0=-2 t=-1/2
+PASS (13) ABG ratio c0=-2 t=-1/4
+PASS (13) ABF ratio c0=-2 t=-1/4
+PASS (13) ABG ratio c0=-2 t=1/4
+PASS (13) ABF ratio c0=-2 t=1/4
+PASS (13) ABG ratio c0=-2 t=1/2
+PASS (13) ABF ratio c0=-2 t=1/2
+PASS (14) dropped{A,B} == ['x1+2', 'x2+2']
+PASS (14) dropped{A,F} == ['x3+2']
+PASS (14) dropped{A,G} == []
+PASS (14) dropped{B,F} == ['x3+2']
+PASS (14) dropped{B,G} == []
+PASS (14) {F,G} degenerate (no slice line)
+PASS (15) box{A,B} segment
+PASS (15) box{A,F} segment
+PASS (15) box{A,G} segment
+PASS (15) box{B,F} == point (Fraction(-2, 1), Fraction(-2, 1), Fraction(-2, 1))
+PASS (15) box{B,G} == point (Fraction(-2, 1), Fraction(-2, 1), Fraction(0, 1))
+
+VERDICT: 249/249

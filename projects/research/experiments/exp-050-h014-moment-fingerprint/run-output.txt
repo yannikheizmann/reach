@@ -1,0 +1,200 @@
+[PASS] alpha order: 45 α's, total, first six as registered
+[PASS] alpha order: graded by |α| then α1 descending (level 4)
+[PASS] unit square: G(0,0)=1 G(1,0)=1/2 G(0,1)=1/2 G(1,1)=1/4
+[PASS] unit square: G(2,0)=1/3 G(2,1)=1/6 G(0,3)=1/4
+[PASS] unit triangle: G(0,0)=1/2 G(1,0)=1/6 G(1,1)=1/24
+[PASS] unit triangle: G(0,2)=1/12 G(2,0)=1/12 G(2,1)=1/60
+[PASS] rational rectangle: G(2,3) and G(3,0) match the separable product formula
+[PASS] L2: CW ring has NEGATIVE signed area
+[PASS] L2: ccw_order fixes CW input (area == 1)
+[PASS] L2: green_G REFUSES a CW ring (orientation sign check fires)
+[PASS] L2: box polygon via vertex enumeration is CCW with area 4
+[PASS] cache L1: value-equal rings hit ONE entry (content-keyed, no id())
+[PASS] cache L1: rotation-canonical ring hits the same entry
+[PASS] clip edge: fully-outside clip is empty (area 0, G 0)
+[PASS] clip edge: sliver of thickness 1/1000 has exact area 1/1000
+[PASS] clip edge: corner-TANGENT line (through (1,1)) keeps the square intact
+[PASS] clip edge: line through TWO vertices cuts the exact triangle (0,0),(1,0),(0,1)
+[PASS] clip edge: clip to a single corner point is not full-dim and integrates to 0
+[PASS] clip edge: rational-slanted cut of the W box is exact (area = 64 − 16 = 48; ∫x dA = −64/3 by hand)
+[PASS] closed-form identity: engine == J_a(L)J_b(L) for ALL 45 α's on [−4,4]²
+[PASS] closed-form identity: engine == J_a(L)J_b(L) for ALL 45 α's on [−1,1]²
+[PASS] control: construction is the registered one (W1=W2=I, b's=0, out-weights (1,1))
+[PASS] control: exact spot evaluations == relu(x1)+relu(x2)
+[PASS] control: frozen machinery cross-asserts (4 cells, M = 2)
+[PASS] control: wall column is exactly {x1=0, x2=0}
+[PASS] control: exactly 4 full-dim cells on [−1,1]², tiling it exactly (Σ areas = 4)
+[PASS] control: all 17 CORRECTED-table hand values exact (incl. M_c(0,0)=2, freeze-corrected)
+[PASS] control: all 45 moments == closed form M_c = I_a J_b + J_a I_b
+[PASS] control: constant-1 identity on [−1,1]² for ALL 45 α's
+[PASS] scan: synthetic A/B first differ at (1,0), A/C and B/C at (0,0); M* = 1; none unseparated
+[PASS] greedy: S_A = [(0,0),(1,0)], S_B = [(0,0),(1,0)], S_C = [(0,0)]
+[PASS] byte_accountings: production path end-to-end (S_f, encodings, byte counts, W-win flags)
+[PASS] scan: identical synthetic maps are UNSEPARATED (M* = ∞ path)
+[PASS] encoding: pinned FING format is exact and byte-counted
+[PASS] encoding: empty S_f encodes as FING:t||
+[PASS] adjudicate: M*=1, b=20/28 → EARLY (E)
+[PASS] adjudicate: M*=1, b=5/28 → MID with STORAGE-KILL
+[PASS] adjudicate: M*=3, b=14/28 → MIXED (9/28 < b < 19/28)
+[PASS] adjudicate: M*=6, b=22/28 → LATE (L)
+[PASS] adjudicate: M*=∞ → LATE with the hard-KILL marker
+[PASS] adjudicate: 5 kink-escapes force MIXED
+[PASS] adjudicate: a VOID net forces MIXED (gate breach)
+[PASS] adjudicate: M*=2, b=20/28 → MID (storage LIVE)
+[PASS] adjudicate: boundary b = 19/28 exactly → MID (>= bar)
+[PASS] adjudicate: boundary b = 9/28 exactly → MID with STORAGE-KILL (<= bar)
+[PASS] adjudicate: b = 10/28 just above the kill bar → MIXED
+[PASS] universe: the frozen cohort NETS list has 28 entries
+[PASS] smoke rand02: per-net gates all pass (coverage B and W, constant-1 identities both domains)
+[PASS] smoke rand02: 45+45 exact moment values keyed by the canonical α strings, every value an exact Fraction string
+[PASS] smoke rand02: bytes_region reproduced == frozen column
+[PASS] smoke rand02: seconds-scale (1.34s < 60s cap)
+  [smoke rand02] stages: {'moments_B': 1.281, 'clip_W_moments_W': 1.342, 'flags_bytes_region': 1.342, 'total': 1.342}
+== SELF-TEST BATTERY: 51/51 cases PASS ==
+exp-050 H014 exact moment-fingerprint census (frozen prereg PREREGISTRATION-H014-EXP050.md)
+== the 28-net cohort (frozen NETS list; exp-028 LCG loader, unmodified) ==
+  [rand02] stage moments_B done at 1.21s
+  [rand02] stage clip_W_moments_W done at 1.23s
+  [rand02] stage flags_bytes_region done at 1.23s
+[rand02] OK  M=81 cells=10 walls=7 clipW=9 kinkesc=False (1.23s)
+  [rand03] stage moments_B done at 0.22s
+  [rand03] stage clip_W_moments_W done at 0.26s
+  [rand03] stage flags_bytes_region done at 0.26s
+[rand03] OK  M=331/15 cells=7 walls=5 clipW=7 kinkesc=False (0.26s)
+  [rand05] stage moments_B done at 0.12s
+  [rand05] stage clip_W_moments_W done at 0.15s
+  [rand05] stage flags_bytes_region done at 0.15s
+[rand05] OK  M=607/21 cells=6 walls=4 clipW=6 kinkesc=False (0.15s)
+  [rand06] stage moments_B done at 1.27s
+  [rand06] stage clip_W_moments_W done at 1.31s
+  [rand06] stage flags_bytes_region done at 1.31s
+[rand06] OK  M=1498/75 cells=10 walls=7 clipW=9 kinkesc=False (1.31s)
+  [rand15] stage moments_B done at 0.12s
+  [rand15] stage clip_W_moments_W done at 0.16s
+  [rand15] stage flags_bytes_region done at 0.16s
+[rand15] OK  M=74/3 cells=6 walls=4 clipW=6 kinkesc=False (0.16s)
+  [rand22] stage moments_B done at 1.26s
+  [rand22] stage clip_W_moments_W done at 1.32s
+  [rand22] stage flags_bytes_region done at 1.32s
+[rand22] OK  M=179/6 cells=10 walls=7 clipW=9 kinkesc=False (1.32s)
+  [rand23] stage moments_B done at 0.47s
+  [rand23] stage clip_W_moments_W done at 0.52s
+  [rand23] stage flags_bytes_region done at 0.52s
+[rand23] OK  M=809/45 cells=8 walls=6 clipW=8 kinkesc=False (0.52s)
+  [rand27] stage moments_B done at 0.47s
+  [rand27] stage clip_W_moments_W done at 0.52s
+  [rand27] stage flags_bytes_region done at 0.52s
+[rand27] OK  M=445/33 cells=8 walls=6 clipW=8 kinkesc=False (0.52s)
+  [rand30] stage moments_B done at 0.12s
+  [rand30] stage clip_W_moments_W done at 0.16s
+  [rand30] stage flags_bytes_region done at 0.16s
+[rand30] OK  M=217/30 cells=6 walls=4 clipW=6 kinkesc=False (0.16s)
+  [rand07] stage moments_B done at 1.11s
+  [rand07] stage clip_W_moments_W done at 1.16s
+  [rand07] stage flags_bytes_region done at 1.16s
+[rand07] OK  M=1177/56 cells=9 walls=7 clipW=9 kinkesc=False (1.16s)
+  [rand08] stage moments_B done at 1.30s
+  [rand08] stage clip_W_moments_W done at 1.37s
+  [rand08] stage flags_bytes_region done at 1.37s
+[rand08] OK  M=263/15 cells=10 walls=7 clipW=8 kinkesc=False (1.37s)
+  [rand09] stage moments_B done at 1.27s
+  [rand09] stage clip_W_moments_W done at 1.33s
+  [rand09] stage flags_bytes_region done at 1.33s
+[rand09] OK  M=126/11 cells=10 walls=7 clipW=9 kinkesc=False (1.33s)
+  [rand10] stage moments_B done at 0.12s
+  [rand10] stage clip_W_moments_W done at 0.15s
+  [rand10] stage flags_bytes_region done at 0.15s
+[rand10] OK  M=47/3 cells=6 walls=4 clipW=6 kinkesc=False (0.15s)
+  [rand11] stage moments_B done at 0.11s
+  [rand11] stage clip_W_moments_W done at 0.14s
+  [rand11] stage flags_bytes_region done at 0.14s
+[rand11] OK  M=595/2 cells=6 walls=3 clipW=6 kinkesc=False (0.14s)
+  [rand12] stage moments_B done at 0.47s
+  [rand12] stage clip_W_moments_W done at 0.52s
+  [rand12] stage flags_bytes_region done at 0.53s
+[rand12] OK  M=4964/63 cells=8 walls=6 clipW=8 kinkesc=False (0.53s)
+  [rand14] stage moments_B done at 0.11s
+  [rand14] stage clip_W_moments_W done at 0.14s
+  [rand14] stage flags_bytes_region done at 0.14s
+[rand14] OK  M=107/3 cells=6 walls=3 clipW=6 kinkesc=False (0.14s)
+  [rand16] stage moments_B done at 0.12s
+  [rand16] stage clip_W_moments_W done at 0.16s
+  [rand16] stage flags_bytes_region done at 0.16s
+[rand16] OK  M=3314/51 cells=6 walls=4 clipW=6 kinkesc=False (0.16s)
+  [rand17] stage moments_B done at 1.13s
+  [rand17] stage clip_W_moments_W done at 1.16s
+  [rand17] stage flags_bytes_region done at 1.16s
+[rand17] OK  M=142/3 cells=9 walls=7 clipW=7 kinkesc=False (1.16s)
+  [rand18] stage moments_B done at 0.51s
+  [rand18] stage clip_W_moments_W done at 0.56s
+  [rand18] stage flags_bytes_region done at 0.56s
+[rand18] OK  M=2630/147 cells=8 walls=6 clipW=8 kinkesc=False (0.56s)
+  [rand19] stage moments_B done at 1.30s
+  [rand19] stage clip_W_moments_W done at 1.34s
+  [rand19] stage flags_bytes_region done at 1.34s
+[rand19] OK  M=877/60 cells=10 walls=7 clipW=6 kinkesc=False (1.34s)
+  [rand20] stage moments_B done at 1.11s
+  [rand20] stage clip_W_moments_W done at 1.16s
+  [rand20] stage flags_bytes_region done at 1.16s
+[rand20] OK  M=78/5 cells=9 walls=7 clipW=9 kinkesc=False (1.16s)
+  [rand21] stage moments_B done at 0.22s
+  [rand21] stage clip_W_moments_W done at 0.26s
+  [rand21] stage flags_bytes_region done at 0.26s
+[rand21] OK  M=147/2 cells=7 walls=5 clipW=6 kinkesc=False (0.26s)
+  [rand24] stage moments_B done at 0.21s
+  [rand24] stage clip_W_moments_W done at 0.24s
+  [rand24] stage flags_bytes_region done at 0.24s
+[rand24] OK  M=83/5 cells=7 walls=5 clipW=7 kinkesc=False (0.24s)
+  [rand26] stage moments_B done at 0.56s
+  [rand26] stage clip_W_moments_W done at 0.62s
+  [rand26] stage flags_bytes_region done at 0.62s
+[rand26] OK  M=148/3 cells=9 walls=6 clipW=9 kinkesc=False (0.62s)
+  [rand29] stage moments_B done at 0.56s
+  [rand29] stage clip_W_moments_W done at 0.62s
+  [rand29] stage flags_bytes_region done at 0.62s
+[rand29] OK  M=599/75 cells=9 walls=6 clipW=9 kinkesc=False (0.62s)
+  [rand01] stage moments_B done at 0.12s
+  [rand01] stage clip_W_moments_W done at 0.16s
+  [rand01] stage flags_bytes_region done at 0.16s
+[rand01] OK  M=2129/36 cells=6 walls=4 clipW=6 kinkesc=False (0.16s)
+  [rand04] stage moments_B done at 0.48s
+  [rand04] stage clip_W_moments_W done at 0.53s
+  [rand04] stage flags_bytes_region done at 0.53s
+[rand04] OK  M=488/21 cells=8 walls=6 clipW=8 kinkesc=False (0.53s)
+  [rand25] stage moments_B done at 0.12s
+  [rand25] stage clip_W_moments_W done at 0.16s
+  [rand25] stage flags_bytes_region done at 0.16s
+[rand25] OK  M=521/66 cells=6 walls=4 clipW=6 kinkesc=False (0.16s)
+== 276-pair scan done: M* = 0, hardest pairs: [['rand02', 'rand03'], ['rand02', 'rand05'], ['rand02', 'rand06'], ['rand02', 'rand15'], ['rand02', 'rand22'], ['rand02', 'rand23'], ['rand02', 'rand27'], ['rand02', 'rand30'], ['rand02', 'rand07'], ['rand02', 'rand08'], ['rand02', 'rand09'], ['rand02', 'rand10'], ['rand02', 'rand11'], ['rand02', 'rand12'], ['rand02', 'rand14'], ['rand02', 'rand16'], ['rand02', 'rand17'], ['rand02', 'rand18'], ['rand02', 'rand19'], ['rand02', 'rand20'], ['rand02', 'rand21'], ['rand02', 'rand24'], ['rand02', 'rand26'], ['rand02', 'rand29'], ['rand02', 'rand01'], ['rand02', 'rand04'], ['rand02', 'rand25'], ['rand03', 'rand05'], ['rand03', 'rand06'], ['rand03', 'rand15'], ['rand03', 'rand22'], ['rand03', 'rand23'], ['rand03', 'rand27'], ['rand03', 'rand30'], ['rand03', 'rand07'], ['rand03', 'rand08'], ['rand03', 'rand09'], ['rand03', 'rand10'], ['rand03', 'rand11'], ['rand03', 'rand12'], ['rand03', 'rand14'], ['rand03', 'rand16'], ['rand03', 'rand17'], ['rand03', 'rand18'], ['rand03', 'rand19'], ['rand03', 'rand20'], ['rand03', 'rand21'], ['rand03', 'rand24'], ['rand03', 'rand26'], ['rand03', 'rand29'], ['rand03', 'rand01'], ['rand03', 'rand04'], ['rand03', 'rand25'], ['rand05', 'rand06'], ['rand05', 'rand15'], ['rand05', 'rand22'], ['rand05', 'rand23'], ['rand05', 'rand27'], ['rand05', 'rand30'], ['rand05', 'rand07'], ['rand05', 'rand08'], ['rand05', 'rand09'], ['rand05', 'rand10'], ['rand05', 'rand11'], ['rand05', 'rand12'], ['rand05', 'rand14'], ['rand05', 'rand16'], ['rand05', 'rand17'], ['rand05', 'rand18'], ['rand05', 'rand19'], ['rand05', 'rand20'], ['rand05', 'rand21'], ['rand05', 'rand24'], ['rand05', 'rand26'], ['rand05', 'rand29'], ['rand05', 'rand01'], ['rand05', 'rand04'], ['rand05', 'rand25'], ['rand06', 'rand15'], ['rand06', 'rand22'], ['rand06', 'rand23'], ['rand06', 'rand27'], ['rand06', 'rand30'], ['rand06', 'rand07'], ['rand06', 'rand08'], ['rand06', 'rand09'], ['rand06', 'rand10'], ['rand06', 'rand11'], ['rand06', 'rand12'], ['rand06', 'rand14'], ['rand06', 'rand16'], ['rand06', 'rand17'], ['rand06', 'rand18'], ['rand06', 'rand19'], ['rand06', 'rand20'], ['rand06', 'rand21'], ['rand06', 'rand24'], ['rand06', 'rand26'], ['rand06', 'rand29'], ['rand06', 'rand01'], ['rand06', 'rand04'], ['rand06', 'rand25'], ['rand15', 'rand22'], ['rand15', 'rand23'], ['rand15', 'rand27'], ['rand15', 'rand30'], ['rand15', 'rand07'], ['rand15', 'rand08'], ['rand15', 'rand09'], ['rand15', 'rand10'], ['rand15', 'rand11'], ['rand15', 'rand12'], ['rand15', 'rand14'], ['rand15', 'rand16'], ['rand15', 'rand17'], ['rand15', 'rand18'], ['rand15', 'rand19'], ['rand15', 'rand20'], ['rand15', 'rand21'], ['rand15', 'rand24'], ['rand15', 'rand26'], ['rand15', 'rand29'], ['rand15', 'rand01'], ['rand15', 'rand04'], ['rand15', 'rand25'], ['rand22', 'rand23'], ['rand22', 'rand27'], ['rand22', 'rand30'], ['rand22', 'rand07'], ['rand22', 'rand08'], ['rand22', 'rand09'], ['rand22', 'rand10'], ['rand22', 'rand11'], ['rand22', 'rand12'], ['rand22', 'rand14'], ['rand22', 'rand16'], ['rand22', 'rand17'], ['rand22', 'rand18'], ['rand22', 'rand19'], ['rand22', 'rand20'], ['rand22', 'rand21'], ['rand22', 'rand24'], ['rand22', 'rand26'], ['rand22', 'rand29'], ['rand22', 'rand01'], ['rand22', 'rand04'], ['rand22', 'rand25'], ['rand23', 'rand27'], ['rand23', 'rand30'], ['rand23', 'rand07'], ['rand23', 'rand08'], ['rand23', 'rand09'], ['rand23', 'rand10'], ['rand23', 'rand11'], ['rand23', 'rand12'], ['rand23', 'rand14'], ['rand23', 'rand16'], ['rand23', 'rand17'], ['rand23', 'rand18'], ['rand23', 'rand19'], ['rand23', 'rand20'], ['rand23', 'rand21'], ['rand23', 'rand24'], ['rand23', 'rand26'], ['rand23', 'rand29'], ['rand23', 'rand01'], ['rand23', 'rand04'], ['rand23', 'rand25'], ['rand27', 'rand30'], ['rand27', 'rand07'], ['rand27', 'rand08'], ['rand27', 'rand09'], ['rand27', 'rand10'], ['rand27', 'rand11'], ['rand27', 'rand12'], ['rand27', 'rand14'], ['rand27', 'rand16'], ['rand27', 'rand17'], ['rand27', 'rand18'], ['rand27', 'rand19'], ['rand27', 'rand20'], ['rand27', 'rand21'], ['rand27', 'rand24'], ['rand27', 'rand26'], ['rand27', 'rand29'], ['rand27', 'rand01'], ['rand27', 'rand04'], ['rand27', 'rand25'], ['rand30', 'rand07'], ['rand30', 'rand08'], ['rand30', 'rand09'], ['rand30', 'rand10'], ['rand30', 'rand11'], ['rand30', 'rand12'], ['rand30', 'rand14'], ['rand30', 'rand16'], ['rand30', 'rand17'], ['rand30', 'rand18'], ['rand30', 'rand19'], ['rand30', 'rand20'], ['rand30', 'rand21'], ['rand30', 'rand24'], ['rand30', 'rand26'], ['rand30', 'rand29'], ['rand30', 'rand01'], ['rand30', 'rand04'], ['rand30', 'rand25'], ['rand07', 'rand08'], ['rand07', 'rand09'], ['rand07', 'rand10'], ['rand07', 'rand11'], ['rand07', 'rand12'], ['rand07', 'rand14'], ['rand07', 'rand16'], ['rand07', 'rand17'], ['rand07', 'rand18'], ['rand07', 'rand19'], ['rand07', 'rand20'], ['rand07', 'rand21'], ['rand07', 'rand24'], ['rand07', 'rand26'], ['rand07', 'rand29'], ['rand07', 'rand01'], ['rand07', 'rand04'], ['rand07', 'rand25'], ['rand08', 'rand09'], ['rand08', 'rand10'], ['rand08', 'rand11'], ['rand08', 'rand12'], ['rand08', 'rand14'], ['rand08', 'rand16'], ['rand08', 'rand17'], ['rand08', 'rand18'], ['rand08', 'rand19'], ['rand08', 'rand20'], ['rand08', 'rand21'], ['rand08', 'rand24'], ['rand08', 'rand26'], ['rand08', 'rand29'], ['rand08', 'rand01'], ['rand08', 'rand04'], ['rand08', 'rand25'], ['rand09', 'rand10'], ['rand09', 'rand11'], ['rand09', 'rand12'], ['rand09', 'rand14'], ['rand09', 'rand16'], ['rand09', 'rand17'], ['rand09', 'rand18'], ['rand09', 'rand19'], ['rand09', 'rand20'], ['rand09', 'rand21'], ['rand09', 'rand24'], ['rand09', 'rand26'], ['rand09', 'rand29'], ['rand09', 'rand01'], ['rand09', 'rand04'], ['rand09', 'rand25'], ['rand10', 'rand11'], ['rand10', 'rand12'], ['rand10', 'rand14'], ['rand10', 'rand16'], ['rand10', 'rand17'], ['rand10', 'rand18'], ['rand10', 'rand19'], ['rand10', 'rand20'], ['rand10', 'rand21'], ['rand10', 'rand24'], ['rand10', 'rand26'], ['rand10', 'rand29'], ['rand10', 'rand01'], ['rand10', 'rand04'], ['rand10', 'rand25'], ['rand11', 'rand12'], ['rand11', 'rand14'], ['rand11', 'rand16'], ['rand11', 'rand17'], ['rand11', 'rand18'], ['rand11', 'rand19'], ['rand11', 'rand20'], ['rand11', 'rand21'], ['rand11', 'rand24'], ['rand11', 'rand26'], ['rand11', 'rand29'], ['rand11', 'rand01'], ['rand11', 'rand04'], ['rand11', 'rand25'], ['rand12', 'rand14'], ['rand12', 'rand16'], ['rand12', 'rand17'], ['rand12', 'rand18'], ['rand12', 'rand19'], ['rand12', 'rand20'], ['rand12', 'rand21'], ['rand12', 'rand24'], ['rand12', 'rand26'], ['rand12', 'rand29'], ['rand12', 'rand01'], ['rand12', 'rand04'], ['rand12', 'rand25'], ['rand14', 'rand16'], ['rand14', 'rand17'], ['rand14', 'rand18'], ['rand14', 'rand19'], ['rand14', 'rand20'], ['rand14', 'rand21'], ['rand14', 'rand24'], ['rand14', 'rand26'], ['rand14', 'rand29'], ['rand14', 'rand01'], ['rand14', 'rand04'], ['rand14', 'rand25'], ['rand16', 'rand17'], ['rand16', 'rand18'], ['rand16', 'rand19'], ['rand16', 'rand20'], ['rand16', 'rand21'], ['rand16', 'rand24'], ['rand16', 'rand26'], ['rand16', 'rand29'], ['rand16', 'rand01'], ['rand16', 'rand04'], ['rand16', 'rand25'], ['rand17', 'rand18'], ['rand17', 'rand19'], ['rand17', 'rand20'], ['rand17', 'rand21'], ['rand17', 'rand24'], ['rand17', 'rand26'], ['rand17', 'rand29'], ['rand17', 'rand01'], ['rand17', 'rand04'], ['rand17', 'rand25'], ['rand18', 'rand19'], ['rand18', 'rand20'], ['rand18', 'rand21'], ['rand18', 'rand24'], ['rand18', 'rand26'], ['rand18', 'rand29'], ['rand18', 'rand01'], ['rand18', 'rand04'], ['rand18', 'rand25'], ['rand19', 'rand20'], ['rand19', 'rand21'], ['rand19', 'rand24'], ['rand19', 'rand26'], ['rand19', 'rand29'], ['rand19', 'rand01'], ['rand19', 'rand04'], ['rand19', 'rand25'], ['rand20', 'rand21'], ['rand20', 'rand24'], ['rand20', 'rand26'], ['rand20', 'rand29'], ['rand20', 'rand01'], ['rand20', 'rand04'], ['rand20', 'rand25'], ['rand21', 'rand24'], ['rand21', 'rand26'], ['rand21', 'rand29'], ['rand21', 'rand01'], ['rand21', 'rand04'], ['rand21', 'rand25'], ['rand24', 'rand26'], ['rand24', 'rand29'], ['rand24', 'rand01'], ['rand24', 'rand04'], ['rand24', 'rand25'], ['rand26', 'rand29'], ['rand26', 'rand01'], ['rand26', 'rand04'], ['rand26', 'rand25'], ['rand29', 'rand01'], ['rand29', 'rand04'], ['rand29', 'rand25'], ['rand01', 'rand04'], ['rand01', 'rand25'], ['rand04', 'rand25']] ==
+== W-fingerprint separation (caveat output): all pairs separated on W = True (M*_W = 0, unseparated []) ==
+  [rand02] |S_f|=1 bytes_B=34 bytes_W=27 bytes_region=808
+  [rand03] |S_f|=1 bytes_B=31 bytes_W=25 bytes_region=616
+  [rand05] |S_f|=1 bytes_B=36 bytes_W=30 bytes_region=504
+  [rand06] |S_f|=1 bytes_B=37 bytes_W=26 bytes_region=904
+  [rand15] |S_f|=1 bytes_B=29 bytes_W=27 bytes_region=456
+  [rand22] |S_f|=1 bytes_B=29 bytes_W=25 bytes_region=904
+  [rand23] |S_f|=1 bytes_B=38 bytes_W=29 bytes_region=696
+  [rand27] |S_f|=1 bytes_B=36 bytes_W=28 bytes_region=744
+  [rand30] |S_f|=1 bytes_B=36 bytes_W=30 bytes_region=504
+  [rand07] |S_f|=1 bytes_B=40 bytes_W=28 bytes_region=760
+  [rand08] |S_f|=1 bytes_B=31 bytes_W=28 bytes_region=904
+  [rand09] |S_f|=1 bytes_B=35 bytes_W=30 bytes_region=904
+  [rand10] |S_f|=1 bytes_B=29 bytes_W=27 bytes_region=504
+  [rand11] |S_f|=1 bytes_B=31 bytes_W=28 bytes_region=304
+  [rand12] |S_f|=1 bytes_B=40 bytes_W=29 bytes_region=696
+  [rand14] |S_f|=1 bytes_B=32 bytes_W=27 bytes_region=304
+  [rand16] |S_f|=1 bytes_B=39 bytes_W=25 bytes_region=504
+  [rand17] |S_f|=1 bytes_B=27 bytes_W=26 bytes_region=856
+  [rand18] |S_f|=1 bytes_B=41 bytes_W=31 bytes_region=600
+  [rand19] |S_f|=1 bytes_B=35 bytes_W=28 bytes_region=904
+  [rand20] |S_f|=1 bytes_B=33 bytes_W=28 bytes_region=856
+  [rand21] |S_f|=1 bytes_B=31 bytes_W=29 bytes_region=616
+  [rand24] |S_f|=1 bytes_B=32 bytes_W=26 bytes_region=616
+  [rand26] |S_f|=1 bytes_B=32 bytes_W=29 bytes_region=744
+  [rand29] |S_f|=1 bytes_B=40 bytes_W=33 bytes_region=792
+  [rand01] |S_f|=1 bytes_B=35 bytes_W=26 bytes_region=504
+  [rand04] |S_f|=1 bytes_B=31 bytes_W=28 bytes_region=600
+  [rand25] |S_f|=1 bytes_B=37 bytes_W=30 bytes_region=456
+== BRANCH: EARLY (E): M* = 0, b = 1 >= 19/28 ==
+results -> /Users/yannikheizmann/github/research/experiments/exp-050-h014-moment-fingerprint/results-e050.json
+total wall-clock: 17.4s

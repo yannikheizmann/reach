@@ -1,0 +1,19 @@
+{
+ "cost": {
+  "cpu_s": 620.579,
+  "wall_s": 621.051
+ },
+ "first_divergence": null,
+ "lane": "lambda196",
+ "mode": "wrapper-verdict",
+ "normalization_rule": "stripped top-level keys ('cost', 'stamp_clock_read', 'mode') + per-secondary-net 'times_sec'; nothing else",
+ "registered_path": "/Users/yannikheizmann/github/research/audits/lambda196-tie-census/results-l196.json",
+ "registered_sha256_after": "2bffb588e98cccf86715eb7e3d00cc8fc0520a5c2f86c4130ba3702f449ecdc5",
+ "registered_sha256_before": "2bffb588e98cccf86715eb7e3d00cc8fc0520a5c2f86c4130ba3702f449ecdc5",
+ "rerun_path": "/Users/yannikheizmann/github/research/audits/lambda196-tie-census/results-l196.wrapper.json",
+ "restore_byte_exact": true,
+ "stamp_clock_read": "Sun Nov 22 07:14:37 CET 2026",
+ "timing_normalized_byte_equal": true,
+ "unit": 212,
+ "verdict": "PASS"
+}

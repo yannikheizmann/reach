@@ -1,0 +1,70 @@
+{
+ "net": 155,
+ "par_key": "e756ec7c60fdfe4ea6fe06a219f6aa31306d3f949ee47723f81a1c210e2cfd00",
+ "params": [
+  [
+   [
+    "1",
+    "0"
+   ],
+   [
+    "-2",
+    "1"
+   ]
+  ],
+  [
+   "0",
+   "-2"
+  ],
+  [
+   [
+    "-2",
+    "-2"
+   ],
+   [
+    "0",
+    "0"
+   ]
+  ],
+  [
+   "-1",
+   "0"
+  ],
+  [
+   "2",
+   "1"
+  ]
+ ],
+ "stratum": {
+  "regimeB_candidates": [],
+  "lvl1_config": null,
+  "flagged": false
+ },
+ "status": "ok",
+ "census": {
+  "n_walls": 0,
+  "n_onbox": 0,
+  "n_functional": 0,
+  "n_dead_on_box": 0,
+  "n_off_box": 0,
+  "n_anomalous_subseg": 0,
+  "n_undetermined_walls": 0,
+  "undetermined_walls": [],
+  "origin_violations": [],
+  "piece_merge_walls": 0,
+  "piece_merge_net": false,
+  "flats_func": [],
+  "n_flats_func": 0,
+  "n_flats_all": 0,
+  "flat_rich": false,
+  "certified_M": "6",
+  "census_box_exceeds_certified": false,
+  "oracle_check": {
+   "n_checked": 10,
+   "n_match": 10
+  },
+  "walls": [],
+  "build_seconds": 0.035,
+  "census_seconds": 0.035
+ }
+}

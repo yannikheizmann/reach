@@ -1,0 +1,103 @@
+{
+ "net": 8242,
+ "par_key": "487ff18cb2c8fa07c8b7e15e0ffab8d6a082f895a1e66db416732db0f1e5f39f",
+ "params": [
+  [
+   [
+    "-2",
+    "1"
+   ],
+   [
+    "1",
+    "-2"
+   ]
+  ],
+  [
+   "-2",
+   "1"
+  ],
+  [
+   [
+    "1",
+    "1"
+   ],
+   [
+    "0",
+    "-1"
+   ]
+  ],
+  [
+   "0",
+   "-2"
+  ],
+  [
+   "2",
+   "-2"
+  ]
+ ],
+ "stratum": {
+  "regimeB_candidates": [],
+  "lvl1_config": null,
+  "flagged": false
+ },
+ "status": "ok",
+ "census": {
+  "n_walls": 2,
+  "n_onbox": 2,
+  "n_functional": 2,
+  "n_dead_on_box": 0,
+  "n_off_box": 0,
+  "n_anomalous_subseg": 0,
+  "n_undetermined_walls": 0,
+  "undetermined_walls": [],
+  "origin_violations": [],
+  "piece_merge_walls": 0,
+  "piece_merge_net": false,
+  "flats_func": [],
+  "n_flats_func": 0,
+  "n_flats_all": 0,
+  "flat_rich": false,
+  "certified_M": "20/3",
+  "census_box_exceeds_certified": false,
+  "oracle_check": {
+   "n_checked": 10,
+   "n_match": 10
+  },
+  "walls": [
+   {
+    "line": [
+     "1",
+     "-2",
+     "1"
+    ],
+    "on_box": true,
+    "n_subseg": 2,
+    "n_zero_jump_subseg": 0,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L1",
+     "L2"
+    ]
+   },
+   {
+    "line": [
+     "2",
+     "-1",
+     "2"
+    ],
+    "on_box": true,
+    "n_subseg": 2,
+    "n_zero_jump_subseg": 0,
+    "n_anomalous_subseg": 0,
+    "functional": true,
+    "origins": [
+     "L1",
+     "L2"
+    ]
+   }
+  ],
+  "build_seconds": 0.036,
+  "census_seconds": 0.036
+ }
+}

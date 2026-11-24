@@ -1,0 +1,17 @@
+{
+ "wrapper_VERDICT": "PASS",
+ "snapshot_sha256": "cca070bc648e10948261794451f8d513db5e030531d851ee2cfb6cbd54b3f421",
+ "registered_sha256_after_rerun": "cca070bc648e10948261794451f8d513db5e030531d851ee2cfb6cbd54b3f421",
+ "registered_record_byte_unchanged": true,
+ "rerun_sha256": "374eb35f9aa1f12c79865b3efcfacaf795bba55bad9914a48e1e2f530d7d5a4e",
+ "leaf_diffs_total": 39,
+ "timing_class_diffs": 39,
+ "non_timing_diffs": 0,
+ "non_timing_diff_detail": [],
+ "rerun_kill": null,
+ "rerun_unchanged_pipeline_control": true,
+ "cost_ledger_isolated": true,
+ "wrapper_cpu_seconds": 14.231,
+ "wrapper_wall_seconds": 14.26,
+ "wrapper_re-run_note": "the l178/l186-wrapper.json pattern: snapshot sha \u2192 a FRESH nice-19 subprocess re-ran the FULL registered \u03bb194 stage (F1a + the host frame leg + the b2-locus census + the 12-cell grid census + the realization probe) into an ISOLATED $TMPDIR path (never touching the registered record or the repo) \u2192 the leaf-diff census is TIMING-CLASS-ONLY (times records; zero non-timing required) \u2192 the registered record re-hashed byte-unchanged (no restore needed \u2014 never overwritten; the sha equality IS the restore verification).  This machine record IS the wrapper verdict (the \u03bb176 prose-only gap never repeats)."
+}

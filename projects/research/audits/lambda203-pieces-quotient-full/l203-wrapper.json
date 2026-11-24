@@ -1,0 +1,41 @@
+{
+ "cost_ledger_structural_match": {
+  "match": true,
+  "n_rows_registered": 670,
+  "n_rows_rerun": 670
+ },
+ "cpu_seconds": 0.043176,
+ "date_stamp": "Sun Nov 22 08:09:20 CET 2026",
+ "lane": "lambda203",
+ "normalized_byte_compare": {
+  "byte_identical": true,
+  "diverging_keys": [],
+  "n_diverging_keys": 0,
+  "n_draws_registered": 665,
+  "n_draws_rerun": 665,
+  "timing_class_leaves": [
+   "cpu_s",
+   "cpu_seconds",
+   "date_stamp",
+   "draw_cpu_s",
+   "mode",
+   "stages_cpu_s",
+   "timing_derived",
+   "wall_s",
+   "wallclock_s"
+  ]
+ },
+ "registered_record_byte_unchanged": true,
+ "rerun": {
+  "cost_ledger_sha256": "cf254cb48364640e0d131a89fd3071834cc67ae6d029df66aa0236eff2a929c8",
+  "nice": 19,
+  "results_sha256": "8e3aea812e15b80f1cf904d5d73099b065414c390ffedbdb541ede4fe4093d41",
+  "wallclock_s": 369.177
+ },
+ "snapshot": {
+  "cost_ledger_sha256": "c177812b04ad49f9e56375412319f277efa5d2cf0ab17d03929ab11c498afdb3",
+  "results_l203_sha256": "1e169f940468ae5703830dcba104e1f8fb331ae738855ebf63d66cc58f190f65"
+ },
+ "unit": 219,
+ "verdict": "WRAPPED-OK"
+}

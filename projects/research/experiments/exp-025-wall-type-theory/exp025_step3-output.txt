@@ -1,0 +1,32 @@
+
+==== nu = 0 ====
+[PASS] H1 nu=0: (1,0) alive(2) at -3+eps, dead(None) at -3-eps — dims1 +eps: 2 / -eps: None
+[PASS] H2 nu=0: (1,1) alive(2) at BOTH -3±eps
+[PASS] H2 nu=0: (1,1) dies only at -4 (2 at -4+eps, not 2 at -4-eps) — dims1 +eps: 2 / -eps: None
+[PASS] H3 nu=0: (0,1) alive(2) at 3-eps, dead at 3+eps — dims1 -eps: 2 / +eps: None
+[PASS] H3 nu=0: (0,0) dies only at +4
+[FAIL] H4/H5 nu=0: key change at -3 == exactly the (1,0) parent death (other parents' dims, their paths, fd sets unchanged) — dims_rest=True paths_equal=False fd_equal=True keys_differ=True
+   (1,0)-parent paths: dead-side 0 entries, alive-side 8 entries
+
+==== nu = 1/2 ====
+[PASS] H1 nu=1/2: (1,0) alive(2) at -3+eps, dead(None) at -3-eps — dims1 +eps: 2 / -eps: None
+[PASS] H2 nu=1/2: (1,1) alive(2) at BOTH -3±eps
+[PASS] H2 nu=1/2: (1,1) dies only at -4 (2 at -4+eps, not 2 at -4-eps) — dims1 +eps: 2 / -eps: None
+[PASS] H3 nu=1/2: (0,1) alive(2) at 3-eps, dead at 3+eps — dims1 -eps: 2 / +eps: None
+[PASS] H3 nu=1/2: (0,0) dies only at +4
+[FAIL] H4/H5 nu=1/2: key change at -3 == exactly the (1,0) parent death (other parents' dims, their paths, fd sets unchanged) — dims_rest=True paths_equal=False fd_equal=False keys_differ=True
+   (1,0)-parent paths: dead-side 0 entries, alive-side 8 entries
+
+==== nu = 3/2 ====
+[PASS] H1 nu=3/2: (1,0) alive(2) at -3+eps, dead(None) at -3-eps — dims1 +eps: 2 / -eps: None
+[PASS] H2 nu=3/2: (1,1) alive(2) at BOTH -3±eps
+[PASS] H2 nu=3/2: (1,1) dies only at -4 (2 at -4+eps, not 2 at -4-eps) — dims1 +eps: 2 / -eps: None
+[PASS] H3 nu=3/2: (0,1) alive(2) at 3-eps, dead at 3+eps — dims1 -eps: 2 / +eps: None
+[PASS] H3 nu=3/2: (0,0) dies only at +4
+[FAIL] H4/H5 nu=3/2: key change at -3 == exactly the (1,0) parent death (other parents' dims, their paths, fd sets unchanged) — dims_rest=True paths_equal=False fd_equal=False keys_differ=True
+   (1,0)-parent paths: dead-side 0 entries, alive-side 8 entries
+
+SUMMARY: 15/18 checks PASS
+  FAILED: H4/H5 nu=0: key change at -3 == exactly the (1,0) parent death (other parents' dims, their paths, fd sets unchanged)
+  FAILED: H4/H5 nu=1/2: key change at -3 == exactly the (1,0) parent death (other parents' dims, their paths, fd sets unchanged)
+  FAILED: H4/H5 nu=3/2: key change at -3 == exactly the (1,0) parent death (other parents' dims, their paths, fd sets unchanged)

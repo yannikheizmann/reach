@@ -1,0 +1,22 @@
+[P] H048-P2 full battery (registration eb94bcb)
+[S] smoke: centered sliver c=0, a=1/2
+[S] smoke: Arm B at a=1/2
+[S]   measured=4 predicted=4 c*=1999/4000
+[S] smoke: Arm A joint enumeration on pencil-vs-pencil2 + the kinked nu pair
+[S]   pencil-vs-pencil2        cells=8 greedy=3 optimal=3
+[S]   pencil-vs-nu-1|-7|0      cells=4 greedy=2 optimal=2
+[S]   pencil-vs-nu-1|-1|1/2    cells=8 greedy=3 optimal=3
+[S] SMOKE CLEAN
+[A] pencil-vs-pencil2        units=10 cells=8 log2*=3 greedy=3 optimal=3 (states=22, lat 2601/2601) PASS
+[A] pencil-vs-nu-1|-7|0      units=9 cells=4 log2*=2 greedy=2 optimal=2 (states=5, lat 2601/2601) PASS
+[A] pencil-vs-nu-1|-1|1/2    units=9 cells=8 log2*=3 greedy=3 optimal=3 (states=23, lat 2601/2601) PASS
+[A] pencil2-vs-bump-1/2      units=18 cells=7 log2*=3 greedy=3 optimal=3 (states=21, lat 2601/2601) PASS
+[A] pencil2-vs-bump-1/8      units=18 cells=7 log2*=3 greedy=3 optimal=3 (states=21, lat 2601/2601) PASS
+[A] pencil2-vs-bump-1/32     units=18 cells=7 log2*=3 greedy=3 optimal=3 (states=21, lat 2601/2601) PASS
+[A] pencil2-vs-bump-1/128    units=18 cells=7 log2*=3 greedy=3 optimal=3 (states=21, lat 2601/2601) PASS
+[B] a=1/2    mu=1/4 1/mu=4 pred=4 meas=4 c*=1999/4000 | random mean=4.1 (muhat=200/801, 2sig=0.40) PASS
+[B] a=1/8    mu=1/16 1/mu=16 pred=16 meas=16 c*=1999/16000 | random mean=15.2 (muhat=50/801, 2sig=1.79) PASS
+[B] a=1/32   mu=1/64 1/mu=64 pred=64 meas=64 c*=1999/64000 | random mean=60.2 (muhat=13/801, 2sig=7.06) PASS
+[B] a=1/128  mu=1/256 1/mu=256 pred=256 meas=256 c*=1999/256000 | random mean=271.9 (muhat=1/267, 2sig=30.77) PASS
+[ADJ] ArmA=True ArmB-law=True random2sig=True -> W
+[TIME] total 17.3s

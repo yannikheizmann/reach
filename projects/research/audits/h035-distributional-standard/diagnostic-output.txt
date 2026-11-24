@@ -1,0 +1,41 @@
+cohort: 36 trained nets
+ 1/36 bump-a0-s0     M=3339380249347185/163522405038118 states= 4 cells=  4 pre=0.0s part=0.0s
+ 2/36 bump-a0-s1     M=52712753311/402734964 states= 4 cells=  3 pre=0.0s part=0.0s
+ 3/36 bump-a0-s2     M=579310598689573/1481865034650 states= 4 cells=  2 pre=0.0s part=0.0s
+ 4/36 bump-a1-s0     M=36215308182517/276787204991 states= 8 cells= 16 pre=0.0s part=0.0s
+ 5/36 bump-a1-s1     M=6016281770113/24880052721 states= 8 cells= 10 pre=0.0s part=0.0s
+ 6/36 bump-a1-s2     M=17673561203067324548/59610616370645717 states= 8 cells=  4 pre=0.0s part=0.0s
+ 7/36 bump-a2-s0     M=3756277655/197271 states=16 cells=  6 pre=0.0s part=0.1s
+ 8/36 bump-a2-s1     M=6863221254701/14944028380 states=16 cells= 17 pre=0.0s part=0.1s
+ 9/36 bump-a2-s2     M=1188551629/86076 states=16 cells=  6 pre=0.0s part=0.1s
+10/36 fold-a0-s0     M=7900736341256/22690282377 states= 4 cells=  4 pre=0.0s part=0.0s
+11/36 fold-a0-s1     M=27969483796/127219463 states= 4 cells=  5 pre=0.0s part=0.0s
+12/36 fold-a0-s2     M=80306353457/6641795 states= 4 cells=  4 pre=0.0s part=0.0s
+13/36 fold-a1-s0     M=214412063265452342163/3259425296736675400 states= 8 cells=  6 pre=0.0s part=0.0s
+14/36 fold-a1-s1     M=5666683914291/18154455176 states= 8 cells=  4 pre=0.0s part=0.0s
+15/36 fold-a1-s2     M=883711687931/739082050 states= 8 cells=  8 pre=0.0s part=0.0s
+16/36 fold-a2-s0     M=271413332829/24610964 states=16 cells= 10 pre=0.0s part=0.1s
+17/36 fold-a2-s1     M=266980579469857853/36103823957438 states=16 cells=  5 pre=0.0s part=0.1s
+18/36 fold-a2-s2     M=6720902257/415989 states=16 cells=  8 pre=0.0s part=0.1s
+19/36 pwl3-a0-s0     M=64133035/177074 states= 4 cells=  6 pre=0.0s part=0.0s
+20/36 pwl3-a0-s1     M=15379894715/17493588 states= 4 cells=  5 pre=0.0s part=0.0s
+21/36 pwl3-a0-s2     M=1416906757707316/6162037497 states= 4 cells=  3 pre=0.0s part=0.0s
+22/36 pwl3-a1-s0     M=53145598015440256775/37993516677243842 states= 8 cells=  7 pre=0.0s part=0.0s
+23/36 pwl3-a1-s1     M=1076308556678134583107/3239235769677866270 states= 8 cells=  4 pre=0.0s part=0.0s
+24/36 pwl3-a1-s2     M=20228113191485/16056095776 states= 8 cells=  6 pre=0.0s part=0.0s
+25/36 pwl3-a2-s0     M=1809405228362/1983052141 states=16 cells=  4 pre=0.0s part=0.1s
+26/36 pwl3-a2-s1     M=54478976806053601137/15833420213555120 states=16 cells=  9 pre=0.0s part=0.1s
+27/36 pwl3-a2-s2     M=84669446351/20911343 states=16 cells= 11 pre=0.0s part=0.1s
+28/36 xor4-a0-s0     M=39295637645647/226722206205 states= 4 cells=  6 pre=0.0s part=0.0s
+29/36 xor4-a0-s1     M=486126261/1922816 states= 4 cells=  7 pre=0.0s part=0.0s
+30/36 xor4-a0-s2     M=24657756027856/140368189457 states= 4 cells=  6 pre=0.0s part=0.0s
+31/36 xor4-a1-s0     M=1265425346/838971 states= 8 cells= 11 pre=0.0s part=0.0s
+32/36 xor4-a1-s1     M=8724389042/15291915 states= 8 cells=  7 pre=0.0s part=0.1s
+33/36 xor4-a1-s2     M=1797266686/1625085 states= 8 cells=  3 pre=0.0s part=0.0s
+34/36 xor4-a2-s0     M=3108209078758147387/2515244184192870 states=16 cells=  5 pre=0.0s part=0.1s
+35/36 xor4-a2-s1     M=1321304132199/378800086 states=16 cells=  7 pre=0.0s part=0.1s
+36/36 xor4-a2-s2     M=114134043862153806905759/39944956648325073275 states=16 cells=  7 pre=0.0s part=0.1s
+
+SLOW (>60s): []
+PATHOLOGICAL: []
+total partition cost over measurable nets: 1.3s

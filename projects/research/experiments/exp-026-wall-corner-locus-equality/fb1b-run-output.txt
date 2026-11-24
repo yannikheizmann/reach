@@ -1,0 +1,28 @@
+F-B-1: Wall--Corner-Locus Equality Law (first-hand run)
+Exact Fractions, no randomness, CPU-only
+eps = 1/256; universe = 408-grid (e13.WS x DS x NUS)
+
+  ... 51/408 points (15s)
+  ... 102/408 points (36s)
+  ... 153/408 points (50s)
+  ... 204/408 points (73s)
+  ... 255/408 points (92s)
+  ... 306/408 points (110s)
+  ... 357/408 points (134s)
+  ... 408/408 points (155s)
+
+points done in 155.2s; mirror check:
+
+=== VERDICT ===
+W_FA 2 points: 144; W_trop (KEY 2) points: 144
+wall&jump (TP): 144
+falsifier A (wall, NO jump): 0  []
+falsifier B (jump, NOT wall): 0  []
+P5' raw-only stratum points (no KEY-2 jump, raw-diff): 45
+   of which nu=-1: 45
+   other raw-only points (PREDICTED NONE): []
+P3' shadowed loci (calm predicted): [('(Fraction(1, 1), Fraction(-5, 1), Fraction(3, 2))', False, []), ('(Fraction(1, 1), Fraction(-4, 1), Fraction(1, 1))', True, ['kink-cancel']), ('(Fraction(1, 1), Fraction(-3, 1), Fraction(1, 2))', False, []), ('(Fraction(1, 1), Fraction(-2, 1), Fraction(-2, 1))', True, ['edge-']), ('(Fraction(1, 1), Fraction(-2, 1), Fraction(0, 1))', True, ['reader-sign', 'edge-']), ('(Fraction(1, 1), Fraction(-1, 1), Fraction(-1, 2))', False, []), ('(Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1))', False, []), ('(Fraction(1, 1), Fraction(1, 1), Fraction(-1, 2))', False, []), ('(Fraction(1, 1), Fraction(2, 1), Fraction(-2, 1))', True, ['edge+']), ('(Fraction(-1, 1), Fraction(-5, 1), Fraction(3, 2))', False, []), ('(Fraction(-1, 1), Fraction(-4, 1), Fraction(1, 1))', True, ['kink-cancel']), ('(Fraction(-1, 1), Fraction(-3, 1), Fraction(1, 2))', False, []), ('(Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1))', True, ['edge-']), ('(Fraction(-1, 1), Fraction(-2, 1), Fraction(0, 1))', True, ['reader-sign', 'edge-']), ('(Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 2))', False, []), ('(Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1))', False, []), ('(Fraction(-1, 1), Fraction(1, 1), Fraction(-1, 2))', False, []), ('(Fraction(-1, 1), Fraction(2, 1), Fraction(-2, 1))', True, ['edge+']), ('(Fraction(2, 1), Fraction(-7, 1), Fraction(3, 2))', False, []), ('(Fraction(2, 1), Fraction(-5, 1), Fraction(1, 2))', False, []), ('(Fraction(2, 1), Fraction(-4, 1), Fraction(0, 1))', True, ['reader-sign', 'edge-']), ('(Fraction(2, 1), Fraction(-3, 1), Fraction(-1, 2))', False, []), ('(Fraction(2, 1), Fraction(-2, 1), Fraction(-1, 1))', False, []), ('(Fraction(2, 1), Fraction(0, 1), Fraction(-2, 1))', False, []), ('(Fraction(2, 1), Fraction(2, 1), Fraction(-1, 1))', False, []), ('(Fraction(2, 1), Fraction(3, 1), Fraction(-1, 2))', False, [])]
+P4 mirror pairs: 136, mismatches: 0 []
+VERDICT: P1' LAW CONFIRMED (W_trop == W_FA, refined)
+
+results -> fb1-results.json (167.6s total)

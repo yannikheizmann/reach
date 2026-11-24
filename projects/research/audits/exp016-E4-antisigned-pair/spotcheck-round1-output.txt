@@ -1,0 +1,51 @@
+BOX = (Fraction(-2, 1), Fraction(2, 1))
+[PASS] P1 A dims1 all 2: True
+[PASS] P2 A paths == {(s,(1,0))} x4, all dim 2: True
+   A paths keys: [((0, 0), (1, 0)), ((0, 1), (1, 0)), ((1, 0), (1, 0)), ((1, 1), (1, 0))]
+   A fd: [((0, 0), (1, 0)), ((0, 1), (1, 0)), ((1, 0), (1, 0)), ((1, 1), (1, 0))]
+   A terms:
+     ((0, 0), (1, 0)) -> (((Fraction(0, 1), Fraction(0, 1)),), (Fraction(1, 1),))
+     ((0, 1), (1, 0)) -> (((Fraction(0, 1), Fraction(1, 5)),), (Fraction(6, 5),))
+     ((1, 0), (1, 0)) -> (((Fraction(1, 5), Fraction(0, 1)),), (Fraction(6, 5),))
+     ((1, 1), (1, 0)) -> (((Fraction(1, 5), Fraction(1, 5)),), (Fraction(7, 5),))
+[PASS] P1 B dims1 all 2: True
+[PASS] P2 B paths == {(s,(1,0))} x4, all dim 2: True
+   B paths keys: [((0, 0), (1, 0)), ((0, 1), (1, 0)), ((1, 0), (1, 0)), ((1, 1), (1, 0))]
+   B fd: [((0, 0), (1, 0)), ((0, 1), (1, 0)), ((1, 0), (1, 0)), ((1, 1), (1, 0))]
+   B terms:
+     ((0, 0), (1, 0)) -> (((Fraction(0, 1), Fraction(0, 1)),), (Fraction(1, 1),))
+     ((0, 1), (1, 0)) -> (((Fraction(0, 1), Fraction(1, 5)),), (Fraction(6, 5),))
+     ((1, 0), (1, 0)) -> (((Fraction(0, 1), Fraction(0, 1)),), (Fraction(1, 1),))
+     ((1, 1), (1, 0)) -> (((Fraction(0, 1), Fraction(1, 5)),), (Fraction(6, 5),))
+[FAIL] P3 A: exactly 8 T1+T2-passing eps2!=0 tuples, all (e2=(1,1),p2=swap): FALSE
+   A hits: [((0, 0), (1, 1), (0, 1), (1, 0)), ((0, 0), (1, 1), (1, 0), (1, 0)), ((0, 1), (1, 1), (0, 1), (1, 0)), ((0, 1), (1, 1), (1, 0), (1, 0)), ((1, 0), (1, 1), (0, 1), (1, 0)), ((1, 0), (1, 1), (1, 0), (1, 0)), ((1, 1), (1, 1), (0, 1), (1, 0)), ((1, 1), (1, 1), (1, 0), (1, 0))]
+   A transports (full): n=2 [((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (0, 1), (1, 0))]
+[FAIL] P4/P5 A transports(full) count == 1: FALSE
+   A transports (fd): n=2 [((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (0, 1), (1, 0))]
+[FAIL] P4/P5 A transports(fd) count == 1: FALSE
+   B transports (full): n=4 [((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (0, 1), (1, 0)), ((1, 0), (0, 0), (0, 1), (0, 1)), ((1, 0), (1, 1), (0, 1), (1, 0))]
+[FAIL] P4/P5 B transports(full) count == 2: FALSE
+   B transports (fd): n=4 [((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (0, 1), (1, 0)), ((1, 0), (0, 0), (0, 1), (0, 1)), ((1, 0), (1, 1), (0, 1), (1, 0))]
+[FAIL] P4/P5 B transports(fd) count == 2: FALSE
+[FAIL] P5 B: flip tuple ((1,0),(1,1),id,swap) in full transports: FALSE
+   D1 self transports (full): [((0, 0), (0, 0), (0, 1), (0, 1))]
+   D4 self transports (full): [((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 0), (0, 1), (0, 1))]
+[PASS] P6 D4 self full count == 2: True
+[PASS] P6 D1 self full count == 1 (identity only): True
+[FAIL] P6 D1 tuple ((0,0),(1,0),swap,id) passes T1+T2: FALSE
+[PASS] P6 D1 that tuple NOT in transports(full): True
+   A row 0: form_vanishing=False duplicate=False
+[PASS] P7 A row 0 not form-vanishing, not duplicate: True
+   A row 1: form_vanishing=False duplicate=False
+[PASS] P7 A row 1 not form-vanishing, not duplicate: True
+   B row 0: form_vanishing=False duplicate=False
+[PASS] P7 B row 0 not form-vanishing, not duplicate: True
+   B row 1: form_vanishing=False duplicate=False
+[PASS] P7 B row 1 not form-vanishing, not duplicate: True
+[PASS] P7b A row 0 strictly forced (vertex test) all parents: True
+[PASS] P7b A row 1 strictly forced (vertex test) all parents: True
+[PASS] P7b B row 0 strictly forced (vertex test) all parents: True
+[PASS] P7b B row 1 strictly forced (vertex test) all parents: True
+[PASS] P5b Variant B f non-constant on the grid: True
+[PASS] P4b Variant A f non-constant on the grid: True
+=== SPOT-CHECK: 17/24 PASS ===

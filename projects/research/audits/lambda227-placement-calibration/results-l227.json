@@ -1,0 +1,289 @@
+{
+ "closure_note_verbatim": "on this surface's landing, the one-seed-law agenda's PLACEMENT layer closes; the remaining layer (the precondition-seed-residual question \u2014 why only one seed per family carries the arithmetic preconditions) stays gated on training-dynamics surfaces (exp-045-adjacent), never a census.",
+ "family_structure": {
+  "fold-a0": {
+   "members": [
+    "fold-a0-s0",
+    "fold-a0-s1",
+    "fold-a0-s2"
+   ],
+   "n_hit_seeds": 1,
+   "one_seed_concentration": true,
+   "per_seed_observed_T3": {
+    "fold-a0-s0": 9,
+    "fold-a0-s1": 0,
+    "fold-a0-s2": 0
+   }
+  },
+  "xor4-a0": {
+   "members": [
+    "xor4-a0-s0",
+    "xor4-a0-s1",
+    "xor4-a0-s2"
+   ],
+   "n_hit_seeds": 1,
+   "one_seed_concentration": true,
+   "per_seed_observed_T3": {
+    "xor4-a0-s0": 0,
+    "xor4-a0-s1": 6,
+    "xor4-a0-s2": 0
+   }
+  }
+ },
+ "kill": [],
+ "lane": "lambda227/unit 243 \u2014 W18-A ONE-SEED PLACEMENT CALIBRATION",
+ "mode": "run227",
+ "ordered_triple_report_only": {
+  "defense_verbatim": "the registered S3 lemma makes the orbit the closed arithmetic unit \u2014 the orderings within an orbit are mechanically co-determined; an ordered-triple granularity would overstate independence by construction.",
+  "families": {
+   "fold-a0": {
+    "below_bar_1_over_20": true,
+    "derivation": "3*(1/3)^9 = 3/19683 = 1/6561",
+    "n_ordered_tuples": 9,
+    "p_ordered": "1/6561"
+   },
+   "xor4-a0": {
+    "below_bar_1_over_20": true,
+    "derivation": "3*(1/3)^6 = 3/729 = 1/243",
+    "n_ordered_tuples": 6,
+    "p_ordered": "1/243"
+   }
+  },
+  "note": "REPORT-ONLY context, never the rule (the \u03bb220 lattice-baseline idiom): the ordered-triple granularity treats each ordered zero-sum tuple as an independent exchangeable unit (fold 9, xor4 6) \u2014 the reading that OVERSTATES independence by construction; the orbit unit binds (the S3-lemma defense)."
+ },
+ "pre_check_orbit_reproduction": {
+  "cohort_orbit_size_tally_mine": {
+   "3": 3,
+   "6": 1
+  },
+  "cohort_orbit_size_tally_stored": {
+   "3": 3,
+   "6": 1
+  },
+  "hit_net_byte_comparisons": {
+   "fold-a0-s0": {
+    "byte_equal_both_ways": true,
+    "canonical_json_sha256_mine": "637581f08575733c39815cda0ee4d63eb41f210fdbd64b8d3bfb3a5cabb39c0a",
+    "canonical_json_sha256_stored": "637581f08575733c39815cda0ee4d63eb41f210fdbd64b8d3bfb3a5cabb39c0a"
+   },
+   "xor4-a0-s1": {
+    "byte_equal_both_ways": true,
+    "canonical_json_sha256_mine": "e86300b3e2f1645afa8c9157b5196f2d22bab6d0ae27734570c2691cfa027f98",
+    "canonical_json_sha256_stored": "e86300b3e2f1645afa8c9157b5196f2d22bab6d0ae27734570c2691cfa027f98"
+   }
+  },
+  "hit_nets_reproduced": {
+   "fold-a0-s0": {
+    "n_products": 18,
+    "n_zero_sum_ordered_value_triples": 9,
+    "orbit_size_multiset": [
+     3,
+     3,
+     3
+    ],
+    "orbits": [
+     {
+      "canonical": [
+       "-7011/16384",
+       "7011/32768",
+       "7011/32768"
+      ],
+      "contribution": 3,
+      "size": 3,
+      "weight_per_member": 1
+     },
+     {
+      "canonical": [
+       "-7749/32768",
+       "7749/65536",
+       "7749/65536"
+      ],
+      "contribution": 3,
+      "size": 3,
+      "weight_per_member": 1
+     },
+     {
+      "canonical": [
+       "-1599/16384",
+       "1599/32768",
+       "1599/32768"
+      ],
+      "contribution": 3,
+      "size": 3,
+      "weight_per_member": 1
+     }
+    ],
+    "products_all_distinct": true,
+    "weighted_total": 9
+   },
+   "xor4-a0-s1": {
+    "n_products": 18,
+    "n_zero_sum_ordered_value_triples": 6,
+    "orbit_size_multiset": [
+     6
+    ],
+    "orbits": [
+     {
+      "canonical": [
+       "-3075/32768",
+       "1107/65536",
+       "5043/65536"
+      ],
+      "contribution": 6,
+      "size": 6,
+      "weight_per_member": 1
+     }
+    ],
+    "products_all_distinct": true,
+    "weighted_total": 6
+   }
+  },
+  "per_net_weighted_total_equals_observed_T3_all_24": true,
+  "reproduced_from": "results-l204.json fm.per_net grids (FRESH implementation, never imported)",
+  "stored_record": "results-l223.json part1.orbit_census",
+  "tally_byte_equal": true,
+  "verdict": "BYTE-EXACT BOTH WAYS (canonical-JSON + deep parsed)"
+ },
+ "primary_leg": {
+  "any_p_below_bar": false,
+  "bar": "1/20",
+  "counterfactual_branch": "(A) CALIBRATED-SURPRISING \u2014 unattainable under the frozen record, kept per the registration idiom's both-way formality",
+  "decided_at": "the register's DATED AMENDMENT 1 (the frozen record); re-derived here from THIS run's own byte-exact reproduction, never from prose",
+  "defense_verbatim": "the registered S3 lemma makes the orbit the closed arithmetic unit \u2014 the orderings within an orbit are mechanically co-determined; an ordered-triple granularity would overstate independence by construction.",
+  "exchangeability_unit": "the orbit",
+  "families": {
+   "fold-a0": {
+    "derivation": "3*(1/3)^3 = 3/27 = 1/9",
+    "ge_bar_1_over_20": true,
+    "hit_net": "fold-a0-s0",
+    "n_orbits": 3,
+    "n_seeds": 3,
+    "orbit_size_multiset": [
+     3,
+     3,
+     3
+    ],
+    "p_F": "1/9",
+    "p_F_decimal": "0.1111111111111111"
+   },
+   "xor4-a0": {
+    "derivation": "3*(1/3)^1 = 3/3 = 1",
+    "ge_bar_1_over_20": true,
+    "hit_net": "xor4-a0-s1",
+    "n_orbits": 1,
+    "n_seeds": 3,
+    "orbit_size_multiset": [
+     6
+    ],
+    "p_F": "1",
+    "p_F_decimal": "1.0"
+   }
+  },
+  "registered_outcome_verbatim": "the one-seed concentration is NOT placement-surprising at orbit granularity: the xor4-side pattern is single-orbit vacuity (a 1-orbit family necessarily concentrates \u2014 zero concentration evidence); the fold-side placement is chance-level at this sample; LEG-1's surviving surprise deflates to placement chance.",
+  "statistic": "p_F = P(all orbits of M_F sit on a single seed | M_F, the orbits exchangeable uniformly over the family's 3 seeds \u2014 the FULL seed set of the family, the hit seed included)",
+  "verdict": "(B) PLACEMENT-CHANCE"
+ },
+ "registration_idiom": "a FULL REGISTRATION \u2014 BOTH LEGS DECIDED BY THE FROZEN RECORD (the register's DATED AMENDMENT 1 KILL-1 restructure; the \u03bb212/\u03bb219 idiom extended to the whole surface, STATED ON THE SURFACE never hidden); ALL REGISTERED OUTPUT PROVISIONAL \u00a728",
+ "reproduction_check": {
+  "byte_match_all_nets_vs_l216": true,
+  "byte_match_all_nets_vs_l223": true,
+  "divergences_vs_l216": [],
+  "divergences_vs_l223": [],
+  "fields_compared_vs_l216_leg2": [
+   "n_draws",
+   "obs_t3",
+   "median",
+   "p95",
+   "p99",
+   "max",
+   "p_ge_obs",
+   "p_ge_1"
+  ],
+  "fields_compared_vs_l223": [
+   "n_draws",
+   "obs_t3",
+   "median",
+   "p95",
+   "p99",
+   "max",
+   "p_ge_obs",
+   "p_ge_1",
+   "n_pos",
+   "cond_p95",
+   "cond_p99",
+   "cond_max",
+   "p_ge_obs_given_pos",
+   "positive_support"
+  ],
+  "n_draws_per_net": 10000,
+  "n_nets": 24,
+  "protocol": "the FULL 24-net canonical protocol: ONE shared LCG (seed 20261122), the \u03bb204 record's own canonical order, W2-then-w3 per net, denominators ascending, draws 1..10000 sequential (the \u03bb223/\u03bb216 idiom)",
+  "q_F_from_rerun_rates_identical": true,
+  "verdict": "RATES BYTE-EQUAL (both records)"
+ },
+ "riders": [
+  "per-family statistics only (the POOLING BAN \u2014 never across families)",
+  "lambda187 AT THIS SAMPLE (the frozen 24-net cohort and its sibling-seed structure \u2014 never a corpus-general claim)",
+  "ARITHMETIC-vs-ACTIVITY (the exchangeability null is arithmetic-layer; never an activity-layer claim)",
+  "the closed lambda204/lambda216/lambda223 substrates READ-ONLY (sha-asserted at load, never written, never staged)"
+ ],
+ "robustness_leg": {
+  "any_q_below_bar": false,
+  "bar": "1/20",
+  "counterfactual_branch": "ROBUST-DIVERGE \u2014 unattainable under the frozen record, kept per the registration idiom's both-way formality",
+  "decided_at": "the register's DATED AMENDMENT 1 (the frozen record); recomputed here exactly from the stored rates, never from prose",
+  "families": {
+   "fold-a0": {
+    "ge_bar_1_over_20": true,
+    "q_F": "40740947333/250000000000",
+    "q_F_decimal": "0.162963789332",
+    "rates_n_pos_over_10000": [
+     "569/10000",
+     "279/5000",
+     "361/5000"
+    ],
+    "seeds": [
+     "fold-a0-s0",
+     "fold-a0-s1",
+     "fold-a0-s2"
+    ],
+    "terms": [
+     "(569/10000)*(4721/5000)*(4639/5000) = 12461509111/250000000000",
+     "(279/5000)*(9431/10000)*(4639/5000) = 12206364111/250000000000",
+     "(361/5000)*(9431/10000)*(4721/5000) = 16073074111/250000000000"
+    ]
+   },
+   "xor4-a0": {
+    "ge_bar_1_over_20": true,
+    "q_F": "12571389677/50000000000",
+    "q_F_decimal": "0.25142779354",
+    "rates_n_pos_over_10000": [
+     "199/2000",
+     "623/10000",
+     "367/2500"
+    ],
+    "seeds": [
+     "xor4-a0-s0",
+     "xor4-a0-s1",
+     "xor4-a0-s2"
+    ],
+    "terms": [
+     "(199/2000)*(9377/10000)*(2133/2500) = 3980227059/50000000000",
+     "(623/10000)*(1801/2000)*(2133/2500) = 2393275059/50000000000",
+     "(367/2500)*(1801/2000)*(9377/10000) = 6197887559/50000000000"
+    ]
+   }
+  },
+  "primary_never_overridden": true,
+  "protocol": "q_F computed EXACTLY (Fractions) from the \u03bb223 registered per-net rates (results-l223.json part2.per_net_conditional.*.n_pos over 10,000 draws); the FULL 24-net canonical machinery re-run as the reproduction check \u2014 NEVER a 6-net sub-run (the machinery's ONE shared LCG stream across nets makes sub-runs non-convergent)",
+  "registered_outcome_verbatim": "the exchangeability reading is robust: the grid-null concentration rate agrees the pattern is not seed-rare.",
+  "statistic": "q_F = P(exactly one of the family's three seeds draws T3 > 0, the other two draw 0 | the seeds' independent per-net grid-nulls)",
+  "verdict": "ROBUST-AGREE"
+ },
+ "sha_pins": {
+  "l216_t3_significance.py (the S2 machinery pin)": "cf54003a84e36cb13c145b52b5e98f7454d4b8c53ba5c5295e7afb8a05bb46db",
+  "results-l204.json": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+  "results-l216.json": "430238b7423d22aa8d72d04887269dbbc10a767eaeddfb18aa27691981efafe6",
+  "results-l223.json": "77fd9249964f7df71e309dfb24a4fbed126948da1762bab44183f162e9f9fe77"
+ }
+}

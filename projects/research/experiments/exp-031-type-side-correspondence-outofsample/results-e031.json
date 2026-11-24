@@ -1,0 +1,3357 @@
+{
+ "points": {
+  "['3', '-6', '1/3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '6', '1/3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '20/3', '1/3']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '-20/3', '1/3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '0', '1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '29/3', '1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '-6', '3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '6', '3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '12', '3']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '-12', '3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '0', '3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '15', '3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '-6', '4']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '6', '4']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '14', '4']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '-14', '4']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '0', '4']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '17', '4']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '-6', '-1/3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '6', '-1/3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '16/3', '-1/3']": {
+   "strata_tags": [
+    "tilted-shadowed"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '-16/3', '-1/3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '0', '-1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '9', '-1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['3', '-6', '0']": {
+   "strata_tags": [
+    "reader-sign",
+    "edge-",
+    "shadowed-corner"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '6', '0']": {
+   "strata_tags": [
+    "reader-sign",
+    "edge+"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '0', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '9', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '13', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '-6', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "edge-"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '6', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "edge+"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '8', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "tilted"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '-8', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "shadowed-corner"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "per_dir": {
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '0', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '-9', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "per_dir": {
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['3', '14', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '-1', '1/3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '1', '1/3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '5/3', '1/3']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '-5/3', '1/3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '0', '1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '14/3', '1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '-1', '3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '1', '3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '7', '3']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '-7', '3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '0', '3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '10', '3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '-1', '4']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '1', '4']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '9', '4']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '-9', '4']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '0', '4']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '12', '4']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '-1', '-1/3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '1', '-1/3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '1/3', '-1/3']": {
+   "strata_tags": [
+    "tilted-shadowed"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '-1/3', '-1/3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '0', '-1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '4', '-1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['1/2', '-1', '0']": {
+   "strata_tags": [
+    "reader-sign",
+    "edge-",
+    "shadowed-corner"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '1', '0']": {
+   "strata_tags": [
+    "reader-sign",
+    "edge+"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '0', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '3/2', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '3', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '-1', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "edge-"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '1', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "edge+"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '3', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "tilted"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '-3', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "shadowed-corner"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "per_dir": {
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '0', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '-3/2', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "per_dir": {
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['1/2', '4', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '-1', '1/3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '1', '1/3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '5/3', '1/3']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '-5/3', '1/3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '0', '1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '14/3', '1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '-1', '3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '1', '3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '7', '3']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '-7', '3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '0', '3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '10', '3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '-1', '4']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '1', '4']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '9', '4']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '-9', '4']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '0', '4']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '12', '4']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '-1', '-1/3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '1', '-1/3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '1/3', '-1/3']": {
+   "strata_tags": [
+    "tilted-shadowed"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '-1/3', '-1/3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '0', '-1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '4', '-1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-1/2', '-1', '0']": {
+   "strata_tags": [
+    "reader-sign",
+    "edge-",
+    "shadowed-corner"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '1', '0']": {
+   "strata_tags": [
+    "reader-sign",
+    "edge+"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '0', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '3/2', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '3', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '-1', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "edge-"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '1', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "edge+"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '3', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "tilted"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '-3', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "shadowed-corner"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "per_dir": {
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '0', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '-3/2', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "per_dir": {
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-1/2', '4', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '-6', '1/3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '6', '1/3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '20/3', '1/3']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '-20/3', '1/3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '0', '1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '29/3', '1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '-6', '3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '6', '3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '12', '3']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '-12', '3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '0', '3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '15', '3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '-6', '4']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '6', '4']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '14', '4']": {
+   "strata_tags": [
+    "tilted"
+   ],
+   "predicted": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '-14', '4']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '0', '4']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '17', '4']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '-6', '-1/3']": {
+   "strata_tags": [
+    "edge-"
+   ],
+   "predicted": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '6', '-1/3']": {
+   "strata_tags": [
+    "edge+"
+   ],
+   "predicted": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '16/3', '-1/3']": {
+   "strata_tags": [
+    "tilted-shadowed"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '-16/3', '-1/3']": {
+   "strata_tags": [
+    "shadowed-corner"
+   ],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '0', '-1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '9', '-1/3']": {
+   "strata_tags": [],
+   "predicted": [],
+   "observed": [],
+   "per_dir": {},
+   "exact": true
+  },
+  "['-3', '-6', '0']": {
+   "strata_tags": [
+    "reader-sign",
+    "edge-",
+    "shadowed-corner"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '6', '0']": {
+   "strata_tags": [
+    "reader-sign",
+    "edge+"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '0', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).cells",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '9', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '13', '0']": {
+   "strata_tags": [
+    "reader-sign"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "parent(1, 1).survP",
+     "parent(1, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "parent(0, 1).survP",
+     "parent(0, 1).survQ",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '-6', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "edge-"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d+": [
+     "parent(1, 0).cells",
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '6', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "edge+"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(0, 0).cells",
+     "parent(0, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '8', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "tilted"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "w-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "d-": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B"
+    ],
+    "n+": [
+     "parent(1, 1).cells",
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '-8', '1']": {
+   "strata_tags": [
+    "kink-cancel",
+    "shadowed-corner"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "per_dir": {
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '0', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '-9', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ],
+   "per_dir": {
+    "n+": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  },
+  "['-3', '14', '1']": {
+   "strata_tags": [
+    "kink-cancel"
+   ],
+   "predicted": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "observed": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ],
+   "per_dir": {
+    "n+": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ],
+    "n-": [
+     "small_globP_B/Q_B/ref_B/f_B",
+     "big_globP_R2/Q_R2/ref_R2/f_R2"
+    ]
+   },
+   "exact": true
+  }
+ },
+ "verdict": {
+  "exact": 144,
+  "total": 144,
+  "k1": 0,
+  "k2": 0,
+  "k3": 0,
+  "k4": 0,
+  "text": "ALL PREDICTIONS HOLD \u2014 Union Law CONFIRMED out-of-sample"
+ }
+}

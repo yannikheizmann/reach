@@ -1,0 +1,71 @@
+CONTINUATION rand01
+  cont 1: consistent over 289 pts, grid-ladder fails 24 (13.7s)
+  cont 2: consistent over 313 pts, grid-ladder fails 9 (31.2s)
+  cont 3: consistent over 322 pts, grid-ladder fails 35 (48.7s)
+  cont 4: consistent over 357 pts, grid-ladder fails 64 (69.2s)
+  cont 5: consistent over 421 pts, grid-ladder fails 32 (94.9s)
+  cont 6: consistent over 453 pts, grid-ladder fails 35 (123.7s)
+  cont 7: consistent over 488 pts, grid-ladder fails 290 (162.6s)
+  cont 8: consistent over 778 pts, grid-ladder fails 45 (247.2s)
+  cont 9: consistent over 823 pts, grid-ladder fails 26 (331.7s)
+  cont 10: consistent over 849 pts, grid-ladder fails 118 (428.5s)
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 7 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 10 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+  cont 11: consistent over 967 pts, grid-clean; cell-wise 17 bad cells -> 37 falsifiers (542.6s)
+  cont 12: INCONSISTENT over 1004 pts (rank 145) (657.7s)
+  certificate: 136 weights, 1163/1163 atoms, integral f = 1, verified=True
+CONTINUATION rand25
+  cont 1: consistent over 289 pts, grid-ladder fails 13 (28.9s)
+  cont 2: consistent over 302 pts, grid-ladder fails 33 (59.1s)
+  cont 3: consistent over 335 pts, grid-ladder fails 62 (100.3s)
+  cont 4: consistent over 397 pts, grid-ladder fails 189 (149.3s)
+  cont 5: consistent over 586 pts, grid-ladder fails 67 (234.9s)
+    NOTE: bad cell with no rational falsifier among 10 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 7 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 10 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 7 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 7 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 7 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 7 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 10 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 9 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 7 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 16 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 7 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+    NOTE: bad cell with no rational falsifier among 11 candidates — recorded
+  cont 6: consistent over 653 pts, grid-clean; cell-wise 27 bad cells -> 17 falsifiers (336.0s)
+  cont 7: consistent over 670 pts, grid-ladder fails 2 (432.4s)
+  cont 8: consistent over 672 pts, grid-ladder fails 18 (552.1s)
+  cont 9: INCONSISTENT over 690 pts (rank 143) (652.5s)
+  certificate: 130 weights, 1565/1565 atoms, integral f = 1, verified=True
+
+CONTINUATION VERDICTS: {
+ "1": {
+  "net": 1,
+  "verdict": "INCONSISTENT",
+  "cert_weights": 136,
+  "cert_verified": true,
+  "constraint_pts": 1004,
+  "seconds": 712.5
+ },
+ "25": {
+  "net": 25,
+  "verdict": "INCONSISTENT",
+  "cert_weights": 130,
+  "cert_verified": true,
+  "constraint_pts": 690,
+  "seconds": 688.8
+ }
+}
+results -> /Users/yannikheizmann/github/research/experiments/exp-037-k3full-library-census/continuation-e037.json

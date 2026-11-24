@@ -1,0 +1,43 @@
+{
+ "cases": [
+  {
+   "stream_n": 1,
+   "walls_truth": 4,
+   "walls_recovered": 4,
+   "matched": 3,
+   "spurious": 1,
+   "missed": 1,
+   "unexplained_crossings": 0,
+   "refine_anomalies": 0,
+   "queries": 282,
+   "q_per_wall": 70.5
+  },
+  {
+   "stream_n": 2,
+   "walls_truth": 3,
+   "walls_recovered": 3,
+   "matched": 3,
+   "spurious": 0,
+   "missed": 0,
+   "unexplained_crossings": 0,
+   "refine_anomalies": 0,
+   "queries": 208,
+   "q_per_wall": 69.33333333333333
+  },
+  {
+   "stream_n": 3,
+   "walls_truth": 4,
+   "walls_recovered": 5,
+   "matched": 3,
+   "spurious": 2,
+   "missed": 1,
+   "unexplained_crossings": 0,
+   "refine_anomalies": 0,
+   "queries": 377,
+   "q_per_wall": 94.25
+  }
+ ],
+ "sweeps": 8,
+ "arm": "adaptive-8",
+ "seconds": 0.4
+}

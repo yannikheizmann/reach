@@ -1,0 +1,62 @@
+{
+ "ast_diff": [
+  "--- AST-original",
+  "+++ AST-copy",
+  "@@ -240,9 +240,9 @@",
+  "                           Name(id='g', ctx=Load())],",
+  "                         keywords=[]),",
+  "                       op=Mod(),",
+  "-                      right=Constant(value=5)),",
+  "+                      right=Constant(value=9)),",
+  "                     op=Sub(),",
+  "-                    right=Constant(value=2))],",
+  "+                    right=Constant(value=4))],",
+  "                 keywords=[]))],",
+  "           decorator_list=[],",
+  "           type_params=[]),"
+ ],
+ "ast_diff_line_count": 14,
+ "byte_diff": [
+  "--- base_rate_census.py\n",
+  "+++ l172_grid_census.py\n",
+  "@@ -109,3 +109,6 @@\n",
+  "     def v():\n",
+  "-        return F(next(g) % 5 - 2)\n",
+  "+        # \u03bb172 (unit 188) THIRD-GRID provenance: the ONE declared\n",
+  "+        # change vs audits/lambda105-census-base-rate/base_rate_census.py \u2014\n",
+  "+        # the widened 9-value integer grid {-4..4}, zero retained (report \u00a73).\n",
+  "+        return F(next(g) % 9 - 4)\n",
+  " \n"
+ ],
+ "control_assertions_PASS": true,
+ "cpu_seconds": 0.24450500000000003,
+ "engine_sha256": "18f7c247da783ab36d2b6585f7333d8b724bd5a114314e5e84c8ea20a5973e91",
+ "engine_sha_pin_OK": true,
+ "generator_copy_sha256": "e841d4889a3734819b8ba50647af0f756fb7275828346297a7e795162211b1b6",
+ "generator_original_sha256": "b4bca89279f13fbe67857f8c15d980be2655ca9c155a886116e9a1dc5915a864",
+ "grid_battery_VERDICT": "PASS",
+ "grid_battery_out_of_grid": 0,
+ "grid_battery_total_values": 140000,
+ "grid_value_histogram": {
+  "-1": 15337,
+  "-2": 15699,
+  "-3": 15713,
+  "-4": 15640,
+  "0": 15556,
+  "1": 15455,
+  "2": 15604,
+  "3": 15504,
+  "4": 15492
+ },
+ "grid_values_declared": [
+  "-4",
+  "-3",
+  "-2",
+  "-1",
+  "0",
+  "1",
+  "2",
+  "3",
+  "4"
+ ]
+}

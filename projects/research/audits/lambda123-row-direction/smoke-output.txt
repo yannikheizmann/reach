@@ -1,0 +1,29 @@
+[0.1s] machinery loaded
+[0.1s] machinery loaded (rp, reps, tropics)
+[0.1s] λ99 profile.py imported (par_key, build_params)
+[0.3s] fidelity: 10000/10000 par_keys byte-match keys-fg-p1b.json
+battery: 12 samples x 3 tiers, FAILS = 0
+[0.6s] engine cross-check (f_eval vs rp.forward, 17x17 on [-4,4]^2): disagreements = 0
+[0.6s] === BATTERIES (positive control FIRST) ===
+  BATTERY T1': PASS — off-box-kill D-move of a box-live-but-masked unit: ADMITTED, genuine, type (ii) (after-state B1-killable), (V) clean, f ≡ 0 on both sides — the hand-verified positive control reproduces
+  BATTERY T2': PASS — VISIBLE unit: all three direction changes REJECTED with the frozen constructive mismatches ((1,0): f_old=1≠0=f_new; (1,−1) mismatch; (c): f_old=2≠1=f_new) and the (V) classifier flags visibility on the correct side — necessity corroborated incl. the nonzero-bias regression control
+  BATTERY T3': PASS — masked-active instance: ADMITTED, unit box-active in BOTH states (walls x=0 and y=0 cross the box), (V) clean, f ≡ 0 — tagged type (i) const-on-box/masked
+  BATTERY T4': PASS — saturated-remix probe: the PURE move REJECTED (mismatch (2,2): 16 ≠ 25 [corrected hand value, dated layer L-A]; visibility flagged) while the compensated variant is box-f-equal (off-box divergent) — the out-of-family boundary recorded; lemma (α): 0/24 bias+column-i compensations absorb it
+  BATTERY T5': PASS — dead-row revival into an off-box kill position: ADMITTED (unit globally f-irrelevant before, masked after), tagged revival
+  BATTERY T6': PASS — (D) DECOUPLING COUNTEREXAMPLE machine-verified — per-reader REJECTED (reader 0 at (1,−1): g=2 vs g′=1) yet f ≡ 0 exactly on the box (identical readers, cancelling outw (1,−1)) — recorded, never silenced (type iii)
+[0.6s] === D STREAM BATTERY ===
+[5.4s] D-stream pilot: 4.8s / 2640 inst -> projection 194s; SMOKE
+[6.4s] D-stream battery: admitted=774 rejected=2394 (vacuous 336, tags {'i-masked': 593, 'ii-off-box-kill': 119, 'revival-kill': 24, 'revival-active': 38}); corroboration failures=0; (V) failures=0; necessity vertex mismatches=2394; (D) candidates=0 counterexamples=0 (escalations 0, cap hit: False); involution fails=0
+[6.4s] ground truth loaded: 91 pairs across 12 groups
+[10.6s] build_params()[n-1] cross-check: 65 frozen endpoints byte-equal
+cohorts: strict=2 witnesses=0 degenerate=0
+  (SMOKE: partial pair set — the λ117 baseline numbers are only checkable in the full run)
+
+===== λ123 EXTENDED CENSUS SUMMARY (frozen bars, read exactly as frozen) =====
+pairs: 6  connected@C: 4  scope@C: 2  unconnected@C: 0  connected@2: 6
+R-only baseline (λ117 reproduction): connected@C=4 scope@C=2 unconnected@C=0 strict54=0 kills=0/14 -> DOES NOT REPRODUCE (LOUD FAIL)
+BAR-VACUOUS-CHARACTERIZATION: FIRES (gates g1=True g2=True g3=True g4=True stream_ok=True)
+BAR-KILL-2: FALSIFIED (86/88 hits: [])
+BAR-RESIDUE-2: FALSIFIED (residue 0/14: []; found-but-unverified: [])
+hard failures: []
+DONE 21s (total 22s)

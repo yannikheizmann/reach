@@ -1,0 +1,27 @@
+[smoke] pencil2 + bump-1/2, full protocol + legs 1-3 (skeleton §6)
+[net] pencil2: A=5q (halted-certified), R=5q (halted-certified)
+[net] bump-1/2: A=2849q (halted-certified), R=20074q (halted-certified)
+[smoke] ALL GREEN (legs 1-3, leg 5 on pencil2, both arms halted certified)
+[fire] full frozen universe (6 nets, both arms)
+[net] pencil2: A=5q (halted-certified), R=5q (halted-certified)
+[net] bump-1/2: A=2849q (halted-certified), R=20074q (halted-certified)
+[net] bump-1/8: A=2849q (halted-certified), R=20074q (halted-certified)
+[net] bump-1/32: A=11225q (halted-certified), R=117605q (halted-certified)
+[net] bump-1/128: A=16384q (CAP-EXHAUSTED), R=262144q (CAP-EXHAUSTED)
+[net] nu-1|-7|0: A=5q (halted-certified), R=5q (halted-certified)
+[net] pencil2: A=5q (halted-certified), R=5q (halted-certified)
+[net] bump-1/2: A=2849q (halted-certified), R=20074q (halted-certified)
+[net] bump-1/8: A=2849q (halted-certified), R=20074q (halted-certified)
+[net] bump-1/32: A=11225q (halted-certified), R=117605q (halted-certified)
+[net] bump-1/128: A=16384q (CAP-EXHAUSTED), R=262144q (CAP-EXHAUSTED)
+[net] nu-1|-7|0: A=5q (halted-certified), R=5q (halted-certified)
+[P-DET] byte-identical (timings excluded) — leg 4 GREEN
+[done] results-h050p1.json written; wall 97.666s
+
+[exchange-rate table] (A-total vs R-total vs |S|+2 rank bound)
+     pencil2  D=  1  |S|=     3  A=     5 (halted-certi)  R=     5 (halted-certi)  bound=5
+    bump-1/2  D= 48  |S|=  2847  A=  2849 (halted-certi)  R= 20074 (halted-certi)  bound=2849
+    bump-1/8  D= 48  |S|=  2847  A=  2849 (halted-certi)  R= 20074 (halted-certi)  bound=2849
+   bump-1/32  D= 96  |S|= 11223  A= 11225 (halted-certi)  R=117605 (halted-certi)  bound=11225
+  bump-1/128  D=384  |S|=179759  A= 16384 (CAP-EXHAUSTE)  R=262144 (CAP-EXHAUSTE)  bound=179761
+   nu-1|-7|0  D=  1  |S|=     3  A=     5 (halted-certi)  R=     5 (halted-certi)  bound=5

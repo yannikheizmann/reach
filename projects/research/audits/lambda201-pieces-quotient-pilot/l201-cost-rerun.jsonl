@@ -1,0 +1,14 @@
+{"cpu_s": 0.333576, "date_stamp": "Sun Nov 22 07:56:11 CET 2026", "notes": "the 3 draws vs grid11/l105/cohort byte-tuple identity", "stage": "L0_freshness", "wall_s": 0.0}
+{"cpu_s": 1.78625, "date_stamp": "Sun Nov 22 07:56:11 CET 2026", "notes": "F1b/c/d: form stream byte-equal; keys byte-equal; compile == frozen class value", "stage": "L0_anchor_rand02", "wall_s": 0.0}
+{"cpu_s": 0.125962, "date_stamp": "Sun Nov 22 07:56:11 CET 2026", "notes": "F1b/c/d: form stream byte-equal; keys byte-equal; compile == frozen class value", "stage": "L0_anchor_rand14", "wall_s": 0.0}
+{"cpu_s": 0.04194, "date_stamp": "Sun Nov 22 07:56:11 CET 2026", "notes": "status=ok pieces=0 match=no", "stage": "draw_1", "wall_s": 0.0}
+{"cpu_s": 0.262859, "date_stamp": "Sun Nov 22 07:56:11 CET 2026", "notes": "status=ok pieces=61 match=no", "stage": "draw_2", "wall_s": 0.0}
+{"cpu_s": 0.869524, "date_stamp": "Sun Nov 22 07:56:11 CET 2026", "notes": "status=ok pieces=176 match=no", "stage": "draw_3", "wall_s": 0.0}
+{"cpu_s": 3.434831, "date_stamp": "Sun Nov 22 07:56:11 CET 2026", "notes": "the whole probe process (incl. L0 controls)", "stage": "probe_all", "wall_s": 3.44831}
+{"cpu_s": 0.369266, "date_stamp": "Sun Nov 22 07:56:24 CET 2026", "notes": "the 3 draws vs grid11/l105/cohort byte-tuple identity", "stage": "L0_freshness", "wall_s": 0.0}
+{"cpu_s": 1.79593, "date_stamp": "Sun Nov 22 07:56:24 CET 2026", "notes": "F1b/c/d: form stream byte-equal; keys byte-equal; compile == frozen class value", "stage": "L0_anchor_rand02", "wall_s": 0.0}
+{"cpu_s": 0.126496, "date_stamp": "Sun Nov 22 07:56:24 CET 2026", "notes": "F1b/c/d: form stream byte-equal; keys byte-equal; compile == frozen class value", "stage": "L0_anchor_rand14", "wall_s": 0.0}
+{"cpu_s": 0.040466, "date_stamp": "Sun Nov 22 07:56:24 CET 2026", "notes": "status=ok pieces=0 match=no", "stage": "draw_1", "wall_s": 0.0}
+{"cpu_s": 0.259204, "date_stamp": "Sun Nov 22 07:56:24 CET 2026", "notes": "status=ok pieces=61 match=no", "stage": "draw_2", "wall_s": 0.0}
+{"cpu_s": 0.869505, "date_stamp": "Sun Nov 22 07:56:24 CET 2026", "notes": "status=ok pieces=176 match=no", "stage": "draw_3", "wall_s": 0.0}
+{"cpu_s": 3.475312, "date_stamp": "Sun Nov 22 07:56:24 CET 2026", "notes": "the whole probe process (incl. L0 controls)", "stage": "probe_all", "wall_s": 3.58449}

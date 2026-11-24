@@ -1,0 +1,6 @@
+WP-P5 executor — start Sun Nov 22 13:59:36 CET 2026
+python 3.12.0
+SMOKE BATTERY
+smoke done: 65 checks, 0 fails
+SMOKE-ONLY: registered run skipped by flag
+ALL SMOKE PASS

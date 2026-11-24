@@ -1,0 +1,27 @@
+loader_ok: True
+== honest nets ==
+nu-1|-7|-2      V=6 E_raw=7 E_fix=7 F=2 euler_raw=1 euler_fix=1 dup_entries=0
+nu-1|-7|-1      V=6 E_raw=7 E_fix=7 F=2 euler_raw=1 euler_fix=1 dup_entries=0
+nu-1|-7|-1/2    V=6 E_raw=7 E_fix=7 F=2 euler_raw=1 euler_fix=1 dup_entries=0
+nu-1|-7|0       V=6 E_raw=7 E_fix=7 F=2 euler_raw=1 euler_fix=1 dup_entries=0
+tr-bump-a0-s0   V=4 E_raw=4 E_fix=4 F=1 euler_raw=1 euler_fix=1 dup_entries=0
+tr-bump-a1-s0   V=32 E_raw=49 E_fix=45 F=14 euler_raw=-3 euler_fix=1 dup_entries=4
+tr-bump-a2-s1   V=41 E_raw=54 E_fix=54 F=14 euler_raw=1 euler_fix=1 dup_entries=0
+pencil          V=4 E_raw=5 E_fix=5 F=2 euler_raw=1 euler_fix=1 dup_entries=0
+pencil2         V=10 E_raw=13 E_fix=13 F=4 euler_raw=1 euler_fix=1 dup_entries=0
+
+== offending points on tr-bump-a1-s0 ==
+point (Fraction(1902371, 1590191), Fraction(-6155009, 3180382)): wall 0 split x2; 5 walls through: [(0, ('29', '-88', '-205')), (4, ('353', '147', '-109')), (10, ('354', '314', '-7')), (12, ('377', '-1144', '-1721')), (22, ('158168', '137794', '-24009'))]
+point (Fraction(848739, 459251), Fraction(-790148, 459251)): wall 2 split x2; 3 walls through: [(2, ('29', '-88', '-205')), (8, ('354', '314', '-7')), (20, ('157530', '139730', '-19499'))]
+point (Fraction(83907, 63284), Fraction(-93185, 63284)): wall 10 split x2; 5 walls through: [(0, ('29', '-88', '-205')), (6, ('353', '147', '-109')), (10, ('354', '314', '-7')), (19, ('92201', '40597', '-7773')), (22, ('158168', '137794', '-24009'))]
+point (Fraction(909066181, 601492502), Fraction(-938676185, 601492502)): wall 22 split x2; 5 walls through: [(0, ('29', '-88', '-205')), (6, ('353', '147', '-109')), (10, ('354', '314', '-7')), (19, ('92201', '40597', '-7773')), (22, ('158168', '137794', '-24009'))]
+
+== a1-s0 mutants ==
+bump/tr-bump-a1-s0/1/16          euler_raw=-7 euler_fix=1 dup=8 OK
+bump/tr-bump-a1-s0/1/2           euler_raw=-6 euler_fix=1 dup=7 OK
+bump/tr-bump-a1-s0/1/256         euler_raw=-7 euler_fix=1 dup=8 OK
+bump/tr-bump-a1-s0/1/4096        euler_raw=-7 euler_fix=1 dup=8 OK
+phantom/tr-bump-a1-s0/1/16       euler_raw=-3 euler_fix=1 dup=4 OK
+phantom/tr-bump-a1-s0/1/4096     euler_raw=-3 euler_fix=1 dup=4 OK
+
+diagnosis: split_pts double-counts under >=3-wall concurrency (pairwise appends); dedup restores Euler=1 everywhere iff all euler_fix above are 1.

@@ -1,0 +1,7189 @@
+{
+"(Fraction(1, 1), Fraction(-7, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-7, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-7, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-7, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-7, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-7, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-7, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-7, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-5, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-5, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-5, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-5, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-5, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-5, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-5, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-5, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-4, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-4, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-4, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-4, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-4, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-4, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-4, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-4, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-3, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-3, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-2, 1), Fraction(-2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-2, 1), Fraction(-1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-2, 1), Fraction(-1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-2, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-2, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-2, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-2, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-2, 1), Fraction(2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-3, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-3, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-3, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-1, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-1, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-1, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(-1, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(-1, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(0, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(0, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(0, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(0, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(0, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(1, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(1, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(1, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(1, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(1, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(3, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(3, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(2, 1), Fraction(-2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(2, 1), Fraction(-1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(2, 1), Fraction(-1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(2, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(2, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(2, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(2, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(2, 1), Fraction(2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(3, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+"
+],
+"diffs": {
+"w+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(3, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(3, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(4, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(4, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(4, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(4, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(4, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(4, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"big.P_B",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(4, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(4, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(5, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(5, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(5, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(5, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(5, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(5, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(5, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+"
+],
+"diffs": {
+"w+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(5, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(7, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(7, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(7, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(7, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(7, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(7, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(1, 1), Fraction(7, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(1, 1), Fraction(7, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-7, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-7, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-7, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-7, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-7, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-7, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-7, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-7, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-5, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-5, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-5, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-5, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-5, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-5, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-5, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-5, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-4, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-4, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-4, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-4, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-4, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-4, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-4, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-4, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d+"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-2, 1), Fraction(-1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d+"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-2, 1), Fraction(-1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d+"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-2, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d+",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-2, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d+"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-2, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d+",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-2, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d+"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-2, 1), Fraction(2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d+"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-3, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(-1, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(0, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(0, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(0, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(0, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(1, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(1, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(1, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(1, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(1, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(3, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(3, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(2, 1), Fraction(-2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(2, 1), Fraction(-1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(2, 1), Fraction(-1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(2, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(2, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(2, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(2, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(2, 1), Fraction(2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(3, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-",
+"n+"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(3, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(3, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(4, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(4, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(4, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(4, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(4, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(4, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"big.P_B",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(4, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(4, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(5, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(5, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(5, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(5, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(5, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(5, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(5, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w-",
+"d-",
+"n+"
+],
+"diffs": {
+"w+": [],
+"w-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d+": [],
+"d-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(5, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(7, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(7, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(7, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(7, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(7, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(7, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(-1, 1), Fraction(7, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(-1, 1), Fraction(7, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-7, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-7, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-7, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-7, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-7, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-7, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-7, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-7, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-5, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-5, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-5, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-5, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-5, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-5, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-5, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-5, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-4, 1), Fraction(-2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-4, 1), Fraction(-1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-4, 1), Fraction(-1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-4, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-4, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-4, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [
+"big.P_B"
+],
+"n-": [
+"big.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-4, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-4, 1), Fraction(2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d+"
+],
+"diffs": {
+"w+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [
+"p(1, 0).cells_P",
+"p(1, 0).cells_Q",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-3, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-3, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-2, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-2, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-2, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-2, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-2, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-2, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-2, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-2, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-3, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-3, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-3, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-1, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-1, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-1, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(-1, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(-1, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(0, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(0, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(0, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(0, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(0, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(0, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(0, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(0, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(1, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(1, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(1, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(1, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(1, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 2), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 2), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 2), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 2), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(3, 2), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 2), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(3, 2), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 2), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(2, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(2, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(2, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(2, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(2, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(2, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(3, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(3, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(3, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(4, 1), Fraction(-2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(4, 1), Fraction(-1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(4, 1), Fraction(-1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(4, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(4, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(4, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(4, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(4, 1), Fraction(2, 1))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-"
+],
+"diffs": {
+"w+": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(0, 0).cells_P",
+"p(0, 0).cells_Q",
+"p(0, 1).cells_P",
+"p(0, 1).cells_Q",
+"small.P_B",
+"small.ref_B"
+],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(5, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(5, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(5, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(5, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(5, 1), Fraction(1, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+"
+],
+"diffs": {
+"w+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(5, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(5, 1), Fraction(3, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(5, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(7, 1), Fraction(-2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(7, 1), Fraction(-1, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(7, 1), Fraction(-1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(7, 1), Fraction(0, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"p(1, 1).survP",
+"p(1, 1).survQ",
+"small.Q_B"
+],
+"n-": [
+"big.Q_B",
+"p(0, 1).survP",
+"p(0, 1).survQ",
+"small.Q_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(7, 1), Fraction(1, 2))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(7, 1), Fraction(1, 1))": {
+"jump": true,
+"jump_dirs": [
+"n+",
+"n-"
+],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [
+"big.P_B",
+"small.P_B"
+],
+"n-": [
+"big.P_B",
+"small.P_B"
+]
+}
+},
+"(Fraction(2, 1), Fraction(7, 1), Fraction(3, 2))": {
+"jump": true,
+"jump_dirs": [
+"w+",
+"d-",
+"n+"
+],
+"diffs": {
+"w+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"w-": [],
+"d+": [],
+"d-": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n+": [
+"p(1, 1).cells_P",
+"p(1, 1).cells_Q",
+"small.P_B",
+"small.Q_B",
+"small.ref_B"
+],
+"n-": []
+}
+},
+"(Fraction(2, 1), Fraction(7, 1), Fraction(2, 1))": {
+"jump": false,
+"jump_dirs": [],
+"diffs": {
+"w+": [],
+"w-": [],
+"d+": [],
+"d-": [],
+"n+": [],
+"n-": []
+}
+}
+}

@@ -1,0 +1,5151 @@
+{
+ "points": {
+  "(Fraction(1, 1), Fraction(-7, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-7, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-7, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-7, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-7, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-7, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-7, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-7, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-5, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-5, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-5, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-5, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-5, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-5, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-5, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-5, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-4, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-4, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-4, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-4, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-4, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-4, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel",
+    "shadowed-corner"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-4, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-4, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-3, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-3, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-2, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-",
+    "tilted-shadowed"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-2, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-2, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-2, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign",
+    "edge-",
+    "shadowed-corner"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-2, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-2, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel",
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-2, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-2, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-3, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-3, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-3, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-3, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-1, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-1, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-1, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(-1, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(-1, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(0, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [
+    "tilted-shadowed",
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(0, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(0, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(0, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(0, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(1, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(1, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [
+    "tilted-shadowed"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(1, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(1, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(1, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(3, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(3, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(2, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+",
+    "shadowed-corner"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(2, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(2, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(2, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign",
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(2, 1), Fraction(1, 2))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(2, 1), Fraction(1, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "kink-cancel",
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(2, 1), Fraction(3, 2))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(2, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(3, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(3, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "tilted"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+"
+   ],
+   "mech": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(3, 1), Fraction(1, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(3, 1), Fraction(3, 2))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(3, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(4, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(4, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(4, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(4, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(4, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(4, 1), Fraction(1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "kink-cancel",
+    "tilted"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(4, 1), Fraction(3, 2))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(4, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(5, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(5, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(5, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(5, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(5, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(5, 1), Fraction(1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(5, 1), Fraction(3, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "tilted"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+"
+   ],
+   "mech": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(5, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(7, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(7, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(7, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(7, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(7, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(7, 1), Fraction(1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(1, 1), Fraction(7, 1), Fraction(3, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(1, 1), Fraction(7, 1), Fraction(2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-7, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-7, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-7, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-7, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-7, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-7, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-7, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-7, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-5, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-5, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-5, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-5, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-5, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-5, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-5, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-5, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-4, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-4, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-4, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-4, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-4, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-4, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel",
+    "shadowed-corner"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-4, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-4, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-3, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-3, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-",
+    "tilted-shadowed"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-2, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-2, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-2, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign",
+    "edge-",
+    "shadowed-corner"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d+",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-2, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-2, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel",
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d+",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-2, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-2, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-3, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-3, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-3, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-3, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-1, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-1, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-1, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(-1, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(-1, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(0, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [
+    "tilted-shadowed",
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(0, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(0, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(0, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(1, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(1, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [
+    "tilted-shadowed"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(1, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(3, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(3, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(2, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+",
+    "shadowed-corner"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(2, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(2, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(2, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign",
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(2, 1), Fraction(1, 2))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(2, 1), Fraction(1, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "kink-cancel",
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(2, 1), Fraction(3, 2))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(2, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(3, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(3, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "tilted"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-",
+    "n+"
+   ],
+   "mech": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(3, 1), Fraction(1, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(3, 1), Fraction(3, 2))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(3, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(4, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(4, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(4, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(4, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(4, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(4, 1), Fraction(1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "kink-cancel",
+    "tilted"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(4, 1), Fraction(3, 2))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(4, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(5, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(5, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(5, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(5, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(5, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(5, 1), Fraction(1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(5, 1), Fraction(3, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "tilted"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w-",
+    "d-",
+    "n+"
+   ],
+   "mech": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(5, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(7, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(7, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(7, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(7, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(7, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(7, 1), Fraction(1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(-1, 1), Fraction(7, 1), Fraction(3, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(-1, 1), Fraction(7, 1), Fraction(2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-7, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-7, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-7, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-7, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-7, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-7, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-7, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-7, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-5, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-5, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-5, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-5, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-5, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-5, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-5, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-5, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-4, 1), Fraction(-2, 1))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-4, 1), Fraction(-1, 1))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-4, 1), Fraction(-1, 2))": {
+   "class": "CIIIp",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-4, 1), Fraction(0, 1))": {
+   "class": "CIIIo",
+   "strata": [
+    "reader-sign",
+    "edge-",
+    "shadowed-corner"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-4, 1), Fraction(1, 2))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-4, 1), Fraction(1, 1))": {
+   "class": "CIII",
+   "strata": [
+    "kink-cancel",
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-4, 1), Fraction(3, 2))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-4, 1), Fraction(2, 1))": {
+   "class": "CIII",
+   "strata": [
+    "edge-"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d+"
+   ],
+   "mech": [
+    "parent(1, 0).cells",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-3, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-3, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-3, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-2, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-2, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-2, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-2, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-2, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-2, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-2, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-2, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-3, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-3, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-3, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-1, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-1, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-1, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(-1, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(-1, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(0, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [
+    "tilted-shadowed",
+    "shadowed-corner"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(0, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(0, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(0, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(0, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(0, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(0, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(0, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(1, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(1, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(1, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(1, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(1, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 2), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 2), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 2), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 2), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(3, 2), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 2), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(3, 2), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 2), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(2, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [
+    "tilted-shadowed"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(2, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(2, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(2, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(2, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(2, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 1), Fraction(-2, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 1), Fraction(-1, 1))": {
+   "class": "CIm",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 1), Fraction(-1, 2))": {
+   "class": "CIm",
+   "strata": [
+    "tilted-shadowed"
+   ],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 1), Fraction(0, 1))": {
+   "class": "CIo",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(3, 1), Fraction(1, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 1), Fraction(1, 1))": {
+   "class": "CI",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(3, 1), Fraction(3, 2))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(3, 1), Fraction(2, 1))": {
+   "class": "CI",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(4, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(4, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(4, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(4, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign",
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(4, 1), Fraction(1, 2))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(4, 1), Fraction(1, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "kink-cancel",
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(4, 1), Fraction(3, 2))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(4, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "edge+"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-"
+   ],
+   "mech": [
+    "parent(0, 0).cells",
+    "parent(0, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(5, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(5, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(5, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(5, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(5, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "tilted"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+"
+   ],
+   "mech": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(5, 1), Fraction(1, 1))": {
+   "class": "CIIa",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(5, 1), Fraction(3, 2))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(5, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(7, 1), Fraction(-2, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(7, 1), Fraction(-1, 1))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(7, 1), Fraction(-1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(7, 1), Fraction(0, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "reader-sign"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "parent(0, 1).survP",
+    "parent(0, 1).survQ",
+    "parent(1, 1).survP",
+    "parent(1, 1).survQ",
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(7, 1), Fraction(1, 2))": {
+   "class": "CIIb",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  },
+  "(Fraction(2, 1), Fraction(7, 1), Fraction(1, 1))": {
+   "class": "CIIb",
+   "strata": [
+    "kink-cancel"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "n+",
+    "n-"
+   ],
+   "mech": [
+    "small_globP_B/Q_B/ref_B/f_B",
+    "big_globP_R2/Q_R2/ref_R2/f_R2"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(7, 1), Fraction(3, 2))": {
+   "class": "CIIb",
+   "strata": [
+    "tilted"
+   ],
+   "wfa": true,
+   "jump": true,
+   "dirs": [
+    "w+",
+    "d-",
+    "n+"
+   ],
+   "mech": [
+    "parent(1, 1).cells",
+    "small_globP_B/Q_B/ref_B/f_B"
+   ]
+  },
+  "(Fraction(2, 1), Fraction(7, 1), Fraction(2, 1))": {
+   "class": "CIIa",
+   "strata": [],
+   "wfa": false,
+   "jump": false,
+   "dirs": [],
+   "mech": []
+  }
+ },
+ "wfa_count": 0,
+ "wtrop_count": 0,
+ "verdict": {
+  "wfa": 144,
+  "wtrop": 144,
+  "tp": 144,
+  "fa": 0,
+  "fb": 0,
+  "fa_list": [],
+  "fb_list": [],
+  "p3": [
+   [
+    "(Fraction(1, 1), Fraction(-5, 1), Fraction(3, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-4, 1), Fraction(1, 1))",
+    true,
+    [
+     "kink-cancel"
+    ]
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-3, 1), Fraction(1, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-2, 1), Fraction(-2, 1))",
+    true,
+    [
+     "edge-"
+    ]
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-2, 1), Fraction(0, 1))",
+    true,
+    [
+     "reader-sign",
+     "edge-"
+    ]
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-1, 1), Fraction(-1, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(1, 1), Fraction(1, 1), Fraction(-1, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(1, 1), Fraction(2, 1), Fraction(-2, 1))",
+    true,
+    [
+     "edge+"
+    ]
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-5, 1), Fraction(3, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-4, 1), Fraction(1, 1))",
+    true,
+    [
+     "kink-cancel"
+    ]
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-3, 1), Fraction(1, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-2, 1), Fraction(-2, 1))",
+    true,
+    [
+     "edge-"
+    ]
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-2, 1), Fraction(0, 1))",
+    true,
+    [
+     "reader-sign",
+     "edge-"
+    ]
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(1, 1), Fraction(-1, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(2, 1), Fraction(-2, 1))",
+    true,
+    [
+     "edge+"
+    ]
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-7, 1), Fraction(3, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-5, 1), Fraction(1, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-4, 1), Fraction(0, 1))",
+    true,
+    [
+     "reader-sign",
+     "edge-"
+    ]
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-3, 1), Fraction(-1, 2))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-2, 1), Fraction(-1, 1))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(2, 1), Fraction(0, 1), Fraction(-2, 1))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(2, 1), Fraction(2, 1), Fraction(-1, 1))",
+    false,
+    []
+   ],
+   [
+    "(Fraction(2, 1), Fraction(3, 1), Fraction(-1, 2))",
+    false,
+    []
+   ]
+  ],
+  "raw_only": [
+   [
+    "(Fraction(1, 1), Fraction(-7, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-5, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-4, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-3, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-3, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-1, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(-1, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(0, 1), Fraction(-1, 1))",
+    [
+     "tilted-shadowed",
+     "shadowed-corner"
+    ],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(1, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(1, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(3, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(3, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(4, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(5, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(1, 1), Fraction(7, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-7, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-5, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-4, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-3, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-3, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-1, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(-1, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(0, 1), Fraction(-1, 1))",
+    [
+     "tilted-shadowed",
+     "shadowed-corner"
+    ],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(1, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(1, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(3, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(3, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(4, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(5, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(-1, 1), Fraction(7, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-7, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-5, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-3, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-2, 1), Fraction(-1, 1))",
+    [
+     "shadowed-corner"
+    ],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-3, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-1, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(-1, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(0, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(1, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(1, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(3, 2), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(2, 1), Fraction(-1, 1))",
+    [
+     "tilted-shadowed"
+    ],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(3, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(5, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ],
+   [
+    "(Fraction(2, 1), Fraction(7, 1), Fraction(-1, 1))",
+    [],
+    "-1"
+   ]
+  ],
+  "mirror_pairs": 136,
+  "mirror_bad": [],
+  "elapsed_s": 167.6
+ }
+}

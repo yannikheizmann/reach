@@ -1,0 +1,502 @@
+m007_sidefree_probe26 — the D5 (r2) specimen — run 2 (run 1 FAILED 13/500, preserved; registered 2026-11-19)
+PASS P26-1 A c0=0 t=-1/2
+PASS P26-1 A c0=0 t=-1/4
+PASS P26-1 A c0=0 t=0
+PASS P26-1 A c0=0 t=1/4
+PASS P26-1 A c0=0 t=1/2
+PASS P26-1 A c0=2 t=-1/2
+PASS P26-1 A c0=2 t=-1/4
+PASS P26-1 A c0=2 t=0
+PASS P26-1 A c0=2 t=1/4
+PASS P26-1 A c0=2 t=1/2
+PASS P26-1 A c0=-1 t=-1/2
+PASS P26-1 A c0=-1 t=-1/4
+PASS P26-1 A c0=-1 t=0
+PASS P26-1 A c0=-1 t=1/4
+PASS P26-1 A c0=-1 t=1/2
+PASS P26-1 A c0=-2 t=-1/2
+PASS P26-1 A c0=-2 t=-1/4
+PASS P26-1 A c0=-2 t=0
+PASS P26-1 A c0=-2 t=1/4
+PASS P26-1 A c0=-2 t=1/2
+PASS P26-2 B c0=0 t=-1/2
+PASS P26-2 B c0=0 t=-1/4
+PASS P26-2 B c0=0 t=0
+PASS P26-2 B c0=0 t=1/4
+PASS P26-2 B c0=0 t=1/2
+PASS P26-2 B c0=2 t=-1/2
+PASS P26-2 B c0=2 t=-1/4
+PASS P26-2 B c0=2 t=0
+PASS P26-2 B c0=2 t=1/4
+PASS P26-2 B c0=2 t=1/2
+PASS P26-2 B c0=-1 t=-1/2
+PASS P26-2 B c0=-1 t=-1/4
+PASS P26-2 B c0=-1 t=0
+PASS P26-2 B c0=-1 t=1/4
+PASS P26-2 B c0=-1 t=1/2
+PASS P26-2 B c0=-2 t=-1/2
+PASS P26-2 B c0=-2 t=-1/4
+PASS P26-2 B c0=-2 t=0
+PASS P26-2 B c0=-2 t=1/4
+PASS P26-2 B c0=-2 t=1/2
+PASS P26-3 NF c0=0 t=-1/2
+PASS P26-3 NF c0=0 t=-1/4
+PASS P26-3 NF c0=0 t=0
+PASS P26-3 NF c0=0 t=1/4
+PASS P26-3 NF c0=0 t=1/2
+PASS P26-3 NF c0=2 t=-1/2
+PASS P26-3 NF c0=2 t=-1/4
+PASS P26-3 NF c0=2 t=0
+PASS P26-3 NF c0=2 t=1/4
+PASS P26-3 NF c0=2 t=1/2
+PASS P26-3 NF c0=-1 t=-1/2
+PASS P26-3 NF c0=-1 t=-1/4
+PASS P26-3 NF c0=-1 t=0
+PASS P26-3 NF c0=-1 t=1/4
+PASS P26-3 NF c0=-1 t=1/2
+PASS P26-3 NF c0=-2 t=-1/2
+PASS P26-3 NF c0=-2 t=-1/4
+PASS P26-3 NF c0=-2 t=0
+PASS P26-3 NF c0=-2 t=1/4
+PASS P26-3 NF c0=-2 t=1/2
+PASS P26-4 NG c0=0 t=-1/2
+PASS P26-4 NG c0=0 t=-1/4
+PASS P26-4 NG c0=0 t=0
+PASS P26-4 NG c0=0 t=1/4
+PASS P26-4 NG c0=0 t=1/2
+PASS P26-4 NG c0=2 t=-1/2
+PASS P26-4 NG c0=2 t=-1/4
+PASS P26-4 NG c0=2 t=0
+PASS P26-4 NG c0=2 t=1/4
+PASS P26-4 NG c0=2 t=1/2
+PASS P26-4 NG c0=-1 t=-1/2
+PASS P26-4 NG c0=-1 t=-1/4
+PASS P26-4 NG c0=-1 t=0
+PASS P26-4 NG c0=-1 t=1/4
+PASS P26-4 NG c0=-1 t=1/2
+PASS P26-4 NG c0=-2 t=-1/2
+PASS P26-4 NG c0=-2 t=-1/4
+PASS P26-4 NG c0=-2 t=0
+PASS P26-4 NG c0=-2 t=1/4
+PASS P26-4 NG c0=-2 t=1/2
+PASS P26-5 LF c0=0 t=-1/2
+PASS P26-5 LF c0=0 t=-1/4
+PASS P26-5 LF c0=0 t=0
+PASS P26-5 LF c0=0 t=1/4
+PASS P26-5 LF c0=0 t=1/2
+PASS P26-5 LF c0=2 t=-1/2
+PASS P26-5 LF c0=2 t=-1/4
+PASS P26-5 LF c0=2 t=0
+PASS P26-5 LF c0=2 t=1/4
+PASS P26-5 LF c0=2 t=1/2
+PASS P26-5 LF c0=-1 t=-1/2
+PASS P26-5 LF c0=-1 t=-1/4
+PASS P26-5 LF c0=-1 t=0
+PASS P26-5 LF c0=-1 t=1/4
+PASS P26-5 LF c0=-1 t=1/2
+PASS P26-5 LF c0=-2 t=-1/2
+PASS P26-5 LF c0=-2 t=-1/4
+PASS P26-5 LF c0=-2 t=0
+PASS P26-5 LF c0=-2 t=1/4
+PASS P26-5 LF c0=-2 t=1/2
+PASS P26-6 LG c0=0 t=-1/2
+PASS P26-6 LG c0=0 t=-1/4
+PASS P26-6 LG c0=0 t=0
+PASS P26-6 LG c0=0 t=1/4
+PASS P26-6 LG c0=0 t=1/2
+PASS P26-6 LG c0=2 t=-1/2
+PASS P26-6 LG c0=2 t=-1/4
+PASS P26-6 LG c0=2 t=0
+PASS P26-6 LG c0=2 t=1/4
+PASS P26-6 LG c0=2 t=1/2
+PASS P26-6 LG c0=-1 t=-1/2
+PASS P26-6 LG c0=-1 t=-1/4
+PASS P26-6 LG c0=-1 t=0
+PASS P26-6 LG c0=-1 t=1/4
+PASS P26-6 LG c0=-1 t=1/2
+PASS P26-6 LG c0=-2 t=-1/2
+PASS P26-6 LG c0=-2 t=-1/4
+PASS P26-6 LG c0=-2 t=0
+PASS P26-6 LG c0=-2 t=1/4
+PASS P26-6 LG c0=-2 t=1/2
+PASS P26-7 A-dim c0=0 t=-1/2
+PASS P26-7 A-dim c0=0 t=-1/4
+PASS P26-7 A-dim c0=0 t=0
+PASS P26-7 A-dim c0=0 t=1/4
+PASS P26-7 A-dim c0=0 t=1/2
+PASS P26-7 A-dim c0=2 t=-1/2
+PASS P26-7 A-dim c0=2 t=-1/4
+PASS P26-7 A-dim c0=2 t=0
+PASS P26-7 A-dim c0=2 t=1/4
+PASS P26-7 A-dim c0=2 t=1/2
+PASS P26-7 A-dim c0=-1 t=-1/2
+PASS P26-7 A-dim c0=-1 t=-1/4
+PASS P26-7 A-dim c0=-1 t=0
+PASS P26-7 A-dim c0=-1 t=1/4
+PASS P26-7 A-dim c0=-1 t=1/2
+PASS P26-7 A-dim c0=-2 t=-1/2
+PASS P26-7 A-dim c0=-2 t=-1/4
+PASS P26-7 A-dim c0=-2 t=0
+PASS P26-7 A-dim c0=-2 t=1/4
+PASS P26-7 A-dim c0=-2 t=1/2
+PASS P26-7 B-dim c0=0 t=-1/2
+PASS P26-7 B-dim c0=0 t=-1/4
+PASS P26-7 B-dim c0=0 t=0
+PASS P26-7 B-dim c0=0 t=1/4
+PASS P26-7 B-dim c0=0 t=1/2
+PASS P26-7 B-dim c0=2 t=-1/2
+PASS P26-7 B-dim c0=2 t=-1/4
+PASS P26-7 B-dim c0=2 t=0
+PASS P26-7 B-dim c0=2 t=1/4
+PASS P26-7 B-dim c0=2 t=1/2
+PASS P26-7 B-dim c0=-1 t=-1/2
+PASS P26-7 B-dim c0=-1 t=-1/4
+PASS P26-7 B-dim c0=-1 t=0
+PASS P26-7 B-dim c0=-1 t=1/4
+PASS P26-7 B-dim c0=-1 t=1/2
+PASS P26-7 B-dim c0=-2 t=-1/2
+PASS P26-7 B-dim c0=-2 t=-1/4
+PASS P26-7 B-dim c0=-2 t=0
+PASS P26-7 B-dim c0=-2 t=1/4
+PASS P26-7 B-dim c0=-2 t=1/2
+PASS P26-7 NF-dim c0=0 t=-1/2
+PASS P26-7 NF-dim c0=0 t=-1/4
+PASS P26-7 NF-dim c0=0 t=0
+PASS P26-7 NF-dim c0=0 t=1/4
+PASS P26-7 NF-dim c0=0 t=1/2
+PASS P26-7 NF-dim c0=2 t=-1/2
+PASS P26-7 NF-dim c0=2 t=-1/4
+PASS P26-7 NF-dim c0=2 t=0
+PASS P26-7 NF-dim c0=2 t=1/4
+PASS P26-7 NF-dim c0=2 t=1/2
+PASS P26-7 NF-dim c0=-1 t=-1/2
+PASS P26-7 NF-dim c0=-1 t=-1/4
+PASS P26-7 NF-dim c0=-1 t=0
+PASS P26-7 NF-dim c0=-1 t=1/4
+PASS P26-7 NF-dim c0=-1 t=1/2
+PASS P26-7 NF-dim c0=-2 t=-1/2
+PASS P26-7 NF-dim c0=-2 t=-1/4
+PASS P26-7 NF-dim c0=-2 t=0
+PASS P26-7 NF-dim c0=-2 t=1/4
+PASS P26-7 NF-dim c0=-2 t=1/2
+PASS P26-7 NG-dim c0=0 t=-1/2
+PASS P26-7 NG-dim c0=0 t=-1/4
+PASS P26-7 NG-dim c0=0 t=0
+PASS P26-7 NG-dim c0=0 t=1/4
+PASS P26-7 NG-dim c0=0 t=1/2
+PASS P26-7 NG-dim c0=2 t=-1/2
+PASS P26-7 NG-dim c0=2 t=-1/4
+PASS P26-7 NG-dim c0=2 t=0
+PASS P26-7 NG-dim c0=2 t=1/4
+PASS P26-7 NG-dim c0=2 t=1/2
+PASS P26-7 NG-dim c0=-1 t=-1/2
+PASS P26-7 NG-dim c0=-1 t=-1/4
+PASS P26-7 NG-dim c0=-1 t=0
+PASS P26-7 NG-dim c0=-1 t=1/4
+PASS P26-7 NG-dim c0=-1 t=1/2
+PASS P26-7 NG-dim c0=-2 t=-1/2
+PASS P26-7 NG-dim c0=-2 t=-1/4
+PASS P26-7 NG-dim c0=-2 t=0
+PASS P26-7 NG-dim c0=-2 t=1/4
+PASS P26-7 NG-dim c0=-2 t=1/2
+PASS P26-7 LF-dim c0=0 t=-1/2
+PASS P26-7 LF-dim c0=0 t=-1/4
+PASS P26-7 LF-dim c0=0 t=0
+PASS P26-7 LF-dim c0=0 t=1/4
+PASS P26-7 LF-dim c0=0 t=1/2
+PASS P26-7 LF-dim c0=2 t=-1/2
+PASS P26-7 LF-dim c0=2 t=-1/4
+PASS P26-7 LF-dim c0=2 t=0
+PASS P26-7 LF-dim c0=2 t=1/4
+PASS P26-7 LF-dim c0=2 t=1/2
+PASS P26-7 LF-dim c0=-1 t=-1/2
+PASS P26-7 LF-dim c0=-1 t=-1/4
+PASS P26-7 LF-dim c0=-1 t=0
+PASS P26-7 LF-dim c0=-1 t=1/4
+PASS P26-7 LF-dim c0=-1 t=1/2
+PASS P26-7 LF-dim c0=-2 t=-1/2
+PASS P26-7 LF-dim c0=-2 t=-1/4
+PASS P26-7 LF-dim c0=-2 t=0
+PASS P26-7 LF-dim c0=-2 t=1/4
+PASS P26-7 LF-dim c0=-2 t=1/2
+PASS P26-7 LG-dim c0=0 t=-1/2
+PASS P26-7 LG-dim c0=0 t=-1/4
+PASS P26-7 LG-dim c0=0 t=0
+PASS P26-7 LG-dim c0=0 t=1/4
+PASS P26-7 LG-dim c0=0 t=1/2
+PASS P26-7 LG-dim c0=2 t=-1/2
+PASS P26-7 LG-dim c0=2 t=-1/4
+PASS P26-7 LG-dim c0=2 t=0
+PASS P26-7 LG-dim c0=2 t=1/4
+PASS P26-7 LG-dim c0=2 t=1/2
+PASS P26-7 LG-dim c0=-1 t=-1/2
+PASS P26-7 LG-dim c0=-1 t=-1/4
+PASS P26-7 LG-dim c0=-1 t=0
+PASS P26-7 LG-dim c0=-1 t=1/4
+PASS P26-7 LG-dim c0=-1 t=1/2
+PASS P26-7 LG-dim c0=-2 t=-1/2
+PASS P26-7 LG-dim c0=-2 t=-1/4
+PASS P26-7 LG-dim c0=-2 t=0
+PASS P26-7 LG-dim c0=-2 t=1/4
+PASS P26-7 LG-dim c0=-2 t=1/2
+PASS P26-8 V(c0=0) == 0
+PASS P26-8 V(c0=2) == 0
+PASS P26-8 V(c0=-1) == 0
+PASS P26-8 V(c0=-2) == 0
+PASS P26-8 B up ratio c0=0 t=1/4
+PASS P26-8 B up ratio c0=0 t=1/2
+PASS P26-8 B up ratio c0=2 t=1/4
+PASS P26-8 B up ratio c0=2 t=1/2
+PASS P26-8 B up ratio c0=-1 t=1/4
+PASS P26-8 B up ratio c0=-1 t=1/2
+PASS P26-8 B up ratio c0=-2 t=1/4
+PASS P26-8 B up ratio c0=-2 t=1/2
+PASS P26-8 B down ratio c0=0 t=-1/2
+PASS P26-8 B down ratio c0=0 t=-1/4
+PASS P26-8 B down ratio c0=-1 t=-1/2
+PASS P26-8 B down ratio c0=-1 t=-1/4
+PASS P26-8 B down ratio c0=-2 t=-1/2
+PASS P26-8 B down ratio c0=-2 t=-1/4
+PASS P26-8 B up FIRING growth c0=-1
+PASS P26-8 B up FIRING growth c0=-2
+PASS P26-9 A up ratio c0=0 t=1/4
+PASS P26-9 A up ratio c0=0 t=1/2
+PASS P26-9 A up ratio c0=2 t=1/4
+PASS P26-9 A up ratio c0=2 t=1/2
+PASS P26-9 A up ratio c0=-1 t=1/4
+PASS P26-9 A up ratio c0=-1 t=1/2
+PASS P26-9 A up ratio c0=-2 t=1/4
+PASS P26-9 A up ratio c0=-2 t=1/2
+PASS P26-9 A down ratio c0=0 t=-1/2
+PASS P26-9 A down ratio c0=0 t=-1/4
+PASS P26-9 A down ratio c0=2 t=-1/2
+PASS P26-9 A down ratio c0=2 t=-1/4
+PASS P26-9 A down ratio c0=-1 t=-1/2
+PASS P26-9 A down ratio c0=-1 t=-1/4
+PASS P26-9 A down ratio c0=-2 t=-1/2
+PASS P26-9 A down ratio c0=-2 t=-1/4
+PASS P26-9 NF up ratio c0=0 t=1/4 == 2
+PASS P26-9 NF up ratio c0=0 t=1/2 == 2
+PASS P26-9 NF up ratio c0=2 t=1/4 == 2
+PASS P26-9 NF up ratio c0=2 t=1/2 == 2
+PASS P26-9 NF up ratio c0=-1 t=1/4 == 2
+PASS P26-9 NF up ratio c0=-1 t=1/2 == 2
+PASS P26-9 NF up ratio c0=-2 t=1/4 == 2
+PASS P26-9 NF up ratio c0=-2 t=1/2 == 2
+PASS P26-9 NG down ratio c0=0 t=-1/2
+PASS P26-9 NG down ratio c0=0 t=-1/4
+PASS P26-9 NG down ratio c0=2 t=-1/2
+PASS P26-9 NG down ratio c0=2 t=-1/4
+PASS P26-9 NG down ratio c0=-1 t=-1/2
+PASS P26-9 NG down ratio c0=-1 t=-1/4
+PASS P26-9 NG down ratio c0=-2 t=-1/2
+PASS P26-9 NG down ratio c0=-2 t=-1/4
+PASS P26-9 A census ratio c0=0 t=-1/2 <= 3
+PASS P26-9 A census ratio c0=0 t=-1/4 <= 3
+PASS P26-9 A census ratio c0=0 t=1/4 <= 3
+PASS P26-9 A census ratio c0=0 t=1/2 <= 3
+PASS P26-9 A census ratio c0=2 t=-1/2 <= 3
+PASS P26-9 A census ratio c0=2 t=-1/4 <= 3
+PASS P26-9 A census ratio c0=2 t=1/4 <= 3
+PASS P26-9 A census ratio c0=2 t=1/2 <= 3
+PASS P26-9 A census ratio c0=-1 t=-1/2 <= 3
+PASS P26-9 A census ratio c0=-1 t=-1/4 <= 3
+PASS P26-9 A census ratio c0=-1 t=1/4 <= 3
+PASS P26-9 A census ratio c0=-1 t=1/2 <= 3
+PASS P26-9 A census ratio c0=-2 t=-1/2 <= 3
+PASS P26-9 A census ratio c0=-2 t=-1/4 <= 3
+PASS P26-9 A census ratio c0=-2 t=1/4 <= 3
+PASS P26-9 A census ratio c0=-2 t=1/2 <= 3
+PASS P26-9 B census ratio c0=0 t=-1/2 <= 3
+PASS P26-9 B census ratio c0=0 t=-1/4 <= 3
+PASS P26-9 B census ratio c0=0 t=1/4 <= 3
+PASS P26-9 B census ratio c0=0 t=1/2 <= 3
+PASS P26-9 B census ratio c0=2 t=1/4 <= 3
+PASS P26-9 B census ratio c0=2 t=1/2 <= 3
+PASS P26-9 B census ratio c0=-1 t=-1/2 <= 3
+PASS P26-9 B census ratio c0=-1 t=-1/4 <= 3
+PASS P26-9 B census ratio c0=-2 t=-1/2 <= 3
+PASS P26-9 B census ratio c0=-2 t=-1/4 <= 3
+PASS P26-9 NF census ratio c0=0 t=1/4 <= 3
+PASS P26-9 NF census ratio c0=0 t=1/2 <= 3
+PASS P26-9 NF census ratio c0=2 t=1/4 <= 3
+PASS P26-9 NF census ratio c0=2 t=1/2 <= 3
+PASS P26-9 NF census ratio c0=-1 t=1/4 <= 3
+PASS P26-9 NF census ratio c0=-1 t=1/2 <= 3
+PASS P26-9 NF census ratio c0=-2 t=1/4 <= 3
+PASS P26-9 NF census ratio c0=-2 t=1/2 <= 3
+PASS P26-9 NG census ratio c0=0 t=-1/2 <= 3
+PASS P26-9 NG census ratio c0=0 t=-1/4 <= 3
+PASS P26-9 NG census ratio c0=2 t=-1/2 <= 3
+PASS P26-9 NG census ratio c0=2 t=-1/4 <= 3
+PASS P26-9 NG census ratio c0=-1 t=-1/2 <= 3
+PASS P26-9 NG census ratio c0=-1 t=-1/4 <= 3
+PASS P26-9 NG census ratio c0=-2 t=-1/2 <= 3
+PASS P26-9 NG census ratio c0=-2 t=-1/4 <= 3
+PASS P26-10 LF ratio c0=0 t=-1/2 > 7
+PASS P26-10 LF ratio c0=0 t=-1/4 > 7
+PASS P26-10 LF ratio c0=0 t=1/4 > 7
+PASS P26-10 LF ratio c0=0 t=1/2 > 7
+PASS P26-10 LF ratio c0=2 t=-1/2 > 7
+PASS P26-10 LF ratio c0=2 t=-1/4 > 7
+PASS P26-10 LF ratio c0=2 t=1/4 > 7
+PASS P26-10 LF ratio c0=2 t=1/2 > 7
+PASS P26-10 LF ratio c0=-1 t=-1/2 > 7
+PASS P26-10 LF ratio c0=-1 t=-1/4 > 7
+PASS P26-10 LF ratio c0=-1 t=1/4 > 7
+PASS P26-10 LF ratio c0=-1 t=1/2 > 7
+PASS P26-10 LF ratio c0=-2 t=-1/2 > 7
+PASS P26-10 LF ratio c0=-2 t=-1/4 > 7
+PASS P26-10 LF ratio c0=-2 t=1/4 > 7
+PASS P26-10 LF ratio c0=-2 t=1/2 > 7
+PASS P26-10 LG ratio c0=0 t=-1/2 > 7
+PASS P26-10 LG ratio c0=0 t=-1/4 > 7
+PASS P26-10 LG ratio c0=0 t=1/4 > 7
+PASS P26-10 LG ratio c0=0 t=1/2 > 7
+PASS P26-10 LG ratio c0=2 t=-1/2 > 7
+PASS P26-10 LG ratio c0=2 t=-1/4 > 7
+PASS P26-10 LG ratio c0=2 t=1/4 > 7
+PASS P26-10 LG ratio c0=2 t=1/2 > 7
+PASS P26-10 LG ratio c0=-1 t=-1/2 > 7
+PASS P26-10 LG ratio c0=-1 t=-1/4 > 7
+PASS P26-10 LG ratio c0=-1 t=1/4 > 7
+PASS P26-10 LG ratio c0=-1 t=1/2 > 7
+PASS P26-10 LG ratio c0=-2 t=-1/2 > 7
+PASS P26-10 LG ratio c0=-2 t=-1/4 > 7
+PASS P26-10 LG ratio c0=-2 t=1/4 > 7
+PASS P26-10 LG ratio c0=-2 t=1/2 > 7
+PASS P26-10 LF growth c0=0 side -1
+PASS P26-10 LF growth c0=0 side 1
+PASS P26-10 LF growth c0=2 side -1
+PASS P26-10 LF growth c0=2 side 1
+PASS P26-10 LF growth c0=-1 side -1
+PASS P26-10 LF growth c0=-1 side 1
+PASS P26-10 LF growth c0=-2 side -1
+PASS P26-10 LF growth c0=-2 side 1
+PASS P26-10 LG growth c0=0 side -1
+PASS P26-10 LG growth c0=0 side 1
+PASS P26-10 LG growth c0=2 side -1
+PASS P26-10 LG growth c0=2 side 1
+PASS P26-10 LG growth c0=-1 side -1
+PASS P26-10 LG growth c0=-1 side 1
+PASS P26-10 LG growth c0=-2 side -1
+PASS P26-10 LG growth c0=-2 side 1
+PASS P26-11 NF t=0 census c0=0
+PASS P26-11 NF t=0 census c0=2
+PASS P26-11 NF t=0 census c0=-1
+PASS P26-11 NF t=0 census c0=-2
+PASS P26-11 NF up census c0=0 t=1/4 empty
+PASS P26-11 NF up census c0=0 t=1/2 empty
+PASS P26-11 NF up census c0=2 t=1/4 empty
+PASS P26-11 NF up census c0=2 t=1/2 empty
+PASS P26-11 NF up census c0=-1 t=1/4 empty
+PASS P26-11 NF up census c0=-1 t=1/2 empty
+PASS P26-11 NF up census c0=-2 t=1/4 empty
+PASS P26-11 NF up census c0=-2 t=1/2 empty
+PASS P26-12 LF point c0=0 t=-1/2
+PASS P26-12 LF point c0=0 t=-1/4
+PASS P26-12 LF point c0=0 t=0
+PASS P26-12 LF point c0=0 t=1/4
+PASS P26-12 LF point c0=0 t=1/2
+PASS P26-12 LF point c0=2 t=-1/2
+PASS P26-12 LF point c0=2 t=-1/4
+PASS P26-12 LF point c0=2 t=0
+PASS P26-12 LF point c0=2 t=1/4
+PASS P26-12 LF point c0=2 t=1/2
+PASS P26-12 LF point c0=-1 t=-1/2
+PASS P26-12 LF point c0=-1 t=-1/4
+PASS P26-12 LF point c0=-1 t=0
+PASS P26-12 LF point c0=-1 t=1/4
+PASS P26-12 LF point c0=-1 t=1/2
+PASS P26-12 LF point c0=-2 t=-1/2
+PASS P26-12 LF point c0=-2 t=-1/4
+PASS P26-12 LF point c0=-2 t=0
+PASS P26-12 LF point c0=-2 t=1/4
+PASS P26-12 LF point c0=-2 t=1/2
+PASS P26-12 LG point c0=0 t=-1/2
+PASS P26-12 LG point c0=0 t=-1/4
+PASS P26-12 LG point c0=0 t=0
+PASS P26-12 LG point c0=0 t=1/4
+PASS P26-12 LG point c0=0 t=1/2
+PASS P26-12 LG point c0=2 t=-1/2
+PASS P26-12 LG point c0=2 t=-1/4
+PASS P26-12 LG point c0=2 t=0
+PASS P26-12 LG point c0=2 t=1/4
+PASS P26-12 LG point c0=2 t=1/2
+PASS P26-12 LG point c0=-1 t=-1/2
+PASS P26-12 LG point c0=-1 t=-1/4
+PASS P26-12 LG point c0=-1 t=0
+PASS P26-12 LG point c0=-1 t=1/4
+PASS P26-12 LG point c0=-1 t=1/2
+PASS P26-12 LG point c0=-2 t=-1/2
+PASS P26-12 LG point c0=-2 t=-1/4
+PASS P26-12 LG point c0=-2 t=0
+PASS P26-12 LG point c0=-2 t=1/4
+PASS P26-12 LG point c0=-2 t=1/2
+PASS P26-13 B(q=0,s=0) c0=0 t=-1/2
+PASS P26-13 B(q=0,s=0) c0=0 t=-1/4
+PASS P26-13 B(q=0,s=0) c0=0 t=0
+PASS P26-13 B(q=0,s=0) c0=0 t=1/4
+PASS P26-13 B(q=0,s=0) c0=0 t=1/2
+PASS P26-13 B(q=0,s=0) c0=2 t=-1/2
+PASS P26-13 B(q=0,s=0) c0=2 t=-1/4
+PASS P26-13 B(q=0,s=0) c0=2 t=0
+PASS P26-13 B(q=0,s=0) c0=2 t=1/4
+PASS P26-13 B(q=0,s=0) c0=2 t=1/2
+PASS P26-13 B(q=0,s=0) c0=-1 t=-1/2
+PASS P26-13 B(q=0,s=0) c0=-1 t=-1/4
+PASS P26-13 B(q=0,s=0) c0=-1 t=0
+PASS P26-13 B(q=0,s=0) c0=-1 t=1/4
+PASS P26-13 B(q=0,s=0) c0=-1 t=1/2
+PASS P26-13 B(q=0,s=0) c0=-2 t=-1/2
+PASS P26-13 B(q=0,s=0) c0=-2 t=-1/4
+PASS P26-13 B(q=0,s=0) c0=-2 t=0
+PASS P26-13 B(q=0,s=0) c0=-2 t=1/4
+PASS P26-13 B(q=0,s=0) c0=-2 t=1/2
+PASS P26-13 B(q=1,s=2) c0=0 t=-1/2
+PASS P26-13 B(q=1,s=2) c0=0 t=-1/4
+PASS P26-13 B(q=1,s=2) c0=0 t=0
+PASS P26-13 B(q=1,s=2) c0=0 t=1/4
+PASS P26-13 B(q=1,s=2) c0=0 t=1/2
+PASS P26-13 B(q=1,s=2) c0=2 t=-1/2
+PASS P26-13 B(q=1,s=2) c0=2 t=-1/4
+PASS P26-13 B(q=1,s=2) c0=2 t=0
+PASS P26-13 B(q=1,s=2) c0=2 t=1/4
+PASS P26-13 B(q=1,s=2) c0=2 t=1/2
+PASS P26-13 B(q=1,s=2) c0=-1 t=-1/2
+PASS P26-13 B(q=1,s=2) c0=-1 t=-1/4
+PASS P26-13 B(q=1,s=2) c0=-1 t=0
+PASS P26-13 B(q=1,s=2) c0=-1 t=1/4
+PASS P26-13 B(q=1,s=2) c0=-1 t=1/2
+PASS P26-13 B(q=1,s=2) c0=-2 t=-1/2
+PASS P26-13 B(q=1,s=2) c0=-2 t=-1/4
+PASS P26-13 B(q=1,s=2) c0=-2 t=0
+PASS P26-13 B(q=1,s=2) c0=-2 t=1/4
+PASS P26-13 B(q=1,s=2) c0=-2 t=1/2
+PASS P26-13 B(q=4,s=4) c0=0 t=-1/2
+PASS P26-13 B(q=4,s=4) c0=0 t=-1/4
+PASS P26-13 B(q=4,s=4) c0=0 t=0
+PASS P26-13 B(q=4,s=4) c0=0 t=1/4
+PASS P26-13 B(q=4,s=4) c0=0 t=1/2
+PASS P26-13 B(q=4,s=4) c0=2 t=-1/2
+PASS P26-13 B(q=4,s=4) c0=2 t=-1/4
+PASS P26-13 B(q=4,s=4) c0=2 t=0
+PASS P26-13 B(q=4,s=4) c0=2 t=1/4
+PASS P26-13 B(q=4,s=4) c0=2 t=1/2
+PASS P26-13 B(q=4,s=4) c0=-1 t=-1/2
+PASS P26-13 B(q=4,s=4) c0=-1 t=-1/4
+PASS P26-13 B(q=4,s=4) c0=-1 t=0
+PASS P26-13 B(q=4,s=4) c0=-1 t=1/4
+PASS P26-13 B(q=4,s=4) c0=-1 t=1/2
+PASS P26-13 B(q=4,s=4) c0=-2 t=-1/2
+PASS P26-13 B(q=4,s=4) c0=-2 t=-1/4
+PASS P26-13 B(q=4,s=4) c0=-2 t=0
+PASS P26-13 B(q=4,s=4) c0=-2 t=1/4
+PASS P26-13 B(q=4,s=4) c0=-2 t=1/2
+PASS P26-14 AM5(c0=-1,t=-1/2) == D4 AM_TAB
+PASS P26-14 BM5(c0=-1,t=-1/2) == D4 BM_TAB
+PASS P26-14 AM5(c0=-1,t=-1/4) == D4 AM_TAB
+PASS P26-14 BM5(c0=-1,t=-1/4) == D4 BM_TAB
+
+PASS 498 / FAIL 0 / total 498
+VERDICT: PASS 498/498

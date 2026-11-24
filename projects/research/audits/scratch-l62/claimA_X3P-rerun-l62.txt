@@ -1,0 +1,49 @@
+BOX = (Fraction(-2, 1), Fraction(2, 1))
+[PASS] P0 CCX: exactly 2 eps2!=0 hits == frozen pair: True
+   CCX hits: [((0, 0), (1, 1), (0, 1), (1, 0)), ((0, 0), (1, 1), (1, 0), (1, 0))]
+[PASS] P1 X3P dims1 all 2: True
+  X3P paths:
+    s=00   t=00:.   t=01:2   t=10:.   t=11:.
+    s=01   t=00:.   t=01:2   t=10:.   t=11:2
+    s=10   t=00:2   t=01:2   t=10:.   t=11:.
+    s=11   t=00:2   t=01:2   t=10:.   t=11:2
+[PASS] P2 X3P paths == hand table (8 FD joints, no others): True
+[PASS] P2b X3P B11 slot (1,0) ABSENT (the 3-point shape): True
+[PASS] P3 X3P exactly ONE eps2!=0 FULL hit == ((0,0),(1,1),swap,swap): True
+   X3P outw=(0,0) transports full: [((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (1, 0), (1, 0))]
+   X3P outw=(0,0) transports fd:   [((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (1, 0), (1, 0))]
+[PASS] P4 X3P fd-level eps2!=0 hits == the same single tuple: True
+[PASS] P4b X3P outw=(0,0) full-level passers == {identity, flip}: True
+[PASS] P5 X3P row1 not form-vanishing: True
+[PASS] P5 X3P row2 not form-vanishing: True
+[PASS] P5 X3P row1 not duplicate: True
+[PASS] P5 X3P row2 not duplicate: True
+[PASS] P5 X3P row1 not strict-forced: True
+[PASS] P5 X3P row2 not strict-forced: True
+   X3P outw=(1, 0) full: [((0, 0), (0, 0), (0, 1), (0, 1))]
+   X3P outw=(1, 0) fd:   [((0, 0), (0, 0), (0, 1), (0, 1))]
+[PASS] P6 X3P outw=(1, 0) transports == identity only, both levels: True
+   X3P outw=(0, 1) full: [((0, 0), (0, 0), (0, 1), (0, 1))]
+   X3P outw=(0, 1) fd:   [((0, 0), (0, 0), (0, 1), (0, 1))]
+[PASS] P6 X3P outw=(0, 1) transports == identity only, both levels: True
+   X3P outw=(1, 1) full: [((0, 0), (0, 0), (0, 1), (0, 1))]
+   X3P outw=(1, 1) fd:   [((0, 0), (0, 0), (0, 1), (0, 1))]
+[PASS] P6 X3P outw=(1, 1) transports == identity only, both levels: True
+[PASS] P6b X3P outw=(0,0) flip transports at both levels: True
+   X3P f grid values (outw=(1,0)): [Fraction(0, 1), Fraction(1, 2)]
+[PASS] P7 X3P f non-constant at outw=(1,0): True
+[PASS] P8 X3S same-sign: ZERO eps2!=0 hits: True
+  X3S paths:
+    s=00   t=00:2   t=01:.   t=10:.   t=11:.
+    s=01   t=00:2   t=01:2   t=10:.   t=11:2
+    s=10   t=00:2   t=01:.   t=10:.   t=11:.
+    s=11   t=00:2   t=01:2   t=10:2   t=11:2
+  X3N paths:
+    s=00   t=00:.   t=01:2   t=10:.   t=11:.
+    s=01   t=00:2   t=01:2   t=10:2   t=11:.
+    s=10   t=00:2   t=01:2   t=10:.   t=11:.
+    s=11   t=00:2   t=01:2   t=10:2   t=11:.
+   X3N B11 2-set: [(0, 0), (0, 1), (1, 0)]
+[PASS] P9 X3N nested-caps: ZERO eps2!=0 hits: True
+
+SUMMARY: 20/20 checks PASS

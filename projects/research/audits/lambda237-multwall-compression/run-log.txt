@@ -1,0 +1,50 @@
+== λ237 REGISTERED RUN (prereg 3f85287; frozen bars) ==
+clock start: Sun Nov 22 12:53:17 CET 2026
+  rand02: n=7 k*=1 shed=1/7 levels=3 gate_exit=2 reach3=False (2s)
+  rand03: n=5 k*=1 shed=1/5 levels=3 gate_exit=2 reach3=False (3s)
+  rand05: n=4 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (3s)
+  rand06: n=7 k*=3 shed=3/7 levels=5 gate_exit=4 reach3=True (5s)
+  rand15: n=4 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (6s)
+  rand22: n=7 k*=1 shed=1/7 levels=3 gate_exit=2 reach3=False (8s)
+  rand23: n=6 k*=2 shed=1/3 levels=4 gate_exit=3 reach3=False (10s)
+  rand27: n=6 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (10s)
+  rand30: n=4 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (11s)
+  rand07: n=7 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (12s)
+  rand08: n=7 k*=2 shed=2/7 levels=4 gate_exit=3 reach3=False (14s)
+  rand09: n=7 k*=1 shed=1/7 levels=3 gate_exit=2 reach3=False (16s)
+  rand10: n=4 k*=2 shed=1/2 levels=4 gate_exit=3 reach3=False (17s)
+  rand11: n=3 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (17s)
+  rand12: n=6 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (18s)
+  rand14: n=3 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (18s)
+  rand16: n=4 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (19s)
+  rand17: n=7 k*=2 shed=2/7 levels=4 gate_exit=3 reach3=False (20s)
+  rand18: n=6 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (21s)
+  rand19: n=7 k*=3 shed=3/7 levels=5 gate_exit=4 reach3=True (23s)
+  rand20: n=7 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (25s)
+  rand21: n=5 k*=2 shed=2/5 levels=4 gate_exit=3 reach3=False (26s)
+  rand24: n=5 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (26s)
+  rand26: n=6 k*=1 shed=1/6 levels=3 gate_exit=2 reach3=False (27s)
+  rand29: n=6 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (29s)
+  rand01: n=4 k*=1 shed=1/4 levels=3 gate_exit=2 reach3=False (29s)
+  rand04: n=6 k*=1 shed=1/6 levels=3 gate_exit=2 reach3=False (30s)
+  rand25: n=4 k*=0 shed=0 levels=2 gate_exit=1 reach3=False (31s)
+[PASS] P1-witness: K1: net 2 wall 4 single-wall error 6545/13092 == 6545/13092
+[PASS] P2-net2-table: K1: full net-2 per-wall table == λ108 report values
+[PASS] P3-J1-28: J1 order join 28/28
+[PASS] P4-wallcounts-28: rep wall counts == exp-051 frozen column 28/28
+[PASS] P5-census-231: K2: zero-jump stratum 231/231 verified J2-J4 clean (0 failures)
+[PASS] P6-monotone: K6: every ladder nondecreasing
+[PASS] P7-joint>=single: K6: d(S_k) >= max single-wall error in S_k at every level
+[PASS] P8-area-64: cell-area coverage == 64 exactly at every computed level
+[PASS] P9-3wall-known: d(S_3) computed (or non-reach inferred by proved monotonicity from a gate exit at k < 3) for every net with n_walls >= 3; a pre-level-3 descope without gate exit would be recorded
+
+== FROZEN BARS (gate = 1/16) ==
+median shed fraction = 1/14 = 0.0714 ( <  25%)
+range = [0, 1/2] = [0.0000, 0.5000]
+nets reaching 3-wall deletion under the gate: 2/28 ( <  14)
+VERDICT: CONFINED (B)
+per-net zero-subsegment census: {2: 14, 3: 6, 5: 3, 6: 13, 15: 4, 22: 7, 23: 11, 27: 11, 30: 3, 7: 20, 8: 5, 9: 13, 10: 3, 11: 3, 12: 10, 14: 3, 16: 2, 17: 11, 18: 17, 19: 4, 20: 17, 21: 2, 24: 6, 26: 10, 29: 10, 1: 3, 4: 16, 25: 4} (sum 231)
+clock end: Sun Nov 22 12:53:47 CET 2026
+wall 30.8s; op-counter 5740243
+
+RUN COMPLETE — all P-bars PASS; results-l237.json written

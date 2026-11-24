@@ -1,0 +1,23 @@
+== A/B/C/D: at-w=0 structure, all 30 nets ==
+  A: canon(-eps)==canon(+eps): 30/30; wall-only (canon(0) != both): 30/30
+  B: 0-vs-eps mechs certified-box-only: 30/30
+  C: M(0) < M(+-eps) (blow-up): 30/30; superset law all nets: 30/30
+  B: part inventory at 0 (part: #nets): [('big_globP_R2/Q_R2/ref_R2/f_R2', 30), ('parent(0, 0)presence', 14), ('parent(0, 1)presence', 14), ('parent(1, 0).survP', 5), ('parent(1, 0).survQ', 3), ('parent(1, 0)presence', 16), ('parent(1, 1).survP', 4), ('parent(1, 1).survQ', 3), ('parent(1, 1)presence', 16)]
+  D: surv parts changing at 0, per net: {10: ['parent(1, 0).survQ', 'parent(1, 1).survQ'], 12: ['parent(1, 0).survQ', 'parent(1, 1).survQ'], 14: ['parent(1, 0).survP', 'parent(1, 1).survP'], 17: ['parent(1, 0).survP', 'parent(1, 0).survQ', 'parent(1, 1).survP', 'parent(1, 1).survQ'], 26: ['parent(1, 0).survP', 'parent(1, 1).survP'], 27: ['parent(1, 0).survP', 'parent(1, 1).survP'], 29: ['parent(1, 0).survP']}
+  C: example M values k=30: M(0)=46/15, M(eps)=82313246/15
+
+== D: surv parts in mechs of intervals NOT adjacent to 0 ==
+  surv mech parts outside 0-intervals: []
+
+== E: side-wall at-key convention (exp-034 datum) ==
+  side walls where canon(w) equals a side: 142/142
+
+== F: true calm counts + hidden-wall check ==
+  true calm: 580/752 (registered recomputation: 580/752)
+  non-calm predicted events OUTSIDE jump intervals: [(1, '0'), (2, '0'), (3, '0'), (4, '0'), (5, '-1/2'), (5, '1/2'), (5, '-3/4'), (5, '3/4'), (5, '0'), (6, '-1/2'), (6, '1/2'), (6, '0'), (7, '-1/2'), (7, '1/2'), (7, '0'), (8, '-5/2'), (8, '5/2'), (8, '0'), (9, '-1/2'), (9, '1/2'), (9, '-2'), (9, '2'), (9, '0'), (10, '0'), (11, '0'), (12, '0'), (13, '1/2'), (13, '-1/2'), (13, '0'), (14, '1/2'), (14, '-1/2'), (14, '-3/16'), (14, '3/16'), (14, '0'), (15, '0'), (16, '1/2'), (16, '-1/2'), (16, '0'), (17, '1/2'), (17, '-1/2'), (17, '0'), (18, '0'), (19, '0'), (20, '0'), (21, '0'), (22, '0'), (23, '-1/4'), (23, '1/4'), (23, '0'), (24, '-1/4'), (24, '1/4'), (24, '-5/4'), (24, '5/4'), (24, '0'), (25, '-1/4'), (25, '1/4'), (25, '0'), (26, '0'), (27, '0'), (28, '0'), (29, '0'), (30, '0')]
+
+== G: E2'/E2'' calmness synthetic probes (b10 := 0) ==
+  b10=0: canon(0)==canon(eps)? False; canon(-eps)==canon(eps)? True; M(0)=17/3, M(eps)=12058626; mech=['small_globP_B/Q_B/ref_B/f_B', 'big_globP_R2/Q_R2/ref_R2/f_R2']
+    predicted events at 0 for this probe: ['E1', "E2''", "E2'par", 'E3P', 'E3f']
+  b10=0,b2=0: canon(0)==canon(eps)? False; canon(-eps)==canon(eps)? True; M(0)=13/6, M(eps)=3145741/6; mech=['parent(1, 0).survP', 'parent(1, 1).survP', 'parent(1, 1).cells', 'small_globP_B/Q_B/ref_B/f_B', 'big_globP_R2/Q_R2/ref_R2/f_R2']
+    predicted events at 0 for this probe: ['E1', "E2''", "E2'par", 'E2(1,0)', 'E2(1,1)', 'E2cross', 'E3P', 'E3f']

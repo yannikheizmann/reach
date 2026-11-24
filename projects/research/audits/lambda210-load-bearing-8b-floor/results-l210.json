@@ -1,0 +1,585 @@
+{
+ "bars": {
+  "bar_a_all_lb_ge_8": true,
+  "bar_b_tightness_8_attained": true,
+  "bar_c_within_120s": true,
+  "enum_cpu_s": 0.0128,
+  "hard_stop_hit": false,
+  "min_lb_B": 8,
+  "n_at_8": 4,
+  "rung_lands": true,
+  "scope_label": null
+ },
+ "derivation": {
+  "determination_rule": "skeleton \u00a73.3, frozen at commit aa1644d BEFORE the run",
+  "exit_trace_lemma": {
+   "L_star_provenance": "the rep-net composite kink line of second-layer unit j=0 under mask s=(1,1) (skeleton \u00a73.2)",
+   "L_star_rep": [
+    "-4",
+    "-1",
+    "1"
+   ],
+   "L_star_swap": [
+    "-1",
+    "-4",
+    "1"
+   ],
+   "all_trace_matches": true,
+   "equality_analysis": {
+    "B_equals_8_iff": [
+     "4",
+     "6"
+    ],
+    "cells_at_8": [
+     "p87@4",
+     "p87@6",
+     "p87_swap@4",
+     "p87_swap@6"
+    ],
+    "n_at_8": 4
+   },
+   "exhaustion_half": "certified by the KILL anchors (PHASE 0: exactly 10 LB points at exactly the trace coordinates \u2014 the REGISTRATION statement, decided by the frozen record, never hidden)",
+   "honest_scoping": "the 8 constant is divergence \u00d7 ladder \u00d7 serialization: the closed form B(M) = len(str((M+1)/4)) + len(str(M)) + 4 gives B=6 at the hypothetical off-ladder box M=7 (\u22613 mod 4); the divergence alone forces >= 6 over boxes M>3, never >= 8; the ladder's exclusion of M\u22613 (mod 4) integer boxes supplies the final +2 (skeleton \u00a73.2(6), the CRITIC PIN \u2014 never oversold)",
+   "trace_records": [
+    {
+     "cell": "p87@13/4",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "1/4",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-5/4",
+      "g1v_pre": "1/4",
+      "h0_pre": "9/8",
+      "h0v_pre": "17/8",
+      "h1_pre": "1/8",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "17/16",
+      "-13/4"
+     ],
+     "measured_B": 13,
+     "on_L_star": true,
+     "pred_B_closed_form": 13,
+     "pred_pt": [
+      "17/16",
+      "-13/4"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 5,
+      "len_y": 5,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87@15/4",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "3/4",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-7/4",
+      "g1v_pre": "3/4",
+      "h0_pre": "11/8",
+      "h0v_pre": "19/8",
+      "h1_pre": "3/8",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "19/16",
+      "-15/4"
+     ],
+     "measured_B": 13,
+     "on_L_star": true,
+     "pred_B_closed_form": 13,
+     "pred_pt": [
+      "19/16",
+      "-15/4"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 5,
+      "len_y": 5,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87@4",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "1",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-2",
+      "g1v_pre": "1",
+      "h0_pre": "3/2",
+      "h0v_pre": "5/2",
+      "h1_pre": "1/2",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "5/4",
+      "-4"
+     ],
+     "measured_B": 8,
+     "on_L_star": true,
+     "pred_B_closed_form": 8,
+     "pred_pt": [
+      "5/4",
+      "-4"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 3,
+      "len_y": 2,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87@9/2",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "3/2",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-5/2",
+      "g1v_pre": "3/2",
+      "h0_pre": "7/4",
+      "h0v_pre": "11/4",
+      "h1_pre": "3/4",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "11/8",
+      "-9/2"
+     ],
+     "measured_B": 11,
+     "on_L_star": true,
+     "pred_B_closed_form": 11,
+     "pred_pt": [
+      "11/8",
+      "-9/2"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 4,
+      "len_y": 4,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87@6",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "3",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-4",
+      "g1v_pre": "3",
+      "h0_pre": "5/2",
+      "h0v_pre": "7/2",
+      "h1_pre": "3/2",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "7/4",
+      "-6"
+     ],
+     "measured_B": 8,
+     "on_L_star": true,
+     "pred_B_closed_form": 8,
+     "pred_pt": [
+      "7/4",
+      "-6"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 3,
+      "len_y": 2,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87_swap@13/4",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "1/4",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-5/4",
+      "g1v_pre": "1/4",
+      "h0_pre": "9/8",
+      "h0v_pre": "17/8",
+      "h1_pre": "1/8",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "-13/4",
+      "17/16"
+     ],
+     "measured_B": 13,
+     "on_L_star": true,
+     "pred_B_closed_form": 13,
+     "pred_pt": [
+      "-13/4",
+      "17/16"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 5,
+      "len_y": 5,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87_swap@15/4",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "3/4",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-7/4",
+      "g1v_pre": "3/4",
+      "h0_pre": "11/8",
+      "h0v_pre": "19/8",
+      "h1_pre": "3/8",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "-15/4",
+      "19/16"
+     ],
+     "measured_B": 13,
+     "on_L_star": true,
+     "pred_B_closed_form": 13,
+     "pred_pt": [
+      "-15/4",
+      "19/16"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 5,
+      "len_y": 5,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87_swap@4",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "1",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-2",
+      "g1v_pre": "1",
+      "h0_pre": "3/2",
+      "h0v_pre": "5/2",
+      "h1_pre": "1/2",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "-4",
+      "5/4"
+     ],
+     "measured_B": 8,
+     "on_L_star": true,
+     "pred_B_closed_form": 8,
+     "pred_pt": [
+      "-4",
+      "5/4"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 2,
+      "len_y": 3,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87_swap@9/2",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "3/2",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-5/2",
+      "g1v_pre": "3/2",
+      "h0_pre": "7/4",
+      "h0v_pre": "11/4",
+      "h1_pre": "3/4",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "-9/2",
+      "11/8"
+     ],
+     "measured_B": 11,
+     "on_L_star": true,
+     "pred_B_closed_form": 11,
+     "pred_pt": [
+      "-9/2",
+      "11/8"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 4,
+      "len_y": 4,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    },
+    {
+     "cell": "p87_swap@6",
+     "closed_form_identities": {
+      "f_rep": "0",
+      "f_vs": "3",
+      "g0_pre": "0",
+      "g0v_pre": "-3",
+      "g1_pre": "-4",
+      "g1v_pre": "3",
+      "h0_pre": "5/2",
+      "h0v_pre": "7/2",
+      "h1_pre": "3/2",
+      "h1v_pre": "2"
+     },
+     "enumerated_pt": [
+      "-6",
+      "7/4"
+     ],
+     "measured_B": 8,
+     "on_L_star": true,
+     "pred_B_closed_form": 8,
+     "pred_pt": [
+      "-6",
+      "7/4"
+     ],
+     "string_lengths": {
+      "len_v": 1,
+      "len_x": 2,
+      "len_y": 3,
+      "sum_ge8": true
+     },
+     "trace_match": true
+    }
+   ]
+  },
+  "outcome_divergence_class": true,
+  "outcome_neither_closes": false,
+  "outcome_string_length_class": false,
+  "outcome_string_length_class_refusal": "the load-bearing predicate constrains the value pair (v_rep != v_vs), never string lengths; a hypothetical LB witness (2,3) with v_rep '5' costs 5 B; the \u03bb202 >= 5 idiom cannot strengthen to the LB class (skeleton \u00a73.1, a proof-level refusal, never a measurement)"
+ },
+ "f2_co_reads": {
+  "min_lb_B_vs_value": 8,
+  "min_lb_B_with_separator": 9,
+  "note": "the frozen statistic (rep-side value, without separator) governs; co-reads reported, never adjudicated by preference"
+ },
+ "kill_anchors": {
+  "closure_290_points_byte_exact": true,
+  "enum_cpu_s": 0.0128,
+  "hard_stop_hit": false,
+  "kill_failures": [],
+  "kill_fired": false,
+  "lb_b_multiset": {
+   "8": 4,
+   "11": 2,
+   "13": 4
+  },
+  "move_bytes": {
+   "p87": 28,
+   "p87_swap": 28
+  },
+  "n5_catching_costs_byte_identical": true,
+  "n_lb": 10,
+  "n_total": 290,
+  "pair87_census_byte_match": true,
+  "per_cell_blocks_byte_exact": true,
+  "relabel_probe_4_of_4": true,
+  "scope_checks": {
+   "b_distribution": true,
+   "completed_cells": true,
+   "distinct_coordinate_points": true,
+   "lb_b_multiset": true,
+   "n_lb": true,
+   "n_scope_total": true
+  },
+  "scope_label": null
+ },
+ "lb_table": [
+  {
+   "B": 13,
+   "B_sep": 14,
+   "B_vs_value": 15,
+   "addr_tagged": 13,
+   "cell": "p87@13/4",
+   "on_trace": true,
+   "pt": [
+    "17/16",
+    "-13/4"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "1/4",
+   "witcoord": 12
+  },
+  {
+   "B": 13,
+   "B_sep": 14,
+   "B_vs_value": 15,
+   "addr_tagged": 13,
+   "cell": "p87@15/4",
+   "on_trace": true,
+   "pt": [
+    "19/16",
+    "-15/4"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "3/4",
+   "witcoord": 12
+  },
+  {
+   "B": 8,
+   "B_sep": 9,
+   "B_vs_value": 8,
+   "addr_tagged": 8,
+   "cell": "p87@4",
+   "on_trace": true,
+   "pt": [
+    "5/4",
+    "-4"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "1",
+   "witcoord": 7
+  },
+  {
+   "B": 11,
+   "B_sep": 12,
+   "B_vs_value": 13,
+   "addr_tagged": 11,
+   "cell": "p87@9/2",
+   "on_trace": true,
+   "pt": [
+    "11/8",
+    "-9/2"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "3/2",
+   "witcoord": 10
+  },
+  {
+   "B": 8,
+   "B_sep": 9,
+   "B_vs_value": 8,
+   "addr_tagged": 8,
+   "cell": "p87@6",
+   "on_trace": true,
+   "pt": [
+    "7/4",
+    "-6"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "3",
+   "witcoord": 7
+  },
+  {
+   "B": 13,
+   "B_sep": 14,
+   "B_vs_value": 15,
+   "addr_tagged": 13,
+   "cell": "p87_swap@13/4",
+   "on_trace": true,
+   "pt": [
+    "-13/4",
+    "17/16"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "1/4",
+   "witcoord": 12
+  },
+  {
+   "B": 13,
+   "B_sep": 14,
+   "B_vs_value": 15,
+   "addr_tagged": 13,
+   "cell": "p87_swap@15/4",
+   "on_trace": true,
+   "pt": [
+    "-15/4",
+    "19/16"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "3/4",
+   "witcoord": 12
+  },
+  {
+   "B": 8,
+   "B_sep": 9,
+   "B_vs_value": 8,
+   "addr_tagged": 8,
+   "cell": "p87_swap@4",
+   "on_trace": true,
+   "pt": [
+    "-4",
+    "5/4"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "1",
+   "witcoord": 7
+  },
+  {
+   "B": 11,
+   "B_sep": 12,
+   "B_vs_value": 13,
+   "addr_tagged": 11,
+   "cell": "p87_swap@9/2",
+   "on_trace": true,
+   "pt": [
+    "-9/2",
+    "11/8"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "3/2",
+   "witcoord": 10
+  },
+  {
+   "B": 8,
+   "B_sep": 9,
+   "B_vs_value": 8,
+   "addr_tagged": 8,
+   "cell": "p87_swap@6",
+   "on_trace": true,
+   "pt": [
+    "-6",
+    "7/4"
+   ],
+   "tag": "exit",
+   "v_rep": "0",
+   "v_vs": "3",
+   "witcoord": 7
+  }
+ ],
+ "meta": {
+  "cpu_seconds": 0.199536,
+  "date": "2026-11-22",
+  "lane": "lambda210-load-bearing-8b-floor",
+  "seconds": 0.1951439380645752
+ }
+}

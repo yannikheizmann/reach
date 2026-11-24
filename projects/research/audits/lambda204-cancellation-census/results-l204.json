@@ -1,0 +1,2045 @@
+{
+ "bars": {
+  "LEG1-FM-COUNT": {
+   "T": 15,
+   "T_null": false,
+   "both_way_read": "T \u2265 1 \u2014 a discovery; feeds the codim-k idiom as genre context ONLY, never an imported theorem",
+   "co1_reproduction_pin_0_of_238_both_routes": true,
+   "co1_route_record": "0/238",
+   "co1_route_rerun": "0/238",
+   "completed": true,
+   "falsifiable_content": "completion + the CO-1 reproduction (both delivered)",
+   "fm3_run": true
+  },
+  "LEG2-CENSUS": {
+   "additional_strata_beyond_the_2_witness_pairs": 0,
+   "baseline": "\u03bb180's adjudicated 0/58 cohort baseline (S_n = 0 on all 24 nets at the record)",
+   "both_way_read": "0 additional strata beyond the 2 adjudicated witness pairs \u21d2 cohort-genericity re-confirmed against \u03bb180's adjudicated 0/58 cohort baseline (NEVER exhaustion \u2014 the witness pairs live on the synthetic witness net, not the cohort)",
+   "mechanism_counts": {
+    "cancellation": 0,
+    "isolation": 58,
+    "mixed": 0
+   },
+   "mixed_counted_never_collapsed": true,
+   "sum_S_n": 0
+  },
+  "WITNESS-CONTROL": {
+   "byte_reproduces": true,
+   "n_cancellation_pairs": 2,
+   "scope_note": "the 2 adjudicated witness pairs live on the SYNTHETIC WITNESS NET, never the cohort; reported as the witness-net control datum ONLY \u2014 never counted in any S_n, never pooled with any cohort count"
+  }
+ },
+ "census": {
+  "baseline": "\u03bb180's adjudicated 0/58 cohort baseline (S_n = 0 on all 24 nets at the record)",
+  "baseline_0_58_reproduced": true,
+  "distribution_matches_freeze": true,
+  "leg": "LEG 2 \u2014 the per-net cancellation-stratum census (per-net counts ONLY)",
+  "mechanism_counts": {
+   "cancellation": 0,
+   "isolation": 58,
+   "mixed": 0
+  },
+  "per_net": {
+   "bump-a0-s0": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 0
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   },
+   "bump-a0-s1": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 12
+    },
+    "n_cancellation": 0,
+    "n_combo": 1,
+    "n_isolation": 1,
+    "n_mixed": 0
+   },
+   "bump-a0-s2": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 32
+    },
+    "n_cancellation": 0,
+    "n_combo": 6,
+    "n_isolation": 6,
+    "n_mixed": 0
+   },
+   "bump-a1-s0": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 52
+    },
+    "n_cancellation": 0,
+    "n_combo": 2,
+    "n_isolation": 2,
+    "n_mixed": 0
+   },
+   "bump-a1-s1": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 43
+    },
+    "n_cancellation": 0,
+    "n_combo": 5,
+    "n_isolation": 5,
+    "n_mixed": 0
+   },
+   "bump-a1-s2": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 8
+    },
+    "n_cancellation": 0,
+    "n_combo": 6,
+    "n_isolation": 6,
+    "n_mixed": 0
+   },
+   "fold-a0-s0": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 0
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   },
+   "fold-a0-s1": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 1
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   },
+   "fold-a0-s2": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 10
+    },
+    "n_cancellation": 0,
+    "n_combo": 1,
+    "n_isolation": 1,
+    "n_mixed": 0
+   },
+   "fold-a1-s0": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 8
+    },
+    "n_cancellation": 0,
+    "n_combo": 6,
+    "n_isolation": 6,
+    "n_mixed": 0
+   },
+   "fold-a1-s1": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 0
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   },
+   "fold-a1-s2": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 29
+    },
+    "n_cancellation": 0,
+    "n_combo": 4,
+    "n_isolation": 4,
+    "n_mixed": 0
+   },
+   "pwl3-a0-s0": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 30
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   },
+   "pwl3-a0-s1": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 3
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   },
+   "pwl3-a0-s2": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 3
+    },
+    "n_cancellation": 0,
+    "n_combo": 1,
+    "n_isolation": 1,
+    "n_mixed": 0
+   },
+   "pwl3-a1-s0": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 0
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   },
+   "pwl3-a1-s1": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 8
+    },
+    "n_cancellation": 0,
+    "n_combo": 6,
+    "n_isolation": 6,
+    "n_mixed": 0
+   },
+   "pwl3-a1-s2": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 0
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   },
+   "xor4-a0-s0": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 3
+    },
+    "n_cancellation": 0,
+    "n_combo": 1,
+    "n_isolation": 1,
+    "n_mixed": 0
+   },
+   "xor4-a0-s1": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 14
+    },
+    "n_cancellation": 0,
+    "n_combo": 5,
+    "n_isolation": 5,
+    "n_mixed": 0
+   },
+   "xor4-a0-s2": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 10
+    },
+    "n_cancellation": 0,
+    "n_combo": 1,
+    "n_isolation": 1,
+    "n_mixed": 0
+   },
+   "xor4-a1-s0": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 33
+    },
+    "n_cancellation": 0,
+    "n_combo": 7,
+    "n_isolation": 7,
+    "n_mixed": 0
+   },
+   "xor4-a1-s1": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 8
+    },
+    "n_cancellation": 0,
+    "n_combo": 6,
+    "n_isolation": 6,
+    "n_mixed": 0
+   },
+   "xor4-a1-s2": {
+    "S_n": 0,
+    "frame_report_only": {
+     "n_dup": 0,
+     "n_exceptions": 0,
+     "n_residual": 5
+    },
+    "n_cancellation": 0,
+    "n_combo": 0,
+    "n_isolation": 0,
+    "n_mixed": 0
+   }
+  },
+  "reproduction_grade_note": "this census is REPRODUCTION-GRADE by construction \u2014 the byte-copy discipline + the seeded deterministic training + the inherited per-net unchanged-record controls (vs \u03bb176 AND vs \u03bb180, both KILL-class) pin the pair census, the activity bits, and the w3\u00b7W2 products to the adjudicated records; a measured S_n \u2265 1 would therefore first be a KILL-class control divergence (a machinery or determinism defect, recorded + investigated, never shopped as a discovery); the census read is delivered AS MEASURED either way",
+  "site_class_note": "the census counts combo-site (l1-switcher) pairs only \u2014 the W13-C kink-site L2 datum is a DISTINCT site class (the N4 rider, binding on every restatement)",
+  "sum_S_n": 0,
+  "witness_scope_note": "the 2 adjudicated witness pairs (\u03bb195) are OUTSIDE the census scope \u2014 they live on the SYNTHETIC WITNESS NET, never the cohort; never counted in any S_n, never pooled; the census read is framed as 'strata beyond the 2 adjudicated witness pairs', NEVER 'exhaustion'"
+ },
+ "co1": {
+  "route_record": {
+   "byte_reproduces_l195_co1": true,
+   "cohort_min_abs": "69/32768",
+   "n_subsets": 238,
+   "n_zero_sum": 0,
+   "per_pair_min_abs": {
+    "bump-a0-s1|10,17": "917/32768",
+    "bump-a0-s2|10,17": "1485/32768",
+    "bump-a0-s2|11,18": "1485/32768",
+    "bump-a0-s2|16,17": "1845/8192",
+    "bump-a0-s2|6,7": "1845/8192",
+    "bump-a0-s2|9,10": "1845/8192",
+    "bump-a0-s2|9,16": "1485/32768",
+    "bump-a1-s0|13,14": "4187/32768",
+    "bump-a1-s0|22,23": "689/8192",
+    "bump-a1-s1|1,2": "9333/65536",
+    "bump-a1-s1|36,37": "9333/65536",
+    "bump-a1-s1|37,38": "3705/16384",
+    "bump-a1-s1|42,43": "3705/16384",
+    "bump-a1-s1|5,6": "3705/16384",
+    "bump-a1-s2|0,1": "851/32768",
+    "bump-a1-s2|3,4": "851/32768",
+    "bump-a1-s2|3,5": "851/32768",
+    "bump-a1-s2|4,6": "851/32768",
+    "bump-a1-s2|5,6": "851/32768",
+    "bump-a1-s2|7,8": "851/32768",
+    "fold-a0-s2|11,12": "69/32768",
+    "fold-a1-s0|0,1": "73225/32768",
+    "fold-a1-s0|0,9": "84335/65536",
+    "fold-a1-s0|1,10": "84335/65536",
+    "fold-a1-s0|2,11": "84335/65536",
+    "fold-a1-s0|3,4": "73225/32768",
+    "fold-a1-s0|9,10": "73225/32768",
+    "fold-a1-s2|12,13": "1521/8192",
+    "fold-a1-s2|13,14": "34055/65536",
+    "fold-a1-s2|17,18": "34055/65536",
+    "fold-a1-s2|9,10": "1521/8192",
+    "pwl3-a0-s2|5,6": "91/16384",
+    "pwl3-a1-s1|1,5": "722535/16384",
+    "pwl3-a1-s1|10,13": "107965/32768",
+    "pwl3-a1-s1|2,3": "107965/32768",
+    "pwl3-a1-s1|2,6": "722535/16384",
+    "pwl3-a1-s1|3,7": "722535/16384",
+    "pwl3-a1-s1|6,7": "107965/32768",
+    "xor4-a0-s0|0,5": "983/8192",
+    "xor4-a0-s1|13,14": "675/32768",
+    "xor4-a0-s1|15,16": "675/32768",
+    "xor4-a0-s1|15,19": "3075/32768",
+    "xor4-a0-s1|16,20": "3075/32768",
+    "xor4-a0-s1|19,20": "675/32768",
+    "xor4-a0-s2|7,8": "155/32768",
+    "xor4-a1-s0|20,21": "18177/65536",
+    "xor4-a1-s0|26,27": "18177/65536",
+    "xor4-a1-s0|26,29": "5913/32768",
+    "xor4-a1-s0|27,30": "5913/32768",
+    "xor4-a1-s0|28,31": "5913/32768",
+    "xor4-a1-s0|29,30": "18177/65536",
+    "xor4-a1-s0|33,34": "18177/65536",
+    "xor4-a1-s1|12,13": "1243/2048",
+    "xor4-a1-s1|4,5": "1243/2048",
+    "xor4-a1-s1|6,11": "39/4096",
+    "xor4-a1-s1|7,12": "39/4096",
+    "xor4-a1-s1|7,8": "1243/2048",
+    "xor4-a1-s1|8,13": "39/4096"
+   },
+   "record_sha256_l180": "891f4bb9d3d89d18e160f98a128d254710c3012a24aeac96c3f91961fc555f58",
+   "record_sha256_l195": "f06d0684eecd327b15c5382774c10e82980172a30cb1b203fa755bd030a6d13a",
+   "route": "record (results-l180.json per-unit products)",
+   "zero_detail": []
+  },
+  "route_rerun": {
+   "cohort_min_abs": "69/32768",
+   "matches_route_1_byte_exact": true,
+   "n_subsets": 238,
+   "n_zero_sum": 0,
+   "per_pair_min_abs": {
+    "bump-a0-s1|10,17": "917/32768",
+    "bump-a0-s2|10,17": "1485/32768",
+    "bump-a0-s2|11,18": "1485/32768",
+    "bump-a0-s2|16,17": "1845/8192",
+    "bump-a0-s2|6,7": "1845/8192",
+    "bump-a0-s2|9,10": "1845/8192",
+    "bump-a0-s2|9,16": "1485/32768",
+    "bump-a1-s0|13,14": "4187/32768",
+    "bump-a1-s0|22,23": "689/8192",
+    "bump-a1-s1|1,2": "9333/65536",
+    "bump-a1-s1|36,37": "9333/65536",
+    "bump-a1-s1|37,38": "3705/16384",
+    "bump-a1-s1|42,43": "3705/16384",
+    "bump-a1-s1|5,6": "3705/16384",
+    "bump-a1-s2|0,1": "851/32768",
+    "bump-a1-s2|3,4": "851/32768",
+    "bump-a1-s2|3,5": "851/32768",
+    "bump-a1-s2|4,6": "851/32768",
+    "bump-a1-s2|5,6": "851/32768",
+    "bump-a1-s2|7,8": "851/32768",
+    "fold-a0-s2|11,12": "69/32768",
+    "fold-a1-s0|0,1": "73225/32768",
+    "fold-a1-s0|0,9": "84335/65536",
+    "fold-a1-s0|1,10": "84335/65536",
+    "fold-a1-s0|2,11": "84335/65536",
+    "fold-a1-s0|3,4": "73225/32768",
+    "fold-a1-s0|9,10": "73225/32768",
+    "fold-a1-s2|12,13": "1521/8192",
+    "fold-a1-s2|13,14": "34055/65536",
+    "fold-a1-s2|17,18": "34055/65536",
+    "fold-a1-s2|9,10": "1521/8192",
+    "pwl3-a0-s2|5,6": "91/16384",
+    "pwl3-a1-s1|1,5": "722535/16384",
+    "pwl3-a1-s1|10,13": "107965/32768",
+    "pwl3-a1-s1|2,3": "107965/32768",
+    "pwl3-a1-s1|2,6": "722535/16384",
+    "pwl3-a1-s1|3,7": "722535/16384",
+    "pwl3-a1-s1|6,7": "107965/32768",
+    "xor4-a0-s0|0,5": "983/8192",
+    "xor4-a0-s1|13,14": "675/32768",
+    "xor4-a0-s1|15,16": "675/32768",
+    "xor4-a0-s1|15,19": "3075/32768",
+    "xor4-a0-s1|16,20": "3075/32768",
+    "xor4-a0-s1|19,20": "675/32768",
+    "xor4-a0-s2|7,8": "155/32768",
+    "xor4-a1-s0|20,21": "18177/65536",
+    "xor4-a1-s0|26,27": "18177/65536",
+    "xor4-a1-s0|26,29": "5913/32768",
+    "xor4-a1-s0|27,30": "5913/32768",
+    "xor4-a1-s0|28,31": "5913/32768",
+    "xor4-a1-s0|29,30": "18177/65536",
+    "xor4-a1-s0|33,34": "18177/65536",
+    "xor4-a1-s1|12,13": "1243/2048",
+    "xor4-a1-s1|4,5": "1243/2048",
+    "xor4-a1-s1|6,11": "39/4096",
+    "xor4-a1-s1|7,12": "39/4096",
+    "xor4-a1-s1|7,8": "1243/2048",
+    "xor4-a1-s1|8,13": "39/4096"
+   },
+   "per_pair_products_cross_verified_vs_record": 58,
+   "route": "rerun (this lane's in-process products)",
+   "zero_detail": []
+  }
+ },
+ "cost_note": "the cost ledger (l204-cost.json, L204_OUTDIR-aware) carries the honest all-in figure; NO measured cost number enters THIS record (the wrapper's re-run must reproduce it byte-exact); the LEG-1 sub-stop (240 CPU-s) and the \u2264 5 CPU-min all-in ceiling are read against the registered run's process CPU in the dated results layer \u2014 any over-run reported honestly as a cost defect, never shopped",
+ "f1repro": {
+  "f1_pass": true,
+  "f2_pass": true,
+  "isolation_sum_split_reproduced": {
+   "sum_full_nonzero": 58,
+   "sum_full_zero": 0
+  },
+  "mechanism_counts_reproduced": {
+   "cancellation": 0,
+   "isolation": 58,
+   "mixed": 0
+  },
+  "mode": "f1repro",
+  "n_dmap_unit_sides_all_bits00": 132,
+  "precheck_fields": {
+   "f1_byte_consistent": true,
+   "f1_const_neg_sides_total": 39,
+   "f1_pairs_2unit": 9,
+   "f1_pairs_3unit": 7,
+   "f2_dead_join": [
+    [
+     "pwl3-a1-s1",
+     [
+      6,
+      7
+     ]
+    ],
+    [
+     "xor4-a1-s1",
+     [
+      12,
+      13
+     ]
+    ],
+    [
+     "fold-a1-s0",
+     [
+      9,
+      10
+     ]
+    ],
+    [
+     "bump-a0-s2",
+     [
+      6,
+      7
+     ]
+    ],
+    [
+     "bump-a0-s2",
+     [
+      9,
+      10
+     ]
+    ],
+    [
+     "bump-a0-s2",
+     [
+      10,
+      17
+     ]
+    ],
+    [
+     "bump-a0-s2",
+     [
+      11,
+      18
+     ]
+    ],
+    [
+     "bump-a1-s2",
+     [
+      3,
+      5
+     ]
+    ],
+    [
+     "bump-a1-s2",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "f2_join_reproduced": true,
+   "f2_piece_local_join": [
+    [
+     "pwl3-a1-s1",
+     [
+      2,
+      6
+     ]
+    ],
+    [
+     "xor4-a0-s1",
+     [
+      13,
+      14
+     ]
+    ],
+    [
+     "xor4-a0-s1",
+     [
+      15,
+      16
+     ]
+    ],
+    [
+     "xor4-a0-s1",
+     [
+      16,
+      20
+     ]
+    ],
+    [
+     "fold-a1-s0",
+     [
+      1,
+      10
+     ]
+    ],
+    [
+     "fold-a1-s0",
+     [
+      2,
+      11
+     ]
+    ],
+    [
+     "fold-a1-s2",
+     [
+      13,
+      14
+     ]
+    ]
+   ]
+  },
+  "problems": [],
+  "record_sha256_verified": true,
+  "sum_full_extremes_reproduced": {
+   "max": "160747/16384",
+   "min": "-888469/8192"
+  }
+ },
+ "fm": {
+  "T_definition": "T = \u03a3_n (T2_n + T2m_n + [T3_n if run]) \u2014 the sum of the 24 per-net counts, NEVER a pooled-grid count",
+  "fm3": {
+   "per_net": {
+    "bump-a0-s0": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "bump-a0-s1": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "bump-a0-s2": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "bump-a1-s0": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "bump-a1-s1": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "bump-a1-s2": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "fold-a0-s0": {
+     "T3": 9,
+     "zero_in_grid_W2": false
+    },
+    "fold-a0-s1": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "fold-a0-s2": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "fold-a1-s0": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "fold-a1-s1": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "fold-a1-s2": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "pwl3-a0-s0": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "pwl3-a0-s1": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "pwl3-a0-s2": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "pwl3-a1-s0": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "pwl3-a1-s1": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "pwl3-a1-s2": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "xor4-a0-s0": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "xor4-a0-s1": {
+     "T3": 6,
+     "zero_in_grid_W2": false
+    },
+    "xor4-a0-s2": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "xor4-a1-s0": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "xor4-a1-s1": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    },
+    "xor4-a1-s2": {
+     "T3": 0,
+     "zero_in_grid_W2": false
+    }
+   },
+   "run": true,
+   "semantics_note": "the frozen FM-3 method (the \u03bb195 _three_counts carried verbatim per the skeleton freeze) counts ordered product triples with \u03a3 = 0 and the third-slot product \u2260 0; the frozen bar prose 'all c_k\u00b7u_k \u2260 0' coincides with the method's exact semantics IFF 0 \u2209 G_n(W2) (the w3 grids carry no zeros \u2014 CO-2 0/60 adjudicated); the per-net zero_in_grid_W2 property column records whether the two readings can diverge on that net; any live divergence would be reported never silent, delivered to the adjudication, never shopped",
+   "tally": 15
+  },
+  "honest_semantic": "the FM legs measure the ARITHMETIC layer ONLY \u2014 whether each net's realized full-matrix value grids host the zero-sum coincidence \u2014 never a claim that a full cancellation pair exists at grid level (the activity layer is a separate sign condition)",
+  "leg": "LEG 1 \u2014 the full-matrix |A|\u22652 zero-sum coincidence count (per-net counts ONLY)",
+  "per_net": {
+   "bump-a0-s0": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-957/128",
+     "-1025/256",
+     "-307/128",
+     "-159/128",
+     "-313/256",
+     "-49/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "-127/256",
+     "423/256",
+     "1763/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "bump-a0-s1": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-193/256",
+     "-171/256",
+     "-41/128",
+     "-55/256",
+     "17/128",
+     "105/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "-139/256",
+     "-5/16",
+     "115/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "bump-a0-s2": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-153/128",
+     "-265/256",
+     "33/256",
+     "33/128",
+     "133/256",
+     "41/64"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "45/128",
+     "3/4",
+     "21/8"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "bump-a1-s0": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-445/256",
+     "-263/256",
+     "-13/16",
+     "11/128",
+     "13/64",
+     "79/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "-53/128",
+     "-85/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "bump-a1-s1": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-2",
+     "-159/256",
+     "-53/256",
+     "-51/256",
+     "57/128",
+     "7/8"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "-183/256",
+     "65/128"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "bump-a1-s2": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-2503/256",
+     "-207/128",
+     "-251/256",
+     "-37/128",
+     "89/256"
+    ],
+    "grid_sizes": {
+     "W2": 5,
+     "w3": 2
+    },
+    "grid_w3": [
+     "-1549/256",
+     "-23/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "fold-a0-s0": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-731/256",
+     "-123/128",
+     "-175/256",
+     "-3/128",
+     "123/256",
+     "87/64"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "13/128",
+     "63/256",
+     "57/128"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "fold-a0-s1": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-147/128",
+     "-223/256",
+     "-95/256",
+     "1/64",
+     "17/16",
+     "35/32"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "3/64",
+     "203/256",
+     "123/128"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "fold-a0-s2": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-161/128",
+     "-5/16",
+     "-51/256",
+     "-5/128",
+     "69/256",
+     "181/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "-7/64",
+     "-1/128",
+     "195/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "fold-a1-s0": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-2787/256",
+     "-879/256",
+     "-177/64",
+     "-145/128",
+     "-167/256",
+     "455/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "505/256",
+     "515/64"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "fold-a1-s1": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-563/64",
+     "-1807/256",
+     "-1593/256",
+     "-505/128",
+     "-315/256",
+     "-143/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "57/16",
+     "131/32"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "fold-a1-s2": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-351/256",
+     "-63/64",
+     "-245/256",
+     "-13/64",
+     "125/256",
+     "69/64"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "-117/128",
+     "-139/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "pwl3-a0-s0": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-129/128",
+     "-49/64",
+     "9/256",
+     "1/8",
+     "53/128",
+     "297/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "-229/256",
+     "47/128",
+     "51/64"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "pwl3-a0-s1": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-159/128",
+     "-55/128",
+     "-99/256",
+     "7/32",
+     "89/256",
+     "115/128"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "-63/64",
+     "-41/128",
+     "137/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "pwl3-a0-s2": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-275/256",
+     "-17/16",
+     "-131/128",
+     "-161/256",
+     "-7/256",
+     "87/128"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "-193/256",
+     "-13/64",
+     "27/32"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "pwl3-a1-s0": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-401/128",
+     "-543/256",
+     "-427/256",
+     "-371/256",
+     "-171/256",
+     "-143/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "97/256",
+     "183/128"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "pwl3-a1-s1": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-459/64",
+     "-435/64",
+     "-1619/256",
+     "-1333/256",
+     "-65/128",
+     "967/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "1661/256",
+     "791/64"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "pwl3-a1-s2": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-643/256",
+     "-27/16",
+     "-147/128",
+     "-33/32",
+     "-255/256",
+     "-3/128"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "-371/256",
+     "-103/128"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "xor4-a0-s0": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-157/128",
+     "-99/256",
+     "-97/256",
+     "-47/128",
+     "-1/8",
+     "31/64"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "3/8",
+     "101/128",
+     "123/128"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "xor4-a0-s1": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-211/256",
+     "-101/128",
+     "-185/256",
+     "9/256",
+     "41/256",
+     "179/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "-547/256",
+     "-75/128",
+     "123/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "xor4-a0-s2": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col0|l2:1,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,2": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:1,2": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     3,
+     2
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-219/256",
+     "-217/256",
+     "-97/256",
+     "-65/256",
+     "79/256",
+     "75/128"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": [
+     "-31/64",
+     "27/128",
+     "33/64"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "xor4-a1-s0": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-345/256",
+     "-275/256",
+     "-81/128",
+     "-19/256",
+     "49/64",
+     "249/256"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "-529/256",
+     "73/256"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "xor4-a1-s1": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-273/256",
+     "-59/64",
+     "-65/256",
+     "-5/32",
+     "-1/64",
+     "15/64"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "-349/256",
+     "39/64"
+    ],
+    "zero_in_grid_W2": false
+   },
+   "xor4-a1-s2": {
+    "T2": 0,
+    "T2_hits": [],
+    "T2m": 0,
+    "T2m_detail": {
+     "col0|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col1|l2:0,1": {
+      "count": 0,
+      "hits": []
+     },
+     "col2|l2:0,1": {
+      "count": 0,
+      "hits": []
+     }
+    },
+    "W2_shape_l2_x_l1": [
+     2,
+     3
+    ],
+    "ap_property": {
+     "W2_all_multiples_of_1_256": true,
+     "w3_all_multiples_of_1_256": true
+    },
+    "grid_W2": [
+     "-161/256",
+     "-119/256",
+     "7/128",
+     "91/256",
+     "13/32",
+     "45/64"
+    ],
+    "grid_sizes": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": [
+     "-5/128",
+     "89/256"
+    ],
+    "zero_in_grid_W2": false
+   }
+  },
+  "pooling_ban": "every count above is computed within a single net's own grids; NO union grid is constructed anywhere in this lane",
+  "tallies": {
+   "T": 15,
+   "T2_sum": 0,
+   "T2m_sum": 0,
+   "T3_sum": 15
+  }
+ },
+ "kill": null,
+ "lane": "\u03bb204/unit 220 (W15-E CANCELLATION-CENSUS)",
+ "mode": "run204",
+ "riders": {
+  "identity_grade": "identity-grade \u2260 cost-grade (\u03bb190): every count here is an arithmetic/grid datum or a pair-classification datum \u2014 no structural-identity claim anywhere; f226537: byte-identity claims are against pinned files only",
+  "pooling_ban": "per-net counts ONLY \u2014 'pooling across nets manufactures arithmetic structure; a cautionary datum binding every future cross-net coincidence count' (the \u03bb195 adjudication's emphasis) \u2014 NO union grid, no pooled count, anywhere",
+  "provisional": "ALL PROVISIONAL \u00a728 \u2014 the orchestrator adjudicates from the machine records",
+  "scope_rider_lambda187": "every claim is cohort-scoped (the 24-net a0+a1 cohort, the \u03bb173/\u03bb176/\u03bb180 conventions verbatim) and frame-scoped; NEVER a general statement beyond the measured frame",
+  "site_class_N4": "the W13-C kink-site L2 datum and the combo-site L1 datum are DISTINCT site classes; this lane counts combo-site (l1-switcher) pairs only",
+  "witness_scope": "the 2 adjudicated witness pairs live on the SYNTHETIC WITNESS NET, never the cohort \u2014 never counted in S_n, never pooled; framed against \u03bb180's 0/58 cohort baseline, NEVER exhaustion"
+ },
+ "sha_pins": {
+  "census.py": "cdf43bcbbe707bcb37830479dbbbd746b7d823d851108956073ecef8ae330c9c",
+  "l157_via_l173": "41ba22c0cb66cc003b52a0022f3bcc288b37ccdf17df21ddeef5cda53b393f38",
+  "l158_recorded": "8ebc0ea7ee55e255ff5bfdaf96132b7df43514e0be59df3ad3e1867b48aeccc1",
+  "l173_module": "279849a691b4ddaf2e0a8d53154d1fbf6fca32737709717d90de94a2cf436595",
+  "l176_module": "ab0673d6943882bc86ea01ae00ca081048481c4e454b29f1286d7e1923f06158",
+  "l180_byte_copy_source": "9c28deb05531fdc5950b4d6d83a81b28880735da291f46b5c2726053bbffbac1",
+  "l180_record": "891f4bb9d3d89d18e160f98a128d254710c3012a24aeac96c3f91961fc555f58",
+  "l186_byte_copy_source": "c4a36193354b43a9fc44562eaa4c91a7b54376bcef830a0b24cfdff2d3f26684",
+  "l186_record": "357bdafbc2d72141c85c6ba8a58dba183168004d4dbd1e95c0127b80e1cfad84",
+  "l195_byte_copy_source": "7a20e1cbce28959ccd5fde094e2643610d19f60fb218858b84198ccba3fd1e1c",
+  "l195_record": "f06d0684eecd327b15c5382774c10e82980172a30cb1b203fa755bd030a6d13a"
+ },
+ "witness_control": {
+  "byte_reproduces_l195_witness195": true,
+  "mechanism_counts": {
+   "cancellation": 2,
+   "isolation": 0,
+   "mixed": 0
+  },
+  "n_cancellation_pairs": 2,
+  "scope_note": "the 2 adjudicated witness pairs live on the SYNTHETIC WITNESS NET, never the cohort; reported as the witness-net control datum ONLY \u2014 never counted in any S_n, never pooled with any cohort count",
+  "witness_pairs": [
+   {
+    "cells": [
+     9,
+     13
+    ],
+    "dmap_units": [
+     "l2:0",
+     "l2:1"
+    ],
+    "l2_active_bits": {
+     "l2:0": [
+      1,
+      1
+     ],
+     "l2:1": [
+      1,
+      1
+     ]
+    },
+    "n_dmap_active": 2,
+    "per_unit_products": {
+     "l2:0": "1",
+     "l2:1": "-1"
+    },
+    "sum_active": "0",
+    "sum_full": "0",
+    "switcher": "l1:0",
+    "wall_kind": "l1"
+   },
+   {
+    "cells": [
+     19,
+     20
+    ],
+    "dmap_units": [
+     "l2:0",
+     "l2:1"
+    ],
+    "l2_active_bits": {
+     "l2:0": [
+      1,
+      1
+     ],
+     "l2:1": [
+      1,
+      1
+     ]
+    },
+    "n_dmap_active": 2,
+    "per_unit_products": {
+     "l2:0": "1",
+     "l2:1": "-1"
+    },
+    "sum_active": "0",
+    "sum_full": "0",
+    "switcher": "l1:0",
+    "wall_kind": "l1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+=== cross-validation: my independent geometry vs repo machinery ===
+  X3P      dims/paths/fd agree: True
+  X3S      dims/paths/fd agree: True
+  X3N      dims/paths/fd agree: True
+  CCX      dims/paths/fd agree: True
+  D1       dims/paths/fd agree: True
+  D2       dims/paths/fd agree: True
+  D4       dims/paths/fd agree: True
+  D5       dims/paths/fd agree: True
+  M5(l62)  dims/paths/fd agree: True
+  T6(l62)  dims/paths/fd agree: True
+[PASS] CV: my geometry == repo structure() on all 10 instances: True
+  X3P      transports+hits agree (4 outw x 2 levels): True
+[PASS] CV: X3P census == repo transports()/t12 everywhere: True
+  M5(l62)  transports+hits agree (4 outw x 2 levels): True
+[PASS] CV: M5(l62) census == repo transports()/t12 everywhere: True
+  T6(l62)  transports+hits agree (4 outw x 2 levels): True
+[PASS] CV: T6(l62) census == repo transports()/t12 everywhere: True
+
+=== ITEM 1: independent S5 instance M5 (b1=(1,1/2), rows (0,1;-2),(-1,2;+1)) ===
+[PASS] M5 dims1 == 2 everywhere: True
+[PASS] M5 block table == hand-derived S5 shape (B11 3-point missing (1,0)): True
+[PASS] M5 exactly ONE eps2!=0 T1+T2 hit at FULL == ((0,0),(1,1),swap,swap): True
+[PASS] M5 exactly ONE eps2!=0 hit at FD == same tuple: True
+[PASS] M5 anti-signed c1*c2<0 and B00 point t0=(0,1): True
+[PASS] M5 NON-EXEMPT (no fv, no duplicate, no strict-forced): True
+[PASS] M5 f non-constant at live outw=(1,0) (grid): True
+   M5 f grid values: [Fraction(0, 1), Fraction(1, 2)]
+
+=== ITEM 2: kill re-derivations on X3P (and same-sign X3S) ===
+   X3P value-2 slot counts per block: {(0, 0): 1, (0, 1): 2, (1, 0): 2, (1, 1): 3}
+[PASS] X3P full-level eps2!=0 hits == {((0,0),(1,1),swap,swap)}: True
+[PASS] X3P kill taxonomy exact: 48 eps2!=0 tuples; the 47 non-flip = count-kill 36 + tau-pin 5 + sigma-id-mixed 6: True
+[PASS]   D2/flip-family kill (sigma in {(1,1,id),(1,1,swap)}: B00(1 slot) vs B11(3 slots) point-valued): True
+[PASS]   sigma=id lemma: ONLY tau=((0,1),id) preserves B10; and it breaks B01: True
+[PASS]   tau pinning: B00 point-match pins tau uniquely to ((1,1),swap): True
+   X3S counts: {(0, 0): 1, (0, 1): 3, (1, 0): 1, (1, 1): 4}
+[PASS] X3S same-sign control: ZERO eps2!=0 hits (both levels): True
+[PASS]   same-sign kill re-derivation: point blocks at DIAGONAL slot (0,0) force pi2(eps2)=(0,0) i.e. eps2=0; else count-kill (1 vs 3/4): True
+[PASS] X3N nested-caps control: B11 2-set == anti-diagonal-missing [(0,0),(0,1),(1,0)], ZERO hits: True
+
+=== ITEM 3: T3 mechanism at live outw (X3P and M5) ===
+   X3P T3 constraint pairs:
+      ((0, 0), (0, 1)) -> ((0, 0), (0, 1))
+      ((0, 1), (0, 1)) -> ((1, 0), (0, 1))
+      ((0, 1), (1, 1)) -> ((1, 0), (0, 0))
+      ((1, 0), (0, 0)) -> ((0, 1), (1, 1))
+      ((1, 0), (0, 1)) -> ((0, 1), (0, 1))
+      ((1, 1), (0, 0)) -> ((1, 1), (1, 1))
+      ((1, 1), (0, 1)) -> ((1, 1), (0, 1))
+      ((1, 1), (1, 1)) -> ((1, 1), (0, 0))
+   X3P T3 equations (rows (c1,c2): c1*v1+c2*v2=0): [(Fraction(-5, 6), Fraction(1, 1)), (Fraction(-5, 6), Fraction(2, 1)), (Fraction(-2, 3), Fraction(-1, 1)), (Fraction(0, 1), Fraction(-2, 1)), (Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 3), Fraction(1, 1)), (Fraction(5, 6), Fraction(-2, 1)), (Fraction(5, 6), Fraction(-1, 1))]
+[PASS] X3P T3 nullspace == {0} (flip transports ONLY at outw=(0,0)): True
+[PASS] X3P outw=(0,0): T1+T2 passers == {identity, flip} at BOTH levels: True
+   X3P outw=(0, 0) full=[((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (1, 0), (1, 0))] fd=[((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (1, 0), (1, 0))]
+   X3P outw=(1, 0) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+   X3P outw=(0, 1) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+   X3P outw=(1, 1) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+[PASS] X3P transports: {id,flip} at (0,0) both levels; identity-only at ALL live outw: True
+   M5(l62) T3 constraint pairs:
+      ((0, 0), (0, 1)) -> ((0, 0), (0, 1))
+      ((0, 1), (0, 1)) -> ((1, 0), (0, 1))
+      ((0, 1), (1, 1)) -> ((1, 0), (0, 0))
+      ((1, 0), (0, 0)) -> ((0, 1), (1, 1))
+      ((1, 0), (0, 1)) -> ((0, 1), (0, 1))
+      ((1, 1), (0, 0)) -> ((1, 1), (1, 1))
+      ((1, 1), (0, 1)) -> ((1, 1), (0, 1))
+      ((1, 1), (1, 1)) -> ((1, 1), (0, 0))
+   M5(l62) T3 equations (rows (c1,c2): c1*v1+c2*v2=0): [(Fraction(-3, 2), Fraction(1, 1)), (Fraction(-3, 2), Fraction(2, 1)), (Fraction(-1, 1), Fraction(-2, 1)), (Fraction(0, 1), Fraction(-2, 1)), (Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(1, 1), Fraction(2, 1)), (Fraction(3, 2), Fraction(-2, 1)), (Fraction(3, 2), Fraction(-1, 1))]
+[PASS] M5(l62) T3 nullspace == {0} (flip transports ONLY at outw=(0,0)): True
+[PASS] M5(l62) outw=(0,0): T1+T2 passers == {identity, flip} at BOTH levels: True
+   M5(l62) outw=(0, 0) full=[((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (1, 0), (1, 0))] fd=[((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (1, 0), (1, 0))]
+   M5(l62) outw=(1, 0) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+   M5(l62) outw=(0, 1) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+   M5(l62) outw=(1, 1) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+[PASS] M5(l62) transports: {id,flip} at (0,0) both levels; identity-only at ALL live outw: True
+
+=== ITEM 4: BOTH-CUTTING mixed-block risk (my instance T6) ===
+  T6 paths:
+    s=00  t=00:.  t=01:2  t=10:.  t=11:.
+    s=01  t=00:2  t=01:2  t=10:2  t=11:.
+    s=10  t=00:.  t=01:2  t=10:2  t=11:2
+    s=11  t=00:2  t=01:2  t=10:2  t=11:2
+[PASS] T6 dims1 == 2 everywhere (in-class, both u's cutting): True
+   T6 blocks: {(0, 0): {(0, 1)}, (0, 1): {(0, 1), (1, 0), (0, 0)}, (1, 0): {(0, 1), (1, 0), (1, 1)}, (1, 1): {(0, 1), (1, 0), (1, 1), (0, 0)}}
+[PASS] T6 BOTH rows strictly cut BOTH mixed parents; B10 misses (0,0), B01 misses (1,1): True
+[PASS] T6 B11 == ALL-4 (interior chord crossing), B00 point t0=(0,1): True
+   T6 full hits: [((0, 0), (1, 1), (1, 0), (1, 0))]
+   T6 fd hits:   [((0, 0), (1, 1), (1, 0), (1, 0))]
+[PASS] T6: the BOTH-CUTTING configuration T1+T2-PASSES — risk REAL: exactly ((0,0),(1,1),swap,swap) at BOTH levels: True
+[PASS] T6 NON-EXEMPT per B16 functions (not fv/dup/strict-forced), anti-signed: True
+   T6 T3 pairs: [(((0, 0), (0, 1)), ((0, 0), (0, 1))), (((0, 1), (0, 0)), ((1, 0), (1, 1))), (((0, 1), (0, 1)), ((1, 0), (0, 1))), (((0, 1), (1, 0)), ((1, 0), (1, 0))), (((1, 0), (0, 1)), ((0, 1), (0, 1))), (((1, 0), (1, 0)), ((0, 1), (1, 0))), (((1, 0), (1, 1)), ((0, 1), (0, 0))), (((1, 1), (0, 0)), ((1, 1), (1, 1))), (((1, 1), (0, 1)), ((1, 1), (0, 1))), (((1, 1), (1, 0)), ((1, 1), (1, 0))), (((1, 1), (1, 1)), ((1, 1), (0, 0)))]
+   T6 T3 equations: [(Fraction(-2, 1), Fraction(0, 1)), (Fraction(-2, 1), Fraction(1, 1)), (Fraction(-1, 1), Fraction(0, 1)), (Fraction(-1, 1), Fraction(1, 1)), (Fraction(-1, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(-2, 1)), (Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(1, 1), Fraction(-2, 1)), (Fraction(1, 1), Fraction(-1, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(-1, 1)), (Fraction(2, 1), Fraction(0, 1))]
+[PASS] T6 T3 nullspace == {0} (transports ONLY at terminal-constancy): True
+   T6 outw=(0, 0) full=[((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (1, 0), (1, 0))] fd=[((0, 0), (0, 0), (0, 1), (0, 1)), ((0, 0), (1, 1), (1, 0), (1, 0))]
+   T6 outw=(1, 0) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+   T6 outw=(0, 1) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+   T6 outw=(1, 1) full=[((0, 0), (0, 0), (0, 1), (0, 1))] fd=[((0, 0), (0, 0), (0, 1), (0, 1))]
+[PASS] T6 transports: {id,flip} at (0,0); identity-only at all live outw: True
+[PASS] T6 f non-constant at live outw=(1,0): True
+   T6 f grid values: [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1), Fraction(5, 1), Fraction(6, 1), Fraction(7, 1)]
+
+=== ITEM 5: claim-text defect search ===
+[PASS] recorded docstring defect CONFIRMED: row-1 masked form at (1,0) is the CONSTANT -3/2 (values -3/2,-13/6 are the UNMASKED z1 range): True
+[PASS]   -13/6 == unmasked z1 at x2=-2 (inactive-coordinate term), i.e. the docstring quote is the unmasked form: True
+[PASS] P6 docstring 'e.g.' equation is NOT an actual T3 constraint: image of ((1,0),(0,1)) is ((0,1),(0,1)) (v2*(-x1) vs v2*(x2+2)); the quoted RHS v1*((2/3)x2-5/6) would need joint ((0,1),(1,0)) which is ABSENT: True
+[PASS]   the B11 pair constraint 0 = v1*((2/3)x2-5/6)+v2*(-x1+x2+1) IS real (pair ((1,1),(0,0))->((1,1),(1,1))): True
+[PASS] E-8 B11 slot witnesses: (-1,-1)->(0,1); (2,-1/2)->(0,0); (-1,3/2)->(1,1); cap1^cap2 empty: True
+[PASS] E-8 geometry claims: row1 chord x2=5/4 at (1,1) and (0,1)-cut; row2 chord -x1+x2+1=0, (1,0)-cut root x1=0, (0,1)-forced x2+2 in [1,4]: True
+
+SUMMARY: 39/39 checks PASS

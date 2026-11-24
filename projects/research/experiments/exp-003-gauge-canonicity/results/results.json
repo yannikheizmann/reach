@@ -1,0 +1,266 @@
+{
+ "env": {
+  "arithmetic": "fractions.Fraction (exact)"
+ },
+ "runs": [
+  {
+   "net": "random-[2,6,6,1]-s0",
+   "kind": "gauge",
+   "draw": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "random-[2,6,6,1]-s0",
+   "kind": "gauge",
+   "draw": 1,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "random-[2,6,6,1]-s0",
+   "kind": "gauge",
+   "draw": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "random-[2,6,6,1]-s0",
+   "kind": "boxdead",
+   "draw": null,
+   "func_equal_sample": null,
+   "isomorphic": null,
+   "detail": "no box-dead layer-1 unit"
+  },
+  {
+   "net": "random-[2,6,3,3,1]-s1",
+   "kind": "gauge",
+   "draw": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "random-[2,6,3,3,1]-s1",
+   "kind": "gauge",
+   "draw": 1,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "random-[2,6,3,3,1]-s1",
+   "kind": "gauge",
+   "draw": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "random-[2,6,3,3,1]-s1",
+   "kind": "boxdead",
+   "draw": null,
+   "func_equal_sample": null,
+   "isomorphic": null,
+   "detail": "no box-dead layer-1 unit"
+  },
+  {
+   "net": "xor4-[2, 6, 6, 1]-s0(acc=1.00)",
+   "kind": "gauge",
+   "draw": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "xor4-[2, 6, 6, 1]-s0(acc=1.00)",
+   "kind": "gauge",
+   "draw": 1,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "xor4-[2, 6, 6, 1]-s0(acc=1.00)",
+   "kind": "gauge",
+   "draw": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "xor4-[2, 6, 6, 1]-s0(acc=1.00)",
+   "kind": "boxdead",
+   "draw": 0,
+   "dead_unit": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "levels>=2 exactly equal; level-1 joints consistent"
+  },
+  {
+   "net": "circle-[2, 6, 6, 1]-s0(acc=1.00)",
+   "kind": "gauge",
+   "draw": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "circle-[2, 6, 6, 1]-s0(acc=1.00)",
+   "kind": "gauge",
+   "draw": 1,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "circle-[2, 6, 6, 1]-s0(acc=1.00)",
+   "kind": "gauge",
+   "draw": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "circle-[2, 6, 6, 1]-s0(acc=1.00)",
+   "kind": "boxdead",
+   "draw": 0,
+   "dead_unit": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "levels>=2 exactly equal; level-1 joints consistent"
+  },
+  {
+   "net": "xor4-[2, 6, 3, 3, 1]-s0(acc=0.72)",
+   "kind": "gauge",
+   "draw": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "xor4-[2, 6, 3, 3, 1]-s0(acc=0.72)",
+   "kind": "gauge",
+   "draw": 1,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "xor4-[2, 6, 3, 3, 1]-s0(acc=0.72)",
+   "kind": "gauge",
+   "draw": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "xor4-[2, 6, 3, 3, 1]-s0(acc=0.72)",
+   "kind": "boxdead",
+   "draw": null,
+   "func_equal_sample": null,
+   "isomorphic": null,
+   "detail": "no box-dead layer-1 unit"
+  },
+  {
+   "net": "circle-[2, 6, 3, 3, 1]-s1(acc=1.00)",
+   "kind": "gauge",
+   "draw": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "circle-[2, 6, 3, 3, 1]-s1(acc=1.00)",
+   "kind": "gauge",
+   "draw": 1,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "circle-[2, 6, 3, 3, 1]-s1(acc=1.00)",
+   "kind": "gauge",
+   "draw": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "circle-[2, 6, 3, 3, 1]-s1(acc=1.00)",
+   "kind": "boxdead",
+   "draw": null,
+   "func_equal_sample": null,
+   "isomorphic": null,
+   "detail": "no box-dead layer-1 unit"
+  },
+  {
+   "net": "custom-boxdead",
+   "kind": "gauge",
+   "draw": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "custom-boxdead",
+   "kind": "gauge",
+   "draw": 1,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "custom-boxdead",
+   "kind": "gauge",
+   "draw": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "custom-boxdead",
+   "kind": "boxdead",
+   "draw": 0,
+   "dead_unit": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "levels>=2 exactly equal; level-1 joints consistent"
+  },
+  {
+   "net": "degenerate",
+   "kind": "gauge",
+   "draw": 0,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "degenerate",
+   "kind": "gauge",
+   "draw": 1,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "degenerate",
+   "kind": "gauge",
+   "draw": 2,
+   "func_equal_sample": true,
+   "isomorphic": true,
+   "detail": "all levels correspond; terminals exactly equal"
+  },
+  {
+   "net": "degenerate",
+   "kind": "boxdead",
+   "draw": null,
+   "func_equal_sample": null,
+   "isomorphic": null,
+   "detail": "no box-dead layer-1 unit"
+  }
+ ]
+}

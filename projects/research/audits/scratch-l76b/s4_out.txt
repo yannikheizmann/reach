@@ -1,0 +1,35 @@
+[0.2s] machinery loaded
+#7820 BASE: (8, 7, ['(0)*x1 + (0)*x2 + (0)'], Fraction(0, 1))
+same-row check: W2[0] == W1[1] == True
+  comp 0 witness ('-4', '3/2'): z=['-4', '0'] u=['1', '2'] f=0
+  comp 5 witness ('-4', '-4'): z=['-15', '11'] u=['-21', '-9'] f=0
+
+extended falsification family (every scalar param, deltas +1, -1, +1/2, -1/2):
+   NOTE(ob==0, sharing gone) W2[1][1]+1 (dead region destroyed?)
+probes 56, sharing-with-ob!=0 violations: 0
+tabulation (ob==0?, sharing?): {(True, True): 39, (True, False): 1, (False, True): 0, (False, False): 16}
+
+find #1074 family:
+   BASE pieces 9 terms 8 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=0
+   b1[0] += 1/2 (off b1origin) pieces  9 terms  8 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=0
+   b1[1] += 1/2 (off b1origin) pieces  9 terms  8 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=0
+   b1[0] += -1/2 (off b1origin) pieces  9 terms  8 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=0
+   b1[1] += -1/2 (off b1origin) pieces  9 terms  8 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=0
+   outw[0] += 1/2 (breaks ob) pieces  9 terms  9 shared [] outw.b2=1
+   outw[0] += -1/2 (breaks ob) pieces  9 terms  9 shared [] outw.b2=-1
+
+find #729 family:
+   BASE pieces 4 terms 3 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=-8
+   W1[1][0] += 1/2 (off w1prop) pieces  3 terms  3 shared [] outw.b2=-8
+   W1[1][0] += -1/2 (off w1prop) pieces  3 terms  3 shared [] outw.b2=-8
+   W1[1][0] += 1 (off w1prop) pieces  3 terms  3 shared [] outw.b2=-8
+   W1[1][0] += -1 (off w1prop) pieces  3 terms  3 shared [] outw.b2=-8
+   outw[0] += 1/2 (keeps ob!=0) pieces  4 terms  3 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=-9
+   outw[0] += -1/2 (keeps ob!=0) pieces  4 terms  3 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=-7
+
+find #8608 family:
+   BASE pieces 7 terms 6 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=0
+   W2[1][0] += 1/2 (off w2prop) pieces  7 terms  6 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=0
+   outw[0] += 1/2 (breaks ob) pieces  7 terms  7 shared [] outw.b2=1/2
+   W2[1][0] += -1/2 (off w2prop) pieces  8 terms  7 shared ['(0)*x1 + (0)*x2 + (0)'] outw.b2=0
+   outw[0] += -1/2 (breaks ob) pieces  7 terms  7 shared [] outw.b2=-1/2

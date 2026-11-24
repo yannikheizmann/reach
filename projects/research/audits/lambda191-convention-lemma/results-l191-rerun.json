@@ -1,0 +1,294 @@
+{
+ "BAR-INVARIANT-SPLIT": {
+  "FIRES": false,
+  "clause_ii_stable_across_all_declared_codes": false,
+  "clause_iii_disagreement_absorbed_by_signed_interaction": true,
+  "clause_iv_three_part_attributed_100pct": false,
+  "extent_parts_bits": {
+   "CODE-AF": 0.0007999999999999119,
+   "CODE-EF": 0.2290459359787107,
+   "CODE-SYM": 0.1149229679893553
+  },
+  "pairwise_gaps_bits": {
+   "extent_AF_vs_EF": 0.2282459359787108,
+   "extent_SYM_vs_AF": 0.1141229679893554,
+   "extent_SYM_vs_EF": 0.1141229679893554
+  },
+  "third_code_declared": true,
+  "tolerance_bits": 1e-09,
+  "verdict": "DOES NOT FIRE \u2014 the extent parts of the two chain-rule codes differ by ~I3 bits (0.2290 vs 0.0008), so NO third code's extent part can be within the declared 1e-9-bit tolerance of both; the disagreement IS fully absorbed by the signed interaction term in the McGill four-part forms (both registered), but the three-part (coefficient+extent+interaction) form cannot keep BOTH arrangement and extent attributed while covering 100% \u2014 the honest invariant attributed decompositions are FOUR-part; the third-code extent readings are convention-data, the \u03bb184 precedent"
+ },
+ "BAR-ORDER-INTRINSIC": {
+  "FIRES": false,
+  "frozen_lemma": "every additive decomposition into arrangement + extent parts that is invariant under the two source-orderings forces a negative part (the co-information is strictly negative here)",
+  "premise_I3_strictly_negative": false,
+  "premise_measured": "I3 = 0.2282459359787108 bits \u2014 strictly POSITIVE (redundancy-dominant)",
+  "reading_A_outcome": "every additive two-part ATTRIBUTED decomposition is one of the two orderings' readings \u2014 order-dependent; the two cross pairs deviate by exactly +I3 (head) and -I3 (tail)",
+  "reading_B_outcome": "CONSTRUCTIVE REFUTATION: the \u03b8=1/2 fixed point (CODE-SYM) is additive, ordering-invariant and NON-NEGATIVE \u2014 the 'forces a negative part' claim is FALSE in the symmetrized reading",
+  "verdict": "DOES NOT FIRE \u2014 the frozen parenthetical premise is MEASURED FALSE (I3 strictly positive, not negative); and the symmetrized reading admits a CONSTRUCTIVE non-negative invariant additive two-part decomposition (CODE-SYM at \u03b8=1/2), refuting 'forces a negative part'; in the attributed reading NO invariant additive pair exists at all (the negative-part mechanism never engages); the honest scoped lemma that LANDS is the weakened attributed-family form (stage 6)"
+ },
+ "F1": {
+  "a1_delta": 0.0,
+  "a2_delta": 0.0,
+  "byte_exact_all": true,
+  "c_delta": 0.0,
+  "e1_delta": 0.0,
+  "e2_delta": 0.0,
+  "residue_reproduced": true,
+  "sum_af_delta": 0.0,
+  "sum_ef_delta": 0.0
+ },
+ "F2": {
+  "M_bits": 0.38551558693523624,
+  "chain_af_minus_M": 0.0,
+  "chain_ef_minus_M": 0.0,
+  "cross_code_equality_delta": 0.0,
+  "recorded_M_check": true
+ },
+ "F3": {
+  "exact_integers": true,
+  "identity_2144_eq_8008_minus_5864": true,
+  "identity_535_eq_6399_minus_5864": true,
+  "non_split_computed": 5864,
+  "recorded_identity_flags": [
+   true,
+   true
+  ]
+ },
+ "I3": {
+  "I3_registered_bits": 0.2282459359787108,
+  "I3_strictly_negative": false,
+  "I3_strictly_positive": true,
+  "I3_zero_at_tol": false,
+  "all_routes_agree_1e-9": true,
+  "route_deltas": {
+   "delta_route_FS_route_FX": 0.0,
+   "delta_route_FS_route_IE": 3.552713678800501e-15,
+   "delta_route_FS_route_SX": 0.0,
+   "delta_route_FX_route_IE": 3.552713678800501e-15,
+   "delta_route_FX_route_SX": 0.0,
+   "delta_route_SX_route_IE": 3.552713678800501e-15
+  },
+  "routes_bits": {
+   "route_FS": 0.2282459359787108,
+   "route_FX": 0.2282459359787108,
+   "route_IE": 0.22824593597870724,
+   "route_SX": 0.2282459359787108
+  }
+ },
+ "McGill_four_part_forms": {
+  "head_all_parts_nonneg": false,
+  "head_form": {
+   "arrangement_head_a1": 0.38471558693523633,
+   "coefficient": 0.36231686905541416,
+   "extent_head_e2": 0.2290459359787107,
+   "interaction_minus_I3": -0.2282459359787108
+  },
+  "head_interaction_negative": true,
+  "head_sum": 0.7478324559906504,
+  "head_sum_minus_R": 0.0,
+  "note": "both forms are convention-invariant (every part a classical quantity of the frozen family); they differ exactly by the sign placement of I3; the tail form is all-nonnegative here (I3 > 0), the head form carries the NEGATIVE interaction part",
+  "tail_all_parts_nonneg": true,
+  "tail_form": {
+   "arrangement_tail_a2": 0.15646965095652554,
+   "coefficient": 0.36231686905541416,
+   "extent_tail_e1": 0.0007999999999999119,
+   "interaction_I3": 0.2282459359787108
+  },
+  "tail_sum": 0.7478324559906504,
+  "tail_sum_minus_R": 0.0
+ },
+ "disagreement_identity": {
+  "D_arr_bits": 0.2282459359787108,
+  "D_arr_eq_I3": true,
+  "D_ext_bits": 0.2282459359787108,
+  "D_ext_eq_I3": true,
+  "disagreement_is_the_coinformation": true
+ },
+ "feasibility": {
+  "groupings_hold_for_all_r": true,
+  "interval_nonempty": true,
+  "probe": {
+   "r_eq_I3": {
+    "all_atoms_nonneg": true,
+    "atoms": {
+     "R_atom": 0.2282459359787108,
+     "Syn": 0.0,
+     "U_S": 0.15646965095652554,
+     "U_X": 0.0007999999999999119
+    },
+    "grouping_check": {
+     "R_plus_US_eq_a1": true,
+     "R_plus_UX_eq_e2": true,
+     "US_plus_Syn_eq_a2": true,
+     "UX_plus_Syn_eq_e1": true
+    }
+   },
+   "r_eq_e2": {
+    "all_atoms_nonneg": true,
+    "atoms": {
+     "R_atom": 0.2290459359787107,
+     "Syn": 0.0007999999999999119,
+     "U_S": 0.15566965095652563,
+     "U_X": 0.0
+    },
+    "grouping_check": {
+     "R_plus_US_eq_a1": true,
+     "R_plus_UX_eq_e2": true,
+     "US_plus_Syn_eq_a2": true,
+     "UX_plus_Syn_eq_e1": true
+    }
+   }
+  },
+  "r_hi": 0.2290459359787107,
+  "r_lo": 0.2282459359787108,
+  "verdict": "the measured distribution ADMITS non-negative four-atom attributions (interval NON-empty: r in [max(0,I3), min(a1,e2)]) \u2014 NOT in a classical consistency-inconsistency regime; the individual atom values remain convention-dependent (r is the convention); only I3 is invariant"
+ },
+ "grounding": {
+  "H_arr_eq": true,
+  "H_func_eq": true,
+  "gap_eq_frozen": true,
+  "recorded_parts_present": true,
+  "supports_expected": true
+ },
+ "invariant_summary": {
+  "CODE_SYM_parts_bits": {
+   "arrangement": 0.27059261894588094,
+   "extent": 0.1149229679893553
+  },
+  "CODE_SYM_shares_of_R": {
+   "arrangement": 0.3618358855359227,
+   "extent": 0.15367475303959274
+  },
+  "M_bits": 0.38551558693523624,
+  "M_share": 0.5155106385755155,
+  "McGill_forms": {
+   "head_all_parts_nonneg": false,
+   "head_form": {
+    "arrangement_head_a1": 0.38471558693523633,
+    "coefficient": 0.36231686905541416,
+    "extent_head_e2": 0.2290459359787107,
+    "interaction_minus_I3": -0.2282459359787108
+   },
+   "head_interaction_negative": true,
+   "head_sum": 0.7478324559906504,
+   "head_sum_minus_R": 0.0,
+   "note": "both forms are convention-invariant (every part a classical quantity of the frozen family); they differ exactly by the sign placement of I3; the tail form is all-nonnegative here (I3 > 0), the head form carries the NEGATIVE interaction part",
+   "tail_all_parts_nonneg": true,
+   "tail_form": {
+    "arrangement_tail_a2": 0.15646965095652554,
+    "coefficient": 0.36231686905541416,
+    "extent_tail_e1": 0.0007999999999999119,
+    "interaction_I3": 0.2282459359787108
+   },
+   "tail_sum": 0.7478324559906504,
+   "tail_sum_minus_R": 0.0
+  },
+  "arrangement_share_order_bounds": [
+   0.20923089082734564,
+   0.5144408802444997
+  ],
+  "coefficient_bits": 0.36231686905541416,
+  "coefficient_share": 0.48448936142448457,
+  "extent_share_order_bounds": [
+   0.0010697583310156757,
+   0.3062797477481698
+  ],
+  "feasibility_interval": [
+   0.2282459359787108,
+   0.2290459359787107
+  ],
+  "interaction_I3_bits": 0.2282459359787108,
+  "interaction_share": 0.3052099894171541,
+  "ordering_parts_bits": {
+   "a1": 0.38471558693523633,
+   "a2": 0.15646965095652554,
+   "e1": 0.0007999999999999119,
+   "e2": 0.2290459359787107
+  },
+  "ordering_shares_of_R": {
+   "a1": 0.5144408802444997,
+   "a2": 0.20923089082734564,
+   "e1": 0.0010697583310156757,
+   "e2": 0.3062797477481698
+  }
+ },
+ "lane": "lambda191-convention-lemma W14-B (unit 207)",
+ "reading_A_attributed_family": {
+  "I3_nonzero": true,
+  "additive_pairs": [
+   "AF_ordering",
+   "EF_ordering"
+  ],
+  "additive_pairs_are_exactly_the_two_orderings": true,
+  "lemma_lands_reading_A": true,
+  "pairs": {
+   "AF_ordering": {
+    "P_arr": 0.38471558693523633,
+    "P_ext": 0.0007999999999999119,
+    "additive_at_1e-9": true,
+    "deviation_in_I3_units": 0.0,
+    "nonneg": true,
+    "sum": 0.38551558693523624,
+    "sum_minus_M": 0.0
+   },
+   "EF_ordering": {
+    "P_arr": 0.15646965095652554,
+    "P_ext": 0.2290459359787107,
+    "additive_at_1e-9": true,
+    "deviation_in_I3_units": 0.0,
+    "nonneg": true,
+    "sum": 0.38551558693523624,
+    "sum_minus_M": 0.0
+   },
+   "cross_head": {
+    "P_arr": 0.38471558693523633,
+    "P_ext": 0.2290459359787107,
+    "additive_at_1e-9": false,
+    "deviation_in_I3_units": 1.0,
+    "nonneg": true,
+    "sum": 0.613761522913947,
+    "sum_minus_M": 0.2282459359787108
+   },
+   "cross_tail": {
+    "P_arr": 0.15646965095652554,
+    "P_ext": 0.0007999999999999119,
+    "additive_at_1e-9": false,
+    "deviation_in_I3_units": -1.0,
+    "nonneg": true,
+    "sum": 0.15726965095652545,
+    "sum_minus_M": -0.2282459359787108
+   }
+  },
+  "reading_A_verdict": "every additive two-part ATTRIBUTED decomposition is one of the two orderings' readings \u2014 order-dependent; the two cross pairs deviate by exactly +I3 (head) and -I3 (tail)"
+ },
+ "reading_B_symmetrized": {
+  "CODE_SYM_arrangement_bits": 0.27059261894588094,
+  "CODE_SYM_extent_bits": 0.1149229679893553,
+  "CODE_SYM_nonneg": true,
+  "CODE_SYM_sum_eq_M": true,
+  "CODE_SYM_sum_minus_M": 0.0,
+  "lemma_lands_reading_B": false,
+  "reading_B_verdict": "CONSTRUCTIVE REFUTATION: the \u03b8=1/2 fixed point (CODE-SYM) is additive, ordering-invariant and NON-NEGATIVE \u2014 the 'forces a negative part' claim is FALSE in the symmetrized reading",
+  "segment_nonneg_everywhere_if_endpoints_nonneg": true,
+  "unique_swap_fixed_point_theta": 0.5
+ },
+ "stage": "wrapper-rerun",
+ "status": "OK",
+ "third_code": {
+  "arrangement_bits": 0.27059261894588094,
+  "coefficient_bits": 0.36231686905541416,
+  "declared_at_L0": true,
+  "extent_bits": 0.1149229679893553,
+  "interaction_own_datum_bits": 0.2282459359787108,
+  "name": "CODE-SYM (ordering-symmetric symmetrization)",
+  "rejected_e.g.": "Williams-Beer lattice / I_min \u2014 measure-shopping risk per the CRITIC PIN; rejected at L0",
+  "sum_minus_R": 0.0
+ },
+ "timing": {
+  "ceiling_cpu_s": 180.0,
+  "cpu_s": 0.00046699999999999867,
+  "wall_s": 0.0006662920059170574,
+  "within_ceiling": true
+ }
+}

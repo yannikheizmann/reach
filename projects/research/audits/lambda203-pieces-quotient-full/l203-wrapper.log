@@ -1,0 +1,7 @@
+λ203 wrapper — date stamp: Sun Nov 22 08:09:20 CET 2026
+snapshot: results-l203.json 1e169f940468ae57…, l203-cost.jsonl c177812b04ad49f9…
+re-run complete (369.2 s wall; isolated outputs in wrapper-rerun/)
+normalized byte-compare: byte_identical=True (0 diverging keys; draws 665 vs 665)
+cost-ledger structural match: True (670 vs 670 rows)
+registered record re-hash BYTE-UNCHANGED: True
+VERDICT: WRAPPED-OK (wrote l203-wrapper.json)

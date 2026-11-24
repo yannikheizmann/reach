@@ -1,0 +1,82 @@
+S0 smoke OK: n1,n2 = 2 3 dims1 = {(0, 0): 2, (0, 1): 2, (1, 0): 2, (1, 1): 2} raw k2-states = 4 fdk2 = 4
+   table_key hash: 84487
+
+S1: generic units r1=(1,1) r2=(1,-1): 14 table-classes over 136 points
+S1 wall events along d1-lines: 33
+   class change across d1 in (-5,-4] at nu=-2
+   class change across d1 in (-4,-3] at nu=-2
+   class change across d1 in (3,4] at nu=-2
+   class change across d1 in (4,5] at nu=-2
+   class change across d1 in (-5,-4] at nu=-1
+   class change across d1 in (-4,-3] at nu=-1
+   class change across d1 in (3,4] at nu=-1
+   class change across d1 in (4,5] at nu=-1
+   class change across d1 in (-5,-4] at nu=-1/2
+   class change across d1 in (-4,-3] at nu=-1/2
+   class change across d1 in (3,4] at nu=-1/2
+   class change across d1 in (4,5] at nu=-1/2
+   class change across d1 in (-5,-4] at nu=0
+   class change across d1 in (-4,-3] at nu=0
+   class change across d1 in (3,4] at nu=0
+   class change across d1 in (4,5] at nu=0
+   class change across d1 in (-5,-4] at nu=1/2
+   class change across d1 in (-4,-3] at nu=1/2
+   class change across d1 in (3,4] at nu=1/2
+   class change across d1 in (4,5] at nu=1/2
+   class change across d1 in (-5,-4] at nu=1
+   class change across d1 in (-4,-3] at nu=1
+   class change across d1 in (3,4] at nu=1
+   class change across d1 in (4,5] at nu=1
+   class change across d1 in (-5,-4] at nu=3/2
+   class change across d1 in (-4,-3] at nu=3/2
+   class change across d1 in (3,4] at nu=3/2
+   class change across d1 in (4,5] at nu=3/2
+   class change across d1 in (5,7] at nu=3/2
+   class change across d1 in (-5,-4] at nu=2
+   class change across d1 in (-4,-3] at nu=2
+   class change across d1 in (3,4] at nu=2
+   class change across d1 in (4,5] at nu=2
+
+S2 unit-degeneracy scan (r2=(1,-1+t), t in [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1), Fraction(3, 2), Fraction(2, 1), Fraction(5, 2), Fraction(3, 1)]):
+   t=0: class 84487, raw=4, fdk2=4
+   t=1/2: class 21313, raw=4, fdk2=3
+   t=1: class 83903, raw=3, fdk2=3
+   t=3/2: class 41539, raw=3, fdk2=3
+   t=2: class 80031, raw=3, fdk2=3
+   t=5/2: class 67005, raw=3, fdk2=3
+   t=3: class 77932, raw=3, fdk2=3
+S2 class changes along the rotation: 6
+   [struct] t=0: class 11524, raw=4, fdk2=4
+   [struct] t=1/2: class 21951, raw=4, fdk2=3
+   [struct] t=1: class 73705, raw=3, fdk2=3
+   [struct] t=3/2: class 73705, raw=3, fdk2=3
+   [struct] t=2: class 73705, raw=3, fdk2=3
+   [struct] t=5/2: class 73705, raw=3, fdk2=3
+   [struct] t=3: class 73705, raw=3, fdk2=3
+S2b STRUCTURAL changes along the rotation: [(Fraction(0, 1), Fraction(1, 2)), (Fraction(1, 2), Fraction(1, 1))]
+
+S3 exact wall bounds (d1-line bisection):
+   nu=-1: [('-1048579/262144', '-4'), ('-4', '-262143/65536'), ('262143/65536', '4'), ('4', '1048577/262144')]
+   nu=0: [('-1048579/262144', '-4'), ('-4', '-262143/65536'), ('262143/65536', '4'), ('4', '1048577/262144')]
+   nu=1: [('-1048579/262144', '-4'), ('-4', '-262143/65536'), ('262143/65536', '4'), ('4', '1048577/262144')]
+   nu=1/2: [('-1048579/262144', '-4'), ('-4', '-262143/65536'), ('262143/65536', '4'), ('4', '1048577/262144')]
+   nu=3/2: [('-1048579/262144', '-4'), ('-4', '-262143/65536'), ('262143/65536', '4'), ('4', '1048577/262144'), ('786431/131072', '6')]
+   nu=2: [('-1048579/262144', '-4'), ('-4', '-262143/65536'), ('262143/65536', '4'), ('4', '1048577/262144')]
+
+S4 no-dupe reader (nu1,nu2) grid 8x8, struct classes: 12
+   dupe-line class changes at nu: ['0', '1/2']
+   off-diagonal line nu1+nu2=1 events: [('-1/4', '0'), ('0', '1/4'), ('3/4', '1')]
+
+S4b off-diagonal '(0,1/4]' event bisected to: (0, 1/4194304] -> pinches to nu1=0
+S4b machinery FD set at nu1=1/4: [((0, 0), (0, 0, 0)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (1, 1, 0)), ((0, 0), (1, 1, 1)), ((0, 1), (0, 0, 1))]
+S4b hand prediction: [((0, 0), (0, 0, 0)), ((0, 0), (0, 0, 1)), ((0, 0), (0, 1, 0)), ((0, 0), (0, 1, 1)), ((0, 0), (1, 0, 0)), ((0, 0), (1, 0, 1)), ((0, 0), (1, 1, 0)), ((0, 0), (1, 1, 1)), ((0, 1), (0, 0, 1))]
+S4b terminals: p(0,0) share ONE merged state: True; disjoint from p(0,1): True -> MATCH
+
+S3b law candidates:
+   max_B|r1.x+d1| for r1=(1,1), d1=0: 4
+   nu=-1: max_B|m1| = 4; max_B|m1 - d1|... wall cand d1=+/-4
+   nu=0: max_B|m1| = 4; max_B|m1 - d1|... wall cand d1=+/-4
+   nu=1/2: max_B|m1| = 4; max_B|m1 - d1|... wall cand d1=+/-4
+   nu=1: max_B|m1| = 4; max_B|m1 - d1|... wall cand d1=+/-4
+   nu=3/2: max_B|m1| = 6; max_B|m1 - d1|... wall cand d1=+/-6
+   nu=2: max_B|m1| = 8; max_B|m1 - d1|... wall cand d1=+/-8

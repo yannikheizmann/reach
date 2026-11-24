@@ -1,0 +1,20 @@
+H056-P1: digest-power census (smoke=False)
+  FAIL EULER/tr-bump-a1-s0 -3
+  FAIL EULER/mut:bump/tr-bump-a1-s0/1/16 -7
+  FAIL EULER/mut:bump/tr-bump-a1-s0/1/2 -6
+  FAIL EULER/mut:bump/tr-bump-a1-s0/1/256 -7
+  FAIL EULER/mut:bump/tr-bump-a1-s0/1/4096 -7
+  FAIL EULER/mut:phantom/tr-bump-a1-s0/1/16 -3
+  FAIL EULER/mut:phantom/tr-bump-a1-s0/1/4096 -3
+pass 1: 1617 checks, 7 fails (7.9s)
+  FAIL EULER/tr-bump-a1-s0 -3
+  FAIL EULER/mut:bump/tr-bump-a1-s0/1/16 -7
+  FAIL EULER/mut:bump/tr-bump-a1-s0/1/2 -6
+  FAIL EULER/mut:bump/tr-bump-a1-s0/1/256 -7
+  FAIL EULER/mut:bump/tr-bump-a1-s0/1/4096 -7
+  FAIL EULER/mut:phantom/tr-bump-a1-s0/1/16 -3
+  FAIL EULER/mut:phantom/tr-bump-a1-s0/1/4096 -3
+pass 2: 1617 checks, 7 fails (15.4s)
+P-DET: IDENTICAL
+battery: RED (7 fails)
+TOTAL checks 1617, FAILS 7

@@ -1,0 +1,18 @@
+75c75
+<   [smoke rand02] stages: {'region': 0.0, 'lifts': 0.0001, 'total': 0.0001}
+---
+>   [smoke rand02] stages: {'region': 0.0, 'lifts': 0.0001, 'total': 0.0002}
+86,87c86,87
+< TIME|rand02|secs_total=0.0001|secs_region=0.0|secs_lifts=0.0001|near_cap=False
+<   [rand02] detOK=True kappa_net=1 (0.0001s)
+---
+> TIME|rand02|secs_total=0.0002|secs_region=0.0|secs_lifts=0.0001|near_cap=False
+>   [rand02] detOK=True kappa_net=1 (0.0002s)
+125c125
+<   [rand23] stage region done at 0.0001s (NONEMPTY/WITNESS)
+---
+>   [rand23] stage region done at 0.0000s (NONEMPTY/WITNESS)
+132c132
+< TIME|rand23|secs_total=0.0002|secs_region=0.0001|secs_lifts=0.0002|near_cap=False
+---
+> TIME|rand23|secs_total=0.0002|secs_region=0.0|secs_lifts=0.0002|near_cap=False

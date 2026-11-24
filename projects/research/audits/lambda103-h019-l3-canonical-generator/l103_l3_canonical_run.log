@@ -1,0 +1,42 @@
+λ103 L3 machine verification — exact Fractions throughout
+box = [-2,2]^2 (side-checks may use their own boxes)
+
+C1  triple {x=0, y=0, x+y=0}
+  C1-B1      PASS  dim S = 7 (bar 7 = 3+3+delta1), 6 cells, 6 edges
+  C1-B2      PASS  max(0,x,-y) OUTSIDE hinge span: consistent=False, rank=6, 15 eqs
+  det-class d = (-1, -1, 1) (expect (-1,-1,1))
+  C1-B3      PASS  6 strict valid generators (expect 6 = 3 pairs x 2); all s exactly prop. to d: max(0, 1*l1, -1*l2): s=1/2*d; max(0, -1*l1, 1*l2): s=-1/2*d; max(0, 1*l1, 1*l3): s=-1/2*d; max(0, -1*l1, -1*l3): s=1/2*d; max(0, 1*l2, 1*l3): s=1/2*d; max(0, -1*l2, -1*l3): s=-1/2*d
+  C1-B4      PASS  all 12 K-C gauge x sign setups realize the class: third=l1 sgn=(1,1): s=-2*d; third=l1 sgn=(1,-1): s=2*d; third=l1 sgn=(-1,1): s=2*d; third=l1 sgn=(-1,-1): s=-2*d; third=l2 sgn=(1,1): s=2*d; third=l2 sgn=(1,-1): s=-2*d; third=l2 sgn=(-1,1): s=-2*d; third=l2 sgn=(-1,-1): s=2*d; third=l3 sgn=(1,1): s=2*d; third=l3 sgn=(1,-1): s=-2*d; third=l3 sgn=(-1,1): s=-2*d; third=l3 sgn=(-1,-1): s=2*d
+  C1-B5      PASS  rule output invariant under all 6 line orderings x 8 rep-sign flips (2 independent applications agree); rule generator = max(0, -1*l1, -1*l3)
+  C1-B6      PASS  beta_SC1 identical across all 6 SC1-normalized generators: beta = 1/2
+  C1-B7      PASS  class line symmetry-stable under all 6 elements (3 rotations + 3 reflections): id: s(g.phi) = 1*d; rot120: s(g.phi) = 1*d; rot240: s(g.phi) = 1*d; swap: s(g.phi) = -1*d; r120s: s(g.phi) = -1*d; r240s: s(g.phi) = -1*d
+
+C2  witness-2 flat {x=0, y=0, x+2y=0}
+  C2-B1      PASS  dim S = 7 (bar 7), 6 cells
+  det-class d = (-1, -2, 1) (expect (-1,-2,1))
+  C2-B3      PASS  strict census = 2 generators (expect exactly 2: the witness phi and its 180-degree translate); max(0, 1*l1, 1*l3): s=-1/2*d; max(0, -1*l1, -1*l3): s=1/2*d
+  C2-B3r     PASS  rescaled-family census: all 4 rescaled valid generators also realize the class: max(0,x,-2y): s=1/2*d; max(0,2y,x+2y): s=1/2*d; max(0,-x,2y): s=-1/2*d; max(0,-2y,-x-2y): s=-1/2*d
+  C2-B4      PASS  all 12 K-C gauges realize the class: 3rd=l1 sgn=(1,1): s=-2*d; 3rd=l1 sgn=(1,-1): s=2*d; 3rd=l1 sgn=(-1,1): s=2*d; 3rd=l1 sgn=(-1,-1): s=-2*d; 3rd=l2 sgn=(1,1): s=1*d; 3rd=l2 sgn=(1,-1): s=-1*d; 3rd=l2 sgn=(-1,1): s=-1*d; 3rd=l2 sgn=(-1,-1): s=1*d; 3rd=l3 sgn=(1,1): s=2*d; 3rd=l3 sgn=(1,-1): s=-2*d; 3rd=l3 sgn=(-1,1): s=-2*d; 3rd=l3 sgn=(-1,-1): s=2*d
+  C2-B8      PASS  beta_phi = 1 (bar 1, first-hand), consistent=True, rank=7, fresh pts reproduce: True; s(phi) = kappa*d with kappa = -1/2 => beta_SC1 = kappa*beta_phi = -1/2
+
+C3  k=4 pencil {x=0, y=0, x+y=0, x-y=0}
+  C3-B1      PASS  dim S = 9 (bar 9 = 4+3+delta2), 8 cells
+  in-box flats: {'(Fraction(0, 1), Fraction(0, 1))': [1, 2, 3, 4]}
+  C3-B2      PASS  rank of the 4 padded classes = 2 (= delta); relations s134 = s123 + s124: True, s234 = s123 - s124: True; s123=[Fraction(-1, 1), Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1)], s124=[Fraction(-1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)]
+  C3-B3      PASS  all 16 valid strict maxes realize their sub-triple's padded class exactly: max(0, 1*l1, 1*l2) [sub (0, 1, 3)]: s=-1/2*d(0, 1, 3); max(0, 1*l1, -1*l2) [sub (0, 1, 2)]: s=1/2*d(0, 1, 2); max(0, -1*l1, 1*l2) [sub (0, 1, 2)]: s=-1/2*d(0, 1, 2); max(0, -1*l1, -1*l2) [sub (0, 1, 3)]: s=1/2*d(0, 1, 3); max(0, 1*l1, 1*l3) [sub (0, 1, 2)]: s=-1/2*d(0, 1, 2); max(0, -1*l1, -1*l3) [sub (0, 1, 2)]: s=1/2*d(0, 1, 2); max(0, 1*l1, 1*l4) [sub (0, 1, 3)]: s=1/2*d(0, 1, 3); max(0, -1*l1, -1*l4) [sub (0, 1, 3)]: s=-1/2*d(0, 1, 3); max(0, 1*l2, 1*l3) [sub (0, 1, 2)]: s=1/2*d(0, 1, 2); max(0, -1*l2, -1*l3) [sub (0, 1, 2)]: s=-1/2*d(0, 1, 2); max(0, 1*l2, -1*l4) [sub (0, 1, 3)]: s=1/2*d(0, 1, 3); max(0, -1*l2, 1*l4) [sub (0, 1, 3)]: s=-1/2*d(0, 1, 3); max(0, 1*l3, 1*l4) [sub (1, 2, 3)]: s=-1/2*d(1, 2, 3); max(0, 1*l3, -1*l4) [sub (0, 2, 3)]: s=1/2*d(0, 2, 3); max(0, -1*l3, 1*l4) [sub (0, 2, 3)]: s=-1/2*d(0, 2, 3); max(0, -1*l3, -1*l4) [sub (1, 2, 3)]: s=1/2*d(1, 2, 3)
+  angle-sorted lines: [4, 1, 3, 2] (1=x,2=y,3=x+y,4=x-y); hub pair = [4, 1]
+  star gen for sub (0, 2, 3): max(0, 1*l3, -1*l4) (kappa=1/2) -> SC1
+  star gen for sub (0, 1, 3): max(0, 1*l1, 1*l4) (kappa=1/2) -> SC1
+  C3-B4      PASS  basis rank 9 = dim S (spanning); test f=max(0,x,-y): consistent, rank 9, beta_star = (1/2, -1/2); Fu-difference: consistent, rank 9, beta_star = (0, 1); fresh pts reproduce: True
+  C3-B5      PASS  M(rho) = ((Fraction(-1, 1), Fraction(-1, 1)), (Fraction(2, 1), Fraction(1, 1))); M(rho)^2 = ((Fraction(-1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(-1, 1))) = -I; tr = 0, det = 1 => char poly lambda^2+1, eigenvalues +-i => NO real invariant line => NO equivariant basis (max or any family) at this arrangement
+  C3-B5b     PASS  rho(hub pair) = [(Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(1, 1))] != hub = [(Fraction(-1, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(1, 1))]: the star rule's output on rho*A differs from the rho-transform of its output on A (non-equivariance exhibited concretely)
+  C3-B6      PASS  the basis gauge, exhibited: Fu-diff: star beta (Fraction(0, 1), Fraction(1, 1)) vs K-C beta (Fraction(0, 1), Fraction(1, 1)); max(0,x,-y): star beta (Fraction(1, 2), Fraction(-1, 2)) vs K-C beta (Fraction(1, 2), Fraction(0, 1)) — coefficient vectors DIFFER across the two equally-valid conventions (the Fu-type non-canonicity locus, basis-level, f-independent); the class element s(f) is IDENTICAL in both for every test function
+
+C4  partial extent {x=0, y=0, x+y=0, x-y-3=0} on [-2,2]^2
+  C4-B1      PASS  dim S = 8 (bar 8 = 4+3+delta1); in-box flats = {'(Fraction(0, 1), Fraction(0, 1))': [1, 2, 3]} (origin triple only); line-4 crossings: l1xl2@(Fraction(0, 1), Fraction(0, 1)), l1xl3@(Fraction(0, 1), Fraction(0, 1)), l1xl4@(Fraction(0, 1), Fraction(-3, 1)) OUTSIDE, l2xl3@(Fraction(0, 1), Fraction(0, 1)), l2xl4@(Fraction(3, 1), Fraction(0, 1)) OUTSIDE, l3xl4@(Fraction(3, 2), Fraction(-3, 2))
+  C4-B2      PASS  origin flat unchanged by the partial wall: 6 strict valid maxes, all in the canonical class: max(0, 1*l1, -1*l2): s=1/2*d; max(0, -1*l1, 1*l2): s=-1/2*d; max(0, 1*l1, 1*l3): s=-1/2*d; max(0, -1*l1, -1*l3): s=1/2*d; max(0, 1*l2, 1*l3): s=1/2*d; max(0, -1*l2, -1*l3): s=-1/2*d
+  C4-B3      PASS  expansion consistent, rank 8, beta_SC1 = 1/2 (nonzero flat part), fresh pts reproduce: True
+C4b outside-concurrence {y=x, y=2x-3, x-2y+3=0} at (3,3)
+  C4-B4      PASS  dim S = 6 (bar 6 = 3+3: an out-of-box concurrence adds NOTHING); the would-be flat generator restricted to the box IS in the hinge span (consistent=True, rank 6, 12 exact eqs) — box-locality of the canonical class machinery
+
+L3 VERIFICATION: ALL BARS PASS (exact arithmetic).

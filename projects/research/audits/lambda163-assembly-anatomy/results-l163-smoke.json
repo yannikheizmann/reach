@@ -1,0 +1,345 @@
+{
+ "date": "2026-11-22",
+ "l0": {
+  "ast": {
+   "fails": [],
+   "machinery_call_censuses": {
+    "build_structure": {
+     "cell_edge_pieces": 1,
+     "cell_vertices": 2,
+     "merge_intervals": 1
+    },
+    "cell_edge_pieces": {
+     "cell_vertices": 1
+    },
+    "cell_vertices": {},
+    "merge_intervals": {}
+   }
+  },
+  "fails": [],
+  "pin_table": "PASS (28/28 columns + ratio anchors exact)",
+  "sha_pins": {
+   "audits/lambda112-bytes-sc1-census/results-l112.json": "c47864c778a97f17",
+   "audits/lambda115-point-location/results-pointloc.json": "b5efb6878da324c2",
+   "audits/lambda135-s-form/results-l135.json": "24f6b6fbf1bc69e8",
+   "audits/lambda157-derive-skip/l157_derive_skip.py": "41ba22c0cb66cc00",
+   "audits/lambda157-derive-skip/results-l157.json": "da0f042cf2714abe",
+   "audits/lambda158-piece-glue/results-l158.json": "b471a7a30a030324",
+   "experiments/exp-028-hinge-expansions/run_fc1.py": "a1e7fffbc4d15c63"
+  }
+ },
+ "lane": "lambda163",
+ "prereg_commit": "2340c69",
+ "probe": "l163_assembly_anatomy",
+ "records": [
+  {
+   "asm_frozen_total": 92313,
+   "asm_measured": {
+    "add": 26008,
+    "cmp": 14731,
+    "div": 5574,
+    "mul": 46000
+   },
+   "asm_total": 92313,
+   "census": {
+    "p115_exact": "756/5",
+    "pasm_exact": "92313/22",
+    "pasm_gt_2x_p115": true,
+    "ratio_exact": "17095/616"
+   },
+   "co_report_l158": {
+    "assembly_glued_ops": 25193,
+    "glued_percell_exact": "25193/8",
+    "glued_ratio_exact": "17995/864",
+    "glued_ratio_gt_2": true,
+    "n_glued_cells": 8
+   },
+   "covariates": {
+    "cells": 22,
+    "cons_per_cell": 11,
+    "lines": 23,
+    "slabs": 9,
+    "vertices": 82,
+    "verts_per_cell": [
+     3,
+     5,
+     4,
+     3,
+     4,
+     4,
+     3,
+     4,
+     3,
+     4,
+     4,
+     3,
+     4,
+     3,
+     3,
+     4,
+     5,
+     4,
+     3,
+     4,
+     5,
+     3
+    ],
+    "verts_per_cell_mean": "41/11"
+   },
+   "gates": {
+    "F1": true,
+    "F3_enum_guard": true,
+    "R_A": true,
+    "R_B": true,
+    "R_C": true,
+    "R_D_prime_corrected": true,
+    "R_E": true,
+    "R_F": true,
+    "R_G": true,
+    "R_H": true
+   },
+   "k": "div",
+   "n_walls": 7,
+   "net": "rand02",
+   "ride": {
+    "delta_cmp": 0,
+    "delta_predicted": 0,
+    "frozen_ops": 17685,
+    "per_class": {
+     "add": 5023,
+     "cmp": 3994,
+     "div": 294,
+     "mul": 8374
+    },
+    "reproduced": true,
+    "sorts_ride": {
+     "bs": 24,
+     "merge": 73,
+     "seps": 62,
+     "split": 46
+    },
+    "sorts_verbatim": {
+     "bs": 24,
+     "merge": 73,
+     "seps": 62,
+     "split": 46
+    }
+   },
+   "s1_share_exact": "2764/3419",
+   "s1_total": 74628,
+   "substages_cf": {
+    "s1a": {
+     "add": 6995,
+     "cmp": 3579,
+     "div": 1760,
+     "mul": 12542
+    },
+    "s1b": {
+     "add": 6995,
+     "cmp": 3579,
+     "div": 1760,
+     "mul": 12542
+    },
+    "s1c": {
+     "add": 6995,
+     "cmp": 3579,
+     "div": 1760,
+     "mul": 12542
+    },
+    "s2": {
+     "add": 1555,
+     "cmp": 422,
+     "div": 108,
+     "mul": 1954
+    },
+    "s3": {
+     "add": 3468,
+     "cmp": 3572,
+     "div": 186,
+     "mul": 6420
+    }
+   },
+   "substages_site": {
+    "s1a": {
+     "add": 6995,
+     "cmp": 3579,
+     "div": 1760,
+     "mul": 12542
+    },
+    "s1b": {
+     "add": 6995,
+     "cmp": 3579,
+     "div": 1760,
+     "mul": 12542
+    },
+    "s1c": {
+     "add": 6995,
+     "cmp": 3579,
+     "div": 1760,
+     "mul": 12542
+    },
+    "s2": {
+     "add": 1555,
+     "cmp": 422,
+     "div": 108,
+     "mul": 1954
+    },
+    "s3": {
+     "add": 3468,
+     "cmp": 3572,
+     "div": 186,
+     "mul": 6420
+    }
+   },
+   "time_total_sec": 1.513951063156128
+  },
+  {
+   "asm_frozen_total": 9457,
+   "asm_measured": {
+    "add": 2942,
+    "cmp": 1433,
+    "div": 620,
+    "mul": 4462
+   },
+   "asm_total": 9457,
+   "census": {
+    "p115_exact": "619/6",
+    "pasm_exact": "9457/6",
+    "pasm_gt_2x_p115": true,
+    "ratio_exact": "9457/619"
+   },
+   "co_report_l158": {
+    "assembly_glued_ops": 5486,
+    "glued_percell_exact": "2743/2",
+    "glued_ratio_exact": "8229/619",
+    "glued_ratio_gt_2": true,
+    "n_glued_cells": 4
+   },
+   "covariates": {
+    "cells": 6,
+    "cons_per_cell": 7,
+    "lines": 4,
+    "slabs": 2,
+    "vertices": 22,
+    "verts_per_cell": [
+     3,
+     4,
+     4,
+     4,
+     4,
+     3
+    ],
+    "verts_per_cell_mean": "11/3"
+   },
+   "gates": {
+    "F1": true,
+    "F3_enum_guard": true,
+    "R_A": true,
+    "R_B": true,
+    "R_C": true,
+    "R_D_prime_corrected": true,
+    "R_E": true,
+    "R_F": true,
+    "R_G": true,
+    "R_H": true
+   },
+   "k": "div",
+   "n_walls": 3,
+   "net": "rand14",
+   "ride": {
+    "delta_cmp": 0,
+    "delta_predicted": 0,
+    "frozen_ops": 1078,
+    "per_class": {
+     "add": 362,
+     "cmp": 170,
+     "div": 44,
+     "mul": 502
+    },
+    "reproduced": true,
+    "sorts_ride": {
+     "bs": 3,
+     "merge": 5,
+     "seps": 2,
+     "split": 6
+    },
+    "sorts_verbatim": {
+     "bs": 3,
+     "merge": 5,
+     "seps": 2,
+     "split": 6
+    }
+   },
+   "s1_share_exact": "171/193",
+   "s1_total": 8379,
+   "substages_cf": {
+    "s1a": {
+     "add": 860,
+     "cmp": 421,
+     "div": 192,
+     "mul": 1320
+    },
+    "s1b": {
+     "add": 860,
+     "cmp": 421,
+     "div": 192,
+     "mul": 1320
+    },
+    "s1c": {
+     "add": 860,
+     "cmp": 421,
+     "div": 192,
+     "mul": 1320
+    },
+    "s2": {
+     "add": 240,
+     "cmp": 64,
+     "div": 24,
+     "mul": 314
+    },
+    "s3": {
+     "add": 122,
+     "cmp": 106,
+     "div": 20,
+     "mul": 188
+    }
+   },
+   "substages_site": {
+    "s1a": {
+     "add": 860,
+     "cmp": 421,
+     "div": 192,
+     "mul": 1320
+    },
+    "s1b": {
+     "add": 860,
+     "cmp": 421,
+     "div": 192,
+     "mul": 1320
+    },
+    "s1c": {
+     "add": 860,
+     "cmp": 421,
+     "div": 192,
+     "mul": 1320
+    },
+    "s2": {
+     "add": 240,
+     "cmp": 64,
+     "div": 24,
+     "mul": 314
+    },
+    "s3": {
+     "add": 122,
+     "cmp": 106,
+     "div": 20,
+     "mul": 188
+    }
+   },
+   "time_total_sec": 0.10158586502075195
+  }
+ ],
+ "smoke": true,
+ "unit": 179,
+ "wallclock_s": 1.6157608032226562
+}

@@ -1,0 +1,332 @@
+===== c0 = 0 =====
+MATCH   root margin c0=0 t=-1/2: 0
+MATCH   root dim c0=0 t=-1/2: 0
+MATCH   branch_A margin c0=0 t=-1/2: 0
+MATCH   branch_A dim c0=0 t=-1/2: 0
+MATCH   branch_B margin c0=0 t=-1/2: 0.0
+MATCH   branch_B 2nd-method c0=0 t=-1/2: 0
+MATCH   branch_B dim c0=0 t=-1/2: 0
+MATCH   N_F margin c0=0 t=-1/2: None
+MATCH   N_F dim c0=0 t=-1/2: None
+MATCH   N_G margin c0=0 t=-1/2: -5/4
+MATCH   N_G dim c0=0 t=-1/2: None
+MATCH   LEAF_F margin c0=0 t=-1/2: -1/2
+MATCH   LEAF_F dim c0=0 t=-1/2: None
+MATCH   LEAF_G margin c0=0 t=-1/2: -5/8
+MATCH   LEAF_G dim c0=0 t=-1/2: None
+MATCH   root margin c0=0 t=-1/4: 0
+MATCH   root dim c0=0 t=-1/4: 0
+MATCH   branch_A margin c0=0 t=-1/4: 0
+MATCH   branch_A dim c0=0 t=-1/4: 0
+MATCH   branch_B margin c0=0 t=-1/4: 0.0
+MATCH   branch_B 2nd-method c0=0 t=-1/4: 0
+MATCH   branch_B dim c0=0 t=-1/4: 0
+MATCH   N_F margin c0=0 t=-1/4: None
+MATCH   N_F dim c0=0 t=-1/4: None
+MATCH   N_G margin c0=0 t=-1/4: -9/16
+MATCH   N_G dim c0=0 t=-1/4: None
+MATCH   LEAF_F margin c0=0 t=-1/4: -1/4
+MATCH   LEAF_F dim c0=0 t=-1/4: None
+MATCH   LEAF_G margin c0=0 t=-1/4: -9/32
+MATCH   LEAF_G dim c0=0 t=-1/4: None
+MATCH   root margin c0=0 t=0: 0
+MATCH   root dim c0=0 t=0: 1
+MATCH   branch_A margin c0=0 t=0: 0
+MATCH   branch_A dim c0=0 t=0: 1
+MATCH   branch_B margin c0=0 t=0: 1
+MATCH   branch_B 2nd-method c0=0 t=0: 1
+MATCH   branch_B dim c0=0 t=0: 1
+MATCH   N_F margin c0=0 t=0: 0
+MATCH   N_F dim c0=0 t=0: 0
+MATCH   N_G margin c0=0 t=0: 0
+MATCH   N_G dim c0=0 t=0: 0
+MATCH   LEAF_F margin c0=0 t=0: 2
+MATCH   LEAF_F dim c0=0 t=0: 0
+MATCH   LEAF_G margin c0=0 t=0: 2
+MATCH   LEAF_G dim c0=0 t=0: 0
+MATCH   root margin c0=0 t=1/4: 7/32
+MATCH   root dim c0=0 t=1/4: 3
+MATCH   branch_A margin c0=0 t=1/4: 7/52
+MATCH   branch_A dim c0=0 t=1/4: 2
+MATCH   branch_B margin c0=0 t=1/4: 7/36
+MATCH   branch_B 2nd-method c0=0 t=1/4: 7/36
+MATCH   branch_B dim c0=0 t=1/4: 1
+MATCH   N_F margin c0=0 t=1/4: 1/48
+MATCH   N_F dim c0=0 t=1/4: 1
+MATCH   N_G margin c0=0 t=1/4: 7/48
+MATCH   N_G dim c0=0 t=1/4: 1
+MATCH   LEAF_F margin c0=0 t=1/4: 1/32
+MATCH   LEAF_F dim c0=0 t=1/4: 0
+MATCH   LEAF_G margin c0=0 t=1/4: 7/32
+MATCH   LEAF_G dim c0=0 t=1/4: 0
+MATCH   root margin c0=0 t=1/2: 3/8
+MATCH   root dim c0=0 t=1/2: 3
+MATCH   branch_A margin c0=0 t=1/2: 3/14
+MATCH   branch_A dim c0=0 t=1/2: 2
+MATCH   branch_B margin c0=0 t=1/2: 3/10
+MATCH   branch_B 2nd-method c0=0 t=1/2: 3/10
+MATCH   branch_B dim c0=0 t=1/2: 1
+MATCH   N_F margin c0=0 t=1/2: 1/12
+MATCH   N_F dim c0=0 t=1/2: 1
+MATCH   N_G margin c0=0 t=1/2: 1/4
+MATCH   N_G dim c0=0 t=1/2: 1
+MATCH   LEAF_F margin c0=0 t=1/2: 1/8
+MATCH   LEAF_F dim c0=0 t=1/2: 0
+MATCH   LEAF_G margin c0=0 t=1/2: 3/8
+MATCH   LEAF_G dim c0=0 t=1/2: 0
+===== c0 = 2 =====
+MATCH   root margin c0=2 t=-1/2: -1
+MATCH   root dim c0=2 t=-1/2: None
+MATCH   branch_A margin c0=2 t=-1/2: -1
+MATCH   branch_A dim c0=2 t=-1/2: None
+MATCH   branch_B margin c0=2 t=-1/2: None
+MATCH   branch_B 2nd-method c0=2 t=-1/2: None
+MATCH   branch_B dim c0=2 t=-1/2: None
+MATCH   N_F margin c0=2 t=-1/2: None
+MATCH   N_F dim c0=2 t=-1/2: None
+MATCH   N_G margin c0=2 t=-1/2: -9/4
+MATCH   N_G dim c0=2 t=-1/2: None
+MATCH   LEAF_F margin c0=2 t=-1/2: -1/2
+MATCH   LEAF_F dim c0=2 t=-1/2: None
+MATCH   LEAF_G margin c0=2 t=-1/2: -9/8
+MATCH   LEAF_G dim c0=2 t=-1/2: None
+MATCH   root margin c0=2 t=-1/4: -1/2
+MATCH   root dim c0=2 t=-1/4: None
+MATCH   branch_A margin c0=2 t=-1/4: -1/2
+MATCH   branch_A dim c0=2 t=-1/4: None
+MATCH   branch_B margin c0=2 t=-1/4: None
+MATCH   branch_B 2nd-method c0=2 t=-1/4: None
+MATCH   branch_B dim c0=2 t=-1/4: None
+MATCH   N_F margin c0=2 t=-1/4: None
+MATCH   N_F dim c0=2 t=-1/4: None
+MATCH   N_G margin c0=2 t=-1/4: -17/16
+MATCH   N_G dim c0=2 t=-1/4: None
+MATCH   LEAF_F margin c0=2 t=-1/4: -1/4
+MATCH   LEAF_F dim c0=2 t=-1/4: None
+MATCH   LEAF_G margin c0=2 t=-1/4: -17/32
+MATCH   LEAF_G dim c0=2 t=-1/4: None
+MATCH   root margin c0=2 t=0: 0
+MATCH   root dim c0=2 t=0: 1
+MATCH   branch_A margin c0=2 t=0: 0
+MATCH   branch_A dim c0=2 t=0: 1
+MATCH   branch_B margin c0=2 t=0: 1
+MATCH   branch_B 2nd-method c0=2 t=0: 1
+MATCH   branch_B dim c0=2 t=0: 1
+MATCH   N_F margin c0=2 t=0: 0
+MATCH   N_F dim c0=2 t=0: 0
+MATCH   N_G margin c0=2 t=0: 0
+MATCH   N_G dim c0=2 t=0: 0
+MATCH   LEAF_F margin c0=2 t=0: 2
+MATCH   LEAF_F dim c0=2 t=0: 0
+MATCH   LEAF_G margin c0=2 t=0: 2
+MATCH   LEAF_G dim c0=2 t=0: 0
+MATCH   root margin c0=2 t=1/4: 15/32
+MATCH   root dim c0=2 t=1/4: 3
+MATCH   branch_A margin c0=2 t=1/4: 15/52
+MATCH   branch_A dim c0=2 t=1/4: 2
+MATCH   branch_B margin c0=2 t=1/4: 5/12
+MATCH   branch_B 2nd-method c0=2 t=1/4: 5/12
+MATCH   branch_B dim c0=2 t=1/4: 1
+MATCH   N_F margin c0=2 t=1/4: 3/16
+MATCH   N_F dim c0=2 t=1/4: 1
+MATCH   N_G margin c0=2 t=1/4: 5/16
+MATCH   N_G dim c0=2 t=1/4: 1
+MATCH   LEAF_F margin c0=2 t=1/4: 1/4
+MATCH   LEAF_F dim c0=2 t=1/4: 0
+MATCH   LEAF_G margin c0=2 t=1/4: 15/32
+MATCH   LEAF_G dim c0=2 t=1/4: 0
+MATCH   root margin c0=2 t=1/2: 7/8
+MATCH   root dim c0=2 t=1/2: 3
+MATCH   branch_A margin c0=2 t=1/2: 1/2
+MATCH   branch_A dim c0=2 t=1/2: 2
+MATCH   branch_B margin c0=2 t=1/2: 1/2
+MATCH   branch_B 2nd-method c0=2 t=1/2: 1/2
+MATCH   branch_B dim c0=2 t=1/2: 1
+MATCH   N_F margin c0=2 t=1/2: 5/12
+MATCH   N_F dim c0=2 t=1/2: 1
+MATCH   N_G margin c0=2 t=1/2: 7/12
+MATCH   N_G dim c0=2 t=1/2: 1
+MATCH   LEAF_F margin c0=2 t=1/2: 1/2
+MATCH   LEAF_F dim c0=2 t=1/2: 0
+MATCH   LEAF_G margin c0=2 t=1/2: 7/8
+MATCH   LEAF_G dim c0=2 t=1/2: 0
+===== c0 = -1 =====
+MATCH   root margin c0=-1 t=-1/2: 1/4
+MATCH   root dim c0=-1 t=-1/2: 3
+MATCH   branch_A margin c0=-1 t=-1/2: 1/7
+MATCH   branch_A dim c0=-1 t=-1/2: 2
+MATCH   branch_B margin c0=-1 t=-1/2: 1/5
+MATCH   branch_B 2nd-method c0=-1 t=-1/2: 1/5
+MATCH   branch_B dim c0=-1 t=-1/2: 1
+MATCH   N_F margin c0=-1 t=-1/2: None
+MATCH   N_F dim c0=-1 t=-1/2: None
+MATCH   N_G margin c0=-1 t=-1/2: -3/4
+MATCH   N_G dim c0=-1 t=-1/2: None
+MATCH   LEAF_F margin c0=-1 t=-1/2: -1/2
+MATCH   LEAF_F dim c0=-1 t=-1/2: None
+MATCH   LEAF_G margin c0=-1 t=-1/2: -3/8
+MATCH   LEAF_G dim c0=-1 t=-1/2: None
+MATCH   root margin c0=-1 t=-1/4: 1/8
+MATCH   root dim c0=-1 t=-1/4: 3
+MATCH   branch_A margin c0=-1 t=-1/4: 1/13
+MATCH   branch_A dim c0=-1 t=-1/4: 2
+MATCH   branch_B margin c0=-1 t=-1/4: 1/9
+MATCH   branch_B 2nd-method c0=-1 t=-1/4: 1/9
+MATCH   branch_B dim c0=-1 t=-1/4: 1
+MATCH   N_F margin c0=-1 t=-1/4: None
+MATCH   N_F dim c0=-1 t=-1/4: None
+MATCH   N_G margin c0=-1 t=-1/4: -5/16
+MATCH   N_G dim c0=-1 t=-1/4: None
+MATCH   LEAF_F margin c0=-1 t=-1/4: -1/4
+MATCH   LEAF_F dim c0=-1 t=-1/4: None
+MATCH   LEAF_G margin c0=-1 t=-1/4: -5/32
+MATCH   LEAF_G dim c0=-1 t=-1/4: None
+MATCH   root margin c0=-1 t=0: 0
+MATCH   root dim c0=-1 t=0: 1
+MATCH   branch_A margin c0=-1 t=0: 0
+MATCH   branch_A dim c0=-1 t=0: 1
+MATCH   branch_B margin c0=-1 t=0: 1
+MATCH   branch_B 2nd-method c0=-1 t=0: 1
+MATCH   branch_B dim c0=-1 t=0: 1
+MATCH   N_F margin c0=-1 t=0: 0
+MATCH   N_F dim c0=-1 t=0: 0
+MATCH   N_G margin c0=-1 t=0: 0
+MATCH   N_G dim c0=-1 t=0: 0
+MATCH   LEAF_F margin c0=-1 t=0: 2
+MATCH   LEAF_F dim c0=-1 t=0: 0
+MATCH   LEAF_G margin c0=-1 t=0: 2
+MATCH   LEAF_G dim c0=-1 t=0: 0
+MATCH   root margin c0=-1 t=1/4: 3/32
+MATCH   root dim c0=-1 t=1/4: 3
+MATCH   branch_A margin c0=-1 t=1/4: 3/52
+MATCH   branch_A dim c0=-1 t=1/4: 2
+MATCH   branch_B margin c0=-1 t=1/4: 1/12
+MATCH   branch_B 2nd-method c0=-1 t=1/4: 1/12
+MATCH   branch_B dim c0=-1 t=1/4: 1
+MATCH   N_F margin c0=-1 t=1/4: -3/16
+MATCH   N_F dim c0=-1 t=1/4: None
+MATCH   N_G margin c0=-1 t=1/4: 1/16
+MATCH   N_G dim c0=-1 t=1/4: 1
+MATCH   LEAF_F margin c0=-1 t=1/4: -3/32
+MATCH   LEAF_F dim c0=-1 t=1/4: None
+MATCH   LEAF_G margin c0=-1 t=1/4: 3/32
+MATCH   LEAF_G dim c0=-1 t=1/4: 0
+MATCH   root margin c0=-1 t=1/2: 1/8
+MATCH   root dim c0=-1 t=1/2: 3
+MATCH   branch_A margin c0=-1 t=1/2: 1/14
+MATCH   branch_A dim c0=-1 t=1/2: 2
+MATCH   branch_B margin c0=-1 t=1/2: 1/10
+MATCH   branch_B 2nd-method c0=-1 t=1/2: 1/10
+MATCH   branch_B dim c0=-1 t=1/2: 1
+MATCH   N_F margin c0=-1 t=1/2: -1/4
+MATCH   N_F dim c0=-1 t=1/2: None
+MATCH   N_G margin c0=-1 t=1/2: 1/12
+MATCH   N_G dim c0=-1 t=1/2: 1
+MATCH   LEAF_F margin c0=-1 t=1/2: -1/8
+MATCH   LEAF_F dim c0=-1 t=1/2: None
+MATCH   LEAF_G margin c0=-1 t=1/2: 1/8
+MATCH   LEAF_G dim c0=-1 t=1/2: 0
+===== c0 = -2 =====
+MATCH   root margin c0=-2 t=-1/2: 1/2
+MATCH   root dim c0=-2 t=-1/2: 3
+MATCH   branch_A margin c0=-2 t=-1/2: 2/7
+MATCH   branch_A dim c0=-2 t=-1/2: 2
+MATCH   branch_B margin c0=-2 t=-1/2: 2/5
+MATCH   branch_B 2nd-method c0=-2 t=-1/2: 2/5
+MATCH   branch_B dim c0=-2 t=-1/2: 1
+MATCH   N_F margin c0=-2 t=-1/2: None
+MATCH   N_F dim c0=-2 t=-1/2: None
+MATCH   N_G margin c0=-2 t=-1/2: -1/4
+MATCH   N_G dim c0=-2 t=-1/2: None
+MATCH   LEAF_F margin c0=-2 t=-1/2: -1/2
+MATCH   LEAF_F dim c0=-2 t=-1/2: None
+MATCH   LEAF_G margin c0=-2 t=-1/2: -1/8
+MATCH   LEAF_G dim c0=-2 t=-1/2: None
+MATCH   root margin c0=-2 t=-1/4: 1/4
+MATCH   root dim c0=-2 t=-1/4: 3
+MATCH   branch_A margin c0=-2 t=-1/4: 2/13
+MATCH   branch_A dim c0=-2 t=-1/4: 2
+MATCH   branch_B margin c0=-2 t=-1/4: 2/9
+MATCH   branch_B 2nd-method c0=-2 t=-1/4: 2/9
+MATCH   branch_B dim c0=-2 t=-1/4: 1
+MATCH   N_F margin c0=-2 t=-1/4: None
+MATCH   N_F dim c0=-2 t=-1/4: None
+MATCH   N_G margin c0=-2 t=-1/4: -1/16
+MATCH   N_G dim c0=-2 t=-1/4: None
+MATCH   LEAF_F margin c0=-2 t=-1/4: -1/4
+MATCH   LEAF_F dim c0=-2 t=-1/4: None
+MATCH   LEAF_G margin c0=-2 t=-1/4: -1/32
+MATCH   LEAF_G dim c0=-2 t=-1/4: None
+MATCH   root margin c0=-2 t=0: 0
+MATCH   root dim c0=-2 t=0: 1
+MATCH   branch_A margin c0=-2 t=0: 0
+MATCH   branch_A dim c0=-2 t=0: 1
+MATCH   branch_B margin c0=-2 t=0: 1
+MATCH   branch_B 2nd-method c0=-2 t=0: 1
+MATCH   branch_B dim c0=-2 t=0: 1
+MATCH   N_F margin c0=-2 t=0: 0
+MATCH   N_F dim c0=-2 t=0: 0
+MATCH   N_G margin c0=-2 t=0: 0
+MATCH   N_G dim c0=-2 t=0: 0
+MATCH   LEAF_F margin c0=-2 t=0: 2
+MATCH   LEAF_F dim c0=-2 t=0: 0
+MATCH   LEAF_G margin c0=-2 t=0: 2
+MATCH   LEAF_G dim c0=-2 t=0: 0
+MATCH   root margin c0=-2 t=1/4: -1/16
+MATCH   root dim c0=-2 t=1/4: None
+MATCH   branch_A margin c0=-2 t=1/4: -1/20
+MATCH   branch_A dim c0=-2 t=1/4: None
+MATCH   branch_B margin c0=-2 t=1/4: -1/4
+MATCH   branch_B 2nd-method c0=-2 t=1/4: -1/4
+MATCH   branch_B dim c0=-2 t=1/4: None
+MATCH   N_F margin c0=-2 t=1/4: -7/16
+MATCH   N_F dim c0=-2 t=1/4: None
+MATCH   N_G margin c0=-2 t=1/4: -1/16
+MATCH   N_G dim c0=-2 t=1/4: None
+MATCH   LEAF_F margin c0=-2 t=1/4: -7/32
+MATCH   LEAF_F dim c0=-2 t=1/4: None
+MATCH   LEAF_G margin c0=-2 t=1/4: -1/32
+MATCH   LEAF_G dim c0=-2 t=1/4: None
+MATCH   root margin c0=-2 t=1/2: -1/4
+MATCH   root dim c0=-2 t=1/2: None
+MATCH   branch_A margin c0=-2 t=1/2: -1/6
+MATCH   branch_A dim c0=-2 t=1/2: None
+MATCH   branch_B margin c0=-2 t=1/2: -1/2
+MATCH   branch_B 2nd-method c0=-2 t=1/2: -1/2
+MATCH   branch_B dim c0=-2 t=1/2: None
+MATCH   N_F margin c0=-2 t=1/2: -3/4
+MATCH   N_F dim c0=-2 t=1/2: None
+MATCH   N_G margin c0=-2 t=1/2: -1/4
+MATCH   N_G dim c0=-2 t=1/2: None
+MATCH   LEAF_F margin c0=-2 t=1/2: -3/8
+MATCH   LEAF_F dim c0=-2 t=1/2: None
+MATCH   LEAF_G margin c0=-2 t=1/2: -1/8
+MATCH   LEAF_G dim c0=-2 t=1/2: None
+----- table comparisons: 300 MATCH, 0 MISMATCH -----
+MATCH   Cramer c0=0 t=1/4: D=-13/4, N=-7/16 (= -J)
+MATCH   Cramer c0=0 t=1/2: D=-7/2, N=-3/4 (= -J)
+MATCH   Cramer c0=2 t=1/4: D=-13/4, N=-15/16 (= -J)
+MATCH   Cramer c0=2 t=1/2: D=-7/2, N=-7/4 (= -J)
+MATCH   Cramer c0=-1 t=1/4: D=-13/4, N=-3/16 (= -J)
+MATCH   Cramer c0=-1 t=1/2: D=-7/2, N=-1/4 (= -J)
+MATCH   Cramer c0=-2 t=1/4: D=-13/4, N=1/16 (= -J)
+MATCH   Cramer c0=-2 t=1/2: D=-7/2, N=1/4 (= -J)
+MATCH   cancellation dets c0=0: rhs1-det=0, s1-det=-2, B1=-2
+MATCH   cancellation dets c0=2: rhs1-det=-2, s1-det=-2, B1=-4
+MATCH   cancellation dets c0=-1: rhs1-det=1, s1-det=-2, B1=-1
+MATCH   cancellation dets c0=-2: rhs1-det=2, s1-det=-2, B1=0
+MATCH   c0=-2: BOTH column-motion dets NONZERO (+2, -2) — the registered CANCELLATION
+MATCH   c0=-2 t=1/4: tie v=-1/52 < 0 infeasible (x1+2=-1/52); ridge B=G=-1/20; corner G=-1/4; tent w*=16/9 < 2
+MATCH   c0=-2 t=1/2: tie v=-1/14 < 0 infeasible (x1+2=-1/14); ridge B=G=-1/6; corner G=-1/2; tent w*=8/5 < 2
+MATCH   branch_B min-law c0=0 t=1/4: 7/36 = min(J/(2+t), 1-t)
+MATCH   branch_B min-law c0=0 t=1/2: 3/10 = min(J/(2+t), 1-t)
+MATCH   branch_B min-law c0=2 t=1/4: 5/12 = min(J/(2+t), 1-t)
+MATCH   branch_B min-law c0=2 t=1/2: 1/2 = min(J/(2+t), 1-t)
+MATCH   branch_B min-law c0=-1 t=1/4: 1/12 = min(J/(2+t), 1-t)
+MATCH   branch_B min-law c0=-1 t=1/2: 1/10 = min(J/(2+t), 1-t)
+MATCH   regime boundary c0=2: t*=2/5 in (1/4, 1/2); both tents equal 3/5 there
+MATCH   order signature c0=-2 t=1/4: J-nodes order 2, J_F/branch_B nodes order 1
+MATCH   order signature c0=-2 t=1/2: J-nodes order 2, J_F/branch_B nodes order 1
+MATCH   c0=0 regression: the column IS (lambda 19)/D4
+===== TOTAL: 325 MATCH, 0 MISMATCH =====
+VERDICT: ALL MATCH

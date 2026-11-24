@@ -1,0 +1,96 @@
+F3 PASS (exact Fractions): 535 == 6399 - 5864 ; 2144 == 8008 - 5864
+F1 PASS byte-exact: all five parts Δ 0.0; both codes' sums Δ 0.0
+F2 PASS: I(F;S|A)+I(F;X|AS) == I(F;X|A)+I(F;S|AX) == M == 0.38551558693523624
+I3 (McGill co-information I(F;S;X|A)) = 0.2282459359787108 — four routes agree ≤1e-9; POSITIVE
+{
+ "BAR-INVARIANT-SPLIT": {
+  "FIRES": false,
+  "clause_ii_stable_across_all_declared_codes": false,
+  "clause_iii_disagreement_absorbed_by_signed_interaction": true,
+  "clause_iv_three_part_attributed_100pct": false,
+  "extent_parts_bits": {
+   "CODE-AF": 0.0007999999999999119,
+   "CODE-EF": 0.2290459359787107,
+   "CODE-SYM": 0.1149229679893553
+  },
+  "pairwise_gaps_bits": {
+   "extent_AF_vs_EF": 0.2282459359787108,
+   "extent_SYM_vs_AF": 0.1141229679893554,
+   "extent_SYM_vs_EF": 0.1141229679893554
+  },
+  "third_code_declared": true,
+  "tolerance_bits": 1e-09,
+  "verdict": "DOES NOT FIRE \u2014 the extent parts of the two chain-rule codes differ by ~I3 bits (0.2290 vs 0.0008), so NO third code's extent part can be within the declared 1e-9-bit tolerance of both; the disagreement IS fully absorbed by the signed interaction term in the McGill four-part forms (both registered), but the three-part (coefficient+extent+interaction) form cannot keep BOTH arrangement and extent attributed while covering 100% \u2014 the honest invariant attributed decompositions are FOUR-part; the third-code extent readings are convention-data, the \u03bb184 precedent"
+ },
+ "BAR-ORDER-INTRINSIC": {
+  "FIRES": false,
+  "frozen_lemma": "every additive decomposition into arrangement + extent parts that is invariant under the two source-orderings forces a negative part (the co-information is strictly negative here)",
+  "premise_I3_strictly_negative": false,
+  "premise_measured": "I3 = 0.2282459359787108 bits \u2014 strictly POSITIVE (redundancy-dominant)",
+  "reading_A_outcome": "every additive two-part ATTRIBUTED decomposition is one of the two orderings' readings \u2014 order-dependent; the two cross pairs deviate by exactly +I3 (head) and -I3 (tail)",
+  "reading_B_outcome": "CONSTRUCTIVE REFUTATION: the \u03b8=1/2 fixed point (CODE-SYM) is additive, ordering-invariant and NON-NEGATIVE \u2014 the 'forces a negative part' claim is FALSE in the symmetrized reading",
+  "verdict": "DOES NOT FIRE \u2014 the frozen parenthetical premise is MEASURED FALSE (I3 strictly positive, not negative); and the symmetrized reading admits a CONSTRUCTIVE non-negative invariant additive two-part decomposition (CODE-SYM at \u03b8=1/2), refuting 'forces a negative part'; in the attributed reading NO invariant additive pair exists at all (the negative-part mechanism never engages); the honest scoped lemma that LANDS is the weakened attributed-family form (stage 6)"
+ },
+ "F1": {
+  "a1_delta": 0.0,
+  "a2_delta": 0.0,
+  "byte_exact_all": true,
+  "c_delta": 0.0,
+  "e1_delta": 0.0,
+  "e2_delta": 0.0,
+  "residue_reproduced": true,
+  "sum_af_delta": 0.0,
+  "sum_ef_delta": 0.0
+ },
+ "F2": {
+  "M_bits": 0.38551558693523624,
+  "chain_af_minus_M": 0.0,
+  "chain_ef_minus_M": 0.0,
+  "cross_code_equality_delta": 0.0,
+  "recorded_M_check": true
+ },
+ "F3": {
+  "exact_integers": true,
+  "identity_2144_eq_8008_minus_5864": true,
+  "identity_535_eq_6399_minus_5864": true,
+  "non_split_computed": 5864,
+  "recorded_identity_flags": [
+   true,
+   true
+  ]
+ },
+ "I3": {
+  "I3_registered_bits": 0.2282459359787108,
+  "I3_strictly_negative": false,
+  "I3_strictly_positive": true,
+  "I3_zero_at_tol": false,
+  "all_routes_agree_1e-9": true,
+  "route_deltas": {
+   "delta_route_FS_route_FX": 0.0,
+   "delta_route_FS_route_IE": 3.552713678800501e-15,
+   "delta_route_FS_route_SX": 0.0,
+   "delta_route_FX_route_IE": 3.552713678800501e-15,
+   "delta_route_FX_route_SX": 0.0,
+   "delta_route_SX_route_IE": 3.552713678800501e-15
+  },
+  "routes_bits": {
+   "route_FS": 0.2282459359787108,
+   "route_FX": 0.2282459359787108,
+   "route_IE": 0.22824593597870724,
+   "route_SX": 0.2282459359787108
+  }
+ },
+ "disagreement_identity": {
+  "D_arr_bits": 0.2282459359787108,
+  "D_arr_eq_I3": true,
+  "D_ext_bits": 0.2282459359787108,
+  "D_ext_eq_I3": true,
+  "disagreement_is_the_coinformation": true
+ },
+ "feasibility": {
+  "groupings_hold_for_all_r": true,
+  "interval_nonempty": true,
+  "probe": {
+   "r_eq_I3": {
+    "all_atoms_nonn
+RECORD WRITTEN: audits/lambda191-convention-lemma/results-l191.json

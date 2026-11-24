@@ -1,0 +1,52 @@
+{
+ "cases": [
+  {
+   "stream_n": 1,
+   "walls_truth": 4,
+   "walls_recovered": 4,
+   "matched": 4,
+   "spurious": 0,
+   "missed": 0,
+   "unexplained_crossings": 0,
+   "hunts_tried": 1,
+   "refine_anomalies": 0,
+   "queries": 930,
+   "q_per_wall": 232.5,
+   "naive_baseline": 1658,
+   "adaptive_v1": 377
+  },
+  {
+   "stream_n": 2,
+   "walls_truth": 3,
+   "walls_recovered": 3,
+   "matched": 3,
+   "spurious": 0,
+   "missed": 0,
+   "unexplained_crossings": 0,
+   "hunts_tried": 0,
+   "refine_anomalies": 0,
+   "queries": 424,
+   "q_per_wall": 141.33333333333334,
+   "naive_baseline": 1658,
+   "adaptive_v1": 377
+  },
+  {
+   "stream_n": 3,
+   "walls_truth": 4,
+   "walls_recovered": 4,
+   "matched": 4,
+   "spurious": 0,
+   "missed": 0,
+   "unexplained_crossings": 0,
+   "hunts_tried": 0,
+   "refine_anomalies": 0,
+   "queries": 1096,
+   "q_per_wall": 274.0,
+   "naive_baseline": 1658,
+   "adaptive_v1": 377
+  }
+ ],
+ "sweeps": 8,
+ "arm": "adaptive-8-v1.1",
+ "seconds": 0.4
+}

@@ -1,0 +1,1570 @@
+{
+ "meta": {
+  "title": "Alternative representations of neural networks",
+  "subtitle": "a sustained autonomous research programme — graph view of hypotheses, tests, results, and open questions (2026-11-24)",
+  "ignore": [
+   "logs",
+   "math",
+   "__pycache__",
+   ".git"
+  ]
+ },
+ "nodes": {
+  ".": {
+   "type": "goal",
+   "title": "GOAL — the programme charter",
+   "summary": "The binding goal file: a sustained, autonomous research programme into alternative representations of neural networks (the full text is the root node's content, and the ★ button shows it anywhere)."
+  },
+  "STATE.md": {
+   "type": "record",
+   "title": "STATE — restart head",
+   "status": "current",
+   "summary": "The programme's restart document: regime, grounding checks, in-flight blocks, and the fire queue."
+  },
+  "hypotheses/PORTFOLIO.md": {
+   "type": "record",
+   "title": "PORTFOLIO — the hypothesis index",
+   "status": "current",
+   "summary": "One line per hypothesis with its registration and landing status — the index this graph is built from."
+  },
+  "knowledge/LEDGER.md": {
+   "type": "record",
+   "title": "LEDGER — the results ledger",
+   "status": "current",
+   "summary": "One dated line per landed outcome: the atomic results, newest first."
+  },
+  "knowledge/CHECKPOINT-2026-11-24.md": {
+   "type": "note",
+   "title": "CHECKPOINT 2026-11-24 — full-state review",
+   "status": "current (final snapshot delta in §10)",
+   "summary": "The ordered, verified snapshot of the whole programme for review, incl. errata and limitations."
+  },
+  "knowledge/open-questions.md": {
+   "type": "open-question",
+   "title": "Open questions",
+   "status": "open",
+   "summary": "The programme's standing open questions."
+  },
+  "knowledge/MOTHER-FORMULATION.md": {
+   "type": "idea",
+   "title": "The mother formulation",
+   "status": "active framing",
+   "summary": "The single formulation the whole programme attacks; its notes MF-1..MF-6 are in knowledge/notes."
+  },
+  "knowledge/FRONTIERS.md": {
+   "type": "direction",
+   "title": "FRONTIERS — strand line-of-sight",
+   "status": "current",
+   "summary": "Per-strand state and next falsifiers; strands detailed under knowledge/frontiers/FA..FH."
+  },
+  "knowledge/STRATEGIC-REVIEW-2026-11-23.md": {
+   "type": "note",
+   "title": "Strategic review 2026-11-23",
+   "status": "superseded in part by CHECKPOINT-2026-11-24",
+   "summary": "The proven/open/parked/user-gated strategic map."
+  },
+  "research_two/joint-slicing-ordering-sparse-index-approximation.md": {
+   "type": "idea",
+   "title": "research_two — sparse-index approximation",
+   "status": "parked",
+   "summary": "A follow-up direction document."
+  },
+  "knowledge/notes/MF-1-order-invariant-lower-bound.md": {
+   "type": "idea"
+  },
+  "knowledge/notes/MF-2-seriation-under-total-description.md": {
+   "type": "idea"
+  },
+  "knowledge/notes/MF-3-index-information-degeneracy.md": {
+   "type": "idea"
+  },
+  "knowledge/notes/MF-4-sparse-index-assignment-structure.md": {
+   "type": "idea"
+  },
+  "knowledge/notes/MF-5-toy-scale-storage-closure.md": {
+   "type": "idea"
+  },
+  "knowledge/notes/MF-6-pinning-lemma-n-threshold.md": {
+   "type": "idea"
+  },
+  "knowledge/notes/NOTE-1-shallow-canonicity-minimal-width.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-10-function-description-floors.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-11-smt-proof-carrying-extraction.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-12-binary-t-quadratic-placement.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-13-window-lifted-relu-finite-field-semantics.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-14-blackbox-identity-query-cost.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-15-cut-communication-fingerprint-coarsening.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-16-certified-recovery-exchange-rate.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-2-k3-census-bimodal-depth.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-3-wall-carrier-law.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-4-tropical-type-key.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-5-sheaf-gluing-dichotomy.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-6-trained-scale-boundary.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-7-certified-storage-compute-boundary.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-8-weight-prediction-bake-off.md": {
+   "type": "proven"
+  },
+  "knowledge/notes/NOTE-9-certified-epsilon-boundary-law.md": {
+   "type": "proven"
+  },
+  "hypotheses/H001-delta-affine-state-diagrams.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H002-probe-hermite-surrogate.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H003-jump-vector-skeleton-id.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H004-distill-verify-surrogate.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H005-arrangement-entropy-storage-floor.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H006-jump-sheaf-storage.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H007-decoration-gap.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H008-representation-bias-pocket-tilt.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H009-skeleton-first-convergence.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H010-ait-byte-frequency-bridge.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H011-pocket-directed-regularization.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H012-arrangement-identification-query-complexity.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H013-iterative-root-factorization.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H014-exact-moment-fingerprint.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H015-comparison-key-order-type.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H016-additive-separability-census.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H017-coincidence-profile-canonical-type.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H018-certified-rational-core.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H019-flat-expansion-spline-normal-form.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H020-jump-threshold-certified-filtration.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H021-gauge-orbit-atlas.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H022-exact-unit-importance-spectrum.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H023-certified-resolution-ladder.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H024-point-location-evaluation.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H026-degeneracy-stratum-atlas.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H027-bytes-sc1-census.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H028-certification-extent-repair.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H029-cell-cost-key.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H030-canon-eval-crossover.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H031-exact-integer-packing-composition.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H032-predict-exact-residual-description-length.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H033-certified-epsilon-one-sided-scaling.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H034-distributional-locator-entropy-axis.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H035-distributional-standard-exact-L1-certificates.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H036-weight-curve-slice-order-fit.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H037-pernet-joint-optimization.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H038-joint-slicing-index-selection.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H039-position-blind-quantile.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H040-exact-input-symmetry-discovery.md": {
+   "type": "hypothesis",
+   "title": "H040 — exact affine input-symmetry discovery via wall-arrangement automorphisms",
+   "status": "P1 LANDED + ADJUDICATED 2026-11-24: X-S40 FIRED BY THE LETTER",
+   "summary": "Can a net's exact input symmetries (B2 group) be discovered from its stored wall arrangement alone, with exact certificates? Landed: all recall nets function-const; trained nets trivially symmetric."
+  },
+  "hypotheses/H041-trajectory-wall-crossing-viscosity.md": {
+   "type": "hypothesis",
+   "title": "H041 — trajectory wall-crossing density (\"computational viscosity\")",
+   "status": "embryonic, SCOPED-NOVEL, sign-reframed",
+   "summary": "Does a trajectory's wall-crossing count carry a quantifiable 'viscosity'? Registered; its run (P-V41) is held for user review."
+  },
+  "hypotheses/H042-function-space-dedup-rates.md": {
+   "type": "hypothesis",
+   "title": "H042 — exact function-space dedup rates among independently trained nets",
+   "status": "TOY LEG CLOSED 2026-11-23: P-D42 K-D42 — 0/3240 nonconst collisions across 81 nets",
+   "summary": "Self-dedup rates: how often do distinct stored artifacts represent the same function? (Feeds the storage lanes.)"
+  },
+  "hypotheses/H043-gauge-membership-witnesses.md": {
+   "type": "hypothesis",
+   "summary": "Gauge membership: exact witnesses for when a net lies in the gauge class of a canonical form."
+  },
+  "hypotheses/H044-smt-proof-carrying-extraction.md": {
+   "type": "hypothesis",
+   "summary": "SMT proof-carrying extraction: extract an exact representation together with a machine-checkable certificate. Landed clean."
+  },
+  "hypotheses/H045-function-description-floors.md": {
+   "type": "hypothesis",
+   "summary": "Function-description floors: proven lower bounds on how many bits a function's exact description needs. Landed clean."
+  },
+  "hypotheses/H046-cut-communication-region-index.md": {
+   "type": "hypothesis",
+   "summary": "Cut communication: how much information crosses region cuts? Landed clean."
+  },
+  "hypotheses/H047-window-lifted-relu-semantics.md": {
+   "type": "hypothesis"
+  },
+  "hypotheses/H048-blackbox-identity-query-cost.md": {
+   "type": "hypothesis",
+   "summary": "Blackbox identity: how many exact queries does it cost to decide whether two nets are the same function? Landed clean."
+  },
+  "hypotheses/H049-rate-distortion-region-complex.md": {
+   "type": "hypothesis",
+   "summary": "Rate distortion for region complexes: the exact tradeoff between stored size and recoverable fidelity. Landed clean."
+  },
+  "hypotheses/H050-active-recovery-region-complex.md": {
+   "type": "hypothesis",
+   "summary": "Active recovery: can a corrupted artifact be repaired with a bounded number of exact probes? Landed clean."
+  },
+  "hypotheses/H051-certified-axis-aligned-locators.md": {
+   "type": "hypothesis",
+   "summary": "Certified axis-aligned locators: smallest sets of axis-aligned lines that pin a function down exactly. Landed clean."
+  },
+  "hypotheses/H052-certified-equivalence-testing-cost.md": {
+   "type": "hypothesis",
+   "title": "H052 — certified equivalence-testing cost of stored canonical artifacts",
+   "status": "embryonic, SCOPED-NOVEL",
+   "summary": "The exact query cost of certified equivalence testing. Registered; executor smoke-green; the registered fire is held for user review."
+  },
+  "hypotheses/H053-gauge-connectivity-equal-function-pairs.md": {
+   "type": "hypothesis",
+   "title": "H053 — gauge-connectivity of certified equal-function pairs",
+   "status": "embryonic, SCOPED-NOVEL",
+   "summary": "Gauge connectivity between equal-function pairs. Registered; gated behind P-V41."
+  },
+  "hypotheses/H054-certified-roundoff-representation-price.md": {
+   "type": "hypothesis",
+   "title": "H054 — certified roundoff price of representation",
+   "status": "P1 REGISTERED 2026-11-23: skeleton frozen pre-instrument at audits/h054-roundoff-representation-price/skeleton",
+   "summary": "The roundoff price: what does exactness cost when arithmetic is rounded to p bits? Registered; executor smoke-green; fire held for user review."
+  },
+  "hypotheses/H055-certified-interpretation-stability-radius.md": {
+   "type": "hypothesis",
+   "title": "H055 — certified interpretation-stability radius of stored canonical artifacts",
+   "status": "P1 REGISTERED 2026-11-23: skeleton frozen pre-instrument at audits/h055-interpretation-stability-radius/skeleton",
+   "summary": "Interpretation-stability radius: how far can you drift before an interpretation becomes false? Registered; the executor design is complete and preserved; no instrument (halted by user order)."
+  },
+  "hypotheses/H056-cheap-rejection-certificates-blind-spot.md": {
+   "type": "hypothesis",
+   "title": "H056 — cheap function-identity-invariant rejection certificates with measured blind spot",
+   "status": "P1 FULL FIRE LANDED + ADJUDICATED 2026-11-24: X-H56 FIRES BY THE LETTER, DIAGNOSED BENIGN-INSTRUMENT",
+   "summary": "Cheap rejection digests with a measured blind spot. Landed: T1 (piece count + corner values) catches every function-changing lie measured; X fired on a one-line edge-count defect."
+  },
+  "hypotheses/H057-certified-corruption-damage-geometry.md": {
+   "type": "hypothesis",
+   "title": "H057 — certified corruption-damage geometry of representations",
+   "status": "P1 LANDED + ADJUDICATED 2026-11-24: W-H57 FIRES",
+   "summary": "Corruption-damage geometry: what does corruption damage look like, and does storage format localize it? Landed: W fires — damage is wall-band shaped, not unit-local."
+  },
+  "audits/exp016-E4-antisigned-pair": {
+   "type": "test",
+   "title": "exp016 — E4 anti-signed pair"
+  },
+  "audits/fe-p3-gluing-separation": {
+   "type": "test",
+   "title": "FE-P3 — gluing & separation",
+   "status": "registered-unfired: executor committed (AMENDMENT-1 items 1-11); fires after P-V41"
+  },
+  "audits/h033-ibp-looseness": {
+   "type": "test",
+   "title": "H033 — IBP looseness"
+  },
+  "audits/h033b-crown-looseness": {
+   "type": "test",
+   "title": "H033b — crown looseness"
+  },
+  "audits/h033c-subdivision-depth": {
+   "type": "test",
+   "title": "H033c — subdivision depth"
+  },
+  "audits/h034-distributional-locator": {
+   "type": "test",
+   "title": "H034 — distributional locator"
+  },
+  "audits/h035-distributional-standard": {
+   "type": "test",
+   "title": "H035 — distributional standard (run of record)",
+   "status": "in-flight: certified census running 26+ h, healthy",
+   "summary": "Exact L1 certificates against the distributional standard; the longest-running compute of the programme."
+  },
+  "audits/h038-joint-slicing-index": {
+   "type": "test",
+   "title": "H038 — joint slicing index"
+  },
+  "audits/h040-input-symmetry-discovery": {
+   "type": "test",
+   "title": "H040 — input-symmetry discovery (P-S40)",
+   "status": "landed: X-S40 fired by the letter, diagnosed benign; K-reading delivered",
+   "summary": "56 recall events against the frozen 0-bar; diagnosis: recall nets are function-const with unclipped stored walls — a bar-phrasing gap, certificate unfalsified. All 22 nonconst trained nets have trivial B2 groups."
+  },
+  "audits/h041-trajectory-viscosity": {
+   "type": "test",
+   "title": "H041 — trajectory viscosity (P-V41)",
+   "status": "registered-unfired (held for user review)",
+   "summary": "Executor committed (prereg 83efbc7); fires after P-S40 per its registered protocol."
+  },
+  "audits/h042-function-space-dedup": {
+   "type": "test",
+   "title": "H042 — function-space dedup"
+  },
+  "audits/h043-gauge-membership": {
+   "type": "test",
+   "title": "H043 — gauge membership"
+  },
+  "audits/h044-smt-proof-carrying-extraction": {
+   "type": "test",
+   "title": "H044 — SMT proof-carrying extraction"
+  },
+  "audits/h045-function-description-floors": {
+   "type": "test",
+   "title": "H045 — function-description floors"
+  },
+  "audits/h046-cut-communication": {
+   "type": "test",
+   "title": "H046 — cut communication"
+  },
+  "audits/h048-blackbox-identity": {
+   "type": "test",
+   "title": "H048 — blackbox identity"
+  },
+  "audits/h049-rate-distortion": {
+   "type": "test",
+   "title": "H049 — rate distortion"
+  },
+  "audits/h050-active-recovery": {
+   "type": "test",
+   "title": "H050 — active recovery"
+  },
+  "audits/h051-axis-aligned-locators": {
+   "type": "test",
+   "title": "H051 — certified axis-aligned locators"
+  },
+  "audits/h052-equivalence-testing-cost": {
+   "type": "test",
+   "title": "H052 — equivalence-testing cost",
+   "status": "registered-unfired: executor smoke-green (96/96), fire held for user review"
+  },
+  "audits/h054-roundoff-representation-price": {
+   "type": "test",
+   "title": "H054 — roundoff representation price",
+   "status": "registered-unfired: executor smoke-green (119/119), fire held for user review"
+  },
+  "audits/h055-interpretation-stability-radius": {
+   "type": "test",
+   "title": "H055 — interpretation-stability radius",
+   "status": "registered: executor design preserved in skeleton §9; no instrument (halted by user finalization order)",
+   "summary": "The full implementable design — per-occurrence storage model, E1–E4 event classes, dense-side model, battery pins — is recorded in the skeleton's authoring-halt note."
+  },
+  "audits/h056-digest-blind-spot": {
+   "type": "test",
+   "title": "H056 — rejection digests & blind spot",
+   "status": "landed: X-H56 fired by the letter, diagnosed benign-instrument; census stands",
+   "summary": "T1 is the power tier (91/91 pairs sound at all tiers; BUMP separates 8/8; PHANTOM collides 4/4; TERM-SWAP separates 3/3 at T1+T2). The X-fire is a one-line edge-count defect under 3+-wall concurrency, diagnosed first-hand."
+  },
+  "audits/h057-corruption-damage-geometry": {
+   "type": "test",
+   "title": "H057 — corruption-damage geometry",
+   "status": "landed: W-H57 fires",
+   "summary": "The damage census: wall-band-shaped damage (the containment prediction honestly falsified), robustness corridor-width-conditioned, both formats most fragile at the finest scale."
+  },
+  "audits/lambda100-h029-novelty-reaudit": {
+   "type": "test"
+  },
+  "audits/lambda101-h017-novelty-reaudit": {
+   "type": "test"
+  },
+  "audits/lambda102-h018-h020-novelty-reaudit": {
+   "type": "test"
+  },
+  "audits/lambda103-h019-l3-canonical-generator": {
+   "type": "test"
+  },
+  "audits/lambda104-kappa-third-gauge": {
+   "type": "test"
+  },
+  "audits/lambda105-census-base-rate": {
+   "type": "test"
+  },
+  "audits/lambda106-adversarial-review-chain": {
+   "type": "test"
+  },
+  "audits/lambda107-wave4-synthesis": {
+   "type": "test"
+  },
+  "audits/lambda108-minimax-coarsening": {
+   "type": "test"
+  },
+  "audits/lambda109-gauge-orbit-atlas": {
+   "type": "test"
+  },
+  "audits/lambda110-importance-spectrum": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda111-resolution-ladder": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda112-bytes-sc1-census": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda113-witness-class-reaudit": {
+   "type": "test"
+  },
+  "audits/lambda114-stratum-atlas": {
+   "type": "test"
+  },
+  "audits/lambda115-point-location": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda116-wave4-novelty-reaudit": {
+   "type": "test"
+  },
+  "audits/lambda117-wall-repositioning": {
+   "type": "test"
+  },
+  "audits/lambda118-adversarial-review-chain": {
+   "type": "test"
+  },
+  "audits/lambda119-census-reaudit": {
+   "type": "test"
+  },
+  "audits/lambda120-pointloc-reaudit": {
+   "type": "test"
+  },
+  "audits/lambda121-shallow-cert-repair": {
+   "type": "test"
+  },
+  "audits/lambda122-review-evening-batch": {
+   "type": "test"
+  },
+  "audits/lambda123-row-direction": {
+   "type": "test"
+  },
+  "audits/lambda124-verify-l121-chain": {
+   "type": "test"
+  },
+  "audits/lambda125-creative-candidates": {
+   "type": "test"
+  },
+  "audits/lambda126-canon-eval": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda127-cell-census": {
+   "type": "test"
+  },
+  "audits/lambda128-maskline": {
+   "type": "test"
+  },
+  "audits/lambda129-review-night-batch": {
+   "type": "test"
+  },
+  "audits/lambda130-degenerate-convention": {
+   "type": "test"
+  },
+  "audits/lambda131-kc-residual": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda132-review-fresh-surface": {
+   "type": "test"
+  },
+  "audits/lambda133-creative-candidates": {
+   "type": "test"
+  },
+  "audits/lambda134-wallkey-kv": {
+   "type": "test"
+  },
+  "audits/lambda135-s-form": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda136-pair87-anatomy": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda137-sheaf-prev": {
+   "type": "test"
+  },
+  "audits/lambda138-exp042-trueclasses": {
+   "type": "test"
+  },
+  "audits/lambda139-critic-fresh-layers": {
+   "type": "test"
+  },
+  "audits/lambda140-r1r3-second-hand": {
+   "type": "test"
+  },
+  "audits/lambda141-kf-class-structure": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda142-cca-dedup": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda143-creative-candidates": {
+   "type": "test"
+  },
+  "audits/lambda144-exp043-second-hand": {
+   "type": "test"
+  },
+  "audits/lambda145-lazy-s": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda146-h011-prereg": {
+   "type": "test"
+  },
+  "audits/lambda147-cdelta-pair87": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda148-func-stream": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda149-tri-notion": {
+   "type": "test"
+  },
+  "audits/lambda150-regime-key": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda151-chain-witness": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda152-creative-candidates": {
+   "type": "test"
+  },
+  "audits/lambda153-regime-universe": {
+   "type": "test"
+  },
+  "audits/lambda154-fourth-notion": {
+   "type": "test"
+  },
+  "audits/lambda155-line-share": {
+   "type": "test"
+  },
+  "audits/lambda156-c4-residue": {
+   "type": "test"
+  },
+  "audits/lambda157-derive-skip": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda158-piece-glue": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda159-creative-candidates": {
+   "type": "test"
+  },
+  "audits/lambda160-pair-rule": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda161-sheaf-carrier": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda162-box-ladder": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda163-assembly-anatomy": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda164-glue-promotion": {
+   "type": "test"
+  },
+  "audits/lambda165-grid-sensitivity": {
+   "type": "test"
+  },
+  "audits/lambda166-walk-scale": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda167-f1-adversarial-review": {
+   "type": "test"
+  },
+  "audits/lambda168-wave11-register": {
+   "type": "test"
+  },
+  "audits/lambda169-memo-build": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda170-synth-walls": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda171-endtoend": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda172-third-grid": {
+   "type": "test"
+  },
+  "audits/lambda173-trained-glue": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda174-wave12-register": {
+   "type": "test"
+  },
+  "audits/lambda175-glue-anatomy": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda176-trained-anatomy": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda177-w-tail": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda178-value-ladder4": {
+   "type": "test"
+  },
+  "audits/lambda179-wave13-register": {
+   "type": "test"
+  },
+  "audits/lambda180-combo-column-repair": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda181-value-ladder4b": {
+   "type": "test"
+  },
+  "audits/lambda182-ghost-line-coverage": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda183-pipeline-cost-key": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda184-decoration-anatomy": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda185-cost-minimal-plurality": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda186-l2-switcher-law": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda187-trajectory-witness": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda188-wave13-kb-close": {
+   "type": "test"
+  },
+  "audits/lambda189-wave14-register": {
+   "type": "test"
+  },
+  "audits/lambda190-pieces-closed": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda191-convention-lemma": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda192-ghost-atlas": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda193-rung-lemma": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda194-zero-bias-census": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda195-combo-epilogue": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda196-tie-census": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda197-wave15-register": {
+   "type": "test"
+  },
+  "audits/lambda198-wave14-kb-close": {
+   "type": "test"
+  },
+  "audits/lambda199-sebl-corpus-price": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda200-carrier-persistence": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda201-pieces-quotient-pilot": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda202-closure-lemma": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda203-pieces-quotient-full": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda204-cancellation-census": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda205-realization-extended": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda206-eqterm-discipline-table": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda207-wave15-kb-close": {
+   "type": "test"
+  },
+  "audits/lambda208-wave16-register": {
+   "type": "test"
+  },
+  "audits/lambda209-churn-anatomy": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda210-load-bearing-8b-floor": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda211-refined-quotient": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda212-m6-substrate-promotion": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda213-eq-kink-anticorr": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda214-t15-structure": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda215-switcher-absence": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda216-t3-significance": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda217-wave16-kb-close": {
+   "type": "test"
+  },
+  "audits/lambda218-wave17-register": {
+   "type": "test"
+  },
+  "audits/lambda219-precondition-closure": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda220-shared-value-census": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda221-twoparam-switcher": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda223-null-arithmetic": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda225-wave17-kb-close": {
+   "type": "test"
+  },
+  "audits/lambda226-wave18-register": {
+   "type": "test"
+  },
+  "audits/lambda227-placement-calibration": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda228-carrier-significance": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda229-threeparam-switcher": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda231-wave18-kb-close": {
+   "type": "test"
+  },
+  "audits/lambda232-wave19-register": {
+   "type": "test"
+  },
+  "audits/lambda233-nearmiss-census": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda234-k3-ondraw-leaves": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda235-orbit-composition": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda237-multwall-compression": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/lambda94-exp042-second-hand": {
+   "type": "test"
+  },
+  "audits/lambda98-creative-wave3": {
+   "type": "test"
+  },
+  "audits/lambda99-h017-profile-seed": {
+   "type": "test"
+  },
+  "audits/mf4-binaryt-hunt": {
+   "type": "test"
+  },
+  "audits/mf4-binaryt-span-probe": {
+   "type": "test"
+  },
+  "audits/mf4-p1-lemma-coro": {
+   "type": "test"
+  },
+  "audits/mf4-p2-anchor-algo": {
+   "type": "test"
+  },
+  "audits/mf4-p2-census": {
+   "type": "test"
+  },
+  "audits/pe1-sign-mask-word-parallel": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/pm1-integer-packing-probe": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/pm2-exact-factorization-survey": {
+   "type": "test",
+   "status": "registered (unfired)"
+  },
+  "audits/pn1-exact-motif-census": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/pn2-near-duplicate-clusters": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/pn3-rank-r-sparse": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/pn4-learned-single-net": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/pq-sorted-bag-quantile": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/scan-fe-direction-c-2026-11-23": {
+   "type": "test"
+  },
+  "audits/scan-h043-identifiability-2026-11-24": {
+   "type": "test"
+  },
+  "audits/scan-h044-smt-boundary-2026-11-24": {
+   "type": "test"
+  },
+  "audits/scan-h045-mdl-floors-2026-11-24": {
+   "type": "test"
+  },
+  "audits/scratch-canary2": {
+   "type": "test"
+  },
+  "audits/scratch-critic": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/scratch-dadd-probe": {
+   "type": "test"
+  },
+  "audits/scratch-exp038-landing": {
+   "type": "test"
+  },
+  "audits/scratch-exp041-verify": {
+   "type": "test"
+  },
+  "audits/scratch-exp042-landing": {
+   "type": "test"
+  },
+  "audits/scratch-h009-ckpt-smoke": {
+   "type": "test"
+  },
+  "audits/scratch-h010-zipf-smoke": {
+   "type": "test"
+  },
+  "audits/scratch-h012-query-smoke": {
+   "type": "test"
+  },
+  "audits/scratch-h013-repair": {
+   "type": "test"
+  },
+  "audits/scratch-h018-delta-census": {
+   "type": "test"
+  },
+  "audits/scratch-h019-dim-battery": {
+   "type": "test"
+  },
+  "audits/scratch-h020-zeroseg-join": {
+   "type": "test"
+  },
+  "audits/scratch-k5-rung": {
+   "type": "test"
+  },
+  "audits/scratch-l62": {
+   "type": "test"
+  },
+  "audits/scratch-l63": {
+   "type": "test"
+  },
+  "audits/scratch-l64": {
+   "type": "test"
+  },
+  "audits/scratch-l65a": {
+   "type": "test"
+  },
+  "audits/scratch-l65b": {
+   "type": "test"
+  },
+  "audits/scratch-l66a": {
+   "type": "test"
+  },
+  "audits/scratch-l66b": {
+   "type": "test"
+  },
+  "audits/scratch-l67": {
+   "type": "test"
+  },
+  "audits/scratch-l68": {
+   "type": "test"
+  },
+  "audits/scratch-l69": {
+   "type": "test"
+  },
+  "audits/scratch-l70": {
+   "type": "test"
+  },
+  "audits/scratch-l71": {
+   "type": "test"
+  },
+  "audits/scratch-l72": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/scratch-l73": {
+   "type": "test"
+  },
+  "audits/scratch-l75": {
+   "type": "test"
+  },
+  "audits/scratch-l76a": {
+   "type": "test"
+  },
+  "audits/scratch-l76b": {
+   "type": "test"
+  },
+  "audits/scratch-l77": {
+   "type": "test"
+  },
+  "audits/scratch-l79": {
+   "type": "test"
+  },
+  "audits/scratch-l82": {
+   "type": "test"
+  },
+  "audits/scratch-l84": {
+   "type": "test"
+  },
+  "audits/scratch-l85": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/scratch-l86": {
+   "type": "test"
+  },
+  "audits/scratch-l87": {
+   "type": "test"
+  },
+  "audits/scratch-l88": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/scratch-l90": {
+   "type": "test"
+  },
+  "audits/scratch-l91": {
+   "type": "test"
+  },
+  "audits/scratch-l92": {
+   "type": "test"
+  },
+  "audits/scratch-l94": {
+   "type": "test"
+  },
+  "audits/scratch-l96": {
+   "type": "test"
+  },
+  "audits/scratch-l97": {
+   "type": "test"
+  },
+  "audits/scratch-launch-prep": {
+   "type": "test"
+  },
+  "audits/scratch-orch-l135gate": {
+   "type": "test"
+  },
+  "audits/scratch-orch-l94verify": {
+   "type": "test"
+  },
+  "audits/scratch-premise-recheck": {
+   "type": "test"
+  },
+  "audits/scratch-udeep-sheaf": {
+   "type": "test"
+  },
+  "audits/scratch-ushallow-ck": {
+   "type": "test"
+  },
+  "audits/scratch-w2-smoke": {
+   "type": "test"
+  },
+  "audits/wp-harness-protocol": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-novelty-scan": {
+   "type": "test",
+   "status": "registered (unfired)"
+  },
+  "audits/wp-p1-shared-template": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-p2-position-linear": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-p3-lowrank": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-p4-vae-latent": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-p5-autoregressive-context": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-p6-flow-density": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-p7-canonical-form": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-p7r-canonical-replication": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-pw1-weight-curve": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-pw2-canonical-curve": {
+   "type": "test",
+   "status": "landed"
+  },
+  "audits/wp-pw3-orderer-formalization": {
+   "type": "test"
+  },
+  "audits/wp-theory-desclen": {
+   "type": "test",
+   "status": "landed"
+  },
+  "experiments/exp-002-state-merging": {
+   "type": "experiment"
+  },
+  "experiments/exp-002b-trained-state-merging": {
+   "type": "experiment"
+  },
+  "experiments/exp-003-gauge-canonicity": {
+   "type": "experiment"
+  },
+  "experiments/exp-004-nonidentifiable-pairs": {
+   "type": "experiment"
+  },
+  "experiments/exp-005-fingerprint-boundaries": {
+   "type": "experiment"
+  },
+  "experiments/exp-006-factoring-rigidity": {
+   "type": "experiment"
+  },
+  "experiments/exp-007-deep-frontier": {
+   "type": "experiment"
+  },
+  "experiments/exp-008-gauge-at-depth": {
+   "type": "experiment"
+  },
+  "experiments/exp-009-wfamily-non-necessity": {
+   "type": "experiment"
+  },
+  "experiments/exp-010-shallow-canonical-form": {
+   "type": "experiment"
+  },
+  "experiments/exp-011-move-chain-completeness": {
+   "type": "experiment"
+  },
+  "experiments/exp-012-qdadd-phase-diagram": {
+   "type": "experiment"
+  },
+  "experiments/exp-013-nu-family-phase-diagram": {
+   "type": "experiment"
+  },
+  "experiments/exp-014-exact-structure-sizes-e2": {
+   "type": "experiment"
+  },
+  "experiments/exp-015-admissible-sign-census": {
+   "type": "experiment"
+  },
+  "experiments/exp-016-fourth-mechanism-probe": {
+   "type": "experiment"
+  },
+  "experiments/exp-017-tropical-sizes-probe": {
+   "type": "experiment"
+  },
+  "experiments/exp-018-exact-rep-efficiency": {
+   "type": "experiment"
+  },
+  "experiments/exp-019-d3-extension": {
+   "type": "experiment"
+  },
+  "experiments/exp-020-d3-wall-inventory": {
+   "type": "experiment"
+  },
+  "experiments/exp-021-region-at-d3": {
+   "type": "experiment"
+  },
+  "experiments/exp-022-general-unit-walls": {
+   "type": "experiment"
+  },
+  "experiments/exp-023-coincidence-transfer": {
+   "type": "experiment"
+  },
+  "experiments/exp-024-trained-net-scale-probe": {
+   "type": "experiment"
+  },
+  "experiments/exp-025-wall-type-theory": {
+   "type": "experiment"
+  },
+  "experiments/exp-026-wall-corner-locus-equality": {
+   "type": "experiment"
+  },
+  "experiments/exp-027-reduced-wall-dags": {
+   "type": "experiment"
+  },
+  "experiments/exp-028-hinge-expansions": {
+   "type": "experiment"
+  },
+  "experiments/exp-029-terminal-sheaf-census": {
+   "type": "experiment"
+  },
+  "experiments/exp-030-wall-carrier-outofsample": {
+   "type": "experiment"
+  },
+  "experiments/exp-031-type-side-correspondence-outofsample": {
+   "type": "experiment"
+  },
+  "experiments/exp-032-wall-law-closed-form": {
+   "type": "experiment"
+  },
+  "experiments/exp-033-wall-law-outofsample": {
+   "type": "experiment"
+  },
+  "experiments/exp-034-generic-wall-carrier": {
+   "type": "experiment"
+  },
+  "experiments/exp-035-w11-wall-carrier": {
+   "type": "experiment"
+  },
+  "experiments/exp-036-outw-wall-carrier": {
+   "type": "experiment"
+  },
+  "experiments/exp-037-k3full-library-census": {
+   "type": "experiment"
+  },
+  "experiments/exp-038-dualpair-forms-census": {
+   "type": "experiment"
+  },
+  "experiments/exp-039-fg1-entropy-headroom": {
+   "type": "experiment"
+  },
+  "experiments/exp-040-arrangement-confinement-closedform": {
+   "type": "experiment"
+  },
+  "experiments/exp-041-fg2-jumpvector-skeleton": {
+   "type": "experiment"
+  },
+  "experiments/exp-042-h008-pocket-tilt": {
+   "type": "experiment"
+  },
+  "experiments/exp-043-h007-decoration-gap": {
+   "type": "experiment"
+  },
+  "experiments/exp-044-h010-ait-bridge": {
+   "type": "experiment"
+  },
+  "experiments/exp-045-h009-skeleton-timing": {
+   "type": "experiment"
+  },
+  "experiments/exp-046-h012-identification-cost": {
+   "type": "experiment"
+  },
+  "experiments/exp-047-fcp4-k4-census": {
+   "type": "experiment"
+  },
+  "experiments/exp-049-h016-separability-census": {
+   "type": "experiment"
+  },
+  "experiments/exp-050-h014-moment-fingerprint": {
+   "type": "experiment"
+  },
+  "experiments/exp-051-h015-comparison-key-census": {
+   "type": "experiment"
+  },
+  "experiments/exp-052-h013-iterative-root-census": {
+   "type": "experiment"
+  },
+  "experiments/exp-054-h016-trained-differential": {
+   "type": "experiment"
+  },
+  "experiments/environment": {
+   "type": "tool",
+   "hide": true
+  },
+  "audits/FINDING-2026-11-20-restriction-sign-drop.md": {
+   "type": "finding",
+   "title": "FINDING — restriction sign drop (2026-11-20)"
+  },
+  "audits/creative-wave2-2026-11-21.md": {
+   "type": "idea",
+   "title": "Creative wave 2 (2026-11-21)"
+  }
+ },
+ "edges": [
+  {
+   "from": "hypotheses/H033-certified-epsilon-one-sided-scaling.md",
+   "to": "audits/h033-ibp-looseness",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H034-distributional-locator-entropy-axis.md",
+   "to": "audits/h034-distributional-locator",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H035-distributional-standard-exact-L1-certificates.md",
+   "to": "audits/h035-distributional-standard",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H038-joint-slicing-index-selection.md",
+   "to": "audits/h038-joint-slicing-index",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H040-exact-input-symmetry-discovery.md",
+   "to": "audits/h040-input-symmetry-discovery",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H041-trajectory-wall-crossing-viscosity.md",
+   "to": "audits/h041-trajectory-viscosity",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H042-function-space-dedup-rates.md",
+   "to": "audits/h042-function-space-dedup",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H043-gauge-membership-witnesses.md",
+   "to": "audits/h043-gauge-membership",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H044-smt-proof-carrying-extraction.md",
+   "to": "audits/h044-smt-proof-carrying-extraction",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H045-function-description-floors.md",
+   "to": "audits/h045-function-description-floors",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H046-cut-communication-region-index.md",
+   "to": "audits/h046-cut-communication",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H048-blackbox-identity-query-cost.md",
+   "to": "audits/h048-blackbox-identity",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H049-rate-distortion-region-complex.md",
+   "to": "audits/h049-rate-distortion",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H050-active-recovery-region-complex.md",
+   "to": "audits/h050-active-recovery",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H051-certified-axis-aligned-locators.md",
+   "to": "audits/h051-axis-aligned-locators",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H052-certified-equivalence-testing-cost.md",
+   "to": "audits/h052-equivalence-testing-cost",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H054-certified-roundoff-representation-price.md",
+   "to": "audits/h054-roundoff-representation-price",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H055-certified-interpretation-stability-radius.md",
+   "to": "audits/h055-interpretation-stability-radius",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H056-cheap-rejection-certificates-blind-spot.md",
+   "to": "audits/h056-digest-blind-spot",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H057-certified-corruption-damage-geometry.md",
+   "to": "audits/h057-corruption-damage-geometry",
+   "type": "tested-by",
+   "note": "the P-instrument / audit unit"
+  },
+  {
+   "from": "hypotheses/H056-cheap-rejection-certificates-blind-spot.md",
+   "to": "hypotheses/H054-certified-roundoff-representation-price.md",
+   "type": "informs",
+   "note": "the dead-unit phantom-wall datum (H054 AMENDMENT-1 A2)"
+  },
+  {
+   "from": "hypotheses/H055-certified-interpretation-stability-radius.md",
+   "to": "hypotheses/H056-cheap-rejection-certificates-blind-spot.md",
+   "type": "informs",
+   "note": "tr-bump-a0-s0's 4-cells-one-term datum feeds the H055 battery pins"
+  },
+  {
+   "from": "hypotheses/H057-certified-corruption-damage-geometry.md",
+   "to": "hypotheses/H056-cheap-rejection-certificates-blind-spot.md",
+   "type": "same-family",
+   "note": "storage-format robustness strands"
+  },
+  {
+   "from": "hypotheses/H042-function-space-dedup-rates.md",
+   "to": "hypotheses/H040-exact-input-symmetry-discovery.md",
+   "type": "informs",
+   "note": "a symmetry is a self-dedup case"
+  },
+  {
+   "from": "hypotheses/H049-rate-distortion-region-complex.md",
+   "to": "hypotheses/H052-certified-equivalence-testing-cost.md",
+   "type": "reuses",
+   "note": "the H049 probe idiom underlies the H052 executor"
+  },
+  {
+   "from": "hypotheses/H048-blackbox-identity-query-cost.md",
+   "to": "hypotheses/H056-cheap-rejection-certificates-blind-spot.md",
+   "type": "reuses",
+   "note": "net_cells / function-complex machinery"
+  },
+  {
+   "from": "audits/h040-input-symmetry-discovery",
+   "to": "audits/h041-trajectory-viscosity",
+   "type": "follows",
+   "note": "P-V41 fires after P-S40 per the registered protocol"
+  },
+  {
+   "from": "audits/h041-trajectory-viscosity",
+   "to": "audits/fe-p3-gluing-separation",
+   "type": "follows",
+   "note": "FE-P3 fires after P-V41"
+  },
+  {
+   "from": "audits/h052-equivalence-testing-cost",
+   "to": "audits/h054-roundoff-representation-price",
+   "type": "same-family",
+   "note": "representation-price equivalence pair (AMENDMENT-1 conventions)"
+  },
+  {
+   "from": "hypotheses/H053-gauge-connectivity-equal-function-pairs.md",
+   "to": "audits/h041-trajectory-viscosity",
+   "type": "follows",
+   "note": "H053 gated behind P-V41"
+  },
+  {
+   "from": "knowledge/CHECKPOINT-2026-11-24.md",
+   "to": "knowledge/STRATEGIC-REVIEW-2026-11-23.md",
+   "type": "supersedes",
+   "note": "supersedes-in-part with first-hand re-verification"
+  },
+  {
+   "from": "knowledge/LEDGER.md",
+   "to": "knowledge/CHECKPOINT-2026-11-24.md",
+   "type": "informs",
+   "note": "the checkpoint re-verifies the ledger's landings"
+  }
+ ]
+}

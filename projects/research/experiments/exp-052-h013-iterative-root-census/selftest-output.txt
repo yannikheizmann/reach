@@ -1,0 +1,77 @@
+[PASS] universe: NETS == the frozen 28-net list, verbatim
+[PASS] universe: 84 = 28 nets x 3 lifts; no pair scan exists
+[PASS] loader determinism: rand01 double reload byte-equal
+[PASS] loader determinism: rand02 double reload byte-equal
+[PASS] loader determinism: rand11 double reload byte-equal
+[PASS] loader determinism: rand25 double reload byte-equal
+[PASS] join rand02: loaded params BYTE-EQUAL to JSON params_firsthand (b1, W2, b2, outw)
+[PASS] join rand11: loaded params BYTE-EQUAL to JSON params_firsthand (b1, W2, b2, outw)
+[PASS] join rand25: loaded params BYTE-EQUAL to JSON params_firsthand (b1, W2, b2, outw)
+[PASS] control rand02: det W2 == -29/9 (own computation; JSON byte-equal)
+[PASS] control rand02/x1: det W3 == 3/2 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand02/x1: P == -29/6 (JSON byte-equal); verdict == KILL
+[PASS] control rand02/x2: det W3 == -11/6 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand02/x2: P == 319/54 (JSON byte-equal); verdict == INCONCLUSIVE-POSITIVE
+[PASS] control rand02/x1+x2: det W3 == -1/3 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand02/x1+x2: P == 29/27 (JSON byte-equal); verdict == INCONCLUSIVE-POSITIVE
+[PASS] control rand11: det W2 == -8/9 (own computation; JSON byte-equal)
+[PASS] control rand11/x1: det W3 == -7/6 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand11/x1: P == 28/27 (JSON byte-equal); verdict == INCONCLUSIVE-POSITIVE
+[PASS] control rand11/x2: det W3 == 2/3 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand11/x2: P == -16/27 (JSON byte-equal); verdict == INCONCLUSIVE-EMPTY
+[PASS] control rand11/x1+x2: det W3 == -1/2 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand11/x1+x2: P == 4/9 (JSON byte-equal); verdict == INCONCLUSIVE-POSITIVE
+[PASS] control rand25: det W2 == -37/18 (own computation; JSON byte-equal)
+[PASS] control rand25/x1: det W3 == -1/3 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand25/x1: P == 37/54 (JSON byte-equal); verdict == INCONCLUSIVE-POSITIVE
+[PASS] control rand25/x2: det W3 == -4/3 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand25/x2: P == 74/27 (JSON byte-equal); verdict == INCONCLUSIVE-POSITIVE
+[PASS] control rand25/x1+x2: det W3 == -5/3 (identity == direct, gate 5; JSON byte-equal)
+[PASS] control rand25/x1+x2: P == 185/54 (JSON byte-equal); verdict == INCONCLUSIVE-POSITIVE
+[PASS] K1: KILL with J == [[-11/12,-119/36],[-1,5/3]] exactly
+[PASS] K1: det J == -29/6 == P (byte-matching the record's realized far slope)
+[PASS] K1: two-point endpoint-checked validation PASS with DISTINCT strictly feasible points
+[PASS] K1: region NONEMPTY; prereg witness (1/6,19/3) verifies with preacts EXACTLY (157/18, 1/36) (hand-derived)
+[PASS] K1: engine's own witness verifies (all four strict inequalities explicit)
+[PASS] K4: P = -16/27 < 0 but region EMPTY via ROWSIGN row 0 -> INCONCLUSIVE-EMPTY; the kill must NOT fire
+[PASS] rand25: region EMPTY via ROWSIGN row 1 (secondary structure; primary certs are the positive products)
+[PASS] join rand11: JSON hand proof is a row-0 row-sign proof agreeing with the engine
+[PASS] join rand25: JSON hand proof is a row-1 row-sign proof agreeing with the engine
+[PASS] join rand02: JSON fully_active_region_witness (1/6,19/3) is nonnull and strictly feasible per the engine
+[PASS] subsample control tally: 1 KILL / 8 INCONCLUSIVE byte-matches the record
+[PASS] subsample H-object: det W2 < 0 on 3/3 -> H=KILL 3/3 (the M012 secondary census)
+[PASS] CE: det W2 = -3, det W3 = 1 (W3 = I), P = -3 < 0
+[PASS] CE: region NONEMPTY; prereg witness (1/2,1/2) verifies with preacts EXACTLY (5/2,5/2)
+[PASS] CE: prereg second validation point (1/2,1/4) verifies with preacts EXACTLY (3, 9/4)
+[PASS] CE: h=x2 KILL with J == W2 == [[1,-2],[-2,1]], det J = -3
+[PASS] CE: two-point identity on the PREREG's points (1/2,1/2),(1/2,1/4) holds exactly (own machinery)
+[PASS] CE: region BOUNDED (recession cone {0}; battery-only corroboration D-E5) — the bounded-nonempty §7.7 shape
+[PASS] CE production 3-lift (D-E11): x1 P=0 SINGULAR; x2 KILL; x1+x2 KILL with J == [[1,-2],[-1,-1]], det J = -3
+[PASS] CΔ: det W2 = 0, det W3 = 1, P = 0; region NONEMPTY; all three lifts INCONCLUSIVE-SINGULAR (never kill at P = 0)
+[PASS] CΔ: prereg witness (1/2,1/2) verifies with preacts EXACTLY (1/2, 2)
+[PASS] CΔ: H = NO-KILL (det W2 = 0 >= 0; no existence claim)
+[PASS] CF: row-sign shortcut does NOT apply (both rows have a positive entry)
+[PASS] CF: EMPTY via FM with the certificate EXACTLY the registered u2-interval 'u2 > 0 AND u2 < -1/2 with 0 >= -1/2'
+[PASS] CF: det W2 = -8; h=x2 P = -8 < 0 -> INCONCLUSIVE-EMPTY (kill must NOT fire); h=x1 P = 0 SINGULAR; h=x1+x2 P = -8 INCONCLUSIVE-EMPTY
+[PASS] FM unit: zero W2 row with b2 = 5 > 0 -> vacuous DROP (flagged), region NONEMPTY, witness (2,1) verifies
+[PASS] FM unit: zero W2 row with b2 <= 0 (0 and -7/6) -> EMPTY TRIVIAL-ZEROROW (D-E2: the specific degenerate branch, not row-sign)
+[PASS] FM unit: coincident contradictory strict boundaries (u1+2u2 > 2 from b2[0]=-2 AND u1+2u2 < 2 from b2[1]=+2; rows (1,2)/(-1,-2)) -> EMPTY FM-CONST-CONTRACTION, certificate '0 > 0 with 0 >= 0' (row-sign does NOT fire: b2[1] = 2 > 0)
+[PASS] FM unit: parallel redundant boundaries (rows (1,1)/(2,2)) -> NONEMPTY (FM verbatim; parallel flag), witness (2,1) verifies
+[PASS] §7.7 shapes: rand02 UNBOUNDED-nonempty; CE BOUNDED-nonempty (all four region shapes exercised)
+[PASS] D10 (freeze-adjudicated): rand02 recession direction (1,1) gives W2 (1,1)^T == (2/3, 2) exactly (the corrected value)
+[PASS] row assembly: CE TIME row well-formed (secs floats clearly _meta-marked field names, near_cap flag)
+[PASS] row assembly: CDELTA TIME row well-formed (secs floats clearly _meta-marked field names, near_cap flag)
+[PASS] row assembly: CF TIME row well-formed (secs floats clearly _meta-marked field names, near_cap flag)
+[PASS] row assembly: mini-cohort NET/LIFT/KILLCERT rows BYTE-EXACT vs the hand-derived expected encodings (fixed format, identical delimiters)
+[PASS] mini-cohort tallies: kappa = 2 (CE x2, CE x1+x2), epsilon = 1 (CF), tau = 2 (CE, CF)
+[PASS] adjudicate: kappa = 2 -> M (SPARSE-MAP) with the §5 fixed wording and §6 consequence
+[PASS] adjudicate: kappa = 9 -> E at the bar (>= 9)
+[PASS] adjudicate: kappa = 8 -> M (strictly below the E bar)
+[PASS] adjudicate: kappa = 1 -> M
+[PASS] adjudicate: kappa = 0 -> K (NEVER-FIRES-AT-SCALE) with the §6 retirement consequence
+[PASS] adjudicate: any gate breach -> X (forced MIXED); X stays X
+[PASS] smoke rand02: production path end-to-end — region NONEMPTY feeding x1 KILL / x2 and x1+x2 INCONCLUSIVE-POSITIVE; H=KILL; all gates pass
+[PASS] smoke rand02: seconds-scale (0.000s << 60s cap; within-2x flag off)
+  [smoke rand02] stages: {'region': 0.0, 'lifts': 0.0001, 'total': 0.0002}
+  [smoke rand02] battery wall for the smoke: 0.000s
+== SELF-TEST BATTERY: 74/74 cases PASS ==

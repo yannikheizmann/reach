@@ -1,0 +1,83 @@
+λ115 point-location exact evaluation — registered run
+
+NET rand02 (sizes [2, 2, 2, 1])
+  cells 10 pieces 7 walls 7 |Q| 1306 mean S 16.86370 L 54.13169 D 24.0 R 39.0
+NET rand03 (sizes [2, 2, 2, 1])
+  cells 7 pieces 7 walls 5 |Q| 1302 mean S 15.14592 L 56.60215 D 24.0 R 29.0
+NET rand05 (sizes [2, 2, 2, 1])
+  cells 6 pieces 6 walls 4 |Q| 1301 mean S 13.44350 L 54.04765 D 24.0 R 24.0
+NET rand06 (sizes [2, 2, 2, 1])
+  cells 10 pieces 9 walls 7 |Q| 1305 mean S 16.82145 L 55.99693 D 24.0 R 39.0
+NET rand15 (sizes [2, 2, 2, 1])
+  cells 6 pieces 5 walls 4 |Q| 1301 mean S 14.94312 L 59.14527 D 24.0 R 24.0
+NET rand22 (sizes [2, 2, 2, 1])
+  cells 10 pieces 9 walls 7 |Q| 1306 mean S 16.92343 L 67.20980 D 24.0 R 39.0
+NET rand23 (sizes [2, 2, 2, 1])
+  cells 8 pieces 7 walls 6 |Q| 1304 mean S 16.07745 L 70.07055 D 24.0 R 34.0
+NET rand27 (sizes [2, 2, 2, 1])
+  cells 8 pieces 8 walls 6 |Q| 1304 mean S 14.59662 L 65.35276 D 24.0 R 34.0
+NET rand30 (sizes [2, 2, 2, 1])
+  cells 6 pieces 6 walls 4 |Q| 1301 mean S 14.28977 L 57.80476 D 24.0 R 24.0
+NET rand07 (sizes [2, 2, 2, 1])
+  cells 9 pieces 6 walls 7 |Q| 1303 mean S 14.43361 L 67.12202 D 24.0 R 39.0
+NET rand08 (sizes [2, 2, 2, 1])
+  cells 10 pieces 9 walls 7 |Q| 1306 mean S 16.97013 L 52.83307 D 24.0 R 39.0
+NET rand09 (sizes [2, 2, 2, 1])
+  cells 10 pieces 9 walls 7 |Q| 1304 mean S 15.96549 L 69.17791 D 24.0 R 39.0
+NET rand10 (sizes [2, 2, 2, 1])
+  cells 6 pieces 6 walls 4 |Q| 1301 mean S 11.95311 L 46.30899 D 24.0 R 24.0
+NET rand11 (sizes [2, 2, 2, 1])
+  cells 6 pieces 3 walls 3 |Q| 1301 mean S 15.80092 L 51.00999 D 24.0 R 19.0
+NET rand12 (sizes [2, 2, 2, 1])
+  cells 8 pieces 7 walls 6 |Q| 1304 mean S 16.61426 L 63.43558 D 24.0 R 34.0
+NET rand14 (sizes [2, 2, 2, 1])
+  cells 6 pieces 3 walls 3 |Q| 1301 mean S 13.38431 L 56.07993 D 24.0 R 19.0
+NET rand16 (sizes [2, 2, 2, 1])
+  cells 6 pieces 6 walls 4 |Q| 1301 mean S 14.78554 L 54.85318 D 24.0 R 24.0
+NET rand17 (sizes [2, 2, 2, 1])
+  cells 9 pieces 8 walls 7 |Q| 1304 mean S 13.13036 L 77.48773 D 24.0 R 39.0
+NET rand18 (sizes [2, 2, 2, 1])
+  cells 8 pieces 5 walls 6 |Q| 1304 mean S 16.35966 L 51.24846 D 24.0 R 34.0
+NET rand19 (sizes [2, 2, 2, 1])
+  cells 10 pieces 9 walls 7 |Q| 1306 mean S 15.18606 L 69.95405 D 24.0 R 39.0
+NET rand20 (sizes [2, 2, 2, 1])
+  cells 9 pieces 8 walls 7 |Q| 1305 mean S 15.72950 L 52.45977 D 24.0 R 39.0
+NET rand21 (sizes [2, 2, 2, 1])
+  cells 7 pieces 7 walls 5 |Q| 1302 mean S 13.92857 L 64.31643 D 24.0 R 29.0
+NET rand24 (sizes [2, 2, 2, 1])
+  cells 7 pieces 7 walls 5 |Q| 1302 mean S 14.73809 L 53.14285 D 24.0 R 29.0
+NET rand26 (sizes [2, 2, 2, 1])
+  cells 9 pieces 8 walls 6 |Q| 1305 mean S 15.94942 L 63.03141 D 24.0 R 34.0
+NET rand29 (sizes [2, 2, 2, 1])
+  cells 9 pieces 9 walls 6 |Q| 1305 mean S 15.61685 L 73.25057 D 24.0 R 34.0
+NET rand01 (sizes [2, 2, 2, 1])
+  cells 6 pieces 6 walls 4 |Q| 1301 mean S 15.36126 L 58.42582 D 24.0 R 24.0
+NET rand04 (sizes [2, 2, 2, 1])
+  cells 8 pieces 5 walls 6 |Q| 1304 mean S 13.78220 L 74.13496 D 24.0 R 34.0
+NET rand25 (sizes [2, 2, 2, 1])
+  cells 6 pieces 5 walls 4 |Q| 1301 mean S 14.67179 L 53.83858 D 24.0 R 24.0
+NET sec_w3_i0 (sizes [2, 2, 3, 1])
+  cells 11 pieces 11 walls 8 |Q| 1308 mean S 20.03746 L 85.56880 D 31.0 R 44.0
+NET sec_w3_i1 (sizes [2, 2, 3, 1])
+  cells 12 pieces 11 walls 8 |Q| 1309 mean S 17.00687 L 52.98090 D 31.0 R 44.0
+NET sec_w3_i2 (sizes [2, 2, 3, 1])
+  cells 10 pieces 9 walls 7 |Q| 1306 mean S 16.36753 L 69.29249 D 31.0 R 39.0
+NET sec_w3_i3 (sizes [2, 2, 3, 1])
+  cells 9 pieces 9 walls 7 |Q| 1305 mean S 16.85440 L 61.32413 D 31.0 R 39.0
+NET sec_w4_i0 (sizes [2, 2, 4, 1])
+  cells 11 pieces 9 walls 8 |Q| 1307 mean S 15.04896 L 111.4705 D 38.0 R 44.0
+NET sec_w4_i1 (sizes [2, 2, 4, 1])
+  cells 12 pieces 12 walls 9 |Q| 1309 mean S 18.50572 L 95.04354 D 38.0 R 49.0
+NET sec_w4_i2 (sizes [2, 2, 4, 1])
+  cells 11 pieces 11 walls 8 |Q| 1308 mean S 17.72935 L 80.87461 D 38.0 R 44.0
+NET sec_w4_i3 (sizes [2, 2, 4, 1])
+  cells 11 pieces 9 walls 9 |Q| 1305 mean S 16.36245 L 94.58697 D 38.0 R 49.0
+NET sec_w5_i0 (sizes [2, 2, 5, 1])
+  cells 16 pieces 15 walls 11 |Q| 1314 mean S 18.79375 L 126.0395 D 45.0 R 59.0
+NET sec_w5_i1 (sizes [2, 2, 5, 1])
+  cells 15 pieces 15 walls 11 |Q| 1313 mean S 21.00228 L 105.3617 D 45.0 R 59.0
+NET sec_w5_i2 (sizes [2, 2, 5, 1])
+  cells 8 pieces 8 walls 6 |Q| 1304 mean S 13.10122 L 85.32515 D 45.0 R 34.0
+NET sec_w5_i3 (sizes [2, 2, 5, 1])
+  cells 13 pieces 13 walls 8 |Q| 1307 mean S 16.16755 L 83.20428 D 45.0 R 44.0
+results -> results-pointloc.json (228s total)

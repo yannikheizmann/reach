@@ -1,0 +1,438 @@
+--- E55-A: the root tables via the candidate machinery
+PASS A F3a t=-1/2: got 1, want 1
+PASS A F3a t=-1/4: got 3/4, want 3/4
+PASS A F3a t=0: got 0, want 0
+PASS A F3a t=1/4: got 1/4, want 1/4
+PASS A F3a t=1/2: got 1/2, want 1/2
+PASS A F3b t=-1/2: got 1, want 1
+PASS A F3b t=-1/4: got 3/4, want 3/4
+PASS A F3b t=0: got 0, want 0
+PASS A F3b t=1/4: got 1/16, want 1/16
+PASS A F3b t=1/2: got 1/4, want 1/4
+PASS A F3c t=-1/2: got 0, want 0
+PASS A F3c t=-1/4: got 0, want 0
+PASS A F3c t=0: got 0, want 0
+PASS A F3c t=1/4: got 0, want 0
+PASS A F3c t=1/2: got 0, want 0
+PASS A D11 t=-1/2: got 0, want 0
+PASS A D11 t=-1/4: got 0, want 0
+PASS A D11 t=0: got 0, want 0
+PASS A D11 t=1/4: got 0, want 0
+PASS A D11 t=1/2: got 0, want 0
+PASS A D12 t=-1/2: got 0, want 0
+PASS A D12 t=-1/4: got 0, want 0
+PASS A D12 t=0: got 0, want 0
+PASS A D12 t=1/4: got 0, want 0
+PASS A D12 t=1/2: got -1/2, want -1/2
+PASS A D13 t=-1/2: got 1, want 1
+PASS A D13 t=-1/4: got 1, want 1
+PASS A D13 t=0: got 0, want 0
+PASS A D13 t=1/4: got -1/4, want -1/4
+PASS A D13 t=1/2: got -1/2, want -1/2
+PASS A D14 t=-1/2: got 3/2, want 3/2
+PASS A D14 t=-1/4: got 3/4, want 3/4
+PASS A D14 t=0: got 0, want 0
+PASS A D14 t=1/4: got 1/4, want 1/4
+PASS A D14 t=1/2: got 1/2, want 1/2
+PASS A D14w t=-1/2: got 5/4, want 5/4
+PASS A D14w t=-1/4: got 5/8, want 5/8
+PASS A D14w t=0: got 0, want 0
+PASS A D14w t=1/4: got 1/4, want 1/4
+PASS A D14w t=1/2: got 1/2, want 1/2
+PASS A P3 t=-1/2: got 1/4, want 1/4
+PASS A P3 t=-1/4: got 1/16, want 1/16
+PASS A P3 t=0: got 0, want 0
+PASS A P3 t=1/4: got 1/16, want 1/16
+PASS A P3 t=1/2: got 1/4, want 1/4
+PASS A C3 t=-1/2: got 1/4, want 1/4
+PASS A C3 t=-1/4: got 1/16, want 1/16
+PASS A C3 t=0: got 0, want 0
+PASS A C3 t=1/4: got 1/16, want 1/16
+PASS A C3 t=1/2: got 1/4, want 1/4
+PASS A D15 t=-1/2: got 1/4, want 1/4
+PASS A D15 t=-1/4: got 1/16, want 1/16
+PASS A D15 t=0: got 0, want 0
+PASS A D15 t=1/4: got 1/16, want 1/16
+PASS A D15 t=1/2: got 1/4, want 1/4
+--- E55-C: the closed forms
+PASS C F3a t=-1/2: got 1, want 1
+PASS C F3a t=-1/4: got 3/4, want 3/4
+PASS C F3a t=1/4: got 1/4, want 1/4
+PASS C F3a t=1/2: got 1/2, want 1/2
+PASS C F3b t=-1/2: got 1, want 1
+PASS C F3b t=-1/4: got 3/4, want 3/4
+PASS C F3b t=1/4: got 1/16, want 1/16
+PASS C F3b t=1/2: got 1/4, want 1/4
+PASS C F3c t=-1/2: got 0, want 0
+PASS C F3c t=-1/4: got 0, want 0
+PASS C F3c t=1/4: got 0, want 0
+PASS C F3c t=1/2: got 0, want 0
+PASS C D11 t=-1/2: got 0, want 0
+PASS C D11 t=-1/4: got 0, want 0
+PASS C D11 t=1/4: got 0, want 0
+PASS C D11 t=1/2: got 0, want 0
+PASS C D12 t=-1/2: got 0, want 0
+PASS C D12 t=-1/4: got 0, want 0
+PASS C D12 t=1/4: got 0, want 0
+PASS C D12 t=1/2: got -1/2, want -1/2
+PASS C D13 t=-1/2: got 1, want 1
+PASS C D13 t=-1/4: got 1, want 1
+PASS C D13 t=1/4: got -1/4, want -1/4
+PASS C D13 t=1/2: got -1/2, want -1/2
+PASS C D14 t=-1/2: got 3/2, want 3/2
+PASS C D14 t=-1/4: got 3/4, want 3/4
+PASS C D14 t=1/4: got 1/4, want 1/4
+PASS C D14 t=1/2: got 1/2, want 1/2
+PASS C D14w t=-1/2: got 5/4, want 5/4
+PASS C D14w t=-1/4: got 5/8, want 5/8
+PASS C D14w t=1/4: got 1/4, want 1/4
+PASS C D14w t=1/2: got 1/2, want 1/2
+PASS C P3 t=-1/2: got 1/4, want 1/4
+PASS C P3 t=-1/4: got 1/16, want 1/16
+PASS C P3 t=1/4: got 1/16, want 1/16
+PASS C P3 t=1/2: got 1/4, want 1/4
+PASS C C3 t=-1/2: got 1/4, want 1/4
+PASS C C3 t=-1/4: got 1/16, want 1/16
+PASS C C3 t=1/4: got 1/16, want 1/16
+PASS C C3 t=1/2: got 1/4, want 1/4
+PASS C D15 t=-1/2: got 1/4, want 1/4
+PASS C D15 t=-1/4: got 1/16, want 1/16
+PASS C D15 t=1/4: got 1/16, want 1/16
+PASS C D15 t=1/2: got 1/4, want 1/4
+--- E55-B: s_cand == s_k4 (D14, D14w, D15)
+PASS B D14 t=-1/2: got 3/2, want 3/2
+PASS B D14 t=-1/4: got 3/4, want 3/4
+PASS B D14 t=0: got 0, want 0
+PASS B D14 t=1/4: got 1/4, want 1/4
+PASS B D14 t=1/2: got 1/2, want 1/2
+PASS B D14w t=-1/2: got 5/4, want 5/4
+PASS B D14w t=-1/4: got 5/8, want 5/8
+PASS B D14w t=0: got 0, want 0
+PASS B D14w t=1/4: got 1/4, want 1/4
+PASS B D14w t=1/2: got 1/2, want 1/2
+PASS B D15 t=-1/2: got 1/4, want 1/4
+PASS B D15 t=-1/4: got 1/16, want 1/16
+PASS B D15 t=0: got 0, want 0
+PASS B D15 t=1/4: got 1/16, want 1/16
+PASS B D15 t=1/2: got 1/4, want 1/4
+--- E55-D: p in Z0, v in C+-(p), bindrate == S
+PASS D F3a up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D F3a up v in cone: got True, want True
+PASS D F3a up bind == S: got 1, want 1
+PASS D F3a dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D F3a dn v in cone: got True, want True
+PASS D F3a dn bind == S: got -3, want -3
+PASS D F3b up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D F3b up v in cone: got True, want True
+PASS D F3b up bind == S: got 0, want 0
+PASS D F3b dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D F3b dn v in cone: got True, want True
+PASS D F3b dn bind == S: got -3, want -3
+PASS D F3c up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D F3c up v in cone: got True, want True
+PASS D F3c up bind == S: got 0, want 0
+PASS D F3c dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D F3c dn v in cone: got True, want True
+PASS D F3c dn bind == S: got 0, want 0
+PASS D D11 up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D11 up v in cone: got True, want True
+PASS D D11 up bind == S: got 0, want 0
+PASS D D11 dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D11 dn v in cone: got True, want True
+PASS D D11 dn bind == S: got 0, want 0
+PASS D D12 up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D12 up v in cone: got True, want True
+PASS D D12 up bind == S: got 0, want 0
+PASS D D12 dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D12 dn v in cone: got True, want True
+PASS D D12 dn bind == S: got 0, want 0
+PASS D D13 up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D13 up v in cone: got True, want True
+PASS D D13 up bind == S: got -1, want -1
+PASS D D13 dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D13 dn v in cone: got True, want True
+PASS D D13 dn bind == S: got -5, want -5
+PASS D D14 up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D14 up v in cone: got True, want True
+PASS D D14 up bind == S: got 1, want 1
+PASS D D14 dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D14 dn v in cone: got True, want True
+PASS D D14 dn bind == S: got -3, want -3
+PASS D D14w up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D14w up v in cone: got True, want True
+PASS D D14w up bind == S: got 1, want 1
+PASS D D14w dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D14w dn v in cone: got True, want True
+PASS D D14w dn bind == S: got -5/2, want -5/2
+PASS D P3 up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D P3 up v in cone: got True, want True
+PASS D P3 up bind == S: got 0, want 0
+PASS D P3 dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D P3 dn v in cone: got True, want True
+PASS D P3 dn bind == S: got 0, want 0
+PASS D C3 up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D C3 up v in cone: got True, want True
+PASS D C3 up bind == S: got 0, want 0
+PASS D C3 dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D C3 dn v in cone: got True, want True
+PASS D C3 dn bind == S: got 0, want 0
+PASS D D15 up p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D15 up v in cone: got True, want True
+PASS D D15 up bind == S: got 0, want 0
+PASS D D15 dn p in Z0: got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS D D15 dn v in cone: got True, want True
+PASS D D15 dn bind == S: got 0, want 0
+--- E55-E1: the pushed path exactly feasible
+PASS E1 F3a up t=0: got True, want True
+PASS E1 F3a up t=1/4: got True, want True
+PASS E1 F3a up t=1/2: got True, want True
+PASS E1 F3a dn t=0: got True, want True
+PASS E1 F3a dn t=-1/4: got True, want True
+PASS E1 F3a dn t=-1/2: got True, want True
+PASS E1 F3b up t=0: got True, want True
+PASS E1 F3b up t=1/4: got True, want True
+PASS E1 F3b up t=1/2: got True, want True
+PASS E1 F3b dn t=0: got True, want True
+PASS E1 F3b dn t=-1/4: got True, want True
+PASS E1 F3b dn t=-1/2: got True, want True
+PASS E1 F3c up t=0: got True, want True
+PASS E1 F3c up t=1/4: got True, want True
+PASS E1 F3c up t=1/2: got True, want True
+PASS E1 F3c dn t=0: got True, want True
+PASS E1 F3c dn t=-1/4: got True, want True
+PASS E1 F3c dn t=-1/2: got True, want True
+PASS E1 D11 up t=0: got True, want True
+PASS E1 D11 up t=1/4: got True, want True
+PASS E1 D11 up t=1/2: got True, want True
+PASS E1 D11 dn t=0: got True, want True
+PASS E1 D11 dn t=-1/4: got True, want True
+PASS E1 D11 dn t=-1/2: got True, want True
+PASS E1 D12 up t=0: got True, want True
+PASS E1 D12 up t=1/4: got True, want True
+PASS E1 D12 up t=1/2: got True, want True
+PASS E1 D12 dn t=0: got True, want True
+PASS E1 D12 dn t=-1/4: got True, want True
+PASS E1 D12 dn t=-1/2: got True, want True
+PASS E1 D13 up t=0: got True, want True
+PASS E1 D13 up t=1/4: got True, want True
+PASS E1 D13 up t=1/2: got True, want True
+PASS E1 D13 dn t=0: got True, want True
+PASS E1 D13 dn t=-1/4: got True, want True
+PASS E1 D13 dn t=-1/2: got True, want True
+PASS E1 D14 up t=0: got True, want True
+PASS E1 D14 up t=1/4: got True, want True
+PASS E1 D14 up t=1/2: got True, want True
+PASS E1 D14 dn t=0: got True, want True
+PASS E1 D14 dn t=-1/4: got True, want True
+PASS E1 D14 dn t=-1/2: got True, want True
+PASS E1 D14w up t=0: got True, want True
+PASS E1 D14w up t=1/4: got True, want True
+PASS E1 D14w up t=1/2: got True, want True
+PASS E1 D14w dn t=0: got True, want True
+PASS E1 D14w dn t=-1/4: got True, want True
+PASS E1 D14w dn t=-1/2: got True, want True
+PASS E1 P3 up t=0: got True, want True
+PASS E1 P3 up t=1/4: got True, want True
+PASS E1 P3 up t=1/2: got True, want True
+PASS E1 P3 dn t=0: got True, want True
+PASS E1 P3 dn t=-1/4: got True, want True
+PASS E1 P3 dn t=-1/2: got True, want True
+PASS E1 C3 up t=0: got True, want True
+PASS E1 C3 up t=1/4: got True, want True
+PASS E1 C3 up t=1/2: got True, want True
+PASS E1 C3 dn t=0: got True, want True
+PASS E1 C3 dn t=-1/4: got True, want True
+PASS E1 C3 dn t=-1/2: got True, want True
+PASS E1 D15 up t=0: got True, want True
+PASS E1 D15 up t=1/4: got True, want True
+PASS E1 D15 up t=1/2: got True, want True
+PASS E1 D15 dn t=0: got True, want True
+PASS E1 D15 dn t=-1/4: got True, want True
+PASS E1 D15 dn t=-1/2: got True, want True
+--- E55-E2: min along == the exact branch expansion
+PASS E2 F3a up t=1/4: got 1/4, want 1/4
+PASS E2 F3a up t=1/2: got 0, want 0
+PASS E2 F3a dn t=-1/4: got 3/4, want 3/4
+PASS E2 F3a dn t=-1/2: got 1, want 1
+PASS E2 F3b up t=1/4: got 0, want 0
+PASS E2 F3b up t=1/2: got 0, want 0
+PASS E2 F3b dn t=-1/4: got 3/4, want 3/4
+PASS E2 F3b dn t=-1/2: got 1, want 1
+PASS E2 F3c up t=1/4: got 0, want 0
+PASS E2 F3c up t=1/2: got 0, want 0
+PASS E2 F3c dn t=-1/4: got 0, want 0
+PASS E2 F3c dn t=-1/2: got 0, want 0
+PASS E2 D11 up t=1/4: got 0, want 0
+PASS E2 D11 up t=1/2: got 0, want 0
+PASS E2 D11 dn t=-1/4: got 0, want 0
+PASS E2 D11 dn t=-1/2: got 0, want 0
+PASS E2 D12 up t=1/4: got 0, want 0
+PASS E2 D12 up t=1/2: got -1, want -1
+PASS E2 D12 dn t=-1/4: got 0, want 0
+PASS E2 D12 dn t=-1/2: got 0, want 0
+PASS E2 D13 up t=1/4: got -1/4, want -1/4
+PASS E2 D13 up t=1/2: got -1/2, want -1/2
+PASS E2 D13 dn t=-1/4: got 3/4, want 3/4
+PASS E2 D13 dn t=-1/2: got 1, want 1
+PASS E2 D14 up t=1/4: got 1/4, want 1/4
+PASS E2 D14 up t=1/2: got 1/2, want 1/2
+PASS E2 D14 dn t=-1/4: got 3/4, want 3/4
+PASS E2 D14 dn t=-1/2: got 3/2, want 3/2
+PASS E2 D14w up t=1/4: got 1/4, want 1/4
+PASS E2 D14w up t=1/2: got 1/2, want 1/2
+PASS E2 D14w dn t=-1/4: got 5/8, want 5/8
+PASS E2 D14w dn t=-1/2: got 5/4, want 5/4
+PASS E2 P3 up t=1/4: got 1/16, want 1/16
+PASS E2 P3 up t=1/2: got 1/4, want 1/4
+PASS E2 P3 dn t=-1/4: got 1/16, want 1/16
+PASS E2 P3 dn t=-1/2: got 1/4, want 1/4
+PASS E2 C3 up t=1/4: got 1/16, want 1/16
+PASS E2 C3 up t=1/2: got 1/4, want 1/4
+PASS E2 C3 dn t=-1/4: got 1/16, want 1/16
+PASS E2 C3 dn t=-1/2: got 1/4, want 1/4
+PASS E2 D15 up t=1/4: got 1/16, want 1/16
+PASS E2 D15 up t=1/2: got 1/4, want 1/4
+PASS E2 D15 dn t=-1/4: got 1/16, want 1/16
+PASS E2 D15 dn t=-1/2: got 1/4, want 1/4
+--- E55-E3: min - t*bind == t^2*gA or t^2*gB (aux t)
+PASS E3 F3a up t=1/16: got True, want True
+PASS E3 F3a up t=1/32: got True, want True
+PASS E3 F3a dn t=-1/16: got True, want True
+PASS E3 F3a dn t=-1/32: got True, want True
+PASS E3 F3b up t=1/16: got True, want True
+PASS E3 F3b up t=1/32: got True, want True
+PASS E3 F3b dn t=-1/16: got True, want True
+PASS E3 F3b dn t=-1/32: got True, want True
+PASS E3 F3c up t=1/16: got True, want True
+PASS E3 F3c up t=1/32: got True, want True
+PASS E3 F3c dn t=-1/16: got True, want True
+PASS E3 F3c dn t=-1/32: got True, want True
+PASS E3 D11 up t=1/16: got True, want True
+PASS E3 D11 up t=1/32: got True, want True
+PASS E3 D11 dn t=-1/16: got True, want True
+PASS E3 D11 dn t=-1/32: got True, want True
+PASS E3 D12 up t=1/16: got True, want True
+PASS E3 D12 up t=1/32: got True, want True
+PASS E3 D12 dn t=-1/16: got True, want True
+PASS E3 D12 dn t=-1/32: got True, want True
+PASS E3 D13 up t=1/16: got True, want True
+PASS E3 D13 up t=1/32: got True, want True
+PASS E3 D13 dn t=-1/16: got True, want True
+PASS E3 D13 dn t=-1/32: got True, want True
+PASS E3 D14 up t=1/16: got True, want True
+PASS E3 D14 up t=1/32: got True, want True
+PASS E3 D14 dn t=-1/16: got True, want True
+PASS E3 D14 dn t=-1/32: got True, want True
+PASS E3 D14w up t=1/16: got True, want True
+PASS E3 D14w up t=1/32: got True, want True
+PASS E3 D14w dn t=-1/16: got True, want True
+PASS E3 D14w dn t=-1/32: got True, want True
+PASS E3 P3 up t=1/16: got True, want True
+PASS E3 P3 up t=1/32: got True, want True
+PASS E3 P3 dn t=-1/16: got True, want True
+PASS E3 P3 dn t=-1/32: got True, want True
+PASS E3 C3 up t=1/16: got True, want True
+PASS E3 C3 up t=1/32: got True, want True
+PASS E3 C3 dn t=-1/16: got True, want True
+PASS E3 C3 dn t=-1/32: got True, want True
+PASS E3 D15 up t=1/16: got True, want True
+PASS E3 D15 up t=1/32: got True, want True
+PASS E3 D15 dn t=-1/16: got True, want True
+PASS E3 D15 dn t=-1/32: got True, want True
+--- E55-F: the specimen specifics
+PASS F1 D15 cancellation p=(Fraction(0, 1), Fraction(-2, 1), Fraction(-1, 1)): got 0, want 0
+PASS F1 D15 cancellation p=(Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1)): got 0, want 0
+PASS F1 D15 cancellation p=(Fraction(0, 1), Fraction(2, 1), Fraction(0, 1)): got 0, want 0
+PASS F2 D15 lumped-demo v in C-: got True, want True
+PASS F2 D15 lumped != true: got True, want True
+PASS F2 D15 true bindrate == 0: got 0, want 0
+PASS F2 D15 min along retreat path == t^2 (t=-1/4): got 1/16, want 1/16
+PASS F3 D15 locus q=(Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1)): got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS F3 D15 locus q=(Fraction(0, 1), Fraction(2, 1), Fraction(-1, 1)): got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS F3 D15 locus q=(Fraction(0, 1), Fraction(-2, 1), Fraction(-1, 1)): got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS F3 D15 locus q=(Fraction(0, 1), Fraction(0, 1), Fraction(-1, 2)): got (True, Fraction(0, 1)), want (True, Fraction(0, 1))
+PASS F4 D15 attainer feasible t=-1/2: got True, want True
+PASS F4 D15 attainer min == t^2 t=-1/2: got 1/4, want 1/4
+PASS F4 D15 attainer feasible t=-1/4: got True, want True
+PASS F4 D15 attainer min == t^2 t=-1/4: got 1/16, want 1/16
+PASS F4 D15 attainer feasible t=0: got True, want True
+PASS F4 D15 attainer min == t^2 t=0: got 0, want 0
+PASS F4 D15 attainer feasible t=1/4: got True, want True
+PASS F4 D15 attainer min == t^2 t=1/4: got 1/16, want 1/16
+PASS F4 D15 attainer feasible t=1/2: got True, want True
+PASS F4 D15 attainer min == t^2 t=1/2: got 1/4, want 1/4
+PASS F5 D15 vertex bound == t^2 t=-1/2: got 1/4, want 1/4
+PASS F5 D15 vertex bound == t^2 t=-1/4: got 1/16, want 1/16
+PASS F5 D15 vertex bound == t^2 t=0: got 0, want 0
+PASS F5 D15 vertex bound == t^2 t=1/4: got 1/16, want 1/16
+PASS F5 D15 vertex bound == t^2 t=1/2: got 1/4, want 1/4
+PASS F6 D14w 3t/2 candidate infeasible t=1/4: got False, want False
+PASS F6 D14w 3t/2 candidate infeasible t=1/2: got False, want False
+PASS F6 D14w (2,2,-2) infeasible t=-1/4: got False, want False
+PASS F6 D14w (2,2,-2) infeasible t=-1/2: got False, want False
+PASS F7 D14w wedge feasible t=0: got True, want True
+PASS F7 D14w wedge A == -5t/2 t=0: got 0, want 0
+PASS F7 D14w wedge B == 2-t/2 > 0 t=0: got True, want True
+PASS F7 D14w wedge feasible t=-1/4: got True, want True
+PASS F7 D14w wedge A == -5t/2 t=-1/4: got 5/8, want 5/8
+PASS F7 D14w wedge B == 2-t/2 > 0 t=-1/4: got True, want True
+PASS F7 D14w wedge feasible t=-1/2: got True, want True
+PASS F7 D14w wedge A == -5t/2 t=-1/2: got 5/4, want 5/4
+PASS F7 D14w wedge B == 2-t/2 > 0 t=-1/2: got True, want True
+PASS F7 D14w wedge infeasible up t=1/4: got False, want False
+PASS F7 D14w wedge infeasible up t=1/2: got False, want False
+PASS F8 D14 attainer feasible t=-1/2 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got True, want True
+PASS F8 D14 attainer feasible t=-1/2 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got True, want True
+PASS F8 D14 attainer min t=-1/2 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got -1/2, want -1/2
+PASS F8 D14 attainer min t=-1/2 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got 3/2, want 3/2
+PASS F8 D14 attainer feasible t=-1/4 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got True, want True
+PASS F8 D14 attainer feasible t=-1/4 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got True, want True
+PASS F8 D14 attainer min t=-1/4 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got -1/4, want -1/4
+PASS F8 D14 attainer min t=-1/4 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got 3/4, want 3/4
+PASS F8 D14 attainer feasible t=0 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got True, want True
+PASS F8 D14 attainer feasible t=0 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got True, want True
+PASS F8 D14 attainer min t=0 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got 0, want 0
+PASS F8 D14 attainer min t=0 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got 0, want 0
+PASS F8 D14 attainer feasible t=1/4 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got True, want True
+PASS F8 D14 attainer feasible t=1/4 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got True, want True
+PASS F8 D14 attainer min t=1/4 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got 1/4, want 1/4
+PASS F8 D14 attainer min t=1/4 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got -3/4, want -3/4
+PASS F8 D14 attainer feasible t=1/2 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got True, want True
+PASS F8 D14 attainer feasible t=1/2 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got True, want True
+PASS F8 D14 attainer min t=1/2 x=(Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)): got 1/2, want 1/2
+PASS F8 D14 attainer min t=1/2 x=(Fraction(2, 1), Fraction(2, 1), Fraction(-2, 1)): got -3/2, want -3/2
+PASS F9 P3 frozen A_t(1,1,1) t=1/4: got 1/2, want 1/2
+PASS F9 C3 frozen B_t(1,1,1) t=1/4: got 3/4, want 3/4
+PASS F10 F3a piece grid sup == 1: got 1, want 1
+PASS F10 F3a piece grid inf == -3: got -3, want -3
+PASS F10 F3b piece grid sup == -1/4 < S+ = 0: got -1/4, want -1/4
+PASS F10 F3b piece grid inf == -3: got -3, want -3
+PASS F10 D11 A1 == 0 on the piece grid: got (Fraction(0, 1), Fraction(0, 1)), want (Fraction(0, 1), Fraction(0, 1))
+PASS F10 D12 A1 == 0 on the piece grid: got (Fraction(0, 1), Fraction(0, 1)), want (Fraction(0, 1), Fraction(0, 1))
+PASS F10 D13 piece grid sup == -1: got -1, want -1
+PASS F10 D13 piece grid inf == -5: got -5, want -5
+--- E55-G: the per-side trichotomy verdicts
+PASS G F3a up: got FIRES, want FIRES
+PASS G F3a down (mirror cls(-S-)): got FIRES, want FIRES
+PASS G F3b up: got QUIET, want QUIET
+PASS G F3b down (mirror cls(-S-)): got FIRES, want FIRES
+PASS G F3c up: got QUIET, want QUIET
+PASS G F3c down (mirror cls(-S-)): got QUIET, want QUIET
+PASS G D11 up: got QUIET, want QUIET
+PASS G D11 down (mirror cls(-S-)): got QUIET, want QUIET
+PASS G D12 up: got QUIET, want QUIET
+PASS G D12 down (mirror cls(-S-)): got QUIET, want QUIET
+PASS G D13 up: got DIES, want DIES
+PASS G D13 down (mirror cls(-S-)): got FIRES, want FIRES
+PASS G D14 up: got FIRES, want FIRES
+PASS G D14 down (mirror cls(-S-)): got FIRES, want FIRES
+PASS G D14w up: got FIRES, want FIRES
+PASS G D14w down (mirror cls(-S-)): got FIRES, want FIRES
+PASS G P3 up: got QUIET, want QUIET
+PASS G P3 down (mirror cls(-S-)): got QUIET, want QUIET
+PASS G C3 up: got QUIET, want QUIET
+PASS G C3 down (mirror cls(-S-)): got QUIET, want QUIET
+PASS G D15 up: got QUIET, want QUIET
+PASS G D15 down (mirror cls(-S-)): got QUIET, want QUIET
+TOTALS: 427 PASS / 0 FAIL / count 427
+COUNT CONTRACT: 427 == 427 OK

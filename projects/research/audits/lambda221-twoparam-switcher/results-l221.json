@@ -1,0 +1,12324 @@
+{
+ "candidate_universe": {
+  "definition": "\u03bb215's frozen 20-candidate enumeration (every single-parameter \u00b11 perturbation incident to the l2 units: w3[k], b2[k], W2[k][j]; b2[1] the pinned stratum zero-unit, computed-only, never injectable) \u2014 the 18 injectable candidates are THIS lane's pair factors",
+  "frozen_order": [
+   [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   [
+    "b2",
+    [
+     1
+    ],
+    1
+   ],
+   [
+    "b2",
+    [
+     1
+    ],
+    -1
+   ],
+   [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ]
+  ],
+  "injectable_positions": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "l215_record": "audits/lambda215-switcher-absence/results-l215.json enumeration (sha-asserted executor ab694d07\u2026; the frozen order re-verified row-by-row INSIDE this run)",
+  "l215_verdict_carried": "EMPTY-FAMILY: 0 of the 20 enumerated minimal l2-boundary candidates produce an l2 switcher at EITHER gap\u22610 adjacency pair \u2014 the pre-declared AMENDMENT 1 \u00a7F empty-family disposition fires: a registrable outcome supporting the deeper-obstruction reading, never a silent descope",
+  "n_candidates": 20,
+  "n_injectable": 18,
+  "n_pinned_computed_only": 2
+ },
+ "census": {
+  "hard_stop_cpu_s": 150.0,
+  "hard_stop_fired": false,
+  "host_baseline_l2_read": [],
+  "n_noop_verified": 9,
+  "n_pairs_enumerated": 153,
+  "n_switching": 0,
+  "n_witness_ambiguous_reads": 0,
+  "scope_reached": null
+ },
+ "disposition": "BAR (B) \u2014 the empty family extends to two parameters at the pinned host",
+ "dispositions_declared": {
+  "bar_a": "any of the 153 pairs yields an l2 switcher at either gap\u22610 adjacency \u21d2 'the one-parameter empty family is a single-parameter-scope artifact; multi-parameter realizability confirmed' \u2014 the realizing pair(s) and their frozen-list index positions recorded",
+  "bar_b": "0/153 \u21d2 'the empty family extends to two parameters at the pinned host; the obstruction is not a single-parameter artifact'",
+  "no_other_verdict": "NO OTHER VERDICT (the register's frozen both-way rule)",
+  "scope_label": "if the 150-CPU-s hard stop fires: a scope-labeled partial readout, NEITHER bar delivered, never a silent trim \u2014 deterministically unreachable as composed (the enumeration measures ~0.0006 CPU-s/pair)"
+ },
+ "enumeration": [
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    0,
+    1
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    2
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    3
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    4
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    5
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    8
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    9
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    10
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    0,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    2
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    3
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    4
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    5
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    8
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    9
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    10
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    1,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    2,
+    3
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    4
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    5
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    8
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    9
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    10
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    2,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    4
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    5
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    8
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    9
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    10
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "w3",
+    [
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    3,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    4,
+    5
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    8
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    9
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    10
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    4,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    8
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    9
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    10
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "b2",
+    [
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    5,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    8,
+    9
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    10
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    8,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    10
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    9,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    10,
+    11
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    10,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    10,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    10,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    10,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    10,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    10,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    10,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    10,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    11,
+    12
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    11,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    11,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    11,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    11,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    11,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    11,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    11,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    12,
+    13
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    12,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    12,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    12,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    12,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    12,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    12,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    13,
+    14
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    13,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    13,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    13,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    13,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     0,
+     2
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    13,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    14,
+    15
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    14,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    14,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    14,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    14,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    15,
+    16
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    15,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    15,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     0
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    15,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    16,
+    17
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    16,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    16,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    17,
+    18
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     1
+    ],
+    -1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": null,
+   "net_zero_pair": false,
+   "pair": [
+    17,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": false,
+   "switches_at_target": false
+  },
+  {
+   "cand_a": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   "cand_b": [
+    "W2",
+    [
+     1,
+     2
+    ],
+    -1
+   ],
+   "host_params_byte_equal": true,
+   "net_zero_pair": true,
+   "pair": [
+    18,
+    19
+   ],
+   "pairs": [
+    {
+     "cells": [
+      1,
+      3
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "cells": [
+      2,
+      4
+     ],
+     "class": "combo",
+     "l2_switchers": [],
+     "parent_A": [
+      0,
+      0,
+      0
+     ],
+     "parent_B": [
+      0,
+      1,
+      0
+     ],
+     "switchers": [
+      [
+       "l1:1",
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "same_parameter": true,
+   "switches_at_target": false
+  }
+ ],
+ "f1_substrate_shas": {
+  "audits/lambda176-trained-anatomy/l176_trained_anatomy.py": "ab0673d6943882bc86ea01ae00ca081048481c4e454b29f1286d7e1923f06158",
+  "audits/lambda205-realization-extended/l205_executor.py": "71c96072f9aa7dd7196762a01608f0b92d591a2f6de7084511c0c8d6df67f847",
+  "audits/lambda205-realization-extended/results-l205.json": "a389dcbdf418a4f699254e9a44cd2fd60b088d5470bdcb8c8a4ba7bf086f593d",
+  "audits/lambda215-switcher-absence/l215_executor.py": "ab694d07e53a14c6dbdb3b68665672b66acf5945a813a5b8ea382bcf3eb0e879"
+ },
+ "governing_text": {
+  "amendment": "DATED AMENDMENT 1 S4 (l.123\u2013125), transcribed VERBATIM at the skeleton \u00a70 \u2014 GOVERNS (the superseded \u00a7C draft never fires)",
+  "register": "audits/lambda218-wave17-register/report.md \u00a7C (l.36\u201343), transcribed VERBATIM at the skeleton \u00a70",
+  "skeleton": "audits/lambda221-twoparam-switcher/report.md (committed 992e105 before any implementation)"
+ },
+ "host": {
+  "census": {
+   "n_adj_pairs": 38,
+   "n_equalterm_pairs": 18,
+   "n_glued_cells": 12
+  },
+  "host_b2": [
+   "-2",
+   "0"
+  ],
+  "host_baseline_realizes_flag": false,
+  "host_doors": {
+   "armed_e2_loci": [
+    [
+     1,
+     0
+    ]
+   ],
+   "c1_n_hits": 4,
+   "c2_n_hits": 1,
+   "c4_n_hits": 0,
+   "member": true,
+   "n_stratum_c1": 3
+  },
+  "host_grid": "5-int",
+  "host_id": 3,
+  "host_n_walls": 8,
+  "host_rule": "the FIRST MEMBER ID of the LEG-A census's a1|5-int cell (fresh seed 20261124), the frozen deterministic rule \u2014 derived, never selected; no trained stratum host exists in the a1 family (\u03bb194 P4: fold-a0-s1 unique)",
+  "host_stratum_units": [
+   1
+  ],
+  "n_state_witness_failures": 0,
+  "net_params": {
+   "W1": [
+    [
+     "0",
+     "2"
+    ],
+    [
+     "1",
+     "-1"
+    ],
+    [
+     "1",
+     "1"
+    ]
+   ],
+   "W2": [
+    [
+     "-2",
+     "2",
+     "2"
+    ],
+    [
+     "1",
+     "-1",
+     "-1"
+    ]
+   ],
+   "b1": [
+    "2",
+    "2",
+    "-2"
+   ],
+   "b2": [
+    "-2",
+    "0"
+   ],
+   "b3": [
+    "0"
+   ],
+   "w3": [
+    [
+     "2",
+     "-1"
+    ]
+   ]
+  },
+  "per_unit_line_stored": [
+   true,
+   true,
+   true
+  ],
+  "rederivation_census_byte_equal": true,
+  "rederivation_obstruction_byte_equal": true,
+  "rederivation_pairs_projection_byte_equal": true,
+  "seed": 20261124,
+  "sizes": [
+   2,
+   3,
+   2,
+   1
+  ]
+ },
+ "instrument": "the pinned \u03bb176 attribute_pair (audits/lambda176-trained-anatomy/l176_trained_anatomy.py, sha-asserted; reached through the \u03bb205 executor's own L176MOD import) \u2014 no new instrument invented; the read per pair per target = the switcher entries whose unit tag starts 'l2:' at the HOST's pinned geometry (walls, fitted cells, witness directions) under the doubly-perturbed net's masked forms",
+ "label": "\u03bb221 / unit 237",
+ "lane": "lambda221-twoparam-switcher",
+ "pair_space": {
+  "application": "net2 = l194_perturb(l194_perturb(host, candA), candB) \u2014 additive, order-free",
+  "definition": "all C(18,2) = 153 unordered pairs of the 18 injectable candidates; both perturbations applied SIMULTANEOUSLY and additively to the host (Amendment 1 S4); the frozen count STAYS 153 \u2014 the 9 same-parameter {+1,\u22121} net-zero pairs INCLUDED, declared expected no-ops, read and recorded as such, never a silently trimmed space",
+  "n_cross_parameter": 144,
+  "n_pairs": 153,
+  "n_same_parameter_no_ops": 9,
+  "noop_verification": "for each of the 9: the doubly-perturbed net's full parameter block asserted BYTE-EQUAL to the host's AND both target reads asserted byte-equal to the unperturbed host baseline read",
+  "pair_order": "lexicographic over the 18 injectable frozen-list positions (posA-major, posB-minor)",
+  "same_parameter_positions": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    18,
+    19
+   ]
+  ]
+ },
+ "provisional": "ALL PROVISIONAL \u00a728 \u2014 the orchestrator adjudicates from the machine records",
+ "realizers": [],
+ "riders": [
+  "AT THIS HOST + THIS PAIR-CLASS only (the \u03bb187 scope rider \u2014 a three-parameter class a DIFFERENT surface, never implied)",
+  "the site-class rider (combo-pair sites)",
+  "identity-grade \u2260 cost-grade (\u03bb190/\u03bb203)",
+  "ARITHMETIC-vs-ACTIVITY: an exact-arithmetic predicate, no activation claims",
+  "the K6-corrected gloss NEVER promoted by this surface (its scope stays \u03bb205's own)"
+ ],
+ "targets": [
+  {
+   "cells": [
+    1,
+    3
+   ],
+   "class": "combo",
+   "gap": [
+    "0",
+    "0",
+    "0"
+   ],
+   "gap_identically_zero": true,
+   "host_baseline_read": {
+    "cells": [
+     1,
+     3
+    ],
+    "class": "combo",
+    "l2_switchers": [],
+    "parent_A": [
+     0,
+     0,
+     0
+    ],
+    "parent_B": [
+     0,
+     1,
+     0
+    ],
+    "switchers": [
+     [
+      "l1:1",
+      0,
+      1
+     ]
+    ]
+   },
+   "parent_A": [
+    0,
+    0,
+    0
+   ],
+   "parent_B": [
+    0,
+    1,
+    0
+   ],
+   "segment": [
+    "-7/2",
+    "-3"
+   ],
+   "switchers": [
+    [
+     "l1:1",
+     0,
+     1
+    ]
+   ],
+   "wall": 2,
+   "wall_kind": "l1"
+  },
+  {
+   "cells": [
+    2,
+    4
+   ],
+   "class": "combo",
+   "gap": [
+    "0",
+    "0",
+    "0"
+   ],
+   "gap_identically_zero": true,
+   "host_baseline_read": {
+    "cells": [
+     2,
+     4
+    ],
+    "class": "combo",
+    "l2_switchers": [],
+    "parent_A": [
+     0,
+     0,
+     0
+    ],
+    "parent_B": [
+     0,
+     1,
+     0
+    ],
+    "switchers": [
+     [
+      "l1:1",
+      0,
+      1
+     ]
+    ]
+   },
+   "parent_A": [
+    0,
+    0,
+    0
+   ],
+   "parent_B": [
+    0,
+    1,
+    0
+   ],
+   "segment": [
+    "-29/2",
+    "-7/2"
+   ],
+   "switchers": [
+    [
+     "l1:1",
+     0,
+     1
+    ]
+   ],
+   "wall": 2,
+   "wall_kind": "l1"
+  }
+ ],
+ "verdict": "TWO-PARAMETER EMPTY: 0 of the 153 enumerated pairs produce an l2 switcher at EITHER gap\u22610 adjacency \u2014 the empty family extends to two parameters at the pinned host; the obstruction is not a single-parameter artifact"
+}

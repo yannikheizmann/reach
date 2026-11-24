@@ -1,0 +1,17 @@
+{
+ "wrapper_VERDICT": "PASS",
+ "snapshot_sha256": "357bdafbc2d72141c85c6ba8a58dba183168004d4dbd1e95c0127b80e1cfad84",
+ "registered_sha256_after_rerun": "357bdafbc2d72141c85c6ba8a58dba183168004d4dbd1e95c0127b80e1cfad84",
+ "registered_record_byte_unchanged": true,
+ "rerun_sha256": "77fdcd011795a9bf919ad549c92d8a649a169b677cb16c48c4943ea9069dfc9a",
+ "leaf_diffs_total": 170,
+ "timing_class_diffs": 170,
+ "non_timing_diffs": 0,
+ "non_timing_diff_detail": [],
+ "rerun_kill": null,
+ "rerun_unchanged_pipeline_control": true,
+ "cost_ledger_isolated": true,
+ "wrapper_cpu_seconds": 188.056,
+ "wrapper_wall_seconds": 188.142,
+ "wrapper_re-run_note": "the l178-wrapper.json pattern: snapshot sha \u2192 a FRESH nice-19 subprocess re-ran the FULL registered 24-net stage into a separate path (never touching the registered record) \u2192 the leaf-diff census is TIMING-CLASS-ONLY (times/drift records; zero non-timing required) \u2192 the registered record re-hashed byte-unchanged (no restore needed \u2014 never overwritten; the sha equality IS the restore verification). NO persistent cost ledger exists anywhere in this pipeline (the \u03bb176 \u00a74 structural isolation) \u2014 the \u03bb172 stale-cost-ledger artifact class structurally cannot arise. This machine record IS the wrapper verdict (the \u03bb176 prose-only gap never repeats)."
+}

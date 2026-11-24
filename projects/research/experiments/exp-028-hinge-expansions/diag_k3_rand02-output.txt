@@ -1,0 +1,6 @@
+R1 atoms: 525
+R2 iter 1: consistent over 289 pts (rank 68), held-out fails 41/1089, support 20 (4.3s)
+R2 iter 2: consistent over 330 pts (rank 84), held-out fails 52/1089, support 29 (10.1s)
+R2 iter 3: INCONSISTENT over 382 pts (rank 87) — R3(b)
+R3 verdict: INCONSISTENT-K3WALL
+total 16.7s

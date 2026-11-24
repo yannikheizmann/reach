@@ -1,0 +1,185 @@
+{
+ "env": {
+  "arithmetic": "fractions.Fraction (exact)"
+ },
+ "results": {
+  "partA_deep_twin": {
+   "PA1_func_equal": true,
+   "PA2_level1_states_identical": true,
+   "PA3_level2_negation_map": {
+    "ok": true,
+    "sizes": [
+     4,
+     4
+    ]
+   },
+   "PA4_joint_complement_map": true,
+   "PA5_terminal_sets_equal": true,
+   "PA6_path_dims_correspond": true,
+   "PA7_fingerprints_equal": true
+  },
+  "partB_swallowed_kink": {
+   "PB1_functions": {
+    "NB": {
+     "eq_ref": true
+    },
+    "NBhalf": {
+     "eq_ref": true
+    },
+    "NB5": {
+     "eq_ref": true
+    },
+    "pairs": {
+     "NB_vs_NBhalf": true,
+     "NB_vs_NB5": true
+    }
+   },
+   "PB2_level1_patterns": {
+    "counts": {
+     "NB": 4,
+     "NBhalf": 4,
+     "NB5": 2
+    },
+    "patterns": {
+     "NB": [
+      "(0, 0)",
+      "(0, 1)",
+      "(1, 0)",
+      "(1, 1)"
+     ],
+     "NBhalf": [
+      "(0, 0)",
+      "(0, 1)",
+      "(1, 0)",
+      "(1, 1)"
+     ],
+     "NB5": [
+      "(1, 0)",
+      "(1, 1)"
+     ]
+    }
+   },
+   "PB3_level2_states": {
+    "counts": {
+     "NB": 4,
+     "NBhalf": 4,
+     "NB5": 2
+    },
+    "all_full_dim_reachable": {
+     "NB": true,
+     "NBhalf": true,
+     "NB5": true
+    },
+    "keys": {
+     "NB": [
+      "(((Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(1, 1))), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)))",
+      "(((Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1))), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)))",
+      "(((Fraction(1, 1), Fraction(-1, 1)), (Fraction(1, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(1, 1))), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)))",
+      "(((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1))), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)))"
+     ],
+     "NBhalf": [
+      "(((Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(1, 1))), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)))",
+      "(((Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1))), (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)))",
+      "(((Fraction(1, 1), Fraction(-1, 1)), (Fraction(1, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(1, 1))), (Fraction(1, 2), Fraction(1, 2), Fraction(0, 1)))",
+      "(((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1))), (Fraction(1, 2), Fraction(1, 2), Fraction(0, 1)))"
+     ],
+     "NB5": [
+      "(((Fraction(1, 1), Fraction(-1, 1)), (Fraction(1, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(1, 1))), (Fraction(5, 1), Fraction(5, 1), Fraction(0, 1)))",
+      "(((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1))), (Fraction(5, 1), Fraction(5, 1), Fraction(0, 1)))"
+     ]
+    }
+   },
+   "PB4_control_vs_headline": {
+    "NB_vs_NBhalf_state_bijection": true,
+    "NB_vs_NBhalf_fulldim_paths_equal": true,
+    "NB_vs_NB5_state_counts": [
+     4,
+     2
+    ],
+    "NB_vs_NB5_fulldim_path_counts": [
+     13,
+     3
+    ]
+   },
+   "PB5_terminals": {
+    "naive_sets": {
+     "NB": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(-1, 1), Fraction(1, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(-1, 1), Fraction(2, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(-1, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(1, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(2, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(1, 1), Fraction(-1, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(1, 1), Fraction(0, 1)),), (Fraction(0, 1),))"
+     ],
+     "NBhalf": [
+      "(((Fraction(-1, 1), Fraction(0, 1)),), (Fraction(-1, 2),))",
+      "(((Fraction(-1, 1), Fraction(1, 1)),), (Fraction(-1, 2),))",
+      "(((Fraction(-1, 1), Fraction(2, 1)),), (Fraction(-1, 2),))",
+      "(((Fraction(0, 1), Fraction(-1, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(1, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(2, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(1, 1), Fraction(-1, 1)),), (Fraction(1, 2),))",
+      "(((Fraction(1, 1), Fraction(0, 1)),), (Fraction(1, 2),))"
+     ],
+     "NB5": [
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(1, 1)),), (Fraction(0, 1),))"
+     ]
+    },
+    "naive_sets_all_equal": false,
+    "fingerprints_all_equal_and_match_reference": true,
+    "reference_fp": [
+     "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+     "(((Fraction(0, 1), Fraction(1, 1)),), (Fraction(0, 1),))"
+    ],
+    "deep_fps": {
+     "NB": [
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(1, 1)),), (Fraction(0, 1),))"
+     ],
+     "NBhalf": [
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(1, 1)),), (Fraction(0, 1),))"
+     ],
+     "NB5": [
+      "(((Fraction(0, 1), Fraction(0, 1)),), (Fraction(0, 1),))",
+      "(((Fraction(0, 1), Fraction(1, 1)),), (Fraction(0, 1),))"
+     ]
+    }
+   }
+  },
+  "partD_cluster_selfcheck": {
+   "n_nets": 3280,
+   "n_buckets": 2483,
+   "largest_buckets": [
+    130,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "n_verified_pairs": 2013,
+   "n_signature_collisions": 1209,
+   "PD1_fp_violations": 0,
+   "PD2_junk": {
+    "naive_diff_pairs": 28,
+    "degenerate_only": 28,
+    "full_dim_violations": 0
+   },
+   "PD3_fp_equal_cross_function_pairs": 3568,
+   "PD3_example": {
+    "a": "[([[Fraction(1, 1), Fraction(0, 1)], [Fraction(1, 1), Fraction(0, 1)]], [Fraction(-3, 1), Fraction(-1, 1)]), ([[Fraction(1, 1), Fraction(1, 1)]], [Fraction(0, 1)])]",
+    "b": "[([[Fraction(1, 1), Fraction(0, 1)], [Fraction(-1, 1), Fraction(0, 1)]], [Fraction(-3, 1), Fraction(1, 1)]), ([[Fraction(1, 1), Fraction(-1, 1)]], [Fraction(0, 1)])]"
+   }
+  }
+ }
+}

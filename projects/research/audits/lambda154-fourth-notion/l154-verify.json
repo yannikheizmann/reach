@@ -1,0 +1,1980 @@
+{
+ "mode": "verify",
+ "beyond_spec": true,
+ "sample": [
+  9,
+  30,
+  33,
+  53,
+  55,
+  57,
+  68,
+  71,
+  80,
+  82,
+  85,
+  92,
+  103,
+  109,
+  127,
+  141,
+  146,
+  151,
+  160,
+  162
+ ],
+ "cap_note": "sample capped at 20 of 1214",
+ "wall_seconds": 0.7195956707000732,
+ "n_nets": 20,
+ "n_nets_both_routes_agree": 20,
+ "n_cls_disagree_route_a": 0,
+ "n_mu_disagree_route_a": 0,
+ "n_ambiguous_subsegments_route_b": 0,
+ "results": {
+  "9": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "-2"
+      ]
+     },
+     "0,1,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "2,0,-1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "2,0,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "2,1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,1,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,0,-1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "2,0,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "30": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,2,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "4"
+      ]
+     },
+     "0,4,1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "0,4,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "1,0,2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "3"
+      ]
+     },
+     "1,0,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "1,4,5": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "2,0,3": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "2,4,5": {
+      "cls": "DEAD",
+      "fired_mu": []
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,2,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,4,1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "0,4,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "3"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,4,5": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,0,3": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "2,4,5": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "33": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-1,0": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,-1,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "3"
+      ]
+     },
+     "1,-1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,0,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-2",
+       "2"
+      ]
+     },
+     "1,1,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "2,0,-1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "3,-1,0": {
+      "cls": "DEAD",
+      "fired_mu": []
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-1,0": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-1,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "3"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-2",
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,0,-1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "3,-1,0": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "53": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-2,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,-2,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "1"
+      ]
+     },
+     "1,-2,2": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "2,-1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ]
+     },
+     "2,-1,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-3",
+       "1"
+      ]
+     },
+     "2,-1,1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "3,-3,2": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "5,-4,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-2,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-2,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-2,2": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-3",
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "3,-3,2": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "5,-4,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "55": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "6"
+      ]
+     },
+     "0,2,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "2,-1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ]
+     },
+     "2,0,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "6"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,2,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,0,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "57": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-3,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,-1,0": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,-1,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "-5"
+      ]
+     },
+     "1,-1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,1,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "4"
+      ]
+     },
+     "1,1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,3,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "2,2,-1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-1,0": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-1,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "-5"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-3,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,3,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,2,-1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "68": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,3,-5": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "1,-2,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,-2,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "1,-2,4": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,0,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "3"
+      ]
+     },
+     "1,1,-3": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,1,-2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "1",
+       "3"
+      ]
+     },
+     "1,1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,3,-5": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-2,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-2,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-2,4": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "3"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,-2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "1",
+       "3"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,-3": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "71": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-4": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,-1,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "-5"
+      ]
+     },
+     "1,-1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,0,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,0,-2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "1"
+      ]
+     },
+     "3,-2,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-4": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-1,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "-5"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,-2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "3,-2,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "80": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-2,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,-2,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "1"
+      ]
+     },
+     "1,0,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "2,-4,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "2,0,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "4,-4,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-2,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-2,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-4,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,0,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "4,-4,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "82": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-3": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "0,1,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "1",
+       "2"
+      ]
+     },
+     "0,1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,2,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,2,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "2,5,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "1",
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,1,-3": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "0,1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,5,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "85": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "4"
+      ]
+     },
+     "0,2,5": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,0,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "4",
+       "8"
+      ]
+     },
+     "2,-2,-7": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "2,0,-3": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "2,1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,2,5": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "4",
+       "8"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-2,-7": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "2,0,-3": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "2,1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "92": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,0,-2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-2",
+       "-3"
+      ]
+     },
+     "1,0,-1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,0,0": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ]
+     },
+     "2,2,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "2,2,1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "3,4,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "4,2,-3": {
+      "cls": "DEAD",
+      "fired_mu": []
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,0,-1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,-2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-2",
+       "-3"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,0": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,2,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,2,1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "3,4,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "4,2,-3": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "103": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,5,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,2,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "1,2,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "1,2,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "2,-1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "4"
+      ]
+     },
+     "2,-1,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "3"
+      ]
+     },
+     "2,-1,3": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "5,0,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,5,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "3"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,3": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "5,0,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "109": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-2": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "0,1,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-4",
+       "-8"
+      ]
+     },
+     "0,1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "4"
+      ]
+     },
+     "1,1,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "4"
+      ]
+     },
+     "1,1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "1,1,1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,2,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "4"
+      ]
+     },
+     "1,3,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-4",
+       "-8"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,1,-2": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "0,1,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,3,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "127": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "0,1,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "6"
+      ]
+     },
+     "0,2,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "1,0,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "8"
+      ]
+     },
+     "4,0,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "4,2,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,-1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "6"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,1,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,2,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "8"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "4,0,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "4,2,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "141": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,4,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "1,-1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "1,-1,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "-5"
+      ]
+     },
+     "1,1,-1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "2,-2,1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "2,2,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,4,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-1,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-1",
+       "-5"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,-1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-2,1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "2,2,-3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "146": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-2",
+       "2"
+      ]
+     },
+     "0,1,3": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,2,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "1,2,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,3,4": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,4,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,1": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-2",
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "0,1,3": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,3,4": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,4,3": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "151": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-2,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,-2,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "4"
+      ]
+     },
+     "2,-4,1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "2,2,-1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "4,4,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "6,0,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-2,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-2,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "2",
+       "4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-4,1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "2,2,-1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "4,4,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "6,0,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "160": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-2,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ]
+     },
+     "1,-2,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     },
+     "2,-1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ]
+     },
+     "2,-1,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "4",
+       "5"
+      ]
+     },
+     "2,-1,1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "3,-3,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "1,-2,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,-2,-2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-1"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-4"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,0": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "4",
+       "5"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "2,-1,1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "3,-3,-1": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "1"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  },
+  "162": {
+   "route_a_sidecar": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,0,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ]
+     },
+     "1,0,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     },
+     "1,1,1": {
+      "cls": "DEAD",
+      "fired_mu": []
+     },
+     "1,1,2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-2",
+       "-4",
+       "2"
+      ]
+     },
+     "1,2,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ]
+     }
+    }
+   },
+   "route_b_direct": {
+    "sheaf_flag": true,
+    "agree": true,
+    "per_wall": {
+     "0,1,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,0": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,0,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,1": {
+      "cls": "DEAD",
+      "fired_mu": [],
+      "n_ambiguous_subseg": 0
+     },
+     "1,1,2": {
+      "cls": "SHEAF",
+      "fired_mu": [
+       "-2",
+       "-4",
+       "2"
+      ],
+      "n_ambiguous_subseg": 0
+     },
+     "1,2,2": {
+      "cls": "CK-const",
+      "fired_mu": [
+       "-2"
+      ],
+      "n_ambiguous_subseg": 0
+     }
+    }
+   },
+   "sheaf_flag_census": true
+  }
+ },
+ "fails": []
+}

@@ -1,0 +1,6 @@
+M007 PROBE 52 -- the d=3 multi-cap sliver law at
+full 2-face film dimension (registration per the
+design draft; count contract 186)
+checks run: 186 (contract 186)
+PASS 186 / 186  FAIL 0
+wall-clock: 4.5 s

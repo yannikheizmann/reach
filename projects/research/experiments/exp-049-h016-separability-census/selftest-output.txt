@@ -1,0 +1,30 @@
+[PASS] geometry: unit square has 4 vertices
+[PASS] geometry: unit square area == 1
+[PASS] geometry: unit square is a CCW rotation of the canonical cycle
+[PASS] geometry: right triangle area == 1/2
+[PASS] geometry: rational-vertex triangle area == independent cross-product value
+[PASS] geometry: clip keeps (0,0),(1,0) and cuts at (0,1/2)
+[PASS] geometry: clip area equals exact integral 1/4
+[PASS] geometry L2: CW ring has negative signed area
+[PASS] geometry L2: ccw_order fixes CW input
+[PASS] cache L1: value-equal keys hit one entry (content-keyed, no id())
+[PASS] cache L1: repeated key hits
+[PASS] geometry: wall_intersection x=1 & y=2 -> (1,2)
+[PASS] geometry: wall_intersection x=1 & x+y=3 -> (1,2)
+[PASS] geometry: wall_intersection y=2 & x+y=3 -> (1,2)
+[PASS] geometry: wall_intersection x-y=0 & x+y=3 -> (3/2,3/2)
+[PASS] geometry: parallel walls -> None
+[PASS] control (i): relu(x1)+relu(x2) CERTIFIED separable
+[PASS] control (i): coverage identity exact on the separable control
+[PASS] control (i): LB == 0 on the separable control
+[PASS] control (i): u factor has breakpoints [-M,0,M] slopes [0,1]
+[PASS] control (i): byte accounting present (bytes_sep/bytes_region)
+[PASS] control (i): separable control is NOT a kink-escape
+[PASS] control (ii): mixed net REJECTED
+[PASS] control (ii): witness is exact and nonzero
+[PASS] control (ii): LB_rect >= 1/2 (known rectangle)
+[PASS] control (ii): LB_H >= 1/2 (known H value 2 at (1,1))
+[PASS] control (ii): LB > 0 rigorous
+[PASS] control (ii): coverage identity exact on the mixed net
+[PASS] universe: 28 cohort + 408 family + 6 D-nets = 414+28
+== SELF-TEST BATTERY: 29/29 cases PASS ==

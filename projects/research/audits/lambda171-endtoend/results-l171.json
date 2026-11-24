@@ -1,0 +1,6004 @@
+{
+ "comparator_asymmetry": "P_i is PIPELINE-TOTAL; b115_i is the \u03bb115 BUILD PHASE over \u03bb115's own cells \u2014 the compiled side's cell production is unpriced in the column (\u03bb163 \u00a75.1's own note); the comparison is pipeline-total vs build-phase, declared, never silently normalized (report \u00a74)",
+ "date": "2026-11-22",
+ "l0": {
+  "fails": [],
+  "front_load": [
+   "six phase sums byte-equal the register: d2_gens 72077, walk 62836, pieces 5594, glue 433143, verify 211477, assembly 489768",
+   "gap classification 10/15/3 exact; glue>b115 28/28 (2916/619 .. 32173/1207); pre5 cohort 785127; Q** brackets finite on the 10"
+  ],
+  "pred_pin": "PASS (the \u00a75 documentary arithmetic re-derived exact from the frozen \u03bb158/\u03bb135/pointloc columns)",
+  "sha_pins": {
+   "audits/lambda115-point-location/results-pointloc.json": "b5efb6878da324c2",
+   "audits/lambda135-s-form/results-l135.json": "24f6b6fbf1bc69e8",
+   "audits/lambda157-derive-skip/l157_derive_skip.py": "41ba22c0cb66cc00",
+   "audits/lambda157-derive-skip/results-l157.json": "da0f042cf2714abe",
+   "audits/lambda158-piece-glue/l158_piece_glue.py": "8ebc0ea7ee55e255",
+   "audits/lambda158-piece-glue/results-l158.json": "b471a7a30a030324",
+   "audits/lambda163-assembly-anatomy/l163_assembly_anatomy.py": "597327f314b9454f",
+   "audits/lambda163-assembly-anatomy/results-l163.json": "a14e49baf0f67740",
+   "audits/lambda169-memo-build/l169_memo_build.py": "ed24b36887bb9f17",
+   "audits/lambda169-memo-build/results-l169.json": "4bb2fb6e7423c52d",
+   "experiments/exp-028-hinge-expansions/run_fc1.py": "a1e7fffbc4d15c63"
+  }
+ },
+ "l2": {
+  "bars": {
+   "BAR-ENDTOEND-PARITY": {
+    "fires": false,
+    "parity_count": 0,
+    "threshold": ">= 20/28"
+   },
+   "BAR-ENDTOEND-PREMIUM": {
+    "deliverables": {
+     "new_floor_named": true,
+     "pipeline_table": true,
+     "premium_decomposition": true,
+     "qstar_delivered": true
+    },
+    "fires": true,
+    "premium_count": 28,
+    "threshold": ">= 20/28 + the four deliverables"
+   },
+   "f1_product_identity": "CLEAN 28/28 (divergences [] + full-plain-dict equality, memoized + verbatim vs the composite product)",
+   "graded_middle": false
+  },
+  "new_floor": {
+   "cohort_largest_phase": "glue",
+   "glue_vs_asm_prime_race": {
+    "asm_prime_gt_glue_nets": 5,
+    "glue_gt_asm_prime_list": [
+     "rand02",
+     "rand03",
+     "rand06",
+     "rand15",
+     "rand22",
+     "rand23",
+     "rand27",
+     "rand07",
+     "rand08",
+     "rand09",
+     "rand11",
+     "rand12",
+     "rand14",
+     "rand17",
+     "rand18",
+     "rand19",
+     "rand20",
+     "rand21",
+     "rand24",
+     "rand26",
+     "rand29",
+     "rand04",
+     "rand25"
+    ],
+    "glue_gt_asm_prime_nets": 23
+   },
+   "naming": "the NEW FLOOR of the stream-side line is the GLUE phase (433143 ops cohort, 43.703038527703924% of P)"
+  },
+  "pipeline_table": {
+   "P_cohort": 991105,
+   "P_range": [
+    9262,
+    61403
+   ],
+   "asm_glu_cohort_verbatim": 489768,
+   "memo_cut_cohort": 283790,
+   "note": "per-net six-phase columns in each record (phases_measured + asm_glu_prime_total)",
+   "per_phase_cohort_totals": {
+    "assembly": 205978,
+    "d2_gens": 72077,
+    "glue": 433143,
+    "pieces": 5594,
+    "verify": 211477,
+    "walk": 62836
+   },
+   "pre5_cohort": 785127
+  },
+  "premium_decomposition": {
+   "P_over_b115_endpoints_exact": [
+    "9262/619",
+    "54795/1207"
+   ],
+   "assembly_prime_share_of_P_cohort_exact": "205978/991105",
+   "assembly_prime_share_of_P_per_net": {
+    "rand01": "4428/14567",
+    "rand02": "10707/61403",
+    "rand03": "6/25",
+    "rand04": "6839/42647",
+    "rand05": "4313/14387",
+    "rand06": "12821/56650",
+    "rand07": "1258/10959",
+    "rand08": "23/117",
+    "rand09": "14176/60407",
+    "rand10": "4196/14313",
+    "rand11": "2417/9415",
+    "rand12": "2480/13249",
+    "rand14": "1125/4631",
+    "rand15": "3467/13816",
+    "rand16": "4241/14201",
+    "rand17": "9057/54443",
+    "rand18": "8034/43345",
+    "rand19": "11311/55783",
+    "rand20": "4525/27159",
+    "rand21": "6053/25123",
+    "rand22": "13073/57954",
+    "rand23": "7487/39636",
+    "rand24": "6138/25217",
+    "rand25": "697/2770",
+    "rand26": "8561/38747",
+    "rand27": "8621/40620",
+    "rand29": "3323/13216",
+    "rand30": "1055/3543"
+   },
+   "b115_cohort": 28964,
+   "cohort_dominant_phase": "glue",
+   "comparator_rider": "pipeline-TOTAL vs BUILD-PHASE: b115 prices only the compiled side's build phase (report \u00a74)",
+   "dominant_phase_counts": {
+    "assembly": 5,
+    "glue": 23
+   },
+   "phase_ratio_vs_b115_endpoints": {
+    "assembly": [
+     "2250/619",
+     "3069/338"
+    ],
+    "d2_gens": [
+     "1275/719",
+     "1289/338"
+    ],
+    "glue": [
+     "2916/619",
+     "32173/1207"
+    ],
+    "pieces": [
+     "49/619",
+     "363/1207"
+    ],
+    "verify": [
+     "2195/619",
+     "6693/676"
+    ],
+    "walk": [
+     "576/619",
+     "3641/1207"
+    ]
+   },
+   "phase_shares_of_P_cohort": {
+    "assembly": "205978/991105",
+    "d2_gens": "72077/991105",
+    "glue": "433143/991105",
+    "pieces": "5594/991105",
+    "verify": "211477/991105",
+    "walk": "62836/991105"
+   }
+  },
+  "qstar_map": {
+   "definition": "gap_i = S_mean_i - glued_mean_i (the F-1 recovery's own per-query margin); Q**_i = P_i/gap_i, finite on the 10 positive-gap nets only (report \u00a73, frozen at L0)",
+   "negative_class": [
+    "rand02",
+    "rand09",
+    "rand18"
+   ],
+   "positive_class": {
+    "rand04": "27805844/745",
+    "rand06": "1478565/38",
+    "rand07": "14279577/515",
+    "rand08": "37589292/85",
+    "rand11": "2449783/440",
+    "rand14": "6024931/1986",
+    "rand17": "70993672/15",
+    "rand19": "72852598/5",
+    "rand20": "14176998/151",
+    "rand22": "75687924/775"
+   },
+   "premium_form_qplus": {
+    "rand04": "27088644/745",
+    "rand06": "14390757/380",
+    "rand07": "69825164/2575",
+    "rand08": "36563429/85",
+    "rand11": "11452703/2200",
+    "rand14": "3748181/1324",
+    "rand17": "4627896",
+    "rand19": "70799566/5",
+    "rand20": "13853880/151",
+    "rand22": "73607466/775"
+   },
+   "sprime_variant_all28": {
+    "rand01": "18951667/2109",
+    "rand02": "40096159/3275",
+    "rand03": "32647650/2251",
+    "rand04": "27805844/3253",
+    "rand05": "18717487/2124",
+    "rand06": "73928250/8633",
+    "rand07": "14279577/1883",
+    "rand08": "75178584/5119",
+    "rand09": "78770728/3409",
+    "rand10": "6207071/1415",
+    "rand11": "2449783/466",
+    "rand12": "51830088/5429",
+    "rand14": "6024931/2965",
+    "rand15": "17974616/2653",
+    "rand16": "1679591/144",
+    "rand17": "70993672/8181",
+    "rand18": "1413047/88",
+    "rand19": "36426299/2354",
+    "rand20": "14176998/1195",
+    "rand21": "5451691/585",
+    "rand22": "37843962/2563",
+    "rand23": "2871408/233",
+    "rand24": "4690362/335",
+    "rand25": "9009425/1503",
+    "rand26": "10112967/1063",
+    "rand27": "10593696/1163",
+    "rand29": "862344/67",
+    "rand30": "4609443/646"
+   },
+   "zero_class": [
+    "rand03",
+    "rand05",
+    "rand15",
+    "rand23",
+    "rand27",
+    "rand30",
+    "rand10",
+    "rand12",
+    "rand16",
+    "rand21",
+    "rand24",
+    "rand26",
+    "rand29",
+    "rand01",
+    "rand25"
+   ]
+  }
+ },
+ "lane": "lambda171",
+ "prereg_commit": "03f54c8",
+ "probe": "l171_endtoend",
+ "records": [
+  {
+   "P_i": 61403,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 7427,
+    "cmp": 3810,
+    "div": 1604,
+    "mul": 12352
+   },
+   "asm_glu_prime": {
+    "add": 3215,
+    "cmp": 1700,
+    "div": 600,
+    "mul": 5192
+   },
+   "asm_glu_prime_total": 10707,
+   "asm_glu_total": 25193,
+   "assembly_prime_share_of_P_exact": "10707/61403",
+   "b115": 1512,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 17
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 8,
+    "R": 64,
+    "bytes_per_saved_op_fing": "138/7243",
+    "bytes_per_saved_op_uni16": "520/7243",
+    "memo_fing": 276,
+    "memo_uni16": 1040,
+    "ops_saved_by_memo": 14486
+   },
+   "c115": 10,
+   "composite_total_frozen": 75889,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "32564/61403",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 16
+   },
+   "k": 2,
+   "m_ord_glued": "PASS (8 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "11012/653",
+    "Sprime_exact": "14344/653",
+    "glued_exact": "11069/653"
+   },
+   "memo_cut": 14486,
+   "n_glued_cells": 8,
+   "n_query": 1306,
+   "n_walls": 7,
+   "net": "rand02",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "11069/653",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "11069/653",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "3569/504",
+    "d2_gens": "3893/1512",
+    "glue": "1163/54",
+    "pieces": "13/56",
+    "verify": "5239/756",
+    "walk": "1705/756"
+   },
+   "phase_shares_of_P": {
+    "assembly": "10707/61403",
+    "d2_gens": "3893/61403",
+    "glue": "32564/61403",
+    "pieces": "351/61403",
+    "verify": "10478/61403",
+    "walk": "3410/61403"
+   },
+   "phases_measured": {
+    "assembly": 25193,
+    "d2_gens": 3893,
+    "glue": 32564,
+    "pieces": 351,
+    "verify": 10478,
+    "walk": 3410
+   },
+   "pre5_measured_total": 50696,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "3275/653",
+    "gap_class": "negative",
+    "gap_exact": "-57/653",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "40096159/3275",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "61403/1512",
+   "s1a_glued": {
+    "add": 2106,
+    "cmp": 1055,
+    "div": 502,
+    "mul": 3580
+   },
+   "sorts_memo_glued": {
+    "bs": 10,
+    "merge": 11,
+    "seps": 10,
+    "split": 14
+   },
+   "sorts_verbatim_glued": {
+    "bs": 10,
+    "merge": 11,
+    "seps": 10,
+    "split": 14
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 2106,
+     "cmp": 1055,
+     "div": 502,
+     "mul": 3580
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 590,
+     "cmp": 132,
+     "div": 40,
+     "mul": 736
+    },
+    "s3": {
+     "add": 519,
+     "cmp": 513,
+     "div": 58,
+     "mul": 876
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 2106,
+     "cmp": 1055,
+     "div": 502,
+     "mul": 3580
+    },
+    "s1b": {
+     "add": 2106,
+     "cmp": 1055,
+     "div": 502,
+     "mul": 3580
+    },
+    "s1c": {
+     "add": 2106,
+     "cmp": 1055,
+     "div": 502,
+     "mul": 3580
+    },
+    "s2": {
+     "add": 590,
+     "cmp": 132,
+     "div": 40,
+     "mul": 736
+    },
+    "s3": {
+     "add": 519,
+     "cmp": 513,
+     "div": 58,
+     "mul": 876
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.657109022140503
+  },
+  {
+   "P_i": 25075,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 4500,
+    "cmp": 2137,
+    "div": 956,
+    "mul": 7081
+   },
+   "asm_glu_prime": {
+    "add": 1882,
+    "cmp": 887,
+    "div": 356,
+    "mul": 2893
+   },
+   "asm_glu_prime_total": 6018,
+   "asm_glu_total": 14674,
+   "assembly_prime_share_of_P_exact": "6/25",
+   "b115": 693,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 13
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 7,
+    "R": 56,
+    "bytes_per_saved_op_fing": "43/1082",
+    "bytes_per_saved_op_uni16": "911/8656",
+    "memo_fing": 344,
+    "memo_uni16": 911,
+    "ops_saved_by_memo": 8656
+   },
+   "c115": 7,
+   "composite_total_frozen": 33731,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "8079/25075",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 14
+   },
+   "k": 3,
+   "m_ord_glued": "PASS (7 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "9860/651",
+    "Sprime_exact": "21971/1302",
+    "glued_exact": "9860/651"
+   },
+   "memo_cut": 8656,
+   "n_glued_cells": 7,
+   "n_query": 1302,
+   "n_walls": 5,
+   "net": "rand03",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "9860/651",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "9860/651",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "2006/231",
+    "d2_gens": "850/231",
+    "glue": "2693/231",
+    "pieces": "158/693",
+    "verify": "2231/231",
+    "walk": "1577/693"
+   },
+   "phase_shares_of_P": {
+    "assembly": "6/25",
+    "d2_gens": "6/59",
+    "glue": "8079/25075",
+    "pieces": "158/25075",
+    "verify": "6693/25075",
+    "walk": "1577/25075"
+   },
+   "phases_measured": {
+    "assembly": 14674,
+    "d2_gens": 2550,
+    "glue": 8079,
+    "pieces": 158,
+    "verify": 6693,
+    "walk": 1577
+   },
+   "pre5_measured_total": 19057,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2251/1302",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "32647650/2251",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "25075/693",
+   "s1a_glued": {
+    "add": 1309,
+    "cmp": 625,
+    "div": 300,
+    "mul": 2094
+   },
+   "sorts_memo_glued": {
+    "bs": 5,
+    "merge": 6,
+    "seps": 2,
+    "split": 7
+   },
+   "sorts_verbatim_glued": {
+    "bs": 5,
+    "merge": 6,
+    "seps": 2,
+    "split": 7
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1309,
+     "cmp": 625,
+     "div": 300,
+     "mul": 2094
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 377,
+     "cmp": 80,
+     "div": 30,
+     "mul": 480
+    },
+    "s3": {
+     "add": 196,
+     "cmp": 182,
+     "div": 26,
+     "mul": 319
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1309,
+     "cmp": 625,
+     "div": 300,
+     "mul": 2094
+    },
+    "s1b": {
+     "add": 1309,
+     "cmp": 625,
+     "div": 300,
+     "mul": 2094
+    },
+    "s1c": {
+     "add": 1309,
+     "cmp": 625,
+     "div": 300,
+     "mul": 2094
+    },
+    "s2": {
+     "add": 377,
+     "cmp": 80,
+     "div": 30,
+     "mul": 480
+    },
+    "s3": {
+     "add": 196,
+     "cmp": 182,
+     "div": 26,
+     "mul": 319
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.38016796112060547
+  },
+  {
+   "P_i": 14387,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 3193,
+    "cmp": 1513,
+    "div": 668,
+    "mul": 4771
+   },
+   "asm_glu_prime": {
+    "add": 1369,
+    "cmp": 665,
+    "div": 260,
+    "mul": 2019
+   },
+   "asm_glu_prime_total": 4313,
+   "asm_glu_total": 10145,
+   "assembly_prime_share_of_P_exact": "4313/14387",
+   "b115": 653,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 6,
+    "R": 48,
+    "bytes_per_saved_op_fing": "47/972",
+    "bytes_per_saved_op_uni16": "391/2916",
+    "memo_fing": 282,
+    "memo_uni16": 782,
+    "ops_saved_by_memo": 5832
+   },
+   "c115": 6,
+   "composite_total_frozen": 20219,
+   "dominant_phase": "assembly",
+   "dominant_share_exact": "4313/14387",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 12
+   },
+   "k": 5,
+   "m_ord_glued": "PASS (6 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "17490/1301",
+    "Sprime_exact": "19614/1301",
+    "glued_exact": "17490/1301"
+   },
+   "memo_cut": 5832,
+   "n_glued_cells": 6,
+   "n_query": 1301,
+   "n_walls": 4,
+   "net": "rand05",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "17490/1301",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "17490/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "4313/653",
+    "d2_gens": "1276/653",
+    "glue": "3572/653",
+    "pieces": "67/653",
+    "verify": "4073/653",
+    "walk": "1086/653"
+   },
+   "phase_shares_of_P": {
+    "assembly": "4313/14387",
+    "d2_gens": "1276/14387",
+    "glue": "3572/14387",
+    "pieces": "67/14387",
+    "verify": "4073/14387",
+    "walk": "1086/14387"
+   },
+   "phases_measured": {
+    "assembly": 10145,
+    "d2_gens": 1276,
+    "glue": 3572,
+    "pieces": 67,
+    "verify": 4073,
+    "walk": 1086
+   },
+   "pre5_measured_total": 10074,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2124/1301",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "18717487/2124",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "14387/653",
+   "s1a_glued": {
+    "add": 912,
+    "cmp": 424,
+    "div": 204,
+    "mul": 1376
+   },
+   "sorts_memo_glued": {
+    "bs": 8,
+    "merge": 6,
+    "seps": 1,
+    "split": 7
+   },
+   "sorts_verbatim_glued": {
+    "bs": 8,
+    "merge": 6,
+    "seps": 1,
+    "split": 7
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 912,
+     "cmp": 424,
+     "div": 204,
+     "mul": 1376
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 271,
+     "cmp": 73,
+     "div": 28,
+     "mul": 350
+    },
+    "s3": {
+     "add": 186,
+     "cmp": 168,
+     "div": 28,
+     "mul": 293
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 912,
+     "cmp": 424,
+     "div": 204,
+     "mul": 1376
+    },
+    "s1b": {
+     "add": 912,
+     "cmp": 424,
+     "div": 204,
+     "mul": 1376
+    },
+    "s1c": {
+     "add": 912,
+     "cmp": 424,
+     "div": 204,
+     "mul": 1376
+    },
+    "s2": {
+     "add": 271,
+     "cmp": 73,
+     "div": 28,
+     "mul": 350
+    },
+    "s3": {
+     "add": 186,
+     "cmp": 168,
+     "div": 28,
+     "mul": 293
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.224473237991333
+  },
+  {
+   "P_i": 56650,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 9078,
+    "cmp": 4597,
+    "div": 2018,
+    "mul": 15394
+   },
+   "asm_glu_prime": {
+    "add": 3832,
+    "cmp": 1953,
+    "div": 734,
+    "mul": 6302
+   },
+   "asm_glu_prime_total": 12821,
+   "asm_glu_total": 31087,
+   "assembly_prime_share_of_P_exact": "12821/56650",
+   "b115": 1513,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 17
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 10,
+    "R": 78,
+    "bytes_per_saved_op_fing": "437/18266",
+    "bytes_per_saved_op_uni16": "633/9133",
+    "memo_fing": 437,
+    "memo_uni16": 1266,
+    "ops_saved_by_memo": 18266
+   },
+   "c115": 10,
+   "composite_total_frozen": 74916,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "11701/28325",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 20
+   },
+   "k": 6,
+   "m_ord_glued": "PASS (10 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "21952/1305",
+    "Sprime_exact": "5737/261",
+    "glued_exact": "2228/145"
+   },
+   "memo_cut": 18266,
+   "n_glued_cells": 10,
+   "n_query": 1305,
+   "n_walls": 7,
+   "net": "rand06",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "2228/145",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "2228/145",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "12821/1513",
+    "d2_gens": "3824/1513",
+    "glue": "23402/1513",
+    "pieces": "363/1513",
+    "verify": "12834/1513",
+    "walk": "3406/1513"
+   },
+   "phase_shares_of_P": {
+    "assembly": "12821/56650",
+    "d2_gens": "1912/28325",
+    "glue": "11701/28325",
+    "pieces": "33/5150",
+    "verify": "6417/28325",
+    "walk": "1703/28325"
+   },
+   "phases_measured": {
+    "assembly": 31087,
+    "d2_gens": 3824,
+    "glue": 23402,
+    "pieces": 363,
+    "verify": 12834,
+    "walk": 3406
+   },
+   "pre5_measured_total": 43829,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "8633/1305",
+    "gap_class": "positive",
+    "gap_exact": "380/261",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "14390757/380",
+    "qstar_Sprime_variant_exact": "73928250/8633",
+    "qstar_exact": "1478565/38"
+   },
+   "ratio_P_over_b115_exact": "56650/1513",
+   "s1a_glued": {
+    "add": 2623,
+    "cmp": 1322,
+    "div": 642,
+    "mul": 4546
+   },
+   "sorts_memo_glued": {
+    "bs": 9,
+    "merge": 15,
+    "seps": 8,
+    "split": 13
+   },
+   "sorts_verbatim_glued": {
+    "bs": 9,
+    "merge": 15,
+    "seps": 8,
+    "split": 13
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 2623,
+     "cmp": 1322,
+     "div": 642,
+     "mul": 4546
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 712,
+     "cmp": 140,
+     "div": 44,
+     "mul": 896
+    },
+    "s3": {
+     "add": 497,
+     "cmp": 491,
+     "div": 48,
+     "mul": 860
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 2623,
+     "cmp": 1322,
+     "div": 642,
+     "mul": 4546
+    },
+    "s1b": {
+     "add": 2623,
+     "cmp": 1322,
+     "div": 642,
+     "mul": 4546
+    },
+    "s1c": {
+     "add": 2623,
+     "cmp": 1322,
+     "div": 642,
+     "mul": 4546
+    },
+    "s2": {
+     "add": 712,
+     "cmp": 140,
+     "div": 44,
+     "mul": 896
+    },
+    "s3": {
+     "add": 497,
+     "cmp": 491,
+     "div": 48,
+     "mul": 860
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.6369569301605225
+  },
+  {
+   "P_i": 13816,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 2568,
+    "cmp": 1176,
+    "div": 512,
+    "mul": 3655
+   },
+   "asm_glu_prime": {
+    "add": 1140,
+    "cmp": 524,
+    "div": 204,
+    "mul": 1599
+   },
+   "asm_glu_prime_total": 3467,
+   "asm_glu_total": 7911,
+   "assembly_prime_share_of_P_exact": "3467/13816",
+   "b115": 612,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 5,
+    "R": 42,
+    "bytes_per_saved_op_fing": "60/1111",
+    "bytes_per_saved_op_uni16": "685/4444",
+    "memo_fing": 240,
+    "memo_uni16": 685,
+    "ops_saved_by_memo": 4444
+   },
+   "c115": 6,
+   "composite_total_frozen": 18260,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "1109/3454",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 10
+   },
+   "k": 15,
+   "m_ord_glued": "PASS (5 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "19441/1301",
+    "Sprime_exact": "22094/1301",
+    "glued_exact": "19441/1301"
+   },
+   "memo_cut": 4444,
+   "n_glued_cells": 5,
+   "n_query": 1301,
+   "n_walls": 4,
+   "net": "rand15",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "19441/1301",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "19441/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "3467/612",
+    "d2_gens": "217/102",
+    "glue": "1109/153",
+    "pieces": "55/612",
+    "verify": "1189/204",
+    "walk": "989/612"
+   },
+   "phase_shares_of_P": {
+    "assembly": "3467/13816",
+    "d2_gens": "651/6908",
+    "glue": "1109/3454",
+    "pieces": "5/1256",
+    "verify": "3567/13816",
+    "walk": "989/13816"
+   },
+   "phases_measured": {
+    "assembly": 7911,
+    "d2_gens": 1302,
+    "glue": 4436,
+    "pieces": 55,
+    "verify": 3567,
+    "walk": 989
+   },
+   "pre5_measured_total": 10349,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2653/1301",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "17974616/2653",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "3454/153",
+   "s1a_glued": {
+    "add": 714,
+    "cmp": 326,
+    "div": 154,
+    "mul": 1028
+   },
+   "sorts_memo_glued": {
+    "bs": 6,
+    "merge": 4,
+    "seps": 2,
+    "split": 4
+   },
+   "sorts_verbatim_glued": {
+    "bs": 6,
+    "merge": 4,
+    "seps": 2,
+    "split": 4
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 714,
+     "cmp": 326,
+     "div": 154,
+     "mul": 1028
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 273,
+     "cmp": 63,
+     "div": 24,
+     "mul": 338
+    },
+    "s3": {
+     "add": 153,
+     "cmp": 135,
+     "div": 26,
+     "mul": 233
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 714,
+     "cmp": 326,
+     "div": 154,
+     "mul": 1028
+    },
+    "s1b": {
+     "add": 714,
+     "cmp": 326,
+     "div": 154,
+     "mul": 1028
+    },
+    "s1c": {
+     "add": 714,
+     "cmp": 326,
+     "div": 154,
+     "mul": 1028
+    },
+    "s2": {
+     "add": 273,
+     "cmp": 63,
+     "div": 24,
+     "mul": 338
+    },
+    "s3": {
+     "add": 153,
+     "cmp": 135,
+     "div": 26,
+     "mul": 233
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.22729015350341797
+  },
+  {
+   "P_i": 57954,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 9106,
+    "cmp": 4692,
+    "div": 2054,
+    "mul": 15587
+   },
+   "asm_glu_prime": {
+    "add": 3850,
+    "cmp": 2058,
+    "div": 754,
+    "mul": 6411
+   },
+   "asm_glu_prime_total": 13073,
+   "asm_glu_total": 31439,
+   "assembly_prime_share_of_P_exact": "13073/57954",
+   "b115": 1593,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 17
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 10,
+    "R": 78,
+    "bytes_per_saved_op_fing": "190/9183",
+    "bytes_per_saved_op_uni16": "211/3061",
+    "memo_fing": 380,
+    "memo_uni16": 1266,
+    "ops_saved_by_memo": 18366
+   },
+   "c115": 10,
+   "composite_total_frozen": 76320,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "931/2229",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 20
+   },
+   "k": 22,
+   "m_ord_glued": "PASS (10 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "11051/653",
+    "Sprime_exact": "26453/1306",
+    "glued_exact": "21327/1306"
+   },
+   "memo_cut": 18366,
+   "n_glued_cells": 10,
+   "n_query": 1306,
+   "n_walls": 7,
+   "net": "rand22",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "21327/1306",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "21327/1306",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "13073/1593",
+    "d2_gens": "3854/1593",
+    "glue": "24206/1593",
+    "pieces": "41/177",
+    "verify": "12839/1593",
+    "walk": "3613/1593"
+   },
+   "phase_shares_of_P": {
+    "assembly": "13073/57954",
+    "d2_gens": "1927/28977",
+    "glue": "931/2229",
+    "pieces": "123/19318",
+    "verify": "12839/57954",
+    "walk": "3613/57954"
+   },
+   "phases_measured": {
+    "assembly": 31439,
+    "d2_gens": 3854,
+    "glue": 24206,
+    "pieces": 369,
+    "verify": 12839,
+    "walk": 3613
+   },
+   "pre5_measured_total": 44881,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2563/653",
+    "gap_class": "positive",
+    "gap_exact": "775/1306",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "73607466/775",
+    "qstar_Sprime_variant_exact": "37843962/2563",
+    "qstar_exact": "75687924/775"
+   },
+   "ratio_P_over_b115_exact": "19318/531",
+   "s1a_glued": {
+    "add": 2628,
+    "cmp": 1317,
+    "div": 650,
+    "mul": 4588
+   },
+   "sorts_memo_glued": {
+    "bs": 13,
+    "merge": 14,
+    "seps": 8,
+    "split": 14
+   },
+   "sorts_verbatim_glued": {
+    "bs": 13,
+    "merge": 14,
+    "seps": 8,
+    "split": 14
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 2628,
+     "cmp": 1317,
+     "div": 650,
+     "mul": 4588
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 639,
+     "cmp": 147,
+     "div": 48,
+     "mul": 814
+    },
+    "s3": {
+     "add": 583,
+     "cmp": 594,
+     "div": 56,
+     "mul": 1009
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 2628,
+     "cmp": 1317,
+     "div": 650,
+     "mul": 4588
+    },
+    "s1b": {
+     "add": 2628,
+     "cmp": 1317,
+     "div": 650,
+     "mul": 4588
+    },
+    "s1c": {
+     "add": 2628,
+     "cmp": 1317,
+     "div": 650,
+     "mul": 4588
+    },
+    "s2": {
+     "add": 639,
+     "cmp": 147,
+     "div": 48,
+     "mul": 814
+    },
+    "s3": {
+     "add": 583,
+     "cmp": 594,
+     "div": 56,
+     "mul": 1009
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.724222183227539
+  },
+  {
+   "P_i": 39636,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 5209,
+    "cmp": 2564,
+    "div": 1130,
+    "mul": 8318
+   },
+   "asm_glu_prime": {
+    "add": 2305,
+    "cmp": 1166,
+    "div": 434,
+    "mul": 3582
+   },
+   "asm_glu_prime_total": 7487,
+   "asm_glu_total": 17221,
+   "assembly_prime_share_of_P_exact": "7487/39636",
+   "b115": 1105,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 15
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 7,
+    "R": 58,
+    "bytes_per_saved_op_fing": "184/4867",
+    "bytes_per_saved_op_uni16": "943/9734",
+    "memo_fing": 368,
+    "memo_uni16": 943,
+    "ops_saved_by_memo": 9734
+   },
+   "c115": 8,
+   "composite_total_frozen": 49370,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "6379/13212",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 14
+   },
+   "k": 23,
+   "m_ord_glued": "PASS (7 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "20965/1304",
+    "Sprime_exact": "25159/1304",
+    "glued_exact": "20965/1304"
+   },
+   "memo_cut": 9734,
+   "n_glued_cells": 7,
+   "n_query": 1304,
+   "n_walls": 6,
+   "net": "rand23",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "20965/1304",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "20965/1304",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "7487/1105",
+    "d2_gens": "158/65",
+    "glue": "19137/1105",
+    "pieces": "194/1105",
+    "verify": "7533/1105",
+    "walk": "2599/1105"
+   },
+   "phase_shares_of_P": {
+    "assembly": "7487/39636",
+    "d2_gens": "1343/19818",
+    "glue": "6379/13212",
+    "pieces": "97/19818",
+    "verify": "279/1468",
+    "walk": "2599/39636"
+   },
+   "phases_measured": {
+    "assembly": 17221,
+    "d2_gens": 2686,
+    "glue": 19137,
+    "pieces": 194,
+    "verify": 7533,
+    "walk": 2599
+   },
+   "pre5_measured_total": 32149,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2097/652",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "2871408/233",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "39636/1105",
+   "s1a_glued": {
+    "add": 1452,
+    "cmp": 699,
+    "div": 348,
+    "mul": 2368
+   },
+   "sorts_memo_glued": {
+    "bs": 11,
+    "merge": 6,
+    "seps": 7,
+    "split": 8
+   },
+   "sorts_verbatim_glued": {
+    "bs": 11,
+    "merge": 6,
+    "seps": 7,
+    "split": 8
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1452,
+     "cmp": 699,
+     "div": 348,
+     "mul": 2368
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 466,
+     "cmp": 99,
+     "div": 36,
+     "mul": 580
+    },
+    "s3": {
+     "add": 387,
+     "cmp": 368,
+     "div": 50,
+     "mul": 634
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1452,
+     "cmp": 699,
+     "div": 348,
+     "mul": 2368
+    },
+    "s1b": {
+     "add": 1452,
+     "cmp": 699,
+     "div": 348,
+     "mul": 2368
+    },
+    "s1c": {
+     "add": 1452,
+     "cmp": 699,
+     "div": 348,
+     "mul": 2368
+    },
+    "s2": {
+     "add": 466,
+     "cmp": 99,
+     "div": 36,
+     "mul": 580
+    },
+    "s3": {
+     "add": 387,
+     "cmp": 368,
+     "div": 50,
+     "mul": 634
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.7046010494232178
+  },
+  {
+   "P_i": 40620,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 6168,
+    "cmp": 2996,
+    "div": 1364,
+    "mul": 9989
+   },
+   "asm_glu_prime": {
+    "add": 2644,
+    "cmp": 1296,
+    "div": 508,
+    "mul": 4173
+   },
+   "asm_glu_prime_total": 8621,
+   "asm_glu_total": 20517,
+   "assembly_prime_share_of_P_exact": "8621/40620",
+   "b115": 1086,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 15
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 8,
+    "R": 64,
+    "bytes_per_saved_op_fing": "195/5948",
+    "bytes_per_saved_op_uni16": "130/1487",
+    "memo_fing": 390,
+    "memo_uni16": 1040,
+    "ops_saved_by_memo": 11896
+   },
+   "c115": 8,
+   "composite_total_frozen": 52516,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "4598/10155",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 16
+   },
+   "k": 27,
+   "m_ord_glued": "PASS (8 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "9517/652",
+    "Sprime_exact": "24849/1304",
+    "glued_exact": "9517/652"
+   },
+   "memo_cut": 11896,
+   "n_glued_cells": 8,
+   "n_query": 1304,
+   "n_walls": 6,
+   "net": "rand27",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "9517/652",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "9517/652",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "8621/1086",
+    "d2_gens": "1289/543",
+    "glue": "9196/543",
+    "pieces": "97/543",
+    "verify": "8317/1086",
+    "walk": "1259/543"
+   },
+   "phase_shares_of_P": {
+    "assembly": "8621/40620",
+    "d2_gens": "1289/20310",
+    "glue": "4598/10155",
+    "pieces": "97/20310",
+    "verify": "8317/40620",
+    "walk": "1259/20310"
+   },
+   "phases_measured": {
+    "assembly": 20517,
+    "d2_gens": 2578,
+    "glue": 18392,
+    "pieces": 194,
+    "verify": 8317,
+    "walk": 2518
+   },
+   "pre5_measured_total": 31999,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "5815/1304",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "10593696/1163",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "6770/181",
+   "s1a_glued": {
+    "add": 1762,
+    "cmp": 850,
+    "div": 428,
+    "mul": 2908
+   },
+   "sorts_memo_glued": {
+    "bs": 7,
+    "merge": 6,
+    "seps": 7,
+    "split": 9
+   },
+   "sorts_verbatim_glued": {
+    "bs": 7,
+    "merge": 6,
+    "seps": 7,
+    "split": 9
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1762,
+     "cmp": 850,
+     "div": 428,
+     "mul": 2908
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 511,
+     "cmp": 96,
+     "div": 36,
+     "mul": 646
+    },
+    "s3": {
+     "add": 371,
+     "cmp": 350,
+     "div": 44,
+     "mul": 619
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1762,
+     "cmp": 850,
+     "div": 428,
+     "mul": 2908
+    },
+    "s1b": {
+     "add": 1762,
+     "cmp": 850,
+     "div": 428,
+     "mul": 2908
+    },
+    "s1c": {
+     "add": 1762,
+     "cmp": 850,
+     "div": 428,
+     "mul": 2908
+    },
+    "s2": {
+     "add": 511,
+     "cmp": 96,
+     "div": 36,
+     "mul": 646
+    },
+    "s3": {
+     "add": 371,
+     "cmp": 350,
+     "div": 44,
+     "mul": 619
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.7089002132415771
+  },
+  {
+   "P_i": 14172,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 3175,
+    "cmp": 1449,
+    "div": 656,
+    "mul": 4820
+   },
+   "asm_glu_prime": {
+    "add": 1357,
+    "cmp": 599,
+    "div": 248,
+    "mul": 2016
+   },
+   "asm_glu_prime_total": 4220,
+   "asm_glu_total": 10100,
+   "assembly_prime_share_of_P_exact": "1055/3543",
+   "b115": 615,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 6,
+    "R": 48,
+    "bytes_per_saved_op_fing": "11/210",
+    "bytes_per_saved_op_uni16": "391/2940",
+    "memo_fing": 308,
+    "memo_uni16": 782,
+    "ops_saved_by_memo": 5880
+   },
+   "c115": 6,
+   "composite_total_frozen": 20052,
+   "dominant_phase": "assembly",
+   "dominant_share_exact": "1055/3543",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 12
+   },
+   "k": 30,
+   "m_ord_glued": "PASS (6 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "18591/1301",
+    "Sprime_exact": "21175/1301",
+    "glued_exact": "18591/1301"
+   },
+   "memo_cut": 5880,
+   "n_glued_cells": 6,
+   "n_query": 1301,
+   "n_walls": 4,
+   "net": "rand30",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "18591/1301",
+    "frozen_perq_max": 16,
+    "max_measured": 16,
+    "mean_glued_exact_measured": "18591/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "844/123",
+    "d2_gens": "1274/615",
+    "glue": "3563/615",
+    "pieces": "11/123",
+    "verify": "1357/205",
+    "walk": "989/615"
+   },
+   "phase_shares_of_P": {
+    "assembly": "1055/3543",
+    "d2_gens": "637/7086",
+    "glue": "3563/14172",
+    "pieces": "55/14172",
+    "verify": "1357/4724",
+    "walk": "989/14172"
+   },
+   "phases_measured": {
+    "assembly": 10100,
+    "d2_gens": 1274,
+    "glue": 3563,
+    "pieces": 55,
+    "verify": 4071,
+    "walk": 989
+   },
+   "pre5_measured_total": 9952,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2584/1301",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "4609443/646",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "4724/205",
+   "s1a_glued": {
+    "add": 909,
+    "cmp": 425,
+    "div": 204,
+    "mul": 1402
+   },
+   "sorts_memo_glued": {
+    "bs": 2,
+    "merge": 4,
+    "seps": 2,
+    "split": 4
+   },
+   "sorts_verbatim_glued": {
+    "bs": 2,
+    "merge": 4,
+    "seps": 2,
+    "split": 4
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 909,
+     "cmp": 425,
+     "div": 204,
+     "mul": 1402
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 317,
+     "cmp": 59,
+     "div": 24,
+     "mul": 408
+    },
+    "s3": {
+     "add": 131,
+     "cmp": 115,
+     "div": 20,
+     "mul": 206
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 909,
+     "cmp": 425,
+     "div": 204,
+     "mul": 1402
+    },
+    "s1b": {
+     "add": 909,
+     "cmp": 425,
+     "div": 204,
+     "mul": 1402
+    },
+    "s1c": {
+     "add": 909,
+     "cmp": 425,
+     "div": 204,
+     "mul": 1402
+    },
+    "s2": {
+     "add": 317,
+     "cmp": 59,
+     "div": 24,
+     "mul": 408
+    },
+    "s3": {
+     "add": 131,
+     "cmp": 115,
+     "div": 20,
+     "mul": 206
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.23031997680664062
+  },
+  {
+   "P_i": 54795,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 4675,
+    "cmp": 2190,
+    "div": 1000,
+    "mul": 7329
+   },
+   "asm_glu_prime": {
+    "add": 1979,
+    "cmp": 914,
+    "div": 372,
+    "mul": 3025
+   },
+   "asm_glu_prime_total": 6290,
+   "asm_glu_total": 15194,
+   "assembly_prime_share_of_P_exact": "1258/10959",
+   "b115": 1207,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 16
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 6,
+    "R": 52,
+    "bytes_per_saved_op_fing": "101/2968",
+    "bytes_per_saved_op_uni16": "141/1484",
+    "memo_fing": 303,
+    "memo_uni16": 846,
+    "ops_saved_by_memo": 8904
+   },
+   "c115": 9,
+   "composite_total_frozen": 63699,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "32173/54795",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 12
+   },
+   "k": 7,
+   "m_ord_glued": "PASS (6 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "18807/1303",
+    "Sprime_exact": "25647/1303",
+    "glued_exact": "16232/1303"
+   },
+   "memo_cut": 8904,
+   "n_glued_cells": 6,
+   "n_query": 1303,
+   "n_walls": 7,
+   "net": "rand07",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "16232/1303",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "16232/1303",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "370/71",
+    "d2_gens": "3826/1207",
+    "glue": "32173/1207",
+    "pieces": "363/1207",
+    "verify": "8502/1207",
+    "walk": "3641/1207"
+   },
+   "phase_shares_of_P": {
+    "assembly": "1258/10959",
+    "d2_gens": "3826/54795",
+    "glue": "32173/54795",
+    "pieces": "121/18265",
+    "verify": "218/1405",
+    "walk": "3641/54795"
+   },
+   "phases_measured": {
+    "assembly": 15194,
+    "d2_gens": 3826,
+    "glue": 32173,
+    "pieces": 363,
+    "verify": 8502,
+    "walk": 3641
+   },
+   "pre5_measured_total": 48505,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "9415/1303",
+    "gap_class": "positive",
+    "gap_exact": "2575/1303",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "69825164/2575",
+    "qstar_Sprime_variant_exact": "14279577/1883",
+    "qstar_exact": "14279577/515"
+   },
+   "ratio_P_over_b115_exact": "54795/1207",
+   "s1a_glued": {
+    "add": 1348,
+    "cmp": 638,
+    "div": 314,
+    "mul": 2152
+   },
+   "sorts_memo_glued": {
+    "bs": 9,
+    "merge": 4,
+    "seps": 1,
+    "split": 5
+   },
+   "sorts_verbatim_glued": {
+    "bs": 9,
+    "merge": 4,
+    "seps": 1,
+    "split": 5
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1348,
+     "cmp": 638,
+     "div": 314,
+     "mul": 2152
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 420,
+     "cmp": 79,
+     "div": 30,
+     "mul": 530
+    },
+    "s3": {
+     "add": 211,
+     "cmp": 197,
+     "div": 28,
+     "mul": 343
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1348,
+     "cmp": 638,
+     "div": 314,
+     "mul": 2152
+    },
+    "s1b": {
+     "add": 1348,
+     "cmp": 638,
+     "div": 314,
+     "mul": 2152
+    },
+    "s1c": {
+     "add": 1348,
+     "cmp": 638,
+     "div": 314,
+     "mul": 2152
+    },
+    "s2": {
+     "add": 420,
+     "cmp": 79,
+     "div": 30,
+     "mul": 530
+    },
+    "s3": {
+     "add": 211,
+     "cmp": 197,
+     "div": 28,
+     "mul": 343
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.4527606964111328
+  },
+  {
+   "P_i": 57564,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 8046,
+    "cmp": 3998,
+    "div": 1762,
+    "mul": 13234
+   },
+   "asm_glu_prime": {
+    "add": 3422,
+    "cmp": 1746,
+    "div": 650,
+    "mul": 5498
+   },
+   "asm_glu_prime_total": 11316,
+   "asm_glu_total": 27040,
+   "assembly_prime_share_of_P_exact": "23/117",
+   "b115": 1571,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 17
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 9,
+    "R": 76,
+    "bytes_per_saved_op_fing": "477/15724",
+    "bytes_per_saved_op_uni16": "1233/15724",
+    "memo_fing": 477,
+    "memo_uni16": 1233,
+    "ops_saved_by_memo": 15724
+   },
+   "c115": 10,
+   "composite_total_frozen": 73288,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "25943/57564",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 18
+   },
+   "k": 8,
+   "m_ord_glued": "PASS (9 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "22163/1306",
+    "Sprime_exact": "13556/653",
+    "glued_exact": "21993/1306"
+   },
+   "memo_cut": 15724,
+   "n_glued_cells": 9,
+   "n_query": 1306,
+   "n_walls": 7,
+   "net": "rand08",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "21993/1306",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "21993/1306",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "11316/1571",
+    "d2_gens": "3854/1571",
+    "glue": "25943/1571",
+    "pieces": "363/1571",
+    "verify": "12498/1571",
+    "walk": "3590/1571"
+   },
+   "phase_shares_of_P": {
+    "assembly": "23/117",
+    "d2_gens": "47/702",
+    "glue": "25943/57564",
+    "pieces": "121/19188",
+    "verify": "2083/9594",
+    "walk": "1795/28782"
+   },
+   "phases_measured": {
+    "assembly": 27040,
+    "d2_gens": 3854,
+    "glue": 25943,
+    "pieces": 363,
+    "verify": 12498,
+    "walk": 3590
+   },
+   "pre5_measured_total": 46248,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "5119/1306",
+    "gap_class": "positive",
+    "gap_exact": "85/653",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "36563429/85",
+    "qstar_Sprime_variant_exact": "75178584/5119",
+    "qstar_exact": "37589292/85"
+   },
+   "ratio_P_over_b115_exact": "57564/1571",
+   "s1a_glued": {
+    "add": 2312,
+    "cmp": 1126,
+    "div": 556,
+    "mul": 3868
+   },
+   "sorts_memo_glued": {
+    "bs": 11,
+    "merge": 10,
+    "seps": 5,
+    "split": 15
+   },
+   "sorts_verbatim_glued": {
+    "bs": 11,
+    "merge": 10,
+    "seps": 5,
+    "split": 15
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 2312,
+     "cmp": 1126,
+     "div": 556,
+     "mul": 3868
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 622,
+     "cmp": 141,
+     "div": 44,
+     "mul": 794
+    },
+    "s3": {
+     "add": 488,
+     "cmp": 479,
+     "div": 50,
+     "mul": 836
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 2312,
+     "cmp": 1126,
+     "div": 556,
+     "mul": 3868
+    },
+    "s1b": {
+     "add": 2312,
+     "cmp": 1126,
+     "div": 556,
+     "mul": 3868
+    },
+    "s1c": {
+     "add": 2312,
+     "cmp": 1126,
+     "div": 556,
+     "mul": 3868
+    },
+    "s2": {
+     "add": 622,
+     "cmp": 141,
+     "div": 44,
+     "mul": 794
+    },
+    "s3": {
+     "add": 488,
+     "cmp": 479,
+     "div": 50,
+     "mul": 836
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.7158730030059814
+  },
+  {
+   "P_i": 60407,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 9426,
+    "cmp": 5032,
+    "div": 2060,
+    "mul": 15990
+   },
+   "asm_glu_prime": {
+    "add": 4150,
+    "cmp": 2380,
+    "div": 776,
+    "mul": 6870
+   },
+   "asm_glu_prime_total": 14176,
+   "asm_glu_total": 32508,
+   "assembly_prime_share_of_P_exact": "14176/60407",
+   "b115": 1579,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 17
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 10,
+    "R": 78,
+    "bytes_per_saved_op_fing": "217/9166",
+    "bytes_per_saved_op_uni16": "633/9166",
+    "memo_fing": 434,
+    "memo_uni16": 1266,
+    "ops_saved_by_memo": 18332
+   },
+   "c115": 10,
+   "composite_total_frozen": 78739,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "25611/60407",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 20
+   },
+   "k": 9,
+   "m_ord_glued": "PASS (10 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "20819/1304",
+    "Sprime_exact": "3134/163",
+    "glued_exact": "21663/1304"
+   },
+   "memo_cut": 18332,
+   "n_glued_cells": 10,
+   "n_query": 1304,
+   "n_walls": 7,
+   "net": "rand09",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "21663/1304",
+    "frozen_perq_max": 22,
+    "max_measured": 22,
+    "mean_glued_exact_measured": "21663/1304",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "14176/1579",
+    "d2_gens": "3921/1579",
+    "glue": "25611/1579",
+    "pieces": "363/1579",
+    "verify": "12825/1579",
+    "walk": "3511/1579"
+   },
+   "phase_shares_of_P": {
+    "assembly": "14176/60407",
+    "d2_gens": "3921/60407",
+    "glue": "25611/60407",
+    "pieces": "363/60407",
+    "verify": "12825/60407",
+    "walk": "3511/60407"
+   },
+   "phases_measured": {
+    "assembly": 32508,
+    "d2_gens": 3921,
+    "glue": 25611,
+    "pieces": 363,
+    "verify": 12825,
+    "walk": 3511
+   },
+   "pre5_measured_total": 46231,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "3409/1304",
+    "gap_class": "negative",
+    "gap_exact": "-211/326",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "78770728/3409",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "60407/1579",
+   "s1a_glued": {
+    "add": 2638,
+    "cmp": 1326,
+    "div": 642,
+    "mul": 4560
+   },
+   "sorts_memo_glued": {
+    "bs": 13,
+    "merge": 23,
+    "seps": 20,
+    "split": 22
+   },
+   "sorts_verbatim_glued": {
+    "bs": 13,
+    "merge": 23,
+    "seps": 20,
+    "split": 22
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 2638,
+     "cmp": 1326,
+     "div": 642,
+     "mul": 4560
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 637,
+     "cmp": 181,
+     "div": 50,
+     "mul": 794
+    },
+    "s3": {
+     "add": 875,
+     "cmp": 873,
+     "div": 84,
+     "mul": 1516
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 2638,
+     "cmp": 1326,
+     "div": 642,
+     "mul": 4560
+    },
+    "s1b": {
+     "add": 2638,
+     "cmp": 1326,
+     "div": 642,
+     "mul": 4560
+    },
+    "s1c": {
+     "add": 2638,
+     "cmp": 1326,
+     "div": 642,
+     "mul": 4560
+    },
+    "s2": {
+     "add": 637,
+     "cmp": 181,
+     "div": 50,
+     "mul": 794
+    },
+    "s3": {
+     "add": 875,
+     "cmp": 873,
+     "div": 84,
+     "mul": 1516
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.6695852279663086
+  },
+  {
+   "P_i": 14313,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 3214,
+    "cmp": 1510,
+    "div": 660,
+    "mul": 4738
+   },
+   "asm_glu_prime": {
+    "add": 1346,
+    "cmp": 636,
+    "div": 252,
+    "mul": 1962
+   },
+   "asm_glu_prime_total": 4196,
+   "asm_glu_total": 10122,
+   "assembly_prime_share_of_P_exact": "4196/14313",
+   "b115": 619,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 6,
+    "R": 48,
+    "bytes_per_saved_op_fing": "115/2963",
+    "bytes_per_saved_op_uni16": "391/2963",
+    "memo_fing": 230,
+    "memo_uni16": 782,
+    "ops_saved_by_memo": 5926
+   },
+   "c115": 6,
+   "composite_total_frozen": 20239,
+   "dominant_phase": "assembly",
+   "dominant_share_exact": "4196/14313",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 12
+   },
+   "k": 10,
+   "m_ord_glued": "PASS (6 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "15551/1301",
+    "Sprime_exact": "19796/1301",
+    "glued_exact": "15551/1301"
+   },
+   "memo_cut": 5926,
+   "n_glued_cells": 6,
+   "n_query": 1301,
+   "n_walls": 4,
+   "net": "rand10",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "15551/1301",
+    "frozen_perq_max": 16,
+    "max_measured": 16,
+    "mean_glued_exact_measured": "15551/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "4196/619",
+    "d2_gens": "1276/619",
+    "glue": "3688/619",
+    "pieces": "67/619",
+    "verify": "4074/619",
+    "walk": "1012/619"
+   },
+   "phase_shares_of_P": {
+    "assembly": "4196/14313",
+    "d2_gens": "1276/14313",
+    "glue": "3688/14313",
+    "pieces": "67/14313",
+    "verify": "1358/4771",
+    "walk": "1012/14313"
+   },
+   "phases_measured": {
+    "assembly": 10122,
+    "d2_gens": 1276,
+    "glue": 3688,
+    "pieces": 67,
+    "verify": 4074,
+    "walk": 1012
+   },
+   "pre5_measured_total": 10117,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "4245/1301",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "6207071/1415",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "14313/619",
+   "s1a_glued": {
+    "add": 934,
+    "cmp": 437,
+    "div": 204,
+    "mul": 1388
+   },
+   "sorts_memo_glued": {
+    "bs": 6,
+    "merge": 6,
+    "seps": 1,
+    "split": 7
+   },
+   "sorts_verbatim_glued": {
+    "bs": 6,
+    "merge": 6,
+    "seps": 1,
+    "split": 7
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 934,
+     "cmp": 437,
+     "div": 204,
+     "mul": 1388
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 267,
+     "cmp": 70,
+     "div": 26,
+     "mul": 346
+    },
+    "s3": {
+     "add": 145,
+     "cmp": 129,
+     "div": 22,
+     "mul": 228
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 934,
+     "cmp": 437,
+     "div": 204,
+     "mul": 1388
+    },
+    "s1b": {
+     "add": 934,
+     "cmp": 437,
+     "div": 204,
+     "mul": 1388
+    },
+    "s1c": {
+     "add": 934,
+     "cmp": 437,
+     "div": 204,
+     "mul": 1388
+    },
+    "s2": {
+     "add": 267,
+     "cmp": 70,
+     "div": 26,
+     "mul": 346
+    },
+    "s3": {
+     "add": 145,
+     "cmp": 129,
+     "div": 22,
+     "mul": 228
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.2203378677368164
+  },
+  {
+   "P_i": 9415,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 1740,
+    "cmp": 851,
+    "div": 370,
+    "mul": 2640
+   },
+   "asm_glu_prime": {
+    "add": 764,
+    "cmp": 375,
+    "div": 150,
+    "mul": 1128
+   },
+   "asm_glu_prime_total": 2417,
+   "asm_glu_total": 5601,
+   "assembly_prime_share_of_P_exact": "2417/9415",
+   "b115": 612,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 4,
+    "R": 30,
+    "bytes_per_saved_op_fing": "191/3184",
+    "bytes_per_saved_op_uni16": "123/796",
+    "memo_fing": 191,
+    "memo_uni16": 492,
+    "ops_saved_by_memo": 3184
+   },
+   "c115": 6,
+   "composite_total_frozen": 12599,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "580/1883",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 8
+   },
+   "k": 11,
+   "m_ord_glued": "PASS (4 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "20557/1301",
+    "Sprime_exact": "20687/1301",
+    "glued_exact": "18357/1301"
+   },
+   "memo_cut": 3184,
+   "n_glued_cells": 4,
+   "n_query": 1301,
+   "n_walls": 3,
+   "net": "rand11",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "18357/1301",
+    "frozen_perq_max": 16,
+    "max_measured": 16,
+    "mean_glued_exact_measured": "18357/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "2417/612",
+    "d2_gens": "637/306",
+    "glue": "725/153",
+    "pieces": "49/612",
+    "verify": "733/204",
+    "walk": "16/17"
+   },
+   "phase_shares_of_P": {
+    "assembly": "2417/9415",
+    "d2_gens": "182/1345",
+    "glue": "580/1883",
+    "pieces": "7/1345",
+    "verify": "2199/9415",
+    "walk": "576/9415"
+   },
+   "phases_measured": {
+    "assembly": 5601,
+    "d2_gens": 1274,
+    "glue": 2900,
+    "pieces": 49,
+    "verify": 2199,
+    "walk": 576
+   },
+   "pre5_measured_total": 6998,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2330/1301",
+    "gap_class": "positive",
+    "gap_exact": "2200/1301",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "11452703/2200",
+    "qstar_Sprime_variant_exact": "2449783/466",
+    "qstar_exact": "2449783/440"
+   },
+   "ratio_P_over_b115_exact": "9415/612",
+   "s1a_glued": {
+    "add": 488,
+    "cmp": 238,
+    "div": 110,
+    "mul": 756
+   },
+   "sorts_memo_glued": {
+    "bs": 6,
+    "merge": 3,
+    "seps": 1,
+    "split": 3
+   },
+   "sorts_verbatim_glued": {
+    "bs": 6,
+    "merge": 3,
+    "seps": 1,
+    "split": 3
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 488,
+     "cmp": 238,
+     "div": 110,
+     "mul": 756
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 165,
+     "cmp": 45,
+     "div": 18,
+     "mul": 212
+    },
+    "s3": {
+     "add": 111,
+     "cmp": 92,
+     "div": 22,
+     "mul": 160
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 488,
+     "cmp": 238,
+     "div": 110,
+     "mul": 756
+    },
+    "s1b": {
+     "add": 488,
+     "cmp": 238,
+     "div": 110,
+     "mul": 756
+    },
+    "s1c": {
+     "add": 488,
+     "cmp": 238,
+     "div": 110,
+     "mul": 756
+    },
+    "s2": {
+     "add": 165,
+     "cmp": 45,
+     "div": 18,
+     "mul": 212
+    },
+    "s3": {
+     "add": 111,
+     "cmp": 92,
+     "div": 22,
+     "mul": 160
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.1920149326324463
+  },
+  {
+   "P_i": 39747,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 5236,
+    "cmp": 2548,
+    "div": 1130,
+    "mul": 8228
+   },
+   "asm_glu_prime": {
+    "add": 2308,
+    "cmp": 1158,
+    "div": 434,
+    "mul": 3540
+   },
+   "asm_glu_prime_total": 7440,
+   "asm_glu_total": 17142,
+   "assembly_prime_share_of_P_exact": "2480/13249",
+   "b115": 1102,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 15
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 7,
+    "R": 58,
+    "bytes_per_saved_op_fing": "17/441",
+    "bytes_per_saved_op_uni16": "943/9702",
+    "memo_fing": 374,
+    "memo_uni16": 943,
+    "ops_saved_by_memo": 9702
+   },
+   "c115": 8,
+   "composite_total_frozen": 49449,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "6446/13249",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 14
+   },
+   "k": 12,
+   "m_ord_glued": "PASS (7 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "21665/1304",
+    "Sprime_exact": "13547/652",
+    "glued_exact": "21665/1304"
+   },
+   "memo_cut": 9702,
+   "n_glued_cells": 7,
+   "n_query": 1304,
+   "n_walls": 6,
+   "net": "rand12",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "21665/1304",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "21665/1304",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "3720/551",
+    "d2_gens": "2645/1102",
+    "glue": "9669/551",
+    "pieces": "97/551",
+    "verify": "7533/1102",
+    "walk": "2597/1102"
+   },
+   "phase_shares_of_P": {
+    "assembly": "2480/13249",
+    "d2_gens": "2645/39747",
+    "glue": "6446/13249",
+    "pieces": "194/39747",
+    "verify": "2511/13249",
+    "walk": "2597/39747"
+   },
+   "phases_measured": {
+    "assembly": 17142,
+    "d2_gens": 2645,
+    "glue": 19338,
+    "pieces": 194,
+    "verify": 7533,
+    "walk": 2597
+   },
+   "pre5_measured_total": 32307,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "5429/1304",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "51830088/5429",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "39747/1102",
+   "s1a_glued": {
+    "add": 1464,
+    "cmp": 695,
+    "div": 348,
+    "mul": 2344
+   },
+   "sorts_memo_glued": {
+    "bs": 11,
+    "merge": 6,
+    "seps": 7,
+    "split": 9
+   },
+   "sorts_verbatim_glued": {
+    "bs": 11,
+    "merge": 6,
+    "seps": 7,
+    "split": 9
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1464,
+     "cmp": 695,
+     "div": 348,
+     "mul": 2344
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 462,
+     "cmp": 100,
+     "div": 36,
+     "mul": 572
+    },
+    "s3": {
+     "add": 382,
+     "cmp": 363,
+     "div": 50,
+     "mul": 624
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1464,
+     "cmp": 695,
+     "div": 348,
+     "mul": 2344
+    },
+    "s1b": {
+     "add": 1464,
+     "cmp": 695,
+     "div": 348,
+     "mul": 2344
+    },
+    "s1c": {
+     "add": 1464,
+     "cmp": 695,
+     "div": 348,
+     "mul": 2344
+    },
+    "s2": {
+     "add": 462,
+     "cmp": 100,
+     "div": 36,
+     "mul": 572
+    },
+    "s3": {
+     "add": 382,
+     "cmp": 363,
+     "div": 50,
+     "mul": 624
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.7079198360443115
+  },
+  {
+   "P_i": 9262,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 1754,
+    "cmp": 818,
+    "div": 358,
+    "mul": 2556
+   },
+   "asm_glu_prime": {
+    "add": 734,
+    "cmp": 326,
+    "div": 138,
+    "mul": 1052
+   },
+   "asm_glu_prime_total": 2250,
+   "asm_glu_total": 5486,
+   "assembly_prime_share_of_P_exact": "1125/4631",
+   "b115": 619,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 4,
+    "R": 30,
+    "bytes_per_saved_op_fing": "181/3236",
+    "bytes_per_saved_op_uni16": "123/809",
+    "memo_fing": 181,
+    "memo_uni16": 492,
+    "ops_saved_by_memo": 3236
+   },
+   "c115": 6,
+   "composite_total_frozen": 12498,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "1458/4631",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 8
+   },
+   "k": 14,
+   "m_ord_glued": "PASS (4 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "17413/1301",
+    "Sprime_exact": "19371/1301",
+    "glued_exact": "13441/1301"
+   },
+   "memo_cut": 3236,
+   "n_glued_cells": 4,
+   "n_query": 1301,
+   "n_walls": 3,
+   "net": "rand14",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "13441/1301",
+    "frozen_perq_max": 16,
+    "max_measured": 16,
+    "mean_glued_exact_measured": "13441/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "2250/619",
+    "d2_gens": "1276/619",
+    "glue": "2916/619",
+    "pieces": "49/619",
+    "verify": "2195/619",
+    "walk": "576/619"
+   },
+   "phase_shares_of_P": {
+    "assembly": "1125/4631",
+    "d2_gens": "58/421",
+    "glue": "1458/4631",
+    "pieces": "49/9262",
+    "verify": "2195/9262",
+    "walk": "288/4631"
+   },
+   "phases_measured": {
+    "assembly": 5486,
+    "d2_gens": 1276,
+    "glue": 2916,
+    "pieces": 49,
+    "verify": 2195,
+    "walk": 576
+   },
+   "pre5_measured_total": 7012,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "5930/1301",
+    "gap_class": "positive",
+    "gap_exact": "3972/1301",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "3748181/1324",
+    "qstar_Sprime_variant_exact": "6024931/2965",
+    "qstar_exact": "6024931/1986"
+   },
+   "ratio_P_over_b115_exact": "9262/619",
+   "s1a_glued": {
+    "add": 510,
+    "cmp": 246,
+    "div": 110,
+    "mul": 752
+   },
+   "sorts_memo_glued": {
+    "bs": 3,
+    "merge": 0,
+    "seps": 1,
+    "split": 2
+   },
+   "sorts_verbatim_glued": {
+    "bs": 3,
+    "merge": 0,
+    "seps": 1,
+    "split": 2
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 510,
+     "cmp": 246,
+     "div": 110,
+     "mul": 752
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 163,
+     "cmp": 31,
+     "div": 16,
+     "mul": 212
+    },
+    "s3": {
+     "add": 61,
+     "cmp": 49,
+     "div": 12,
+     "mul": 88
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 510,
+     "cmp": 246,
+     "div": 110,
+     "mul": 752
+    },
+    "s1b": {
+     "add": 510,
+     "cmp": 246,
+     "div": 110,
+     "mul": 752
+    },
+    "s1c": {
+     "add": 510,
+     "cmp": 246,
+     "div": 110,
+     "mul": 752
+    },
+    "s2": {
+     "add": 163,
+     "cmp": 31,
+     "div": 16,
+     "mul": 212
+    },
+    "s3": {
+     "add": 61,
+     "cmp": 49,
+     "div": 12,
+     "mul": 88
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.18236374855041504
+  },
+  {
+   "P_i": 14201,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 3211,
+    "cmp": 1474,
+    "div": 656,
+    "mul": 4820
+   },
+   "asm_glu_prime": {
+    "add": 1369,
+    "cmp": 608,
+    "div": 248,
+    "mul": 2016
+   },
+   "asm_glu_prime_total": 4241,
+   "asm_glu_total": 10161,
+   "assembly_prime_share_of_P_exact": "4241/14201",
+   "b115": 615,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 6,
+    "R": 48,
+    "bytes_per_saved_op_fing": "67/1184",
+    "bytes_per_saved_op_uni16": "391/2960",
+    "memo_fing": 335,
+    "memo_uni16": 782,
+    "ops_saved_by_memo": 5920
+   },
+   "c115": 6,
+   "composite_total_frozen": 20121,
+   "dominant_phase": "assembly",
+   "dominant_share_exact": "4241/14201",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 12
+   },
+   "k": 16,
+   "m_ord_glued": "PASS (6 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "19236/1301",
+    "Sprime_exact": "20820/1301",
+    "glued_exact": "19236/1301"
+   },
+   "memo_cut": 5920,
+   "n_glued_cells": 6,
+   "n_query": 1301,
+   "n_walls": 4,
+   "net": "rand16",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "19236/1301",
+    "frozen_perq_max": 16,
+    "max_measured": 16,
+    "mean_glued_exact_measured": "19236/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "4241/615",
+    "d2_gens": "1274/615",
+    "glue": "29/5",
+    "pieces": "11/123",
+    "verify": "1357/205",
+    "walk": "331/205"
+   },
+   "phase_shares_of_P": {
+    "assembly": "4241/14201",
+    "d2_gens": "1274/14201",
+    "glue": "3567/14201",
+    "pieces": "5/1291",
+    "verify": "4071/14201",
+    "walk": "993/14201"
+   },
+   "phases_measured": {
+    "assembly": 10161,
+    "d2_gens": 1274,
+    "glue": 3567,
+    "pieces": 55,
+    "verify": 4071,
+    "walk": 993
+   },
+   "pre5_measured_total": 9960,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "1584/1301",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "1679591/144",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "14201/615",
+   "s1a_glued": {
+    "add": 921,
+    "cmp": 433,
+    "div": 204,
+    "mul": 1402
+   },
+   "sorts_memo_glued": {
+    "bs": 2,
+    "merge": 4,
+    "seps": 2,
+    "split": 4
+   },
+   "sorts_verbatim_glued": {
+    "bs": 2,
+    "merge": 4,
+    "seps": 2,
+    "split": 4
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 921,
+     "cmp": 433,
+     "div": 204,
+     "mul": 1402
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 316,
+     "cmp": 59,
+     "div": 24,
+     "mul": 406
+    },
+    "s3": {
+     "add": 132,
+     "cmp": 116,
+     "div": 20,
+     "mul": 208
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 921,
+     "cmp": 433,
+     "div": 204,
+     "mul": 1402
+    },
+    "s1b": {
+     "add": 921,
+     "cmp": 433,
+     "div": 204,
+     "mul": 1402
+    },
+    "s1c": {
+     "add": 921,
+     "cmp": 433,
+     "div": 204,
+     "mul": 1402
+    },
+    "s2": {
+     "add": 316,
+     "cmp": 59,
+     "div": 24,
+     "mul": 406
+    },
+    "s3": {
+     "add": 132,
+     "cmp": 116,
+     "div": 20,
+     "mul": 208
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.2362837791442871
+  },
+  {
+   "P_i": 54443,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 6638,
+    "cmp": 3233,
+    "div": 1460,
+    "mul": 11008
+   },
+   "asm_glu_prime": {
+    "add": 2758,
+    "cmp": 1327,
+    "div": 532,
+    "mul": 4440
+   },
+   "asm_glu_prime_total": 9057,
+   "asm_glu_total": 22339,
+   "assembly_prime_share_of_P_exact": "9057/54443",
+   "b115": 1208,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 16
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 8,
+    "R": 66,
+    "bytes_per_saved_op_fing": "367/13282",
+    "bytes_per_saved_op_uni16": "536/6641",
+    "memo_fing": 367,
+    "memo_uni16": 1072,
+    "ops_saved_by_memo": 13282
+   },
+   "c115": 9,
+   "composite_total_frozen": 67725,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "26760/54443",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 16
+   },
+   "k": 17,
+   "m_ord_glued": "PASS (8 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "8561/652",
+    "Sprime_exact": "3161/163",
+    "glued_exact": "17107/1304"
+   },
+   "memo_cut": 13282,
+   "n_glued_cells": 8,
+   "n_query": 1304,
+   "n_walls": 7,
+   "net": "rand17",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "17107/1304",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "17107/1304",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "9057/1208",
+    "d2_gens": "1913/604",
+    "glue": "3345/151",
+    "pieces": "363/1208",
+    "verify": "10879/1208",
+    "walk": "1779/604"
+   },
+   "phase_shares_of_P": {
+    "assembly": "9057/54443",
+    "d2_gens": "3826/54443",
+    "glue": "26760/54443",
+    "pieces": "363/54443",
+    "verify": "10879/54443",
+    "walk": "3558/54443"
+   },
+   "phases_measured": {
+    "assembly": 22339,
+    "d2_gens": 3826,
+    "glue": 26760,
+    "pieces": 363,
+    "verify": 10879,
+    "walk": 3558
+   },
+   "pre5_measured_total": 45386,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "8181/1304",
+    "gap_class": "positive",
+    "gap_exact": "15/1304",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "4627896",
+    "qstar_Sprime_variant_exact": "70993672/8181",
+    "qstar_exact": "70993672/15"
+   },
+   "ratio_P_over_b115_exact": "54443/1208",
+   "s1a_glued": {
+    "add": 1940,
+    "cmp": 953,
+    "div": 464,
+    "mul": 3284
+   },
+   "sorts_memo_glued": {
+    "bs": 8,
+    "merge": 6,
+    "seps": 2,
+    "split": 9
+   },
+   "sorts_verbatim_glued": {
+    "bs": 8,
+    "merge": 6,
+    "seps": 2,
+    "split": 9
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1940,
+     "cmp": 953,
+     "div": 464,
+     "mul": 3284
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 532,
+     "cmp": 97,
+     "div": 36,
+     "mul": 674
+    },
+    "s3": {
+     "add": 286,
+     "cmp": 277,
+     "div": 32,
+     "mul": 482
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1940,
+     "cmp": 953,
+     "div": 464,
+     "mul": 3284
+    },
+    "s1b": {
+     "add": 1940,
+     "cmp": 953,
+     "div": 464,
+     "mul": 3284
+    },
+    "s1c": {
+     "add": 1940,
+     "cmp": 953,
+     "div": 464,
+     "mul": 3284
+    },
+    "s2": {
+     "add": 532,
+     "cmp": 97,
+     "div": 36,
+     "mul": 674
+    },
+    "s3": {
+     "add": 286,
+     "cmp": 277,
+     "div": 32,
+     "mul": 482
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.4515490531921387
+  },
+  {
+   "P_i": 43345,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 5377,
+    "cmp": 2757,
+    "div": 1180,
+    "mul": 8776
+   },
+   "asm_glu_prime": {
+    "add": 2423,
+    "cmp": 1307,
+    "div": 460,
+    "mul": 3844
+   },
+   "asm_glu_prime_total": 8034,
+   "asm_glu_total": 18090,
+   "assembly_prime_share_of_P_exact": "8034/43345",
+   "b115": 1088,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 15
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 7,
+    "R": 54,
+    "bytes_per_saved_op_fing": "397/10056",
+    "bytes_per_saved_op_uni16": "293/3352",
+    "memo_fing": 397,
+    "memo_uni16": 879,
+    "ops_saved_by_memo": 10056
+   },
+   "c115": 8,
+   "composite_total_frozen": 53401,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "4604/8669",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 14
+   },
+   "k": 18,
+   "m_ord_glued": "PASS (7 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "21333/1304",
+    "Sprime_exact": "13007/652",
+    "glued_exact": "69/4"
+   },
+   "memo_cut": 10056,
+   "n_glued_cells": 7,
+   "n_query": 1304,
+   "n_walls": 6,
+   "net": "rand18",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "69/4",
+    "frozen_perq_max": 22,
+    "max_measured": 22,
+    "mean_glued_exact_measured": "69/4",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "4017/544",
+    "d2_gens": "1289/544",
+    "glue": "5755/272",
+    "pieces": "97/544",
+    "verify": "7001/1088",
+    "walk": "1259/544"
+   },
+   "phase_shares_of_P": {
+    "assembly": "8034/43345",
+    "d2_gens": "2578/43345",
+    "glue": "4604/8669",
+    "pieces": "194/43345",
+    "verify": "7001/43345",
+    "walk": "2518/43345"
+   },
+   "phases_measured": {
+    "assembly": 18090,
+    "d2_gens": 2578,
+    "glue": 23020,
+    "pieces": 194,
+    "verify": 7001,
+    "walk": 2518
+   },
+   "pre5_measured_total": 35311,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "440/163",
+    "gap_class": "negative",
+    "gap_exact": "-1161/1304",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "1413047/88",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "43345/1088",
+   "s1a_glued": {
+    "add": 1477,
+    "cmp": 725,
+    "div": 360,
+    "mul": 2466
+   },
+   "sorts_memo_glued": {
+    "bs": 10,
+    "merge": 9,
+    "seps": 12,
+    "split": 13
+   },
+   "sorts_verbatim_glued": {
+    "bs": 10,
+    "merge": 9,
+    "seps": 12,
+    "split": 13
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1477,
+     "cmp": 725,
+     "div": 360,
+     "mul": 2466
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 440,
+     "cmp": 107,
+     "div": 34,
+     "mul": 550
+    },
+    "s3": {
+     "add": 506,
+     "cmp": 475,
+     "div": 66,
+     "mul": 828
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1477,
+     "cmp": 725,
+     "div": 360,
+     "mul": 2466
+    },
+    "s1b": {
+     "add": 1477,
+     "cmp": 725,
+     "div": 360,
+     "mul": 2466
+    },
+    "s1c": {
+     "add": 1477,
+     "cmp": 725,
+     "div": 360,
+     "mul": 2466
+    },
+    "s2": {
+     "add": 440,
+     "cmp": 107,
+     "div": 34,
+     "mul": 550
+    },
+    "s3": {
+     "add": 506,
+     "cmp": 475,
+     "div": 66,
+     "mul": 828
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.7409179210662842
+  },
+  {
+   "P_i": 55783,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 8030,
+    "cmp": 4011,
+    "div": 1762,
+    "mul": 13226
+   },
+   "asm_glu_prime": {
+    "add": 3416,
+    "cmp": 1751,
+    "div": 650,
+    "mul": 5494
+   },
+   "asm_glu_prime_total": 11311,
+   "asm_glu_total": 27029,
+   "assembly_prime_share_of_P_exact": "11311/55783",
+   "b115": 1572,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 17
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 9,
+    "R": 76,
+    "bytes_per_saved_op_fing": "226/7859",
+    "bytes_per_saved_op_uni16": "1233/15718",
+    "memo_fing": 452,
+    "memo_uni16": 1233,
+    "ops_saved_by_memo": 15718
+   },
+   "c115": 10,
+   "composite_total_frozen": 71501,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "24149/55783",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 18
+   },
+   "k": 19,
+   "m_ord_glued": "PASS (9 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "19833/1306",
+    "Sprime_exact": "12268/653",
+    "glued_exact": "9914/653"
+   },
+   "memo_cut": 15718,
+   "n_glued_cells": 9,
+   "n_query": 1306,
+   "n_walls": 7,
+   "net": "rand19",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "9914/653",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "9914/653",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "11311/1572",
+    "d2_gens": "1927/786",
+    "glue": "24149/1572",
+    "pieces": "123/524",
+    "verify": "6251/786",
+    "walk": "1799/786"
+   },
+   "phase_shares_of_P": {
+    "assembly": "11311/55783",
+    "d2_gens": "3854/55783",
+    "glue": "24149/55783",
+    "pieces": "369/55783",
+    "verify": "1786/7969",
+    "walk": "514/7969"
+   },
+   "phases_measured": {
+    "assembly": 27029,
+    "d2_gens": 3854,
+    "glue": 24149,
+    "pieces": 369,
+    "verify": 12502,
+    "walk": 3598
+   },
+   "pre5_measured_total": 44472,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2354/653",
+    "gap_class": "positive",
+    "gap_exact": "5/1306",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "70799566/5",
+    "qstar_Sprime_variant_exact": "36426299/2354",
+    "qstar_exact": "72852598/5"
+   },
+   "ratio_P_over_b115_exact": "55783/1572",
+   "s1a_glued": {
+    "add": 2307,
+    "cmp": 1130,
+    "div": 556,
+    "mul": 3866
+   },
+   "sorts_memo_glued": {
+    "bs": 12,
+    "merge": 10,
+    "seps": 5,
+    "split": 16
+   },
+   "sorts_verbatim_glued": {
+    "bs": 12,
+    "merge": 10,
+    "seps": 5,
+    "split": 16
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 2307,
+     "cmp": 1130,
+     "div": 556,
+     "mul": 3866
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 622,
+     "cmp": 143,
+     "div": 44,
+     "mul": 794
+    },
+    "s3": {
+     "add": 487,
+     "cmp": 478,
+     "div": 50,
+     "mul": 834
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 2307,
+     "cmp": 1130,
+     "div": 556,
+     "mul": 3866
+    },
+    "s1b": {
+     "add": 2307,
+     "cmp": 1130,
+     "div": 556,
+     "mul": 3866
+    },
+    "s1c": {
+     "add": 2307,
+     "cmp": 1130,
+     "div": 556,
+     "mul": 3866
+    },
+    "s2": {
+     "add": 622,
+     "cmp": 143,
+     "div": 44,
+     "mul": 794
+    },
+    "s3": {
+     "add": 487,
+     "cmp": 478,
+     "div": 50,
+     "mul": 834
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.6688718795776367
+  },
+  {
+   "P_i": 54318,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 6612,
+    "cmp": 3204,
+    "div": 1464,
+    "mul": 10874
+   },
+   "asm_glu_prime": {
+    "add": 2762,
+    "cmp": 1338,
+    "div": 536,
+    "mul": 4414
+   },
+   "asm_glu_prime_total": 9050,
+   "asm_glu_total": 22154,
+   "assembly_prime_share_of_P_exact": "4525/27159",
+   "b115": 1238,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 16
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 8,
+    "R": 66,
+    "bytes_per_saved_op_fing": "5/182",
+    "bytes_per_saved_op_uni16": "67/819",
+    "memo_fing": 360,
+    "memo_uni16": 1072,
+    "ops_saved_by_memo": 13104
+   },
+   "c115": 9,
+   "composite_total_frozen": 67422,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "8851/18106",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 16
+   },
+   "k": 20,
+   "m_ord_glued": "PASS (8 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "20527/1305",
+    "Sprime_exact": "25747/1305",
+    "glued_exact": "19772/1305"
+   },
+   "memo_cut": 13104,
+   "n_glued_cells": 8,
+   "n_query": 1305,
+   "n_walls": 7,
+   "net": "rand20",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "19772/1305",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "19772/1305",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "4525/619",
+    "d2_gens": "1913/619",
+    "glue": "26553/1238",
+    "pieces": "363/1238",
+    "verify": "10885/1238",
+    "walk": "3641/1238"
+   },
+   "phase_shares_of_P": {
+    "assembly": "4525/27159",
+    "d2_gens": "1913/27159",
+    "glue": "8851/18106",
+    "pieces": "11/1646",
+    "verify": "10885/54318",
+    "walk": "331/4938"
+   },
+   "phases_measured": {
+    "assembly": 22154,
+    "d2_gens": 3826,
+    "glue": 26553,
+    "pieces": 363,
+    "verify": 10885,
+    "walk": 3641
+   },
+   "pre5_measured_total": 45268,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "1195/261",
+    "gap_class": "positive",
+    "gap_exact": "151/261",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "13853880/151",
+    "qstar_Sprime_variant_exact": "14176998/1195",
+    "qstar_exact": "14176998/151"
+   },
+   "ratio_P_over_b115_exact": "27159/619",
+   "s1a_glued": {
+    "add": 1925,
+    "cmp": 933,
+    "div": 464,
+    "mul": 3230
+   },
+   "sorts_memo_glued": {
+    "bs": 10,
+    "merge": 6,
+    "seps": 2,
+    "split": 8
+   },
+   "sorts_verbatim_glued": {
+    "bs": 10,
+    "merge": 6,
+    "seps": 2,
+    "split": 8
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1925,
+     "cmp": 933,
+     "div": 464,
+     "mul": 3230
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 531,
+     "cmp": 99,
+     "div": 38,
+     "mul": 668
+    },
+    "s3": {
+     "add": 306,
+     "cmp": 306,
+     "div": 34,
+     "mul": 516
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1925,
+     "cmp": 933,
+     "div": 464,
+     "mul": 3230
+    },
+    "s1b": {
+     "add": 1925,
+     "cmp": 933,
+     "div": 464,
+     "mul": 3230
+    },
+    "s1c": {
+     "add": 1925,
+     "cmp": 933,
+     "div": 464,
+     "mul": 3230
+    },
+    "s2": {
+     "add": 531,
+     "cmp": 99,
+     "div": 38,
+     "mul": 668
+    },
+    "s3": {
+     "add": 306,
+     "cmp": 306,
+     "div": 34,
+     "mul": 516
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 1.4768681526184082
+  },
+  {
+   "P_i": 25123,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 4515,
+    "cmp": 2157,
+    "div": 956,
+    "mul": 7111
+   },
+   "asm_glu_prime": {
+    "add": 1891,
+    "cmp": 895,
+    "div": 356,
+    "mul": 2911
+   },
+   "asm_glu_prime_total": 6053,
+   "asm_glu_total": 14739,
+   "assembly_prime_share_of_P_exact": "6053/25123",
+   "b115": 698,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 13
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 7,
+    "R": 56,
+    "bytes_per_saved_op_fing": "323/8686",
+    "bytes_per_saved_op_uni16": "911/8686",
+    "memo_fing": 323,
+    "memo_uni16": 911,
+    "ops_saved_by_memo": 8686
+   },
+   "c115": 7,
+   "composite_total_frozen": 33809,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "8094/25123",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 14
+   },
+   "k": 21,
+   "m_ord_glued": "PASS (7 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "195/14",
+    "Sprime_exact": "7215/434",
+    "glued_exact": "195/14"
+   },
+   "memo_cut": 8686,
+   "n_glued_cells": 7,
+   "n_query": 1302,
+   "n_walls": 5,
+   "net": "rand21",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "195/14",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "195/14",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "6053/698",
+    "d2_gens": "1289/349",
+    "glue": "4047/349",
+    "pieces": "79/349",
+    "verify": "6693/698",
+    "walk": "1547/698"
+   },
+   "phase_shares_of_P": {
+    "assembly": "6053/25123",
+    "d2_gens": "2578/25123",
+    "glue": "8094/25123",
+    "pieces": "158/25123",
+    "verify": "69/259",
+    "walk": "221/3589"
+   },
+   "phases_measured": {
+    "assembly": 14739,
+    "d2_gens": 2578,
+    "glue": 8094,
+    "pieces": 158,
+    "verify": 6693,
+    "walk": 1547
+   },
+   "pre5_measured_total": 19070,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "585/217",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "5451691/585",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "25123/698",
+   "s1a_glued": {
+    "add": 1312,
+    "cmp": 631,
+    "div": 300,
+    "mul": 2100
+   },
+   "sorts_memo_glued": {
+    "bs": 6,
+    "merge": 6,
+    "seps": 2,
+    "split": 5
+   },
+   "sorts_verbatim_glued": {
+    "bs": 6,
+    "merge": 6,
+    "seps": 2,
+    "split": 5
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1312,
+     "cmp": 631,
+     "div": 300,
+     "mul": 2100
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 380,
+     "cmp": 79,
+     "div": 30,
+     "mul": 486
+    },
+    "s3": {
+     "add": 199,
+     "cmp": 185,
+     "div": 26,
+     "mul": 325
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1312,
+     "cmp": 631,
+     "div": 300,
+     "mul": 2100
+    },
+    "s1b": {
+     "add": 1312,
+     "cmp": 631,
+     "div": 300,
+     "mul": 2100
+    },
+    "s1c": {
+     "add": 1312,
+     "cmp": 631,
+     "div": 300,
+     "mul": 2100
+    },
+    "s2": {
+     "add": 380,
+     "cmp": 79,
+     "div": 30,
+     "mul": 486
+    },
+    "s3": {
+     "add": 199,
+     "cmp": 185,
+     "div": 26,
+     "mul": 325
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.37268686294555664
+  },
+  {
+   "P_i": 25217,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 4567,
+    "cmp": 2200,
+    "div": 956,
+    "mul": 7215
+   },
+   "asm_glu_prime": {
+    "add": 1913,
+    "cmp": 914,
+    "div": 356,
+    "mul": 2955
+   },
+   "asm_glu_prime_total": 6138,
+   "asm_glu_total": 14938,
+   "assembly_prime_share_of_P_exact": "6138/25217",
+   "b115": 676,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 13
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 7,
+    "R": 56,
+    "bytes_per_saved_op_fing": "71/2200",
+    "bytes_per_saved_op_uni16": "911/8800",
+    "memo_fing": 284,
+    "memo_uni16": 911,
+    "ops_saved_by_memo": 8800
+   },
+   "c115": 7,
+   "composite_total_frozen": 34017,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "8107/25217",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 14
+   },
+   "k": 24,
+   "m_ord_glued": "PASS (7 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "619/42",
+    "Sprime_exact": "3589/217",
+    "glued_exact": "619/42"
+   },
+   "memo_cut": 8800,
+   "n_glued_cells": 7,
+   "n_query": 1302,
+   "n_walls": 5,
+   "net": "rand24",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "619/42",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "619/42",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "3069/338",
+    "d2_gens": "1289/338",
+    "glue": "8107/676",
+    "pieces": "79/338",
+    "verify": "6693/676",
+    "walk": "1543/676"
+   },
+   "phase_shares_of_P": {
+    "assembly": "6138/25217",
+    "d2_gens": "2578/25217",
+    "glue": "8107/25217",
+    "pieces": "158/25217",
+    "verify": "6693/25217",
+    "walk": "1543/25217"
+   },
+   "phases_measured": {
+    "assembly": 14938,
+    "d2_gens": 2578,
+    "glue": 8107,
+    "pieces": 158,
+    "verify": 6693,
+    "walk": 1543
+   },
+   "pre5_measured_total": 19079,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "335/186",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "4690362/335",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "25217/676",
+   "s1a_glued": {
+    "add": 1327,
+    "cmp": 643,
+    "div": 300,
+    "mul": 2130
+   },
+   "sorts_memo_glued": {
+    "bs": 6,
+    "merge": 6,
+    "seps": 2,
+    "split": 8
+   },
+   "sorts_verbatim_glued": {
+    "bs": 6,
+    "merge": 6,
+    "seps": 2,
+    "split": 8
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1327,
+     "cmp": 643,
+     "div": 300,
+     "mul": 2130
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 383,
+     "cmp": 82,
+     "div": 30,
+     "mul": 492
+    },
+    "s3": {
+     "add": 203,
+     "cmp": 189,
+     "div": 26,
+     "mul": 333
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1327,
+     "cmp": 643,
+     "div": 300,
+     "mul": 2130
+    },
+    "s1b": {
+     "add": 1327,
+     "cmp": 643,
+     "div": 300,
+     "mul": 2130
+    },
+    "s1c": {
+     "add": 1327,
+     "cmp": 643,
+     "div": 300,
+     "mul": 2130
+    },
+    "s2": {
+     "add": 383,
+     "cmp": 82,
+     "div": 30,
+     "mul": 492
+    },
+    "s3": {
+     "add": 203,
+     "cmp": 189,
+     "div": 26,
+     "mul": 333
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.37368297576904297
+  },
+  {
+   "P_i": 38747,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 6084,
+    "cmp": 2977,
+    "div": 1336,
+    "mul": 9682
+   },
+   "asm_glu_prime": {
+    "add": 2636,
+    "cmp": 1331,
+    "div": 504,
+    "mul": 4090
+   },
+   "asm_glu_prime_total": 8561,
+   "asm_glu_total": 20079,
+   "assembly_prime_share_of_P_exact": "8561/38747",
+   "b115": 1432,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 16
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 8,
+    "R": 66,
+    "bytes_per_saved_op_fing": "191/5759",
+    "bytes_per_saved_op_uni16": "536/5759",
+    "memo_fing": 382,
+    "memo_uni16": 1072,
+    "ops_saved_by_memo": 11518
+   },
+   "c115": 9,
+   "composite_total_frozen": 50265,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "16299/38747",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 16
+   },
+   "k": 26,
+   "m_ord_glued": "PASS (8 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "6938/435",
+    "Sprime_exact": "901/45",
+    "glued_exact": "6938/435"
+   },
+   "memo_cut": 11518,
+   "n_glued_cells": 8,
+   "n_query": 1305,
+   "n_walls": 6,
+   "net": "rand26",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "6938/435",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "6938/435",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "8561/1432",
+    "d2_gens": "1275/716",
+    "glue": "16299/1432",
+    "pieces": "47/358",
+    "verify": "8561/1432",
+    "walk": "647/358"
+   },
+   "phase_shares_of_P": {
+    "assembly": "8561/38747",
+    "d2_gens": "2550/38747",
+    "glue": "16299/38747",
+    "pieces": "188/38747",
+    "verify": "8561/38747",
+    "walk": "2588/38747"
+   },
+   "phases_measured": {
+    "assembly": 20079,
+    "d2_gens": 2550,
+    "glue": 16299,
+    "pieces": 188,
+    "verify": 8561,
+    "walk": 2588
+   },
+   "pre5_measured_total": 30186,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "1063/261",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "10112967/1063",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "38747/1432",
+   "s1a_glued": {
+    "add": 1724,
+    "cmp": 823,
+    "div": 416,
+    "mul": 2796
+   },
+   "sorts_memo_glued": {
+    "bs": 9,
+    "merge": 11,
+    "seps": 8,
+    "split": 15
+   },
+   "sorts_verbatim_glued": {
+    "bs": 9,
+    "merge": 11,
+    "seps": 8,
+    "split": 15
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1724,
+     "cmp": 823,
+     "div": 416,
+     "mul": 2796
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 519,
+     "cmp": 131,
+     "div": 40,
+     "mul": 642
+    },
+    "s3": {
+     "add": 393,
+     "cmp": 377,
+     "div": 48,
+     "mul": 652
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1724,
+     "cmp": 823,
+     "div": 416,
+     "mul": 2796
+    },
+    "s1b": {
+     "add": 1724,
+     "cmp": 823,
+     "div": 416,
+     "mul": 2796
+    },
+    "s1c": {
+     "add": 1724,
+     "cmp": 823,
+     "div": 416,
+     "mul": 2796
+    },
+    "s2": {
+     "add": 519,
+     "cmp": 131,
+     "div": 40,
+     "mul": 642
+    },
+    "s3": {
+     "add": 393,
+     "cmp": 377,
+     "div": 48,
+     "mul": 652
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.7921621799468994
+  },
+  {
+   "P_i": 39648,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 7061,
+    "cmp": 3486,
+    "div": 1578,
+    "mul": 11560
+   },
+   "asm_glu_prime": {
+    "add": 3027,
+    "cmp": 1528,
+    "div": 586,
+    "mul": 4828
+   },
+   "asm_glu_prime_total": 9969,
+   "asm_glu_total": 23685,
+   "assembly_prime_share_of_P_exact": "3323/13216",
+   "b115": 1438,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 16
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 9,
+    "R": 72,
+    "bytes_per_saved_op_fing": "118/3429",
+    "bytes_per_saved_op_uni16": "1169/13716",
+    "memo_fing": 472,
+    "memo_uni16": 1169,
+    "ops_saved_by_memo": 13716
+   },
+   "c115": 9,
+   "composite_total_frozen": 53364,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "3755/9912",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 18
+   },
+   "k": 29,
+   "m_ord_glued": "PASS (9 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "4076/261",
+    "Sprime_exact": "4880/261",
+    "glued_exact": "4076/261"
+   },
+   "memo_cut": 13716,
+   "n_glued_cells": 9,
+   "n_query": 1305,
+   "n_walls": 6,
+   "net": "rand29",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "4076/261",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "4076/261",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "9969/1438",
+    "d2_gens": "1275/719",
+    "glue": "7510/719",
+    "pieces": "94/719",
+    "verify": "4667/719",
+    "walk": "2587/1438"
+   },
+   "phase_shares_of_P": {
+    "assembly": "3323/13216",
+    "d2_gens": "425/6608",
+    "glue": "3755/9912",
+    "pieces": "47/9912",
+    "verify": "4667/19824",
+    "walk": "2587/39648"
+   },
+   "phases_measured": {
+    "assembly": 23685,
+    "d2_gens": 2550,
+    "glue": 15020,
+    "pieces": 188,
+    "verify": 9334,
+    "walk": 2587
+   },
+   "pre5_measured_total": 29679,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "268/87",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "862344/67",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "19824/719",
+   "s1a_glued": {
+    "add": 2017,
+    "cmp": 979,
+    "div": 496,
+    "mul": 3366
+   },
+   "sorts_memo_glued": {
+    "bs": 8,
+    "merge": 11,
+    "seps": 8,
+    "split": 13
+   },
+   "sorts_verbatim_glued": {
+    "bs": 8,
+    "merge": 11,
+    "seps": 8,
+    "split": 13
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 2017,
+     "cmp": 979,
+     "div": 496,
+     "mul": 3366
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 574,
+     "cmp": 129,
+     "div": 42,
+     "mul": 724
+    },
+    "s3": {
+     "add": 436,
+     "cmp": 420,
+     "div": 48,
+     "mul": 738
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 2017,
+     "cmp": 979,
+     "div": 496,
+     "mul": 3366
+    },
+    "s1b": {
+     "add": 2017,
+     "cmp": 979,
+     "div": 496,
+     "mul": 3366
+    },
+    "s1c": {
+     "add": 2017,
+     "cmp": 979,
+     "div": 496,
+     "mul": 3366
+    },
+    "s2": {
+     "add": 574,
+     "cmp": 129,
+     "div": 42,
+     "mul": 724
+    },
+    "s3": {
+     "add": 436,
+     "cmp": 420,
+     "div": 48,
+     "mul": 738
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.8060300350189209
+  },
+  {
+   "P_i": 14567,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 3322,
+    "cmp": 1541,
+    "div": 664,
+    "mul": 4877
+   },
+   "asm_glu_prime": {
+    "add": 1434,
+    "cmp": 661,
+    "div": 256,
+    "mul": 2077
+   },
+   "asm_glu_prime_total": 4428,
+   "asm_glu_total": 10404,
+   "assembly_prime_share_of_P_exact": "4428/14567",
+   "b115": 611,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 6,
+    "R": 48,
+    "bytes_per_saved_op_fing": "331/5976",
+    "bytes_per_saved_op_uni16": "391/2988",
+    "memo_fing": 331,
+    "memo_uni16": 782,
+    "ops_saved_by_memo": 5976
+   },
+   "c115": 6,
+   "composite_total_frozen": 20543,
+   "dominant_phase": "assembly",
+   "dominant_share_exact": "4428/14567",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 12
+   },
+   "k": 1,
+   "m_ord_glued": "PASS (6 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "19985/1301",
+    "Sprime_exact": "22094/1301",
+    "glued_exact": "19985/1301"
+   },
+   "memo_cut": 5976,
+   "n_glued_cells": 6,
+   "n_query": 1301,
+   "n_walls": 4,
+   "net": "rand01",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "19985/1301",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "19985/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "4428/611",
+    "d2_gens": "1302/611",
+    "glue": "3724/611",
+    "pieces": "55/611",
+    "verify": "4073/611",
+    "walk": "985/611"
+   },
+   "phase_shares_of_P": {
+    "assembly": "4428/14567",
+    "d2_gens": "186/2081",
+    "glue": "532/2081",
+    "pieces": "55/14567",
+    "verify": "4073/14567",
+    "walk": "985/14567"
+   },
+   "phases_measured": {
+    "assembly": 10404,
+    "d2_gens": 1302,
+    "glue": 3724,
+    "pieces": 55,
+    "verify": 4073,
+    "walk": 985
+   },
+   "pre5_measured_total": 10139,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "2109/1301",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "18951667/2109",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "14567/611",
+   "s1a_glued": {
+    "add": 944,
+    "cmp": 440,
+    "div": 204,
+    "mul": 1400
+   },
+   "sorts_memo_glued": {
+    "bs": 6,
+    "merge": 4,
+    "seps": 2,
+    "split": 6
+   },
+   "sorts_verbatim_glued": {
+    "bs": 6,
+    "merge": 4,
+    "seps": 2,
+    "split": 6
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 944,
+     "cmp": 440,
+     "div": 204,
+     "mul": 1400
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 317,
+     "cmp": 66,
+     "div": 26,
+     "mul": 404
+    },
+    "s3": {
+     "add": 173,
+     "cmp": 155,
+     "div": 26,
+     "mul": 273
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 944,
+     "cmp": 440,
+     "div": 204,
+     "mul": 1400
+    },
+    "s1b": {
+     "add": 944,
+     "cmp": 440,
+     "div": 204,
+     "mul": 1400
+    },
+    "s1c": {
+     "add": 944,
+     "cmp": 440,
+     "div": 204,
+     "mul": 1400
+    },
+    "s2": {
+     "add": 317,
+     "cmp": 66,
+     "div": 26,
+     "mul": 404
+    },
+    "s3": {
+     "add": 173,
+     "cmp": 155,
+     "div": 26,
+     "mul": 273
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.23406004905700684
+  },
+  {
+   "P_i": 42647,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 5027,
+    "cmp": 2413,
+    "div": 1134,
+    "mul": 8235
+   },
+   "asm_glu_prime": {
+    "add": 2101,
+    "cmp": 981,
+    "div": 414,
+    "mul": 3343
+   },
+   "asm_glu_prime_total": 6839,
+   "asm_glu_total": 16809,
+   "assembly_prime_share_of_P_exact": "6839/42647",
+   "b115": 1100,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 15
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 7,
+    "R": 54,
+    "bytes_per_saved_op_fing": "317/9970",
+    "bytes_per_saved_op_uni16": "879/9970",
+    "memo_fing": 317,
+    "memo_uni16": 879,
+    "ops_saved_by_memo": 9970
+   },
+   "c115": 8,
+   "composite_total_frozen": 52617,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "23479/42647",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 14
+   },
+   "k": 4,
+   "m_ord_glued": "PASS (7 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "4493/326",
+    "Sprime_exact": "5747/326",
+    "glued_exact": "8241/652"
+   },
+   "memo_cut": 9970,
+   "n_glued_cells": 7,
+   "n_query": 1304,
+   "n_walls": 6,
+   "net": "rand04",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "8241/652",
+    "frozen_perq_max": 16,
+    "max_measured": 16,
+    "mean_glued_exact_measured": "8241/652",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "6839/1100",
+    "d2_gens": "51/22",
+    "glue": "23479/1100",
+    "pieces": "97/550",
+    "verify": "3493/550",
+    "walk": "2599/1100"
+   },
+   "phase_shares_of_P": {
+    "assembly": "6839/42647",
+    "d2_gens": "2550/42647",
+    "glue": "23479/42647",
+    "pieces": "194/42647",
+    "verify": "6986/42647",
+    "walk": "2599/42647"
+   },
+   "phases_measured": {
+    "assembly": 16809,
+    "d2_gens": 2550,
+    "glue": 23479,
+    "pieces": 194,
+    "verify": 6986,
+    "walk": 2599
+   },
+   "pre5_measured_total": 35808,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "3253/652",
+    "gap_class": "positive",
+    "gap_exact": "745/652",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": "27088644/745",
+    "qstar_Sprime_variant_exact": "27805844/3253",
+    "qstar_exact": "27805844/745"
+   },
+   "ratio_P_over_b115_exact": "3877/100",
+   "s1a_glued": {
+    "add": 1463,
+    "cmp": 716,
+    "div": 360,
+    "mul": 2446
+   },
+   "sorts_memo_glued": {
+    "bs": 5,
+    "merge": 4,
+    "seps": 4,
+    "split": 7
+   },
+   "sorts_verbatim_glued": {
+    "bs": 5,
+    "merge": 4,
+    "seps": 4,
+    "split": 7
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 1463,
+     "cmp": 716,
+     "div": 360,
+     "mul": 2446
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 430,
+     "cmp": 72,
+     "div": 28,
+     "mul": 554
+    },
+    "s3": {
+     "add": 208,
+     "cmp": 193,
+     "div": 26,
+     "mul": 343
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 1463,
+     "cmp": 716,
+     "div": 360,
+     "mul": 2446
+    },
+    "s1b": {
+     "add": 1463,
+     "cmp": 716,
+     "div": 360,
+     "mul": 2446
+    },
+    "s1c": {
+     "add": 1463,
+     "cmp": 716,
+     "div": 360,
+     "mul": 2446
+    },
+    "s2": {
+     "add": 430,
+     "cmp": 72,
+     "div": 28,
+     "mul": 554
+    },
+    "s3": {
+     "add": 208,
+     "cmp": 193,
+     "div": 26,
+     "mul": 343
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.7232041358947754
+  },
+  {
+   "P_i": 13850,
+   "P_i_identity": "PASS (sum of six measured == composite_frozen - 2*sum(S1a_glued), exact both ways)",
+   "asm_glu": {
+    "add": 2598,
+    "cmp": 1184,
+    "div": 512,
+    "mul": 3667
+   },
+   "asm_glu_prime": {
+    "add": 1150,
+    "cmp": 528,
+    "div": 204,
+    "mul": 1603
+   },
+   "asm_glu_prime_total": 3485,
+   "asm_glu_total": 7961,
+   "assembly_prime_share_of_P_exact": "697/2770",
+   "b115": 597,
+   "battery": {
+    "cells_of_guard_delta": 0,
+    "q_counts": {
+     "grid": 1089,
+     "lcg": 200,
+     "vertices": 12
+    }
+   },
+   "byte_census_glued_memo": {
+    "I": 5,
+    "R": 42,
+    "bytes_per_saved_op_fing": "91/1492",
+    "bytes_per_saved_op_uni16": "685/4476",
+    "memo_fing": 273,
+    "memo_uni16": 685,
+    "ops_saved_by_memo": 4476
+   },
+   "c115": 6,
+   "composite_total_frozen": 18326,
+   "dominant_phase": "glue",
+   "dominant_share_exact": "4451/13850",
+   "exactness_leg_glued": "PASS (all four classes, both ways)",
+   "gates": {
+    "F1_both_runs": true,
+    "F3_enum_guard": true,
+    "M_GATE_exactness": true,
+    "M_GATE_product": true,
+    "M_ORD_glued": true,
+    "R_158": true,
+    "R_A_glued": true,
+    "R_B_glued": true,
+    "R_C_glued": true,
+    "R_F": true,
+    "R_P": true,
+    "R_Q": true,
+    "R_S": true,
+    "hit_census_glued": true
+   },
+   "hit_census_glued": {
+    "counted_ops_at_hit_sites": 0,
+    "sites": 10
+   },
+   "k": 25,
+   "m_ord_glued": "PASS (5 glued cells, order-sensitive)",
+   "means": {
+    "S_frozen_exact": "19088/1301",
+    "Sprime_exact": "22094/1301",
+    "glued_exact": "19088/1301"
+   },
+   "memo_cut": 4476,
+   "n_glued_cells": 5,
+   "n_query": 1301,
+   "n_walls": 4,
+   "net": "rand25",
+   "per_query": {
+    "dual_bad": 0,
+    "frozen_glued_exact": "19088/1301",
+    "frozen_perq_max": 17,
+    "max_measured": 17,
+    "mean_glued_exact_measured": "19088/1301",
+    "mismatches": 0
+   },
+   "phase_ratios_vs_b115": {
+    "assembly": "3485/597",
+    "d2_gens": "434/199",
+    "glue": "4451/597",
+    "pieces": "55/597",
+    "verify": "3568/597",
+    "walk": "989/597"
+   },
+   "phase_shares_of_P": {
+    "assembly": "697/2770",
+    "d2_gens": "651/6925",
+    "glue": "4451/13850",
+    "pieces": "11/2770",
+    "verify": "1784/6925",
+    "walk": "989/13850"
+   },
+   "phases_measured": {
+    "assembly": 7961,
+    "d2_gens": 1302,
+    "glue": 4451,
+    "pieces": 55,
+    "verify": 3568,
+    "walk": 989
+   },
+   "pre5_measured_total": 10365,
+   "premium_over_b115": true,
+   "product_identity_glued": true,
+   "qstar": {
+    "gap_Sprime_exact": "3006/1301",
+    "gap_class": "zero",
+    "gap_exact": "0",
+    "note_negative_class": "gap < 0: the MF-1 miss \u2014 no payback, the premium compounds",
+    "note_zero_class": "gap == 0: the F-1 recovery lands at exact parity \u2014 the compile premium never pays back per-query (undefined-for-payback, never fudged)",
+    "qplus_asymmetry_rider": "b115 is build-phase-only: the premium form implicitly prices the compiled side's cell production at zero (declared \u00a74, never presented as commensurate)",
+    "qplus_premium_form_exact": null,
+    "qstar_Sprime_variant_exact": "9009425/1503",
+    "qstar_exact": null
+   },
+   "ratio_P_over_b115_exact": "13850/597",
+   "s1a_glued": {
+    "add": 724,
+    "cmp": 328,
+    "div": 154,
+    "mul": 1032
+   },
+   "sorts_memo_glued": {
+    "bs": 6,
+    "merge": 4,
+    "seps": 2,
+    "split": 6
+   },
+   "sorts_verbatim_glued": {
+    "bs": 6,
+    "merge": 4,
+    "seps": 2,
+    "split": 6
+   },
+   "substages_cf_memo_glued": {
+    "s1a": {
+     "add": 724,
+     "cmp": 328,
+     "div": 154,
+     "mul": 1032
+    },
+    "s1b": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s1c": {
+     "add": 0,
+     "cmp": 0,
+     "div": 0,
+     "mul": 0
+    },
+    "s2": {
+     "add": 273,
+     "cmp": 65,
+     "div": 24,
+     "mul": 338
+    },
+    "s3": {
+     "add": 153,
+     "cmp": 135,
+     "div": 26,
+     "mul": 233
+    }
+   },
+   "substages_cf_verbatim_glued": {
+    "s1a": {
+     "add": 724,
+     "cmp": 328,
+     "div": 154,
+     "mul": 1032
+    },
+    "s1b": {
+     "add": 724,
+     "cmp": 328,
+     "div": 154,
+     "mul": 1032
+    },
+    "s1c": {
+     "add": 724,
+     "cmp": 328,
+     "div": 154,
+     "mul": 1032
+    },
+    "s2": {
+     "add": 273,
+     "cmp": 65,
+     "div": 24,
+     "mul": 338
+    },
+    "s3": {
+     "add": 153,
+     "cmp": 135,
+     "div": 26,
+     "mul": 233
+    }
+   },
+   "three_pass_identity_glued": "PASS (per class, all four)",
+   "time_total_sec": 0.23027706146240234
+  }
+ ],
+ "smoke": false,
+ "unit": 187,
+ "wallclock_s": 22.747581005096436
+}

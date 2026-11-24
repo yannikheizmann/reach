@@ -1,0 +1,102 @@
+--- E53-A: the root s-tables (candidate machinery)
+PASS A F3a t=-1/2 got=1 want=1
+PASS A F3a t=-1/4 got=3/4 want=3/4
+PASS A F3a t=0 got=0 want=0
+PASS A F3a t=1/4 got=1/4 want=1/4
+PASS A F3a t=1/2 got=1/2 want=1/2
+PASS A F3b t=-1/2 got=1 want=1
+PASS A F3b t=-1/4 got=3/4 want=3/4
+PASS A F3b t=0 got=0 want=0
+PASS A F3b t=1/4 got=1/16 want=1/16
+PASS A F3b t=1/2 got=1/4 want=1/4
+PASS A F3c t=-1/2 got=0 want=0
+PASS A F3c t=-1/4 got=0 want=0
+PASS A F3c t=0 got=0 want=0
+PASS A F3c t=1/4 got=0 want=0
+PASS A F3c t=1/2 got=0 want=0
+PASS A D11 t=-1/2 got=0 want=0
+PASS A D11 t=-1/4 got=0 want=0
+PASS A D11 t=0 got=0 want=0
+PASS A D11 t=1/4 got=0 want=0
+PASS A D11 t=1/2 got=0 want=0
+PASS A D12 t=-1/2 got=0 want=0
+PASS A D12 t=-1/4 got=0 want=0
+PASS A D12 t=0 got=0 want=0
+PASS A D12 t=1/4 got=0 want=0
+PASS A D12 t=1/2 got=-1/2 want=-1/2
+PASS A-frozen F3a == probe-17 docstring got=(Fraction(1, 1), Fraction(3, 4), Fraction(0, 1), Fraction(1, 4), Fraction(1, 2)) want=(Fraction(1, 1), Fraction(3, 4), Fraction(0, 1), Fraction(1, 4), Fraction(1, 2))
+PASS A-frozen F3b == probe-17 docstring got=(Fraction(1, 1), Fraction(3, 4), Fraction(0, 1), Fraction(1, 16), Fraction(1, 4)) want=(Fraction(1, 1), Fraction(3, 4), Fraction(0, 1), Fraction(1, 16), Fraction(1, 4))
+PASS A-frozen F3c == probe-17 docstring got=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) want=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+--- E53-B: VR-1 vs the R^4 K_t-vertex max
+PASS B F3a t=-1/2 got=1 want=1
+PASS B F3a t=-1/4 got=3/4 want=3/4
+PASS B F3a t=0 got=0 want=0
+PASS B F3a t=1/4 got=1/4 want=1/4
+PASS B F3a t=1/2 got=1/2 want=1/2
+PASS B F3b t=-1/2 got=1 want=1
+PASS B F3b t=-1/4 got=3/4 want=3/4
+PASS B F3b t=0 got=0 want=0
+PASS B F3b t=1/4 got=1/16 want=1/16
+PASS B F3b t=1/2 got=1/4 want=1/4
+PASS B F3c t=-1/2 got=0 want=0
+PASS B F3c t=-1/4 got=0 want=0
+PASS B F3c t=0 got=0 want=0
+PASS B F3c t=1/4 got=0 want=0
+PASS B F3c t=1/2 got=0 want=0
+PASS B D11 t=-1/2 got=0 want=0
+PASS B D11 t=-1/4 got=0 want=0
+PASS B D11 t=0 got=0 want=0
+PASS B D11 t=1/4 got=0 want=0
+PASS B D11 t=1/2 got=0 want=0
+PASS B D12 t=-1/2 got=0 want=0
+PASS B D12 t=-1/4 got=0 want=0
+PASS B D12 t=0 got=0 want=0
+PASS B D12 t=1/4 got=0 want=0
+PASS B D12 t=1/2 got=-1/2 want=-1/2
+--- E53-C: the L-bar census
+PASS C F3a B0>0 verts got=[(Fraction(1, 1), Fraction(-2, 1)), (Fraction(1, 1), Fraction(2, 1))] want=[(Fraction(1, 1), Fraction(-2, 1)), (Fraction(1, 1), Fraction(2, 1))]
+PASS C F3b B0>0 verts got=[(Fraction(1, 1), Fraction(-2, 1)), (Fraction(1, 1), Fraction(1, 1))] want=[(Fraction(1, 1), Fraction(-2, 1)), (Fraction(1, 1), Fraction(1, 1))]
+PASS C F3c dim L-bar == 1 (degenerate) got=True want=True
+PASS C F3c B0>0 verts empty got=[] want=[]
+PASS C D11 L-bar verts == pentagon got=[(Fraction(-2, 1), Fraction(0, 1)), (Fraction(-2, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(3, 2))] want=[(Fraction(-2, 1), Fraction(0, 1)), (Fraction(-2, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(3, 2))]
+PASS C D11 B0>0 verts == the fat 3 got=[(Fraction(-2, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(3, 2))] want=[(Fraction(-2, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(3, 2))]
+PASS C D11 fat: 3 non-collinear (det) got=True want=True
+PASS C D12 L-bar verts == pentagon got=[(Fraction(-2, 1), Fraction(0, 1)), (Fraction(-2, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(3, 2))] want=[(Fraction(-2, 1), Fraction(0, 1)), (Fraction(-2, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(3, 2))]
+PASS C D12 B0>0 verts == the fat 3 got=[(Fraction(-2, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(3, 2))] want=[(Fraction(-2, 1), Fraction(2, 1)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(3, 2))]
+PASS C D12 fat: 3 non-collinear (det) got=True want=True
+--- E53-D: the AQ chain
+PASS D D11 A1 at fat vertex (Fraction(-2, 1), Fraction(2, 1)) == 0 got=0 want=0
+PASS D D11 A1 at fat vertex (Fraction(0, 1), Fraction(2, 1)) == 0 got=0 want=0
+PASS D D11 A1 at fat vertex (Fraction(2, 1), Fraction(3, 2)) == 0 got=0 want=0
+PASS D D11 3-point interpolation == 0 got=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) want=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+PASS D D11 factoring A1 == 1*(x1-2) got=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) want=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+PASS D D11 sign law A_t <= 0 on the box (5t x 8) got=True want=True
+PASS D D12 A1 at fat vertex (Fraction(-2, 1), Fraction(2, 1)) == 0 got=0 want=0
+PASS D D12 A1 at fat vertex (Fraction(0, 1), Fraction(2, 1)) == 0 got=0 want=0
+PASS D D12 A1 at fat vertex (Fraction(2, 1), Fraction(3, 2)) == 0 got=0 want=0
+PASS D D12 3-point interpolation == 0 got=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) want=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+PASS D D12 factoring A1 == 1*(x1-2) got=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) want=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+PASS D D12 sign law A_t <= 0 on the box (5t x 8) got=True want=True
+PASS D D11 tracked vertex 0 feasible+min==0 (5t) got=True want=True
+PASS D D11 tracked vertex 1 feasible+min==0 (5t) got=True want=True
+PASS D D11 tracked vertex 2 feasible+min==0 (5t) got=True want=True
+PASS D D12 tracked vertex 0 quiet4+death(1/2) got=True want=True
+PASS D D12 tracked vertex 1 quiet4+death(1/2) got=True want=True
+PASS D D12 tracked vertex 2 quiet4+death(1/2) got=True want=True
+PASS D D11 attainer (2,0,0) min==0 (5t) got=True want=True
+--- E53-E: the F3a/F3b firing side
+PASS E F3a A1(2,1,2) == 1 got=1 want=1
+PASS E F3a A1(2,1,-2) == -3 got=-3 want=-3
+PASS E F3a up-corner (2,1+t,2): A==t, B==1 got=True want=True
+PASS E F3a down-corner (2,1+t,-2): A==-3t, B==1 got=True want=True
+PASS E F3b cap-corner (2,1+t,1+t): A==t^2, B==1 got=True want=True
+PASS E F3a s-down law min(-3t,1) at t=-1/2 got=1 want=1
+PASS E F3a s-down law min(-3t,1) at t=-1/4 got=3/4 want=3/4
+--- E53-F: the D12 death
+PASS F D12 attainer (2,-2,2) at t=1/2: min==-1/2 got=True want=True
+PASS F D12 window nonempty at t=2/5 got=True want=True
+PASS F D12 window empty at t=2/5+1/64 got=False want=False
+--- TOTALS: 92 checks, 92 PASS, 0 FAIL
+count contract: 92 == 92 OK
+runtime: 0.32 s
+VERDICT: ALL PASS

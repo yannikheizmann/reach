@@ -1,0 +1,988 @@
+{
+ "c1_limit_rider_verbatim": "this registration co-locates/carries preconditions with hits; it does NOT calibrate the one-seed law against a seed null.",
+ "cohort": {
+  "net_count": 24,
+  "nets": [
+   "bump-a0-s0",
+   "bump-a0-s1",
+   "bump-a0-s2",
+   "bump-a1-s0",
+   "bump-a1-s1",
+   "bump-a1-s2",
+   "fold-a0-s0",
+   "fold-a0-s1",
+   "fold-a0-s2",
+   "fold-a1-s0",
+   "fold-a1-s1",
+   "fold-a1-s2",
+   "pwl3-a0-s0",
+   "pwl3-a0-s1",
+   "pwl3-a0-s2",
+   "pwl3-a1-s0",
+   "pwl3-a1-s1",
+   "pwl3-a1-s2",
+   "xor4-a0-s0",
+   "xor4-a0-s1",
+   "xor4-a0-s2",
+   "xor4-a1-s0",
+   "xor4-a1-s1",
+   "xor4-a1-s2"
+  ],
+  "size_distribution_actual": {
+   "5,2": 1,
+   "6,2": 11,
+   "6,3": 12
+  },
+  "size_distribution_expected": {
+   "5,2": 1,
+   "6,2": 11,
+   "6,3": 12
+  },
+  "size_distribution_matches": true,
+  "the_5_2_net": [
+   "bump-a1-s2"
+  ]
+ },
+ "declared_observable_set": [
+  "multiplicity_within_grid_W2",
+  "multiplicity_within_grid_w3",
+  "multiplicity_within_net_joint_union",
+  "per_net_ratio_minus_2_pairs_in_grid_W2 (reproduction check ONLY)",
+  "xor4_shared_factor_web field inventory READ AT the \u03bb214 record",
+  "slot_reuse counts of 123/256 and 41/256 (per net, from own census)",
+  "zero_in_grid_W2 re-derivation (the degenerate v=0 pair never fires)",
+  "per-net T3 context counts read from the \u03bb214 record (context only)"
+ ],
+ "deliverable_i_multiplicity_census": {
+  "all_24_multiplicity_free_single_and_joint": true,
+  "nets_with_any_repeat": [],
+  "per_net": {
+   "bump-a0-s0": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "bump-a0-s1": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "bump-a0-s2": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "bump-a1-s0": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "bump-a1-s1": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "bump-a1-s2": {
+    "grid_W2": {
+     "distinct": 5,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 5
+    },
+    "grid_sizes_actual": {
+     "W2": 5,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 5,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 7,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 7
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "fold-a0-s0": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "fold-a0-s1": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "fold-a0-s2": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "fold-a1-s0": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "fold-a1-s1": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "fold-a1-s2": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "pwl3-a0-s0": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "pwl3-a0-s1": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "pwl3-a0-s2": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "pwl3-a1-s0": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "pwl3-a1-s1": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "pwl3-a1-s2": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "xor4-a0-s0": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "xor4-a0-s1": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "xor4-a0-s2": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 3
+    },
+    "grid_w3": {
+     "distinct": 3,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 3
+    },
+    "joint_union_within_net": {
+     "distinct": 9,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 9
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "xor4-a1-s0": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "xor4-a1-s1": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   },
+   "xor4-a1-s2": {
+    "grid_W2": {
+     "distinct": 6,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 6
+    },
+    "grid_sizes_actual": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_sizes_record": {
+     "W2": 6,
+     "w3": 2
+    },
+    "grid_w3": {
+     "distinct": 2,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 2
+    },
+    "joint_union_within_net": {
+     "distinct": 8,
+     "multiplicity_free": true,
+     "repeated_values": [],
+     "total": 8
+    },
+    "multiplicity_free": true,
+    "sizes_match": true
+   }
+  },
+  "registered_as": "the repeated-value precondition class NEVER fires on this substrate \u2014 any future precondition talk must mean cross-value structure, never multiplicity",
+  "reproduces_the_twice_first_hand_verification": true
+ },
+ "deliverable_ii_xor4_circularity_limit": {
+  "coextensiveness_by_construction": "a 'web' is definable only over hit triples (the recorded vocabulary has no hit-free web predicate), hence a grid-content census CANNOT separate precondition from hit on the xor4 side at this substrate.",
+  "coextensiveness_verified": true,
+  "registered_as": "the only grid-content observable proximate to the xor4 mechanism (web participation) is coextensive with the hit definition \u2014 the xor4-side seed concentration (xor4-a0 seeds 0/6/0) has NO grid-content handle at this substrate; any explanation must come from a later surface (a seed-null calibration or a training-dynamics surface), never from a grid census",
+  "slot_reuse_fact": {
+   "counts_123_over_256_in_xor4_net": {
+    "in_grid_W2": 0,
+    "in_grid_w3": 1,
+    "joint_within_net": 1
+   },
+   "counts_41_over_256_in_xor4_net": {
+    "in_grid_W2": 1,
+    "in_grid_w3": 0,
+    "joint_within_net": 1
+   },
+   "each_occurs_once_in_its_grid": true,
+   "each_participates_in_two_of_three_hit_products": true,
+   "gloss": "slot reuse in the ordered product triples, never grid multiplicity \u2014 123/256 (once, in grid_w3) and 41/256 (once, in grid_W2) each participate in TWO of the three hit products per the record's product_to_unique_grid_pair",
+   "participation_in_hit_products_per_record": {
+    "-75/128": 1,
+    "123/256": 2,
+    "41/256": 2,
+    "9/256": 1
+   }
+  },
+  "web_field_inventory": {
+   "all_named_fields_defined_on_the_hits": true,
+   "field_classes": {
+    "each_product_unique_pair": "hit_defined",
+    "identity_as_integers": "hit_defined",
+    "integer_identity_123_9_41_eq_150_41": "hit_defined",
+    "no_ratio_minus_2_pair_in_xor4_W2": "p1_family_observable (the FOLD-side precondition observable read on the xor4 net; grid-content, hit-free, NEVER a web predicate)",
+    "ordered_hits_found": "hit_defined",
+    "orderings_expected_3_factorial": "hit_defined",
+    "product_to_unique_grid_pair": "hit_defined",
+    "ratio_minus_2_pairs_in_xor4_W2": "p1_family_observable (the FOLD-side precondition observable read on the xor4 net; grid-content, hit-free, NEVER a web predicate)",
+    "single_product_multiset": "hit_defined"
+   },
+   "fields": {
+    "each_product_unique_pair": true,
+    "identity_as_integers": "123*(9+41) = 6150 = 150*41",
+    "integer_identity_123_9_41_eq_150_41": true,
+    "no_ratio_minus_2_pair_in_xor4_W2": true,
+    "ordered_hits_found": 6,
+    "orderings_expected_3_factorial": 6,
+    "product_to_unique_grid_pair": {
+     "-3075/32768": [
+      "-75/128",
+      "41/256"
+     ],
+     "1107/65536": [
+      "123/256",
+      "9/256"
+     ],
+     "5043/65536": [
+      "123/256",
+      "41/256"
+     ]
+    },
+    "ratio_minus_2_pairs_in_xor4_W2": [],
+    "single_product_multiset": true
+   },
+   "hit_defined_fields": [
+    "each_product_unique_pair",
+    "identity_as_integers",
+    "integer_identity_123_9_41_eq_150_41",
+    "ordered_hits_found",
+    "orderings_expected_3_factorial",
+    "product_to_unique_grid_pair",
+    "single_product_multiset"
+   ],
+   "hit_free_web_predicate_fields": [],
+   "hit_free_web_predicate_in_recorded_vocabulary": true,
+   "named_field_verifications": {
+    "each_product_unique_pair_recomputed_exact": true,
+    "each_product_unique_pair_record_true": true,
+    "integer_identity_123_9_41_eq_150_41_exact": true,
+    "ordered_hits_found_eq_record_hit_count_eq_6": true,
+    "orderings_expected_3_factorial_eq_6": true,
+    "product_pairs_exact_in_xor4_grids": true,
+    "product_to_unique_grid_pair_keys_are_hit_products": true,
+    "single_product_multiset_verified_at_record": true
+   },
+   "p1_family_fields": [
+    "no_ratio_minus_2_pair_in_xor4_W2",
+    "ratio_minus_2_pairs_in_xor4_W2"
+   ]
+  },
+  "xor4_a0_seed_concentration": {
+   "xor4-a0-s0": 0,
+   "xor4-a0-s1": 6,
+   "xor4-a0-s2": 0
+  }
+ },
+ "deliverable_iii_p1_reproduction": {
+  "byte_equal": true,
+  "canonical_sha256_expected": "13f1f9725dad4eeb7737e26828be533f70b01993f41759be605c2cf87aae72fa",
+  "canonical_sha256_mine": "13f1f9725dad4eeb7737e26828be533f70b01993f41759be605c2cf87aae72fa",
+  "deep_equal": true,
+  "divergent_nets": [],
+  "expected_source": "results-l214.json cohort_corollary.per_net_ratio_minus_2_pairs",
+  "fold_side_row": "\u03bb214's corollary carried: fold-a0-s0 the only carrier of 24, the sibling seeds empty \u2014 CO-LOCATED (carried)",
+  "nets_with_ratio_pairs": [
+   "fold-a0-s0"
+  ],
+  "per_net_ratio_minus_2_pairs": {
+   "bump-a0-s0": [],
+   "bump-a0-s1": [],
+   "bump-a0-s2": [],
+   "bump-a1-s0": [],
+   "bump-a1-s1": [],
+   "bump-a1-s2": [],
+   "fold-a0-s0": [
+    [
+     "-123/128",
+     "123/256"
+    ]
+   ],
+   "fold-a0-s1": [],
+   "fold-a0-s2": [],
+   "fold-a1-s0": [],
+   "fold-a1-s1": [],
+   "fold-a1-s2": [],
+   "pwl3-a0-s0": [],
+   "pwl3-a0-s1": [],
+   "pwl3-a0-s2": [],
+   "pwl3-a1-s0": [],
+   "pwl3-a1-s1": [],
+   "pwl3-a1-s2": [],
+   "xor4-a0-s0": [],
+   "xor4-a0-s1": [],
+   "xor4-a0-s2": [],
+   "xor4-a1-s0": [],
+   "xor4-a1-s1": [],
+   "xor4-a1-s2": []
+  }
+ },
+ "fold_a0_seed_concentration": {
+  "fold-a0-s0": 9,
+  "fold-a0-s1": 0,
+  "fold-a0-s2": 0
+ },
+ "idiom": "the \u03bb212/W16-D decided-by-the-frozen-record idiom \u2014 a REGISTRATION, decided by the frozen record, STATED ON THE SURFACE never hidden",
+ "kill_block": {
+  "any_kill_fired": false,
+  "kill_l214_p1_column_diverging": false,
+  "kill_multiplicity_census_failing_to_reproduce": false,
+  "kill_shopping_guard_new_undeclared_observable": false
+ },
+ "lane": "\u03bb219 (unit 235) W17-A \u2014 the precondition-closure registration",
+ "no_repo_imports_asserted": true,
+ "outcome_class": "MIXED-CLOSE (pre-declared at the skeleton \u00a72; decided by the frozen record)",
+ "provisional": "ALL REGISTERED OUTPUT PROVISIONAL \u00a728 \u2014 the orchestrator adjudicates at the machine records",
+ "registered_outcome": "the precondition-seed co-location question CLOSES MIXED: fold-side CO-LOCATED (carried); xor4-side UNANSWERABLE BY GRID CONTENT (the circularity limit); the corpus's grids multiplicity-free \u2014 the one-seed law's xor4-side concentration remains seed-residual with no arithmetic handle at this substrate.",
+ "results_timing_free": true,
+ "riders": {
+  "arithmetic_vs_activity": "arithmetic-layer content only, never an activity-layer claim",
+  "f226537": "never-structural-identity",
+  "lambda187_at_this_sample": true,
+  "per_net_counts_only": true,
+  "pooling_ban": "no union grids across nets, never merge \u2014 the joint union is WITHIN one net only"
+ },
+ "substrate": {
+  "l204_path": "audits/lambda204-cancellation-census/results-l204.json",
+  "l204_sha256": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+  "l204_sha_matches": true,
+  "l204_sha_pin": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+  "l214_path": "audits/lambda214-t15-structure/results-l214.json",
+  "l214_sha256": "83e9952435ac879273ddcae43666f23b0a3f0055e4d99387656cb5d92b188eb2",
+  "l214_sha_matches": true,
+  "l214_sha_pin": "83e9952435ac879273ddcae43666f23b0a3f0055e4d99387656cb5d92b188eb2",
+  "read_only": true
+ },
+ "t3_context_per_net": {
+  "bump-a0-s0": 0,
+  "bump-a0-s1": 0,
+  "bump-a0-s2": 0,
+  "bump-a1-s0": 0,
+  "bump-a1-s1": 0,
+  "bump-a1-s2": 0,
+  "fold-a0-s0": 9,
+  "fold-a0-s1": 0,
+  "fold-a0-s2": 0,
+  "fold-a1-s0": 0,
+  "fold-a1-s1": 0,
+  "fold-a1-s2": 0,
+  "pwl3-a0-s0": 0,
+  "pwl3-a0-s1": 0,
+  "pwl3-a0-s2": 0,
+  "pwl3-a1-s0": 0,
+  "pwl3-a1-s1": 0,
+  "pwl3-a1-s2": 0,
+  "xor4-a0-s0": 0,
+  "xor4-a0-s1": 6,
+  "xor4-a0-s2": 0,
+  "xor4-a1-s0": 0,
+  "xor4-a1-s1": 0,
+  "xor4-a1-s2": 0
+ },
+ "zero_in_grid_W2_recheck": {
+  "all_coincide": true,
+  "all_false": true,
+  "note": "zero_in_grid_W2 FALSE \u00d724 re-derived \u2014 the degenerate v = 0 ratio pair never fires on this cohort"
+ }
+}

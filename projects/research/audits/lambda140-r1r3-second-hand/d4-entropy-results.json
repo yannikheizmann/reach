@@ -1,0 +1,101 @@
+{
+ "load_bearing": {
+  "affected_279_disjoint_in_survivors": true,
+  "partition_9581_plus_279": true,
+  "emitted_distinct_64_and_20": true,
+  "per_net_change_real_all_279": true,
+  "H_stored_reproduces_registered_exact": true,
+  "H_clean_reproduces_registered_exact": true
+ },
+ "H_stored_mine": 11.52910086205841,
+ "H_stored_registered": 11.52910086205841,
+ "H_par": 13.287712379549449,
+ "frozen_convention_emitted64_stored64": {
+  "H_func_post_repair": 11.527527862565071,
+  "ratio_post_repair": 0.8675329156210965,
+  "distinct_func_post": 7923,
+  "abs_delta_ratio_vs_pre_repair_registered": 0.00011838000766484225
+ },
+ "mixed_convention_emitted20_stored64": {
+  "H_func_post_repair": 11.529303701815003,
+  "ratio_post_repair": 0.8676665608415233,
+  "distinct_func_post": 7931,
+  "abs_delta_H_vs_orchestrator_bfefeda": 6.519229600598919e-13,
+  "abs_delta_ratio_vs_orchestrator_bfefeda": 4.9182879990894435e-14,
+  "abs_delta_ratio_vs_pre_repair_registered": 1.5265212761961244e-05
+ },
+ "orchestrator_bfefeda_registered": {
+  "H_func_post_repair": 11.529303701814351,
+  "ratio_post_repair": 0.8676665608414741,
+  "distinct_func_post": 7931,
+  "reproduces_under": "MIXED key-length convention ONLY"
+ },
+ "catch_A_convention": "The orchestrator's post-repair numbers are the MIXED-convention values (emitted truncated to 20-hex vs full-64 stored; the transpose gives the same multiset structure). Under the census's frozen full-64 convention: H=11.527527862565071, ratio=0.8675329156210965, distinct=7923. D018 verdict unaffected (bounds/robustness/bar hold under both).",
+ "catch_B_collisions": {
+  "n_emitted": [
+   357,
+   458,
+   2228,
+   2307,
+   3092,
+   6616,
+   8128,
+   8981
+  ],
+  "pairs_emitted_to_stored_net": [
+   [
+    357,
+    1410
+   ],
+   [
+    458,
+    224
+   ],
+   [
+    2228,
+    6017
+   ],
+   [
+    2307,
+    3420
+   ],
+   [
+    2307,
+    8425
+   ],
+   [
+    3092,
+    4981
+   ],
+   [
+    6616,
+    3048
+   ],
+   [
+    6616,
+    5791
+   ],
+   [
+    8128,
+    7646
+   ],
+   [
+    8981,
+    8244
+   ]
+  ],
+  "claim_refuted": "orchestrator bfefeda: 'ZERO collisions with the 9,581 unchanged stored keys' \u2014 actual: 8",
+  "first_hand_confirmed_pairs": [
+   [
+    357,
+    1410
+   ],
+   [
+    8981,
+    8244
+   ]
+  ]
+ },
+ "g140_distinct_emitted_observation": 100,
+ "seconds": 0.022075891494750977
+}

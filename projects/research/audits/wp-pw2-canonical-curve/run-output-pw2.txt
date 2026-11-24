@@ -1,0 +1,71 @@
+WP-PW2 executor — start Sun Nov 22 19:27:23 CET 2026
+python 3.12.0, numpy 2.5.5
+SMOKE BATTERY (imported P-W1 battery + substrate pins)
+smoke done: 2 checks, 0 fails
+REGISTERED RUN
+  trained/pwl3-a0-s0 done
+  trained/pwl3-a0-s1 done
+  trained/pwl3-a0-s2 done
+  trained/pwl3-a2-s0 done
+  trained/pwl3-a2-s2 done
+  trained/xor4-a0-s0 done
+  trained/xor4-a0-s1 done
+  trained/xor4-a0-s2 done
+  trained/xor4-a1-s0 done
+  trained/xor4-a1-s2 done
+  trained/xor4-a2-s1 done
+  trained/fold-a0-s0 done
+  trained/fold-a0-s1 done
+  trained/fold-a0-s2 done
+  trained/fold-a1-s0 done
+  trained/fold-a1-s2 done
+  trained/fold-a2-s0 done
+  trained/fold-a2-s2 done
+  trained/bump-a0-s1 done
+  trained/bump-a1-s0 done
+  trained/bump-a1-s1 done
+  trained/bump-a2-s1 done
+  random/rnd-a0-s1 done
+  random/rnd-a1-s0 done
+  random/rnd-a1-s1 done
+  random/rnd-a1-s2 done
+  random/rnd-a2-s0 done
+  random/rnd-a2-s1 done
+  random/rnd-a2-s2 done
+determinism pass 2 ...
+  trained/pwl3-a0-s0 done
+  trained/pwl3-a0-s1 done
+  trained/pwl3-a0-s2 done
+  trained/pwl3-a2-s0 done
+  trained/pwl3-a2-s2 done
+  trained/xor4-a0-s0 done
+  trained/xor4-a0-s1 done
+  trained/xor4-a0-s2 done
+  trained/xor4-a1-s0 done
+  trained/xor4-a1-s2 done
+  trained/xor4-a2-s1 done
+  trained/fold-a0-s0 done
+  trained/fold-a0-s1 done
+  trained/fold-a0-s2 done
+  trained/fold-a1-s0 done
+  trained/fold-a1-s2 done
+  trained/fold-a2-s0 done
+  trained/fold-a2-s2 done
+  trained/bump-a0-s1 done
+  trained/bump-a1-s0 done
+  trained/bump-a1-s1 done
+  trained/bump-a2-s1 done
+  random/rnd-a0-s1 done
+  random/rnd-a1-s0 done
+  random/rnd-a1-s1 done
+  random/rnd-a1-s2 done
+  random/rnd-a2-s0 done
+  random/rnd-a2-s1 done
+  random/rnd-a2-s2 done
+
+================================================================
+B-K1 (headline): ENTROPY-COUPLING-ONLY (0 hits)
+B-K2: median addr_can/addr_orig ratio 0.6666666666666666; P-W1 B2 winners surviving canonicalization: 10/11
+TOTAL checks 114, FAILS 0
+end Sun Nov 22 19:28:07 CET 2026  wall 44.1s
+ALL PASS

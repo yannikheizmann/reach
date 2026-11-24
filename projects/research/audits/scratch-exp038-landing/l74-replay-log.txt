@@ -1,0 +1,372 @@
+NET rand23: 6 walls, 2 triple points
+  forms 21 (walls 6), atoms 885
+  iter 1: consistent over 289 pts (rank 136), ladder fails 50 (18.6s)
+  iter 2: consistent over 339 pts (rank 159), ladder fails 30 (43.2s)
+  iter 3: consistent over 369 pts (rank 170), ladder fails 6 (72.4s)
+  iter 4: consistent over 375 pts (rank 171), ladder fails 69 (104.6s)
+  iter 5: INCONSISTENT over 444 pts (rank 182) (144.0s)
+  certificate: 64 weights, 885/885 atoms, integral f = 1, verified=True
+  localization: {'support': 64, 'd2_min': '5/72', 'd2_median': '85/36', 'mass_within_quarter': '0'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 64 vs 64, pts 444 vs 444) [158.8s replay]
+  forms 29 (walls 6), atoms 1685
+  iter 1: consistent over 289 pts (rank 186), ladder fails 76 (55.2s)
+  iter 2: consistent over 365 pts (rank 243), ladder fails 130 (151.6s)
+  iter 3: consistent over 495 pts (rank 299), ladder fails 42 (313.7s)
+  iter 4: INCONSISTENT over 537 pts (rank 331) (502.6s)
+  certificate: 153 weights, 1685/1685 atoms, integral f = 1, verified=True
+  localization: {'support': 153, 'd2_min': '13/576', 'd2_median': '1585/324', 'mass_within_quarter': '36790915392000/1047020120521705621'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 153 vs 153, pts 537 vs 537) [579.7s replay]
+NET rand06: 7 walls, 3 triple points
+  forms 27 (walls 7), atoms 1461
+  iter 1: consistent over 289 pts (rank 108), ladder fails 21 (21.3s)
+  iter 2: consistent over 310 pts (rank 128), ladder fails 46 (49.2s)
+  iter 3: consistent over 356 pts (rank 164), ladder fails 71 (95.9s)
+  iter 4: consistent over 427 pts (rank 211), ladder fails 1 (184.3s)
+  iter 5: consistent over 428 pts (rank 212), ladder fails 0 (273.1s)
+  cell-wise: False over 206 cells (93 bad) (273.4s)
+  iter 6: consistent over 438 pts (rank 222), ladder fails 11 (364.9s)
+  iter 7: consistent over 449 pts (rank 232), ladder fails 50 (458.8s)
+  iter 8: consistent over 499 pts (rank 236), ladder fails 60 (568.0s)
+  iter 9: INCONSISTENT over 559 pts (rank 250) (691.4s)
+  certificate: 110 weights, 1461/1461 atoms, integral f = 1, verified=True
+  localization: {'support': 110, 'd2_min': '1/263538', 'd2_median': '4589/2178', 'mass_within_quarter': '17230591655546556375/6219455587416866298337811'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 110 vs 110, pts 559 vs 559) [751.4s replay]
+  forms 44 (walls 7), atoms 3875
+  iter 1: consistent over 289 pts (rank 162), ladder fails 68 (92.8s)
+  iter 2: consistent over 357 pts (rank 216), ladder fails 38 (305.1s)
+  iter 3: consistent over 395 pts (rank 252), ladder fails 131 (596.2s)
+  iter 4: consistent over 526 pts (rank 357), ladder fails 8 (1205.4s)
+  iter 5: consistent over 534 pts (rank 365), ladder fails 2 (1834.7s)
+  iter 6: consistent over 536 pts (rank 366), ladder fails 35 (2470.8s)
+  iter 7: consistent over 571 pts (rank 386), ladder fails 49 (3158.7s)
+  iter 8: consistent over 620 pts (rank 392), ladder fails 2 (3882.3s)
+  iter 9: consistent over 622 pts (rank 394), ladder fails 9 (4609.9s)
+  iter 10: consistent over 631 pts (rank 403), ladder fails 87 (5376.6s)
+  iter 11: consistent over 718 pts (rank 487), ladder fails 13 (6452.6s)
+  iter 12: consistent over 731 pts (rank 491), ladder fails 26 (7540.8s)
+  iter 13: consistent over 757 pts (rank 494), ladder fails 101 (8701.0s)
+  iter 14: consistent over 858 pts (rank 555), ladder fails 0 (10139.4s)
+  cell-wise: False over 507 cells (435 bad) (10140.7s)
+  iter 15: INCONSISTENT over 876 pts (rank 569) (11660.5s)
+  certificate: 139 weights, 3875/3875 atoms, integral f = 1, verified=True
+  localization: {'support': 139, 'd2_min': '0', 'd2_median': '97/144', 'mass_within_quarter': '943780186089638216253705/4645160363134733941839002797'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 139 vs 139, pts 876 vs 876) [12550.4s replay]
+NET rand19: 7 walls, 3 triple points
+  forms 16 (walls 7), atoms 515
+  iter 1: INCONSISTENT over 289 pts (rank 71) (3.2s)
+  certificate: 38 weights, 515/515 atoms, integral f = 1, verified=True
+  localization: {'support': 38, 'd2_min': '17/450', 'd2_median': '12497/450', 'mass_within_quarter': '12892880/61030322057543'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 38 vs 38, pts 289 vs 289) [4.7s replay]
+  forms 21 (walls 7), atoms 885
+  iter 1: INCONSISTENT over 289 pts (rank 102) (10.6s)
+  certificate: 58 weights, 885/885 atoms, integral f = 1, verified=True
+  localization: {'support': 58, 'd2_min': '349/900', 'd2_median': '25609/900', 'mass_within_quarter': '0'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 58 vs 58, pts 289 vs 289) [13.5s replay]
+NET rand10: 4 walls, 1 triple points
+  forms 16 (walls 4), atoms 515
+  iter 1: INCONSISTENT over 289 pts (rank 101) (4.5s)
+  certificate: 96 weights, 515/515 atoms, integral f = 1, verified=True
+  localization: {'support': 96, 'd2_min': '5/18', 'd2_median': '685/36', 'mass_within_quarter': '0'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 96 vs 96, pts 289 vs 289) [6.6s replay]
+  forms 21 (walls 4), atoms 885
+  iter 1: INCONSISTENT over 289 pts (rank 139) (16.6s)
+  certificate: 111 weights, 885/885 atoms, integral f = 1, verified=True
+  localization: {'support': 111, 'd2_min': '1/9', 'd2_median': '769/36', 'mass_within_quarter': '0'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 111 vs 111, pts 289 vs 289) [20.9s replay]
+NET rand11: 3 walls, 1 triple points
+  forms 14 (walls 3), atoms 395
+  iter 1: INCONSISTENT over 289 pts (rank 74) (4.7s)
+  certificate: 55 weights, 395/395 atoms, integral f = 1, verified=True
+  localization: {'support': 55, 'd2_min': '5/36', 'd2_median': '485/36', 'mass_within_quarter': '0'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 55 vs 55, pts 289 vs 289) [6.3s replay]
+  forms 17 (walls 3), atoms 581
+  iter 1: INCONSISTENT over 289 pts (rank 99) (8.8s)
+  certificate: 40 weights, 581/581 atoms, integral f = 1, verified=True
+  localization: {'support': 40, 'd2_min': '1/18', 'd2_median': '85/18', 'mass_within_quarter': '5/1452'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 40 vs 40, pts 289 vs 289) [11.8s replay]
+NET rand21: 5 walls, 2 triple points
+  forms 14 (walls 5), atoms 395
+  iter 1: INCONSISTENT over 289 pts (rank 77) (4.1s)
+  certificate: 71 weights, 395/395 atoms, integral f = 1, verified=True
+  localization: {'support': 71, 'd2_min': '29/225', 'd2_median': '5233/450', 'mass_within_quarter': '0'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 71 vs 71, pts 289 vs 289) [5.6s replay]
+  forms 18 (walls 5), atoms 651
+  iter 1: consistent over 289 pts (rank 101), ladder fails 3 (8.4s)
+  iter 2: consistent over 292 pts (rank 104), ladder fails 34 (17.4s)
+  iter 3: INCONSISTENT over 326 pts (rank 113) (27.6s)
+  certificate: 105 weights, 651/651 atoms, integral f = 1, verified=True
+  localization: {'support': 105, 'd2_min': '37/1800', 'd2_median': '1649/225', 'mass_within_quarter': '246644264090814670080000/62570033433964540974756924397'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 105 vs 105, pts 326 vs 326) [31.2s replay]
+NET rand17: 7 walls, 3 triple points
+  forms 22 (walls 7), atoms 971
+  iter 1: consistent over 289 pts (rank 116), ladder fails 44 (22.8s)
+  iter 2: INCONSISTENT over 333 pts (rank 130) (48.9s)
+  certificate: 48 weights, 971/971 atoms, integral f = 1, verified=True
+  localization: {'support': 48, 'd2_min': '0', 'd2_median': '389/72', 'mass_within_quarter': '6846525/1126712182'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 48 vs 48, pts 333 vs 333) [58.1s replay]
+  forms 32 (walls 7), atoms 2051
+  iter 1: consistent over 289 pts (rank 162), ladder fails 138 (69.2s)
+  iter 2: consistent over 427 pts (rank 245), ladder fails 18 (207.5s)
+  iter 3: consistent over 445 pts (rank 252), ladder fails 3 (351.8s)
+  iter 4: INCONSISTENT over 448 pts (rank 252) (495.8s)
+  certificate: 106 weights, 2051/2051 atoms, integral f = 1, verified=True
+  localization: {'support': 106, 'd2_min': '1/36', 'd2_median': '13/4', 'mass_within_quarter': '750760711361813250/510423331996464391387'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 106 vs 106, pts 448 vs 448) [549.0s replay]
+NET rand25: 4 walls, 1 triple points
+  forms 16 (walls 4), atoms 515
+  iter 1: consistent over 289 pts (rank 77), ladder fails 28 (6.2s)
+  iter 2: consistent over 317 pts (rank 89), ladder fails 13 (13.8s)
+  iter 3: consistent over 330 pts (rank 94), ladder fails 16 (21.5s)
+  iter 4: consistent over 346 pts (rank 97), ladder fails 3 (31.9s)
+  iter 5: consistent over 349 pts (rank 100), ladder fails 62 (44.0s)
+  iter 6: consistent over 411 pts (rank 108), ladder fails 3 (55.5s)
+  iter 7: INCONSISTENT over 414 pts (rank 108) (66.2s)
+  certificate: 103 weights, 515/515 atoms, integral f = 1, verified=True
+  localization: {'support': 103, 'd2_min': '5/1152', 'd2_median': '565/144', 'mass_within_quarter': '2757552705377888868922971274076405000/918563776443251338830046704656563310457551'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 103 vs 103, pts 414 vs 414) [72.2s replay]
+  forms 21 (walls 4), atoms 885
+  iter 1: consistent over 289 pts (rank 113), ladder fails 28 (20.2s)
+  iter 2: consistent over 317 pts (rank 129), ladder fails 7 (46.0s)
+  iter 3: consistent over 324 pts (rank 134), ladder fails 16 (72.3s)
+  iter 4: consistent over 340 pts (rank 137), ladder fails 73 (108.7s)
+  iter 5: consistent over 413 pts (rank 146), ladder fails 29 (147.7s)
+  iter 6: consistent over 442 pts (rank 150), ladder fails 43 (192.5s)
+  iter 7: consistent over 485 pts (rank 167), ladder fails 60 (251.0s)
+  iter 8: consistent over 545 pts (rank 172), ladder fails 0 (319.4s)
+  cell-wise: False over 119 cells (119 bad) (319.6s)
+  iter 9: INCONSISTENT over 574 pts (rank 177) (384.3s)
+  certificate: 151 weights, 885/885 atoms, integral f = 1, verified=True
+  localization: {'support': 151, 'd2_min': '25/2304', 'd2_median': '169/36', 'mass_within_quarter': '558831526058527762214126651953171277766978772200000/1812940135430907023184643467484196192763697344565453259'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 151 vs 151, pts 574 vs 574) [410.6s replay]
+NET rand24: 5 walls, 2 triple points
+  forms 19 (walls 5), atoms 725
+  iter 1: consistent over 289 pts (rank 111), ladder fails 37 (10.3s)
+  iter 2: INCONSISTENT over 326 pts (rank 118) (23.0s)
+  certificate: 53 weights, 725/725 atoms, integral f = 1, verified=True
+  localization: {'support': 53, 'd2_min': '49/900', 'd2_median': '2509/900', 'mass_within_quarter': '7901583301085635161/234050691856806005365'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 53 vs 53, pts 326 vs 326) [26.9s replay]
+  forms 27 (walls 5), atoms 1461
+  iter 1: consistent over 289 pts (rank 156), ladder fails 170 (33.5s)
+  iter 2: INCONSISTENT over 459 pts (rank 210) (125.7s)
+  certificate: 37 weights, 1461/1461 atoms, integral f = 1, verified=True
+  localization: {'support': 37, 'd2_min': '1/3600', 'd2_median': '1037/450', 'mass_within_quarter': '25669787401720/115837931937249'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 37 vs 37, pts 459 vs 459) [152.4s replay]
+NET rand14: 3 walls, 1 triple points
+  forms 14 (walls 3), atoms 395
+  iter 1: consistent over 289 pts (rank 77), ladder fails 10 (4.8s)
+  iter 2: INCONSISTENT over 299 pts (rank 77) (9.7s)
+  certificate: 67 weights, 395/395 atoms, integral f = 1, verified=True
+  localization: {'support': 67, 'd2_min': '25/576', 'd2_median': '9769/576', 'mass_within_quarter': '385792622642191564800/115839588142623410630827621'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 67 vs 67, pts 299 vs 299) [11.2s replay]
+  forms 17 (walls 3), atoms 581
+  iter 1: consistent over 289 pts (rank 92), ladder fails 24 (8.3s)
+  iter 2: INCONSISTENT over 313 pts (rank 97) (17.1s)
+  certificate: 82 weights, 581/581 atoms, integral f = 1, verified=True
+  localization: {'support': 82, 'd2_min': '25/576', 'd2_median': '9769/576', 'mass_within_quarter': '21466388754461633282488956361000/49746122517562280208327109209945241'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 82 vs 82, pts 313 vs 313) [20.0s replay]
+NET rand16: 4 walls, 1 triple points
+  forms 15 (walls 4), atoms 453
+  iter 1: consistent over 289 pts (rank 69), ladder fails 3 (4.2s)
+  iter 2: INCONSISTENT over 292 pts (rank 71) (8.5s)
+  certificate: 59 weights, 453/453 atoms, integral f = 1, verified=True
+  localization: {'support': 59, 'd2_min': '5/144', 'd2_median': '533/144', 'mass_within_quarter': '19918802750150304/21632115876121258117'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 59 vs 59, pts 292 vs 292) [10.3s replay]
+  forms 19 (walls 4), atoms 725
+  iter 1: consistent over 289 pts (rank 93), ladder fails 7 (10.9s)
+  iter 2: consistent over 296 pts (rank 100), ladder fails 35 (23.0s)
+  iter 3: INCONSISTENT over 331 pts (rank 115) (37.3s)
+  certificate: 82 weights, 725/725 atoms, integral f = 1, verified=True
+  localization: {'support': 82, 'd2_min': '5/144', 'd2_median': '533/144', 'mass_within_quarter': '63712440811032288041593386700875/66098002653137739384871098094082549'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 82 vs 82, pts 331 vs 331) [42.6s replay]
+NET rand07: 7 walls, 3 triple points
+  forms 27 (walls 7), atoms 1461
+  iter 1: consistent over 289 pts (rank 139), ladder fails 52 (25.4s)
+  iter 2: INCONSISTENT over 341 pts (rank 182) (73.3s)
+  certificate: 52 weights, 1461/1461 atoms, integral f = 1, verified=True
+  localization: {'support': 52, 'd2_min': '1/196', 'd2_median': '5/4', 'mass_within_quarter': '630721912320/58757176967477'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 52 vs 52, pts 341 vs 341) [102.3s replay]
+  forms 42 (walls 7), atoms 3531
+  iter 1: consistent over 289 pts (rank 191), ladder fails 100 (87.1s)
+  iter 2: INCONSISTENT over 389 pts (rank 270) (306.6s)
+  certificate: 30 weights, 3531/3531 atoms, integral f = 1, verified=True
+  localization: {'support': 30, 'd2_min': '1/196', 'd2_median': '233/392', 'mass_within_quarter': '4205520/327857881'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 30 vs 30, pts 389 vs 389) [423.0s replay]
+NET rand05: 4 walls, 1 triple points
+  forms 15 (walls 4), atoms 453
+  iter 1: consistent over 289 pts (rank 87), ladder fails 16 (4.2s)
+  iter 2: consistent over 305 pts (rank 96), ladder fails 25 (9.1s)
+  iter 3: consistent over 330 pts (rank 103), ladder fails 12 (15.8s)
+  iter 4: INCONSISTENT over 342 pts (rank 109) (21.8s)
+  certificate: 88 weights, 453/453 atoms, integral f = 1, verified=True
+  localization: {'support': 88, 'd2_min': '1/36', 'd2_median': '277/36', 'mass_within_quarter': '866012462900/23470838342213321997'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 88 vs 88, pts 342 vs 342) [25.9s replay]
+  forms 20 (walls 4), atoms 803
+  iter 1: consistent over 289 pts (rank 121), ladder fails 16 (14.1s)
+  iter 2: consistent over 305 pts (rank 131), ladder fails 36 (30.6s)
+  iter 3: consistent over 341 pts (rank 145), ladder fails 10 (51.4s)
+  iter 4: consistent over 351 pts (rank 151), ladder fails 22 (74.8s)
+  iter 5: INCONSISTENT over 373 pts (rank 166) (100.0s)
+  certificate: 140 weights, 803/803 atoms, integral f = 1, verified=True
+  localization: {'support': 140, 'd2_min': '1/36', 'd2_median': '49/9', 'mass_within_quarter': '52556998483489500000/240238780478173424617804965319'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 140 vs 140, pts 373 vs 373) [110.8s replay]
+NET rand15: 4 walls, 1 triple points
+  forms 15 (walls 4), atoms 453
+  iter 1: consistent over 289 pts (rank 80), ladder fails 31 (6.4s)
+  iter 2: consistent over 320 pts (rank 90), ladder fails 3 (13.3s)
+  iter 3: consistent over 323 pts (rank 91), ladder fails 8 (20.8s)
+  iter 4: consistent over 331 pts (rank 93), ladder fails 18 (29.5s)
+  iter 5: INCONSISTENT over 349 pts (rank 94) (37.2s)
+  certificate: 83 weights, 453/453 atoms, integral f = 1, verified=True
+  localization: {'support': 83, 'd2_min': '25/1296', 'd2_median': '605/162', 'mass_within_quarter': '24103881795066257696925/376793900430170338364993129'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 83 vs 83, pts 349 vs 349) [40.6s replay]
+  forms 20 (walls 4), atoms 803
+  iter 1: consistent over 289 pts (rank 99), ladder fails 46 (15.6s)
+  iter 2: consistent over 335 pts (rank 130), ladder fails 11 (37.3s)
+  iter 3: consistent over 346 pts (rank 135), ladder fails 1 (60.2s)
+  iter 4: consistent over 347 pts (rank 136), ladder fails 35 (86.2s)
+  iter 5: INCONSISTENT over 382 pts (rank 154) (114.2s)
+  certificate: 138 weights, 803/803 atoms, integral f = 1, verified=True
+  localization: {'support': 138, 'd2_min': '5/2592', 'd2_median': '569/162', 'mass_within_quarter': '958595605524737783605827542551349880000/131798742065246551046445004433844008914397435753'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 138 vs 138, pts 382 vs 382) [126.7s replay]
+NET rand03: 5 walls, 2 triple points
+  forms 19 (walls 5), atoms 725
+  iter 1: consistent over 289 pts (rank 80), ladder fails 61 (8.6s)
+  iter 2: consistent over 350 pts (rank 100), ladder fails 36 (21.2s)
+  iter 3: consistent over 386 pts (rank 110), ladder fails 5 (37.0s)
+  iter 4: INCONSISTENT over 391 pts (rank 113) (52.7s)
+  certificate: 52 weights, 725/725 atoms, integral f = 1, verified=True
+  localization: {'support': 52, 'd2_min': '1/72', 'd2_median': '173/36', 'mass_within_quarter': '18302796320/40537246740044391'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 52 vs 52, pts 391 vs 391) [60.7s replay]
+  forms 27 (walls 5), atoms 1461
+  iter 1: consistent over 289 pts (rank 112), ladder fails 93 (22.5s)
+  iter 2: consistent over 382 pts (rank 143), ladder fails 22 (60.8s)
+  iter 3: consistent over 404 pts (rank 158), ladder fails 33 (107.6s)
+  iter 4: INCONSISTENT over 437 pts (rank 175) (161.3s)
+  certificate: 58 weights, 1461/1461 atoms, integral f = 1, verified=True
+  localization: {'support': 58, 'd2_min': '5/576', 'd2_median': '41/9', 'mass_within_quarter': '3244983291876608/26580795478640926089351'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 58 vs 58, pts 437 vs 437) [186.2s replay]
+NET rand30: 4 walls, 1 triple points
+  forms 16 (walls 4), atoms 515
+  iter 1: consistent over 289 pts (rank 76), ladder fails 25 (5.6s)
+  iter 2: consistent over 314 pts (rank 84), ladder fails 17 (12.5s)
+  iter 3: consistent over 331 pts (rank 88), ladder fails 42 (20.1s)
+  iter 4: consistent over 373 pts (rank 96), ladder fails 3 (29.0s)
+  iter 5: consistent over 376 pts (rank 99), ladder fails 4 (37.9s)
+  iter 6: consistent over 380 pts (rank 100), ladder fails 202 (48.9s)
+  iter 7: INCONSISTENT over 582 pts (rank 110) (66.4s)
+  certificate: 109 weights, 515/515 atoms, integral f = 1, verified=True
+  localization: {'support': 109, 'd2_min': '97/7200', 'd2_median': '13721/3600', 'mass_within_quarter': '23847923761311719086617600/82453302005202809179094250841'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 109 vs 109, pts 582 vs 582) [74.7s replay]
+  forms 21 (walls 4), atoms 885
+  iter 1: consistent over 289 pts (rank 103), ladder fails 42 (15.1s)
+  iter 2: consistent over 331 pts (rank 121), ladder fails 15 (35.0s)
+  iter 3: consistent over 346 pts (rank 125), ladder fails 17 (56.3s)
+  iter 4: consistent over 363 pts (rank 129), ladder fails 3 (78.4s)
+  iter 5: consistent over 366 pts (rank 132), ladder fails 204 (102.9s)
+  iter 6: INCONSISTENT over 570 pts (rank 175) (159.5s)
+  certificate: 161 weights, 885/885 atoms, integral f = 1, verified=True
+  localization: {'support': 161, 'd2_min': '97/7200', 'd2_median': '2129/900', 'mass_within_quarter': '21063976918650384111595645691634218375262720/229374200218598268645777608851950559484980057159'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 161 vs 161, pts 570 vs 570) [181.8s replay]
+NET rand08: 7 walls, 3 triple points
+  forms 17 (walls 7), atoms 581
+  iter 1: consistent over 289 pts (rank 96), ladder fails 66 (6.0s)
+  iter 2: INCONSISTENT over 355 pts (rank 112) (15.1s)
+  certificate: 92 weights, 581/581 atoms, integral f = 1, verified=True
+  localization: {'support': 92, 'd2_min': '1/72', 'd2_median': '85/18', 'mass_within_quarter': '10326649529593479519356673600000000/94087361500220999339092646541384964309417'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 92 vs 92, pts 355 vs 355) [19.2s replay]
+  forms 24 (walls 7), atoms 1155
+  iter 1: consistent over 289 pts (rank 130), ladder fails 123 (24.7s)
+  iter 2: consistent over 412 pts (rank 190), ladder fails 2 (83.5s)
+  iter 3: consistent over 414 pts (rank 192), ladder fails 3 (143.3s)
+  iter 4: consistent over 417 pts (rank 193), ladder fails 34 (206.0s)
+  iter 5: INCONSISTENT over 451 pts (rank 200) (272.1s)
+  certificate: 178 weights, 1155/1155 atoms, integral f = 1, verified=True
+  localization: {'support': 178, 'd2_min': '1/72', 'd2_median': '169/72', 'mass_within_quarter': '38222258644443356429576487945131858768229429683410681800000/4044519291619640088444186001687379839940674211441717491193247531257'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 178 vs 178, pts 451 vs 451) [292.6s replay]
+NET rand12: 6 walls, 2 triple points
+  forms 20 (walls 6), atoms 803
+  iter 1: consistent over 289 pts (rank 131), ladder fails 63 (16.7s)
+  iter 2: INCONSISTENT over 352 pts (rank 146) (38.8s)
+  certificate: 65 weights, 803/803 atoms, integral f = 1, verified=True
+  localization: {'support': 65, 'd2_min': '1/36', 'd2_median': '130/9', 'mass_within_quarter': '119279675200205520000/8161213422104757846979673'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 65 vs 65, pts 352 vs 352) [46.3s replay]
+  forms 29 (walls 6), atoms 1685
+  iter 1: consistent over 289 pts (rank 173), ladder fails 165 (51.2s)
+  iter 2: INCONSISTENT over 454 pts (rank 269) (162.9s)
+  certificate: 94 weights, 1685/1685 atoms, integral f = 1, verified=True
+  localization: {'support': 94, 'd2_min': '1/36', 'd2_median': '46985/3528', 'mass_within_quarter': '315785397126454900094559200/2034493094538703216185792187561'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 94 vs 94, pts 454 vs 454) [211.3s replay]
+NET rand27: 6 walls, 2 triple points
+  forms 23 (walls 6), atoms 1061
+  iter 1: consistent over 289 pts (rank 138), ladder fails 33 (24.0s)
+  iter 2: consistent over 322 pts (rank 153), ladder fails 79 (53.9s)
+  iter 3: consistent over 401 pts (rank 191), ladder fails 37 (100.1s)
+  iter 4: INCONSISTENT over 438 pts (rank 201) (152.1s)
+  certificate: 95 weights, 1061/1061 atoms, integral f = 1, verified=True
+  localization: {'support': 95, 'd2_min': '5/288', 'd2_median': '12241/4356', 'mass_within_quarter': '477803667432459303936000/15727098269628682039970157647'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 95 vs 95, pts 438 vs 438) [173.9s replay]
+  forms 34 (walls 6), atoms 2315
+  iter 1: consistent over 289 pts (rank 175), ladder fails 33 (68.3s)
+  iter 2: consistent over 322 pts (rank 195), ladder fails 123 (154.3s)
+  iter 3: consistent over 445 pts (rank 270), ladder fails 87 (307.4s)
+  iter 4: INCONSISTENT over 532 pts (rank 335) (552.6s)
+  certificate: 159 weights, 2315/2315 atoms, integral f = 1, verified=True
+  localization: {'support': 159, 'd2_min': '5/288', 'd2_median': '25/9', 'mass_within_quarter': '116312039014519450009908657572700925126350000/214305721249430738258172840186947747104365384133'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 159 vs 159, pts 532 vs 532) [675.5s replay]
+NET rand01: 4 walls, 1 triple points
+  forms 14 (walls 4), atoms 395
+  iter 1: consistent over 289 pts (rank 54), ladder fails 24 (3.3s)
+  iter 2: consistent over 313 pts (rank 56), ladder fails 9 (7.0s)
+  iter 3: consistent over 322 pts (rank 61), ladder fails 35 (11.6s)
+  iter 4: consistent over 357 pts (rank 66), ladder fails 15 (16.2s)
+  iter 5: consistent over 372 pts (rank 69), ladder fails 47 (21.6s)
+  iter 6: consistent over 419 pts (rank 71), ladder fails 17 (28.1s)
+  iter 7: consistent over 436 pts (rank 76), ladder fails 289 (38.0s)
+  iter 8: consistent over 725 pts (rank 88), ladder fails 52 (55.1s)
+  iter 9: consistent over 777 pts (rank 92), ladder fails 101 (79.9s)
+  iter 10: INCONSISTENT over 878 pts (rank 94) (99.6s)
+  certificate: 73 weights, 395/395 atoms, integral f = 1, verified=True
+  localization: {'support': 73, 'd2_min': '1/1152', 'd2_median': '125/36', 'mass_within_quarter': '21682189857319563/3830619824804421733'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 73 vs 73, pts 878 vs 878) [114.0s replay]
+  forms 19 (walls 4), atoms 725
+  iter 1: consistent over 289 pts (rank 71), ladder fails 24 (8.8s)
+  iter 2: consistent over 313 pts (rank 73), ladder fails 9 (18.6s)
+  iter 3: consistent over 322 pts (rank 78), ladder fails 6 (28.8s)
+  iter 4: consistent over 328 pts (rank 83), ladder fails 35 (40.2s)
+  iter 5: consistent over 363 pts (rank 88), ladder fails 22 (52.6s)
+  iter 6: consistent over 385 pts (rank 93), ladder fails 17 (67.1s)
+  iter 7: consistent over 402 pts (rank 98), ladder fails 47 (82.9s)
+  iter 8: consistent over 449 pts (rank 100), ladder fails 390 (107.1s)
+  iter 9: consistent over 839 pts (rank 122), ladder fails 17 (156.3s)
+  iter 10: consistent over 856 pts (rank 125), ladder fails 85 (209.1s)
+  iter 11: consistent over 941 pts (rank 136), ladder fails 72 (282.5s)
+  iter 12: consistent over 1013 pts (rank 141), ladder fails 17 (350.4s)
+  iter 13: consistent over 1030 pts (rank 143), ladder fails 2 (429.6s)
+  iter 14: consistent over 1032 pts (rank 144), ladder fails 0 (509.3s)
+  cell-wise: False over 110 cells (68 bad) (509.5s)
+  iter 15: INCONSISTENT over 1201 pts (rank 165) (600.2s)
+  certificate: 136 weights, 725/725 atoms, integral f = 1, verified=True
+  localization: {'support': 136, 'd2_min': '1/1152', 'd2_median': '25/18', 'mass_within_quarter': '1149245115374987090132722752484910050288686957/742509958940861973864616037576445398951365863683'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 136 vs 136, pts 1201 vs 1201) [668.6s replay]
+NET rand18: 6 walls, 2 triple points
+  forms 22 (walls 6), atoms 971
+  iter 1: consistent over 289 pts (rank 108), ladder fails 111 (14.4s)
+  iter 2: INCONSISTENT over 400 pts (rank 163) (47.9s)
+  certificate: 90 weights, 971/971 atoms, integral f = 1, verified=True
+  localization: {'support': 90, 'd2_min': '109/3528', 'd2_median': '8177/7056', 'mass_within_quarter': '5141306542966880641498034411520000/6493726328120272630726323401152598345390527'}
+  [lambda74] rung 1 replay vs landed JSON: MATCH (weights 90 vs 90, pts 400 vs 400) [66.1s replay]
+  forms 32 (walls 6), atoms 2051
+  iter 1: consistent over 289 pts (rank 154), ladder fails 136 (46.1s)
+  iter 2: consistent over 425 pts (rank 255), ladder fails 36 (191.9s)
+  iter 3: consistent over 461 pts (rank 276), ladder fails 64 (364.1s)
+  iter 4: consistent over 525 pts (rank 305), ladder fails 65 (593.1s)
+  iter 5: consistent over 590 pts (rank 314), ladder fails 188 (846.9s)
+  iter 6: INCONSISTENT over 778 pts (rank 355) (1234.9s)
+  certificate: 276 weights, 2051/2051 atoms, integral f = 1, verified=True
+  localization: {'support': 276, 'd2_min': '305/28224', 'd2_median': '1145/441', 'mass_within_quarter': '584371929064720396214609720311912806684712905334675954078437173769772655684270735527399532516020966441162883865600000/320826285298807041398902048901952608866864454347368646672376838002447614572010391189278283576244038096317554796881083464566622747'}
+  [lambda74] rung 2 replay vs landed JSON: MATCH (weights 276 vs 276, pts 778 vs 778) [1436.5s replay]
+NET rand22: 7 walls, 3 triple points
+  forms 22 (walls 7), atoms 971
+  iter 1: consistent over 289 pts (rank 114), ladder fails 25 (13.0s)
+  iter 2: consistent over 314 pts (rank 132), ladder fails 86 (32.3s)
+  iter 3: consistent over 400 pts (rank 158), ladder fails 69 (69.1s)

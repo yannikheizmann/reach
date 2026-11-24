@@ -1,0 +1,38 @@
+{
+ "lane": "\u03bb206",
+ "ledger": [
+  {
+   "stage": "load_pinned_records",
+   "cpu_seconds": 0.017341
+  },
+  {
+   "stage": "f1_legs",
+   "cpu_seconds": 0.006176
+  },
+  {
+   "stage": "f2_reproduction",
+   "cpu_seconds": 0.001943
+  },
+  {
+   "stage": "f3_table_spread",
+   "cpu_seconds": 8e-05
+  },
+  {
+   "stage": "coreports",
+   "cpu_seconds": 0.000419
+  },
+  {
+   "stage": "context_blocks",
+   "cpu_seconds": 1e-06
+  },
+  {
+   "stage": "bars_block",
+   "cpu_seconds": 4e-06
+  },
+  {
+   "stage": "write_record",
+   "cpu_seconds": 0.000432
+  }
+ ],
+ "total_cpu_seconds": 0.026396
+}

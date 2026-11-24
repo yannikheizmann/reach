@@ -1,0 +1,7 @@
+net 233: [[Fraction(-1, 1), Fraction(-1, 1)], [Fraction(-1, 1), Fraction(-1, 1)]] [Fraction(-1, 1), Fraction(-1, 1)] [[Fraction(2, 1), Fraction(1, 1)], [Fraction(-2, 1), Fraction(2, 1)]] [Fraction(1, 1), Fraction(-2, 1)] [Fraction(1, 1), Fraction(0, 1)]
+u_0 on the wall {z=0} (should be 1 = β_0 everywhere): [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)]
+M-move unit1 -> D-KILL position (1,0,−3) with θ_0=(0,3,1): f-mismatches on 1089-grid = 0
+M-move unit1 -> coincident-wall position (−2,−2,−2) with θ_0=(0,3,1): f-mismatches on 1089-grid = 0
+reader 1 outw-dead (outw[1]=0): True
+MECHANISM CONFIRMED: Θ_0 ∋ (0,3,1) preserves u_0 exactly — the (KV)
+clause's Θ_0=∅ prediction is falsified on the coincident-wall stratum.

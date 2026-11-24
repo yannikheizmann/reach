@@ -1,0 +1,13 @@
+nu=0 points: 20
+non-strict law failures: 0 []
+STRICT |d|<2W failures: 4 [("['3', '6', '0']", 'boundary'), ("['1/2', '1', '0']", 'boundary'), ("['-1/2', '1', '0']", 'boundary'), ("['-3', '6', '0']", 'boundary')]
+  boundary pt ['3', '-6', '0'] |d|=2W, cells in obs: True
+  boundary pt ['3', '6', '0'] |d|=2W, cells in obs: True
+  boundary pt ['1/2', '-1', '0'] |d|=2W, cells in obs: True
+  boundary pt ['1/2', '1', '0'] |d|=2W, cells in obs: True
+  boundary pt ['-1/2', '-1', '0'] |d|=2W, cells in obs: True
+  boundary pt ['-1/2', '1', '0'] |d|=2W, cells in obs: True
+  boundary pt ['-3', '-6', '0'] |d|=2W, cells in obs: True
+  boundary pt ['-3', '6', '0'] |d|=2W, cells in obs: True
+cells-in-obs exactly at sliver(|d|<=2W) pts: True
+my obs vs frozen obs mismatches: 0

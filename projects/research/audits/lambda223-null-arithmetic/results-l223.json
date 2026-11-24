@@ -1,0 +1,774 @@
+{
+ "frozen_null_verbatim": "per-net grid-uniform null over the observed dyadic denominator/magnitude structure (skeleton \u00a75.1): per observed reduced denominator d, nonzero reduced dyadics k/d, gcd(|k|,d)=1, |k/d| <= observed max magnitude, drawn without replacement at the observed per-denominator multiplicity; sizes exact; no zeros (zero_in_grid_W2 FALSE x24 + CO-2 0/60 carried)",
+ "kill": [],
+ "lane": "lambda223/unit 239 \u2014 W17-E NULL-ARITHMETIC",
+ "mode": "run223",
+ "part1": {
+  "amendment_witness_gloss_correction": "the N1 parenthetical 'fold's T3 = 9 = 6+3 shows both orbit sizes live' is WRONG at the observed-hit level: fold-a0-s0's 9 = 3+3+3 (three two-equal orbits, weight 1 each \u2014 first-hand re-derivation from the stored grids, machine-corroborated below); xor4-a0-s1's 6 = one size-6 orbit. Both orbit sizes ARE live across the wave-16 hit cohort \u2014 never in fold's 9 alone. Recorded as a dated note; the register NOT edited by this lane.",
+  "lemma": "every T3 value of the \u03bb216 grid-null lies in 3\u2124: the ordered-tuple count is a union of S3-permutation orbits of sizes {3, 6} (a rotation-invariant triple would need all three slots equal, forcing the shared PRODUCT 0 \u2014 excluded since products are nonzero and the grids are zero-free)",
+  "n1_correction": "the register's 'forcing the shared value 0' reads 'forcing the shared PRODUCT 0' \u2014 the three slots hold the products c\u00b7u, never raw grid values; the lemma SOUND (proof closed at the skeleton)",
+  "orbit_census": {
+   "all_orbit_sizes_in_3_6": true,
+   "hit_nets": {
+    "fold-a0-s0": {
+     "n_products": 18,
+     "n_zero_sum_ordered_value_triples": 9,
+     "orbit_size_multiset": [
+      3,
+      3,
+      3
+     ],
+     "orbits": [
+      {
+       "canonical": [
+        "-7011/16384",
+        "7011/32768",
+        "7011/32768"
+       ],
+       "contribution": 3,
+       "size": 3,
+       "weight_per_member": 1
+      },
+      {
+       "canonical": [
+        "-7749/32768",
+        "7749/65536",
+        "7749/65536"
+       ],
+       "contribution": 3,
+       "size": 3,
+       "weight_per_member": 1
+      },
+      {
+       "canonical": [
+        "-1599/16384",
+        "1599/32768",
+        "1599/32768"
+       ],
+       "contribution": 3,
+       "size": 3,
+       "weight_per_member": 1
+      }
+     ],
+     "products_all_distinct": true,
+     "weighted_total": 9
+    },
+    "xor4-a0-s1": {
+     "n_products": 18,
+     "n_zero_sum_ordered_value_triples": 6,
+     "orbit_size_multiset": [
+      6
+     ],
+     "orbits": [
+      {
+       "canonical": [
+        "-3075/32768",
+        "1107/65536",
+        "5043/65536"
+       ],
+       "contribution": 6,
+       "size": 6,
+       "weight_per_member": 1
+      }
+     ],
+     "products_all_distinct": true,
+     "weighted_total": 6
+    }
+   },
+   "orbit_size_tally_cohort": {
+    "3": 3,
+    "6": 1
+   }
+  },
+  "outcome": "LEMMA REGISTERS as a constraint on all future T3-null readings: the null's support is {0, 3, 6, \u2026}, so the middle band [p95, p99) is coarser than a continuous reading suggests",
+  "per_draw_divisibility": {
+   "all_divisible_by_3": true,
+   "counterexamples": [],
+   "n_draw_values_checked": 240000
+  },
+  "proof_declared_at": "skeleton \u00a73 (commit 2c3b946), BEFORE the run \u2014 hand math, no machinery; the machine blocks below corroborate",
+  "stored_summary_divisibility": {
+   "all_divisible_by_3": true,
+   "counterexamples": [],
+   "frozen_key_set": [
+    "T3",
+    "T3_obs",
+    "max",
+    "median",
+    "null_median",
+    "obs_t3",
+    "p95",
+    "p99",
+    "sum_t3"
+   ],
+   "n_values_checked": 319,
+   "net_keyed_blocks": [
+    "leg1.t3_table_reproduced",
+    "leg1.hit_bearing_nets"
+   ]
+  }
+ },
+ "part2": {
+  "fold_a0_s0": {
+   "conditional_class": "below",
+   "conditional_p95": 18,
+   "conditional_p99": 24,
+   "obs_T3": 9,
+   "p_ge_9_given_pos": "389/569",
+   "unconditional_class": "middle",
+   "unconditional_p95": 6,
+   "unconditional_p99": 18
+  },
+  "per_net_conditional": {
+   "bump-a0-s0": {
+    "cond_max": 18,
+    "cond_p95": 18,
+    "cond_p99": 18,
+    "max": 18,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 83,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 0,
+    "p_ge_1": "83/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "83/83",
+    "positive_support": [
+     6,
+     9,
+     12,
+     18
+    ]
+   },
+   "bump-a0-s1": {
+    "cond_max": 54,
+    "cond_p95": 36,
+    "cond_p99": 42,
+    "max": 54,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 1190,
+    "obs_t3": 0,
+    "p95": 9,
+    "p99": 36,
+    "p_ge_1": "1190/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "1190/1190",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30,
+     36,
+     42,
+     45,
+     48,
+     54
+    ]
+   },
+   "bump-a0-s2": {
+    "cond_max": 57,
+    "cond_p95": 24,
+    "cond_p99": 36,
+    "max": 57,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 1695,
+    "obs_t3": 0,
+    "p95": 18,
+    "p99": 24,
+    "p_ge_1": "1695/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "1695/1695",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     33,
+     36,
+     39,
+     45,
+     48,
+     57
+    ]
+   },
+   "bump-a1-s0": {
+    "cond_max": 36,
+    "cond_p95": 18,
+    "cond_p99": 24,
+    "max": 36,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 506,
+    "obs_t3": 0,
+    "p95": 6,
+    "p99": 18,
+    "p_ge_1": "506/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "506/506",
+    "positive_support": [
+     3,
+     6,
+     12,
+     18,
+     21,
+     24,
+     30,
+     36
+    ]
+   },
+   "bump-a1-s1": {
+    "cond_max": 24,
+    "cond_p95": 18,
+    "cond_p99": 24,
+    "max": 24,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 231,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 18,
+    "p_ge_1": "231/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "231/231",
+    "positive_support": [
+     6,
+     12,
+     18,
+     24
+    ]
+   },
+   "bump-a1-s2": {
+    "cond_max": 12,
+    "cond_p95": 12,
+    "cond_p99": 12,
+    "max": 12,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 30,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 0,
+    "p_ge_1": "30/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "30/30",
+    "positive_support": [
+     6,
+     12
+    ]
+   },
+   "fold-a0-s0": {
+    "cond_max": 33,
+    "cond_p95": 18,
+    "cond_p99": 24,
+    "max": 33,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 569,
+    "obs_t3": 9,
+    "p95": 6,
+    "p99": 18,
+    "p_ge_1": "569/10000",
+    "p_ge_obs": "389/10000",
+    "p_ge_obs_given_pos": "389/569",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     33
+    ]
+   },
+   "fold-a0-s1": {
+    "cond_max": 27,
+    "cond_p95": 18,
+    "cond_p99": 18,
+    "max": 27,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 558,
+    "obs_t3": 0,
+    "p95": 6,
+    "p99": 18,
+    "p_ge_1": "558/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "558/558",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     24,
+     27
+    ]
+   },
+   "fold-a0-s2": {
+    "cond_max": 36,
+    "cond_p95": 18,
+    "cond_p99": 27,
+    "max": 36,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 722,
+    "obs_t3": 0,
+    "p95": 6,
+    "p99": 18,
+    "p_ge_1": "722/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "722/722",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30,
+     36
+    ]
+   },
+   "fold-a1-s0": {
+    "cond_max": 12,
+    "cond_p95": 12,
+    "cond_p99": 12,
+    "max": 12,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 56,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 0,
+    "p_ge_1": "56/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "56/56",
+    "positive_support": [
+     6,
+     12
+    ]
+   },
+   "fold-a1-s1": {
+    "cond_max": 12,
+    "cond_p95": 12,
+    "cond_p99": 12,
+    "max": 12,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 80,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 0,
+    "p_ge_1": "80/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "80/80",
+    "positive_support": [
+     3,
+     6,
+     12
+    ]
+   },
+   "fold-a1-s2": {
+    "cond_max": 36,
+    "cond_p95": 18,
+    "cond_p99": 30,
+    "max": 36,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 455,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 12,
+    "p_ge_1": "455/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "455/455",
+    "positive_support": [
+     3,
+     6,
+     12,
+     15,
+     18,
+     21,
+     24,
+     30,
+     33,
+     36
+    ]
+   },
+   "pwl3-a0-s0": {
+    "cond_max": 57,
+    "cond_p95": 24,
+    "cond_p99": 36,
+    "max": 57,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 957,
+    "obs_t3": 0,
+    "p95": 9,
+    "p99": 18,
+    "p_ge_1": "957/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "957/957",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     33,
+     36,
+     39,
+     42,
+     57
+    ]
+   },
+   "pwl3-a0-s1": {
+    "cond_max": 27,
+    "cond_p95": 18,
+    "cond_p99": 24,
+    "max": 27,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 701,
+    "obs_t3": 0,
+    "p95": 6,
+    "p99": 18,
+    "p_ge_1": "701/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "701/701",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27
+    ]
+   },
+   "pwl3-a0-s2": {
+    "cond_max": 36,
+    "cond_p95": 18,
+    "cond_p99": 27,
+    "max": 36,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 843,
+    "obs_t3": 0,
+    "p95": 9,
+    "p99": 18,
+    "p_ge_1": "843/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "843/843",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30,
+     36
+    ]
+   },
+   "pwl3-a1-s0": {
+    "cond_max": 12,
+    "cond_p95": 12,
+    "cond_p99": 12,
+    "max": 12,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 158,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 6,
+    "p_ge_1": "158/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "158/158",
+    "positive_support": [
+     3,
+     6,
+     12
+    ]
+   },
+   "pwl3-a1-s1": {
+    "cond_max": 12,
+    "cond_p95": 12,
+    "cond_p99": 12,
+    "max": 12,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 71,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 0,
+    "p_ge_1": "71/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "71/71",
+    "positive_support": [
+     6,
+     12
+    ]
+   },
+   "pwl3-a1-s2": {
+    "cond_max": 24,
+    "cond_p95": 12,
+    "cond_p99": 18,
+    "max": 24,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 1240,
+    "obs_t3": 0,
+    "p95": 6,
+    "p99": 12,
+    "p_ge_1": "1240/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "1240/1240",
+    "positive_support": [
+     3,
+     6,
+     12,
+     18,
+     24
+    ]
+   },
+   "xor4-a0-s0": {
+    "cond_max": 54,
+    "cond_p95": 36,
+    "cond_p99": 39,
+    "max": 54,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 995,
+    "obs_t3": 0,
+    "p95": 9,
+    "p99": 36,
+    "p_ge_1": "995/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "995/995",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30,
+     36,
+     39,
+     45,
+     48,
+     54
+    ]
+   },
+   "xor4-a0-s1": {
+    "cond_max": 36,
+    "cond_p95": 18,
+    "cond_p99": 27,
+    "max": 36,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 623,
+    "obs_t3": 6,
+    "p95": 9,
+    "p99": 18,
+    "p_ge_1": "623/10000",
+    "p_ge_obs": "607/10000",
+    "p_ge_obs_given_pos": "607/623",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     24,
+     27,
+     30,
+     33,
+     36
+    ]
+   },
+   "xor4-a0-s2": {
+    "cond_max": 57,
+    "cond_p95": 24,
+    "cond_p99": 30,
+    "max": 57,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 1468,
+    "obs_t3": 0,
+    "p95": 18,
+    "p99": 21,
+    "p_ge_1": "1468/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "1468/1468",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30,
+     33,
+     36,
+     42,
+     45,
+     57
+    ]
+   },
+   "xor4-a1-s0": {
+    "cond_max": 24,
+    "cond_p95": 12,
+    "cond_p99": 18,
+    "max": 24,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 374,
+    "obs_t3": 0,
+    "p95": 0,
+    "p99": 12,
+    "p_ge_1": "374/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "374/374",
+    "positive_support": [
+     3,
+     6,
+     12,
+     18,
+     24
+    ]
+   },
+   "xor4-a1-s1": {
+    "cond_max": 24,
+    "cond_p95": 12,
+    "cond_p99": 24,
+    "max": 24,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 971,
+    "obs_t3": 0,
+    "p95": 12,
+    "p99": 12,
+    "p_ge_1": "971/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "971/971",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     24
+    ]
+   },
+   "xor4-a1-s2": {
+    "cond_max": 30,
+    "cond_p95": 12,
+    "cond_p99": 18,
+    "max": 30,
+    "median": 0,
+    "n_draws": 10000,
+    "n_pos": 1308,
+    "obs_t3": 0,
+    "p95": 12,
+    "p99": 12,
+    "p_ge_1": "1308/10000",
+    "p_ge_obs": "10000/10000",
+    "p_ge_obs_given_pos": "1308/1308",
+    "positive_support": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     24,
+     30
+    ]
+   }
+  },
+  "reproduction_gate": {
+   "byte_match_all_nets": true,
+   "divergences": [],
+   "fields_compared": [
+    "n_draws",
+    "obs_t3",
+    "median",
+    "p95",
+    "p99",
+    "max",
+    "p_ge_obs",
+    "p_ge_1"
+   ],
+   "n_nets_compared": 24,
+   "stored_record": "results-l216.json leg2.per_net"
+  },
+  "significance_report_only": {
+   "fold_P_T3_ge_9_given_T3_pos": "389/569",
+   "note": "report-only context, never the outcome rule",
+   "xor4_P_T3_ge_6_given_T3_pos": "607/623"
+  },
+  "verdict": "(A) RE-BUCKETED",
+  "verdict_rule": "S1-pinned: (A) RE-BUCKETED iff fold-a0-s0's T3=9 placement in the CONDITIONAL band [cond p95, cond p99) differs from its unconditional middle-band placement ([6, 18) \u2014 the \u03bb216 frozen reading); (B) UNCHANGED iff the same band class; NO OTHER VERDICT; the significance reading report-only, never the rule",
+  "xor4_a0_s1_context_only": {
+   "conditional_class": "below",
+   "conditional_p95": 18,
+   "conditional_p99": 27,
+   "obs_T3": 6,
+   "p_ge_6_given_pos": "607/623",
+   "unconditional_class": "below",
+   "unconditional_p95": 9,
+   "unconditional_p99": 18
+  }
+ },
+ "riders": [
+  "THE INSURANCE FRAMING (binding): this surface SHARPENS, never flips \u2014 NOT-STRUCTURED stands either way; the corrected wave-16 close figures govern any margin quotation",
+  "POOLING BAN (per-net nulls, per-net conditional bands, never a pooled tail)",
+  "lambda187 AT-THIS-SAMPLE scope rider",
+  "the wrapper protocol binds (machinery import = re-runnable compute; the re-run isolated per the standing protocol)"
+ ],
+ "sha_pins": {
+  "l216_t3_significance.py (the S2 machinery pin)": "cf54003a84e36cb13c145b52b5e98f7454d4b8c53ba5c5295e7afb8a05bb46db",
+  "results-l204.json": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+  "results-l216.json": "430238b7423d22aa8d72d04887269dbbc10a767eaeddfb18aa27691981efafe6"
+ }
+}

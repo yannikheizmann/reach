@@ -1,0 +1,42 @@
+Sun Nov 22 13:41:53 CET 2026
+WP-P2 executor — start Sun Nov 22 13:41:53 CET 2026
+python 3.12.0, numpy 2.5.5
+SMOKE BATTERY
+{"R_corrupt": {"err_curve_diff_points": 8, "stream_changed": true}, "R_e0": "ok", "R_fit_bil": {"u": ["1/2", "1"], "v": ["1", "2"]}, "R_fit_lin": ["1", "1/2", "1/2"], "R_fit_shared": "ok", "R_float": "raised", "R_rt": "ok", "R_tnull_points": 495, "loader_checks": 173}
+smoke done: 741 checks, 0 fails
+REGISTERED RUN
+  SURPRISE  C-const MISMATCH: exact constant count 14 per-task {'pwl3': 4, 'xor4': 3, 'fold': 2, 'bump': 5} vs WP-H 15 {'bump': 5, 'pwl3': 4, 'fold': 3, 'xor4': 3}; the EXACT classification governs the bars (skeleton §4)
+determinism pass 2 ...
+  SURPRISE  C-const MISMATCH: exact constant count 14 per-task {'pwl3': 4, 'xor4': 3, 'fold': 2, 'bump': 5} vs WP-H 15 {'bump': 5, 'pwl3': 4, 'fold': 3, 'xor4': 3}; the EXACT classification governs the bars (skeleton §4)
+
+================================================================
+population: 22 nonconstant (threshold 11)
+lin: hits25=0 wins=0 median_ratio=3.2857142857142856 structural=22 -> DOES NOT REGISTER DOES NOT REGISTER
+bil: hits25=0 wins=0 median_ratio=4.142857142857143 structural=22 -> DOES NOT REGISTER DOES NOT REGISTER
+shared: hits25=0 wins=0 median_ratio=2.142857142857143 structural=None -> DOES NOT REGISTER
+cell totals: 0/12 cells >=25% under row-zero sums
+surprises: 1
+  C-const MISMATCH: exact constant count 14 per-task {'pwl3': 4, 'xor4': 3, 'fold': 2, 'bump': 5} vs WP-H 15 {'bump': 5, 'pwl3': 4, 'fold': 3, 'xor4': 3}; the EXACT classification governs the bars (skeleton §4)
+TOTAL checks 1397, FAILS 0
+end Sun Nov 22 13:42:52 CET 2026  wall 59.0s
+ALL PASS
+       59.08 real        57.32 user         0.46 sys
+            49561600  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               14214  page reclaims
+                  20  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  17  voluntary context switches
+               94937  involuntary context switches
+        625211861379  instructions retired
+        168734836374  cycles elapsed
+            43927104  peak memory footprint
+run_exit=0
+Sun Nov 22 13:42:52 CET 2026

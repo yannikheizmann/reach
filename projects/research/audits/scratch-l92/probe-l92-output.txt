@@ -1,0 +1,42 @@
+[A] reproducing the census LCG stream (seed 20261120) ...
+[A] par_key reproduction: 10000/10000 match (0s)
+[A] stored skip nets: 140 (first: [113, 114, 175, 180, 285, 416, 565, 618, 708, 774])
+[B] instrumenting all 140 skip nets ...
+  ... 20/140 (2s)
+  ... 40/140 (3s)
+  ... 60/140 (5s)
+  ... 80/140 (7s)
+  ... 100/140 (9s)
+  ... 120/140 (10s)
+  ... 140/140 (12s)
+[B] instrumented: 140 ok, 0 errors (12s)
+[B] machinery-vs-instrumentation agreement on (f_B, pieces): 140/140
+[B] missed-edge kinds: {'D1-same-parent': 70, 'D2/D3-cross-parent': 84}
+[B] faces/level-1: {'D1-lam<0': 65, 'P2a-coincident': 84, 'D1-lam>0': 5}
+[B] excess_pieces histogram: {1: 133, 3: 5, 2: 2}
+[C] exhibits M1 / M1b ...
+[C] M1: AssertionError: f_B 7 != pieces 8 | instrument f_B=7 pieces=8
+[C] M1b: build=OK W=5 pieces=7 f_B=7 grid_fails=13 class_line_in_walls=False
+[D] parameter-level stratum scan over all 10,000 nets ...
+[D] nets with level-2 regime-B class candidates: 828 (A==B: 161, A!=B: 683)
+[D] nets with level-1 coincidence configs: 375 (203 P2a, 172 P2b)
+[D] skip overlap: A==B candidates in skips 56/161; A!=B candidates in skips 4/683; level-1 configs in skips 85/375
+[D] class-candidate faces (all nets): {'lam>0 A!=B': 254, 'lam<0 A!=B': 561, 'lam<0 A==B': 160, 'lam>0 A==B': 30}
+[D] grid probe W-rb2-AneB n=1: build=OK grid_fails=0
+[D] grid probe W-rb2-AneB n=968: build=OK grid_fails=21
+[D] grid probe W-rb2-AneB n=2152: build=OK grid_fails=0
+[D] grid probe W-rb2-AneB n=3019: build=OK grid_fails=0
+[D] grid probe W-rb2-AneB n=3906: build=OK grid_fails=34
+[D] grid probe W-rb2-AneB n=4871: build=OK grid_fails=0
+[D] grid probe W-rb2-AneB n=5735: build=OK grid_fails=0
+[D] grid probe W-rb2-AneB n=6656: build=OK grid_fails=0
+[D] grid probe W-rb2-AneB n=7843: build=OK grid_fails=30
+[D] grid probe W-rb2-AneB n=8831: build=OK grid_fails=0
+[D] grid probe P2a n=17: build=OK grid_fails=14
+[D] grid probe P2a n=1966: build=OK grid_fails=8
+[D] grid probe P2a n=3786: build=OK grid_fails=15
+[D] grid probe P2a n=5287: build=OK grid_fails=120
+[D] grid probe P2a n=6334: build=OK grid_fails=8
+[D] grid probe P2a n=8590: build=OK grid_fails=34
+[D] scan total 2s
+[done] total 15s; results at /Users/yannikheizmann/github/research/audits/scratch-l92/probe-l92-results.json

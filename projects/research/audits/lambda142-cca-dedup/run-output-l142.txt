@@ -1,0 +1,186 @@
+[t+0.0s] PHASE 0: substrates + F2 batteries
+[coverage] one-sided absences: 0; mismatches nf/fr/pm: 0/0/0
+
+=== F2 SUBSTRATE CHECK (a): stored column over 9,860 survivors ===
+distinct stored = 7930 (reg 7,930); top = 1503 share = 1503/9860 = 0.1524340771 (reg 0.1524340770791075)
+H_func = 11.529100862057753 (reg 11.52910086205841); ratio = 0.8676512956287993 (reg 0.8676512956287613)
+clean-scope (a): distinct = 7684 (sweep reg 7,684); H_func_clean = 11.448044216987624 OK
+
+=== F2 SUBSTRATE CHECK (b): post-repair full column ===
+distinct post-repair = 7923 (reg 7,923); H_func = 11.527527862564416 (reg 11.527527862565071); ratio = 0.8675329156211345 (reg 0.8675329156210965)
+8 registered mergers reproduce byte-identically: OK
+
+=== λ141 reproduction: clean-scoped distinct (a)=7684 (λ141: 7,684), (b)=7683 (λ141: 7,683); non-singleton (a)=2177 (λ141: 2,177), (b)=2179 (λ141: 2,179) ===
+F2 batteries ALL PASS (incl. the λ141 two-route-confirmed numbers).
+SYS-4 sizes: DEGENERATE=1684, LOW-WALL=3186, FLAT-RICH=4190, GENERIC=553
+
+[t+0.3s] PHASE 1: corpus dedup byte table
+λ112 pinned: bytes_SC1 min/med/max = 85/141/180; bytes_region = 304/656/904 (verified vs the frozen JSON)
+
+================ COLUMN (a_stored) — corpus dedup ================
+
+--- CORPUS (a_stored): |scope|=9613, classes=7684, pointers=1929 ---
+S1 (register-frozen): CCA=1098876 / B_region=6306128 = 274719/1576532 ≈ 0.174255  ≤ 17/20? YES — FIRES
+S2 (dedup-isolating): CCA / B_SC1=1355433 = 366292/451811 ≈ 0.810720  ≤ 17/20? YES — FIRES
+count-only: 7684/9613 = 7684/9613 ≈ 0.799334
+break-even P*: vs B_region = 2217, vs B_SC1 = 35 bytes/pointer
+  P= 0: CCA=1083444, S1=0.171808, S2=0.799334
+  P= 4: CCA=1091160, S1=0.173032, S2=0.805027
+  P= 8: CCA=1098876, S1=0.174255, S2=0.810720
+  P=16: CCA=1114308, S1=0.176702, S2=0.822105
+  P=32: CCA=1145172, S1=0.181597, S2=0.844875
+  P=64: CCA=1206900, S1=0.191385, S2=0.890417
+  +8/class overhead variant: CCA=1160348, S1=0.184003, S2=0.856072
+  seed=85 vs B_region: ratio=0.106019
+  seed=85 vs B_SC1: ratio=0.493253
+  seed=180 vs B_region: ratio=0.221777
+  seed=180 vs B_SC1: ratio=1.031812
+class stratum-uniformity under (a): VERIFIED (0 spanning classes)
+
+SYS-4 stratum decomposition (a_stored):
+       group      n  classes wholly-in  nonsing      CCA        S1        S2  P*_reg  P*_sc1
+  DEGENERATE   1684       39        39     1657    18659  0.016890  0.078583     567     119
+    LOW-WALL   3186     2903      2903      518   411587  0.196930  0.916214    4831     -98
+   FLAT-RICH   4190     4189      4189        2   590657  0.214891  0.999775 1745695  -88478
+     GENERIC    553      553       553        0    77973  0.214939  1.000000    None      -1
+stratum CCA sums to the corpus CCA exactly: 1098876 == 1098876 OK
+
+--- LIVE SIDE nf>=1 (a_stored): |scope|=7929, classes=7645, pointers=284 ---
+S1 (register-frozen): CCA=1080217 / B_region=5201424 = 1080217/5201424 ≈ 0.207677  ≤ 17/20? YES — FIRES
+S2 (dedup-isolating): CCA / B_SC1=1117989 = 1080217/1117989 ≈ 0.966214  ≤ 17/20? NO — does NOT fire
+count-only: 7645/7929 = 7645/7929 ≈ 0.964182
+break-even P*: vs B_region = 11772, vs B_SC1 = -450 bytes/pointer
+  P= 0: CCA=1077945, S1=0.207240, S2=0.964182
+  P= 4: CCA=1079081, S1=0.207459, S2=0.965198
+  P= 8: CCA=1080217, S1=0.207677, S2=0.966214
+  P=16: CCA=1082489, S1=0.208114, S2=0.968247
+  P=32: CCA=1087033, S1=0.208988, S2=0.972311
+  P=64: CCA=1096121, S1=0.210735, S2=0.980440
+  +8/class overhead variant: CCA=1141377, S1=0.219435, S2=1.020920
+  seed=85 vs B_region: ratio=0.125369
+  seed=85 vs B_SC1: ratio=0.583277
+  seed=180 vs B_region: ratio=0.264999
+  seed=180 vs B_SC1: ratio=1.232903
+live nets by group: LOW-WALL=3186, FLAT-RICH=4190, GENERIC=553
+live classes by rep stratum: {'LOW-WALL': 2903, 'FLAT-RICH': 4189, 'GENERIC': 553}
+top-5 classes by clean-scoped size, with stratum:
+  size  1503: stratum profile {'DEGENERATE': 1503}
+  size    34: stratum profile {'DEGENERATE': 34}
+  size    30: stratum profile {'DEGENERATE': 30}
+  size    20: stratum profile {'DEGENERATE': 20}
+  size    20: stratum profile {'DEGENERATE': 20}
+
+================ COLUMN (b_postrepair) — corpus dedup ================
+
+--- CORPUS (b_postrepair): |scope|=9613, classes=7683, pointers=1930 ---
+S1 (register-frozen): CCA=1098743 / B_region=6306128 = 1098743/6306128 ≈ 0.174234  ≤ 17/20? YES — FIRES
+S2 (dedup-isolating): CCA / B_SC1=1355433 = 1098743/1355433 ≈ 0.810621  ≤ 17/20? YES — FIRES
+count-only: 7683/9613 = 7683/9613 ≈ 0.799230
+break-even P*: vs B_region = 2216, vs B_SC1 = 35 bytes/pointer
+  P= 0: CCA=1083303, S1=0.171786, S2=0.799230
+  P= 4: CCA=1091023, S1=0.173010, S2=0.804926
+  P= 8: CCA=1098743, S1=0.174234, S2=0.810621
+  P=16: CCA=1114183, S1=0.176683, S2=0.822013
+  P=32: CCA=1145063, S1=0.181579, S2=0.844795
+  P=64: CCA=1206823, S1=0.191373, S2=0.890360
+  +8/class overhead variant: CCA=1160207, S1=0.183981, S2=0.855968
+  seed=85 vs B_region: ratio=0.106007
+  seed=85 vs B_SC1: ratio=0.493197
+  seed=180 vs B_region: ratio=0.221749
+  seed=180 vs B_SC1: ratio=1.031685
+spanning classes under (b): 1 — [('n=[8244, 8981]', ['DEGENERATE', 'LOW-WALL'])]
+
+SYS-4 stratum decomposition (b_postrepair):
+       group      n  classes wholly-in  nonsing      CCA        S1        S2  P*_reg  P*_sc1
+  DEGENERATE   1684       38        38     1658    18526  0.016770  0.078023     567     119
+    LOW-WALL   3186     2903      2902      519   411587  0.196930  0.916214    4831     -98
+   FLAT-RICH   4190     4189      4189        2   590657  0.214891  0.999775 1745695  -88478
+     GENERIC    553      553       553        0    77973  0.214939  1.000000    None      -1
+stratum CCA sums to the corpus CCA exactly: 1098743 == 1098743 OK
+
+--- LIVE SIDE nf>=1 (b_postrepair): |scope|=7929, classes=7645, pointers=284 ---
+S1 (register-frozen): CCA=1080217 / B_region=5201424 = 1080217/5201424 ≈ 0.207677  ≤ 17/20? YES — FIRES
+S2 (dedup-isolating): CCA / B_SC1=1117989 = 1080217/1117989 ≈ 0.966214  ≤ 17/20? NO — does NOT fire
+count-only: 7645/7929 = 7645/7929 ≈ 0.964182
+break-even P*: vs B_region = 11772, vs B_SC1 = -450 bytes/pointer
+  P= 0: CCA=1077945, S1=0.207240, S2=0.964182
+  P= 4: CCA=1079081, S1=0.207459, S2=0.965198
+  P= 8: CCA=1080217, S1=0.207677, S2=0.966214
+  P=16: CCA=1082489, S1=0.208114, S2=0.968247
+  P=32: CCA=1087033, S1=0.208988, S2=0.972311
+  P=64: CCA=1096121, S1=0.210735, S2=0.980440
+  +8/class overhead variant: CCA=1141377, S1=0.219435, S2=1.020920
+  seed=85 vs B_region: ratio=0.125369
+  seed=85 vs B_SC1: ratio=0.583277
+  seed=180 vs B_region: ratio=0.264999
+  seed=180 vs B_SC1: ratio=1.232903
+live nets by group: LOW-WALL=3186, FLAT-RICH=4190, GENERIC=553
+live classes by rep stratum: {'LOW-WALL': 2903, 'FLAT-RICH': 4189, 'GENERIC': 553}
+top-5 classes by clean-scoped size, with stratum:
+  size  1503: stratum profile {'DEGENERATE': 1503}
+  size    34: stratum profile {'DEGENERATE': 34}
+  size    30: stratum profile {'DEGENERATE': 30}
+  size    20: stratum profile {'DEGENERATE': 20}
+  size    20: stratum profile {'DEGENERATE': 20}
+
+[t+2.2s] PHASE 2: machinery load
+[t+2.4s] fd27 loaded (rp); sm.reps available: True
+frozen λ109 chains: 70 (tiers Counter({'2': 38, 'C': 31, '4': 1}))
+distinct members to build: 79; distinct reps: 9
+
+[t+2.4s] building 79 member forms (reps.build + SC1 solve + two-serializer bytes)...
+  [1/79] fr-6: bytes_SC1=34, n_walls=1, gens=0, M=19/2
+  [11/79] fr-519: bytes_SC1=22, n_walls=0, gens=0, M=4
+  [21/79] fr-1359: bytes_SC1=22, n_walls=0, gens=0, M=3
+  [31/79] fs-15: bytes_SC1=20, n_walls=0, gens=0, M=6
+  [41/79] fs-137: bytes_SC1=22, n_walls=0, gens=0, M=4
+  [51/79] fs-598: bytes_SC1=21, n_walls=0, gens=0, M=3
+  [61/79] fs-1025: bytes_SC1=23, n_walls=0, gens=0, M=5
+  [71/79] fs-1548: bytes_SC1=22, n_walls=0, gens=0, M=4
+member builds complete. fk cross-check: 140/140 match (expect 140 = 70 chains x 2 endpoints)
+DATED-RIDER EVENTS (sweep-corrupt members; λ109 pre-sweep column = old stored key, my rebuild = the λ97 repaired key, both asserted): [(44, 'vs', ('frozen-sub', 891))]
+
+[t+7.5s] chain integrity battery (register F1 + this lane's added checks)...
+chain integrity: 0 endpoint failures (all 140 endpoints verified); 1 step-continuity defects (recorded as CROSS-INSTRUMENT DATA DEFECTS, race reported both ways)
+  pair 16: junction step 7->8 NOT param-continuous — recorded; the pair's shared-member f-identity stands by λ78/E3 and the L3 grid below
+
+[t+7.5s] THE RACE (BAR-CCA-CHAIN-LOSE, R-BYTE):
+members (vs) = 70; chain lengths min/max/Σ = 8/16/826
+CH-MIN (PRIMARY): mean chain bytes = 599/5 ≈ 119.8000
+mean member SC1-form bytes = 1054/35 ≈ 30.1143 (nid-normalized: 836/35 ≈ 23.8857)
+R-BYTE VERDICT: mean chain > mean form? YES — BAR-CCA-CHAIN-LOSE FIRES (chains LOSE; CCA narrows to key-level dedup)
+  [nid-normalized reading flips the verdict — reported as a split]
+CH-TAG sensitivity: mean = 183.8429 -> LOSES
+CH-FULLJSON upper bound: mean = 1088.4286 -> LOSES
+C-tier-31 subset: mean chain 4147/31 ≈ 133.7742 vs mean form 729/31 ≈ 23.5161 -> LOSES
+integrity-clean subset (69 chains, pair(s) [16] excluded, reported not dropped): mean chain 8252/69 ≈ 119.5942 vs mean form 693/23 ≈ 30.1304 -> LOSES
+per-member split (CH-MIN): chains leaner on 1/70, ties 0/70, forms leaner on 69/70
+changed-entry str(Fraction) byte distribution: n=2410, min/mean/max = 1/1.509/4 (register guess ~3-6 bytes/rational)
+certified-sample CCA descriptive: Σ 9 seed forms = 279 B + Σ 70 chains (CH-MIN) = 8386 B -> total 8665 B vs Σ 79 member forms = 2387 B
+
+[t+7.6s] PHASE 3: the kill-bar grid battery
+grid: 17x17 = 289 exact points on [-2,2]^2 (pre-committed)
+BAL-CCA-EVAL kill-bar: 0 divergences over 140 member checks x 289 points (40460 exact comparisons)
+KILL-BAR CLEAN: shared-seed evaluation integrity 100% on all 70 certified pairs (both endpoints), 289/289 exact points each — BAR-CCA-EVAL does NOT fire
+
+[t+8.0s] PHASE 4: R-EVAL eval-chain accounting
+per-seed first-hand op counts (the 9 certified-sample seeds) + the regression anchor:
+  fs-7: ops_SC1=4, supp=0 -> vs ops_D=24: WIN
+  fs-137: ops_SC1=4, supp=0 -> vs ops_D=24: WIN
+  fs-181: ops_SC1=11, supp=1 -> vs ops_D=24: WIN
+  fs-197: ops_SC1=4, supp=0 -> vs ops_D=24: WIN
+  fs-372: ops_SC1=26, supp=3 -> vs ops_D=24: LOSE
+  fs-380: ops_SC1=11, supp=1 -> vs ops_D=24: WIN
+  fs-542: ops_SC1=11, supp=1 -> vs ops_D=24: WIN
+  fs-940: ops_SC1=4, supp=0 -> vs ops_D=24: WIN
+  fs-1223: ops_SC1=11, supp=1 -> vs ops_D=24: WIN
+supp=0 -> ops=4 regression anchor: asserted on 4 seed(s) — PASS
+
+corpus eval-chain composition (per stratum, per-query ops):
+  (a_stored): DEGENERATE classes = 39 (each: shared eval = 4 ops vs per-net form-eval 24 -> 6x per-query win, EXACT by the supp=0 identity); live classes = 7645 (supp >= 1; per λ126's crossover law supp* ≈ 2.9: mixed at supp 3-4, uniform loss from supp 5; ~all singletons per λ141 -> no sharing to amortize)
+  (b_postrepair): DEGENERATE classes = 38 (each: shared eval = 4 ops vs per-net form-eval 24 -> 6x per-query win, EXACT by the supp=0 identity); live classes = 7645 (supp >= 1; per λ126's crossover law supp* ≈ 2.9: mixed at supp 3-4, uniform loss from supp 5; ~all singletons per λ141 -> no sharing to amortize)
+
+ops_D = 7w+10 = 24 uniformly on the [2,2,2,1] ensemble (λ126's frozen D column; w=2). The shared-structure eval win and the dedup win coincide exactly on the DEGENERATE stratum (λ141: 100% of big-class mass).
+                        
+[t+8.0s] wall; CPU this phase: 5.8s
+DONE — results-l142.json + run-output-l142.txt written.

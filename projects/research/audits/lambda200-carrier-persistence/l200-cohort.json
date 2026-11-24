@@ -1,0 +1,11 @@
+{
+ "block_ids": [
+  2001,
+  3000
+ ],
+ "block_size": 1000,
+ "cohort_cpu_seconds": 383.34013500000003,
+ "n_build_fail": 0,
+ "n_flagged_ok": 28,
+ "n_new_built": 900
+}

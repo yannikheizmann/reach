@@ -1,0 +1,20 @@
+{
+ "lane": "lambda212-m6-substrate-promotion",
+ "stages": {
+  "f1_record_consistency": 0.000104,
+  "f2_clause_read": 1.6e-05,
+  "load_sha_pin": 0.001476,
+  "table_compose": 1.1e-05,
+  "total": 0.001978,
+  "write": 0.000371
+ },
+ "verdict": {
+  "falsifier_fired": false,
+  "record_sha256": "50de447c6821dbde7a11fb2970c1ad127799b45d2f1162f344764bf70a40d6ef",
+  "registered": true,
+  "stratum_clause_B": [
+   41,
+   68
+  ]
+ }
+}

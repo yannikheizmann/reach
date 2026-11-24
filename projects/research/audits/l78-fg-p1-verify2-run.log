@@ -1,0 +1,17 @@
+[0.1s] machinery loaded
+[0.1s] machinery loaded
+group 366578b0 size 779: 11/11 exact-equal
+group 69cf488d size 24: 11/11 exact-equal
+group 1c5a04d0 size 21: 11/11 exact-equal
+group 34dcc703 size 15: 11/11 exact-equal
+group 6c9d74a5 size 14: 11/11 exact-equal
+group 3b7b1fb6 size 12: 11/11 exact-equal
+group c7f9268d size 9: 8/8 exact-equal
+group c7cbf0b7 size 5: 4/4 exact-equal
+group 06650896 size 5: 4/4 exact-equal
+group 21946462 size 4: 3/3 exact-equal
+group ab17459b size 4: 3/3 exact-equal
+group 9244a3a1 size 4: 3/3 exact-equal
+EXHIBIT: {"exactly_equal_on_box": true, "same_fk": false, "same_sorted_terms": false, "same_sorted_walls": false, "same_table_pairs": false}
+summary: 91 exact-equal, 0 different
+DONE 6s

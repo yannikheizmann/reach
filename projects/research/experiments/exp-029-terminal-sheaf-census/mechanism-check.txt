@@ -1,0 +1,32 @@
+w=1 d=3 nu=1: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-1, 1), Fraction(3, 1)) la_new=(Fraction(1, 1), Fraction(-1, 1), Fraction(5, 1)) dcross=5
+w=1 d=3 nu=1: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-1, 1), Fraction(3, 1)) la_new=(Fraction(1, 1), Fraction(-1, 1), Fraction(5, 1)) dcross=5
+w=1 d=3 nu=1: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-1, 1), Fraction(3, 1)) la_new=(Fraction(1, 1), Fraction(-1, 1), Fraction(5, 1)) dcross=5
+w=1 d=4 nu=3/2: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-3, 2), Fraction(4, 1)) la_new=(Fraction(1, 1), Fraction(-3, 2), Fraction(6, 1)) dcross=6
+w=1 d=4 nu=3/2: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-3, 2), Fraction(4, 1)) la_new=(Fraction(1, 1), Fraction(-3, 2), Fraction(6, 1)) dcross=6
+w=1 d=4 nu=3/2: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-3, 2), Fraction(4, 1)) la_new=(Fraction(1, 1), Fraction(-3, 2), Fraction(6, 1)) dcross=6
+w=1 d=4 nu=2: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-2, 1), Fraction(4, 1)) la_new=(Fraction(1, 1), Fraction(-2, 1), Fraction(8, 1)) dcross=8
+w=1 d=4 nu=2: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-2, 1), Fraction(4, 1)) la_new=(Fraction(1, 1), Fraction(-2, 1), Fraction(8, 1)) dcross=8
+w=1 d=4 nu=2: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-2, 1), Fraction(4, 1)) la_new=(Fraction(1, 1), Fraction(-2, 1), Fraction(8, 1)) dcross=8
+w=1 d=5 nu=2: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-2, 1), Fraction(5, 1)) la_new=(Fraction(1, 1), Fraction(-2, 1), Fraction(7, 1)) dcross=7
+w=1 d=5 nu=2: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-2, 1), Fraction(5, 1)) la_new=(Fraction(1, 1), Fraction(-2, 1), Fraction(7, 1)) dcross=7
+w=1 d=5 nu=2: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(1, 1), Fraction(-2, 1), Fraction(5, 1)) la_new=(Fraction(1, 1), Fraction(-2, 1), Fraction(7, 1)) dcross=7
+w=-1 d=3 nu=1: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-1, 1), Fraction(3, 1)) la_new=(Fraction(-1, 1), Fraction(-1, 1), Fraction(5, 1)) dcross=5
+w=-1 d=3 nu=1: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-1, 1), Fraction(3, 1)) la_new=(Fraction(-1, 1), Fraction(-1, 1), Fraction(5, 1)) dcross=5
+w=-1 d=3 nu=1: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-1, 1), Fraction(3, 1)) la_new=(Fraction(-1, 1), Fraction(-1, 1), Fraction(5, 1)) dcross=5
+w=-1 d=4 nu=3/2: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-3, 2), Fraction(4, 1)) la_new=(Fraction(-1, 1), Fraction(-3, 2), Fraction(6, 1)) dcross=6
+w=-1 d=4 nu=3/2: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-3, 2), Fraction(4, 1)) la_new=(Fraction(-1, 1), Fraction(-3, 2), Fraction(6, 1)) dcross=6
+w=-1 d=4 nu=3/2: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-3, 2), Fraction(4, 1)) la_new=(Fraction(-1, 1), Fraction(-3, 2), Fraction(6, 1)) dcross=6
+w=-1 d=4 nu=2: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-2, 1), Fraction(4, 1)) la_new=(Fraction(-1, 1), Fraction(-2, 1), Fraction(8, 1)) dcross=8
+w=-1 d=4 nu=2: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-2, 1), Fraction(4, 1)) la_new=(Fraction(-1, 1), Fraction(-2, 1), Fraction(8, 1)) dcross=8
+w=-1 d=4 nu=2: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-2, 1), Fraction(4, 1)) la_new=(Fraction(-1, 1), Fraction(-2, 1), Fraction(8, 1)) dcross=8
+w=-1 d=5 nu=2: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-2, 1), Fraction(5, 1)) la_new=(Fraction(-1, 1), Fraction(-2, 1), Fraction(7, 1)) dcross=7
+w=-1 d=5 nu=2: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-2, 1), Fraction(5, 1)) la_new=(Fraction(-1, 1), Fraction(-2, 1), Fraction(7, 1)) dcross=7
+w=-1 d=5 nu=2: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(-1, 1), Fraction(-2, 1), Fraction(5, 1)) la_new=(Fraction(-1, 1), Fraction(-2, 1), Fraction(7, 1)) dcross=7
+w=2 d=5 nu=1: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(2, 1), Fraction(-1, 1), Fraction(5, 1)) la_new=(Fraction(2, 1), Fraction(-1, 1), Fraction(7, 1)) dcross=7
+w=2 d=5 nu=1: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(2, 1), Fraction(-1, 1), Fraction(5, 1)) la_new=(Fraction(2, 1), Fraction(-1, 1), Fraction(7, 1)) dcross=7
+w=2 d=5 nu=1: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(2, 1), Fraction(-1, 1), Fraction(5, 1)) la_new=(Fraction(2, 1), Fraction(-1, 1), Fraction(7, 1)) dcross=7
+w=2 d=7 nu=2: (1, 1),(0, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(2, 1), Fraction(-2, 1), Fraction(7, 1)) la_new=(Fraction(2, 1), Fraction(-2, 1), Fraction(9, 1)) dcross=9
+w=2 d=7 nu=2: (1, 1),(0, 1, 1) touches_u1=False touches_LA=True la_old=(Fraction(2, 1), Fraction(-2, 1), Fraction(7, 1)) la_new=(Fraction(2, 1), Fraction(-2, 1), Fraction(9, 1)) dcross=9
+w=2 d=7 nu=2: (1, 1),(1, 0, 1) touches_u1=False touches_LA=True la_old=(Fraction(2, 1), Fraction(-2, 1), Fraction(7, 1)) la_new=(Fraction(2, 1), Fraction(-2, 1), Fraction(9, 1)) dcross=9
+
+AGGREGATE: 30 non-u1-adjacent changed entries; u1-adjacent: 0 (expect 0); LA-adjacent: 30/30 (expect all)

@@ -1,0 +1,40 @@
+{
+ "composed_utc": "2026-11-22T08:35:26Z",
+ "cost_structural_compare": {
+  "all_diffs_timing_class": true,
+  "declared_timing_keys": [
+   "cpu_time_s",
+   "wall_time_s",
+   "utc"
+  ],
+  "diverging_keys": [
+   "cpu_time_s",
+   "utc",
+   "wall_time_s"
+  ],
+  "structural_keys_equal": true
+ },
+ "protocol": "snapshot (registered shas) \u2192 re-run the UNMODIFIED executor under nice 19 with --out-dir the ISOLATED system-temp sandbox (mktemp -d under /private/var/folders/\u2026/T/opencode, never a lane-local subdir, never in the repo) \u2192 byte-compare \u2192 verdict DECLARED never silent",
+ "registered_cost_for_reference": {
+  "cpu_time_s": 0.0057339999999999995,
+  "note": "ONE process (invoked under nice -n 19 by the registering shell); pure artifact read; ceiling \u2264 1 CPU-min",
+  "utc": "2026-11-22T08:35:08Z",
+  "wall_time_s": 0.005735749989980832
+ },
+ "registered_record_never_touched_by_wrapper": true,
+ "registered_records_rehashed_byte_unchanged": true,
+ "rerun_artifacts": "left in the system-temp sandbox, NEVER staged, NEVER committed; sandbox removed after this record was written",
+ "rerun_cost_isolated": {
+  "cpu_time_s": 0.006487000000000003,
+  "note": "ONE process (invoked under nice -n 19 by the registering shell); pure artifact read; ceiling \u2264 1 CPU-min",
+  "utc": "2026-11-22T08:35:23Z",
+  "wall_time_s": 0.009696374996565282
+ },
+ "results_byte_compare_note": "results-l219.json BYTE-IDENTICAL both invocations \u2014 the timing-free schema's byte-exact clause held as designed (0 diverging keys; cmp clean)",
+ "results_byte_identical": true,
+ "snapshot_registered": {
+  "l219_cost_sha256": "7800b557a2aaf3bbc89e9eddf02c5eab593ac3718a26fbdca2ceb50251a7fe30",
+  "results_l219_sha256": "23233219d39ee5da7fbc328e819c36a99af852626154cda80692ab8e0c635e1f"
+ },
+ "verdict": "PASS \u2014 WRAPPED-OK (FIRST invocation PASS; the \u03bb194 first-invocation-FAIL branch never fired)"
+}

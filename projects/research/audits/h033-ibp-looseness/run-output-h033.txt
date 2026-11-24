@@ -1,0 +1,18 @@
+H033 IBP looseness executor — start Sun Nov 22 15:20:20 CET 2026
+python 3.12.0, numpy 2.5.5
+SMOKE BATTERY
+smoke done: 27 checks, 0 fails
+smoke results: {"HC1": "2", "HC2": "9/4", "HC3": "2", "HC4": ["0", "1", "0", "1", "1/2"], "RED_enclosure": "0", "RED_float": "raised"}
+REGISTERED RUN
+determinism pass 2 ...
+
+================================================================
+P-S soundness: PASS (0 violations / 396)
+E0-IBP: eps_IBP = 0 at identity on 12/36 nets; max 664009665/16777216
+1/16 gate: feasible on 0/22 nonconstant; infeasible at ALL b<=8 on 22/22
+1/256 gate: feasible on 0/22 nonconstant
+L (median penalty over 22): None
+VERDICT @1/16: IMPOSSIBLE
+TOTAL checks 1465, FAILS 0
+end Sun Nov 22 15:20:31 CET 2026  wall 10.5s
+ALL PASS

@@ -1,0 +1,29 @@
+=== (a) F1: S1 positive control ===
+hits: 8 (expect 8) | tau=swap∘(1,1): 0 (expect 8) | sigma(00)!=00: 6 (expect 6)
+  B_(0, 0) = {(1, 0): 2}
+  B_(0, 1) = {(1, 0): 2}
+  B_(1, 0) = {(1, 0): 2}
+  B_(1, 1) = {(1, 0): 2}
+=== (b) dead-row unit (both c=0, D2.iii) ===
+hits: 1 | lam: None
+   hit ((0, 0), (1, 0), (1, 0), (0, 1))
+  B_(0, 0) = {(0, 0): 2, (0, 1): 2, (1, 0): 2, (1, 1): 2}
+  B_(0, 1) = {(0, 0): 1, (0, 1): 2, (1, 0): 1, (1, 1): 1}
+  B_(1, 0) = {(0, 0): 1, (0, 1): 1, (1, 0): 1, (1, 1): 2}
+  B_(1, 1) = {(0, 0): 0, (0, 1): 2, (1, 0): 0, (1, 1): 2}
+=== (c) single-constant-row unit ===
+hits: 0 | lam: None
+=== (d) CB2 / CD1 (l79 literals) ===
+B2: hits 2 | sigma(00)!=00: 1 | lam: -1
+D1: hits 2 | sigma(00)!=00: 1 | lam: -1
+DONE
+CORRECTION (pi2 encoding): F1 hits: 8
+   ((0, 0), (0, 1), (1, 1), (1, 0)) | sigma(00)= (0, 0) | tau fixes mixed pts: True
+   ((0, 0), (1, 0), (1, 1), (1, 0)) | sigma(00)= (0, 0) | tau fixes mixed pts: True
+   ((0, 1), (0, 1), (1, 1), (1, 0)) | sigma(00)= (0, 1) | tau fixes mixed pts: True
+   ((0, 1), (1, 0), (1, 1), (1, 0)) | sigma(00)= (1, 0) | tau fixes mixed pts: True
+   ((1, 0), (0, 1), (1, 1), (1, 0)) | sigma(00)= (1, 0) | tau fixes mixed pts: True
+   ((1, 0), (1, 0), (1, 1), (1, 0)) | sigma(00)= (0, 1) | tau fixes mixed pts: True
+   ((1, 1), (0, 1), (1, 1), (1, 0)) | sigma(00)= (1, 1) | tau fixes mixed pts: True
+   ((1, 1), (1, 0), (1, 1), (1, 0)) | sigma(00)= (1, 1) | tau fixes mixed pts: True
+tau=swap∘(1,1) count: 8

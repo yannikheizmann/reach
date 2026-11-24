@@ -1,0 +1,6 @@
+M009 UNIT B RUN -- the wall inventory at d=3
+static count: 85 (frozen EXPECTED 85)
+checks run: 85 (contract 85)
+PASS 85 / 85  FAIL 0
+wall-clock: 214.5 s
+EXIT=0

@@ -1,0 +1,56 @@
+[load] 10000 records, ids 1..10000
+[V1] params-vs-stream mismatches: 0 (expect 0)
+[V1] par_key(record params) vs record par_key: 0 (expect 0)
+[V1] par_key vs frozen keys-fg-p1b.json: 0 (expect 0)
+[V2] per-net stratum agreement (flagged+lvl1+rb2): 10000/10000
+[V2] rb2 candidate nets: 828 (frozen 828)
+[V2] A==B nets: 161 (frozen 161); A!=B nets: 683 (frozen 683)
+[V2] class faces: +AeqB: 30, +AneB: 254, -AeqB: 160, -AneB: 561 (frozen -AeqB 160, -AneB 561, +AeqB 30, +AneB 254)
+[V2] lvl1 P2a nets: 203 (frozen 203); P2b nets: 172 (frozen 172)
+[V2] flagged total: 1179 (frozen 1179)
+[V2] empty profiles: 8491 (frozen 8491)
+[V2] M-class sizes: {'KINK': 683, 'CLEAN': 8491, 'DUP': 330, 'P2A': 183, 'P2B': 168, 'GLUE': 145}
+[V2] L1 code sizes: {'LL': 8976, 'PA-': 105, 'LC': 649, 'LZ': 168, 'PA1': 62, 'CC': 6, 'PA+': 30, 'CZ': 3, 'ZZ': 1}
+[V2] build_fail records: 140 (frozen 140); all dangerous: 140/140; all flagged: 140/140
+[V3] pinned-sample (116 nets) profile.py cross-check mismatches: 0 (expect 0)
+[V4] λ105 headline recount: {"primary_n": 7754, "primary_flat_rich": 3737, "flats_func_total": 5660, "flats_cross": 5588, "k_hist": {"3": 5625, "4": 35}, "pm_nets": 3763, "pm_flat_rich": 3734, "pm_counterex": [243, 833, 852, 950, 2462, 2638, 2776, 2805, 3039, 3469, 3705, 3713, 4096, 4717, 5183, 5430, 5797, 6167, 6308, 6391, 6754, 7324, 7446, 7448, 8116, 8789, 8849, 8937, 8952], "raw_built": 9860, "raw_flat_rich": 4295, "flagged_built": 1039, "flagged_flat_rich": 393, "flagged_complete": 660, "walls_mean": 2.8701315450090275, "onbox_mean": 2.8649729172040237, "zero_wall_nets": 1195, "no_func_wall_nets": 1215, "flats_per_flatrich": 1.5145838908215146}
+[Q1] realized T-types: 125; top-16 coverage: 8875/10000 = 0.887500
+[Q1] M-classes: 6; sizes {'KINK': 683, 'CLEAN': 8491, 'DUP': 330, 'P2A': 183, 'P2B': 168, 'GLUE': 145}
+[Q1] universe stratum rates: {"build_fail": 0.014, "incomplete": 0.146653, "flat_rich": 0.481945, "piece_merge": 0.485298, "no_func_wall": 0.156693}
+[Q1] clean type↔stratum associations (n>=100, >=5x or |Δ|>=0.20): 18
+      {"type": "LC|M,M,N,N", "stratum": "incomplete", "n": 160, "rate": 0.475, "uni": 0.14665314401622717}
+      {"type": "LC|P,P,R,R", "stratum": "flat_rich", "n": 150, "rate": 0.0, "uni": 0.48194480268248646}
+      {"type": "LC|P,P,R,R", "stratum": "piece_merge", "n": 150, "rate": 0.0, "uni": 0.48529791075573897}
+      {"type": "LL|D,P,P,R", "stratum": "flat_rich", "n": 125, "rate": 0.832, "uni": 0.48194480268248646}
+      {"type": "LL|D,P,P,R", "stratum": "piece_merge", "n": 125, "rate": 0.84, "uni": 0.48529791075573897}
+      {"type": "LL|E,E,E,E", "stratum": "flat_rich", "n": 264, "rate": 0.0, "uni": 0.48194480268248646}
+      {"type": "LL|E,E,E,E", "stratum": "piece_merge", "n": 264, "rate": 0.0, "uni": 0.48529791075573897}
+      {"type": "LL|E,E,E,E", "stratum": "no_func_wall", "n": 264, "rate": 1.0, "uni": 0.1566933195769925}
+      {"type": "LL|M,M,N,N", "stratum": "flat_rich", "n": 782, "rate": 0.0, "uni": 0.48194480268248646}
+      {"type": "LL|M,M,N,N", "stratum": "piece_merge", "n": 782, "rate": 0.0, "uni": 0.48529791075573897}
+      {"type": "LL|P,P,P,R", "stratum": "flat_rich", "n": 1604, "rate": 0.8216957605985037, "uni": 0.48194480268248646}
+      {"type": "LL|P,P,P,R", "stratum": "piece_merge", "n": 1604, "rate": 0.82356608478803, "uni": 0.48529791075573897}
+      {"type": "LL|P,P,R,R", "stratum": "flat_rich", "n": 204, "rate": 0.0, "uni": 0.48194480268248646}
+      {"type": "LL|P,P,R,R", "stratum": "piece_merge", "n": 204, "rate": 0.0, "uni": 0.48529791075573897}
+      {"type": "LL|P,Q,Q,R", "stratum": "flat_rich", "n": 307, "rate": 0.0, "uni": 0.48194480268248646}
+      {"type": "LL|P,Q,Q,R", "stratum": "piece_merge", "n": 307, "rate": 0.0, "uni": 0.48529791075573897}
+      {"type": "LL|Q,Q,R,R", "stratum": "flat_rich", "n": 134, "rate": 0.0, "uni": 0.48194480268248646}
+      {"type": "LL|Q,Q,R,R", "stratum": "piece_merge", "n": 134, "rate": 0.0, "uni": 0.48529791075573897}
+[BAR-STRUCTURED] S1 types<=64: False (125); S2 top16>=80%: True (0.8875); S3 assoc: True (18) -> does not
+[BAR-DIFFUSE] types>=500: False (125); top16<50%: False (0.8875) -> does not
+[BAR-PREDICT P1] M=P2A: build-fail 80/183 = 0.4372 >= 7.0%
+[BAR-PREDICT P1] M=GLUE: build-fail 56/145 = 0.3862 >= 7.0%
+[BAR-PREDICT P1] build-fails in flagged M-classes: 140/140 >= 90%: True
+[BAR-PREDICT P2] M=P2A: incomplete 87/103 = 0.8447 vs uni 0.1467
+[BAR-PREDICT P2] M=P2B: incomplete 128/168 = 0.7619 vs uni 0.1467
+[BAR-PREDICT P2] universe incomplete rate (built): 1446/9860 = 0.1467; fires: True
+[BAR-PREDICT P3] PRIMARY T-types with n>=100: 12; max ('LL|D,P,P,R', 125, 0.832); min ('LL|Q,Q,R,R', 134, 0.0); spread>=0.20: True
+[BAR-PREDICT] P1: True; P2: True; P3: True -> FIRES
+[poset] M -> fine-type children (top rows):
+      CLEAN (n=8491): LL|P,P,Q,R ×1963; LL|M,M,M,N ×1832; LL|P,P,P,R ×1651; LL|M,M,N,N ×965; LL|E,E,E,E ×360 …
+      KINK (n=683): LL|K-,P,P,R ×180; LL|K-,P,Q,R ×162; LL|K+,P,P,R ×84; LL|K+,P,Q,R ×60; LL|K-,K-,K-,R ×23 …
+      DUP (n=330): LL|D,P,P,R ×132; LL|D,P,Q,R ×117; LL|D,D,D,R ×43; LC|D,P,R,R ×17; LL|D,D,R,R ×15 …
+      P2A (n=183): PA-|P,P,Q,R ×23; PA-|M,M,M,N ×21; PA-|M,M,N,N ×18; PA1|M,M,M,N ×14; PA1|M,M,N,N ×11 …
+      P2B (n=168): LZ|P,P,R,R ×54; LZ|Q,Q,R,R ×44; LZ|M,M,N,N ×44; LZ|N,N,N,N ×12; LZ|D,D,R,R ×5 …
+      GLUE (n=145): LL|G-,P,Q,R ×43; LL|G-,P,P,R ×43; LL|G+,P,Q,R ×10; LL|G+,P,P,R ×10; LL|G-,G-,G-,R ×10 …
+[done] wall-clock 2.7s

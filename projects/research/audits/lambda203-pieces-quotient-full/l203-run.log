@@ -1,0 +1,13 @@
+λ203 full run — date stamp: Sun Nov 22 08:02:15 CET 2026
+substrate pins verified: 2/2 + the pilot's own 14 at import
+L0-SEED continuation: PASS (positions 1..3 byte-equal the pilot's frozen params; the run continues at 4..668)
+L0-ANCH rand02: PASS (pieces 351 in [351], 1.745096 CPU-s)
+L0-ANCH rand14: PASS (pieces 49 in [49], 0.124049 CPU-s)
+block drawn: seed 20261123, positions 4..668 (0.017 s)
+L0-FRESH: PASS (grid11 10000, l105 10000, cohort 28; 0.319116 s)
+TRAP fired after position 5: cumulative 1.945 CPU-s + remaining 663 × c_max_run 1.757844 exceeds the 600.0 CPU-s ceiling — STOPPED per the conditional re-adjudication idiom, never a silent overrun
+registered run: 2 draws, 1.945 CPU-s (ceiling 600.0, stop_fired=True)
+wrote /Users/yannikheizmann/github/research/audits/lambda203-pieces-quotient-full/results-l203.json
+clause (a): CONSISTENT at the full sample: 0 mismatches over 1 matched draws — the 23-class pieces quotient's extension HOLDS at the 665-draw sample (λ187 rider: AT THIS SAMPLE)
+clause (b): 1 fresh draws land in NO frozen class ⇒ new key-vector classes exist at the 665-draw sample (report-only disposition, informative either way, never a failure); 1 distinct new key-vector class(es) among them
+co-test derived_cells ≡ c_geo_walls: 2/2; dimS-vs-derived-cells: 2/2

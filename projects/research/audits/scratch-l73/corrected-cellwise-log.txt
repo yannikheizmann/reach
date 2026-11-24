@@ -1,0 +1,20 @@
+net 1 cont 1 pts 289 fails 24
+net 1 cont 2 pts 313 fails 9
+net 1 cont 3 pts 322 fails 35
+net 1 cont 4 pts 357 fails 64
+net 1 cont 5 pts 421 fails 32
+net 1 cont 6 pts 453 fails 35
+net 1 cont 7 pts 488 fails 290
+net 1 cont 8 pts 778 fails 45
+net 1 cont 9 pts 823 fails 26
+net 1 cont 10 pts 849 fails 118
+net 1 cont 11 pts 967 fails 0
+net 1 CORRECTED: cells 34 bad 12 (buggy bad 17, flipped-to-clean 5) fals 37 nofals 0
+net 25 cont 1 pts 289 fails 13
+net 25 cont 2 pts 302 fails 33
+net 25 cont 3 pts 335 fails 62
+net 25 cont 4 pts 397 fails 189
+net 25 cont 5 pts 586 fails 67
+net 25 cont 6 pts 653 fails 0
+net 25 CORRECTED: cells 35 bad 6 (buggy bad 27, flipped-to-clean 21) fals 16 nofals 0
+total 892s

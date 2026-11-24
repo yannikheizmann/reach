@@ -1,0 +1,9 @@
+=== λ121 RED/GREEN SENSITIVITY (V3) ===
+witnesses (first 5 rescued nets in id order with >= 1 on-box wall): [12, 13, 19, 27, 37]
+net 12: green dis=0 (want 0); perturbed-wall dis=6 (want >0); flipped-flag dis=1 (want >0) -> REJECTS corruption
+net 13: green dis=0 (want 0); perturbed-wall dis=6 (want >0); flipped-flag dis=1 (want >0) -> REJECTS corruption
+net 19: green dis=0 (want 0); perturbed-wall dis=6 (want >0); flipped-flag dis=1 (want >0) -> REJECTS corruption
+net 27: green dis=0 (want 0); perturbed-wall dis=6 (want >0); flipped-flag dis=1 (want >0) -> REJECTS corruption
+net 37: green dis=0 (want 0); perturbed-wall dis=1 (want >0); flipped-flag dis=1 (want >0) -> REJECTS corruption
+
+red/green: 5/5 witnesses reject every seeded corruption; green controls all pass: 5/5

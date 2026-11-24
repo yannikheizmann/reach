@@ -1,0 +1,15 @@
+{
+ "cost_ledger_isolated": true,
+ "cost_ledger_restored_byte_exact": true,
+ "cost_ledger_sha_after_restore": "ae31bacb61867a9c966c33f878e9eb75cd9dd521ce5f9d790e07a62185301fc6",
+ "cost_ledger_sha_before": "ae31bacb61867a9c966c33f878e9eb75cd9dd521ce5f9d790e07a62185301fc6",
+ "cpu_seconds": 103.677493,
+ "fresh_spent_before_s": "0",
+ "l1_byte_identical_mod_cpu": true,
+ "l2_byte_identical_mod_cpu": true,
+ "lines_jsonl_byte_identical": true,
+ "pilot_records_equal_mod_timing": true,
+ "pilot_records_rebuilt": 200,
+ "wrapper_VERDICT": "PASS",
+ "wrapper_note": "the close re-run with the cost ledger ISOLATED (the \u03bb172 \u00a712.2 dated lesson, the \u03bb178/\u03bb177 twice-confirmed pattern): the ledger was SNAPSHOTTED + REMOVED before the re-run (any cost read FRESH \u2014 0); the 200 new pilot ids rebuilt from scratch into a TEMP path (the pilot-scale rebuild is the \u03bb178-declared cost-bounded descope idiom \u2014 the full-1,000 rebuild would cost \u2248 +7.5 CPU-min and is never pre-empted); l1/l2 re-run on the COMBINED cohort; the ledger restored BYTE-EXACT (sha asserted), the wrapper cost appended after the restore"
+}

@@ -1,0 +1,46 @@
+{
+ "byte_compare": {
+  "byte_identical": true,
+  "first_diverging": null,
+  "n_diverging_keys": 0,
+  "n_leaves_compared": 36310,
+  "timing_class_leaves_in_record": [],
+  "timing_class_normalization_clause": "VACUOUS BY DESIGN: the record carries NO timing fields (verified on the schema: 0 timing-class leaves found); the byte-compare required 0 diverging keys outright"
+ },
+ "cost_ledger_structural_match": {
+  "all_diffs_timing_class": true,
+  "classification": "by PATH CONTAINMENT (the \u03bb221 run-3 lesson)",
+  "declared_timing_keys": [
+   "ceiling_fraction",
+   "enumeration_cpu_s",
+   "per_triple_cpu_s",
+   "process_cpu_s"
+  ],
+  "n_cost_leaf_diffs": 779,
+  "n_non_timing": 0,
+  "non_timing_diffs": [],
+  "note": "timing values never compared \u2014 structural isolation; the re-run's own cost lives in the sandbox's own ledger, never merged into the registered ledger"
+ },
+ "label": "\u03bb229 / unit 245",
+ "lane": "lambda229-threeparam-switcher",
+ "protocol": "snapshot (sha256) -> isolated SINGLE-niced re-run in $TMPDIR sandbox (the child INHERITS the wrapper's nice 19 \u2014 no explicit nice prefix, the macOS double-nice EPERM class never approached) -> byte-compare results-l229.json (timing-free: byte-identity required) -> structural compare l229-cost.json (divergences EXACTLY the declared timing keys) -> the registered records re-hashed byte-unchanged",
+ "registered_record_rehashed": {
+  "cost_sha256_unchanged": true,
+  "executor_sha256_unchanged": true,
+  "results_sha256_unchanged": true
+ },
+ "rerun": {
+  "l229_cost_sha256": "2be52ed96f859db1c53e70800566abead28736abc1ef92b0101be5d8881a3c1a",
+  "outdir": "/private/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/opencode/l229-wrapper-rerun",
+  "rerun_niceness": 19,
+  "rerun_process_cpu_s": 5.161275,
+  "results_l229_sha256": "80d74304da3334afcfe423ea97ba7d879b8ea9a0435dd40c65dd22eef33f3cf1"
+ },
+ "snapshot": {
+  "executor_sha256": "eaa96be6a3f5461c5fa60cac02e64c6f1dc03c3f945f31023e19b067798aed9e",
+  "l229_cost_sha256": "07eee7a4d16003cf143c9623cc3134a57c58cb903ef5ba316f06c62334bbe0a8",
+  "results_l229_sha256": "80d74304da3334afcfe423ea97ba7d879b8ea9a0435dd40c65dd22eef33f3cf1"
+ },
+ "verdict": "PASS",
+ "wrapper_compute_cpu_s": 0.0012619999999999992
+}

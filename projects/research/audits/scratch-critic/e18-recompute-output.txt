@@ -1,0 +1,11 @@
+B18 independent recompute (grid-only pieces/walls)
+[D1] indep P=4 W=2 forms=[(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(1, 1), Fraction(2, 1))]
+[D1p] indep P=4 W=2 forms=[(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(1, 1), Fraction(0, 1))]
+[D2] indep P=4 W=2 forms=[(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(1, 1), Fraction(2, 1))]
+[D3] indep P=4 W=2 forms=[(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(1, 1), Fraction(2, 1))]
+[D4] indep P=4 W=2 forms=[(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1), Fraction(3, 1)), (Fraction(1, 1), Fraction(1, 1), Fraction(4, 1))]
+[D5] indep P=1 W=0 forms=[(Fraction(0, 1), Fraction(0, 1), Fraction(1, 1))]
+family: 408/408 storage wins (indep formulas)
+--------------------------------------------------
+checks: 3301  fails: 0
+INDEPENDENT_RECOMPUTE_PASS

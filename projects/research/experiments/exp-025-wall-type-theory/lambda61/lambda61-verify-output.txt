@@ -1,0 +1,60 @@
+Pre-registered predicted sets == MINE law at all test ν. Laws differ as expected at:
+  ν=1/4: MINE=[Fraction(-4, 1), Fraction(-7, 2), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | λ61-literal=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | R-1-reg=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 2), Fraction(3, 1), Fraction(4, 1)]
+  ν=1/3: MINE=[Fraction(-4, 1), Fraction(-10, 3), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | λ61-literal=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | R-1-reg=[Fraction(-4, 1), Fraction(-3, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1)]
+  ν=2/3: MINE=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | λ61-literal=[Fraction(-4, 1), Fraction(-3, 1), Fraction(-8, 3), Fraction(3, 1), Fraction(4, 1)] | R-1-reg=[Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)]
+
+== ν = 1/4 ==
+[PASS] V-SET-1/4 — brackets=8 unmatched=0 missing=[]
+   MINE ok | λ61-literal would predict: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | R-1-reg: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 2), Fraction(3, 1), Fraction(4, 1)]
+
+== ν = 1/3 ==
+[PASS] V-SET-1/3 — brackets=8 unmatched=0 missing=[]
+   MINE ok | λ61-literal would predict: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | R-1-reg: [Fraction(-4, 1), Fraction(-3, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1)]
+
+== ν = 1/5 ==
+[FAIL] V-SET-1/5 — brackets=8 unmatched=0 missing=[Fraction(-18, 5)]
+   MINE ok | λ61-literal would predict: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | R-1-reg: [Fraction(-4, 1), Fraction(-3, 1), Fraction(6, 5), Fraction(3, 1), Fraction(4, 1)]
+
+== ν = 7/12 ==
+[PASS] V-SET-7/12 — brackets=8 unmatched=0 missing=[]
+   MINE ok | λ61-literal would predict: [Fraction(-4, 1), Fraction(-3, 1), Fraction(-17, 6), Fraction(3, 1), Fraction(7, 2), Fraction(4, 1)] | R-1-reg: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(7, 2), Fraction(4, 1)]
+
+== ν = 1/2 ==
+[PASS] V-SET-1/2 — brackets=8 unmatched=0 missing=[]
+   MINE ok | λ61-literal would predict: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | R-1-reg: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)]
+
+== ν = 2/3 ==
+[PASS] V-SET-2/3 — brackets=8 unmatched=0 missing=[]
+   MINE ok | λ61-literal would predict: [Fraction(-4, 1), Fraction(-3, 1), Fraction(-8, 3), Fraction(3, 1), Fraction(4, 1)] | R-1-reg: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)]
+
+== ν = 7/2 ==
+[PASS] V-SET-7/2 — brackets=8 unmatched=0 missing=[]
+   MINE ok | λ61-literal would predict: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | R-1-reg: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)]
+
+== ν = -1/5 ==
+[PASS] V-SET--1/5 — brackets=8 unmatched=0 missing=[]
+   MINE ok | λ61-literal would predict: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)] | R-1-reg: [Fraction(-4, 1), Fraction(-3, 1), Fraction(3, 1), Fraction(4, 1)]
+[PASS] V-PT-1/4@3/2 — wall=False expected=False — 6ν=3/2: R-1-reg says WALL (refuted claim)
+[PASS] V-PT-1/3@2 — wall=False expected=False — 6ν=2: R-1-reg says WALL (refuted claim)
+[PASS] V-PT-2/3@-8/3 — wall=False expected=False — 2ν−4=−8/3: λ61-LITERAL says WALL
+[PASS] V-PT-1/4@-7/2 — wall=True expected=True — 2ν−4=−7/2: MINE says WALL
+[PASS] V-PT-1/3@-10/3 — wall=True expected=True — 2ν−4=−10/3: MINE says WALL
+[PASS] V-PT-1/5@-18/5 — wall=True expected=True — 2ν−4=−18/5: MINE says WALL
+[PASS] V-PT-7/12@7/2 — wall=True expected=True — 6ν=7/2: MINE says WALL
+   [SKIP] ν=7/2 p=21 out of scan range (6ν=21 out of range; ±1/100 window on 7)
+
+== mechanism dump: ν=1/4, δ₁=−7/2 (pocket birth) ==
+   below δ₁=-351/100: (1,1)-paths [((0, 0, 1), 2)]; FD count 10
+         ((1,1),(1,1,1)) in FD: False
+      at δ₁=-7/2: (1,1)-paths [((0, 0, 1), 2), ((0, 1, 1), 0), ((1, 0, 1), 0), ((1, 1, 1), 0)]; FD count 10
+         ((1,1),(1,1,1)) in FD: False
+   above δ₁=-349/100: (1,1)-paths [((0, 0, 1), 2), ((0, 1, 1), 1), ((1, 0, 1), 1), ((1, 1, 1), 2)]; FD count 11 <-- FD gain
+         ((1,1),(1,1,1)) in FD: True
+  m1(2,2) at δ₁=-351/100 : -1/100
+  m1(2,2) at δ₁=-7/2 : 0
+  m1(2,2) at δ₁=-349/100 : 1/100
+[PASS] V-MECH-FD-GAIN — FD count above the locus = 11 (expected 11)
+
+==== SUMMARY ====
+15/16 checks passed
+FAILED: V-SET-1/5 — brackets=8 unmatched=0 missing=[Fraction(-18, 5)]

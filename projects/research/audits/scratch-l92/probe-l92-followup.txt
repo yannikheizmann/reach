@@ -1,0 +1,9 @@
+P2b builder count: 172
+P2b builder n=44: build=OK grid_fails=0
+P2b builder n=64: build=OK grid_fails=0
+P2b builder n=88: build=OK grid_fails=0
+P2b builder n=134: build=OK grid_fails=0
+P2b builder n=167: build=OK grid_fails=0
+P2b builder n=189: build=OK grid_fails=0
+skip-net mechanism combos: {('D1-lam<0',): 51, ('D2a',): 84, ('D1-lam>0',): 5}
+skips with >=1 D2 edge: 84; with >=1 D1 edge: 56; total 140

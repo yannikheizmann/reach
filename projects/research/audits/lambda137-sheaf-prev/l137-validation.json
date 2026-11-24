@@ -1,0 +1,4778 @@
+{
+ "mode": "validate",
+ "wall_seconds": 1.4794223308563232,
+ "n_nets": 45,
+ "fails": [],
+ "t4_wall_level_true_rate": [
+  "10",
+  "28",
+  "5/19"
+ ],
+ "results": {
+  "pwl3-a0-s0": {
+   "tag": "pwl3-a0-s0",
+   "is_random": false,
+   "seed": 1000,
+   "W": 9,
+   "M_certified": "64133035/177074",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "3645/65536",
+      "639/16384",
+      "-6345/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-229/256"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 1,
+     "line": [
+      "255/2048",
+      "225/2048",
+      "535/1024"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "51/64"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 2,
+     "line": [
+      "23385/65536",
+      "10647/32768",
+      "14719/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-229/256"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 3,
+     "line": [
+      "13515/32768",
+      "11925/32768",
+      "8219/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-229/256"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 4,
+     "line": [
+      "12495/16384",
+      "11025/16384",
+      "13983/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "47/128"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 5,
+     "line": [
+      "255/256",
+      "225/256",
+      "79/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-2303/8192"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 6,
+     "line": [
+      "405/256",
+      "71/64",
+      "191/128"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "13959/32768",
+      "25857/65536"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 7,
+     "line": [
+      "56325/32768",
+      "10059/8192",
+      "33199/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 5
+    },
+    {
+     "wall": 8,
+     "line": [
+      "170265/65536",
+      "2007/1024",
+      "112659/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 5
+    }
+   ],
+   "my_counts": {
+    "CK-const": 6,
+    "SHEAF": 1,
+    "DEAD": 2
+   },
+   "true_counts": {
+    "CK-const": 6,
+    "SHEAF": 1,
+    "DEAD": 2
+   },
+   "my_sheaf_net": true
+  },
+  "pwl3-a0-s1": {
+   "tag": "pwl3-a0-s1",
+   "is_random": false,
+   "seed": 1001,
+   "W": 4,
+   "M_certified": "15379894715/17493588",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "28035/32768",
+      "24297/32768",
+      "10235/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-63/64"
+     ],
+     "n_subseg": 4
+    },
+    {
+     "wall": 1,
+     "line": [
+      "92997/65536",
+      "75027/65536",
+      "10909/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-63/64"
+     ],
+     "n_subseg": 4
+    },
+    {
+     "wall": 2,
+     "line": [
+      "373/256",
+      "267/256",
+      "117/128"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "15755/32768",
+      "28229/32768"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 3,
+     "line": [
+      "315/128",
+      "273/128",
+      "-13/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "959/8192"
+     ],
+     "n_subseg": 1
+    }
+   ],
+   "my_counts": {
+    "CK-const": 3,
+    "SHEAF": 1
+   },
+   "true_counts": {
+    "CK-const": 3,
+    "SHEAF": 1
+   },
+   "my_sheaf_net": true
+  },
+  "pwl3-a0-s2": {
+   "tag": "pwl3-a0-s2",
+   "is_random": false,
+   "seed": 1002,
+   "W": 4,
+   "M_certified": "1416906757707316/6162037497",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "1/65536",
+      "10901/16384",
+      "-229869/65536"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-193/256"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 1,
+     "line": [
+      "66815/65536",
+      "161/8192",
+      "83361/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 2,
+     "line": [
+      "3/2",
+      "129/128",
+      "-421/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-16791/32768"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 3,
+     "line": [
+      "415/256",
+      "1/32",
+      "513/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "31073/65536"
+     ],
+     "n_subseg": 1
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 1,
+    "DEAD": 1,
+    "CK-const": 2
+   },
+   "true_counts": {
+    "CK-const": 2,
+    "OFFBOX": 1,
+    "DEAD": 1
+   },
+   "my_sheaf_net": false
+  },
+  "pwl3-a1-s0": {
+   "tag": "pwl3-a1-s0",
+   "is_random": false,
+   "seed": 1010,
+   "W": 0,
+   "M_certified": "53145598015440256775/37993516677243842",
+   "walls": [],
+   "my_counts": {},
+   "true_counts": {},
+   "my_sheaf_net": false
+  },
+  "pwl3-a1-s1": {
+   "tag": "pwl3-a1-s1",
+   "is_random": false,
+   "seed": 1011,
+   "W": 5,
+   "M_certified": "1076308556678134583107/3239235769677866270",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "7/2",
+      "-57/64",
+      "-313/128"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 1,
+     "line": [
+      "264227/65536",
+      "-451839/65536",
+      "-3389339/65536"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "1661/256"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 2,
+     "line": [
+      "3315/256",
+      "-743/256",
+      "-1347/128"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 3,
+     "line": [
+      "1294813/65536",
+      "55119/65536",
+      "2300099/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 4,
+     "line": [
+      "1725763/65536",
+      "-41471/65536",
+      "1949879/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    }
+   ],
+   "my_counts": {
+    "DEAD": 4,
+    "OFFBOX": 1
+   },
+   "true_counts": {
+    "OFFBOX": 1,
+    "DEAD": 4
+   },
+   "my_sheaf_net": false
+  },
+  "pwl3-a1-s2": {
+   "tag": "pwl3-a1-s2",
+   "is_random": false,
+   "seed": 1012,
+   "W": 0,
+   "M_certified": "20228113191485/16056095776",
+   "walls": [],
+   "my_counts": {},
+   "true_counts": {},
+   "my_sheaf_net": false
+  },
+  "pwl3-a2-s0": {
+   "tag": "pwl3-a2-s0",
+   "is_random": false,
+   "seed": 1020,
+   "W": 8,
+   "M_certified": "1809405228362/1983052141",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "7/256",
+      "0",
+      "19/16"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "76729/65536"
+     ],
+     "n_subseg": 18
+    },
+    {
+     "wall": 1,
+     "line": [
+      "663/4096",
+      "-5635/16384",
+      "-3757/4096"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-277/256"
+     ],
+     "n_subseg": 18
+    },
+    {
+     "wall": 2,
+     "line": [
+      "28971/65536",
+      "50743/65536",
+      "-38243/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-277/256"
+     ],
+     "n_subseg": 17
+    },
+    {
+     "wall": 3,
+     "line": [
+      "141/256",
+      "-35/128",
+      "-507/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-10249/16384"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 4,
+     "line": [
+      "167/256",
+      "119/256",
+      "-415/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-65649/65536"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 5,
+     "line": [
+      "171/256",
+      "203/256",
+      "-189/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "4155/16384"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 6,
+     "line": [
+      "11975/16384",
+      "40383/65536",
+      "-197487/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 7
+    },
+    {
+     "wall": 7,
+     "line": [
+      "49839/65536",
+      "40383/65536",
+      "-113279/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-277/256"
+     ],
+     "n_subseg": 10
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 1,
+    "CK-const": 6,
+    "DEAD": 1
+   },
+   "true_counts": {
+    "CK-const": 6,
+    "OFFBOX": 1,
+    "DEAD": 1
+   },
+   "my_sheaf_net": false
+  },
+  "pwl3-a2-s1": {
+   "tag": "pwl3-a2-s1",
+   "is_random": false,
+   "seed": 1021,
+   "W": 0,
+   "M_certified": "54478976806053601137/15833420213555120",
+   "walls": [],
+   "my_counts": {},
+   "true_counts": {},
+   "my_sheaf_net": false
+  },
+  "pwl3-a2-s2": {
+   "tag": "pwl3-a2-s2",
+   "is_random": false,
+   "seed": 1022,
+   "W": 9,
+   "M_certified": "84669446351/20911343",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "33/128",
+      "439/256",
+      "-249/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-17935/65536"
+     ],
+     "n_subseg": 10
+    },
+    {
+     "wall": 1,
+     "line": [
+      "35/128",
+      "363/256",
+      "-111/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "23843/65536"
+     ],
+     "n_subseg": 8
+    },
+    {
+     "wall": 2,
+     "line": [
+      "34199/65536",
+      "9809/16384",
+      "-127559/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-211/256"
+     ],
+     "n_subseg": 15
+    },
+    {
+     "wall": 3,
+     "line": [
+      "36499/65536",
+      "10735/16384",
+      "-16435/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-211/256"
+     ],
+     "n_subseg": 17
+    },
+    {
+     "wall": 4,
+     "line": [
+      "20517/32768",
+      "41215/65536",
+      "-90843/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 9
+    },
+    {
+     "wall": 5,
+     "line": [
+      "42109/65536",
+      "80255/65536",
+      "-152645/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-211/256"
+     ],
+     "n_subseg": 11
+    },
+    {
+     "wall": 6,
+     "line": [
+      "169/256",
+      "1/256",
+      "-71/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-10339/16384"
+     ],
+     "n_subseg": 15
+    },
+    {
+     "wall": 7,
+     "line": [
+      "253/256",
+      "17/256",
+      "99/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "23843/65536"
+     ],
+     "n_subseg": 12
+    },
+    {
+     "wall": 8,
+     "line": [
+      "69623/65536",
+      "337/512",
+      "-9957/4096"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-211/256"
+     ],
+     "n_subseg": 23
+    }
+   ],
+   "my_counts": {
+    "CK-const": 8,
+    "DEAD": 1
+   },
+   "true_counts": {
+    "CK-const": 8,
+    "DEAD": 1
+   },
+   "my_sheaf_net": false
+  },
+  "xor4-a0-s0": {
+   "tag": "xor4-a0-s0",
+   "is_random": false,
+   "seed": 1100,
+   "W": 4,
+   "M_certified": "39295637645647/226722206205",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "57/128",
+      "129/128",
+      "-51/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "3131/8192"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 1,
+     "line": [
+      "65/128",
+      "-239/256",
+      "183/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-15857/16384"
+     ],
+     "n_subseg": 4
+    },
+    {
+     "wall": 2,
+     "line": [
+      "10205/16384",
+      "-37523/32768",
+      "48571/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "101/128"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 3,
+     "line": [
+      "13739/16384",
+      "-21527/32768",
+      "45409/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "101/128"
+     ],
+     "n_subseg": 9
+    }
+   ],
+   "my_counts": {
+    "CK-const": 4
+   },
+   "true_counts": {
+    "CK-const": 4
+   },
+   "my_sheaf_net": false
+  },
+  "xor4-a0-s1": {
+   "tag": "xor4-a0-s1",
+   "is_random": false,
+   "seed": 1101,
+   "W": 7,
+   "M_certified": "486126261/1922816",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "203/65536",
+      "-16733/65536",
+      "30567/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-75/128"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 1,
+     "line": [
+      "41/8192",
+      "1681/8192",
+      "-31215/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    },
+    {
+     "wall": 2,
+     "line": [
+      "531/65536",
+      "-3285/65536",
+      "3375/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-75/128"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 3,
+     "line": [
+      "1/32",
+      "41/32",
+      "-87/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "55247/32768"
+     ],
+     "n_subseg": 4
+    },
+    {
+     "wall": 4,
+     "line": [
+      "10561/65536",
+      "-65335/65536",
+      "1429/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-547/256"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 5,
+     "line": [
+      "12177/65536",
+      "921/65536",
+      "-3071/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-547/256"
+     ],
+     "n_subseg": 8
+    },
+    {
+     "wall": 6,
+     "line": [
+      "59/256",
+      "-365/256",
+      "-9/32"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 4
+    }
+   ],
+   "my_counts": {
+    "CK-const": 4,
+    "DEAD": 2,
+    "OFFBOX": 1
+   },
+   "true_counts": {
+    "CK-const": 4,
+    "OFFBOX": 1,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "xor4-a0-s2": {
+   "tag": "xor4-a0-s2",
+   "is_random": false,
+   "seed": 1102,
+   "W": 6,
+   "M_certified": "24657756027856/140368189457",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "1297/65536",
+      "-19155/32768",
+      "-80381/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-31/64"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 1,
+     "line": [
+      "15247/32768",
+      "-25991/65536",
+      "-22011/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-31/64"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 2,
+     "line": [
+      "4923/8192",
+      "-91101/65536",
+      "-61129/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "33/64"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 3,
+     "line": [
+      "301/256",
+      "127/256",
+      "-79/256"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "2475/8192",
+      "3007/16384"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 4,
+     "line": [
+      "42267/32768",
+      "-72051/65536",
+      "-33527/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "33/64"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 5,
+     "line": [
+      "193/128",
+      "-329/256",
+      "-85/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-7227/16384"
+     ],
+     "n_subseg": 5
+    }
+   ],
+   "my_counts": {
+    "CK-const": 5,
+    "SHEAF": 1
+   },
+   "true_counts": {
+    "CK-const": 5,
+    "SHEAF": 1
+   },
+   "my_sheaf_net": true
+  },
+  "xor4-a1-s0": {
+   "tag": "xor4-a1-s0",
+   "is_random": false,
+   "seed": 1110,
+   "W": 9,
+   "M_certified": "1265425346/838971",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "627/65536",
+      "7581/65536",
+      "-173/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "73/256"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 1,
+     "line": [
+      "3075/65536",
+      "138041/65536",
+      "-2669/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-529/256"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 2,
+     "line": [
+      "33/256",
+      "399/256",
+      "1/64"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-1387/65536",
+      "90559/32768"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 3,
+     "line": [
+      "59019/65536",
+      "-9945/65536",
+      "13883/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 9
+    },
+    {
+     "wall": 4,
+     "line": [
+      "131/128",
+      "-5/128",
+      "-17/64"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-5913/32768",
+      "133649/65536"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 5,
+     "line": [
+      "68975/65536",
+      "-140791/65536",
+      "663/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-529/256"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 6,
+     "line": [
+      "10045/8192",
+      "-49/1024",
+      "63/1024"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-529/256"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 7,
+     "line": [
+      "101463/65536",
+      "-11565/65536",
+      "11129/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "73/256"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 8,
+     "line": [
+      "205/128",
+      "-1/16",
+      "11/16"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "18177/65536"
+     ],
+     "n_subseg": 6
+    }
+   ],
+   "my_counts": {
+    "CK-const": 6,
+    "SHEAF": 2,
+    "DEAD": 1
+   },
+   "true_counts": {
+    "CK-const": 6,
+    "SHEAF": 2,
+    "DEAD": 1
+   },
+   "my_sheaf_net": true
+  },
+  "xor4-a1-s1": {
+   "tag": "xor4-a1-s1",
+   "is_random": false,
+   "seed": 1111,
+   "W": 5,
+   "M_certified": "8724389042/15291915",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "37/256",
+      "-75/128",
+      "159/256"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 8
+    },
+    {
+     "wall": 1,
+     "line": [
+      "16615/65536",
+      "5895/32768",
+      "75445/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 2,
+     "line": [
+      "4755/16384",
+      "255/8192",
+      "21445/16384"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-349/256"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 3,
+     "line": [
+      "145/256",
+      "105/256",
+      "57/64"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 4,
+     "line": [
+      "50835/65536",
+      "18285/32768",
+      "129253/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    }
+   ],
+   "my_counts": {
+    "DEAD": 4,
+    "OFFBOX": 1
+   },
+   "true_counts": {
+    "OFFBOX": 1,
+    "DEAD": 4
+   },
+   "my_sheaf_net": false
+  },
+  "xor4-a1-s2": {
+   "tag": "xor4-a1-s2",
+   "is_random": false,
+   "seed": 1112,
+   "W": 5,
+   "M_certified": "1797266686/1625085",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "49/1024",
+      "1519/32768",
+      "-5517/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    },
+    {
+     "wall": 1,
+     "line": [
+      "32445/65536",
+      "15547/32768",
+      "-2243/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 9
+    },
+    {
+     "wall": 2,
+     "line": [
+      "71/128",
+      "-11/128",
+      "-93/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "1157/8192"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 3,
+     "line": [
+      "221/256",
+      "53/64",
+      "-151/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "4005/16384"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 4,
+     "line": [
+      "7/8",
+      "217/256",
+      "-75/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "8099/65536"
+     ],
+     "n_subseg": 7
+    }
+   ],
+   "my_counts": {
+    "DEAD": 2,
+    "CK-const": 3
+   },
+   "true_counts": {
+    "CK-const": 3,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "xor4-a2-s0": {
+   "tag": "xor4-a2-s0",
+   "is_random": false,
+   "seed": 1120,
+   "W": 0,
+   "M_certified": "3108209078758147387/2515244184192870",
+   "walls": [],
+   "my_counts": {},
+   "true_counts": {},
+   "my_sheaf_net": false
+  },
+  "xor4-a2-s1": {
+   "tag": "xor4-a2-s1",
+   "is_random": false,
+   "seed": 1121,
+   "W": 13,
+   "M_certified": "1321304132199/378800086",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "833/65536",
+      "-100773/32768",
+      "35603/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 9
+    },
+    {
+     "wall": 1,
+     "line": [
+      "555/16384",
+      "-7437/32768",
+      "-58417/32768"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "51/256"
+     ],
+     "n_subseg": 22
+    },
+    {
+     "wall": 2,
+     "line": [
+      "2403/65536",
+      "-212065/65536",
+      "16099/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 12
+    },
+    {
+     "wall": 3,
+     "line": [
+      "5/128",
+      "-67/256",
+      "-351/256"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-18203/32768",
+      "-2983/4096"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 4,
+     "line": [
+      "537/8192",
+      "59631/32768",
+      "13879/8192"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 6
+    },
+    {
+     "wall": 5,
+     "line": [
+      "1185/16384",
+      "-645/16384",
+      "-18571/32768"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "51/256"
+     ],
+     "n_subseg": 22
+    },
+    {
+     "wall": 6,
+     "line": [
+      "23/256",
+      "-7/4",
+      "1/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-2071/1024"
+     ],
+     "n_subseg": 11
+    },
+    {
+     "wall": 7,
+     "line": [
+      "1629/16384",
+      "26097/16384",
+      "16555/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 11
+    },
+    {
+     "wall": 8,
+     "line": [
+      "435/4096",
+      "-8727/32768",
+      "-14383/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "51/256"
+     ],
+     "n_subseg": 23
+    },
+    {
+     "wall": 9,
+     "line": [
+      "9195/65536",
+      "3109/32768",
+      "-35385/32768"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-19/16"
+     ],
+     "n_subseg": 22
+    },
+    {
+     "wall": 10,
+     "line": [
+      "67/256",
+      "303/128",
+      "-3/32"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "5947/4096"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 11,
+     "line": [
+      "30999/65536",
+      "-2825/32768",
+      "-15657/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 16
+    },
+    {
+     "wall": 12,
+     "line": [
+      "79/64",
+      "-43/64",
+      "59/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-1311/4096"
+     ],
+     "n_subseg": 11
+    }
+   ],
+   "my_counts": {
+    "DEAD": 5,
+    "OFFBOX": 5,
+    "CK-const": 3
+   },
+   "true_counts": {
+    "CK-const": 3,
+    "OFFBOX": 5,
+    "DEAD": 5
+   },
+   "my_sheaf_net": false
+  },
+  "xor4-a2-s2": {
+   "tag": "xor4-a2-s2",
+   "is_random": false,
+   "seed": 1122,
+   "W": 0,
+   "M_certified": "114134043862153806905759/39944956648325073275",
+   "walls": [],
+   "my_counts": {},
+   "true_counts": {},
+   "my_sheaf_net": false
+  },
+  "fold-a0-s0": {
+   "tag": "fold-a0-s0",
+   "is_random": false,
+   "seed": 1200,
+   "W": 2,
+   "M_certified": "7900736341256/22690282377",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "111/64",
+      "201/256",
+      "-53/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "4959/8192"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 1,
+     "line": [
+      "1505/256",
+      "-543/256",
+      "-51/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "7011/32768"
+     ],
+     "n_subseg": 4
+    }
+   ],
+   "my_counts": {
+    "CK-const": 2
+   },
+   "true_counts": {
+    "CK-const": 2
+   },
+   "my_sheaf_net": false
+  },
+  "fold-a0-s1": {
+   "tag": "fold-a0-s1",
+   "is_random": false,
+   "seed": 1201,
+   "W": 3,
+   "M_certified": "27969483796/127219463",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "121/128",
+      "15/32",
+      "-97/128"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "17423/16384",
+      "203/16384"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 1,
+     "line": [
+      "153/128",
+      "-151/256",
+      "243/256"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "179/32768",
+      "3451/4096"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 2,
+     "line": [
+      "67999/32768",
+      "-73/65536",
+      "-131/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "123/128"
+     ],
+     "n_subseg": 4
+    }
+   ],
+   "my_counts": {
+    "SHEAF": 2,
+    "CK-const": 1
+   },
+   "true_counts": {
+    "CK-const": 1,
+    "SHEAF": 2
+   },
+   "my_sheaf_net": true
+  },
+  "fold-a0-s2": {
+   "tag": "fold-a0-s2",
+   "is_random": false,
+   "seed": 1202,
+   "W": 6,
+   "M_certified": "80306353457/6641795",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "1/256",
+      "403/256",
+      "-249/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-31395/32768"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 1,
+     "line": [
+      "161/32768",
+      "64883/32768",
+      "-64537/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "195/256"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 2,
+     "line": [
+      "1823/32768",
+      "-49835/65536",
+      "-59489/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 3,
+     "line": [
+      "1863/32768",
+      "-17595/65536",
+      "-79409/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-1/128"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 4,
+     "line": [
+      "2363/16384",
+      "-175921/65536",
+      "129617/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    },
+    {
+     "wall": 5,
+     "line": [
+      "27/128",
+      "-255/256",
+      "3/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "35295/65536"
+     ],
+     "n_subseg": 2
+    }
+   ],
+   "my_counts": {
+    "CK-const": 4,
+    "DEAD": 2
+   },
+   "true_counts": {
+    "CK-const": 4,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "fold-a1-s0": {
+   "tag": "fold-a1-s0",
+   "is_random": false,
+   "seed": 1210,
+   "W": 5,
+   "M_certified": "214412063265452342163/3259425296736675400",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "5/32",
+      "-183/256",
+      "-279/256"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 1,
+     "line": [
+      "38675/65536",
+      "142415/65536",
+      "-254321/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 9
+    },
+    {
+     "wall": 2,
+     "line": [
+      "45355/65536",
+      "55927/32768",
+      "-150457/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "505/256"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 3,
+     "line": [
+      "1175/256",
+      "-333/64",
+      "897/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-73225/32768"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 4,
+     "line": [
+      "386105/65536",
+      "-137213/32768",
+      "109673/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "505/256"
+     ],
+     "n_subseg": 13
+    }
+   ],
+   "my_counts": {
+    "DEAD": 2,
+    "CK-const": 3
+   },
+   "true_counts": {
+    "CK-const": 3,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "fold-a1-s1": {
+   "tag": "fold-a1-s1",
+   "is_random": false,
+   "seed": 1211,
+   "W": 0,
+   "M_certified": "5666683914291/18154455176",
+   "walls": [],
+   "my_counts": {},
+   "true_counts": {},
+   "my_sheaf_net": false
+  },
+  "fold-a1-s2": {
+   "tag": "fold-a1-s2",
+   "is_random": false,
+   "seed": 1212,
+   "W": 8,
+   "M_certified": "883711687931/739082050",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "6375/16384",
+      "-6375/32768",
+      "-68207/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-139/256"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 1,
+     "line": [
+      "5373/8192",
+      "279/512",
+      "25299/8192"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 2,
+     "line": [
+      "3519/4096",
+      "-3519/8192",
+      "-40455/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-117/128"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 3,
+     "line": [
+      "17883/16384",
+      "279/512",
+      "25299/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-117/128"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 4,
+     "line": [
+      "197/128",
+      "15/128",
+      "161/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "7371/8192"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 5,
+     "line": [
+      "549/256",
+      "0",
+      "0"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "60957/65536"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 6,
+     "line": [
+      "167199/65536",
+      "6375/32768",
+      "68207/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-139/256"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 7,
+     "line": [
+      "263729/65536",
+      "5025/16384",
+      "26913/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    }
+   ],
+   "my_counts": {
+    "CK-const": 6,
+    "DEAD": 2
+   },
+   "true_counts": {
+    "CK-const": 6,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "fold-a2-s0": {
+   "tag": "fold-a2-s0",
+   "is_random": false,
+   "seed": 1220,
+   "W": 11,
+   "M_certified": "271413332829/24610964",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "5/512",
+      "-25517/65536",
+      "-20613/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-145/64"
+     ],
+     "n_subseg": 19
+    },
+    {
+     "wall": 1,
+     "line": [
+      "3889/32768",
+      "21101/65536",
+      "76863/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-145/64"
+     ],
+     "n_subseg": 17
+    },
+    {
+     "wall": 2,
+     "line": [
+      "833/2048",
+      "19067/65536",
+      "68273/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-145/64"
+     ],
+     "n_subseg": 19
+    },
+    {
+     "wall": 3,
+     "line": [
+      "61/128",
+      "-1/4",
+      "-81/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "10005/16384"
+     ],
+     "n_subseg": 10
+    },
+    {
+     "wall": 4,
+     "line": [
+      "17303/32768",
+      "11297/65536",
+      "84083/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-145/64"
+     ],
+     "n_subseg": 20
+    },
+    {
+     "wall": 5,
+     "line": [
+      "17389/32768",
+      "-8787/32768",
+      "-33029/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 13
+    },
+    {
+     "wall": 6,
+     "line": [
+      "17623/32768",
+      "-3555/16384",
+      "-87457/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-145/64"
+     ],
+     "n_subseg": 12
+    },
+    {
+     "wall": 7,
+     "line": [
+      "10799/16384",
+      "-10995/32768",
+      "-71647/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 13
+    },
+    {
+     "wall": 8,
+     "line": [
+      "121/128",
+      "79/256",
+      "-35/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "20735/16384"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 9,
+     "line": [
+      "265/256",
+      "-259/256",
+      "527/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-2175/8192"
+     ],
+     "n_subseg": 11
+    },
+    {
+     "wall": 10,
+     "line": [
+      "353/256",
+      "-129/256",
+      "95/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "2755/4096"
+     ],
+     "n_subseg": 11
+    }
+   ],
+   "my_counts": {
+    "CK-const": 9,
+    "DEAD": 2
+   },
+   "true_counts": {
+    "CK-const": 9,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "fold-a2-s1": {
+   "tag": "fold-a2-s1",
+   "is_random": false,
+   "seed": 1221,
+   "W": 5,
+   "M_certified": "266980579469857853/36103823957438",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "1365/32768",
+      "105/512",
+      "825/256"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-365/256"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 1,
+     "line": [
+      "7551/65536",
+      "-2505/16384",
+      "-105873/65536"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-223/256"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 2,
+     "line": [
+      "9753/65536",
+      "-6971/16384",
+      "84449/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 15
+    },
+    {
+     "wall": 3,
+     "line": [
+      "7665/32768",
+      "-885/4096",
+      "12225/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-365/256"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 4,
+     "line": [
+      "21/64",
+      "-23/32",
+      "-13/32"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 10
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 3,
+    "DEAD": 2
+   },
+   "true_counts": {
+    "OFFBOX": 3,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "fold-a2-s2": {
+   "tag": "fold-a2-s2",
+   "is_random": false,
+   "seed": 1222,
+   "W": 10,
+   "M_certified": "6720902257/415989",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "23/256",
+      "-91/128",
+      "503/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-80183/65536"
+     ],
+     "n_subseg": 17
+    },
+    {
+     "wall": 1,
+     "line": [
+      "10189/65536",
+      "-40313/32768",
+      "288109/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "181/256"
+     ],
+     "n_subseg": 27
+    },
+    {
+     "wall": 2,
+     "line": [
+      "251/256",
+      "-125/256",
+      "37/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-16833/16384"
+     ],
+     "n_subseg": 16
+    },
+    {
+     "wall": 3,
+     "line": [
+      "307/256",
+      "-153/256",
+      "45/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "54843/65536"
+     ],
+     "n_subseg": 16
+    },
+    {
+     "wall": 4,
+     "line": [
+      "82619/65536",
+      "63563/32768",
+      "-301873/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "181/256"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 5,
+     "line": [
+      "11601/8192",
+      "11625/16384",
+      "-19761/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "181/256"
+     ],
+     "n_subseg": 28
+    },
+    {
+     "wall": 6,
+     "line": [
+      "23343/16384",
+      "-11625/16384",
+      "19761/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "181/256"
+     ],
+     "n_subseg": 25
+    },
+    {
+     "wall": 7,
+     "line": [
+      "51605/32768",
+      "-126985/65536",
+      "18859/4096"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "181/256"
+     ],
+     "n_subseg": 26
+    },
+    {
+     "wall": 8,
+     "line": [
+      "103561/65536",
+      "-63563/32768",
+      "301873/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "181/256"
+     ],
+     "n_subseg": 26
+    },
+    {
+     "wall": 9,
+     "line": [
+      "145/64",
+      "0",
+      "0"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "58101/65536"
+     ],
+     "n_subseg": 17
+    }
+   ],
+   "my_counts": {
+    "CK-const": 10
+   },
+   "true_counts": {
+    "CK-const": 10
+   },
+   "my_sheaf_net": false
+  },
+  "bump-a0-s0": {
+   "tag": "bump-a0-s0",
+   "is_random": false,
+   "seed": 1300,
+   "W": 0,
+   "M_certified": "3339380249347185/163522405038118",
+   "walls": [],
+   "my_counts": {},
+   "true_counts": {},
+   "my_sheaf_net": false
+  },
+  "bump-a0-s1": {
+   "tag": "bump-a0-s1",
+   "is_random": false,
+   "seed": 1301,
+   "W": 6,
+   "M_certified": "52712753311/402734964",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "153/16384",
+      "85/8192",
+      "2883/16384"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-139/256"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 1,
+     "line": [
+      "9/128",
+      "5/64",
+      "147/128"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "12075/65536"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 2,
+     "line": [
+      "11727/65536",
+      "-9065/32768",
+      "-5349/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 3,
+     "line": [
+      "12545/65536",
+      "-10615/32768",
+      "-25985/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "115/256"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 4,
+     "line": [
+      "14435/65536",
+      "-9565/32768",
+      "-5275/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 5,
+     "line": [
+      "65/256",
+      "-55/128",
+      "-65/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-22195/65536"
+     ],
+     "n_subseg": 2
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 2,
+    "DEAD": 2,
+    "CK-const": 2
+   },
+   "true_counts": {
+    "CK-const": 2,
+    "OFFBOX": 2,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "bump-a0-s2": {
+   "tag": "bump-a0-s2",
+   "is_random": false,
+   "seed": 1302,
+   "W": 9,
+   "M_certified": "579310598689573/1481865034650",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "231/32768",
+      "-16665/65536",
+      "-20191/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "45/128"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 1,
+     "line": [
+      "231/16384",
+      "-16665/32768",
+      "-20639/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "3/4"
+     ],
+     "n_subseg": 4
+    },
+    {
+     "wall": 2,
+     "line": [
+      "7/128",
+      "-505/256",
+      "-255/128"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 3,
+     "line": [
+      "1197/16384",
+      "16891/65536",
+      "189363/65536"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "21/8"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 4,
+     "line": [
+      "2721/32768",
+      "37493/65536",
+      "58813/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 5,
+     "line": [
+      "369/4096",
+      "5207/16384",
+      "25199/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    },
+    {
+     "wall": 6,
+     "line": [
+      "567/4096",
+      "-137639/65536",
+      "33303/65536"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 7,
+     "line": [
+      "9/64",
+      "127/256",
+      "471/256"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-4515/8192",
+      "1845/8192"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 8,
+     "line": [
+      "327/2048",
+      "325/65536",
+      "42259/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "3/4"
+     ],
+     "n_subseg": 5
+    }
+   ],
+   "my_counts": {
+    "CK-const": 3,
+    "DEAD": 4,
+    "OFFBOX": 1,
+    "SHEAF": 1
+   },
+   "true_counts": {
+    "CK-const": 3,
+    "SHEAF": 1,
+    "OFFBOX": 1,
+    "DEAD": 4
+   },
+   "my_sheaf_net": true
+  },
+  "bump-a1-s0": {
+   "tag": "bump-a1-s0",
+   "is_random": false,
+   "seed": 1310,
+   "W": 11,
+   "M_certified": "36215308182517/276787204991",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "377/4096",
+      "-143/512",
+      "-1721/4096"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-53/128"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 1,
+     "line": [
+      "29/256",
+      "-11/32",
+      "-205/256"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "10089/32768",
+      "689/2048"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 2,
+     "line": [
+      "3081/16384",
+      "6487/16384",
+      "5467/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-53/128"
+     ],
+     "n_subseg": 11
+    },
+    {
+     "wall": 3,
+     "line": [
+      "16999/32768",
+      "3251/32768",
+      "-28089/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-53/128"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 4,
+     "line": [
+      "65329/65536",
+      "99133/65536",
+      "2329/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-85/256"
+     ],
+     "n_subseg": 11
+    },
+    {
+     "wall": 5,
+     "line": [
+      "353/256",
+      "147/256",
+      "-109/256"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "16843/65536",
+      "22355/65536"
+     ],
+     "n_subseg": 8
+    },
+    {
+     "wall": 6,
+     "line": [
+      "177/128",
+      "157/128",
+      "-7/256"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "29451/65536",
+      "37825/65536"
+     ],
+     "n_subseg": 8
+    },
+    {
+     "wall": 7,
+     "line": [
+      "92201/65536",
+      "40597/65536",
+      "-7773/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-85/256"
+     ],
+     "n_subseg": 12
+    },
+    {
+     "wall": 8,
+     "line": [
+      "92839/65536",
+      "38661/65536",
+      "-12283/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-85/256"
+     ],
+     "n_subseg": 12
+    },
+    {
+     "wall": 9,
+     "line": [
+      "78765/32768",
+      "69865/32768",
+      "-19499/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-85/256"
+     ],
+     "n_subseg": 12
+    },
+    {
+     "wall": 10,
+     "line": [
+      "19771/8192",
+      "68897/32768",
+      "-24009/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-85/256"
+     ],
+     "n_subseg": 12
+    }
+   ],
+   "my_counts": {
+    "CK-const": 8,
+    "SHEAF": 3
+   },
+   "true_counts": {
+    "CK-const": 8,
+    "SHEAF": 3
+   },
+   "my_sheaf_net": true
+  },
+  "bump-a1-s1": {
+   "tag": "bump-a1-s1",
+   "is_random": false,
+   "seed": 1311,
+   "W": 10,
+   "M_certified": "6016281770113/24880052721",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "717/65536",
+      "-22131/65536",
+      "-107451/65536"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "65/128"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 1,
+     "line": [
+      "2901/32768",
+      "34639/65536",
+      "119535/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "65/128"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 2,
+     "line": [
+      "6519/65536",
+      "3127/16384",
+      "20109/16384"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "65/128"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 3,
+     "line": [
+      "1113/8192",
+      "-32701/65536",
+      "-99357/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "65/128"
+     ],
+     "n_subseg": 10
+    },
+    {
+     "wall": 4,
+     "line": [
+      "23949/65536",
+      "10285/65536",
+      "-7019/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-183/256"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 5,
+     "line": [
+      "97/256",
+      "-127/256",
+      "-119/256"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-10335/32768",
+      "-11337/65536"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 6,
+     "line": [
+      "903/2048",
+      "119/2048",
+      "-409/2048"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-183/256"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 7,
+     "line": [
+      "123/256",
+      "59/64",
+      "57/64"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-3445/32768",
+      "43403/32768"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 8,
+     "line": [
+      "129/256",
+      "17/256",
+      "177/256"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "3705/16384"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 9,
+     "line": [
+      "86925/65536",
+      "131117/65536",
+      "109717/65536"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-183/256"
+     ],
+     "n_subseg": 8
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 2,
+    "CK-const": 6,
+    "SHEAF": 2
+   },
+   "true_counts": {
+    "CK-const": 6,
+    "SHEAF": 2,
+    "OFFBOX": 2
+   },
+   "my_sheaf_net": true
+  },
+  "bump-a1-s2": {
+   "tag": "bump-a1-s2",
+   "is_random": false,
+   "seed": 1312,
+   "W": 5,
+   "M_certified": "17673561203067324548/59610616370645717",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "5483/65536",
+      "4363/65536",
+      "-10601/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-23/256"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 1,
+     "line": [
+      "8873/65536",
+      "-5325/65536",
+      "41923/32768"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-23/256"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 2,
+     "line": [
+      "24057/65536",
+      "10875/65536",
+      "-18353/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 4
+    },
+    {
+     "wall": 3,
+     "line": [
+      "97/128",
+      "-13/256",
+      "-13/256"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 4,
+     "line": [
+      "251/256",
+      "11/32",
+      "77/128"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 2,
+    "DEAD": 3
+   },
+   "true_counts": {
+    "OFFBOX": 2,
+    "DEAD": 3
+   },
+   "my_sheaf_net": false
+  },
+  "bump-a2-s0": {
+   "tag": "bump-a2-s0",
+   "is_random": false,
+   "seed": 1320,
+   "W": 3,
+   "M_certified": "3756277655/197271",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "15165/65536",
+      "-9841/16384",
+      "59525/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 4
+    },
+    {
+     "wall": 1,
+     "line": [
+      "107/256",
+      "-287/256",
+      "143/256"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 6
+    },
+    {
+     "wall": 2,
+     "line": [
+      "31915/65536",
+      "-21729/16384",
+      "-28065/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 6
+    }
+   ],
+   "my_counts": {
+    "DEAD": 3
+   },
+   "true_counts": {
+    "DEAD": 3
+   },
+   "my_sheaf_net": false
+  },
+  "bump-a2-s1": {
+   "tag": "bump-a2-s1",
+   "is_random": false,
+   "seed": 1321,
+   "W": 15,
+   "M_certified": "6863221254701/14944028380",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "733/4096",
+      "1941/16384",
+      "-16017/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 17
+    },
+    {
+     "wall": 1,
+     "line": [
+      "2967/16384",
+      "49791/32768",
+      "-5565/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-35/64"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 2,
+     "line": [
+      "3379/16384",
+      "1209/4096",
+      "-1029/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-93/256"
+     ],
+     "n_subseg": 27
+    },
+    {
+     "wall": 3,
+     "line": [
+      "9435/32768",
+      "-27795/32768",
+      "-5889/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-35/64"
+     ],
+     "n_subseg": 27
+    },
+    {
+     "wall": 4,
+     "line": [
+      "9505/32768",
+      "9057/16384",
+      "-18669/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-35/64"
+     ],
+     "n_subseg": 27
+    },
+    {
+     "wall": 5,
+     "line": [
+      "765/2048",
+      "663/16384",
+      "27177/32768"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 22
+    },
+    {
+     "wall": 6,
+     "line": [
+      "109/256",
+      "39/64",
+      "-123/128"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "12753/16384",
+      "2883/16384"
+     ],
+     "n_subseg": 16
+    },
+    {
+     "wall": 7,
+     "line": [
+      "111/256",
+      "-327/256",
+      "3/64"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-4557/16384",
+      "1393/16384"
+     ],
+     "n_subseg": 17
+    },
+    {
+     "wall": 8,
+     "line": [
+      "15369/32768",
+      "5499/8192",
+      "-5055/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-35/64"
+     ],
+     "n_subseg": 27
+    },
+    {
+     "wall": 9,
+     "line": [
+      "4409/8192",
+      "-11187/16384",
+      "-735/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-93/256"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 10,
+     "line": [
+      "27609/32768",
+      "11661/16384",
+      "-7509/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-35/64"
+     ],
+     "n_subseg": 27
+    },
+    {
+     "wall": 11,
+     "line": [
+      "9211/8192",
+      "7069/8192",
+      "14517/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-93/256"
+     ],
+     "n_subseg": 28
+    },
+    {
+     "wall": 12,
+     "line": [
+      "73/64",
+      "21/64",
+      "45/64"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-403/8192",
+      "1767/8192"
+     ],
+     "n_subseg": 17
+    },
+    {
+     "wall": 13,
+     "line": [
+      "23861/16384",
+      "-1885/16384",
+      "15693/32768"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-93/256"
+     ],
+     "n_subseg": 27
+    },
+    {
+     "wall": 14,
+     "line": [
+      "15/8",
+      "13/64",
+      "51/128"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-13971/65536",
+      "-21111/65536"
+     ],
+     "n_subseg": 16
+    }
+   ],
+   "my_counts": {
+    "DEAD": 2,
+    "CK-const": 9,
+    "SHEAF": 4
+   },
+   "true_counts": {
+    "CK-const": 9,
+    "SHEAF": 4,
+    "DEAD": 2
+   },
+   "my_sheaf_net": true
+  },
+  "bump-a2-s2": {
+   "tag": "bump-a2-s2",
+   "is_random": false,
+   "seed": 1322,
+   "W": 0,
+   "M_certified": "1188551629/86076",
+   "walls": [],
+   "my_counts": {},
+   "true_counts": {},
+   "my_sheaf_net": false
+  },
+  "rnd-a0-s0": {
+   "tag": "rnd-a0-s0",
+   "is_random": true,
+   "seed": 7000,
+   "W": 7,
+   "M_certified": "283389510854/294583653",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "469/16384",
+      "-137/8192",
+      "2303/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "19/96"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 1,
+     "line": [
+      "539/16384",
+      "-539/16384",
+      "4341/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "19/96"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 2,
+     "line": [
+      "1715/16384",
+      "49/4096",
+      "1757/2048"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "43/192"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 3,
+     "line": [
+      "889/8192",
+      "-179/16384",
+      "8781/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "1/3"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 4,
+     "line": [
+      "7/64",
+      "-53/128",
+      "-53/64"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    },
+    {
+     "wall": 5,
+     "line": [
+      "147/1024",
+      "-147/1024",
+      "413/512"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 6,
+     "line": [
+      "2401/16384",
+      "-2401/16384",
+      "4431/8192"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 4,
+    "DEAD": 3
+   },
+   "true_counts": {
+    "OFFBOX": 4,
+    "DEAD": 3
+   },
+   "my_sheaf_net": false
+  },
+  "rnd-a0-s1": {
+   "tag": "rnd-a0-s1",
+   "is_random": true,
+   "seed": 7001,
+   "W": 8,
+   "M_certified": "49683359/43350",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "135/4096",
+      "-2835/16384",
+      "-3723/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "59/192"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 1,
+     "line": [
+      "183/4096",
+      "123/4096",
+      "-49/64"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "9/64"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 2,
+     "line": [
+      "189/4096",
+      "-3969/16384",
+      "-8489/8192"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    },
+    {
+     "wall": 3,
+     "line": [
+      "93/1024",
+      "-3477/16384",
+      "-7721/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "9/64"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 4,
+     "line": [
+      "1525/16384",
+      "1025/16384",
+      "-17/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "59/192"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 5,
+     "line": [
+      "3/32",
+      "-63/128",
+      "-23/64"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-143/1024",
+      "-259/8192"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 6,
+     "line": [
+      "2065/16384",
+      "-905/8192",
+      "-2123/8192"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "59/192"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 7,
+     "line": [
+      "61/128",
+      "41/128",
+      "1"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-301/8192",
+      "143/6144"
+     ],
+     "n_subseg": 3
+    }
+   ],
+   "my_counts": {
+    "CK-const": 4,
+    "OFFBOX": 1,
+    "DEAD": 1,
+    "SHEAF": 2
+   },
+   "true_counts": {
+    "CK-const": 4,
+    "SHEAF": 2,
+    "OFFBOX": 1,
+    "DEAD": 1
+   },
+   "my_sheaf_net": true
+  },
+  "rnd-a0-s2": {
+   "tag": "rnd-a0-s2",
+   "is_random": true,
+   "seed": 7002,
+   "W": 6,
+   "M_certified": "423708777/46903",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "119/16384",
+      "715/16384",
+      "-1741/2048"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-31/192"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 1,
+     "line": [
+      "53/4096",
+      "-495/16384",
+      "7991/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "19/96"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 2,
+     "line": [
+      "451/16384",
+      "205/8192",
+      "-8875/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "19/96"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 3,
+     "line": [
+      "11/256",
+      "5/128",
+      "-121/128"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-31/192"
+     ],
+     "n_subseg": 7
+    },
+    {
+     "wall": 4,
+     "line": [
+      "11/128",
+      "5/64",
+      "-51/64"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-651/8192"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 5,
+     "line": [
+      "39/128",
+      "-5/128",
+      "-13/16"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-1113/8192"
+     ],
+     "n_subseg": 1
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 5,
+    "CK-const": 1
+   },
+   "true_counts": {
+    "CK-const": 1,
+    "OFFBOX": 5
+   },
+   "my_sheaf_net": false
+  },
+  "rnd-a1-s0": {
+   "tag": "rnd-a1-s0",
+   "is_random": true,
+   "seed": 7010,
+   "W": 9,
+   "M_certified": "1490964/1885",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "331/12288",
+      "1841/24576",
+      "3553/12288"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "39/128"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 1,
+     "line": [
+      "377/12288",
+      "763/8192",
+      "459/1024"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "7/128"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 2,
+     "line": [
+      "2327/24576",
+      "91/6144",
+      "-1103/12288"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "39/128"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 3,
+     "line": [
+      "1085/8192",
+      "689/4096",
+      "3779/6144"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 4,
+     "line": [
+      "4879/24576",
+      "105/1024",
+      "-2599/12288"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "39/128"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 5,
+     "line": [
+      "1897/8192",
+      "1135/6144",
+      "335/1024"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    },
+    {
+     "wall": 6,
+     "line": [
+      "21/64",
+      "7/128",
+      "-61/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-1349/24576"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 7,
+     "line": [
+      "29/64",
+      "49/128",
+      "-17/32"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-385/24576",
+      "1331/24576"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 8,
+     "line": [
+      "61/128",
+      "45/128",
+      "25/32"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "287/24576"
+     ],
+     "n_subseg": 1
+    }
+   ],
+   "my_counts": {
+    "CK-const": 6,
+    "DEAD": 2,
+    "SHEAF": 1
+   },
+   "true_counts": {
+    "CK-const": 6,
+    "SHEAF": 1,
+    "DEAD": 2
+   },
+   "my_sheaf_net": true
+  },
+  "rnd-a1-s1": {
+   "tag": "rnd-a1-s1",
+   "is_random": true,
+   "seed": 7011,
+   "W": 11,
+   "M_certified": "106791044/9119",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "65/1536",
+      "-35/6144",
+      "-21/32"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "3/128"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 1,
+     "line": [
+      "141/2048",
+      "93/2048",
+      "-53/128"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 2,
+     "line": [
+      "753/8192",
+      "-9/256",
+      "-325/512"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-13/128"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 3,
+     "line": [
+      "819/8192",
+      "439/12288",
+      "-1713/4096"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 1
+    },
+    {
+     "wall": 4,
+     "line": [
+      "855/8192",
+      "-133/4096",
+      "1351/4096"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-13/128"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 5,
+     "line": [
+      "683/6144",
+      "61/1536",
+      "-63/128"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "3/128"
+     ],
+     "n_subseg": 1
+    },
+    {
+     "wall": 6,
+     "line": [
+      "247/2048",
+      "-133/8192",
+      "-145/256"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-13/128"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 7,
+     "line": [
+      "545/4096",
+      "-111/8192",
+      "1631/4096"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-13/128"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 8,
+     "line": [
+      "45/128",
+      "-7/64",
+      "-3/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "247/8192"
+     ],
+     "n_subseg": 2
+    },
+    {
+     "wall": 9,
+     "line": [
+      "47/128",
+      "31/128",
+      "7/8"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-65/8192"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 10,
+     "line": [
+      "13/32",
+      "-7/128",
+      "-3/4"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "247/8192"
+     ],
+     "n_subseg": 1
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 3,
+    "DEAD": 2,
+    "CK-const": 6
+   },
+   "true_counts": {
+    "CK-const": 6,
+    "OFFBOX": 3,
+    "DEAD": 2
+   },
+   "my_sheaf_net": false
+  },
+  "rnd-a1-s2": {
+   "tag": "rnd-a1-s2",
+   "is_random": true,
+   "seed": 7012,
+   "W": 8,
+   "M_certified": "4677790/1161",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "35/3072",
+      "19/1024",
+      "-959/1536"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-51/128"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 1,
+     "line": [
+      "7/384",
+      "25/2048",
+      "595/1024"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-51/128"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 2,
+     "line": [
+      "91/3072",
+      "63/2048",
+      "1691/3072"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-51/128"
+     ],
+     "n_subseg": 13
+    },
+    {
+     "wall": 3,
+     "line": [
+      "395/6144",
+      "-121/8192",
+      "3929/6144"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-51/128"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 4,
+     "line": [
+      "647/6144",
+      "283/8192",
+      "3475/6144"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-51/128"
+     ],
+     "n_subseg": 14
+    },
+    {
+     "wall": 5,
+     "line": [
+      "13/64",
+      "27/128",
+      "-19/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "233/2048"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 6,
+     "line": [
+      "35/128",
+      "57/128",
+      "-47/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "127/3072"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 7,
+     "line": [
+      "15/32",
+      "3/128",
+      "3/32"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-707/24576"
+     ],
+     "n_subseg": 3
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 5,
+    "CK-const": 3
+   },
+   "true_counts": {
+    "CK-const": 3,
+    "OFFBOX": 5
+   },
+   "my_sheaf_net": false
+  },
+  "rnd-a2-s0": {
+   "tag": "rnd-a2-s0",
+   "is_random": true,
+   "seed": 7020,
+   "W": 16,
+   "M_certified": "120246763759/8094630",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "29/16384",
+      "-1051/16384",
+      "-3889/16384"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 2
+    },
+    {
+     "wall": 1,
+     "line": [
+      "109/16384",
+      "929/32768",
+      "2439/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "15/32"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 2,
+     "line": [
+      "333/32768",
+      "923/8192",
+      "-573/512"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "7/16"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 3,
+     "line": [
+      "147/8192",
+      "2773/32768",
+      "-9885/16384"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "15/32"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 4,
+     "line": [
+      "837/32768",
+      "775/16384",
+      "-8265/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "7/16"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 5,
+     "line": [
+      "27/1024",
+      "25/512",
+      "-139/256"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "15/32"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 6,
+     "line": [
+      "1263/32768",
+      "189/16384",
+      "1457/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "15/32"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 7,
+     "line": [
+      "1909/32768",
+      "1049/32768",
+      "-3973/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "15/32"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 8,
+     "line": [
+      "2463/32768",
+      "-1645/16384",
+      "9765/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "7/16"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 9,
+     "line": [
+      "3/32",
+      "-51/128",
+      "43/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "147/2048"
+     ],
+     "n_subseg": 4
+    },
+    {
+     "wall": 10,
+     "line": [
+      "3177/32768",
+      "-271/4096",
+      "4415/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "7/16"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 11,
+     "line": [
+      "2007/16384",
+      "-309/16384",
+      "8117/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "7/16"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 12,
+     "line": [
+      "2259/16384",
+      "-345/4096",
+      "2255/2048"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "7/16"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 13,
+     "line": [
+      "21/128",
+      "33/128",
+      "-55/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-119/2048"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 14,
+     "line": [
+      "27/128",
+      "25/64",
+      "-23/32"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-217/4096"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 15,
+     "line": [
+      "55/128",
+      "-29/128",
+      "25/32"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-105/1024"
+     ],
+     "n_subseg": 5
+    }
+   ],
+   "my_counts": {
+    "DEAD": 1,
+    "OFFBOX": 11,
+    "CK-const": 4
+   },
+   "true_counts": {
+    "CK-const": 4,
+    "OFFBOX": 11,
+    "DEAD": 1
+   },
+   "my_sheaf_net": false
+  },
+  "rnd-a2-s1": {
+   "tag": "rnd-a2-s1",
+   "is_random": true,
+   "seed": 7021,
+   "W": 12,
+   "M_certified": "105736082/43747",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "457/32768",
+      "1321/16384",
+      "-4189/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "51/128"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 1,
+     "line": [
+      "903/32768",
+      "-281/16384",
+      "4279/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "51/128"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 2,
+     "line": [
+      "5/128",
+      "-15/4096",
+      "2133/2048"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "51/128"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 3,
+     "line": [
+      "13/256",
+      "-39/8192",
+      "1693/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-1/16"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 4,
+     "line": [
+      "1441/16384",
+      "159/4096",
+      "1651/4096"
+     ],
+     "mine": "DEAD",
+     "true": "DEAD",
+     "fired_mu": [],
+     "n_subseg": 3
+    },
+    {
+     "wall": 5,
+     "line": [
+      "1239/8192",
+      "1111/8192",
+      "7153/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-1/16"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 6,
+     "line": [
+      "2479/16384",
+      "439/4096",
+      "7935/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-1/16"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 7,
+     "line": [
+      "3311/16384",
+      "839/8192",
+      "8819/16384"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-1/16"
+     ],
+     "n_subseg": 6
+    },
+    {
+     "wall": 8,
+     "line": [
+      "29/128",
+      "17/64",
+      "-1/16"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "663/32768"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 9,
+     "line": [
+      "17/64",
+      "13/32",
+      "9/64"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "255/4096"
+     ],
+     "n_subseg": 5
+    },
+    {
+     "wall": 10,
+     "line": [
+      "49/128",
+      "-1/4",
+      "49/64"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "561/32768",
+      "833/32768"
+     ],
+     "n_subseg": 9
+    },
+    {
+     "wall": 11,
+     "line": [
+      "1/2",
+      "-3/64",
+      "17/32"
+     ],
+     "mine": "SHEAF",
+     "true": "SHEAF",
+     "fired_mu": [
+      "-255/8192",
+      "-307/8192"
+     ],
+     "n_subseg": 7
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 4,
+    "DEAD": 1,
+    "CK-const": 5,
+    "SHEAF": 2
+   },
+   "true_counts": {
+    "CK-const": 5,
+    "SHEAF": 2,
+    "OFFBOX": 4,
+    "DEAD": 1
+   },
+   "my_sheaf_net": true
+  },
+  "rnd-a2-s2": {
+   "tag": "rnd-a2-s2",
+   "is_random": true,
+   "seed": 7022,
+   "W": 17,
+   "M_certified": "117284602/48633",
+   "walls": [
+    {
+     "wall": 0,
+     "line": [
+      "43/32768",
+      "4833/32768",
+      "5599/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "63/128"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 1,
+     "line": [
+      "199/32768",
+      "4677/32768",
+      "5539/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "63/128"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 2,
+     "line": [
+      "115/16384",
+      "217/32768",
+      "1521/2048"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-3/8"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 3,
+     "line": [
+      "255/32768",
+      "-15/1024",
+      "3377/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "63/128"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 4,
+     "line": [
+      "399/32768",
+      "-1281/32768",
+      "-6121/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-3/8"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 5,
+     "line": [
+      "411/32768",
+      "-159/8192",
+      "3347/4096"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "63/128"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 6,
+     "line": [
+      "227/16384",
+      "4197/32768",
+      "5509/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "63/128"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 7,
+     "line": [
+      "629/32768",
+      "-133/4096",
+      "5979/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-3/8"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 8,
+     "line": [
+      "319/16384",
+      "-551/32768",
+      "1509/2048"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-3/8"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 9,
+     "line": [
+      "357/16384",
+      "-801/32768",
+      "-1639/2048"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-3/8"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 10,
+     "line": [
+      "59/2048",
+      "-73/4096",
+      "693/1024"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "-3/8"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 11,
+     "line": [
+      "1007/32768",
+      "-3233/32768",
+      "-7049/8192"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "63/128"
+     ],
+     "n_subseg": 29
+    },
+    {
+     "wall": 12,
+     "line": [
+      "1461/32768",
+      "241/8192",
+      "1311/2048"
+     ],
+     "mine": "OFFBOX",
+     "true": "OFFBOX",
+     "fired_mu": [
+      "63/128"
+     ],
+     "n_subseg": 30
+    },
+    {
+     "wall": 13,
+     "line": [
+      "17/128",
+      "-1/4",
+      "-1/16"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-945/32768"
+     ],
+     "n_subseg": 4
+    },
+    {
+     "wall": 14,
+     "line": [
+      "19/128",
+      "-61/128",
+      "-5/32"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-3339/32768"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 15,
+     "line": [
+      "21/128",
+      "1/4",
+      "-29/32"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-1575/16384"
+     ],
+     "n_subseg": 3
+    },
+    {
+     "wall": 16,
+     "line": [
+      "13/64",
+      "-13/64",
+      "-5/16"
+     ],
+     "mine": "CK-const",
+     "true": "CK-const",
+     "fired_mu": [
+      "-189/16384"
+     ],
+     "n_subseg": 4
+    }
+   ],
+   "my_counts": {
+    "OFFBOX": 13,
+    "CK-const": 4
+   },
+   "true_counts": {
+    "CK-const": 4,
+    "OFFBOX": 13
+   },
+   "my_sheaf_net": false
+  }
+ }
+}

@@ -1,0 +1,5 @@
+[P-G43] pins verified, machinery loaded
+[P-G43] universe: 12 groups, 91 pairs
+[P-G43] pass 1 done, cpu 0.7s
+[P-G43] pass 2 done, cpu 0.7s
+[P-G43] DONE: tally ALL 0/91/0 (nonconst 0/17/0, const 0/74/0), results + report written

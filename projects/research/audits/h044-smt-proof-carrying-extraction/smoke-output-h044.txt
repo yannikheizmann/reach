@@ -1,0 +1,15 @@
+[P-C44] pins verified; machinery + Z3 5.4.1 loaded
+ok  S1 loader controls
+ok  S2 C2 RED witness/term controls
+ok  S3 C3 RED wall comparator
+ok  S4 C1 pencil == frozen hand object (both arms)
+ok  S5 pencil arms AGREE
+ok  S4b pencil-2 (C3) == frozen hand object (both arms)
+ok  S5b pencil-2 arms AGREE
+ok  S6 first nu-net arms AGREE
+ok  S7 UNSAT proofs present per net (nonempty)
+ok  S8 no extraction failures (subset)
+ok  S9 C4 reproducibility byte-identical (both arms)
+ok  S10 P-DET deterministic core identical
+[P-C44] SMOKE: 12 checks, cpu 18.8s, wall 19.4s
+exit=0

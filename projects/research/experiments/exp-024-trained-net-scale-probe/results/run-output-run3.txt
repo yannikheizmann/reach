@@ -1,0 +1,61 @@
+exp-024 census — G-1 first
+================================================================
+G-1 done: 28 checks so far, 0 fails
+  ok  pwl3-a0-s0  W=9 P=11 R=11 drift=0.013884
+  ok  pwl3-a0-s1  W=4 P=6 R=6 drift=0.029419
+  ok  pwl3-a0-s2  W=4 P=5 R=6 drift=0.007082
+  ok  pwl3-a1-s0  W=0 P=1 R=7 drift=0.001626
+  ok  pwl3-a1-s1  W=5 P=4 R=10 drift=0.001626
+  ok  pwl3-a1-s2  W=0 P=1 R=7 drift=0.001626
+  ok  pwl3-a2-s0  W=8 P=10 R=15 drift=0.007733
+  ok  pwl3-a2-s1  W=0 P=1 R=11 drift=0.001626
+  ok  pwl3-a2-s2  W=9 P=12 R=16 drift=0.009477
+  ok  xor4-a0-s0  W=4 P=5 R=6 drift=0.006465
+  ok  xor4-a0-s1  W=7 P=7 R=10 drift=0.005643
+  ok  xor4-a0-s2  W=6 P=7 R=8 drift=0.003346
+  ok  xor4-a1-s0  W=9 P=10 R=13 drift=0.013537
+  ok  xor4-a1-s1  W=5 P=4 R=10 drift=0.001719
+  ok  xor4-a1-s2  W=5 P=9 R=9 drift=0.002874
+  ok  xor4-a2-s0  W=0 P=1 R=11 drift=0.001719
+  ok  xor4-a2-s1  W=13 P=16 R=20 drift=0.010069
+  ok  xor4-a2-s2  W=0 P=1 R=11 drift=0.001719
+  ok  fold-a0-s0  W=2 P=4 R=4 drift=0.014243
+  ok  fold-a0-s1  W=3 P=5 R=5 drift=0.007440
+  ok  fold-a0-s2  W=6 P=8 R=9 drift=0.004799
+  ok  fold-a1-s0  W=5 P=4 R=10 drift=0.023182
+  ok  fold-a1-s1  W=0 P=1 R=7 drift=0.001885
+  ok  fold-a1-s2  W=8 P=8 R=13 drift=0.009567
+  ok  fold-a2-s0  W=11 P=11 R=18 drift=0.010886
+  ok  fold-a2-s1  W=5 P=5 R=15 drift=0.001885
+  ok  fold-a2-s2  W=10 P=12 R=17 drift=0.007140
+  ok  bump-a0-s0  W=0 P=1 R=4 drift=0.001944
+  ok  bump-a0-s1  W=6 P=7 R=8 drift=0.003577
+  ok  bump-a0-s2  W=9 P=8 R=11 drift=0.001944
+  ok  bump-a1-s0  W=11 P=15 R=17 drift=0.004014
+  ok  bump-a1-s1  W=10 P=13 R=15 drift=0.009074
+  ok  bump-a1-s2  W=5 P=4 R=10 drift=0.001944
+  ok  bump-a2-s0  W=3 P=3 R=13 drift=0.001944
+  ok  bump-a2-s1  W=15 P=19 R=22 drift=0.006002
+  ok  bump-a2-s2  W=0 P=1 R=11 drift=0.001944
+  ok  rnd-a0-s0  W=7 P=10 R=13 drift=0.000000
+  ok  rnd-a0-s1  W=8 P=10 R=10 drift=0.000000
+  ok  rnd-a0-s2  W=6 P=8 R=8 drift=0.000000
+  ok  rnd-a1-s0  W=9 P=13 R=13 drift=0.000000
+  ok  rnd-a1-s1  W=11 P=15 R=17 drift=0.000000
+  ok  rnd-a1-s2  W=8 P=12 R=12 drift=0.000000
+  ok  rnd-a2-s0  W=16 P=22 R=25 drift=0.000000
+  ok  rnd-a2-s1  W=12 P=19 R=19 drift=0.000000
+  ok  rnd-a2-s2  W=17 P=21 R=26 drift=0.000000
+
+survivors: trained 36/36, random 9/9; attrition 0
+H-A (empirical ops win): 20/36 trained nets with ops_REGION < ops_NET; per-arch falsifier counts (W≥6/6/8): {'a0': 6, 'a1': 4, 'a2': 6}
+H-B: trained win-fraction 0.278 over 36 survivors (answered iff ≥ 24: True); random win-fraction 0/9
+H-C: median R/2^m trained 0.25 vs random 0.390625 (answered iff ≥24 and ≥6: True)
+  sub-census always-on/off ≥ 1: 0.750 (prediction ≥ 0.3)
+  sub-census duplicate-mask: 0.306 (prediction ≥ 0.5)
+  sub-census dead unit ≥ 1: 0.861 (prediction ≥ 0.3)
+  random sub-censuses: always-on/off 3/9, duplicate 0/9, dead 5/9
+
+================================================================
+TOTAL checks 436 (expected 435), FAILS 0
+ALL PASS (27320.1s)

@@ -1,0 +1,21 @@
+[0.1s] machinery loaded
+n=205: stored=ed8a0660fe41e0a9... pre=ed8a0660fe41e0a9... post=8578a5eee6f2a840...
+pre == stored: True
+post == stored: False
+pre == post: False
+pre:  pieces=8 W=5 walls=[(Fraction(0, 1), Fraction(2, 1), Fraction(-2, 1)), (Fraction(2, 1), Fraction(-4, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(-2, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(-2, 1), Fraction(1, 1)), (Fraction(2, 1), Fraction(2, 1), Fraction(-1, 1))]
+post: pieces=8 W=6 walls=[(Fraction(0, 1), Fraction(2, 1), Fraction(-2, 1)), (Fraction(0, 1), Fraction(4, 1), Fraction(-2, 1)), (Fraction(2, 1), Fraction(-4, 1), Fraction(2, 1)), (Fraction(2, 1), Fraction(-2, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(-2, 1), Fraction(1, 1)), (Fraction(2, 1), Fraction(2, 1), Fraction(-1, 1))]
+NEW geometric lines (post - pre): {(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 2))}
+LOST geometric lines (pre - post): set()
+new tuples: [(Fraction(0, 1), Fraction(4, 1), Fraction(-2, 1))]
+pre pieces: 8 post pieces: 8
+pre terms: [((Fraction(0, 1), Fraction(0, 1)), Fraction(-4, 1)), ((Fraction(0, 1), Fraction(4, 1)), Fraction(-2, 1)), ((Fraction(0, 1), Fraction(-8, 1)), Fraction(4, 1)), ((Fraction(-4, 1), Fraction(4, 1)), Fraction(-6, 1)), ((Fraction(-8, 1), Fraction(8, 1)), Fraction(-6, 1)), ((Fraction(-4, 1), Fraction(8, 1)), Fraction(-4, 1)), ((Fraction(-4, 1), Fraction(-4, 1)), Fraction(2, 1)), ((Fraction(-8, 1), Fraction(4, 1)), Fraction(-2, 1))]
+post terms: [((Fraction(0, 1), Fraction(0, 1)), Fraction(-4, 1)), ((Fraction(0, 1), Fraction(4, 1)), Fraction(-2, 1)), ((Fraction(0, 1), Fraction(-8, 1)), Fraction(4, 1)), ((Fraction(-4, 1), Fraction(4, 1)), Fraction(-6, 1)), ((Fraction(-8, 1), Fraction(8, 1)), Fraction(-6, 1)), ((Fraction(-4, 1), Fraction(8, 1)), Fraction(-4, 1)), ((Fraction(-4, 1), Fraction(-4, 1)), Fraction(2, 1)), ((Fraction(-8, 1), Fraction(4, 1)), Fraction(-2, 1))]
+certified M: 6
+
+-- straddling new wall (0,4,-2) (line_norm key (Fraction(0, 1), Fraction(1, 1), Fraction(-1, 2)))
+   probes=10 pre-repair: misroute=2 ok=8 unassigned=0 worst=((Fraction(-6, 1), Fraction(11, 20)), Fraction(1, 5), Fraction(-2, 5))
+   pre-repair OWN-BOX step-1/2 grid: 0 fails (sweep convention; 0 == grid-blind sliver confirmed)
+   post-repair OWN-BOX step-1/2 grid: 0 fails
+
+ADJUDICATION DONE

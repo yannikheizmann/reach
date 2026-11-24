@@ -1,0 +1,44 @@
+=== exp-016 smoke probe (round 2) ===
+[D1] dims1 == 2 everywhere: PASS
+[D1p] dims1 == 2 everywhere: PASS
+[D2] dims1 == 2 everywhere: PASS
+[D3] dims1 == 2 everywhere: PASS
+[D4] dims1 == {feasible(1,.)=2, (0,.)=None}: PASS
+[D5] dims1 == 2 everywhere: PASS
+[D1] block tables: PASS (16 slots)
+[D1p] block tables: PASS (16 slots)
+[D2] block tables: PASS (16 slots)
+[D3] block tables: PASS (32 slots)
+[D4] block tables: PASS (16 slots)
+[D5] block tables: PASS (16 slots)
+[D1] FD set: PASS (|mach|=8, |hand|=8)
+[D1p] FD set: PASS (|mach|=8, |hand|=8)
+[D2] FD set: PASS (|mach|=7, |hand|=7)
+[D3] FD set: PASS (|mach|=13, |hand|=13)
+[D4] FD set: PASS (|mach|=4, |hand|=4)
+[D5] FD set: PASS (|mach|=6, |hand|=6)
+[D1] terms: within-parent uniform PASS, distinct keys 4/4 PASS
+[D1p] terms: within-parent uniform PASS, distinct keys 4/4 PASS
+[D2] terms: within-parent uniform PASS, distinct keys 4/4 PASS
+[D3] terms: within-parent uniform PASS, distinct keys 4/4 PASS
+[D4] terms: within-parent uniform PASS, distinct keys 2/2 PASS
+[D5] terms: within-parent uniform PASS, distinct keys 1/1 PASS
+[D1] row-form attributions: PASS (8 claims)
+[D1p] row-form attributions: PASS (8 claims)
+[D2] row-form attributions: PASS (8 claims)
+[D3] row-form attributions: PASS (12 claims)
+[D4] row-form attributions: PASS (4 claims)
+[D5] row-form attributions: PASS (8 claims)
+[D1] corner witness row 1 at (Fraction(-1, 1), Fraction(-1, 1)) (z=0): PASS
+[D1p] corner witness row 1 at (Fraction(0, 1), Fraction(0, 1)) (z=0): PASS
+[D2] corner witness row 1 at (Fraction(-1, 1), Fraction(-1, 1)) (z=0): PASS
+[D3] corner witness row 2 at (Fraction(-1, 1), Fraction(-1, 1)) (z=0): PASS
+[D5] corner witness row 0 at (Fraction(-1, 1), Fraction(-1, 1)) (z=0): PASS
+[D1] (1,1) corner-slot witness: PASS (strict-inside hits=0, corner weak-feasible=True)
+[D1] function claim: PASS (289 points)
+[D2] function claim: PASS (289 points)
+[D3] function claim: PASS (289 points)
+[D1p] function claim: PASS (289 points)
+[D4] function claim: PASS (289 points)
+[D5] function claim: PASS (289 points)
+=== VERDICT: ALL_PASS ===

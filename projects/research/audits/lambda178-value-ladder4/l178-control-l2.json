@@ -1,0 +1,220 @@
+{
+ "Pstar_LIVE_FR_GEN": {
+  "Pstar": "144617/18285",
+  "Pstar_frac": 7.909051134809953,
+  "Pstar_int_floor": 7,
+  "bytes_saved": 144617,
+  "references": 18285
+ },
+ "Pstar_Llive_nf_ge_1_secondary": {
+  "Pstar": "179218/22812",
+  "bytes_saved": 179218,
+  "references": 22812
+ },
+ "Pstar_by_class": {
+  "DEGENERATE": {
+   "Pstar": "446/57",
+   "Pstar_frac": 7.824561403508772,
+   "Pstar_int_floor": 7,
+   "bytes_saved": 446,
+   "references": 57
+  },
+  "FLAT-RICH": {
+   "Pstar": "131589/16602",
+   "Pstar_frac": 7.926093241778099,
+   "Pstar_int_floor": 7,
+   "bytes_saved": 131589,
+   "references": 16602
+  },
+  "GENERIC": {
+   "Pstar": "13028/1683",
+   "Pstar_frac": 7.740938799762329,
+   "Pstar_int_floor": 7,
+   "bytes_saved": 13028,
+   "references": 1683
+  },
+  "LOW-WALL": {
+   "Pstar": "34601/4527",
+   "Pstar_frac": 7.643251601502098,
+   "Pstar_int_floor": 7,
+   "bytes_saved": 34601,
+   "references": 4527
+  }
+ },
+ "Pstar_corpus": {
+  "Pstar": "179664/22869",
+  "Pstar_int_floor": 7
+ },
+ "bar_inputs": {
+  "LIVE_size": 4403,
+  "Pstar_LIVE_nonneg": true,
+  "live_ge_1pct": true,
+  "live_sharing_nets": 4403,
+  "recurrence_lines": 637
+ },
+ "bytes_saved_total": 179664,
+ "composition_bytes_saved_by_class": {
+  "DEGENERATE": {
+   "approx": 0.002482411612788316,
+   "bytes": 446,
+   "fraction": "223/89832"
+  },
+  "FLAT-RICH": {
+   "approx": 0.7324171787336361,
+   "bytes": 131589,
+   "fraction": "43863/59888"
+  },
+  "GENERIC": {
+   "approx": 0.07251313563095556,
+   "bytes": 13028,
+   "fraction": "3257/44916"
+  },
+  "LOW-WALL": {
+   "approx": 0.19258727402262,
+   "bytes": 34601,
+   "fraction": "34601/179664"
+  }
+ },
+ "cpu_seconds": 0.2595939999999999,
+ "entry_bytes_distribution": {
+  "max": 12,
+  "mean": "5909/637",
+  "min": 6
+ },
+ "merger_control": {
+  "core_VERDICT": "PASS",
+  "core_pairs": 4,
+  "core_sharing_pairs": 4,
+  "in_denominator_pairs": 0,
+  "literal_full_linesharing_pairs": 0,
+  "pairs": [
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 0,
+    "n_lines_stored": 1,
+    "repaired": 357,
+    "repaired_flagged": true,
+    "shared_lines": 0,
+    "stored": 1410,
+    "stored_flagged": false
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 1,
+    "n_lines_stored": 2,
+    "repaired": 458,
+    "repaired_flagged": true,
+    "shared_lines": 1,
+    "stored": 224,
+    "stored_flagged": false
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 0,
+    "n_lines_stored": 1,
+    "repaired": 2228,
+    "repaired_flagged": true,
+    "shared_lines": 0,
+    "stored": 6017,
+    "stored_flagged": true
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 1,
+    "n_lines_stored": 2,
+    "repaired": 2307,
+    "repaired_flagged": true,
+    "shared_lines": 1,
+    "stored": 3420,
+    "stored_flagged": false
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 1,
+    "n_lines_stored": 2,
+    "repaired": 2307,
+    "repaired_flagged": true,
+    "shared_lines": 1,
+    "stored": 8425,
+    "stored_flagged": false
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 0,
+    "n_lines_stored": 1,
+    "repaired": 3092,
+    "repaired_flagged": true,
+    "shared_lines": 0,
+    "stored": 4981,
+    "stored_flagged": false
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 0,
+    "n_lines_stored": 1,
+    "repaired": 6616,
+    "repaired_flagged": true,
+    "shared_lines": 0,
+    "stored": 3048,
+    "stored_flagged": false
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 0,
+    "n_lines_stored": 1,
+    "repaired": 6616,
+    "repaired_flagged": true,
+    "shared_lines": 0,
+    "stored": 5791,
+    "stored_flagged": false
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 0,
+    "n_lines_stored": 1,
+    "repaired": 8128,
+    "repaired_flagged": true,
+    "shared_lines": 0,
+    "stored": 7646,
+    "stored_flagged": false
+   },
+   {
+    "full_line_sharing": false,
+    "in_denominator": false,
+    "n_lines_repaired": 1,
+    "n_lines_stored": 2,
+    "repaired": 8981,
+    "repaired_flagged": true,
+    "shared_lines": 1,
+    "stored": 8244,
+    "stored_flagged": false
+   }
+  ]
+ },
+ "occurrences_total": 23506,
+ "recurrence_lines": 637,
+ "references_total": 22869,
+ "value_by_P_FULLTABLE": {
+  "0": 179664,
+  "1": 156158,
+  "2": 132652,
+  "4": 85640,
+  "8": -8384
+ },
+ "value_by_P_PRIMARY": {
+  "0": 179664,
+  "1": 156795,
+  "2": 133926,
+  "4": 88188,
+  "8": -3288
+ }
+}

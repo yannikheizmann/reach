@@ -1,0 +1,6 @@
+  forms 27 (walls 7), atoms 1461
+  iter 1: consistent over 289 pts (rank 108), ladder fails 21 (19.1s)
+  iter 2: consistent over 310 pts (rank 128), ladder fails 46 (44.9s)
+  iter 3: consistent over 356 pts (rank 164), ladder fails 71 (88.9s)
+  iter 4: consistent over 427 pts (rank 211), ladder fails 1 (174.7s)
+  iter 5: consistent over 428 pts (rank 212), ladder fails 0 (262.6s)

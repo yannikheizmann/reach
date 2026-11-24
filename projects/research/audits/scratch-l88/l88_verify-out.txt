@@ -1,0 +1,728 @@
+[PASS] join rand02: loader params BYTE-EQUAL to JSON params_firsthand
+[PASS] rand02: status OK, detW2 -29/9 (mine) == registered -29/9
+[PASS] rand02: H-object verdict KILL (mine: KILL)
+[PASS] rand02: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand02: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand02: registered witness ('2663/1914', '137/58') strictly feasible (all four, mine)
+[PASS] rand02: MY OWN witness (Fraction(2, 1), Fraction(19, 5)) strictly feasible
+[PASS] rand02/x1: detW3 identity == direct == registered (3/2)
+[PASS] rand02/x1: P mine -29/6 == registered -29/6; JSON join (if subsample)
+[PASS] rand02/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand02/x1: verdict mine KILL == registered KILL
+[PASS] rand02/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand02/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand02/x1: two-point identity (their points, my eval + my J)
+[PASS] rand02/x1: two-point identity on MY OWN points ('2', '19/5'),('3', '24/5') (my eval)
+[PASS] rand02/x2: detW3 identity == direct == registered (-11/6)
+[PASS] rand02/x2: P mine 319/54 == registered 319/54; JSON join (if subsample)
+[PASS] rand02/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand02/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand02/x1+x2: detW3 identity == direct == registered (-1/3)
+[PASS] rand02/x1+x2: P mine 29/27 == registered 29/27; JSON join (if subsample)
+[PASS] rand02/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand02/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand03: status OK, detW2 17/12 (mine) == registered 17/12
+[PASS] rand03: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand03: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand03: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand03: registered witness ('1/7', '2') strictly feasible (all four, mine)
+[PASS] rand03: MY OWN witness (Fraction(2, 7), Fraction(1, 2)) strictly feasible
+[PASS] rand03/x1: detW3 identity == direct == registered (2/3)
+[PASS] rand03/x1: P mine 17/18 == registered 17/18; JSON join (if subsample)
+[PASS] rand03/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand03/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand03/x2: detW3 identity == direct == registered (1/2)
+[PASS] rand03/x2: P mine 17/24 == registered 17/24; JSON join (if subsample)
+[PASS] rand03/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand03/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand03/x1+x2: detW3 identity == direct == registered (7/6)
+[PASS] rand03/x1+x2: P mine 119/72 == registered 119/72; JSON join (if subsample)
+[PASS] rand03/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand03/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand05: status OK, detW2 -7/3 (mine) == registered -7/3
+[PASS] rand05: H-object verdict KILL (mine: KILL)
+[PASS] rand05: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand05: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand05: registered witness ('7/4', '1') strictly feasible (all four, mine)
+[PASS] rand05: MY OWN witness (Fraction(5, 2), Fraction(3, 1)) strictly feasible
+[PASS] rand05/x1: detW3 identity == direct == registered (-5/3)
+[PASS] rand05/x1: P mine 35/9 == registered 35/9; JSON join (if subsample)
+[PASS] rand05/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand05/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand05/x2: detW3 identity == direct == registered (1)
+[PASS] rand05/x2: P mine -7/3 == registered -7/3; JSON join (if subsample)
+[PASS] rand05/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand05/x2: verdict mine KILL == registered KILL
+[PASS] rand05/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand05/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand05/x2: two-point identity (their points, my eval + my J)
+[PASS] rand05/x2: two-point identity on MY OWN points ('5/2', '3'),('7/2', '4') (my eval)
+[PASS] rand05/x1+x2: detW3 identity == direct == registered (-2/3)
+[PASS] rand05/x1+x2: P mine 14/9 == registered 14/9; JSON join (if subsample)
+[PASS] rand05/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand05/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand06: status OK, detW2 13/6 (mine) == registered 13/6
+[PASS] rand06: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand06: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand06: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand06: registered witness ('5/44', '3/2') strictly feasible (all four, mine)
+[PASS] rand06: MY OWN witness (Fraction(3, 13), Fraction(107, 104)) strictly feasible
+[PASS] rand06/x1: detW3 identity == direct == registered (-1/6)
+[PASS] rand06/x1: P mine -13/36 == registered -13/36; JSON join (if subsample)
+[PASS] rand06/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand06/x1: verdict mine KILL == registered KILL
+[PASS] rand06/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand06/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand06/x1: two-point identity (their points, my eval + my J)
+[PASS] rand06/x1: two-point identity on MY OWN points ('3/13', '107/104'),('815/2912', '3139/2912') (my eval)
+[PASS] rand06/x2: detW3 identity == direct == registered (3/2)
+[PASS] rand06/x2: P mine 13/4 == registered 13/4; JSON join (if subsample)
+[PASS] rand06/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand06/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand06/x1+x2: detW3 identity == direct == registered (4/3)
+[PASS] rand06/x1+x2: P mine 26/9 == registered 26/9; JSON join (if subsample)
+[PASS] rand06/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand06/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand15: status OK, detW2 23/6 (mine) == registered 23/6
+[PASS] rand15: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand15: my e-FM verdict agrees across both elimination orders (EMPTY)
+[PASS] rand15: my region verdict EMPTY == registered EMPTY
+    my emptiness certificate (rand15): 1D contradiction eliminating var 2: interval empty (max lower (Fraction(0, 1), Fraction(1, 1)) > min upper (Fraction(-6, 1), Fraction(-9, 1)))
+[PASS] rand15: registered ROWSIGN row 0 is genuinely all-nonpositive with b2<0 (row-sign soundness)
+[PASS] rand15/x1: detW3 identity == direct == registered (-1/3)
+[PASS] rand15/x1: P mine -23/18 == registered -23/18; JSON join (if subsample)
+[PASS] rand15/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand15/x1: verdict mine INCONCLUSIVE-EMPTY == registered INCONCLUSIVE-EMPTY
+[PASS] rand15/x2: detW3 identity == direct == registered (-1)
+[PASS] rand15/x2: P mine -23/6 == registered -23/6; JSON join (if subsample)
+[PASS] rand15/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand15/x2: verdict mine INCONCLUSIVE-EMPTY == registered INCONCLUSIVE-EMPTY
+[PASS] rand15/x1+x2: detW3 identity == direct == registered (-4/3)
+[PASS] rand15/x1+x2: P mine -46/9 == registered -46/9; JSON join (if subsample)
+[PASS] rand15/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand15/x1+x2: verdict mine INCONCLUSIVE-EMPTY == registered INCONCLUSIVE-EMPTY
+[PASS] rand22: status OK, detW2 -5/12 (mine) == registered -5/12
+[PASS] rand22: H-object verdict KILL (mine: KILL)
+[PASS] rand22: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand22: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand22: registered witness ('1/2', '5') strictly feasible (all four, mine)
+[PASS] rand22: MY OWN witness (Fraction(151, 180), Fraction(11, 8)) strictly feasible
+[PASS] rand22/x1: detW3 identity == direct == registered (-5/3)
+[PASS] rand22/x1: P mine 25/36 == registered 25/36; JSON join (if subsample)
+[PASS] rand22/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand22/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand22/x2: detW3 identity == direct == registered (-2)
+[PASS] rand22/x2: P mine 5/6 == registered 5/6; JSON join (if subsample)
+[PASS] rand22/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand22/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand22/x1+x2: detW3 identity == direct == registered (-11/3)
+[PASS] rand22/x1+x2: P mine 55/36 == registered 55/36; JSON join (if subsample)
+[PASS] rand22/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand22/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand23: status OK, detW2 -1/4 (mine) == registered -1/4
+[PASS] rand23: H-object verdict KILL (mine: KILL)
+[PASS] rand23: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand23: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand23: registered witness ('19/9', '1') strictly feasible (all four, mine)
+[PASS] rand23: MY OWN witness (Fraction(25, 9), Fraction(7, 4)) strictly feasible
+[PASS] rand23/x1: detW3 identity == direct == registered (4/3)
+[PASS] rand23/x1: P mine -1/3 == registered -1/3; JSON join (if subsample)
+[PASS] rand23/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand23/x1: verdict mine KILL == registered KILL
+[PASS] rand23/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand23/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand23/x1: two-point identity (their points, my eval + my J)
+[PASS] rand23/x1: two-point identity on MY OWN points ('25/9', '7/4'),('34/9', '11/4') (my eval)
+[PASS] rand23/x2: detW3 identity == direct == registered (-1/6)
+[PASS] rand23/x2: P mine 1/24 == registered 1/24; JSON join (if subsample)
+[PASS] rand23/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand23/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand23/x1+x2: detW3 identity == direct == registered (7/6)
+[PASS] rand23/x1+x2: P mine -7/24 == registered -7/24; JSON join (if subsample)
+[PASS] rand23/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand23/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand23/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand23/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand23/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand23/x1+x2: two-point identity on MY OWN points ('25/9', '7/4'),('34/9', '11/4') (my eval)
+[PASS] rand27: status OK, detW2 37/18 (mine) == registered 37/18
+[PASS] rand27: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand27: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand27: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand27: registered witness ('15/4', '1') strictly feasible (all four, mine)
+[PASS] rand27: MY OWN witness (Fraction(2, 1), Fraction(17, 11)) strictly feasible
+[PASS] rand27/x1: detW3 identity == direct == registered (-2)
+[PASS] rand27/x1: P mine -37/9 == registered -37/9; JSON join (if subsample)
+[PASS] rand27/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand27/x1: verdict mine KILL == registered KILL
+[PASS] rand27/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand27/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand27/x1: two-point identity (their points, my eval + my J)
+[PASS] rand27/x1: two-point identity on MY OWN points ('2', '17/11'),('3', '28/11') (my eval)
+[PASS] rand27/x2: detW3 identity == direct == registered (-11/6)
+[PASS] rand27/x2: P mine -407/108 == registered -407/108; JSON join (if subsample)
+[PASS] rand27/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand27/x2: verdict mine KILL == registered KILL
+[PASS] rand27/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand27/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand27/x2: two-point identity (their points, my eval + my J)
+[PASS] rand27/x2: two-point identity on MY OWN points ('2', '17/11'),('3', '28/11') (my eval)
+[PASS] rand27/x1+x2: detW3 identity == direct == registered (-23/6)
+[PASS] rand27/x1+x2: P mine -851/108 == registered -851/108; JSON join (if subsample)
+[PASS] rand27/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand27/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand27/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand27/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand27/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand27/x1+x2: two-point identity on MY OWN points ('2', '17/11'),('3', '28/11') (my eval)
+[PASS] rand30: status OK, detW2 31/36 (mine) == registered 31/36
+[PASS] rand30: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand30: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand30: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand30: registered witness ('5/4', '7/5') strictly feasible (all four, mine)
+[PASS] rand30: MY OWN witness (Fraction(2, 1), Fraction(17, 5)) strictly feasible
+[PASS] rand30/x1: detW3 identity == direct == registered (-7/6)
+[PASS] rand30/x1: P mine -217/216 == registered -217/216; JSON join (if subsample)
+[PASS] rand30/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand30/x1: verdict mine KILL == registered KILL
+[PASS] rand30/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand30/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand30/x1: two-point identity (their points, my eval + my J)
+[PASS] rand30/x1: two-point identity on MY OWN points ('2', '17/5'),('3', '22/5') (my eval)
+[PASS] rand30/x2: detW3 identity == direct == registered (-7/6)
+[PASS] rand30/x2: P mine -217/216 == registered -217/216; JSON join (if subsample)
+[PASS] rand30/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand30/x2: verdict mine KILL == registered KILL
+[PASS] rand30/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand30/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand30/x2: two-point identity (their points, my eval + my J)
+[PASS] rand30/x2: two-point identity on MY OWN points ('2', '17/5'),('3', '22/5') (my eval)
+[PASS] rand30/x1+x2: detW3 identity == direct == registered (-7/3)
+[PASS] rand30/x1+x2: P mine -217/108 == registered -217/108; JSON join (if subsample)
+[PASS] rand30/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand30/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand30/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand30/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand30/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand30/x1+x2: two-point identity on MY OWN points ('2', '17/5'),('3', '22/5') (my eval)
+[PASS] rand07: status OK, detW2 -40/9 (mine) == registered -40/9
+[PASS] rand07: H-object verdict KILL (mine: KILL)
+[PASS] rand07: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand07: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand07: registered witness ('30/7', '1') strictly feasible (all four, mine)
+[PASS] rand07: MY OWN witness (Fraction(36, 7), Fraction(31, 24)) strictly feasible
+[PASS] rand07/x1: detW3 identity == direct == registered (3/2)
+[PASS] rand07/x1: P mine -20/3 == registered -20/3; JSON join (if subsample)
+[PASS] rand07/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand07/x1: verdict mine KILL == registered KILL
+[PASS] rand07/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand07/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand07/x1: two-point identity (their points, my eval + my J)
+[PASS] rand07/x1: two-point identity on MY OWN points ('36/7', '31/24'),('853/140', '269/120') (my eval)
+[PASS] rand07/x2: detW3 identity == direct == registered (-7/6)
+[PASS] rand07/x2: P mine 140/27 == registered 140/27; JSON join (if subsample)
+[PASS] rand07/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand07/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand07/x1+x2: detW3 identity == direct == registered (1/3)
+[PASS] rand07/x1+x2: P mine -40/27 == registered -40/27; JSON join (if subsample)
+[PASS] rand07/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand07/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand07/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand07/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand07/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand07/x1+x2: two-point identity on MY OWN points ('36/7', '31/24'),('853/140', '269/120') (my eval)
+[PASS] rand08: status OK, detW2 13/36 (mine) == registered 13/36
+[PASS] rand08: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand08: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand08: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand08: registered witness ('209/104', '30/13') strictly feasible (all four, mine)
+[PASS] rand08: MY OWN witness (Fraction(2, 1), Fraction(11, 2)) strictly feasible
+[PASS] rand08/x1: detW3 identity == direct == registered (-2/3)
+[PASS] rand08/x1: P mine -13/54 == registered -13/54; JSON join (if subsample)
+[PASS] rand08/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand08/x1: verdict mine KILL == registered KILL
+[PASS] rand08/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand08/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand08/x1: two-point identity (their points, my eval + my J)
+[PASS] rand08/x1: two-point identity on MY OWN points ('2', '11/2'),('3', '13/2') (my eval)
+[PASS] rand08/x2: detW3 identity == direct == registered (-1)
+[PASS] rand08/x2: P mine -13/36 == registered -13/36; JSON join (if subsample)
+[PASS] rand08/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand08/x2: verdict mine KILL == registered KILL
+[PASS] rand08/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand08/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand08/x2: two-point identity (their points, my eval + my J)
+[PASS] rand08/x2: two-point identity on MY OWN points ('2', '11/2'),('3', '13/2') (my eval)
+[PASS] rand08/x1+x2: detW3 identity == direct == registered (-5/3)
+[PASS] rand08/x1+x2: P mine -65/108 == registered -65/108; JSON join (if subsample)
+[PASS] rand08/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand08/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand08/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand08/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand08/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand08/x1+x2: two-point identity on MY OWN points ('2', '11/2'),('3', '13/2') (my eval)
+[PASS] rand09: status OK, detW2 -35/12 (mine) == registered -35/12
+[PASS] rand09: H-object verdict KILL (mine: KILL)
+[PASS] rand09: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand09: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand09: registered witness ('793/420', '18/35') strictly feasible (all four, mine)
+[PASS] rand09: MY OWN witness (Fraction(1201, 708), Fraction(465, 944)) strictly feasible
+[PASS] rand09/x1: detW3 identity == direct == registered (5/6)
+[PASS] rand09/x1: P mine -175/72 == registered -175/72; JSON join (if subsample)
+[PASS] rand09/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand09/x1: verdict mine KILL == registered KILL
+[PASS] rand09/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand09/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand09/x1: two-point identity (their points, my eval + my J)
+[PASS] rand09/x1: two-point identity on MY OWN points ('1201/708', '465/944'),('5269/2832', '155/236') (my eval)
+[PASS] rand09/x2: detW3 identity == direct == registered (1/6)
+[PASS] rand09/x2: P mine -35/72 == registered -35/72; JSON join (if subsample)
+[PASS] rand09/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand09/x2: verdict mine KILL == registered KILL
+[PASS] rand09/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand09/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand09/x2: two-point identity (their points, my eval + my J)
+[PASS] rand09/x2: two-point identity on MY OWN points ('1201/708', '465/944'),('5269/2832', '155/236') (my eval)
+[PASS] rand09/x1+x2: detW3 identity == direct == registered (1)
+[PASS] rand09/x1+x2: P mine -35/12 == registered -35/12; JSON join (if subsample)
+[PASS] rand09/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand09/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand09/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand09/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand09/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand09/x1+x2: two-point identity on MY OWN points ('1201/708', '465/944'),('5269/2832', '155/236') (my eval)
+[PASS] rand10: status OK, detW2 13/18 (mine) == registered 13/18
+[PASS] rand10: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand10: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand10: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand10: registered witness ('11/2', '1') strictly feasible (all four, mine)
+[PASS] rand10: MY OWN witness (Fraction(17, 2), Fraction(3, 2)) strictly feasible
+[PASS] rand10/x1: detW3 identity == direct == registered (-2/3)
+[PASS] rand10/x1: P mine -13/27 == registered -13/27; JSON join (if subsample)
+[PASS] rand10/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand10/x1: verdict mine KILL == registered KILL
+[PASS] rand10/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand10/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand10/x1: two-point identity (their points, my eval + my J)
+[PASS] rand10/x1: two-point identity on MY OWN points ('17/2', '3/2'),('19/2', '5/2') (my eval)
+[PASS] rand10/x2: detW3 identity == direct == registered (-1/2)
+[PASS] rand10/x2: P mine -13/36 == registered -13/36; JSON join (if subsample)
+[PASS] rand10/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand10/x2: verdict mine KILL == registered KILL
+[PASS] rand10/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand10/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand10/x2: two-point identity (their points, my eval + my J)
+[PASS] rand10/x2: two-point identity on MY OWN points ('17/2', '3/2'),('19/2', '5/2') (my eval)
+[PASS] rand10/x1+x2: detW3 identity == direct == registered (-7/6)
+[PASS] rand10/x1+x2: P mine -91/108 == registered -91/108; JSON join (if subsample)
+[PASS] rand10/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand10/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand10/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand10/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand10/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand10/x1+x2: two-point identity on MY OWN points ('17/2', '3/2'),('19/2', '5/2') (my eval)
+[PASS] join rand11: loader params BYTE-EQUAL to JSON params_firsthand
+[PASS] rand11: status OK, detW2 -8/9 (mine) == registered -8/9
+[PASS] rand11: H-object verdict KILL (mine: KILL)
+[PASS] rand11: my e-FM verdict agrees across both elimination orders (EMPTY)
+[PASS] rand11: my region verdict EMPTY == registered EMPTY
+    my emptiness certificate (rand11): 1D contradiction eliminating var 2: interval empty (max lower (Fraction(0, 1), Fraction(1, 1)) > min upper (Fraction(-9, 8), Fraction(-9, 8)))
+[PASS] rand11: registered ROWSIGN row 0 is genuinely all-nonpositive with b2<0 (row-sign soundness)
+[PASS] rand11/x1: detW3 identity == direct == registered (-7/6)
+[PASS] rand11/x1: P mine 28/27 == registered 28/27; JSON join (if subsample)
+[PASS] rand11/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand11/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand11/x2: detW3 identity == direct == registered (2/3)
+[PASS] rand11/x2: P mine -16/27 == registered -16/27; JSON join (if subsample)
+[PASS] rand11/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand11/x2: verdict mine INCONCLUSIVE-EMPTY == registered INCONCLUSIVE-EMPTY
+[PASS] rand11/x1+x2: detW3 identity == direct == registered (-1/2)
+[PASS] rand11/x1+x2: P mine 4/9 == registered 4/9; JSON join (if subsample)
+[PASS] rand11/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand11/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand12: status OK, detW2 1/2 (mine) == registered 1/2
+[PASS] rand12: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand12: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand12: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand12: registered witness ('22/7', '1') strictly feasible (all four, mine)
+[PASS] rand12: MY OWN witness (Fraction(4, 1), Fraction(19, 12)) strictly feasible
+[PASS] rand12/x1: detW3 identity == direct == registered (11/6)
+[PASS] rand12/x1: P mine 11/12 == registered 11/12; JSON join (if subsample)
+[PASS] rand12/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand12/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand12/x2: detW3 identity == direct == registered (-5/3)
+[PASS] rand12/x2: P mine -5/6 == registered -5/6; JSON join (if subsample)
+[PASS] rand12/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand12/x2: verdict mine KILL == registered KILL
+[PASS] rand12/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand12/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand12/x2: two-point identity (their points, my eval + my J)
+[PASS] rand12/x2: two-point identity on MY OWN points ('4', '19/12'),('5', '31/12') (my eval)
+[PASS] rand12/x1+x2: detW3 identity == direct == registered (1/6)
+[PASS] rand12/x1+x2: P mine 1/12 == registered 1/12; JSON join (if subsample)
+[PASS] rand12/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand12/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand14: status OK, detW2 -22/9 (mine) == registered -22/9
+[PASS] rand14: H-object verdict KILL (mine: KILL)
+[PASS] rand14: my e-FM verdict agrees across both elimination orders (EMPTY)
+[PASS] rand14: my region verdict EMPTY == registered EMPTY
+    my emptiness certificate (rand14): 1D contradiction eliminating var 2: interval empty (max lower (Fraction(11, 8), Fraction(2, 1)) > min upper (Fraction(-9, 8), Fraction(-7, 8)))
+[PASS] rand14: registered ROWSIGN row 1 is genuinely all-nonpositive with b2<0 (row-sign soundness)
+[PASS] rand14/x1: detW3 identity == direct == registered (1/6)
+[PASS] rand14/x1: P mine -11/27 == registered -11/27; JSON join (if subsample)
+[PASS] rand14/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand14/x1: verdict mine INCONCLUSIVE-EMPTY == registered INCONCLUSIVE-EMPTY
+[PASS] rand14/x2: detW3 identity == direct == registered (2)
+[PASS] rand14/x2: P mine -44/9 == registered -44/9; JSON join (if subsample)
+[PASS] rand14/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand14/x2: verdict mine INCONCLUSIVE-EMPTY == registered INCONCLUSIVE-EMPTY
+[PASS] rand14/x1+x2: detW3 identity == direct == registered (13/6)
+[PASS] rand14/x1+x2: P mine -143/27 == registered -143/27; JSON join (if subsample)
+[PASS] rand14/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand14/x1+x2: verdict mine INCONCLUSIVE-EMPTY == registered INCONCLUSIVE-EMPTY
+[PASS] rand16: status OK, detW2 83/36 (mine) == registered 83/36
+[PASS] rand16: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand16: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand16: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand16: registered witness ('4', '7/4') strictly feasible (all four, mine)
+[PASS] rand16: MY OWN witness (Fraction(2, 1), Fraction(11, 4)) strictly feasible
+[PASS] rand16/x1: detW3 identity == direct == registered (-3/2)
+[PASS] rand16/x1: P mine -83/24 == registered -83/24; JSON join (if subsample)
+[PASS] rand16/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand16/x1: verdict mine KILL == registered KILL
+[PASS] rand16/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand16/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand16/x1: two-point identity (their points, my eval + my J)
+[PASS] rand16/x1: two-point identity on MY OWN points ('2', '11/4'),('3', '15/4') (my eval)
+[PASS] rand16/x2: detW3 identity == direct == registered (5/6)
+[PASS] rand16/x2: P mine 415/216 == registered 415/216; JSON join (if subsample)
+[PASS] rand16/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand16/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand16/x1+x2: detW3 identity == direct == registered (-2/3)
+[PASS] rand16/x1+x2: P mine -83/54 == registered -83/54; JSON join (if subsample)
+[PASS] rand16/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand16/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand16/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand16/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand16/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand16/x1+x2: two-point identity on MY OWN points ('2', '11/4'),('3', '15/4') (my eval)
+[PASS] rand17: status OK, detW2 28/9 (mine) == registered 28/9
+[PASS] rand17: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand17: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand17: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand17: registered witness ('1/6', '1') strictly feasible (all four, mine)
+[PASS] rand17: MY OWN witness (Fraction(7, 18), Fraction(1, 4)) strictly feasible
+[PASS] rand17/x1: detW3 identity == direct == registered (-2)
+[PASS] rand17/x1: P mine -56/9 == registered -56/9; JSON join (if subsample)
+[PASS] rand17/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand17/x1: verdict mine KILL == registered KILL
+[PASS] rand17/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand17/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand17/x1: two-point identity (their points, my eval + my J)
+[PASS] rand17/x1: two-point identity on MY OWN points ('7/18', '1/4'),('133/288', '31/96') (my eval)
+[PASS] rand17/x2: detW3 identity == direct == registered (-3/2)
+[PASS] rand17/x2: P mine -14/3 == registered -14/3; JSON join (if subsample)
+[PASS] rand17/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand17/x2: verdict mine KILL == registered KILL
+[PASS] rand17/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand17/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand17/x2: two-point identity (their points, my eval + my J)
+[PASS] rand17/x2: two-point identity on MY OWN points ('7/18', '1/4'),('133/288', '31/96') (my eval)
+[PASS] rand17/x1+x2: detW3 identity == direct == registered (-7/2)
+[PASS] rand17/x1+x2: P mine -98/9 == registered -98/9; JSON join (if subsample)
+[PASS] rand17/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand17/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand17/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand17/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand17/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand17/x1+x2: two-point identity on MY OWN points ('7/18', '1/4'),('133/288', '31/96') (my eval)
+[PASS] rand18: status OK, detW2 5/2 (mine) == registered 5/2
+[PASS] rand18: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand18: my e-FM verdict agrees across both elimination orders (EMPTY)
+[PASS] rand18: my region verdict EMPTY == registered EMPTY
+    my emptiness certificate (rand18): 1D contradiction eliminating var 2: interval empty (max lower (Fraction(1, 2), Fraction(3, 1)) > min upper (Fraction(-17, 10), Fraction(-19, 15)))
+    registered FM cert for rand18: u2 in (0, -11/10) empty; re-derived below by direct substitution
+[PASS] rand18/x1: detW3 identity == direct == registered (1)
+[PASS] rand18/x1: P mine 5/2 == registered 5/2; JSON join (if subsample)
+[PASS] rand18/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand18/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand18/x2: detW3 identity == direct == registered (-1/3)
+[PASS] rand18/x2: P mine -5/6 == registered -5/6; JSON join (if subsample)
+[PASS] rand18/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand18/x2: verdict mine INCONCLUSIVE-EMPTY == registered INCONCLUSIVE-EMPTY
+[PASS] rand18/x1+x2: detW3 identity == direct == registered (2/3)
+[PASS] rand18/x1+x2: P mine 5/3 == registered 5/3; JSON join (if subsample)
+[PASS] rand18/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand18/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand19: status OK, detW2 5/4 (mine) == registered 5/4
+[PASS] rand19: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand19: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand19: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand19: registered witness ('175/72', '61/45') strictly feasible (all four, mine)
+[PASS] rand19: MY OWN witness (Fraction(25, 6), Fraction(58, 15)) strictly feasible
+[PASS] rand19/x1: detW3 identity == direct == registered (1/2)
+[PASS] rand19/x1: P mine 5/8 == registered 5/8; JSON join (if subsample)
+[PASS] rand19/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand19/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand19/x2: detW3 identity == direct == registered (3/2)
+[PASS] rand19/x2: P mine 15/8 == registered 15/8; JSON join (if subsample)
+[PASS] rand19/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand19/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand19/x1+x2: detW3 identity == direct == registered (2)
+[PASS] rand19/x1+x2: P mine 5/2 == registered 5/2; JSON join (if subsample)
+[PASS] rand19/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand19/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand20: status OK, detW2 11/6 (mine) == registered 11/6
+[PASS] rand20: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand20: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand20: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand20: registered witness ('1/12', '2/3') strictly feasible (all four, mine)
+[PASS] rand20: MY OWN witness (Fraction(7, 36), Fraction(1, 6)) strictly feasible
+[PASS] rand20/x1: detW3 identity == direct == registered (-3/2)
+[PASS] rand20/x1: P mine -11/4 == registered -11/4; JSON join (if subsample)
+[PASS] rand20/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand20/x1: verdict mine KILL == registered KILL
+[PASS] rand20/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand20/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand20/x1: two-point identity (their points, my eval + my J)
+[PASS] rand20/x1: two-point identity on MY OWN points ('7/36', '1/6'),('7/30', '37/180') (my eval)
+[PASS] rand20/x2: detW3 identity == direct == registered (-5/6)
+[PASS] rand20/x2: P mine -55/36 == registered -55/36; JSON join (if subsample)
+[PASS] rand20/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand20/x2: verdict mine KILL == registered KILL
+[PASS] rand20/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand20/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand20/x2: two-point identity (their points, my eval + my J)
+[PASS] rand20/x2: two-point identity on MY OWN points ('7/36', '1/6'),('7/30', '37/180') (my eval)
+[PASS] rand20/x1+x2: detW3 identity == direct == registered (-7/3)
+[PASS] rand20/x1+x2: P mine -77/18 == registered -77/18; JSON join (if subsample)
+[PASS] rand20/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand20/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand20/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand20/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand20/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand20/x1+x2: two-point identity on MY OWN points ('7/36', '1/6'),('7/30', '37/180') (my eval)
+[PASS] rand21: status OK, detW2 4/3 (mine) == registered 4/3
+[PASS] rand21: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand21: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand21: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand21: registered witness ('1', '1') strictly feasible (all four, mine)
+[PASS] rand21: MY OWN witness (Fraction(2, 1), Fraction(19, 10)) strictly feasible
+[PASS] rand21/x1: detW3 identity == direct == registered (-7/6)
+[PASS] rand21/x1: P mine -14/9 == registered -14/9; JSON join (if subsample)
+[PASS] rand21/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand21/x1: verdict mine KILL == registered KILL
+[PASS] rand21/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand21/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand21/x1: two-point identity (their points, my eval + my J)
+[PASS] rand21/x1: two-point identity on MY OWN points ('2', '19/10'),('3', '29/10') (my eval)
+[PASS] rand21/x2: detW3 identity == direct == registered (1)
+[PASS] rand21/x2: P mine 4/3 == registered 4/3; JSON join (if subsample)
+[PASS] rand21/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand21/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand21/x1+x2: detW3 identity == direct == registered (-1/6)
+[PASS] rand21/x1+x2: P mine -2/9 == registered -2/9; JSON join (if subsample)
+[PASS] rand21/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand21/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand21/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand21/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand21/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand21/x1+x2: two-point identity on MY OWN points ('2', '19/10'),('3', '29/10') (my eval)
+[PASS] rand24: status OK, detW2 -1/2 (mine) == registered -1/2
+[PASS] rand24: H-object verdict KILL (mine: KILL)
+[PASS] rand24: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand24: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand24: registered witness ('1/2', '4/5') strictly feasible (all four, mine)
+[PASS] rand24: MY OWN witness (Fraction(1, 2), Fraction(19, 35)) strictly feasible
+[PASS] rand24/x1: detW3 identity == direct == registered (5/6)
+[PASS] rand24/x1: P mine -5/12 == registered -5/12; JSON join (if subsample)
+[PASS] rand24/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand24/x1: verdict mine KILL == registered KILL
+[PASS] rand24/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand24/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand24/x1: two-point identity (their points, my eval + my J)
+[PASS] rand24/x1: two-point identity on MY OWN points ('1/2', '19/35'),('43/63', '457/630') (my eval)
+[PASS] rand24/x2: detW3 identity == direct == registered (5/3)
+[PASS] rand24/x2: P mine -5/6 == registered -5/6; JSON join (if subsample)
+[PASS] rand24/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand24/x2: verdict mine KILL == registered KILL
+[PASS] rand24/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand24/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand24/x2: two-point identity (their points, my eval + my J)
+[PASS] rand24/x2: two-point identity on MY OWN points ('1/2', '19/35'),('43/63', '457/630') (my eval)
+[PASS] rand24/x1+x2: detW3 identity == direct == registered (5/2)
+[PASS] rand24/x1+x2: P mine -5/4 == registered -5/4; JSON join (if subsample)
+[PASS] rand24/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand24/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand24/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand24/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand24/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand24/x1+x2: two-point identity on MY OWN points ('1/2', '19/35'),('43/63', '457/630') (my eval)
+[PASS] rand26: status OK, detW2 2 (mine) == registered 2
+[PASS] rand26: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand26: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand26: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand26: registered witness ('4', '1') strictly feasible (all four, mine)
+[PASS] rand26: MY OWN witness (Fraction(491, 72), Fraction(781, 648)) strictly feasible
+[PASS] rand26/x1: detW3 identity == direct == registered (-5/6)
+[PASS] rand26/x1: P mine -5/3 == registered -5/3; JSON join (if subsample)
+[PASS] rand26/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand26/x1: verdict mine KILL == registered KILL
+[PASS] rand26/x1: J = W3*W2 mine == registered; detJ = P
+[PASS] rand26/x1: registered U0/U1 strictly feasible + preacts match
+[PASS] rand26/x1: two-point identity (their points, my eval + my J)
+[PASS] rand26/x1: two-point identity on MY OWN points ('491/72', '781/648'),('1333/192', '6887/5184') (my eval)
+[PASS] rand26/x2: detW3 identity == direct == registered (1/2)
+[PASS] rand26/x2: P mine 1 == registered 1; JSON join (if subsample)
+[PASS] rand26/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand26/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand26/x1+x2: detW3 identity == direct == registered (-1/3)
+[PASS] rand26/x1+x2: P mine -2/3 == registered -2/3; JSON join (if subsample)
+[PASS] rand26/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand26/x1+x2: verdict mine KILL == registered KILL
+[PASS] rand26/x1+x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand26/x1+x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand26/x1+x2: two-point identity (their points, my eval + my J)
+[PASS] rand26/x1+x2: two-point identity on MY OWN points ('491/72', '781/648'),('1333/192', '6887/5184') (my eval)
+[PASS] rand29: status OK, detW2 23/18 (mine) == registered 23/18
+[PASS] rand29: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand29: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand29: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand29: registered witness ('3729/3680', '87/92') strictly feasible (all four, mine)
+[PASS] rand29: MY OWN witness (Fraction(63, 92), Fraction(107319, 158240)) strictly feasible
+[PASS] rand29/x1: detW3 identity == direct == registered (7/6)
+[PASS] rand29/x1: P mine 161/108 == registered 161/108; JSON join (if subsample)
+[PASS] rand29/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand29/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand29/x2: detW3 identity == direct == registered (7/6)
+[PASS] rand29/x2: P mine 161/108 == registered 161/108; JSON join (if subsample)
+[PASS] rand29/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand29/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand29/x1+x2: detW3 identity == direct == registered (7/3)
+[PASS] rand29/x1+x2: P mine 161/54 == registered 161/54; JSON join (if subsample)
+[PASS] rand29/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand29/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand01: status OK, detW2 -13/3 (mine) == registered -13/3
+[PASS] rand01: H-object verdict KILL (mine: KILL)
+[PASS] rand01: my e-FM verdict agrees across both elimination orders (NONEMPTY)
+[PASS] rand01: my region verdict NONEMPTY == registered NONEMPTY
+[PASS] rand01: registered witness ('16/11', '1') strictly feasible (all four, mine)
+[PASS] rand01: MY OWN witness (Fraction(2, 1), Fraction(23, 12)) strictly feasible
+[PASS] rand01/x1: detW3 identity == direct == registered (-11/6)
+[PASS] rand01/x1: P mine 143/18 == registered 143/18; JSON join (if subsample)
+[PASS] rand01/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand01/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand01/x2: detW3 identity == direct == registered (1)
+[PASS] rand01/x2: P mine -13/3 == registered -13/3; JSON join (if subsample)
+[PASS] rand01/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand01/x2: verdict mine KILL == registered KILL
+[PASS] rand01/x2: J = W3*W2 mine == registered; detJ = P
+[PASS] rand01/x2: registered U0/U1 strictly feasible + preacts match
+[PASS] rand01/x2: two-point identity (their points, my eval + my J)
+[PASS] rand01/x2: two-point identity on MY OWN points ('2', '23/12'),('3', '35/12') (my eval)
+[PASS] rand01/x1+x2: detW3 identity == direct == registered (-5/6)
+[PASS] rand01/x1+x2: P mine 65/18 == registered 65/18; JSON join (if subsample)
+[PASS] rand01/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand01/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand04: status OK, detW2 1/12 (mine) == registered 1/12
+[PASS] rand04: H-object verdict NO-KILL (mine: NO-KILL)
+[PASS] rand04: my e-FM verdict agrees across both elimination orders (EMPTY)
+[PASS] rand04: my region verdict EMPTY == registered EMPTY
+    my emptiness certificate (rand04): 1D contradiction eliminating var 2: interval empty (max lower (Fraction(1, 1), Fraction(15, 7)) > min upper (Fraction(-17, 1), Fraction(-30, 1)))
+    registered FM cert for rand04: u2 in (0, -14) empty; re-derived below by direct substitution
+[PASS] rand04/x1: detW3 identity == direct == registered (1/6)
+[PASS] rand04/x1: P mine 1/72 == registered 1/72; JSON join (if subsample)
+[PASS] rand04/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand04/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand04/x2: detW3 identity == direct == registered (5/3)
+[PASS] rand04/x2: P mine 5/36 == registered 5/36; JSON join (if subsample)
+[PASS] rand04/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand04/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand04/x1+x2: detW3 identity == direct == registered (11/6)
+[PASS] rand04/x1+x2: P mine 11/72 == registered 11/72; JSON join (if subsample)
+[PASS] rand04/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand04/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] join rand25: loader params BYTE-EQUAL to JSON params_firsthand
+[PASS] rand25: status OK, detW2 -37/18 (mine) == registered -37/18
+[PASS] rand25: H-object verdict KILL (mine: KILL)
+[PASS] rand25: my e-FM verdict agrees across both elimination orders (EMPTY)
+[PASS] rand25: my region verdict EMPTY == registered EMPTY
+    my emptiness certificate (rand25): 1D contradiction eliminating var 2: interval empty (max lower (Fraction(0, 1), Fraction(1, 1)) > min upper (Fraction(-1, 9), Fraction(-7, 9)))
+[PASS] rand25: registered ROWSIGN row 1 is genuinely all-nonpositive with b2<0 (row-sign soundness)
+[PASS] rand25/x1: detW3 identity == direct == registered (-1/3)
+[PASS] rand25/x1: P mine 37/54 == registered 37/54; JSON join (if subsample)
+[PASS] rand25/x1: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand25/x1: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand25/x2: detW3 identity == direct == registered (-4/3)
+[PASS] rand25/x2: P mine 74/27 == registered 74/27; JSON join (if subsample)
+[PASS] rand25/x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand25/x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] rand25/x1+x2: detW3 identity == direct == registered (-5/3)
+[PASS] rand25/x1+x2: P mine 185/54 == registered 185/54; JSON join (if subsample)
+[PASS] rand25/x1+x2: all 16 piece-slope dets in {0, P} (one sign class; no hidden negative piece at P>=0)
+[PASS] rand25/x1+x2: verdict mine INCONCLUSIVE-POSITIVE == registered INCONCLUSIVE-POSITIVE
+[PASS] COHORT: my kappa 39 == registered 39; my epsilon 6 == 6; my tau 11 == 11
+[PASS] COHORT: kill map mine == registered
+[PASS] COHORT: tau set mine == {detW2<0} == ['rand01', 'rand02', 'rand05', 'rand07', 'rand09', 'rand11', 'rand14', 'rand22', 'rand23', 'rand24', 'rand25']
+[PASS] COHORT: singular-P combos: 0 (registered 0 INCONCLUSIVE-SINGULAR)
+empty-region combos with P<0 (INCONCLUSIVE-EMPTY set): [('rand15', 'x1', '-23/18'), ('rand15', 'x2', '-23/6'), ('rand15', 'x1+x2', '-46/9'), ('rand11', 'x2', '-16/27'), ('rand14', 'x1', '-11/27'), ('rand14', 'x2', '-44/9'), ('rand14', 'x1+x2', '-143/27'), ('rand18', 'x2', '-5/6')]
+my verdict counts: [('INCONCLUSIVE-EMPTY', 8), ('INCONCLUSIVE-POSITIVE', 37), ('KILL', 39)]
+[PASS] COHORT: verdict distribution mine == registered
+[PASS] COHORT: no zero W2 rows in the 28-net cohort (D-E2 never fires here; label order moot)
+[PASS] COHORT: 84 combos = 28 x 3 (D12 guard)
+[PASS] control rand02: detW2 == -29/9 (my hand value from prereg §7.3)
+[PASS] control rand02: region NONEMPTY == NONEMPTY
+[PASS] control rand02/x1: P == -29/6 (hand §7.3); JSON join byte-equal
+[PASS] control rand02/x1: verdict KILL (§7.3 tree)
+[PASS] control rand02/x2: P == 319/54 (hand §7.3); JSON join byte-equal
+[PASS] control rand02/x2: verdict INCONCLUSIVE-POSITIVE (§7.3 tree)
+[PASS] control rand02/x1+x2: P == 29/27 (hand §7.3); JSON join byte-equal
+[PASS] control rand02/x1+x2: verdict INCONCLUSIVE-POSITIVE (§7.3 tree)
+[PASS] control rand11: detW2 == -8/9 (my hand value from prereg §7.3)
+[PASS] control rand11: region EMPTY == EMPTY
+[PASS] control rand11/x1: P == 28/27 (hand §7.3); JSON join byte-equal
+[PASS] control rand11/x1: verdict INCONCLUSIVE-POSITIVE (§7.3 tree)
+[PASS] control rand11/x2: P == -16/27 (hand §7.3); JSON join byte-equal
+[PASS] control rand11/x2: verdict INCONCLUSIVE-EMPTY (§7.3 tree)
+[PASS] control rand11/x1+x2: P == 4/9 (hand §7.3); JSON join byte-equal
+[PASS] control rand11/x1+x2: verdict INCONCLUSIVE-POSITIVE (§7.3 tree)
+[PASS] control rand25: detW2 == -37/18 (my hand value from prereg §7.3)
+[PASS] control rand25: region EMPTY == EMPTY
+[PASS] control rand25/x1: P == 37/54 (hand §7.3); JSON join byte-equal
+[PASS] control rand25/x1: verdict INCONCLUSIVE-POSITIVE (§7.3 tree)
+[PASS] control rand25/x2: P == 74/27 (hand §7.3); JSON join byte-equal
+[PASS] control rand25/x2: verdict INCONCLUSIVE-POSITIVE (§7.3 tree)
+[PASS] control rand25/x1+x2: P == 185/54 (hand §7.3); JSON join byte-equal
+[PASS] control rand25/x1+x2: verdict INCONCLUSIVE-POSITIVE (§7.3 tree)
+[PASS] K1: J == [[-11/12,-119/36],[-1,5/3]] and det J == -29/6 (my hand)
+[PASS] K1: prereg witness (1/6,19/3) strictly feasible, preacts (157/18,1/36) (my arithmetic)
+[PASS] D10: rand02 W2 (1,1)^T == (2/3, 2) (my arithmetic)
+[PASS] CE: region NONEMPTY; my witness strictly feasible; prereg witness (1/2,1/2) feasible with preacts (5/2,5/2); second prereg point (1/2,1/4) preacts (3,9/4)
+[PASS] CE lift x1: P == 0, verdict INCONCLUSIVE-SINGULAR (my derivation)
+[PASS] CE lift x2: P == -3, verdict KILL (my derivation)
+[PASS] CE/x2: J == W2, detJ -3
+[PASS] CE lift x1+x2: P == -3, verdict KILL (my derivation)
+[PASS] CE/x1+x2: J == [[1,-2],[-1,-1]], detJ -3 (my arithmetic)
+[PASS] CΔ: detW2 == 0; all-lift P == 0; region NONEMPTY; SINGULAR everywhere
+[PASS] CF: my e-FM says EMPTY; rowsign inapplicable (both rows have a positive entry); detW2 == -8
+    my CF contradiction certificate: 1D contradiction eliminating var 2: interval empty (max lower (Fraction(1, 1), Fraction(4, 1)) > min upper (Fraction(-1, 2), Fraction(-1, 2)))
+[PASS] FM unit: zero row b2=5>0 -> my decision NONEMPTY, witness feasible
+[PASS] FM unit: zero row b2 in {0, -7/6} -> my decision EMPTY (trivial)
+[PASS] FM unit: coincident contradictory strict boundaries -> EMPTY (mine)
+[PASS] FM unit: parallel redundant boundaries -> NONEMPTY, witness feasible (mine)
+[PASS] encoding: 28 NET rows, 84 LIFT rows, 39 KILLCERT rows, 28 TIME rows, 1 COHORT row
+[PASS] encoding: NET rows fixed-format (11 fields, keys ['NET', None, 'b1', 'W2', 'b2', 'outw', 'detW2', 'H', 'REGION', 'REGIONCERT', 'REGIONEV'])
+[PASS] encoding: LIFT rows fixed-format (8 fields)
+[PASS] encoding: KILLCERT rows fixed-format (10 fields)
+[PASS] encoding: all KILLCERT rows TWOPT=PASS; every KILL LIFT row has a KILLCERT and vice versa
+[PASS] encoding: no decimal-float values in NET/LIFT/KILLCERT rows (floats only in TIME rows, clearly _meta-marked)
+[PASS] encoding: every NET row byte-consistent with results-e052.json
+[PASS] encoding: every LIFT row byte-consistent with the JSON
+[PASS] gates: every TIME row < 60s cap; region+lifts <= total; near_cap False everywhere
+[PASS] gates: sum of per-net secs (0.0048) consistent with cohort compute seconds_meta 0.008
+[PASS] gates: gate_breach False, all 28 nets OK + determinism attested
+[PASS] adjudication: kappa=39 -> E (mine); bars 9/1-8/0/X exhaustive
+[PASS] §5: registered E claim wording byte-matches the frozen fixed wording (in-family exclusion only; no K>=3/width-3/existence smuggling)
+[PASS] battery: registered selftest-output says 74/74 PASS
+
+== L88 VERIFIER: 715/715 checks PASS ==

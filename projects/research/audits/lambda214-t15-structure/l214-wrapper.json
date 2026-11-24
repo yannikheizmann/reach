@@ -1,0 +1,23 @@
+{
+  "cost_diverging_keys": [
+    "cpu_time_s",
+    "utc",
+    "wall_time_s"
+  ],
+  "cost_diverging_keys_all_timing_class": true,
+  "cost_keys_match": true,
+  "cost_structurally_identical_modulo_timing": true,
+  "lane": "\u03bb214 (unit 230) W16-F T15-STRUCTURE",
+  "protocol": "sha snapshot \u2192 UNMODIFIED executor re-run in the pre-approved sandbox outdir (fresh nice-19 subprocess) \u2192 byte-compare \u2192 re-hash registered records \u2192 this census; verdict declared never silent",
+  "registered_records_rehashed_byte_unchanged": true,
+  "registered_snapshot_sha256": {
+    "l214-cost.json": "11c05d398592c3080bcdd2f7ef90e984930a9f839357eb9ad656ac80f42e0d50",
+    "results-l214.json": "83e9952435ac879273ddcae43666f23b0a3f0055e4d99387656cb5d92b188eb2"
+  },
+  "rerun_outdir": "/private/var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/opencode/l214-wrapper-rerun",
+  "results_byte_identical": true,
+  "results_diverging_keys": 0,
+  "stage": "machine wrapper (isolated $TMPDIR re-run, post-registration verification compute)",
+  "verdict": "WRAPPED-OK",
+  "wrapper_cpu_time_s": 0.001031
+}

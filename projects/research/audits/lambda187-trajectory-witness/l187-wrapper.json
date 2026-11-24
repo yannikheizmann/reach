@@ -1,0 +1,19 @@
+{
+ "byte_compare": {
+  "all_timing_class": true,
+  "diffs": [],
+  "n_leaf_diffs": 0
+ },
+ "cost_ledger_isolated": true,
+ "normalization_rule": "meta.seconds, meta.cpu_seconds removed (timing-class ONLY); every other leaf must be byte-equal",
+ "protocol": "snapshot -> nice-19 isolated re-run -> timing-class-only byte-compare -> registered-record sha re-verify -> cost-ledger isolation re-verify",
+ "registered_cost_ledger_sha256": "7c53b2450d40c429f80c09a48e3747e86ef197a16102924091eaf615d09373b8",
+ "registered_record_sha256": "fcaeff1d833e3f5b8b8c8608f3a8b989c2fb52b20ce5cb572db5c2617589113f",
+ "rerun": {
+  "returncode": 0,
+  "wall_s": 8.37
+ },
+ "restore_verified": true,
+ "verdict": "PASS",
+ "wall_s_total": 8.37
+}

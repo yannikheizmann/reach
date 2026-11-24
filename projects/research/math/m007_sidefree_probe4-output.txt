@@ -1,0 +1,22 @@
+Family Z: the zero-certificate dim pair (machinery)
+   Z1/Z2 a=-1/4: (P,(1,1)) dim 2 (want 2), (P,(1,0)) dim None (want None) -> PASS
+      witnessed pair at a=-1/4: (2, None)  [flips sides: LIVE]
+   Z1/Z2 a=0: (P,(1,1)) dim 2 (want 2), (P,(1,0)) dim 2 (want 2) -> PASS
+      witnessed pair at a=0: (2, 2)  [equal: the degenerate on-point]
+   Z1/Z2 a=1/4: (P,(1,1)) dim None (want None), (P,(1,0)) dim 2 (want 2) -> PASS
+      witnessed pair at a=1/4: (None, 2)  [flips sides: LIVE]
+   Z3 a=0: 12 u1 zero-certs (want 12), 4 z0 zero-certs (want 4), 0 other -> PASS
+      u1-cert masks: [('P', (0, 0)), ('P', (0, 1)), ('P', (1, 0)), ('P', (1, 1)), ('T', (0, 0), (0,)), ('T', (0, 0), (1,)), ('T', (0, 1), (0,)), ('T', (0, 1), (1,)), ('T', (1, 0), (0,)), ('T', (1, 0), (1,)), ('T', (1, 1), (0,)), ('T', (1, 1), (1,))]
+   Z3b a=0: u1-certs = 4 parent + 8 path masks: PASS
+   Z3c a=0: z0-certs exactly at the s=(0,·) path masks: PASS
+   Z3 a=-1/4: 0 u1 zero-certs (want 0), 4 z0 zero-certs (want 4), 0 other -> PASS
+   Z3c a=-1/4: z0-certs exactly at the s=(0,·) path masks: PASS
+   Z3 a=1/4: 0 u1 zero-certs (want 0), 4 z0 zero-certs (want 4), 0 other -> PASS
+   Z3c a=1/4: z0-certs exactly at the s=(0,·) path masks: PASS
+   Z4 margins (analytic, bound + witness):
+   Z4 a=-1/4: m_plus = 3/4 (witness x1=0), m_minus = -1/4 (witness x1=2), range 2|a| = 1/2 -> PASS
+   Z4 a=0: m_plus = 0 (witness x1=0), m_minus = 0 (witness x1=0) -> PASS
+   Z4 a=1/4: m_plus = -1/4 (witness x1=2), m_minus = 3/4 (witness x1=0), range 2|a| = 1/2 -> PASS
+   Z4 record: m_plus'+(0;+1) = -1, m_plus'+(0;-1) = 3 — nonzero both sides: first-order visible
+
+RESULT: ALL PASS

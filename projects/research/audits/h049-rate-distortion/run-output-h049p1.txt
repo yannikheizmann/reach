@@ -1,0 +1,40 @@
+[H049-P1] universe loaded, loader_ok=True, nets=9
+[SMOKE] H049-P1 subset {pencil, pencil2, nu-1|-7|-1/2} at b in {1,2,8} + detector test
+[SMOKE] legs: {"arm_w_area_sums": true, "detector_fires": true, "exactness_ceilings": true, "pinned_controls": true}
+[SMOKE] pencil C b=0 bits=0 deg=False err=0
+[SMOKE] pencil C b=1 bits=9 deg=False err=0
+[SMOKE] pencil C b=2 bits=18 deg=False err=0
+[SMOKE] pencil C b=8 bits=72 deg=False err=0
+[SMOKE] pencil W b=0 bits=0 err=0
+[SMOKE] pencil W b=1 bits=15 err=0
+[SMOKE] pencil W b=2 bits=30 err=0
+[SMOKE] pencil W b=8 bits=120 err=0
+[SMOKE] pencil2 C b=0 bits=0 deg=False err=0
+[SMOKE] pencil2 C b=1 bits=21 deg=False err=0
+[SMOKE] pencil2 C b=2 bits=42 deg=False err=0
+[SMOKE] pencil2 C b=8 bits=168 deg=False err=0
+[SMOKE] pencil2 W b=0 bits=0 err=0
+[SMOKE] pencil2 W b=1 bits=25 err=0
+[SMOKE] pencil2 W b=2 bits=50 err=0
+[SMOKE] pencil2 W b=8 bits=200 err=0
+[SMOKE] nu-1|-7|-1/2 C b=1 bits=15 deg=False err=0
+[SMOKE] nu-1|-7|-1/2 C b=2 bits=30 deg=False err=0
+[SMOKE] nu-1|-7|-1/2 C b=8 bits=120 deg=False err=0
+[SMOKE] nu-1|-7|-1/2 W b=1 bits=19 err=0
+[SMOKE] nu-1|-7|-1/2 W b=2 bits=38 err=0
+[SMOKE] nu-1|-7|-1/2 W b=8 bits=152 err=0
+[SMOKE] PASS
+[H049-P1] full ladder over 9 nets; core pass 1
+[H049-P1] pass 1 done, cpu 1.1s
+[H049-P1] P-DET byte-identical: True
+[H049-P1] legs: {"arm_w_area_sums": true, "detector_fires": true, "exactness_ceilings": true, "pinned_controls": true}
+[V] nu-1|-7|-1     payload=EQUAL              +struct=WEIGHTS_FEWER_BITS degC=0
+[V] nu-1|-7|-1/2   payload=COMPLEX_FEWER_BITS +struct=WEIGHTS_FEWER_BITS degC=0
+[V] nu-1|-7|-2     payload=EQUAL              +struct=WEIGHTS_FEWER_BITS degC=0
+[V] nu-1|-7|0      payload=EQUAL              +struct=WEIGHTS_FEWER_BITS degC=0
+[V] pencil         payload=EQUAL              +struct=WEIGHTS_FEWER_BITS degC=0
+[V] pencil2        payload=EQUAL              +struct=WEIGHTS_FEWER_BITS degC=0
+[V] tr-bump-a0-s0  payload=WEIGHTS_FEWER_BITS +struct=WEIGHTS_FEWER_BITS degC=0
+[V] tr-bump-a1-s0  payload=CROSSOVER          +struct=CROSSOVER          degC=2
+[V] tr-bump-a2-s1  payload=CROSSOVER          +struct=CROSSOVER          degC=5
+[H049-P1] DONE ok=True, cpu 8.0s

@@ -1,0 +1,17 @@
+== exp-023 E23-A1: the U3 global half-line probe
+   (registered README §6; exact Fractions; eps=1/2^20)
+[PASS] A1 (-3/2,-5/2) machinery: on-wall spike <=> nu1<0 — spike=True nu1<0=True kw!=km=True flanks_equal=True
+[PASS] A1 (-3/2,-5/2) fresh: carrier zero-merge, one form <=> nu1<0 — mech=True one_form=True carriers=[((0, 1), (1, 1, 1))] nu1<0=True
+[PASS] A1 (-1,-2) machinery: on-wall spike <=> nu1<0 — spike=True nu1<0=True kw!=km=True flanks_equal=True
+[PASS] A1 (-1,-2) fresh: carrier zero-merge, one form <=> nu1<0 — mech=True one_form=True carriers=[((0, 1), (1, 1, 1))] nu1<0=True
+[PASS] A1 (-1/2,-3/2) machinery: on-wall spike <=> nu1<0 — spike=True nu1<0=True kw!=km=True flanks_equal=True
+[PASS] A1 (-1/2,-3/2) fresh: carrier zero-merge, one form <=> nu1<0 — mech=True one_form=True carriers=[((0, 1), (1, 1, 1))] nu1<0=True
+[PASS] A1 (1/2,-1/2) machinery: on-wall spike <=> nu1<0 — spike=False nu1<0=False kw!=km=False flanks_equal=True
+[PASS] A1 (1/2,-1/2) fresh: carrier zero-merge, one form <=> nu1<0 — mech=False one_form=False carriers=[] nu1<0=False
+[PASS] A1 (3/2,1/2) machinery: on-wall spike <=> nu1<0 — spike=False nu1<0=False kw!=km=False flanks_equal=True
+[PASS] A1 (3/2,1/2) fresh: carrier zero-merge, one form <=> nu1<0 — mech=False one_form=False carriers=[] nu1<0=False
+[PASS] A1 (2,1) machinery: on-wall spike <=> nu1<0 — spike=False nu1<0=False kw!=km=False flanks_equal=True
+[PASS] A1 (2,1) fresh: carrier zero-merge, one form <=> nu1<0 — mech=False one_form=False carriers=[] nu1<0=False
+[RECORDED] A1 (1,0): the line point is the registered bloom intersection (run-3 intersection record) — wall present=True (the nu2=0 bloom; NOT a zero-merge firing — outside the half-line law)
+TOTAL checks 12 (expected 12 static) + 1 record
+DONE

@@ -1,0 +1,2 @@
+H0 != 0 member: D5 H0 = 1
+POST-HOC arrangement-confinement: 296 clean crossings, 6147 changed entries, pass 6147/6147

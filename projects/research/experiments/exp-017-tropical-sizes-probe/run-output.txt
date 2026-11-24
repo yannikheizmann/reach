@@ -1,0 +1,24 @@
+Exp-017 registered run: tropical split sizes, 408 grid + six
+Exact Fractions, no randomness, CPU-only
+
+[grid] 408 nets: P-A per-parent, P-B global, P-E chain, P-F
+  grid done (23.9 s elapsed)
+[six] P-C global tuples, P-E chain, P-F
+  D1: ('4', '1', '4', '4', '8', '2', '4') f_R2=4 Q_R2=1 ref_R2=4 M=5
+  D1p: ('4', '1', '4', '4', '8', '2', '4') f_R2=4 Q_R2=1 ref_R2=4 M=2
+  D2: ('4', '1', '4', '4', '7', '2', '4') f_R2=4 Q_R2=1 ref_R2=4 M=5
+  D3: ('4', '1', '4', '4', '13', '2', '4') f_R2=4 Q_R2=1 ref_R2=4 M=5
+  D4: ('2', '1', '2', '2', '4', '2', '4') f_R2=4 Q_R2=1 ref_R2=4 M=9
+  D5: ('1', '1', '1', '1', '6', '2', '1') f_R2=1 Q_R2=1 ref_R2=1 M=4
+  six done (24.1 s elapsed)
+[P-D'] grouping the 408 grid nets by exp-015 table_key
+  15 distinct reader-sign census classes over the grid
+  constancy: 8/15 classes single-signature; split classes with ONLY predicted mechanisms: 7; UNPREDICTED: 0
+
+P-E chain (f <= ref <= FD): ALL_OK
+P-F factorization (no triangles/quads): ALL_OK
+strict (f < ref) by class: {'CIIIp': [(False, True)], 'CIIIo': [(False, True)], 'CIII': [(False, True)], 'CIm': [(True, True)], 'CIo': [(True, True)], 'CI': [(True, True)], 'CIIb': [(False, True)], 'CIIa': [(True, True)]}
+
+total elapsed: 28.3 s
+VERDICT: ALL_TABLE_CHECKS_PASS (P-A/P-B/P-C exact; P-E chain holds; P-F holds; P-D' adjudicated -- see census report)
+results written: results/results.json

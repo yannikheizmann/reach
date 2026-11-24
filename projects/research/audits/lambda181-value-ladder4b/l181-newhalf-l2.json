@@ -1,0 +1,1019 @@
+{
+ "Pstar_LIVE_FR_GEN": {
+  "Pstar": "13599/1500",
+  "Pstar_frac": 9.066,
+  "Pstar_int_floor": 9,
+  "bytes_saved": 13599,
+  "references": 1500
+ },
+ "Pstar_Llive_nf_ge_1_secondary": {
+  "Pstar": "15770/1742",
+  "bytes_saved": 15770,
+  "references": 1742
+ },
+ "Pstar_by_class": {
+  "DEGENERATE": {
+   "Pstar": "10/1",
+   "Pstar_frac": 10.0,
+   "Pstar_int_floor": 10,
+   "bytes_saved": 10,
+   "references": 1
+  },
+  "FLAT-RICH": {
+   "Pstar": "12180/1341",
+   "Pstar_frac": 9.082774049217003,
+   "Pstar_int_floor": 9,
+   "bytes_saved": 12180,
+   "references": 1341
+  },
+  "GENERIC": {
+   "Pstar": "1419/159",
+   "Pstar_frac": 8.924528301886792,
+   "Pstar_int_floor": 8,
+   "bytes_saved": 1419,
+   "references": 159
+  },
+  "LOW-WALL": {
+   "Pstar": "2171/242",
+   "Pstar_frac": 8.97107438016529,
+   "Pstar_int_floor": 8,
+   "bytes_saved": 2171,
+   "references": 242
+  }
+ },
+ "Pstar_corpus": {
+  "Pstar": "15780/1743",
+  "Pstar_int_floor": 9
+ },
+ "bar_inputs": {
+  "LIVE_size": 689,
+  "Pstar_LIVE_nonneg": true,
+  "live_ge_1pct": true,
+  "live_sharing_nets": 689,
+  "recurrence_lines": 607
+ },
+ "bytes_saved_total": 15780,
+ "comparison_vs_l155": {
+  "LIVE_size": [
+   689,
+   4403
+  ],
+  "Pstar_LIVE": [
+   "13599/1500",
+   "144617/18285"
+  ],
+  "Pstar_by_class": {
+   "DEGENERATE": [
+    "10/1",
+    "446/57"
+   ],
+   "FLAT-RICH": [
+    "12180/1341",
+    "131589/16602"
+   ],
+   "GENERIC": [
+    "1419/159",
+    "13028/1683"
+   ],
+   "LOW-WALL": [
+    "2171/242",
+    "34601/4527"
+   ]
+  },
+  "Pstar_corpus": [
+   "15780/1743",
+   "179664/22869"
+  ],
+  "SYS4_sizes": [
+   {
+    "DEGENERATE": 79,
+    "FLAT-RICH": 604,
+    "GENERIC": 85,
+    "LOW-WALL": 186
+   },
+   {
+    "DEGENERATE": 1572,
+    "FLAT-RICH": 3902,
+    "GENERIC": 501,
+    "LOW-WALL": 2846
+   }
+  ],
+  "bytes_saved": [
+   15780,
+   179664
+  ],
+  "composition_bytes_saved_by_class": {
+   "DEGENERATE": [
+    "1/1578",
+    "223/89832"
+   ],
+   "FLAT-RICH": [
+    "203/263",
+    "43863/59888"
+   ],
+   "GENERIC": [
+    "473/5260",
+    "3257/44916"
+   ],
+   "LOW-WALL": [
+    "2171/15780",
+    "34601/179664"
+   ]
+  },
+  "denominator": [
+   954,
+   8821
+  ],
+  "distinct_lines": [
+   2132,
+   904
+  ],
+  "entry_bytes_distribution": [
+   {
+    "max": 14,
+    "mean": "5737/607",
+    "min": 6
+   },
+   {
+    "max": 12,
+    "mean": "5909/637",
+    "min": 6
+   }
+  ],
+  "live_sharing": [
+   "689/689",
+   "4403/4403"
+  ],
+  "note": "fourth grid (\u03bb178 variant cohort) vs original grid (frozen \u03bb155 record); the riders bind both columns",
+  "occurrences": [
+   2350,
+   23506
+  ],
+  "recurrence_lines": [
+   607,
+   637
+  ],
+  "references": [
+   1743,
+   22869
+  ],
+  "sensitivity_allwalls": [
+   {
+    "distinct_lines_all": 2159,
+    "recurrence_lines": 611
+   },
+   {
+    "distinct_lines_all": 915,
+    "recurrence_lines": 645
+   }
+  ],
+  "sharing_nets": [
+   868,
+   7268
+  ],
+  "top_shared_lines": [
+   [
+    {
+     "line": [
+      "1",
+      "-1",
+      "0"
+     ],
+     "n_nets": 20
+    },
+    {
+     "line": [
+      "1",
+      "-1",
+      "1"
+     ],
+     "n_nets": 18
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "-1"
+     ],
+     "n_nets": 16
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "0"
+     ],
+     "n_nets": 15
+    },
+    {
+     "line": [
+      "1",
+      "0",
+      "-1"
+     ],
+     "n_nets": 15
+    }
+   ],
+   [
+    {
+     "line": [
+      "1",
+      "-1",
+      "0"
+     ],
+     "n_nets": 606
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "0"
+     ],
+     "n_nets": 602
+    },
+    {
+     "line": [
+      "1",
+      "1",
+      "0"
+     ],
+     "n_nets": 582
+    },
+    {
+     "line": [
+      "1",
+      "0",
+      "0"
+     ],
+     "n_nets": 579
+    },
+    {
+     "line": [
+      "1",
+      "1",
+      "1"
+     ],
+     "n_nets": 560
+    }
+   ]
+  ],
+  "total_canonical_line_slots": [
+   3875,
+   23773
+  ],
+  "value_by_P_FULLTABLE": {
+   "0": [
+    15780,
+    179664
+   ],
+   "1": [
+    13430,
+    156158
+   ],
+   "2": [
+    11080,
+    132652
+   ],
+   "4": [
+    6380,
+    85640
+   ],
+   "8": [
+    -3020,
+    -8384
+   ]
+  },
+  "value_by_P_PRIMARY": {
+   "0": [
+    15780,
+    179664
+   ],
+   "1": [
+    14037,
+    156795
+   ],
+   "2": [
+    12294,
+    133926
+   ],
+   "4": [
+    8808,
+    88188
+   ],
+   "8": [
+    1836,
+    -3288
+   ]
+  }
+ },
+ "composition_bytes_saved_by_class": {
+  "DEGENERATE": {
+   "approx": 0.0006337135614702154,
+   "bytes": 10,
+   "fraction": "1/1578"
+  },
+  "FLAT-RICH": {
+   "approx": 0.7718631178707225,
+   "bytes": 12180,
+   "fraction": "203/263"
+  },
+  "GENERIC": {
+   "approx": 0.08992395437262357,
+   "bytes": 1419,
+   "fraction": "473/5260"
+  },
+  "LOW-WALL": {
+   "approx": 0.13757921419518376,
+   "bytes": 2171,
+   "fraction": "2171/15780"
+  }
+ },
+ "cpu_seconds": 0.03186,
+ "entry_bytes_distribution": {
+  "max": 14,
+  "mean": "5737/607",
+  "min": 6
+ },
+ "grid_bar_inputs": {
+  "A1_distinct_ge_95pct_slots": false,
+  "A2_sharing_lt_half_walled": false,
+  "A3_Pstar_undefined": false,
+  "B1_recurrence_lt_778": true,
+  "Pstar_corpus_frac_display": 9.053356282271945,
+  "R1_recurrence_ge_778": false,
+  "S1_sharing_ge_half_walled": true,
+  "S2_live_sharing_ge_90pct_live_walled": true,
+  "S3_Pstar_defined_and_nonneg": true,
+  "degenerate_denominators": {
+   "live_walled_zero": false,
+   "walled_zero": false
+  },
+  "distinct_lines": 2132,
+  "live_sharing_nets": 689,
+  "live_walled": 689,
+  "sharing_nets": 868,
+  "top_shared_lines": [
+   {
+    "line": [
+     "1",
+     "-1",
+     "0"
+    ],
+    "n_nets": 20
+   },
+   {
+    "line": [
+     "1",
+     "-1",
+     "1"
+    ],
+    "n_nets": 18
+   },
+   {
+    "line": [
+     "0",
+     "1",
+     "-1"
+    ],
+    "n_nets": 16
+   },
+   {
+    "line": [
+     "0",
+     "1",
+     "0"
+    ],
+    "n_nets": 15
+   },
+   {
+    "line": [
+     "1",
+     "0",
+     "-1"
+    ],
+    "n_nets": 15
+   }
+  ],
+  "total_slots": 3875,
+  "walled_cohort": 876,
+  "walled_equals_canonical_nonempty": true
+ },
+ "ladder_four_grids": {
+  "DECISIVE_READS": {
+   "Pstar_fourth_ge_word8": true,
+   "Pstar_fourth_int_floor": 9,
+   "Pstar_ladder_note": "the four-point P* ladder; the pinned word is 8 B; crossing read = does the fourth point sit at or above 8 (floor 8+) or below (floor 7-); the monotonicity reads are EXACT Fraction comparisons",
+   "Pstar_monotone": {
+    "monotone_all4": true,
+    "step2_ge_step1": true,
+    "step3_ge_step2": true,
+    "step4_ge_step3": true
+   },
+   "R1_recurrence_ge_778": false,
+   "carrier_read": {
+    "fourth_grid_top_axes_in_predecessors": [
+     {
+      "fourth_grid_axis": [
+       "1",
+       "-1",
+       "0"
+      ],
+      "n_nets_fourth_grid": 20,
+      "n_nets_in_l155_table": 606,
+      "n_nets_in_l165_table": 62,
+      "n_nets_in_l172_table": 43
+     },
+     {
+      "fourth_grid_axis": [
+       "1",
+       "-1",
+       "1"
+      ],
+      "n_nets_fourth_grid": 18,
+      "n_nets_in_l155_table": 523,
+      "n_nets_in_l165_table": 52,
+      "n_nets_in_l172_table": 59
+     },
+     {
+      "fourth_grid_axis": [
+       "0",
+       "1",
+       "-1"
+      ],
+      "n_nets_fourth_grid": 16,
+      "n_nets_in_l155_table": 538,
+      "n_nets_in_l165_table": 66,
+      "n_nets_in_l172_table": 49
+     },
+     {
+      "fourth_grid_axis": [
+       "0",
+       "1",
+       "0"
+      ],
+      "n_nets_fourth_grid": 15,
+      "n_nets_in_l155_table": 602,
+      "n_nets_in_l165_table": 54,
+      "n_nets_in_l172_table": 49
+     },
+     {
+      "fourth_grid_axis": [
+       "1",
+       "0",
+       "-1"
+      ],
+      "n_nets_fourth_grid": 15,
+      "n_nets_in_l155_table": 507,
+      "n_nets_in_l165_table": 58,
+      "n_nets_in_l172_table": 43
+     }
+    ],
+    "l155_top_axes_in_fourth_grid": [
+     {
+      "in_fourth_grid_table": true,
+      "l155_axis": [
+       "1",
+       "-1",
+       "0"
+      ],
+      "l155_n_nets": 606,
+      "n_nets_fourth_grid": 20
+     },
+     {
+      "in_fourth_grid_table": true,
+      "l155_axis": [
+       "0",
+       "1",
+       "0"
+      ],
+      "l155_n_nets": 602,
+      "n_nets_fourth_grid": 15
+     },
+     {
+      "in_fourth_grid_table": true,
+      "l155_axis": [
+       "1",
+       "1",
+       "0"
+      ],
+      "l155_n_nets": 582,
+      "n_nets_fourth_grid": 13
+     },
+     {
+      "in_fourth_grid_table": true,
+      "l155_axis": [
+       "1",
+       "0",
+       "0"
+      ],
+      "l155_n_nets": 579,
+      "n_nets_fourth_grid": 15
+     },
+     {
+      "in_fourth_grid_table": true,
+      "l155_axis": [
+       "1",
+       "1",
+       "1"
+      ],
+      "l155_n_nets": 560,
+      "n_nets_fourth_grid": 8
+     }
+    ]
+   },
+   "recurrence_ladder": [
+    637,
+    632,
+    778,
+    607
+   ],
+   "recurrence_ladder_note": "the recurrence-line count ladder; the rise clause reads the fourth point against \u03bb172's 778 (the family's first rise \u2014 extends or peak?)",
+   "value8_fourth_sign_FULLTABLE": "negative",
+   "value8_fourth_sign_PRIMARY": "positive",
+   "value8_sign_ladder_FULLTABLE": [
+    -8384,
+    -2935,
+    -2558,
+    -3020
+   ],
+   "value8_sign_ladder_PRIMARY": [
+    -3288,
+    2121,
+    3666,
+    1836
+   ]
+  },
+  "Pstar_LIVE": [
+   "144617/18285",
+   "31310/3680",
+   "36250/4126",
+   "13599/1500"
+  ],
+  "Pstar_by_class": {
+   "DEGENERATE": [
+    "446/57",
+    "586/72",
+    "79/11",
+    "10/1"
+   ],
+   "FLAT-RICH": [
+    "131589/16602",
+    "26516/3111",
+    "32149/3644",
+    "12180/1341"
+   ],
+   "GENERIC": [
+    "13028/1683",
+    "4794/569",
+    "4101/482",
+    "1419/159"
+   ],
+   "LOW-WALL": [
+    "34601/4527",
+    "7297/882",
+    "5689/657",
+    "2171/242"
+   ]
+  },
+  "Pstar_corpus": [
+   "179664/22869",
+   "39193/4634",
+   "42018/4794",
+   "15780/1743"
+  ],
+  "Pstar_corpus_int_floor": [
+   7,
+   8,
+   8,
+   9
+  ],
+  "SYS4_sizes": [
+   {
+    "DEGENERATE": 1572,
+    "FLAT-RICH": 3902,
+    "GENERIC": 501,
+    "LOW-WALL": 2846
+   },
+   {
+    "DEGENERATE": 242,
+    "FLAT-RICH": 899,
+    "GENERIC": 188,
+    "LOW-WALL": 519
+   },
+   {
+    "DEGENERATE": 155,
+    "FLAT-RICH": 1134,
+    "GENERIC": 173,
+    "LOW-WALL": 409
+   },
+   {
+    "DEGENERATE": 79,
+    "FLAT-RICH": 604,
+    "GENERIC": 85,
+    "LOW-WALL": 186
+   }
+  ],
+  "bytes_saved": [
+   179664,
+   39193,
+   42018,
+   15780
+  ],
+  "composition_bytes_saved_by_class": {
+   "DEGENERATE": [
+    "223/89832",
+    "586/39193",
+    "79/42018",
+    "1/1578"
+   ],
+   "FLAT-RICH": [
+    "43863/59888",
+    "3788/5599",
+    "32149/42018",
+    "203/263"
+   ],
+   "GENERIC": [
+    "3257/44916",
+    "4794/39193",
+    "1367/14006",
+    "473/5260"
+   ],
+   "LOW-WALL": [
+    "34601/179664",
+    "7297/39193",
+    "5689/42018",
+    "2171/15780"
+   ]
+  },
+  "denominator": [
+   8821,
+   1848,
+   1871,
+   954
+  ],
+  "density_distinct_over_slots": [
+   "904/23773",
+   "1587/6221",
+   "2390/7184",
+   "2132/3875"
+  ],
+  "distinct_lines": [
+   904,
+   1587,
+   2390,
+   2132
+  ],
+  "e_l_distribution": [
+   {
+    "max": 12,
+    "mean": "5909/637",
+    "min": 6
+   },
+   {
+    "max": 13,
+    "mean": "5869/632",
+    "min": 6
+   },
+   {
+    "max": 14,
+    "mean": "7469/778",
+    "min": 6
+   },
+   {
+    "max": 14,
+    "mean": "5737/607",
+    "min": 6
+   }
+  ],
+  "grids": [
+   "l155 5-value integer {-2..2}",
+   "l165 7-value quarter {-3/4..3/4}",
+   "l172 9-value integer {-4..4}",
+   "l178 11-value integer {-5..5}"
+  ],
+  "live_sharing": [
+   "4403/4403",
+   "1087/1087",
+   "1307/1307",
+   "689/689"
+  ],
+  "live_size": [
+   4403,
+   1087,
+   1307,
+   689
+  ],
+  "note": "the four-point P* ladder + the recurrence-count ladder + the value(P) grids of all four conventions, every \u03bb155 rider binding every column: \u03bb155 = the 5-value integer grid (frozen record); \u03bb165 = the 7-value quarter-grid (frozen record); \u03bb172 = the 9-value integer grid (frozen record); \u03bb178 = the 11-value integer grid (this lane, the fourth point); \u03bb155's frozen record carries no walled-cohort field (its bar read was over the LIVE size; its sharing reported over the denominator) \u2014 the walled column below is None there by construction, never invented",
+  "occurrences": [
+   23506,
+   5266,
+   5572,
+   2350
+  ],
+  "recurrence_lines": [
+   637,
+   632,
+   778,
+   607
+  ],
+  "references": [
+   22869,
+   4634,
+   4794,
+   1743
+  ],
+  "sensitivity_allwalls": [
+   {
+    "distinct_lines_all": 915,
+    "recurrence_lines": 645
+   },
+   {
+    "distinct_lines_all": 1695,
+    "recurrence_lines": 687
+   },
+   {
+    "distinct_lines_all": 2423,
+    "recurrence_lines": 791
+   },
+   {
+    "distinct_lines_all": 2159,
+    "recurrence_lines": 611
+   }
+  ],
+  "sharing_nets": [
+   7268,
+   1641,
+   1715,
+   868
+  ],
+  "sharing_over_denominator": [
+   "7268/8821",
+   "1641/1848",
+   "1715/1871",
+   "868/954"
+  ],
+  "top_shared_lines": [
+   [
+    {
+     "line": [
+      "1",
+      "-1",
+      "0"
+     ],
+     "n_nets": 606
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "0"
+     ],
+     "n_nets": 602
+    },
+    {
+     "line": [
+      "1",
+      "1",
+      "0"
+     ],
+     "n_nets": 582
+    },
+    {
+     "line": [
+      "1",
+      "0",
+      "0"
+     ],
+     "n_nets": 579
+    },
+    {
+     "line": [
+      "1",
+      "1",
+      "1"
+     ],
+     "n_nets": 560
+    }
+   ],
+   [
+    {
+     "line": [
+      "0",
+      "1",
+      "-1"
+     ],
+     "n_nets": 66
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "1"
+     ],
+     "n_nets": 64
+    },
+    {
+     "line": [
+      "1",
+      "-1",
+      "0"
+     ],
+     "n_nets": 62
+    },
+    {
+     "line": [
+      "1",
+      "1",
+      "-1"
+     ],
+     "n_nets": 60
+    },
+    {
+     "line": [
+      "1",
+      "1",
+      "1"
+     ],
+     "n_nets": 59
+    }
+   ],
+   [
+    {
+     "line": [
+      "0",
+      "1",
+      "1"
+     ],
+     "n_nets": 60
+    },
+    {
+     "line": [
+      "1",
+      "-1",
+      "1"
+     ],
+     "n_nets": 59
+    },
+    {
+     "line": [
+      "1",
+      "-1",
+      "-1"
+     ],
+     "n_nets": 51
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "-1"
+     ],
+     "n_nets": 49
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "0"
+     ],
+     "n_nets": 49
+    }
+   ],
+   [
+    {
+     "line": [
+      "1",
+      "-1",
+      "0"
+     ],
+     "n_nets": 20
+    },
+    {
+     "line": [
+      "1",
+      "-1",
+      "1"
+     ],
+     "n_nets": 18
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "-1"
+     ],
+     "n_nets": 16
+    },
+    {
+     "line": [
+      "0",
+      "1",
+      "0"
+     ],
+     "n_nets": 15
+    },
+    {
+     "line": [
+      "1",
+      "0",
+      "-1"
+     ],
+     "n_nets": 15
+    }
+   ]
+  ],
+  "total_slots": [
+   23773,
+   6221,
+   7184,
+   3875
+  ],
+  "value_by_P_FULLTABLE": {
+   "0": [
+    179664,
+    39193,
+    42018,
+    15780
+   ],
+   "1": [
+    156158,
+    33927,
+    36446,
+    13430
+   ],
+   "2": [
+    132652,
+    28661,
+    30874,
+    11080
+   ],
+   "4": [
+    85640,
+    18129,
+    19730,
+    6380
+   ],
+   "8": [
+    -8384,
+    -2935,
+    -2558,
+    -3020
+   ]
+  },
+  "value_by_P_PRIMARY": {
+   "0": [
+    179664,
+    39193,
+    42018,
+    15780
+   ],
+   "1": [
+    156795,
+    34559,
+    37224,
+    14037
+   ],
+   "2": [
+    133926,
+    29925,
+    32430,
+    12294
+   ],
+   "4": [
+    88188,
+    20657,
+    22842,
+    8808
+   ],
+   "8": [
+    -3288,
+    2121,
+    3666,
+    1836
+   ]
+  },
+  "walled_cohort": [
+   null,
+   1646,
+   1724,
+   876
+  ]
+ },
+ "occurrences_total": 2350,
+ "recurrence_lines": 607,
+ "references_total": 1743,
+ "value_by_P_FULLTABLE": {
+  "0": 15780,
+  "1": 13430,
+  "2": 11080,
+  "4": 6380,
+  "8": -3020
+ },
+ "value_by_P_PRIMARY": {
+  "0": 15780,
+  "1": 14037,
+  "2": 12294,
+  "4": 8808,
+  "8": 1836
+ }
+}

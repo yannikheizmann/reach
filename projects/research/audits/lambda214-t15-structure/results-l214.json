@@ -1,0 +1,792 @@
+{
+  "bars": {
+    "MECHANISM": "MECHANISM-PROVED",
+    "MECHANISM_detail": {
+      "honest_scoping": "forced-AT-THE-GRID-LEVEL: given the net's realized dyadic values the hits follow by arithmetic necessity; the grids' ratio CONTENT from dyadic membership alone is the ENRICHMENT premise, EXCLUDED by the C1 grid-chance prior",
+      "lemma_F_verified": true,
+      "outcome_rule": "(i) MECHANISM-PROVED iff Lemma F's hypothesis and conclusion verify EXACTLY on the stored grids (the ratio pair present; all 3\u00b7|G_w3| = 9 forced hits present with products exactly (\u22122a,a,a) at a = c\u00b7123/256) \u2014 the family derivable from the stored grids' dyadic structure by exact arithmetic, a forced-structure lemma with completeness; (ii) NOT-FOUND otherwise (any KILL fired or the forced family fails to verify)"
+    },
+    "REPRODUCTION": "PASS",
+    "REPRODUCTION_detail": {
+      "K_count_all_per_net_match": true,
+      "K_count_sum_reenum": 15,
+      "K_identity_fold_all_in_family": true,
+      "K_identity_xor4_all_in_web": true,
+      "kill": null,
+      "zero_in_grid_W2_all_coincide_with_record": true,
+      "zero_in_grid_W2_rederived_false_x24": true
+    },
+    "cautionary_premise": "C1 T3-SIGNIFICANCE (\u03bb216/232) LANDED and was ADJUDICATED (d5b9612): NOT-STRUCTURED \u2014 the T=15 coincidences calibrate as GRID-CHANCE at the per-net grid-uniform null (xor4-a0-s1's 6 below its p95 of 9; fold's 9 in the explicit-open middle band; the alternative null agrees). The mechanism derivation proceeds under the GRID-CHANCE PRIOR, never an enrichment premise. Lemma F registers a deterministic grid-level mechanism for the hits' FAMILY FORM \u2014 compatible with, and explanatory of, C1's calibration; it does NOT claim the ratio pair is rare, trained-forced, or task-caused. C1's LEG-1 datum is the standing context (the family one-seed concentration \u2014 seed-specific, never task-forced). C1's null is NEVER re-derived here.",
+    "ceiling": "\u2264 4 CPU-min all-in (240 CPU-s), nice 19, one process",
+    "object": "the 15 full-matrix |A|\u22652 zero-sum triples' structure (\u03bb204): parametrize fold-a0-s0's 9 and xor4-a0-s1's 6; test PARAMETRIZED STRATUM vs scattered accident",
+    "riders": {
+      "arithmetic_layer_only": "the FM legs measure the ARITHMETIC layer ONLY \u2014 never an activity-layer cancellation claim (\u03bb204's binding distinction)",
+      "identity_grade_not_cost_grade": "\u03bb190: identity-grade is not cost-grade; f226537: byte-identity claims against pinned files only",
+      "lambda187_at_this_sample": "cohort-scoped (the frozen 24-net frame) and grid-scoped (the stored grids); never a general statement beyond the frame",
+      "per_net_counts_only_pooling_ban": "per-net counts only; NO union grid, NO pooled count, NO cross-net identity anywhere (the \u03bb195 cohort-union caution)",
+      "site_class_rider": "neither the W13-C kink-site L2 class nor the combo-site L1 class \u2014 arithmetic value-grid coincidences, no site class at all"
+    }
+  },
+  "cohort_corollary": {
+    "corollary_holds": true,
+    "nets_with_ratio_pairs": [
+      "fold-a0-s0"
+    ],
+    "per_net_ratio_minus_2_pairs": {
+      "bump-a0-s0": [],
+      "bump-a0-s1": [],
+      "bump-a0-s2": [],
+      "bump-a1-s0": [],
+      "bump-a1-s1": [],
+      "bump-a1-s2": [],
+      "fold-a0-s0": [
+        [
+          "-123/128",
+          "123/256"
+        ]
+      ],
+      "fold-a0-s1": [],
+      "fold-a0-s2": [],
+      "fold-a1-s0": [],
+      "fold-a1-s1": [],
+      "fold-a1-s2": [],
+      "pwl3-a0-s0": [],
+      "pwl3-a0-s1": [],
+      "pwl3-a0-s2": [],
+      "pwl3-a1-s0": [],
+      "pwl3-a1-s1": [],
+      "pwl3-a1-s2": [],
+      "xor4-a0-s0": [],
+      "xor4-a0-s1": [],
+      "xor4-a0-s2": [],
+      "xor4-a1-s0": [],
+      "xor4-a1-s1": [],
+      "xor4-a1-s2": []
+    },
+    "statement": "by Lemma F's contrapositive at the stored grids: every net with a ratio-(\u22122) W2 pair must host \u2265 3\u00b7|G_w3| hits; the zero-hit nets therefore carry no ratio-(\u22122) W2 pair \u2014 checked mechanically PER NET, never pooled"
+  },
+  "hits": {
+    "fold-a0-s0": [
+      {
+        "a": "1599/32768",
+        "c": [
+          "13/128",
+          "13/128",
+          "13/128"
+        ],
+        "in_family": true,
+        "products": [
+          "-1599/16384",
+          "1599/32768",
+          "1599/32768"
+        ],
+        "products_sorted": [
+          "-1599/16384",
+          "1599/32768",
+          "1599/32768"
+        ],
+        "u": [
+          "-123/128",
+          "123/256",
+          "123/256"
+        ]
+      },
+      {
+        "a": "1599/32768",
+        "c": [
+          "13/128",
+          "13/128",
+          "13/128"
+        ],
+        "in_family": true,
+        "products": [
+          "1599/32768",
+          "-1599/16384",
+          "1599/32768"
+        ],
+        "products_sorted": [
+          "-1599/16384",
+          "1599/32768",
+          "1599/32768"
+        ],
+        "u": [
+          "123/256",
+          "-123/128",
+          "123/256"
+        ]
+      },
+      {
+        "a": "1599/32768",
+        "c": [
+          "13/128",
+          "13/128",
+          "13/128"
+        ],
+        "in_family": true,
+        "products": [
+          "1599/32768",
+          "1599/32768",
+          "-1599/16384"
+        ],
+        "products_sorted": [
+          "-1599/16384",
+          "1599/32768",
+          "1599/32768"
+        ],
+        "u": [
+          "123/256",
+          "123/256",
+          "-123/128"
+        ]
+      },
+      {
+        "a": "7011/32768",
+        "c": [
+          "57/128",
+          "57/128",
+          "57/128"
+        ],
+        "in_family": true,
+        "products": [
+          "-7011/16384",
+          "7011/32768",
+          "7011/32768"
+        ],
+        "products_sorted": [
+          "-7011/16384",
+          "7011/32768",
+          "7011/32768"
+        ],
+        "u": [
+          "-123/128",
+          "123/256",
+          "123/256"
+        ]
+      },
+      {
+        "a": "7011/32768",
+        "c": [
+          "57/128",
+          "57/128",
+          "57/128"
+        ],
+        "in_family": true,
+        "products": [
+          "7011/32768",
+          "-7011/16384",
+          "7011/32768"
+        ],
+        "products_sorted": [
+          "-7011/16384",
+          "7011/32768",
+          "7011/32768"
+        ],
+        "u": [
+          "123/256",
+          "-123/128",
+          "123/256"
+        ]
+      },
+      {
+        "a": "7011/32768",
+        "c": [
+          "57/128",
+          "57/128",
+          "57/128"
+        ],
+        "in_family": true,
+        "products": [
+          "7011/32768",
+          "7011/32768",
+          "-7011/16384"
+        ],
+        "products_sorted": [
+          "-7011/16384",
+          "7011/32768",
+          "7011/32768"
+        ],
+        "u": [
+          "123/256",
+          "123/256",
+          "-123/128"
+        ]
+      },
+      {
+        "a": "7749/65536",
+        "c": [
+          "63/256",
+          "63/256",
+          "63/256"
+        ],
+        "in_family": true,
+        "products": [
+          "-7749/32768",
+          "7749/65536",
+          "7749/65536"
+        ],
+        "products_sorted": [
+          "-7749/32768",
+          "7749/65536",
+          "7749/65536"
+        ],
+        "u": [
+          "-123/128",
+          "123/256",
+          "123/256"
+        ]
+      },
+      {
+        "a": "7749/65536",
+        "c": [
+          "63/256",
+          "63/256",
+          "63/256"
+        ],
+        "in_family": true,
+        "products": [
+          "7749/65536",
+          "-7749/32768",
+          "7749/65536"
+        ],
+        "products_sorted": [
+          "-7749/32768",
+          "7749/65536",
+          "7749/65536"
+        ],
+        "u": [
+          "123/256",
+          "-123/128",
+          "123/256"
+        ]
+      },
+      {
+        "a": "7749/65536",
+        "c": [
+          "63/256",
+          "63/256",
+          "63/256"
+        ],
+        "in_family": true,
+        "products": [
+          "7749/65536",
+          "7749/65536",
+          "-7749/32768"
+        ],
+        "products_sorted": [
+          "-7749/32768",
+          "7749/65536",
+          "7749/65536"
+        ],
+        "u": [
+          "123/256",
+          "123/256",
+          "-123/128"
+        ]
+      }
+    ],
+    "xor4-a0-s1": [
+      {
+        "c": [
+          "-75/128",
+          "123/256",
+          "123/256"
+        ],
+        "in_recorded_web": true,
+        "products": [
+          "-3075/32768",
+          "5043/65536",
+          "1107/65536"
+        ],
+        "products_sorted": [
+          "-3075/32768",
+          "1107/65536",
+          "5043/65536"
+        ],
+        "u": [
+          "41/256",
+          "41/256",
+          "9/256"
+        ]
+      },
+      {
+        "c": [
+          "-75/128",
+          "123/256",
+          "123/256"
+        ],
+        "in_recorded_web": true,
+        "products": [
+          "-3075/32768",
+          "1107/65536",
+          "5043/65536"
+        ],
+        "products_sorted": [
+          "-3075/32768",
+          "1107/65536",
+          "5043/65536"
+        ],
+        "u": [
+          "41/256",
+          "9/256",
+          "41/256"
+        ]
+      },
+      {
+        "c": [
+          "123/256",
+          "-75/128",
+          "123/256"
+        ],
+        "in_recorded_web": true,
+        "products": [
+          "5043/65536",
+          "-3075/32768",
+          "1107/65536"
+        ],
+        "products_sorted": [
+          "-3075/32768",
+          "1107/65536",
+          "5043/65536"
+        ],
+        "u": [
+          "41/256",
+          "41/256",
+          "9/256"
+        ]
+      },
+      {
+        "c": [
+          "123/256",
+          "-75/128",
+          "123/256"
+        ],
+        "in_recorded_web": true,
+        "products": [
+          "1107/65536",
+          "-3075/32768",
+          "5043/65536"
+        ],
+        "products_sorted": [
+          "-3075/32768",
+          "1107/65536",
+          "5043/65536"
+        ],
+        "u": [
+          "9/256",
+          "41/256",
+          "41/256"
+        ]
+      },
+      {
+        "c": [
+          "123/256",
+          "123/256",
+          "-75/128"
+        ],
+        "in_recorded_web": true,
+        "products": [
+          "5043/65536",
+          "1107/65536",
+          "-3075/32768"
+        ],
+        "products_sorted": [
+          "-3075/32768",
+          "1107/65536",
+          "5043/65536"
+        ],
+        "u": [
+          "41/256",
+          "9/256",
+          "41/256"
+        ]
+      },
+      {
+        "c": [
+          "123/256",
+          "123/256",
+          "-75/128"
+        ],
+        "in_recorded_web": true,
+        "products": [
+          "1107/65536",
+          "5043/65536",
+          "-3075/32768"
+        ],
+        "products_sorted": [
+          "-3075/32768",
+          "1107/65536",
+          "5043/65536"
+        ],
+        "u": [
+          "9/256",
+          "41/256",
+          "41/256"
+        ]
+      }
+    ]
+  },
+  "kill": null,
+  "lane": "\u03bb214 (unit 230) W16-F T15-STRUCTURE",
+  "lemma_F": {
+    "M1_ratio_pair": {
+      "minus_2v": "-123/128",
+      "present_in_grid_W2": true,
+      "ratio_pairs_on_net": [
+        [
+          "-123/128",
+          "123/256"
+        ]
+      ],
+      "unique_ratio_pair_on_net": true,
+      "v": "123/256"
+    },
+    "M2_forced_hits": {
+      "all_forced_tuples_present_in_reenum": true,
+      "forced_count_expected": 9,
+      "forced_count_found": 9,
+      "forced_products_exactly_family": true
+    },
+    "M3_completeness": {
+      "hit_set_equals_family": true,
+      "hits_outside_family": 0
+    },
+    "statement": "If \u2203 v \u2208 G_W2 with \u22122v \u2208 G_W2, then for every c \u2208 G_w3 and every placement of (\u22122v, v, v) across the three u-slots: \u03a3_k c\u00b7u_k = c\u00b7(\u22122v+v+v) = 0 with all products nonzero \u2014 \u2265 3\u00b7|G_w3| ordered hits, all in the (\u22122a, a, a) family at a = c\u00b7v. Proof: distributivity in Q \u2014 one line, exact."
+  },
+  "no_repo_imports_asserted": true,
+  "observations": {
+    "co1_min_abs_coincidence": {
+      "co1_cells": {
+        "xor4-a0-s1|15,19": "3075/32768",
+        "xor4-a0-s1|16,20": "3075/32768"
+      },
+      "note": "the re-derived xor4 hit-product \u22123075/32768 coincides with the record's co1 per_pair_min_abs cells \u2014 the \u03bb204 record's OWN CO-1 min|\u03a3| slice; recorded as the skeleton \u00a714 surprise, never silent, never pooled"
+    },
+    "shared_value_123_256": "123/256 appears in fold-a0-s0's grid_W2 AND xor4-a0-s1's grid_w3 \u2014 a cross-net shared lattice value, RECORDED as an observation only, never pooled (POOLING BAN)"
+  },
+  "reenumeration_per_net": {
+    "bump-a0-s0": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "bump-a0-s1": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "bump-a0-s2": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "bump-a1-s0": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "bump-a1-s1": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "bump-a1-s2": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1000,
+      "tuples_checked": 1000
+    },
+    "fold-a0-s0": {
+      "T3_reenum": 9,
+      "matches": true,
+      "record_T3": 9,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "fold-a0-s1": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "fold-a0-s2": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "fold-a1-s0": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "fold-a1-s1": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "fold-a1-s2": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "pwl3-a0-s0": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "pwl3-a0-s1": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "pwl3-a0-s2": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "pwl3-a1-s0": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "pwl3-a1-s1": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "pwl3-a1-s2": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "xor4-a0-s0": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "xor4-a0-s1": {
+      "T3_reenum": 6,
+      "matches": true,
+      "record_T3": 6,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "xor4-a0-s2": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 5832,
+      "tuples_checked": 5832
+    },
+    "xor4-a1-s0": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "xor4-a1-s1": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    },
+    "xor4-a1-s2": {
+      "T3_reenum": 0,
+      "matches": true,
+      "record_T3": 0,
+      "tuples_all_products_nonzero": 1728,
+      "tuples_checked": 1728
+    }
+  },
+  "semantics": {
+    "coincidence_note": "the \u03bb204 method's third-slot-only convention coincides with the frozen prose IFF 0 \u2209 G_n(W2); zero_in_grid_W2 re-derived FALSE \u00d724 from the grids and matching the record's stored property \u2014 the two readings coincide cohort-wide",
+    "definition": "ordered tuples (c0,c1,c2,u0,u1,u2) \u2208 G_w3\u00b3 \u00d7 G_W2\u00b3 from the STORED grid strings parsed as exact Fractions; keep all c_k\u00b7u_k \u2260 0 AND \u03a3_k c_k\u00b7u_k = 0 (the frozen FM-3 prose semantics)"
+  },
+  "substrate": {
+    "path": "audits/lambda204-cancellation-census/results-l204.json",
+    "sha256": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+    "sha_matches": true,
+    "sha_pinned": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d"
+  },
+  "xor4_shared_factor_web": {
+    "each_product_unique_pair": true,
+    "identity_as_integers": "123*(9+41) = 6150 = 150*41",
+    "integer_identity_123_9_41_eq_150_41": true,
+    "no_ratio_minus_2_pair_in_xor4_W2": true,
+    "ordered_hits_found": 6,
+    "orderings_expected_3_factorial": 6,
+    "product_to_unique_grid_pair": {
+      "-3075/32768": [
+        "-75/128",
+        "41/256"
+      ],
+      "1107/65536": [
+        "123/256",
+        "9/256"
+      ],
+      "5043/65536": [
+        "123/256",
+        "41/256"
+      ]
+    },
+    "ratio_minus_2_pairs_in_xor4_W2": [],
+    "single_product_multiset": true
+  },
+  "zero_in_grid_W2_recheck": {
+    "bump-a0-s0": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "bump-a0-s1": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "bump-a0-s2": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "bump-a1-s0": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "bump-a1-s1": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "bump-a1-s2": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "fold-a0-s0": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "fold-a0-s1": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "fold-a0-s2": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "fold-a1-s0": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "fold-a1-s1": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "fold-a1-s2": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "pwl3-a0-s0": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "pwl3-a0-s1": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "pwl3-a0-s2": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "pwl3-a1-s0": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "pwl3-a1-s1": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "pwl3-a1-s2": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "xor4-a0-s0": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "xor4-a0-s1": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "xor4-a0-s2": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "xor4-a1-s0": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "xor4-a1-s1": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    },
+    "xor4-a1-s2": {
+      "coincides": true,
+      "record_zero_in_grid_W2": false,
+      "rederived_zero_in_grid_W2": false
+    }
+  }
+}

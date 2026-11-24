@@ -1,0 +1,25 @@
+machinery loaded (exp-029 frozen imports)
+exp-029 fam (w,nu) pairs: 24
+k=8: 1 freshness redraw(s) (PIN-2a)
+k=34: 1 freshness redraw(s) (PIN-2a)
+universe: 141 member crossings over 40 fresh (w,nu) pairs (seeds 1000k+80009, k=1..40)
+  ... 20 clean crossings (13s, 0 falsifiers)
+  ... 40 clean crossings (27s, 0 falsifiers)
+  ... 60 clean crossings (46s, 0 falsifiers)
+  ... 80 clean crossings (60s, 0 falsifiers)
+  ... 100 clean crossings (73s, 0 falsifiers)
+
+clean crossings: 101 (boundary artifacts: 40)
+CHANGED entries (symmetric census, incl. B-only): 2405, pass 2405
+  dims1: 146/146 | paths(A-side incl. A-only): 845/845 (A-only: 845/845) | B-only: 893/893 | fd: 521/521
+falsifiers: 0
+moving-line POSITIONS per changed entry: {2: 1749, 4: 656}
+moving-line distinct NORMALS per changed entry: {1: 1749, 2: 656}
+changed entries by parent kind: {'s0active': 1244, 's0inactive': 1161}
+pass carried by: {'u1': 1749, 'both': 544, 'zrow': 112}
+CIRCULARITY monitor: closed-form != deep_path moving sets: 316/2405
+CONTROL unchanged path entries: pass 710/794 = 0.8942
+CONTROL unchanged dims1 entries: pass 174/202 = 0.8614
+
+VERDICT (§6 PRIMARY): CONFIRMED at this fresh universe (0 falsifiers over the full symmetric census; closed-form prediction; out-of-cohort)
+results written (73s total)

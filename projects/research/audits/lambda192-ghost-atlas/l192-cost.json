@@ -1,0 +1,154 @@
+{
+ "events": [
+  {
+   "tag": "pwl3-a0-s0",
+   "frame_sec": 13.218,
+   "site_stage_sec": 0.0544,
+   "atlas_stage_sec": 0.989
+  },
+  {
+   "tag": "pwl3-a0-s1",
+   "frame_sec": 0.744,
+   "site_stage_sec": 0.0051,
+   "atlas_stage_sec": 0.212
+  },
+  {
+   "tag": "pwl3-a0-s2",
+   "frame_sec": 0.868,
+   "site_stage_sec": 0.0056,
+   "atlas_stage_sec": 0.218
+  },
+  {
+   "tag": "pwl3-a1-s0",
+   "frame_sec": 1.13,
+   "site_stage_sec": 0.0001,
+   "atlas_stage_sec": 0.081
+  },
+  {
+   "tag": "pwl3-a1-s1",
+   "frame_sec": 1.883,
+   "site_stage_sec": 0.0125,
+   "atlas_stage_sec": 0.402
+  },
+  {
+   "tag": "pwl3-a1-s2",
+   "frame_sec": 1.103,
+   "site_stage_sec": 0.0001,
+   "atlas_stage_sec": 0.078
+  },
+  {
+   "tag": "xor4-a0-s0",
+   "frame_sec": 0.876,
+   "site_stage_sec": 0.0053,
+   "atlas_stage_sec": 0.209
+  },
+  {
+   "tag": "xor4-a0-s1",
+   "frame_sec": 3.184,
+   "site_stage_sec": 0.0252,
+   "atlas_stage_sec": 0.572
+  },
+  {
+   "tag": "xor4-a0-s2",
+   "frame_sec": 1.807,
+   "site_stage_sec": 0.0164,
+   "atlas_stage_sec": 0.378
+  },
+  {
+   "tag": "xor4-a1-s0",
+   "frame_sec": 16.536,
+   "site_stage_sec": 0.0627,
+   "atlas_stage_sec": 1.448
+  },
+  {
+   "tag": "xor4-a1-s1",
+   "frame_sec": 1.889,
+   "site_stage_sec": 0.0112,
+   "atlas_stage_sec": 0.392
+  },
+  {
+   "tag": "xor4-a1-s2",
+   "frame_sec": 1.296,
+   "site_stage_sec": 0.0098,
+   "atlas_stage_sec": 0.303
+  },
+  {
+   "tag": "fold-a0-s0",
+   "frame_sec": 0.693,
+   "site_stage_sec": 0.001,
+   "atlas_stage_sec": 0.145
+  },
+  {
+   "tag": "fold-a0-s1",
+   "frame_sec": 0.662,
+   "site_stage_sec": 0.0025,
+   "atlas_stage_sec": 0.17
+  },
+  {
+   "tag": "fold-a0-s2",
+   "frame_sec": 1.803,
+   "site_stage_sec": 0.0173,
+   "atlas_stage_sec": 0.376
+  },
+  {
+   "tag": "fold-a1-s0",
+   "frame_sec": 1.911,
+   "site_stage_sec": 0.0124,
+   "atlas_stage_sec": 0.397
+  },
+  {
+   "tag": "fold-a1-s1",
+   "frame_sec": 1.087,
+   "site_stage_sec": 0.0001,
+   "atlas_stage_sec": 0.079
+  },
+  {
+   "tag": "fold-a1-s2",
+   "frame_sec": 7.985,
+   "site_stage_sec": 0.0466,
+   "atlas_stage_sec": 1.32
+  },
+  {
+   "tag": "bump-a0-s0",
+   "frame_sec": 0.88,
+   "site_stage_sec": 0.0001,
+   "atlas_stage_sec": 0.075
+  },
+  {
+   "tag": "bump-a0-s1",
+   "frame_sec": 1.744,
+   "site_stage_sec": 0.0168,
+   "atlas_stage_sec": 0.361
+  },
+  {
+   "tag": "bump-a0-s2",
+   "frame_sec": 13.809,
+   "site_stage_sec": 0.0586,
+   "atlas_stage_sec": 1.154
+  },
+  {
+   "tag": "bump-a1-s0",
+   "frame_sec": 94.076,
+   "site_stage_sec": 0.1215,
+   "atlas_stage_sec": 2.421
+  },
+  {
+   "tag": "bump-a1-s1",
+   "frame_sec": 39.291,
+   "site_stage_sec": 0.0898,
+   "atlas_stage_sec": 2.183
+  },
+  {
+   "tag": "bump-a1-s2",
+   "frame_sec": 1.931,
+   "site_stage_sec": 0.0116,
+   "atlas_stage_sec": 0.402
+  }
+ ],
+ "n_nets_processed": 24,
+ "wall_sec_total": 211.069,
+ "frame_sec_total": 210.406,
+ "site_stage_sec_total": 0.587,
+ "atlas_stage_sec_total": 14.365,
+ "note": "single process per stage, nice 19; wall clocks; the quarantined conversion is inside frame_sec; frame_sec INCLUDES the \u03bb192 atlas stage (the structure builds, the pricing battery, the prefix-run walk census, the restricted merge); NO persistent cost ledger exists in this pipeline (structural isolation, skeleton \u00a72.2)"
+}

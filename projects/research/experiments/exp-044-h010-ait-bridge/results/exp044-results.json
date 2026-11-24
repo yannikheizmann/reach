@@ -1,0 +1,102 @@
+{
+ "status": "OK",
+ "R": 43,
+ "R_mass_coverage": 0.0137,
+ "trivial": {
+  "classes": 10,
+  "nets": 1699,
+  "mass": 0.16989999999999997
+ },
+ "candidates_freq_ge3": 53,
+ "P1_zipf": {
+  "slope": -0.1193,
+  "r2": 0.7203,
+  "zipf_like": false
+ },
+ "P2_bridge": {
+  "spearman": -0.1205,
+  "perm_p": 0.5694,
+  "ols_slope_bytes": -0.0008,
+  "ols_r2": 0.0136,
+  "verdict": "REFUTED"
+ },
+ "P3_strata": {
+  "1-wall": {
+   "n": 40,
+   "rho": NaN
+  }
+ },
+ "top10_nontrivial": [
+  {
+   "fk": "966219335e",
+   "n": 1873,
+   "freq": 5,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "032f6144a4",
+   "n": 2619,
+   "freq": 4,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "2b13e44948",
+   "n": 612,
+   "freq": 4,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "7ae6a43809",
+   "n": 1411,
+   "freq": 4,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "838f0bc136",
+   "n": 532,
+   "freq": 4,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "e5aee66626",
+   "n": 2034,
+   "freq": 4,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "f0e12c0db8",
+   "n": 884,
+   "freq": 4,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "0eed4066d9",
+   "n": 222,
+   "freq": 3,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "14d9c36f23",
+   "n": 430,
+   "freq": 3,
+   "walls": 1,
+   "bytes_region": 154
+  },
+  {
+   "fk": "16d597bfdf",
+   "n": 1242,
+   "freq": 3,
+   "walls": 2,
+   "bytes_region": 252
+  }
+ ],
+ "seconds": 1.9
+}

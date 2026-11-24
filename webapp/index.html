@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>research-visualization</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    research-visualization webapp — kernel + style packs.
+
+    The DOM below is only a mount shell. Everything visible is
+    produced by modules implementing the kernel contracts
+    (kernel/contracts.js), selected in config.js. This page hard
+    -codes nothing about any specific research project.
+  -->
+  <header id="app-header" class="mount-header"></header>
+  <main id="app-main">
+    <aside id="app-sidebar" class="mount-sidebar"></aside>
+    <section id="app-canvas" class="mount-canvas" tabindex="0"></section>
+    <aside id="app-detail" class="mount-detail"></aside>
+  </main>
+
+  <!-- vendor (UMD): expose window.cytoscape / window.marked -->
+  <script src="vendor/cytoscape.min.js"></script>
+  <script src="vendor/marked.min.js"></script>
+
+  <!-- embedded graph data, if the crawler was run (file://-friendly) -->
+  <script src="data/graph-data.js"></script>
+
+  <!-- kernel boot -->
+  <script type="module" src="config.js"></script>
+</body>
+</html>

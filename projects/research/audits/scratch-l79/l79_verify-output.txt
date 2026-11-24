@@ -1,0 +1,39 @@
+=== (a) frozen probe re-run diff ===
+byte-identical to frozen probe_d2i_output.txt: True
+
+=== (b) affine sigma maps with sigma(00)!=00 ===
+total distinct affine maps: 8 | with sigma(00)!=00: 6 (draft claims 5)
+  map {(0, 0): (0, 1), (0, 1): (0, 0), (1, 0): (1, 1), (1, 1): (1, 0)} realized by [((0, 1), (0, 1))]
+  map {(0, 0): (0, 1), (0, 1): (1, 1), (1, 0): (0, 0), (1, 1): (1, 0)} realized by [((1, 0), (1, 0))]
+  map {(0, 0): (1, 0), (0, 1): (0, 0), (1, 0): (1, 1), (1, 1): (0, 1)} realized by [((0, 1), (1, 0))]
+  map {(0, 0): (1, 0), (0, 1): (1, 1), (1, 0): (0, 0), (1, 1): (0, 1)} realized by [((1, 0), (0, 1))]
+  map {(0, 0): (1, 1), (0, 1): (0, 1), (1, 0): (1, 0), (1, 1): (0, 0)} realized by [((1, 1), (1, 0))]
+  map {(0, 0): (1, 1), (0, 1): (1, 0), (1, 0): (0, 1), (1, 1): (0, 0)} realized by [((1, 1), (0, 1))]
+
+=== (c) fixed points of all six eps2!=0 tau maps ===
+  eps2=(0, 1) pi2=(0, 1) fixed points: []
+  eps2=(0, 1) pi2=(1, 0) fixed points: []
+  eps2=(1, 0) pi2=(0, 1) fixed points: []
+  eps2=(1, 0) pi2=(1, 0) fixed points: []
+  eps2=(1, 1) pi2=(0, 1) fixed points: []
+  eps2=(1, 1) pi2=(1, 0) fixed points: [(0, 1), (1, 0)]
+
+=== (d) W1: hand-built D2.ii instance ===
+in-class: True | eps2!=0 T1+T2 hits: 2
+  B_(0, 0) = {(1, 0): 2, (1, 1): 2}
+  B_(0, 1) = {(1, 0): 2, (1, 1): 1}
+  B_(1, 0) = {(1, 0): 1, (1, 1): 2}
+  B_(1, 1) = {(1, 0): 2, (1, 1): 2}
+  hit eps1=(0, 0) pi1=(1, 0) eps2=(0, 1) pi2=(0, 1) | sigma(00)=(0, 0) | tau={(0, 0): (0, 1), (0, 1): (0, 0), (1, 0): (1, 1), (1, 1): (1, 0)}
+  hit eps1=(1, 1) pi1=(0, 1) eps2=(0, 1) pi2=(0, 1) | sigma(00)=(1, 1) | tau={(0, 0): (0, 1), (0, 1): (0, 0), (1, 0): (1, 1), (1, 1): (1, 0)}
+  duplicate lam: None
+  |T0| (B_00 2-set size): 2
+
+=== (e) sigma=id both-cutting (T6 rows + fresh instance) ===
+T6 (lambda62 both-cutting witness): eps2!=0 hits: 1 | sigma=id hits: 0 | hits: [((0, 0), (1, 0), (1, 1), (1, 0))]
+FR (fresh both-cutting, different root order): eps2!=0 hits: 0 | sigma=id hits: 0 | hits: []
+
+=== (f) B2/D1 duplicate flags (from the frozen probe instances) ===
+B2 lam: -1 | D1 lam: -1
+
+DONE

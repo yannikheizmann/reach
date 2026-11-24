@@ -1,0 +1,58 @@
+Part A: family E5 — the defect-(a) demonstrator
+   A1/A2 t=-1/4: parent dim 0 (want 0), pairs [] -> PASS
+      other certs at mask: [('conc', ('P', (1, 0, 1, 1)), ('u0', 'u1', 'u3')), ('conc', ('P', (1, 0, 1, 1)), ('u1', 'u2', 'u3'))]
+   A1/A2 t=-1/4: PASS
+   A1/A2 t=0: parent dim 1 (want 1), pairs [('u1', 'u2'), ('u1', 'u3')] -> PASS
+      other certs at mask: []
+   A1/A2 t=0: PASS
+   A1/A2 t=1/4: parent dim 0 (want 0), pairs [] -> PASS
+      other certs at mask: [('conc', ('P', (1, 0, 1, 1)), ('u1', 'u2', 'u3')), ('conc', ('P', (1, 0, 1, 1)), ('u0', 'u1', 'u2'))]
+   A1/A2 t=1/4: PASS
+   A3 t=-1/4: M' sub-net dim 2 (want 2, clean): PASS
+   A3 t=0: M' sub-net dim 2 (want 2, clean): PASS
+   A3 t=1/4: M' sub-net dim 2 (want 2, clean): PASS
+   A4 t=-1/4: exact LP value s = 0 (want 0): PASS
+   A4 t=0: exact LP value s = 0 (want 0): PASS
+   A4 t=1/4: exact LP value s = 0 (want 0): PASS
+   A5 t=-1/4: A-side dim 0, B-side dim 0 (want 0,0; max = dim R_M): PASS
+   A5 t=0: A-side dim 1, B-side dim 1 (want 1,1; max = dim R_M): PASS
+   A5 t=1/4: A-side dim 0, B-side dim 0 (want 0,0; max = dim R_M): PASS
+   A6 t=-1/4: corrected margin 0 (want 0), as-written 0 (want 0) -> PASS
+   A6 t=-1/4: PASS
+   A6 t=0: corrected margin 1 (want 1), as-written 0 (want 0) -> PASS
+   A6 t=0: PASS
+   A6 t=1/4: corrected margin 0 (want 0), as-written 2/5 (want 2/5) -> PASS
+   A6 t=1/4: PASS
+   A6 DEMONSTRATION:
+      t=-1/4: as-written 0 -> predicts 0, actual 0: accidentally right
+   A6 t=-1/4: as-written accidentally right: PASS
+      t=0: as-written 0 -> predicts 0, actual 1: MISPREDICTS (defect b)
+   A6 t=0: as-written MISPREDICTS (the registered flaw): PASS
+      t=1/4: as-written 2/5 -> predicts 1, actual 0: MISPREDICTS (defect a)
+   A6 t=1/4: as-written MISPREDICTS (the registered flaw): PASS
+Part B: E3's (u1,u2) — defect (b) at the zero-branch; span census
+   B1/B2 t=-1/4: E3 (u1,u2) level-2 dim 0 (want 0): PASS
+   B2 t=-1/4: corrected margin 0 (want 0) -> dim <= 0, actual 0: PASS
+   B1/B2 t=0: E3 (u1,u2) level-2 dim 1 (want 1): PASS
+   B1 t=0: as-written 0 predicts 0, actual 1 — MISPREDICTS (defect b): PASS
+   B2 t=0: corrected margin 2 (want 2 > 0) -> dim = d-1 = 1: PASS
+   B1/B2 t=1/4: E3 (u1,u2) level-2 dim 0 (want 0): PASS
+   B2 t=1/4: corrected margin 0 (want 0) -> dim <= 0, actual 0: PASS
+   B3 E5 t=0 u0: span-census False = direct False: PASS
+   B3 E5 t=0 u1: span-census True = direct True: PASS
+   B3 E5 t=0 u2: span-census True = direct True: PASS
+   B3 E5 t=0 u3: span-census True = direct True: PASS
+   B3 E5 t=1/4 u0: span-census False = direct False: PASS
+   B3 E5 t=1/4 u1: span-census True = direct True: PASS
+   B3 E5 t=1/4 u2: span-census False = direct False: PASS
+   B3 E5 t=1/4 u3: span-census False = direct False: PASS
+   B3 E3 t=0 u0: span-census True = direct True: PASS
+   B3 E3 t=0 u1: span-census True = direct True: PASS
+   B3 E3 t=0 u2: span-census True = direct True: PASS
+   B3 E3 t=0 u3: span-census True = direct True: PASS
+   B3 E3 t=1/4 u0: span-census True = direct True: PASS
+   B3 E3 t=1/4 u1: span-census True = direct True: PASS
+   B3 E3 t=1/4 u2: span-census False = direct False: PASS
+   B3 E3 t=1/4 u3: span-census False = direct False: PASS
+
+RESULT: ALL PASS

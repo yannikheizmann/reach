@@ -1,0 +1,15 @@
+diagnostic: k(-4) == k(-3.5)? False
+diagnostic: k(-4) == k(-3.75)? False
+diagnostic: k(-3.75) == k(-3.5)? False
+step-1/4 scan: 9 brackets
+  bracket (Fraction(-16777217, 4194304), Fraction(-4, 1)) -> locus [Fraction(-4, 1)]
+  bracket (Fraction(-4, 1), Fraction(-16777215, 4194304)) -> locus [Fraction(-4, 1)]
+  bracket (Fraction(-15099495, 4194304), Fraction(-7549747, 2097152)) -> locus [Fraction(-18, 5)]
+  bracket (Fraction(-12582913, 4194304), Fraction(-3, 1)) -> locus [Fraction(-3, 1)]
+  bracket (Fraction(-3, 1), Fraction(-12582911, 4194304)) -> locus [Fraction(-3, 1)]
+  bracket (Fraction(12582911, 4194304), Fraction(3, 1)) -> locus [Fraction(3, 1)]
+  bracket (Fraction(3, 1), Fraction(12582913, 4194304)) -> locus [Fraction(3, 1)]
+  bracket (Fraction(16777215, 4194304), Fraction(4, 1)) -> locus [Fraction(4, 1)]
+  bracket (Fraction(4, 1), Fraction(16777217, 4194304)) -> locus [Fraction(4, 1)]
+missing loci: []
+VERDICT-1/5-fine: PASS

@@ -1,0 +1,32 @@
+{
+ "nets": 10000,
+ "survivors": 9860,
+ "skips": {
+  "AssertionError": 140
+ },
+ "H_par": 13.287712379549449,
+ "H_func": 11.52910086205841,
+ "H_struct": 11.535025440577137,
+ "distinct_par": 10000,
+ "distinct_func": 7930,
+ "distinct_struct": 5030,
+ "ratio_func_par": 0.8676512956287613,
+ "ratio_struct_func": 1.0005138803614968,
+ "ratio_struct_par": 0.8680971645902121,
+ "PB1_func_classes": 7930,
+ "PB1_split_classes": 242,
+ "PB1_exhibit": {
+  "func_key": "00294af6ee83ab48e996ced1c2e03ba9ff57edb3b02f092ac0dbc5d9def5d68f",
+  "struct_keys": [
+   "1389896638e21c5f7d09bf6e28ce65b578effe1b23adc9df0450866382367bd0",
+   "fc41a5e7ad887763a59ace54f57c2c2cb7482df002d51eb646b87af8330afaba"
+  ],
+  "nets": [
+   4972,
+   7749
+  ]
+ },
+ "PB3_top_struct_share": 0.0132,
+ "struct_classes_with_multiple_funcs": 1341,
+ "seconds": 1249.8094489574432
+}

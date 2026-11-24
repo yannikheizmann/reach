@@ -1,0 +1,20 @@
+[0.1s] machinery loaded
+  ... 1000/10000 (walls_cpu 15.2s kv_cpu 0.9s)
+  ... 2000/10000 (walls_cpu 29.3s kv_cpu 1.7s)
+  ... 3000/10000 (walls_cpu 43.7s kv_cpu 2.5s)
+  ... 4000/10000 (walls_cpu 58.6s kv_cpu 3.4s)
+  ... 5000/10000 (walls_cpu 73.6s kv_cpu 4.2s)
+  ... 6000/10000 (walls_cpu 87.8s kv_cpu 5.0s)
+  ... 7000/10000 (walls_cpu 101.8s kv_cpu 5.9s)
+  ... 8000/10000 (walls_cpu 115.8s kv_cpu 6.7s)
+  ... 9000/10000 (walls_cpu 130.5s kv_cpu 7.5s)
+  ... 10000/10000 (walls_cpu 144.4s kv_cpu 8.4s)
+================================================================
+walls builds: 8008 (expected 8008)  walls_cpu 144.4s  kv_cpu 8.4s
+F3: splits 535 = 6399 − 5864; Σ size×count 2144 = 8008 − 5864
+F1: H_func Δ 0.0e+00  H_arr Δ 0.0e+00  gap bit-exact True
+CODE-AF: arr 0.384716  extent 0.000800  coeff 0.362317  (sum-Δ 0.00e+00)
+CODE-EF: extent 0.229046  arr 0.156470  coeff 0.362317  (sum-Δ 0.00e+00)
+shares AF: extent 0.0011  coeff 0.4845 | EF: extent 0.3063
+BARS: {"BAR-EXTENT-DOMINANT": false, "BAR-COEFFICIENT-DOMINANT": false, "codes_agree_on_extent_dominance": true, "disagreement_is_convention_data": false, "headline": "NEITHER BAR (graded middle): extent < 50% and coefficient >= 20% under both codes"}
+cpu 174.8s wall 175.1s -> /Users/yannikheizmann/github/research/audits/lambda184-decoration-anatomy/results-l184.json

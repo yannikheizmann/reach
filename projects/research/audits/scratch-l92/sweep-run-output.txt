@@ -1,0 +1,40 @@
+[0.1s] machinery loaded
+... 500/10000 skips=6 corrupt=11 79s
+... 1000/10000 skips=13 corrupt=25 154s
+... 1500/10000 skips=22 corrupt=35 222s
+... 2000/10000 skips=32 corrupt=42 294s
+... 2500/10000 skips=42 corrupt=55 366s
+... 3000/10000 skips=48 corrupt=71 431s
+... 3500/10000 skips=51 corrupt=78 519s
+... 4000/10000 skips=61 corrupt=93 595s
+... 4500/10000 skips=71 corrupt=107 677s
+... 5000/10000 skips=74 corrupt=115 754s
+... 5500/10000 skips=83 corrupt=129 832s
+... 6000/10000 skips=88 corrupt=144 898s
+... 6500/10000 skips=97 corrupt=156 962s
+... 7000/10000 skips=105 corrupt=170 1031s
+... 7500/10000 skips=109 corrupt=180 1116s
+... 8000/10000 skips=119 corrupt=194 1191s
+... 8500/10000 skips=123 corrupt=208 1272s
+... 9000/10000 skips=127 corrupt=225 1351s
+... 9500/10000 skips=133 corrupt=240 1420s
+... 10000/10000 skips=140 corrupt=247 1492s
+{
+ "seconds": 1492.234130859375,
+ "par_match": 10000,
+ "func_match": 9860,
+ "n_skips": 140,
+ "n_corrupt": 247,
+ "n_clean": 9613,
+ "H_func_withcorrupt": 11.52910086205841,
+ "H_par_withcorrupt": 13.287712379549449,
+ "distinct_func_withcorrupt": 7930,
+ "distinct_par_withcorrupt": 10000,
+ "H_func_clean": 11.448044216985602,
+ "H_par_clean": 13.230771018439848,
+ "distinct_func_clean": 7684,
+ "distinct_par_clean": 9613,
+ "ratio_func_par_clean": 0.865259039025795,
+ "ratio_func_par_withcorrupt": 0.8676512956287613
+}
+DONE 1492.2 s -> /Users/yannikheizmann/github/research/audits/scratch-l92/integrity-sweep-results.json

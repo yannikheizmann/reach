@@ -1,0 +1,21 @@
+i-generic-strip              cells= 3 fp=2 law=PASS pocketed_cls=0 eval=12/12 OK
+ii-b0-wpos                   cells= 3 fp=3 law=PASS pocketed_cls=0 eval=12/12 OK
+iii-b0-wneg                  cells= 3 fp=2 law=PASS pocketed_cls=0 eval=12/12 OK
+iv-dead-unit                 cells= 3 fp=2 law=PASS pocketed_cls=0 eval=12/12 OK
+v-wall-tangent               cells= 1 fp=1 law=PASS pocketed_cls=0 eval=4/4 OK
+vi-wall-missing              cells= 1 fp=1 law=PASS pocketed_cls=0 eval=4/4 OK
+HAND BRANCHES ALL VERIFIED; firing the 300-net battery
+  k2=2 s0: ok (cells=4 fp=3)
+  k2=2 s25: ok (cells=2 fp=1)
+  k2=2 s50: ok (cells=2 fp=1)
+  k2=2 s75: ok (cells=1 fp=1)
+  k2=4 s0: ok (cells=4 fp=3)
+  k2=4 s25: ok (cells=3 fp=2)
+  k2=4 s50: ok (cells=5 fp=4)
+  k2=4 s75: ok (cells=2 fp=1)
+  k2=8 s0: ok (cells=1 fp=1)
+  k2=8 s25: ok (cells=3 fp=2)
+  k2=8 s50: ok (cells=3 fp=2)
+  k2=8 s75: ok (cells=5 fp=4)
+RANDOM BATTERY: 300/300 clean (law PASS, pocket-free, eval 0 mismatches)
+wrote results json; total 2.5s

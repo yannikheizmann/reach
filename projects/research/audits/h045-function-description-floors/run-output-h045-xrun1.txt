@@ -1,0 +1,4 @@
+[P-M45] pins verified, machinery loaded
+[P-M45] pass 1 done, cpu 273.7s
+[P-M45] pass 2 done, cpu 551.5s
+X-H45: gate failures: ['twins']

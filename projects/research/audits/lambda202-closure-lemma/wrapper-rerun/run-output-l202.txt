@@ -1,0 +1,31 @@
+[t+0.0s] PHASE 0: substrate assembly + F1 anchors
+pair-87 params byte-matched (λ105 census = λ136 F2 record); input-relabel sibling f-identity probe 4/4
+move bytes recomputed: p87 28 B, p87_swap 28 B (byte-matched vs the λ187 record; CH-MIN UNADJUDICATED-FLAGGED family, N5 note carried)
+F1 (i): the λ193 10-cell footprint (140 points, k_move=14, edges, f-values) reproduced from the copied machinery — BYTE-EXACT
+F1 (ii): the lines_inventory (9 union kink lines per cell) byte-exact
+F1 (iii): the λ193 SP-2 block recomputed over the 140 — min 5 B at ['1', '4'] v=0 (with sep 6 B), catching costs 8–13 B — BYTE-EXACT
+
+[t+0.2s] PHASE 1: the closure-scope enumeration (hard stop 300 CPU-s)
+  p87@13/4: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87@15/4: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87@4: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87@9/2: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87@6: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87_swap@13/4: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87_swap@15/4: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87_swap@4: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87_swap@9/2: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+  p87_swap@6: scope 29 (exit 14 / interior 11 / corner 4); min B 5
+the enumeration COMPLETE over 10 cells in 0.015 CPU-s
+
+[t+0.2s] PHASE 2: the bar read
+scope: 290 in-scope witness points over 10 cells (182 distinct coordinates); B distribution {5: 18, 6: 48, 7: 22, 8: 72, 9: 6, 10: 56, 11: 18, 12: 28, 13: 14, 14: 2, 15: 2, 16: 4}
+B by tag: exit {5: 4, 6: 12, 7: 10, 8: 38, 9: 4, 10: 22, 11: 14, 12: 22, 13: 14}; interior {5: 10, 6: 30, 7: 10, 8: 30, 10: 30}; corner {5: 4, 6: 6, 7: 2, 8: 4, 9: 2, 10: 4, 11: 4, 12: 6, 14: 2, 15: 2, 16: 4}
+(a) every in-scope witness point B >= 5: FIRES (min = 5)
+(b) >= 1 witness point at exactly B = 5 + the λ193 witness reproduces in-scope: FIRES (18 points at 5 B; the witness (1, 4) v=0 reproduces at p87@4)
+(c) enumeration completed within the 300-CPU-s hard stop: FIRES (0.015 CPU-s)
+**THE CLOSURE-LEMMA LANDS (all three clauses) — scope-labeled: FULL (10 cells)**
+F2 co-reads: vs-side value convention min 5 B (18 points at 5); with-separator floor 6 B (the λ193 serialization pin: 6 B with separator)
+machinery-scope asserts PASS: no closed-lane probe imported (λ193/λ187/pair87 absent from sys.modules); no fd27; no corpus re-run
+
+[t+0.2s] λ202 registered stage complete — THE CLOSURE-LEMMA LANDS

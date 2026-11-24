@@ -1,0 +1,11 @@
+rnd-a0-s0  W=7 rec_CK=0 true_CK=0  diffs: none
+rnd-a0-s1  W=8 rec_CK=1 true_CK=4  diffs: [(0, 'NO-SEG', 'CK-const'), (3, 'NO-SEG', 'CK-const'), (4, 'SHEAF', 'CK-const'), (6, 'SHEAF', 'CK-const'), (7, 'CK-const', 'SHEAF')]
+rnd-a0-s2  W=6 rec_CK=0 true_CK=1  diffs: [(5, 'NO-SEG', 'CK-const')]
+rnd-a1-s0  W=9 rec_CK=1 true_CK=6  diffs: [(0, 'NO-SEG', 'CK-const'), (1, 'NO-SEG', 'CK-const'), (2, 'SHEAF', 'CK-const'), (4, 'SHEAF', 'CK-const'), (6, 'NO-SEG', 'CK-const')]
+rnd-a1-s1  W=11 rec_CK=3 true_CK=6  diffs: [(4, 'NO-SEG', 'CK-const'), (5, 'NO-SEG', 'CK-const'), (7, 'NO-SEG', 'CK-const')]
+rnd-a1-s2  W=8 rec_CK=3 true_CK=3  diffs: none
+rnd-a2-s0  W=16 rec_CK=3 true_CK=4  diffs: [(13, 'NO-SEG', 'CK-const')]
+rnd-a2-s1  W=12 rec_CK=5 true_CK=5  diffs: [(5, 'DEAD', 'CK-const'), (6, 'DEAD', 'CK-const'), (10, 'CK-const', 'SHEAF'), (11, 'CK-const', 'SHEAF')]
+rnd-a2-s2  W=17 rec_CK=3 true_CK=4  diffs: [(15, 'NO-SEG', 'CK-const')]
+
+TOTAL walls=94 recorded_CK=19 (19/94) true_CK=33 (33/94)

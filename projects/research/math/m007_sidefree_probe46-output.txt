@@ -1,0 +1,103 @@
+--- P46-0: s(0) == 0 for MD1-MD6
+PASS P0 MD1 s(0) == 0 got=0 want=0
+PASS P0 MD2 s(0) == 0 got=0 want=0
+PASS P0 MD3 s(0) == 0 got=0 want=0
+PASS P0 MD4 s(0) == 0 got=0 want=0
+PASS P0 MD5 s(0) == 0 got=0 want=0
+PASS P0 MD6 s(0) == 0 got=0 want=0
+--- P46-A: the six tables via s_cand (None included)
+PASS PA MD1 t=-1/2 got=1/4 want=1/4
+PASS PA MD1 t=-1/4 got=1/16 want=1/16
+PASS PA MD1 t=0 got=0 want=0
+PASS PA MD1 t=1/4 got=1/16 want=1/16
+PASS PA MD1 t=1/2 got=1/4 want=1/4
+PASS PA MD2 t=-1/2 got=1/4 want=1/4
+PASS PA MD2 t=-1/4 got=1/16 want=1/16
+PASS PA MD2 t=0 got=0 want=0
+PASS PA MD2 t=1/4 got=-1/32 want=-1/32
+PASS PA MD2 t=1/2 got=1/8 want=1/8
+PASS PA MD3 t=-1/2 got=0 want=0
+PASS PA MD3 t=-1/4 got=0 want=0
+PASS PA MD3 t=0 got=0 want=0
+PASS PA MD3 t=1/4 got=0 want=0
+PASS PA MD3 t=1/2 got=0 want=0
+PASS PA MD4 t=-1/2 got=None want=None
+PASS PA MD4 t=-1/4 got=None want=None
+PASS PA MD4 t=0 got=0 want=0
+PASS PA MD4 t=1/4 got=1/16 want=1/16
+PASS PA MD4 t=1/2 got=1/4 want=1/4
+PASS PA MD5 t=-1/2 got=None want=None
+PASS PA MD5 t=-1/4 got=None want=None
+PASS PA MD5 t=0 got=0 want=0
+PASS PA MD5 t=1/4 got=1/4 want=1/4
+PASS PA MD5 t=1/2 got=1/2 want=1/2
+PASS PA MD6 t=-1/2 got=None want=None
+PASS PA MD6 t=-1/4 got=None want=None
+PASS PA MD6 t=0 got=0 want=0
+PASS PA MD6 t=1/4 got=0 want=0
+PASS PA MD6 t=1/2 got=0 want=0
+--- P46-B: s_k4 == s_cand (the dual)
+PASS PB MD1 t=-1/2 got=1/4 want=1/4
+PASS PB MD1 t=-1/4 got=1/16 want=1/16
+PASS PB MD1 t=0 got=0 want=0
+PASS PB MD1 t=1/4 got=1/16 want=1/16
+PASS PB MD1 t=1/2 got=1/4 want=1/4
+PASS PB MD2 t=-1/2 got=1/4 want=1/4
+PASS PB MD2 t=-1/4 got=1/16 want=1/16
+PASS PB MD2 t=0 got=0 want=0
+PASS PB MD2 t=1/4 got=-1/32 want=-1/32
+PASS PB MD2 t=1/2 got=1/8 want=1/8
+PASS PB MD3 t=-1/2 got=0 want=0
+PASS PB MD3 t=-1/4 got=0 want=0
+PASS PB MD3 t=0 got=0 want=0
+PASS PB MD3 t=1/4 got=0 want=0
+PASS PB MD3 t=1/2 got=0 want=0
+PASS PB MD4 t=-1/2 got=None want=None
+PASS PB MD4 t=-1/4 got=None want=None
+PASS PB MD4 t=0 got=0 want=0
+PASS PB MD4 t=1/4 got=1/16 want=1/16
+PASS PB MD4 t=1/2 got=1/4 want=1/4
+PASS PB MD5 t=-1/2 got=None want=None
+PASS PB MD5 t=-1/4 got=None want=None
+PASS PB MD5 t=0 got=0 want=0
+PASS PB MD5 t=1/4 got=1/4 want=1/4
+PASS PB MD5 t=1/2 got=1/2 want=1/2
+PASS PB MD6 t=-1/2 got=None want=None
+PASS PB MD6 t=-1/4 got=None want=None
+PASS PB MD6 t=0 got=0 want=0
+PASS PB MD6 t=1/4 got=0 want=0
+PASS PB MD6 t=1/2 got=0 want=0
+--- P46-C: the law and closed-form faces
+PASS PC MD1 second row == 2x first got=((Fraction(0, 1), Fraction(2, 1), Fraction(0, 1), Fraction(0, 1)), Fraction(-2, 1)) want=((Fraction(0, 1), Fraction(2, 1), Fraction(0, 1), Fraction(0, 1)), Fraction(-2, 1))
+PASS PC MD1 table == frozen D15 got=(Fraction(1, 4), Fraction(1, 16), Fraction(0, 1), Fraction(1, 16), Fraction(1, 4)) want=(Fraction(1, 4), Fraction(1, 16), Fraction(0, 1), Fraction(1, 16), Fraction(1, 4))
+PASS PC MD2 rho-normalization (1, 3/2) got=(Fraction(1, 1), Fraction(3, 2)) want=(Fraction(1, 1), Fraction(3, 2))
+PASS PC MD2 sum+ == -1/2 on the piece got=(Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2)) want=(Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2))
+PASS PC MD2 sum- == 0 on the piece got=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) want=(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+PASS PC MD2 up closed -t/2+3t^2/2 t=1/4 got=(Fraction(-1, 32), Fraction(-1, 32)) want=(Fraction(-1, 32), Fraction(-1, 32))
+PASS PC MD2 up closed -t/2+3t^2/2 t=1/2 got=(Fraction(1, 8), Fraction(1, 8)) want=(Fraction(1, 8), Fraction(1, 8))
+PASS PC MD2 down closed t^2 t=-1/2 got=(Fraction(1, 4), Fraction(1, 4)) want=(Fraction(1, 4), Fraction(1, 4))
+PASS PC MD2 down closed t^2 t=-1/4 got=(Fraction(1, 16), Fraction(1, 16)) want=(Fraction(1, 16), Fraction(1, 16))
+PASS PC MD3 sigmaB_t == 0 on the region plane got={Fraction(0, 1)} want={Fraction(0, 1)}
+PASS PC MD4 crossed: 2t < t for t < 0 got=True want=True
+PASS PC MD4 X-zone within the top row: t/(1-t) <= 2t (up) got=True want=True
+PASS PC MD4 up closed t^2 t=1/4 got=(Fraction(1, 16), Fraction(1, 16)) want=(Fraction(1, 16), Fraction(1, 16))
+PASS PC MD4 up closed t^2 t=1/2 got=(Fraction(1, 4), Fraction(1, 4)) want=(Fraction(1, 4), Fraction(1, 4))
+PASS PC MD5 sliver law sigmaX1 + kc == 1 got=1 want=1
+PASS PC MD5 up closed t t=1/4 got=(Fraction(1, 4), Fraction(1, 4)) want=(Fraction(1, 4), Fraction(1, 4))
+PASS PC MD5 up closed t t=1/2 got=(Fraction(1, 2), Fraction(1, 2)) want=(Fraction(1, 2), Fraction(1, 2))
+PASS PC MD5 down emptiness: 2 - t > 2 got=True want=True
+PASS PC MD6 form identity sigmaX_t == w - t got=(Fraction(7, 4), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1)) want=(Fraction(7, 4), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1))
+PASS PC MD6 sigmaX_t == 0 on the moving wall got={Fraction(0, 1)} want={Fraction(0, 1)}
+--- P46-D: the census classifications
+PASS PC-D MD2 proportional + per-side binding got=(True, (Fraction(-1, 2), Fraction(-1, 4), Fraction(0, 1), Fraction(3, 8), Fraction(3, 4))) want=(True, (Fraction(-1, 2), Fraction(-1, 4), Fraction(0, 1), Fraction(3, 8), Fraction(3, 4)))
+PASS PC-D MD3 tied (r0n == -r0m, r1n == -r1m) got=((Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1)), Fraction(1, 1)) want=((Fraction(0, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1)), Fraction(1, 1))
+PASS PC-D MD4 crossed (r0q == -r0p, r1q == 2) got=(True, Fraction(2, 1)) want=(True, Fraction(2, 1))
+PASS PC-D MD5/MD6 coincident (r0 == -the box wall form) got=((Fraction(-2, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(-2, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))) want=((Fraction(-2, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(-2, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)))
+--- P46-E: the cone bindrates at the film relint
+PASS PE MD2 up bindrate == S+ == -1/2 got=-1/2 want=-1/2
+PASS PE MD2 down bindrate == S- == 0 got=0 want=0
+PASS PE MD5 up bindrate == S+ == 1 got=1 want=1
+PASS PE MD6 up bindrate == S+ == 0 got=0 want=0
+count contract: 94 == 94 OK
+runtime: 0.33 s
+VERDICT: ALL PASS

@@ -1,0 +1,2148 @@
+[
+ {
+  "class": "family",
+  "name": "fam_w1_d-7_nu-2",
+  "params": null,
+  "M_cert": "16",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))"
+  ],
+  "pieces": 2,
+  "ops_net": 31,
+  "bytes_net": 320,
+  "ops_region": 10,
+  "bytes_region": 154,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 6,
+  "n_forms_matched": 1,
+  "dead_rows": [],
+  "stage": "pruned",
+  "n_atoms": 5,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 1,
+  "minimized": false,
+  "support": 1,
+  "support_singles": 1,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 8,
+  "bytes_atom_dedup": 120,
+  "bytes_atom_naive": 120,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "951924e186b07b5c26c684add219dd02b13f6be2",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "3",
+    "f": "3",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.05
+ },
+ {
+  "class": "family",
+  "name": "fam_w1_d-7_nu-1",
+  "params": null,
+  "M_cert": "16",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))"
+  ],
+  "pieces": 2,
+  "ops_net": 31,
+  "bytes_net": 320,
+  "ops_region": 10,
+  "bytes_region": 154,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 4,
+  "n_forms_matched": 1,
+  "dead_rows": [],
+  "stage": "pruned",
+  "n_atoms": 5,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 1,
+  "minimized": false,
+  "support": 1,
+  "support_singles": 1,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 8,
+  "bytes_atom_dedup": 120,
+  "bytes_atom_naive": 120,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "951924e186b07b5c26c684add219dd02b13f6be2",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "3",
+    "f": "3",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.05
+ },
+ {
+  "class": "family",
+  "name": "fam_w1_d-5_nu-2",
+  "params": null,
+  "M_cert": "12",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))"
+  ],
+  "pieces": 2,
+  "ops_net": 31,
+  "bytes_net": 320,
+  "ops_region": 10,
+  "bytes_region": 154,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 6,
+  "n_forms_matched": 1,
+  "dead_rows": [],
+  "stage": "pruned",
+  "n_atoms": 5,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 1,
+  "minimized": false,
+  "support": 1,
+  "support_singles": 1,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 8,
+  "bytes_atom_dedup": 120,
+  "bytes_atom_naive": 120,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "951924e186b07b5c26c684add219dd02b13f6be2",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "3",
+    "f": "3",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.05
+ },
+ {
+  "class": "family",
+  "name": "fam_w1_d-5_nu-1",
+  "params": null,
+  "M_cert": "12",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))"
+  ],
+  "pieces": 2,
+  "ops_net": 31,
+  "bytes_net": 320,
+  "ops_region": 10,
+  "bytes_region": 154,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 4,
+  "n_forms_matched": 1,
+  "dead_rows": [],
+  "stage": "pruned",
+  "n_atoms": 5,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 1,
+  "minimized": false,
+  "support": 1,
+  "support_singles": 1,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 8,
+  "bytes_atom_dedup": 120,
+  "bytes_atom_naive": 120,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "951924e186b07b5c26c684add219dd02b13f6be2",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "3",
+    "f": "3",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.05
+ },
+ {
+  "class": "family",
+  "name": "fam_w1_d-4_nu-2",
+  "params": null,
+  "M_cert": "10",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))"
+  ],
+  "pieces": 2,
+  "ops_net": 31,
+  "bytes_net": 320,
+  "ops_region": 10,
+  "bytes_region": 154,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 6,
+  "n_forms_matched": 1,
+  "dead_rows": [],
+  "stage": "pruned",
+  "n_atoms": 5,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 1,
+  "minimized": false,
+  "support": 1,
+  "support_singles": 1,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 8,
+  "bytes_atom_dedup": 120,
+  "bytes_atom_naive": 120,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "951924e186b07b5c26c684add219dd02b13f6be2",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "3",
+    "f": "3",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.05
+ },
+ {
+  "class": "family",
+  "name": "fam_w1_d-4_nu-1",
+  "params": null,
+  "M_cert": "10",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))"
+  ],
+  "pieces": 2,
+  "ops_net": 31,
+  "bytes_net": 320,
+  "ops_region": 10,
+  "bytes_region": 154,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 4,
+  "n_forms_matched": 1,
+  "dead_rows": [],
+  "stage": "pruned",
+  "n_atoms": 5,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 1,
+  "minimized": false,
+  "support": 1,
+  "support_singles": 1,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 8,
+  "bytes_atom_dedup": 120,
+  "bytes_atom_naive": 120,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "951924e186b07b5c26c684add219dd02b13f6be2",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "3",
+    "f": "3",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.05
+ },
+ {
+  "class": "six",
+  "name": "D1",
+  "params": null,
+  "M_cert": "5",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+   "(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))"
+  ],
+  "pieces": 4,
+  "ops_net": 24,
+  "bytes_net": 256,
+  "ops_region": 15,
+  "bytes_region": 300,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 4,
+  "n_forms_matched": 2,
+  "dead_rows": [
+   0
+  ],
+  "stage": "pruned",
+  "n_atoms": 11,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 2,
+  "minimized": false,
+  "support": 2,
+  "support_singles": 2,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 16,
+  "bytes_atom_dedup": 184,
+  "bytes_atom_naive": 184,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+    "1"
+   ],
+   [
+    "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "e0b18aaeebc0897e5d8802c5d0260f9151f9cffe",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "3/2"
+     ]
+    ],
+    "sum": "3/2",
+    "f": "3/2",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "4"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "7",
+    "f": "7",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.07
+ },
+ {
+  "class": "six",
+  "name": "D1p",
+  "params": null,
+  "M_cert": "2",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+   "(Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))"
+  ],
+  "pieces": 4,
+  "ops_net": 24,
+  "bytes_net": 256,
+  "ops_region": 15,
+  "bytes_region": 300,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 4,
+  "n_forms_matched": 2,
+  "dead_rows": [
+   0
+  ],
+  "stage": "pruned",
+  "n_atoms": 11,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 2,
+  "minimized": false,
+  "support": 2,
+  "support_singles": 2,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 16,
+  "bytes_atom_dedup": 184,
+  "bytes_atom_naive": 184,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+    "1"
+   ],
+   [
+    "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "7e803ed0d9c2d690aecfb8dc18886b1ebd587fde",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))",
+      "1",
+      "1/2"
+     ]
+    ],
+    "sum": "1/2",
+    "f": "1/2",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(0, 1))",
+      "1",
+      "3"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(0, 1))",
+      "1",
+      "2"
+     ]
+    ],
+    "sum": "5",
+    "f": "5",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.07
+ },
+ {
+  "class": "six",
+  "name": "D2",
+  "params": null,
+  "M_cert": "5",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+   "(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))"
+  ],
+  "pieces": 4,
+  "ops_net": 24,
+  "bytes_net": 256,
+  "ops_region": 15,
+  "bytes_region": 300,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 6,
+  "n_forms_matched": 2,
+  "dead_rows": [
+   0
+  ],
+  "stage": "pruned",
+  "n_atoms": 11,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 2,
+  "minimized": false,
+  "support": 2,
+  "support_singles": 2,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 16,
+  "bytes_atom_dedup": 184,
+  "bytes_atom_naive": 184,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+    "1"
+   ],
+   [
+    "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "e0b18aaeebc0897e5d8802c5d0260f9151f9cffe",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "3/2"
+     ]
+    ],
+    "sum": "3/2",
+    "f": "3/2",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "4"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "7",
+    "f": "7",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.07
+ },
+ {
+  "class": "six",
+  "name": "D3",
+  "params": null,
+  "M_cert": "5",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+   "(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))"
+  ],
+  "pieces": 4,
+  "ops_net": 31,
+  "bytes_net": 320,
+  "ops_region": 15,
+  "bytes_region": 300,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 6,
+  "n_forms_matched": 2,
+  "dead_rows": [
+   0,
+   1
+  ],
+  "stage": "pruned",
+  "n_atoms": 11,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 2,
+  "minimized": false,
+  "support": 2,
+  "support_singles": 2,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 16,
+  "bytes_atom_dedup": 184,
+  "bytes_atom_naive": 184,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+    "1"
+   ],
+   [
+    "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "e0b18aaeebc0897e5d8802c5d0260f9151f9cffe",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ]
+    ],
+    "sum": "0",
+    "f": "0",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "3/2"
+     ]
+    ],
+    "sum": "3/2",
+    "f": "3/2",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "4"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(1, 1))",
+      "1",
+      "3"
+     ]
+    ],
+    "sum": "7",
+    "f": "7",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.08
+ },
+ {
+  "class": "six",
+  "name": "D4",
+  "params": null,
+  "M_cert": "9",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+   "(Fraction(1, 1), Fraction(0, 1), Fraction(3, 1))"
+  ],
+  "pieces": 4,
+  "ops_net": 24,
+  "bytes_net": 256,
+  "ops_region": 15,
+  "bytes_region": 300,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 6,
+  "n_forms_matched": 2,
+  "dead_rows": [
+   0
+  ],
+  "stage": "pruned",
+  "n_atoms": 11,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 2,
+  "minimized": false,
+  "support": 2,
+  "support_singles": 2,
+  "support_pairs": 0,
+  "affine_used": false,
+  "ops_atom": 16,
+  "bytes_atom_dedup": 184,
+  "bytes_atom_naive": 184,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+    "1"
+   ],
+   [
+    "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(3, 1))",
+    "1"
+   ]
+  ],
+  "expansion_hash": "11adbf676a9e64a4b8c9c8475088717af7e9c272",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(3, 1))",
+      "1",
+      "2"
+     ]
+    ],
+    "sum": "2",
+    "f": "2",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(3, 1))",
+      "1",
+      "7/2"
+     ]
+    ],
+    "sum": "7/2",
+    "f": "7/2",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))",
+      "1",
+      "4"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(3, 1))",
+      "1",
+      "5"
+     ]
+    ],
+    "sum": "9",
+    "f": "9",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.07
+ },
+ {
+  "class": "six",
+  "name": "D5",
+  "params": null,
+  "M_cert": "4",
+  "walls": [],
+  "pieces": 1,
+  "ops_net": 24,
+  "bytes_net": 256,
+  "ops_region": 5,
+  "bytes_region": 57,
+  "g1": "PASS",
+  "unmatched_walls": [],
+  "n_forms_full": 3,
+  "n_forms_matched": 0,
+  "dead_rows": [
+   0
+  ],
+  "stage": "pruned",
+  "n_atoms": 3,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 1,
+  "minimized": false,
+  "support": 1,
+  "support_singles": 0,
+  "support_pairs": 0,
+  "affine_used": true,
+  "ops_atom": 4,
+  "bytes_atom_dedup": 56,
+  "bytes_atom_naive": 56,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "A:1",
+    "1"
+   ]
+  ],
+  "expansion_hash": "0c1f5425a99471c999daf55fa238297fa7d500e3",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "1",
+      "1"
+     ]
+    ],
+    "sum": "1",
+    "f": "1",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "1",
+      "1"
+     ]
+    ],
+    "sum": "1",
+    "f": "1",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "1",
+      "1"
+     ]
+    ],
+    "sum": "1",
+    "f": "1",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.04
+ },
+ {
+  "class": "random",
+  "name": "rand01",
+  "params": {
+   "b1": [
+    "11/6",
+    "-1/6"
+   ],
+   "W2": [
+    [
+     "2/3",
+     "2"
+    ],
+    [
+     "11/6",
+     "-1"
+    ]
+   ],
+   "b2": [
+    "1/3",
+    "1/6"
+   ],
+   "outw": [
+    "1",
+    "11/6"
+   ]
+  },
+  "M_cert": "2129/36",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 3))",
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))",
+   "(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+   "(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))"
+  ],
+  "pieces": 6,
+  "ops_net": 24,
+  "bytes_net": 256,
+  "ops_region": 25,
+  "bytes_region": 504,
+  "g1": "n/a",
+  "unmatched_walls": [],
+  "n_forms_full": 10,
+  "n_forms_matched": 4,
+  "dead_rows": [],
+  "stage": "pruned",
+  "n_atoms": 35,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 9,
+  "minimized": false,
+  "support": 9,
+  "support_singles": 3,
+  "support_pairs": 4,
+  "affine_used": true,
+  "ops_atom": 88,
+  "bytes_atom_dedup": 360,
+  "bytes_atom_naive": 696,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "A:1",
+    "1/36"
+   ],
+   [
+    "A:x2",
+    "11/6"
+   ],
+   [
+    "P:-1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))|1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+    "121/6"
+   ],
+   [
+    "P:-1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))|1:(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))",
+    "-11"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))|1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+    "-121/6"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))|1:(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))",
+    "11"
+   ],
+   [
+    "S:1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))",
+    "11/6"
+   ],
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))",
+    "1/6"
+   ],
+   [
+    "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+    "145/36"
+   ]
+  ],
+  "expansion_hash": "24c97a918005ff043b7c4ae0f49656ff4f57e4be",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "1/36",
+      "1/36"
+     ],
+     [
+      "A:x2",
+      "11/6",
+      "-11/6"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))",
+      "11/6",
+      "22/9"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))",
+      "1/6",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "145/36",
+      "725/216"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))|1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "121/6",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))|1:(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))",
+      "-11",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))|1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "-121/6",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))|1:(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))",
+      "11",
+      "0"
+     ]
+    ],
+    "sum": "863/216",
+    "f": "863/216",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "1/36",
+      "1/36"
+     ],
+     [
+      "A:x2",
+      "11/6",
+      "-11/4"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))",
+      "11/6",
+      "121/36"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))",
+      "1/6",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "145/36",
+      "1015/108"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))|1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "121/6",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))|1:(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))",
+      "-11",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))|1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "-121/6",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))|1:(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))",
+      "11",
+      "0"
+     ]
+    ],
+    "sum": "271/27",
+    "f": "271/27",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "1/36",
+      "1/36"
+     ],
+     [
+      "A:x2",
+      "11/6",
+      "11/2"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))",
+      "11/6",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))",
+      "1/6",
+      "17/36"
+     ],
+     [
+      "S:1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "145/36",
+      "3335/216"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))|1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "121/6",
+      "5566/27"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 1), Fraction(1, 3))|1:(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))",
+      "-11",
+      "-3454/27"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))|1:(Fraction(1, 1), Fraction(0, 1), Fraction(11, 6))",
+      "-121/6",
+      "-47311/216"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(-1, 6))|1:(Fraction(11, 6), Fraction(-1, 1), Fraction(133, 36))",
+      "11",
+      "29359/216"
+     ]
+    ],
+    "sum": "3575/216",
+    "f": "3575/216",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 0.28
+ },
+ {
+  "class": "random",
+  "name": "rand02",
+  "params": {
+   "b1": [
+    "-5/3",
+    "-2"
+   ],
+   "W2": [
+    [
+     "-1",
+     "5/3"
+    ],
+    [
+     "11/6",
+     "1/6"
+    ]
+   ],
+   "b2": [
+    "-5/3",
+    "-4/3"
+   ],
+   "outw": [
+    "-11/6",
+    "-3/2"
+   ]
+  },
+  "M_cert": "81",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 6), Fraction(-5, 3))",
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(-2, 1))",
+   "(Fraction(0, 1), Fraction(5, 3), Fraction(-5, 1))",
+   "(Fraction(1, 1), Fraction(-5, 3), Fraction(10, 3))",
+   "(Fraction(1, 1), Fraction(0, 1), Fraction(-5, 3))",
+   "(Fraction(11, 6), Fraction(0, 1), Fraction(-79, 18))",
+   "(Fraction(11, 6), Fraction(1, 6), Fraction(-85, 18))"
+  ],
+  "pieces": 7,
+  "ops_net": 24,
+  "bytes_net": 256,
+  "ops_region": 40,
+  "bytes_region": 808,
+  "g1": "n/a",
+  "unmatched_walls": [],
+  "n_forms_full": 11,
+  "n_forms_matched": 7,
+  "dead_rows": [],
+  "stage": "full",
+  "n_atoms": 245,
+  "consistent": false,
+  "support": null,
+  "note": "P-FC-1 FAIL: no exact solution (even E-FC-a full)"
+ },
+ {
+  "class": "random",
+  "name": "rand03",
+  "params": {
+   "b1": [
+    "-5/3",
+    "1/3"
+   ],
+   "W2": [
+    [
+     "5/6",
+     "4/3"
+    ],
+    [
+     "-7/6",
+     "-1/6"
+    ]
+   ],
+   "b2": [
+    "0",
+    "2/3"
+   ],
+   "outw": [
+    "1/2",
+    "-2/3"
+   ]
+  },
+  "M_cert": "331/15",
+  "walls": [
+   "(Fraction(0, 1), Fraction(1, 6), Fraction(-11, 18))",
+   "(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+   "(Fraction(1, 1), Fraction(0, 1), Fraction(-5, 3))",
+   "(Fraction(7, 6), Fraction(0, 1), Fraction(-47, 18))",
+   "(Fraction(7, 6), Fraction(1, 6), Fraction(-23, 9))"
+  ],
+  "pieces": 7,
+  "ops_net": 24,
+  "bytes_net": 256,
+  "ops_region": 30,
+  "bytes_region": 616,
+  "g1": "n/a",
+  "unmatched_walls": [],
+  "n_forms_full": 11,
+  "n_forms_matched": 5,
+  "dead_rows": [],
+  "stage": "full",
+  "n_atoms": 245,
+  "held_points": 289,
+  "fails_eval": [],
+  "n_fails_eval": 0,
+  "route_none": 0,
+  "route_mismatch_in_certified": 0,
+  "route_mismatch_outside_certified": 0,
+  "rref_support": 23,
+  "minimization_complete": true,
+  "minimized": true,
+  "support": 23,
+  "support_singles": 5,
+  "support_pairs": 15,
+  "affine_used": true,
+  "ops_atom": 269,
+  "bytes_atom_dedup": 712,
+  "bytes_atom_naive": 2056,
+  "dead_row_atoms_used": 0,
+  "expansion": [
+   [
+    "A:1",
+    "-32884/675"
+   ],
+   [
+    "A:x1",
+    "-7/9"
+   ],
+   [
+    "A:x2",
+    "341/25"
+   ],
+   [
+    "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+    "-714/25"
+   ],
+   [
+    "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(5, 6), Fraction(0, 1), Fraction(-25, 18))",
+    "-84/5"
+   ],
+   [
+    "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))",
+    "18"
+   ],
+   [
+    "P:-1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+    "-196/25"
+   ],
+   [
+    "P:1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+    "14/5"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+    "-476/25"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+    "714/25"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|-1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))",
+    "119/25"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+    "-17/10"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+    "-7/15"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))",
+    "-119/25"
+   ],
+   [
+    "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))",
+    "49/15"
+   ],
+   [
+    "P:1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+    "196/25"
+   ],
+   [
+    "P:1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))|1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+    "-43/10"
+   ],
+   [
+    "P:1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+    "-21/5"
+   ],
+   [
+    "S:1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+    "-2/3"
+   ],
+   [
+    "S:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))",
+    "2046/25"
+   ],
+   [
+    "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+    "3286/225"
+   ],
+   [
+    "S:1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+    "-1568/75"
+   ],
+   [
+    "S:1:(Fraction(5, 6), Fraction(0, 1), Fraction(-25, 18))",
+    "43/30"
+   ]
+  ],
+  "expansion_hash": "2b1ef77ae65a89b574c5758e11a78b427ed2ca5e",
+  "decomposition": [
+   {
+    "pt": [
+     "-1",
+     "-1"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "-32884/675",
+      "-32884/675"
+     ],
+     [
+      "A:x1",
+      "-7/9",
+      "7/9"
+     ],
+     [
+      "A:x2",
+      "341/25",
+      "-341/25"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))",
+      "2046/25",
+      "4774/75"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+      "3286/225",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(5, 6), Fraction(0, 1), Fraction(-25, 18))",
+      "43/30",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-2/3",
+      "-68/27"
+     ],
+     [
+      "S:1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-1568/75",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+      "-476/25",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))",
+      "18",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(5, 6), Fraction(0, 1), Fraction(-25, 18))",
+      "-84/5",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "714/25",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-714/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))",
+      "-119/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|-1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))",
+      "119/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))",
+      "49/15",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-17/10",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-7/15",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "196/25",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-196/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))|1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-43/10",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-21/5",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "14/5",
+      "0"
+     ]
+    ],
+    "sum": "-4/9",
+    "f": "-4/9",
+    "exact": true
+   },
+   {
+    "pt": [
+     "1/2",
+     "-3/2"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "-32884/675",
+      "-32884/675"
+     ],
+     [
+      "A:x1",
+      "-7/9",
+      "-7/18"
+     ],
+     [
+      "A:x2",
+      "341/25",
+      "-1023/50"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))",
+      "2046/25",
+      "10571/150"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+      "3286/225",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(5, 6), Fraction(0, 1), Fraction(-25, 18))",
+      "43/30",
+      "0"
+     ],
+     [
+      "S:1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-2/3",
+      "-73/54"
+     ],
+     [
+      "S:1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-1568/75",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+      "-476/25",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))",
+      "18",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(5, 6), Fraction(0, 1), Fraction(-25, 18))",
+      "-84/5",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "714/25",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-714/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))",
+      "-119/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|-1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))",
+      "119/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))",
+      "49/15",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-17/10",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-7/15",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "196/25",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-196/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))|1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-43/10",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-21/5",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "14/5",
+      "0"
+     ]
+    ],
+    "sum": "-4/9",
+    "f": "-4/9",
+    "exact": true
+   },
+   {
+    "pt": [
+     "2",
+     "3"
+    ],
+    "contributions": [
+     [
+      "A:1",
+      "-32884/675",
+      "-32884/675"
+     ],
+     [
+      "A:x1",
+      "-7/9",
+      "-14/9"
+     ],
+     [
+      "A:x2",
+      "341/25",
+      "1023/25"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))",
+      "2046/25",
+      "682/75"
+     ],
+     [
+      "S:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+      "3286/225",
+      "6572/135"
+     ],
+     [
+      "S:1:(Fraction(5, 6), Fraction(0, 1), Fraction(-25, 18))",
+      "43/30",
+      "43/108"
+     ],
+     [
+      "S:1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-2/3",
+      "-5/27"
+     ],
+     [
+      "S:1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-1568/75",
+      "-4312/81"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))",
+      "-476/25",
+      "-952/135"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))",
+      "18",
+      "0"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(5, 6), Fraction(0, 1), Fraction(-25, 18))",
+      "-84/5",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "714/25",
+      "1309/162"
+     ],
+     [
+      "P:-1:(Fraction(0, 1), Fraction(-1, 6), Fraction(11, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-714/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))",
+      "-119/25",
+      "-2023/54"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|-1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))",
+      "119/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))",
+      "49/15",
+      "490/243"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-17/10",
+      "-85/54"
+     ],
+     [
+      "P:1:(Fraction(0, 1), Fraction(1, 1), Fraction(1, 3))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-7/15",
+      "-1925/486"
+     ],
+     [
+      "P:1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "196/25",
+      "45815/972"
+     ],
+     [
+      "P:-1:(Fraction(5, 12), Fraction(2, 3), Fraction(-17, 36))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-196/25",
+      "0"
+     ],
+     [
+      "P:1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))|1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))",
+      "-43/10",
+      "-215/972"
+     ],
+     [
+      "P:1:(Fraction(7, 9), Fraction(1, 9), Fraction(-46, 27))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "-21/5",
+      "-1925/972"
+     ],
+     [
+      "P:1:(Fraction(-7, 6), Fraction(0, 1), Fraction(47, 18))|1:(Fraction(43, 36), Fraction(7, 9), Fraction(-235, 108))",
+      "14/5",
+      "1925/972"
+     ]
+    ],
+    "sum": "85/36",
+    "f": "85/36",
+    "exact": true
+   }
+  ],
+  "decomp_all_exact": true,
+  "consistent": true,
+  "seconds": 4.86
+ }
+]

@@ -1,0 +1,19 @@
+H033b CROWN looseness executor — start Sun Nov 22 15:32:45 CET 2026
+python 3.12.0, numpy 2.5.5
+SMOKE BATTERY
+smoke done: 27 checks, 0 fails
+smoke results: {"HC1": "7/4", "HC2": "5/4", "HC3": "1", "HC4": ["0", "1", "0", "1", "1/2"], "RED_float": "raised", "RED_relaxation": "1/4"}
+REGISTERED RUN
+determinism pass 2 ...
+
+================================================================
+P-S soundness: PASS (0 violations / 396)
+E0-CROWN: eps_CROWN = 0 at identity on 12/36 nets; max 2081165345782820068747085/37919595471591729790976
+P-tight (CROWN vs IBP, 396 points): {'tighter': 157, 'equal': 131, 'looser': 108}
+1/16 gate: feasible on 0/22 nonconstant; infeasible at ALL b<=8 on 22/22
+1/256 gate: feasible on 0/22 nonconstant
+L (median penalty over 22): None
+VERDICT @1/16: IMPOSSIBLE
+TOTAL checks 1467, FAILS 0
+end Sun Nov 22 15:32:55 CET 2026  wall 10.5s
+ALL PASS

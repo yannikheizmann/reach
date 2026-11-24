@@ -1,0 +1,8 @@
+battery-only patch written to /var/folders/r4/s2bx_vy15gn3q577fk3d6pjc0000gn/T/l140-sec45-_kqoogte/reps_reverted.py (outside the repo; never committed); R1 class rule reverted, R3 kept
+(1) registered machinery: M1b builds GREEN (pieces=7)
+(2) §4.5 revert (class rule out, R3 kept): M1b RAISES WallCompletenessError as pre-registered:
+    W=5 pattern=(1, 0, 0, 0, 0): pieces 1 (term ((Fraction(0, 1), Fraction(1, 1)), Fraction(-1, 1))) and 2 (term ((Fraction(0, 1), Fraction(-1, 1)), Fraction(1, 1))) overlap one dim-2 pattern region — wall set incomplete; wi...
+(3) control n=1000 under the revert: builds GREEN (pieces=5) — class rule is a no-op on clean nets (corollary honored)
+(4) vacuity: census convention reproduces the n=113 par pin (True) AND the pinned U0 region emission (True); drifted conventions break the emission pin (no-sort matches pin: False; no-default even serializes: False) — a regressed production call site goes RED, the battery is NOT vacuous
+============================================================
+§4.5 SECOND-HAND CASE + VACUITY CHECK: CONFIRMED (R3 catches the missing wall independently of R1; battery red/green in both directions)

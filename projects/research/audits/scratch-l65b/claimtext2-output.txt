@@ -1,0 +1,23 @@
+== M(certified box) < 4 among the 416 ==
+count: 83
+by class: Counter({'family': 82, 'six': 1})
+M values < 4: ['11/4', '13/4', '2', '3', '7/2']
+non-family/six members: [('D1p', '2')]
+
+== e028c-classification.json ==
+top keys: ['targets', 'dense', 'verified_randoms']
+targets type: dict n: 10
+  {}
+dense: {"rand04": {"fails_1_8": 20, "pts": 4225}, "rand13": {"fails_1_8": 0, "pts": 4225}, "rand28": {"fails_1_8": 0, "pts": 4225}, "rand01": {"fails_1_8": 35, "pts": 4225}, "rand25": {"fails_1_8": 13, "pts": 4225}, "family_spot_bad": 0, "six_bad": 0}
+verified_randoms: [13, 28]
+
+== certificates.json (rand02) ==
+k2_full -> weights: 29 atoms: 245 f_integral: None
+k3_wall -> weights: 66 atoms: 525 f_integral: None
+
+== weight ranges overall (25 certs) ==
+Traceback (most recent call last):
+  File "/Users/yannikheizmann/github/research/audits/scratch-l65b/claimtext2.py", line 57, in <module>
+    ws.append(cc[k]["n_weights"])
+              ~~~~~^^^^^^^^^^^^^
+KeyError: 'n_weights'

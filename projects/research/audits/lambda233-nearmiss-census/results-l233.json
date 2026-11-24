@@ -1,0 +1,902 @@
+{
+ "below_count_at_step": 13,
+ "below_step_nets": [
+  "bump-a0-s1",
+  "bump-a0-s2",
+  "fold-a0-s1",
+  "fold-a0-s2",
+  "fold-a1-s2",
+  "pwl3-a0-s0",
+  "pwl3-a0-s1",
+  "pwl3-a0-s2",
+  "xor4-a0-s0",
+  "xor4-a0-s2",
+  "xor4-a1-s0",
+  "xor4-a1-s1",
+  "xor4-a1-s2"
+ ],
+ "corpus_min_gap": {
+  "gap": "1/16384",
+  "net": "fold-a0-s2"
+ },
+ "declared_expectation_n2_verbatim": "the (A) branch registers \u2014 13 of 22 zero-nets below the step; the ladder bottom owned by the hit families' low-gap seeds (fold-a0-s2 at 1/16384 \u2014 fold-a0's sibling; xor4-a1-s2 at 5/32768 \u2014 xor4-a1's seed-2, a DIFFERENT family's seed, never a hit sibling; xor4-a0-s2 at 3/8192 \u2014 xor4-a0's sibling).",
+ "family_min_report_only": {
+  "bump-a0": {
+   "hit_reference": "none",
+   "min_gap_zero_nets": "55/65536",
+   "min_net": "bump-a0-s1",
+   "n_zero_nets": 3
+  },
+  "bump-a1": {
+   "hit_reference": "none",
+   "min_gap_zero_nets": "233/16384",
+   "min_net": "bump-a1-s0",
+   "n_zero_nets": 3
+  },
+  "fold-a0": {
+   "hit_reference": "fold-a0-s0: gap 0 by the registered hit (reference only, never a datum)",
+   "min_gap_zero_nets": "1/16384",
+   "min_net": "fold-a0-s2",
+   "n_zero_nets": 2
+  },
+  "fold-a1": {
+   "hit_reference": "none",
+   "min_gap_zero_nets": "13/32768",
+   "min_net": "fold-a1-s2",
+   "n_zero_nets": 3
+  },
+  "pwl3-a0": {
+   "hit_reference": "none",
+   "min_gap_zero_nets": "45/65536",
+   "min_net": "pwl3-a0-s1",
+   "n_zero_nets": 3
+  },
+  "pwl3-a1": {
+   "hit_reference": "none",
+   "min_gap_zero_nets": "927/16384",
+   "min_net": "pwl3-a1-s2",
+   "n_zero_nets": 3
+  },
+  "xor4-a0": {
+   "hit_reference": "xor4-a0-s1: gap 0 by the registered hit (reference only, never a datum)",
+   "min_gap_zero_nets": "3/8192",
+   "min_net": "xor4-a0-s2",
+   "n_zero_nets": 2
+  },
+  "xor4-a1": {
+   "hit_reference": "none",
+   "min_gap_zero_nets": "5/32768",
+   "min_net": "xor4-a1-s2",
+   "n_zero_nets": 3
+  }
+ },
+ "fm3_reproduction": {
+  "gate_pass": true,
+  "n_match": 24,
+  "n_nets": 24,
+  "per_net": {
+   "bump-a0-s0": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "bump-a0-s1": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "bump-a0-s2": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "bump-a1-s0": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "bump-a1-s1": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "bump-a1-s2": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "fold-a0-s0": {
+    "match": true,
+    "own_T3": 9,
+    "registered_T3": 9
+   },
+   "fold-a0-s1": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "fold-a0-s2": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "fold-a1-s0": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "fold-a1-s1": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "fold-a1-s2": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "pwl3-a0-s0": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "pwl3-a0-s1": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "pwl3-a0-s2": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "pwl3-a1-s0": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "pwl3-a1-s1": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "pwl3-a1-s2": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "xor4-a0-s0": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "xor4-a0-s1": {
+    "match": true,
+    "own_T3": 6,
+    "registered_T3": 6
+   },
+   "xor4-a0-s2": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "xor4-a1-s0": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "xor4-a1-s1": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   },
+   "xor4-a1-s2": {
+    "match": true,
+    "own_T3": 0,
+    "registered_T3": 0
+   }
+  }
+ },
+ "gap_ladder_ascending": [
+  {
+   "below_step": true,
+   "gap": "1/16384",
+   "net": "fold-a0-s2"
+  },
+  {
+   "below_step": true,
+   "gap": "5/32768",
+   "net": "xor4-a1-s2"
+  },
+  {
+   "below_step": true,
+   "gap": "3/8192",
+   "net": "xor4-a0-s2"
+  },
+  {
+   "below_step": true,
+   "gap": "13/32768",
+   "net": "fold-a1-s2"
+  },
+  {
+   "below_step": true,
+   "gap": "27/65536",
+   "net": "xor4-a1-s0"
+  },
+  {
+   "below_step": true,
+   "gap": "45/65536",
+   "net": "pwl3-a0-s1"
+  },
+  {
+   "below_step": true,
+   "gap": "23/32768",
+   "net": "pwl3-a0-s0"
+  },
+  {
+   "below_step": true,
+   "gap": "27/32768",
+   "net": "xor4-a0-s0"
+  },
+  {
+   "below_step": true,
+   "gap": "55/65536",
+   "net": "bump-a0-s1"
+  },
+  {
+   "below_step": true,
+   "gap": "21/16384",
+   "net": "fold-a0-s1"
+  },
+  {
+   "below_step": true,
+   "gap": "45/32768",
+   "net": "bump-a0-s2"
+  },
+  {
+   "below_step": true,
+   "gap": "37/16384",
+   "net": "xor4-a1-s1"
+  },
+  {
+   "below_step": true,
+   "gap": "93/32768",
+   "net": "pwl3-a0-s2"
+  },
+  {
+   "below_step": false,
+   "gap": "157/16384",
+   "net": "bump-a0-s0"
+  },
+  {
+   "below_step": false,
+   "gap": "233/16384",
+   "net": "bump-a1-s0"
+  },
+  {
+   "below_step": false,
+   "gap": "505/32768",
+   "net": "fold-a1-s0"
+  },
+  {
+   "below_step": false,
+   "gap": "65/4096",
+   "net": "bump-a1-s1"
+  },
+  {
+   "below_step": false,
+   "gap": "1357/65536",
+   "net": "bump-a1-s2"
+  },
+  {
+   "below_step": false,
+   "gap": "927/16384",
+   "net": "pwl3-a1-s2"
+  },
+  {
+   "below_step": false,
+   "gap": "40891/65536",
+   "net": "pwl3-a1-s1"
+  },
+  {
+   "below_step": false,
+   "gap": "41613/65536",
+   "net": "pwl3-a1-s0"
+  },
+  {
+   "below_step": false,
+   "gap": "24453/4096",
+   "net": "fold-a1-s1"
+  }
+ ],
+ "kill_block": {
+  "fm3_reproduction_diverged": false,
+  "grid_reproduction_diverged": false,
+  "hit_defined_predicate_computed": false,
+  "pooled_grid_statement": false,
+  "threshold_shopped_post_read": false,
+  "xor4_explanation_gloss": false
+ },
+ "ladder_bottom_three": [
+  {
+   "gap": "1/16384",
+   "net": "fold-a0-s2"
+  },
+  {
+   "gap": "5/32768",
+   "net": "xor4-a1-s2"
+  },
+  {
+   "gap": "3/8192",
+   "net": "xor4-a0-s2"
+  }
+ ],
+ "lambda219_fence_verbatim": "the operative predicates are HIT-FREE (defined identically on all 24 nets, no web-class predicate computed, no hit-defined vocabulary invoked); the registered outcome makes NO xor4-side seed-explanation claim \u2014 the precondition-seed-residual question REMAINS training-dynamics-gated (never a census); this surface registers the SUBSTRATE MAP the future training-dynamics surface reads against, never the explanation.",
+ "lane": "lambda233-nearmiss-census",
+ "max_gap": {
+  "gap": "24453/4096",
+  "net": "fold-a1-s1"
+ },
+ "mode": "run233",
+ "per_net": {
+  "bump-a0-s0": {
+   "D2": "157/16384",
+   "D2_witness": [
+    "-129861/32768",
+    "130175/65536"
+   ],
+   "D3": "471/16384",
+   "D3_witness": [
+    "-67257/32768",
+    "6223/65536",
+    "130175/65536"
+   ],
+   "P_size": 18,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "157/16384",
+   "gap_witness": [
+    "-129861/32768",
+    "130175/65536",
+    "130175/65536"
+   ],
+   "same_pair_min_3abs_report_only": "18669/65536"
+  },
+  "bump-a0-s1": {
+   "D2": "25/4096",
+   "D2_witness": [
+    "-525/4096",
+    "275/4096"
+   ],
+   "D3": "55/65536",
+   "D3_witness": [
+    "-19665/65536",
+    "7645/65536",
+    "12075/65536"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "55/65536",
+   "gap_witness": [
+    "-19665/65536",
+    "7645/65536",
+    "12075/65536"
+   ],
+   "same_pair_min_3abs_report_only": "255/2048"
+  },
+  "bump-a0-s2": {
+   "D2": "45/32768",
+   "D2_witness": [
+    "-11925/32768",
+    "5985/32768"
+   ],
+   "D3": "27/16384",
+   "D3_witness": [
+    "-6885/16384",
+    "99/512",
+    "1845/8192"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "45/32768",
+   "gap_witness": [
+    "-11925/32768",
+    "5985/32768",
+    "5985/32768"
+   ],
+   "same_pair_min_3abs_report_only": "4455/32768"
+  },
+  "bump-a1-s0": {
+   "D2": "233/16384",
+   "D2_witness": [
+    "1105/4096",
+    "-4187/32768"
+   ],
+   "D3": "2591/65536",
+   "D3_witness": [
+    "-4187/32768",
+    "-6715/65536",
+    "1105/4096"
+   ],
+   "P_size": 12,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "233/16384",
+   "gap_witness": [
+    "-4187/32768",
+    "-4187/32768",
+    "1105/4096"
+   ],
+   "same_pair_min_3abs_report_only": "2805/32768"
+  },
+  "bump-a1-s1": {
+   "D2": "65/4096",
+   "D2_witness": [
+    "3705/16384",
+    "-3445/32768"
+   ],
+   "D3": "325/16384",
+   "D3_witness": [
+    "-3445/32768",
+    "-3315/32768",
+    "3705/16384"
+   ],
+   "P_size": 12,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "65/4096",
+   "gap_witness": [
+    "-3445/32768",
+    "-3445/32768",
+    "3705/16384"
+   ],
+   "same_pair_min_3abs_report_only": "9945/32768"
+  },
+  "bump-a1-s2": {
+   "D2": "1357/65536",
+   "D2_witness": [
+    "-2047/65536",
+    "851/32768"
+   ],
+   "D3": "1357/16384",
+   "D3_witness": [
+    "-2047/65536",
+    "851/32768",
+    "5773/65536"
+   ],
+   "P_size": 10,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "1357/65536",
+   "gap_witness": [
+    "-2047/65536",
+    "851/32768",
+    "851/32768"
+   ],
+   "same_pair_min_3abs_report_only": "2553/32768"
+  },
+  "fold-a0-s0": {
+   "class": "registered-reference-only",
+   "gap": "0",
+   "gap_basis": "gap 0 by the registered hit (FM-3 reproduction gate run on it; never re-measured as new data)"
+  },
+  "fold-a0-s1": {
+   "D2": "121/16384",
+   "D2_witness": [
+    "-285/16384",
+    "203/16384"
+   ],
+   "D3": "21/16384",
+   "D3_witness": [
+    "-18081/16384",
+    "105/2048",
+    "4305/4096"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "21/16384",
+   "gap_witness": [
+    "-18081/16384",
+    "105/2048",
+    "4305/4096"
+   ],
+   "same_pair_min_3abs_report_only": "9/4096"
+  },
+  "fold-a0-s2": {
+   "D2": "1/16384",
+   "D2_witness": [
+    "35/8192",
+    "-69/32768"
+   ],
+   "D3": "1/4096",
+   "D3_witness": [
+    "-69/32768",
+    "5/16384",
+    "51/32768"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "1/16384",
+   "gap_witness": [
+    "-69/32768",
+    "-69/32768",
+    "35/8192"
+   ],
+   "same_pair_min_3abs_report_only": "15/16384"
+  },
+  "fold-a1-s0": {
+   "D2": "15655/65536",
+   "D2_witness": [
+    "-443895/65536",
+    "229775/65536"
+   ],
+   "D3": "505/32768",
+   "D3_witness": [
+    "-73225/32768",
+    "-84335/65536",
+    "229775/65536"
+   ],
+   "P_size": 12,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "505/32768",
+   "gap_witness": [
+    "-73225/32768",
+    "-84335/65536",
+    "229775/65536"
+   ],
+   "same_pair_min_3abs_report_only": "253005/65536"
+  },
+  "fold-a1-s1": {
+   "D2": "51337/8192",
+   "D2_witness": [
+    "-18733/8192",
+    "-8151/4096"
+   ],
+   "D3": "70945/8192",
+   "D3_witness": [
+    "-17955/4096",
+    "-18733/8192",
+    "-8151/4096"
+   ],
+   "P_size": 12,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "24453/4096",
+   "gap_witness": [
+    "-8151/4096",
+    "-8151/4096",
+    "-8151/4096"
+   ],
+   "same_pair_min_3abs_report_only": "24453/4096"
+  },
+  "fold-a1-s2": {
+   "D2": "139/32768",
+   "D2_witness": [
+    "8757/16384",
+    "-17375/65536"
+   ],
+   "D3": "13/32768",
+   "D3_witness": [
+    "-8073/8192",
+    "1807/16384",
+    "28665/32768"
+   ],
+   "P_size": 12,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "13/32768",
+   "gap_witness": [
+    "-8073/8192",
+    "1807/16384",
+    "28665/32768"
+   ],
+   "same_pair_min_3abs_report_only": "5421/16384"
+  },
+  "pwl3-a0-s0": {
+   "D2": "369/65536",
+   "D2_witness": [
+    "-2061/65536",
+    "423/32768"
+   ],
+   "D3": "23/32768",
+   "D3_witness": [
+    "-229/2048",
+    "423/32768",
+    "51/512"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "23/32768",
+   "gap_witness": [
+    "-229/2048",
+    "423/32768",
+    "51/512"
+   ],
+   "same_pair_min_3abs_report_only": "1269/32768"
+  },
+  "pwl3-a0-s1": {
+   "D2": "41/16384",
+   "D2_witness": [
+    "2255/16384",
+    "-287/4096"
+   ],
+   "D3": "45/65536",
+   "D3_witness": [
+    "-441/2048",
+    "-13563/65536",
+    "3465/8192"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "45/65536",
+   "gap_witness": [
+    "-441/2048",
+    "-13563/65536",
+    "3465/8192"
+   ],
+   "same_pair_min_3abs_report_only": "861/4096"
+  },
+  "pwl3-a0-s2": {
+   "D2": "49/4096",
+   "D2_witness": [
+    "-189/8192",
+    "91/16384"
+   ],
+   "D3": "93/32768",
+   "D3_witness": [
+    "-459/512",
+    "2093/16384",
+    "25283/32768"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "93/32768",
+   "gap_witness": [
+    "-459/512",
+    "2093/16384",
+    "25283/32768"
+   ],
+   "same_pair_min_3abs_report_only": "273/16384"
+  },
+  "pwl3-a1-s0": {
+   "D2": "44329/65536",
+   "D2_witness": [
+    "-16587/65536",
+    "-13871/65536"
+   ],
+   "D3": "66445/65536",
+   "D3_witness": [
+    "-35987/65536",
+    "-16587/65536",
+    "-13871/65536"
+   ],
+   "P_size": 12,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "41613/65536",
+   "gap_witness": [
+    "-13871/65536",
+    "-13871/65536",
+    "-13871/65536"
+   ],
+   "same_pair_min_3abs_report_only": "41613/65536"
+  },
+  "pwl3-a1-s1": {
+   "D2": "81389/32768",
+   "D2_witness": [
+    "-762399/16384",
+    "1606187/65536"
+   ],
+   "D3": "40891/65536",
+   "D3_witness": [
+    "-2689159/65536",
+    "-51415/8192",
+    "764897/16384"
+   ],
+   "P_size": 12,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "40891/65536",
+   "gap_witness": [
+    "-2689159/65536",
+    "-51415/8192",
+    "764897/16384"
+   ],
+   "same_pair_min_3abs_report_only": "323895/32768"
+  },
+  "pwl3-a1-s2": {
+   "D2": "2349/32768",
+   "D2_witness": [
+    "1113/32768",
+    "309/16384"
+   ],
+   "D3": "6999/8192",
+   "D3_witness": [
+    "309/16384",
+    "1113/32768",
+    "26265/32768"
+   ],
+   "P_size": 12,
+   "below_step": false,
+   "class": "zero-net",
+   "gap": "927/16384",
+   "gap_witness": [
+    "309/16384",
+    "309/16384",
+    "309/16384"
+   ],
+   "same_pair_min_3abs_report_only": "927/16384"
+  },
+  "xor4-a0-s0": {
+   "D2": "27/32768",
+   "D2_witness": [
+    "-11931/32768",
+    "93/512"
+   ],
+   "D3": "89/32768",
+   "D3_witness": [
+    "-11931/32768",
+    "-101/1024",
+    "3813/8192"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "27/32768",
+   "gap_witness": [
+    "-11931/32768",
+    "93/512",
+    "93/512"
+   ],
+   "same_pair_min_3abs_report_only": "9/64"
+  },
+  "xor4-a0-s1": {
+   "class": "registered-reference-only",
+   "gap": "0",
+   "gap_basis": "gap 0 by the registered hit (FM-3 reproduction gate run on it; never re-measured as new data)"
+  },
+  "xor4-a0-s2": {
+   "D2": "3/4096",
+   "D2_witness": [
+    "-2145/16384",
+    "2133/32768"
+   ],
+   "D3": "3/8192",
+   "D3_witness": [
+    "-2325/8192",
+    "-2145/16384",
+    "6789/16384"
+   ],
+   "P_size": 18,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "3/8192",
+   "gap_witness": [
+    "-2325/8192",
+    "-2145/16384",
+    "6789/16384"
+   ],
+   "same_pair_min_3abs_report_only": "5265/32768"
+  },
+  "xor4-a1-s0": {
+   "D2": "27/65536",
+   "D2_witness": [
+    "-20075/65536",
+    "10051/65536"
+   ],
+   "D3": "191/65536",
+   "D3_witness": [
+    "-25921/16384",
+    "18177/65536",
+    "42849/32768"
+   ],
+   "P_size": 12,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "27/65536",
+   "gap_witness": [
+    "-20075/65536",
+    "10051/65536",
+    "10051/65536"
+   ],
+   "same_pair_min_3abs_report_only": "4161/65536"
+  },
+  "xor4-a1-s1": {
+   "D2": "37/16384",
+   "D2_witness": [
+    "349/16384",
+    "-39/4096"
+   ],
+   "D3": "171/65536",
+   "D3_witness": [
+    "-2301/4096",
+    "1745/8192",
+    "22685/65536"
+   ],
+   "P_size": 12,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "37/16384",
+   "gap_witness": [
+    "-39/4096",
+    "-39/4096",
+    "349/16384"
+   ],
+   "same_pair_min_3abs_report_only": "117/4096"
+  },
+  "xor4-a1-s2": {
+   "D2": "105/32768",
+   "D2_witness": [
+    "805/32768",
+    "-455/32768"
+   ],
+   "D3": "5/32768",
+   "D3_witness": [
+    "-65/4096",
+    "-35/16384",
+    "595/32768"
+   ],
+   "P_size": 12,
+   "below_step": true,
+   "class": "zero-net",
+   "gap": "5/32768",
+   "gap_witness": [
+    "-65/4096",
+    "-35/16384",
+    "595/32768"
+   ],
+   "same_pair_min_3abs_report_only": "105/16384"
+  }
+ },
+ "provenance": {
+  "grid_sizes_asserted": true,
+  "grids_read_byte_exact": true,
+  "hit_free_predicates": true,
+  "hit_nets_reference_only": [
+   "fold-a0-s0",
+   "xor4-a0-s1"
+  ],
+  "no_zero_in_grids": true,
+  "substrate": "audits/lambda204-cancellation-census/results-l204.json",
+  "substrate_sha256": "de8ef3144d77ca6da89b5b55212f877ee9b178dbb729bb04d3bffe5760cea02d",
+  "substrate_sha_verified": true,
+  "zero_nets": 22
+ },
+ "riders": [
+  "\u03bb187 scope (AT THIS SAMPLE \u2014 the frozen 24-net cohort, never a corpus-general claim)",
+  "identity\u2260cost",
+  "\u03bb181 SPLIT",
+  "POOLING BAN (per-net gaps only, never across nets)",
+  "ARITHMETIC-vs-ACTIVITY (the gap ladder is arithmetic-layer substrate, never an activity/training claim)",
+  "site-class rider",
+  "the C1-limit rider (no co-location claim, no calibration claim \u2014 a pure corpus datum)",
+  "the \u03bb219 fence (verbatim, in-record)",
+  "the closed \u03bb204 substrate READ-ONLY (sha-asserted at load)"
+ ],
+ "robustness_declaration_verbatim": "the (A) outcome is threshold-robust \u2014 the below-count ladder 13 (at 1/128 AND 1/256) \u2192 11 (1/512) \u2192 9 (1/1024) \u2192 5 (1/2048) \u2192 2 (1/4096) \u2192 1 (1/8192) \u2192 0 (below 1/16384) \u2014 (A) fires at every threshold from 1/2 down to 1/8192, five dyadic octaves finer than the frozen step; it flips only at thresholds at-or-below the corpus-min gap (the strict bar at 1/16384 gives 0). The freeze is NOT outcome-serving.",
+ "status": "PROVISIONAL \u00a728 (the orchestrator adjudicates at the machine records)",
+ "surface": "W19-A THE CROSS-VALUE NEAR-MISS CENSUS (a FULL REGISTRATION)",
+ "threshold_provenance": "the corpus's frozen per-value denomination \u2014 the \u03bb216 null construction's own SCALE=256, the \u03bb220 {k/256} value lattice; the value-lattice step of the corpus's own null instrument, pinned from the construction",
+ "threshold_robustness_ladder_own": {
+  "1/1024": 9,
+  "1/128": 13,
+  "1/16384": 0,
+  "1/2048": 5,
+  "1/256": 13,
+  "1/4096": 2,
+  "1/512": 11,
+  "1/8192": 1
+ },
+ "threshold_step": "1/256",
+ "unit_arithmetic": "233+16=249",
+ "verdict": "(A) NEAR-MISS GRADIENT",
+ "verdict_text": "register the full per-net gap ladder + the within-grid decomposition as the corpus's measured near-miss substrate map."
+}

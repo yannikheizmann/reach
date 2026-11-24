@@ -1,0 +1,68 @@
+{
+ "trained_authority": {
+  "t4_net_level": "4/7",
+  "per_task_net": {
+   "bump": "4/7",
+   "xor4": "2/7",
+   "fold": "1/8",
+   "pwl3": "2/6"
+  },
+  "t4_wall_level": "5/19"
+ },
+ "net_level": {
+  "R1_full_corpus": {
+   "num": 1490,
+   "den": 10000,
+   "rate": "149/1000",
+   "branch": "BAR-TRAINED-NATIVE"
+  },
+  "R2_clean_denominator": {
+   "num": 1214,
+   "den": 8821,
+   "rate": "1214/8821",
+   "branch": "BAR-TRAINED-NATIVE"
+  },
+  "R3_collapse_matched_nwalls_positive": {
+   "num": 1469,
+   "den": 8157,
+   "rate": "1469/8157",
+   "branch": "BAR-TRAINED-NATIVE",
+   "note": "140 build_fail nets excluded (no census W)"
+  },
+  "R4_functional_matched_sensitivity": {
+   "num": 1490,
+   "den": 8273,
+   "rate": "1490/8273",
+   "branch": "BAR-TRAINED-NATIVE"
+  }
+ },
+ "wall_level": {
+  "W1_sheaf_over_functional_full": {
+   "num": 1882,
+   "den": 26220,
+   "rate": "941/13110",
+   "t4_rate": "5/19",
+   "branch": "BAR-TRAINED-NATIVE"
+  },
+  "W1_clean": {
+   "num": 1540,
+   "den": 23180,
+   "rate": "77/1159",
+   "branch": "BAR-TRAINED-NATIVE"
+  },
+  "W2_sheaf_over_onbox_full": {
+   "num": 1882,
+   "den": 46479,
+   "rate": "1882/46479"
+  }
+ },
+ "strata": {
+  "n_all": 10000,
+  "n_clean": 8821,
+  "n_walls_positive": 8157,
+  "n_functional_positive": 8273,
+  "n_sheaf_nets_all": 1490,
+  "collapsed_analogs_clean": 1572,
+  "no_onbox_walls_clean": 1552
+ }
+}

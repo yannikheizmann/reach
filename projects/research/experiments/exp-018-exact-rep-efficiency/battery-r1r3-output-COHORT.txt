@@ -1,0 +1,55 @@
+[0.1s] machinery loaded
+battery_r1r3: machinery mode = repaired (WallCompletenessError present); machinery load 0.1s
+... n=205: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 2 pre-repair misroute witness(es), new walls [['0', '4', '-2']])
+... 500/10000 (140-tier 6/140, corrupt-tier 11/247, noreg 482/9613 +1 sliver) 78s
+... n=656: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 6 pre-repair misroute witness(es), new walls [['2', '-2', '0']])
+... n=854: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['2', '0', '-3']])
+... 1000/10000 (140-tier 13/140, corrupt-tier 25/247, noreg 959/9613 +3 sliver) 155s
+... 1500/10000 (140-tier 22/140, corrupt-tier 35/247, noreg 1440/9613 +3 sliver) 223s
+... n=1661: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 2 pre-repair misroute witness(es), new walls [['2', '0', '3']])
+... n=1837: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 7 pre-repair misroute witness(es), new walls [['1', '2', '1']])
+... n=1841: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['2', '-4', '3']])
+... 2000/10000 (140-tier 32/140, corrupt-tier 42/247, noreg 1920/9613 +6 sliver) 296s
+... 2500/10000 (140-tier 42/140, corrupt-tier 55/247, noreg 2397/9613 +6 sliver) 370s
+... n=2650: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['1', '0', '2']])
+... n=2668: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['0', '4', '6']])
+... 3000/10000 (140-tier 48/140, corrupt-tier 71/247, noreg 2873/9613 +8 sliver) 435s
+... n=3082: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['2', '0', '0']])
+... n=3489: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 6 pre-repair misroute witness(es), new walls [['2', '2', '5']])
+... 3500/10000 (140-tier 51/140, corrupt-tier 78/247, noreg 3361/9613 +10 sliver) 521s
+... n=3505: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 6 pre-repair misroute witness(es), new walls [['1', '1', '0']])
+... n=3979: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 6 pre-repair misroute witness(es), new walls [['1', '1', '2']])
+... 4000/10000 (140-tier 61/140, corrupt-tier 93/247, noreg 3834/9613 +12 sliver) 597s
+... n=4038: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['0', '2', '0']])
+... 4500/10000 (140-tier 71/140, corrupt-tier 107/247, noreg 4309/9613 +13 sliver) 677s
+... n=4974: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['1', '0', '-1']])
+... 5000/10000 (140-tier 74/140, corrupt-tier 115/247, noreg 4797/9613 +14 sliver) 750s
+... n=5117: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 3 pre-repair misroute witness(es), new walls [['4', '-4', '-2']])
+... n=5320: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 6 pre-repair misroute witness(es), new walls [['1', '1', '0']])
+... 5500/10000 (140-tier 83/140, corrupt-tier 129/247, noreg 5272/9613 +16 sliver) 831s
+... n=5554: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 2 pre-repair misroute witness(es), new walls [['2', '-2', '0']])
+... n=5568: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['2', '0', '-2']])
+... n=5604: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 7 pre-repair misroute witness(es), new walls [['2', '-1', '1']])
+... 6000/10000 (140-tier 88/140, corrupt-tier 144/247, noreg 5749/9613 +19 sliver) 896s
+... n=6021: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['0', '2', '2']])
+... n=6112: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 2 pre-repair misroute witness(es), new walls [['0', '4', '5']])
+... n=6318: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 8 pre-repair misroute witness(es), new walls [['1', '-1', '2']])
+... n=6500: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 8 pre-repair misroute witness(es), new walls [['2', '-2', '2']])
+... 6500/10000 (140-tier 97/140, corrupt-tier 156/247, noreg 6224/9613 +23 sliver) 957s
+... n=6932: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 3 pre-repair misroute witness(es), new walls [['4', '0', '0']])
+... 7000/10000 (140-tier 105/140, corrupt-tier 170/247, noreg 6701/9613 +24 sliver) 1025s
+... n=7138: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['0', '4', '-2']])
+... 7500/10000 (140-tier 109/140, corrupt-tier 180/247, noreg 7186/9613 +25 sliver) 1109s
+... n=7645: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 7 pre-repair misroute witness(es), new walls [['2', '-1', '1']])
+... n=7682: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['0', '2', '1']])
+... 8000/10000 (140-tier 119/140, corrupt-tier 194/247, noreg 7660/9613 +27 sliver) 1184s
+... n=8020: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 4 pre-repair misroute witness(es), new walls [['2', '2', '-3']])
+... 8500/10000 (140-tier 123/140, corrupt-tier 208/247, noreg 8141/9613 +28 sliver) 1263s
+... n=8981: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 8 pre-repair misroute witness(es), new walls [['2', '-2', '-1']])
+... 9000/10000 (140-tier 127/140, corrupt-tier 225/247, noreg 8619/9613 +29 sliver) 1341s
+... n=9285: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['2', '0', '2']])
+... n=9308: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 5 pre-repair misroute witness(es), new walls [['2', '0', '2']])
+... 9500/10000 (140-tier 133/140, corrupt-tier 240/247, noreg 9096/9613 +31 sliver) 1410s
+... n=9989: §4.4 adjudication PROVEN — grid-blind sliver corrupt (clean->corrupt, dated correction; 6 pre-repair misroute witness(es), new walls [['2', '-2', '0']])
+... 10000/10000 (140-tier 140/140, corrupt-tier 247/247, noreg 9581/9613 +32 sliver) 1478s
+CASE G-COHORT: GREEN G-140: all 140 stored skip nets BUILD OK with pieces == f_B and 0 grid fails on their own certified boxes, non-null func keys emitted; G-CORRUPT: all 247 corrupt-list nets rebuild with pieces == f_B, 0 grid fails, emitted func keys DIFFER from the stored keys on exactly the affected set; G-NOREG: 9581 clean-list func keys byte-match stored, 32 adjudicated grid-blind sliver net(s) moved clean->corrupt per the pre-registered §4.4 rule (each with first-hand pre-repair misroute witnesses; dated correction to the sweep's interpretation); degenerate-tuple nets 70 (of which 0 exercised the dedup scan); 1478s -> /Users/yannikheizmann/github/research/experiments/exp-018-exact-rep-efficiency/battery-r1r3-cohort-results.json

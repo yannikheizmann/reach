@@ -1,0 +1,8 @@
+{"cpu_s": 0.330233, "date_stamp": "Sun Nov 22 07:54:35 CET 2026", "notes": "the 3 draws vs grid11/l105/cohort byte-tuple identity", "stage": "L0_freshness", "wall_s": 0.0}
+{"cpu_s": 0.326635, "date_stamp": "Sun Nov 22 07:54:45 CET 2026", "notes": "the 3 draws vs grid11/l105/cohort byte-tuple identity", "stage": "L0_freshness", "wall_s": 0.0}
+{"cpu_s": 1.849863, "date_stamp": "Sun Nov 22 07:54:45 CET 2026", "notes": "F1b/c/d: form stream byte-equal; keys byte-equal; compile == frozen class value", "stage": "L0_anchor_rand02", "wall_s": 0.0}
+{"cpu_s": 0.131083, "date_stamp": "Sun Nov 22 07:54:45 CET 2026", "notes": "F1b/c/d: form stream byte-equal; keys byte-equal; compile == frozen class value", "stage": "L0_anchor_rand14", "wall_s": 0.0}
+{"cpu_s": 0.041755, "date_stamp": "Sun Nov 22 07:54:45 CET 2026", "notes": "status=ok pieces=0 match=no", "stage": "draw_1", "wall_s": 0.0}
+{"cpu_s": 0.268345, "date_stamp": "Sun Nov 22 07:54:45 CET 2026", "notes": "status=ok pieces=61 match=no", "stage": "draw_2", "wall_s": 0.0}
+{"cpu_s": 0.901398, "date_stamp": "Sun Nov 22 07:54:45 CET 2026", "notes": "status=ok pieces=176 match=no", "stage": "draw_3", "wall_s": 0.0}
+{"cpu_s": 3.532778, "date_stamp": "Sun Nov 22 07:54:45 CET 2026", "notes": "the whole probe process (incl. L0 controls)", "stage": "probe_all", "wall_s": 3.536739}

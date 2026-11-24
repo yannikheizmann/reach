@@ -1,0 +1,20 @@
+{
+ "pattern": "the l178/l180 wrapper idiom (the \u03bb176 \u00a712.4(a) prose-only gap never repeats)",
+ "snapshot_registered_sha256": "9e3cdaf907fb2ff31e1841758f72b14f866513c951a3c536e23a88ffa47cab3f",
+ "rerun_path": "/Users/yannikheizmann/github/research/audits/lambda182-ghost-line-coverage/results-l182-wrapper-rerun.json",
+ "registered_sha256_after": "9e3cdaf907fb2ff31e1841758f72b14f866513c951a3c536e23a88ffa47cab3f",
+ "registered_record_untouched": true,
+ "n_leaf_diffs": 166,
+ "n_timing_class_diffs": 166,
+ "n_nontiming_diffs": 0,
+ "timing_class_keys": [
+  "drift_f",
+  "drift_frozen",
+  "site_stage_sec",
+  "times"
+ ],
+ "cost_ledger_isolated": true,
+ "cost_ledger_isolation_note": "STRUCTURAL: no persistent cost ledger exists in this pipeline (the frozen conversion precedent + freshly measured overheads only) \u2014 the \u03bb172 stale-cost-ledger artifact class cannot arise; the wrapper re-run wrote only its own separate-path record",
+ "diff_examples_nontiming": [],
+ "verdict": "PASS"
+}
