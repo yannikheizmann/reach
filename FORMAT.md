@@ -22,25 +22,23 @@ overlaps.
                edges. Paths are relative to the entry folder
                ("." = the entry folder itself).
   research/    THE ENTRY FOLDER — the single folder the graph lives
-               in. Looked up by its ROOT.md file (any name works;
-               "research" is the convention). Everything beside it
+               in (looked up as research/). Everything beside it
                (git, meta, tools, logs) is project context.
-    ROOT.md    REQUIRED. What the ROOT NODE says: the broad
-               question or research goal everything traces back to.
-               Plain markdown: the first `# heading` (or first
-               line) becomes the root node's title; the whole file
-               is its content.
+    META.md    REQUIRED. The root node's description file —
+               same file name as every node: what the ROOT says (a
+               broad question / research goal) is its description.
+               First `# heading` = title; whole file = content.
     <family>/  THE FIRST FAN-OUT: one folder per big research
-               field the work falls under.
+               field the work falls under (each with its own
+               META.md: title + description).
       ...      Then research structure, nested arbitrarily deep:
                subdirections → hypotheses → tests, experiments,
                results — grouped by what they investigate, not by
                what kind of document they are.
 ```
 
-The entry folder is *discovered*, not configured: the crawler looks
-for the child folder of the project root that contains a `ROOT.md`
-file (preferring `research/`).
+The entry folder is looked up as `research/` (else: the unique child
+folder carrying a `META.md`).
 
 **Organize by research structure, not by document kind.** A
 hypothesis folder holds its record, its test/audit units, and its
@@ -151,6 +149,6 @@ entry-relative paths; "." is the root node.
 2. Index files are strictly additive — they refine, never replace
    content; every file stays reachable on its node.
 3. The crawler reports dangling edges instead of guessing.
-4. A project with only `research/ROOT.md` still renders (one node).
+4. A project with only `research/META.md` still renders (one node).
 5. An EMPTY folder (nothing but `.gitkeep` inside) is scaffold, not
    a node — it appears in the graph when content fills it.

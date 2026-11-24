@@ -56,22 +56,25 @@ my-research/
   GOAL.md            # required: the project charter (★ in the app)
   GRAPH.json         # optional: nodes{path: metadata}, edges[...]
   research/          # THE entry folder — the graph lives in here
-    ROOT.md            # required: what the root node says (a broad
-                     #   question or research goal)
-    strand-a/        # big research topics, nested arbitrarily deep:
-      subproblem/    #   strand -> subproblem -> hypothesis ->
-        hypothesis/  #   its record, tests and experiments together
-          node.json  #   (metadata)
-          edges.json #   (cross-links to other nodes)
+    META.md          # required: the root node's description (a broad
+                     #   question or research goal; first # = title)
+    family-a/        # the first fan-out: big research FIELDS
+      META.md        #   every node folder: first # = display title,
+                     #   body = description (markdown)
+      subproblem/    #   then research structure, nested arbitrarily
+        hypothesis/  #   deep: direction -> hypothesis -> its record,
+          META.md    #   tests and experiments together
+          ...        #   (node.json/edges.json optional: machine
+                     #   metadata and typed cross-links)
 ```
 
 Organize the tree by **research structure, not document kind** —
 that grouping is exactly what the graph is meant to reveal.
 Everything is additive: a project with only a `GOAL.md` and a
-`research/ROOT.md` still renders; index files refine, they never
+`research/META.md` still renders; index files refine, they never
 replace content; every file of every folder stays listed on its
-node. Projects without a `ROOT.md` keep the v1 behavior (the
-project root is the graph).
+node. Every node folder — the root included — carries a `META.md`
+with its display title and description.
 
 ## The webapp architecture (interfaces first)
 

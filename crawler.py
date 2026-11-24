@@ -6,8 +6,9 @@ The project structure this parses (the "NN" format):
     <project>/
       GOAL.md        project charter (project context, not a node)
       GRAPH.json     optional project-level index (entry-relative paths)
-      research/      THE entry folder — looked up by its ROOT.md
-        ROOT.md      what the root node says (a broad question / goal)
+      research/      THE entry folder
+        META.md      the root node's description (a broad question /
+                     goal) — every folder, root included, has a META.md
         <family>/    the first fan-out: the big research fields
           ...       subdirections / hypotheses / units, arbitrary depth
 
@@ -61,22 +62,24 @@ def load_json(path):
 
 
 def find_entry(root):
-    """The entry folder: the project-root child folder containing
-    ROOT.md. The conventional name is research/. Returns the folder
-    name, or None if the project does not match the format."""
+    """The entry folder: by convention the project-root child folder
+    named research/; if absent, the unique child folder carrying a
+    META.md. Every node — the root included — is described by a
+    META.md in its folder. Returns the folder name, or None."""
     try:
         entries = sorted(os.listdir(root))
     except OSError:
         return None
+    if os.path.isdir(os.path.join(root, "research")) and \
+            os.path.isfile(os.path.join(root, "research", "META.md")):
+        return "research"
     candidates = [e for e in entries
                   if e not in DEFAULT_IGNORE
                   and os.path.isdir(os.path.join(root, e))
-                  and os.path.isfile(os.path.join(root, e, "ROOT.md"))]
-    if "research" in candidates:
-        return "research"
+                  and os.path.isfile(os.path.join(root, e, "META.md"))]
     if len(candidates) > 1:
-        print("  warning: multiple ROOT.md entry folders (%s) — using %s"
-              % (", ".join(candidates), candidates[0]))
+        print("  warning: multiple META.md entry folders (%s) — "
+              "using %s" % (", ".join(candidates), candidates[0]))
     return candidates[0] if candidates else None
 
 
@@ -121,7 +124,7 @@ class Graph:
         self.entry = find_entry(self.root)
         if not self.entry:
             sys.exit("error: %s does not match the format — expected a "
-                     "research/ entry folder containing ROOT.md"
+                     "research/ entry folder containing META.md"
                      % self.root)
         self.base = os.path.join(self.root, self.entry)
         g = load_json(os.path.join(self.root, "GRAPH.json")) or {}
@@ -137,11 +140,12 @@ class Graph:
             if os.path.isfile(os.path.join(self.base, rel)):
                 self.declared_files[rel] = m if isinstance(m, dict) else {}
 
-        # the root node: what ROOT.md says
-        root_text = read_text(os.path.join(self.base, "ROOT.md"))
+        # the root node: the entry folder's META.md (same file name
+        # as every other node's description file)
+        root_text = read_text(os.path.join(self.base, "META.md"))
         rmeta = self.meta.get("nodes", {}).get(".", {}) or {}
         root_files = [f for f in sorted(os.listdir(self.base))
-                      if f != "ROOT.md"
+                      if f != "META.md"
                       and os.path.isfile(os.path.join(self.base, f))]
         self.nodes["."] = {
             "id": ".", "parent": None, "depth": 0, "path": ".",
@@ -149,7 +153,7 @@ class Graph:
             "title": rmeta.get("title") or first_heading(root_text)
             or mi.get("title") or self.entry,
             "status": rmeta.get("status"), "summary": rmeta.get("summary"),
-            "doc": "ROOT.md", "docText": root_text,
+            "doc": "META.md", "docText": root_text,
             "files": root_files, "isFile": False,
         }
         self._walk(self.base, ".", 1)

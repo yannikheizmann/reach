@@ -13,11 +13,15 @@ project is structured; FORMAT.md is the concise public spec.)
   the graph lives in. Everything next to it (git, meta, tools,
   logs) is project context, not part of the graph.
 
-## D2 — The root node (2026-11-24)
+## D2 — The root node (2026-11-24, revised: uniform META.md)
 
-- `research/ROOT.md` marks the entry folder and **is** the root
-  node's content: a broad question or a research goal. First
-  heading = the node's title; the whole file = its content.
+- The root is not special in file terms: the entry folder
+  `research/` carries **the same `META.md`** every node carries.
+  Its content is what the ROOT says: a broad question or a
+  research goal. First heading = the node's title; the whole file
+  = its content.
+- The entry folder is looked up as `research/` (fallback: the
+  unique child folder carrying a `META.md`).
 
 ## D3 — Level 1: the big research fields ("families") (2026-11-24)
 
