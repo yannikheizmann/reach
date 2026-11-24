@@ -369,13 +369,9 @@ The convention that keeps the tree agent-writable and readable:
   reasoning steps are carried **in the text itself** (in
   `.summary` and friends), stated in domain terms.
 - Consequence for shared material: instruments (machinery) and
-  corpora are **working-layer files** (D22 resolution 2) — plain
-  code/data wherever the working experiments keep them, no
-  dedicated node kind, no special branch. Their use is described
-  in the using node's own formal text (what was used and why it
-  is apt, in domain terms); the files' whereabouts are structure,
-  not prose. Resolves the "shared instruments & corpora home"
-  question without new machinery.
+  corpora are working-layer candidates — where they concretely
+  live (plain files vs graph nodes) is item 3 of the open
+  structural list and NOT resolved by this convention alone.
 
 ## D22 — Resolutions of the open structural questions (2026-11-24)
 
