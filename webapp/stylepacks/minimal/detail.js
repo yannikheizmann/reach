@@ -432,41 +432,69 @@ export const DetailPanel = {
   },
 
   /** the connections overview as a top-down tree: a dot for
-   *  the node we are on, the graph's own connector lines
-   *  dropping away beneath it, and each connection's name
-   *  written straight down its strand — a small arrow at the
-   *  top marks whether it leads out or comes in */
+   *  the node we are on, a sigmoid connector (the graph's own
+   *  strand style) running from it to the top of each
+   *  connection's name — wrapped like a node label, written
+   *  straight down in short vertical lines; a small arrow
+   *  marks whether it leads out or comes in */
   _connViz(rest) {
     const { model } = this.ctx.getState();
-    const n = rest.length;
+    const wrap = (s, max) => {
+      const out = [];
+      let cur = "";
+      for (const w of s.split(/\s+/)) {
+        if (cur && (cur + " " + w).length > max) { out.push(cur); cur = w; }
+        else cur = cur ? cur + " " + w : w;
+      }
+      if (cur) out.push(cur);
+      return out;
+    };
     const info = rest.map(([e, dir]) => {
       const oid = dir === "out" ? e.to : e.from;
       const o = model.get(oid);
       return { id: oid, arrow: dir === "out" ? "→" : "←",
                name: (o && o.title) || oid, note: e.note || "" };
-    });
-    const chars = Math.max(...info.map(r =>
-      r.name.length + (r.note ? r.note.length + 2 : 0)));
-    const W = 620, cy = 10, ry = 40;
-    const H = ry + chars * 7 + 34;
-    const x = (i) => n === 1 ? W / 2 : 40 + i * (W - 80) / (n - 1);
-    let inner = `<circle class="conn-root" cx="${W / 2}" cy="${cy}" r="4"/>`;
-    info.forEach((r, i) => {
-      const xi = x(i);
-      const L = chars * 7 + 12;
-      inner += `<polyline class="conn-strand"` +
-        ` points="${W / 2},${cy + 6} ${xi},${ry - 6} ${xi},${ry + L}"/>` +
-        `<text class="conn-arrow" x="${xi}" y="${ry - 12}"` +
-        ` text-anchor="middle">${r.arrow}</text>` +
-        `<text class="edge-link" data-id="${r.id}"` +
-        ` x="${xi - 5}" y="${ry + 6}"` +
-        ` transform="rotate(90 ${xi - 5} ${ry + 6})">` +
-        esc(r.name) +
-        (r.note
-          ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
-          : "") +
-        `</text>`;
-    });
+    }).map(r => ({ ...r, lines: wrap(r.name, 14) }));
+    const LH = 15, ADV = 7, GAP = 24;   // column pitch, per-char
+    // descent, block gap
+    const total = info.reduce((s, r) => s + r.lines.length * LH + GAP, 0);
+    const W = Math.max(620, total + 40);
+    const cx = W / 2, cy = 12, top = 74; // text top — a good stretch
+    // of sigmoid between the dot and the names
+    const colH = (r, j) =>
+      (j === r.lines.length - 1 && r.note
+        ? r.lines[j].length * ADV + r.note.length * 5.4 + 6
+        : r.lines[j].length * ADV);
+    const maxH = Math.max(...info.flatMap(r =>
+      r.lines.map((_, j) => colH(r, j))));
+    const H = top + maxH + 30;
+    const midy = (cy + 6 + top - 26) / 2;
+    let x = (W - total) / 2;
+    let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
+    for (const r of info) {
+      const k = r.lines.length;
+      const blockCx = x + (k * LH + GAP) / 2;
+      // the sigmoid: leaves the dot straight down, bends
+      // horizontal, arrives straight into the name
+      let g = `<path class="conn-strand"` +
+        ` d="M ${cx},${cy + 6}` +
+        ` C ${cx},${midy} ${blockCx},${midy} ${blockCx},${top - 26}"/>` +
+        `<text class="conn-arrow" x="${blockCx}" y="${top - 11}"` +
+        ` text-anchor="middle">${r.arrow}</text>`;
+      r.lines.forEach((line, j) => {
+        const colx = blockCx - k * LH / 2 + j * LH + LH / 2 - 5;
+        g += `<text class="edge-link" data-id="${r.id}"` +
+          ` x="${colx}" y="${top}"` +
+          ` transform="rotate(90 ${colx} ${top})">` +
+          esc(line) +
+          (j === k - 1 && r.note
+            ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
+            : "") +
+          `</text>`;
+      });
+      inner += `<g class="conn-block">${g}</g>`;
+      x += k * LH + GAP;
+    }
     return `<svg class="conn-viz" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
   },
 
