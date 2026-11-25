@@ -299,7 +299,7 @@ body {
 .detail-fold-head {
   display: flex; align-items: center; gap: 8px;
   width: 100%; border: none; background: none; cursor: pointer;
-  padding: 9px 0; margin: 0 0 2px;
+  padding: 9px 0; margin: 0;
   font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif);
   letter-spacing: .12em;
   text-transform: uppercase; color: var(--rose, var(--fg));
@@ -332,7 +332,10 @@ body {
   font-size: clamp(14px, 1.1vw, 22px); }
 .detail-doc th, .detail-doc td {
   border: 1px solid var(--border); padding: 5px 9px; }
-.detail-sections { margin-top: 14px; }
+/* one rhythm for every fold: the same margin above the first
+   section as between the sections, whatever is open */
+.detail-sections { margin-top: 6px; }
+.detail-sections .detail-fold + .detail-fold { margin-top: 6px; }
 .detail-sections h3 {
   font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); letter-spacing: .12em;
   text-transform: uppercase; color: var(--rose, var(--fg));
