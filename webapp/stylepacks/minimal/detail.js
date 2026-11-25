@@ -16,6 +16,8 @@ export const DetailPanel = {
     this.tabs = [];        // [{ hist: [node ids], pos }]
     this.active = -1;      // index into tabs
     this._menuEl = null;
+    this._shownId = null;      // the node currently rendered
+    this._openFolds = new Map();  // node id -> Set(open fold labels)
     el.innerHTML =
       `<div class="detail-chrome">
          <button class="nav-btn nav-back" title="back">‹</button>
@@ -50,12 +52,20 @@ export const DetailPanel = {
     this._foldDoc = this._fold.querySelector(".detail-doc");
     this._inner = el.querySelector(".detail-inner");
     // one delegated listener drives every fold — the summary one
-    // mounted here and any rendered later (literature)
+    // mounted here and any rendered later (literature); rendered
+    // folds remember their open state per node, so returning to
+    // a node restores them as they were left
     el.addEventListener("click", (ev) => {
       const h = ev.target.closest(".detail-fold-head");
       if (!h) return;
-      const open = h.closest(".detail-fold").classList.toggle("open");
+      const fold = h.closest(".detail-fold");
+      const open = fold.classList.toggle("open");
       h.setAttribute("aria-expanded", String(open));
+      if (!this._shownId || !this._sections.contains(fold)) return;
+      const label = h.querySelector("span").textContent;
+      let s = this._openFolds.get(this._shownId);
+      if (!s) { s = new Set(); this._openFolds.set(this._shownId, s); }
+      open ? s.add(label) : s.delete(label);
     });
     // right-click a link → its context menu; middle-click → new tab
     el.addEventListener("contextmenu", (ev) => {
@@ -242,6 +252,7 @@ export const DetailPanel = {
     // as its own tab in the panel, not as the selected node
     if (node.kind === "literature" && !(kids && kids.length))
       return this._renderPaper(node);
+    this._shownId = node.id;
     const el = this.el;
     el.querySelector(".detail-title").textContent = node.title;
     const abs = el.querySelector(".detail-summary");
@@ -257,6 +268,7 @@ export const DetailPanel = {
       this._fold.hidden = true;
     }
     this._sections.innerHTML = this._connections(node, false);
+    this._restoreFolds();
     this._bindLinks();
     this._inner.scrollTop = 0;
   },
@@ -265,6 +277,7 @@ export const DetailPanel = {
    *  abstract underneath it, the authors and venue below — and
    *  never the note's prose */
   _renderPaper(node) {
+    this._shownId = node.id;
     const el = this.el;
     el.querySelector(".detail-title").textContent =
       node.paperTitle || node.title;
@@ -281,6 +294,7 @@ export const DetailPanel = {
     au.hidden = !who.length;
     this._fold.hidden = true;
     this._sections.innerHTML = this._connections(node, true);
+    this._restoreFolds();
     this._bindLinks();
     this._inner.scrollTop = 0;
   },
@@ -340,6 +354,20 @@ export const DetailPanel = {
     if (entries.length)
       html += fold("literature", entries.map(litRow).join(""));
     return html;
+  },
+
+  /** re-open the folds this node's view was left with — the
+   *  dropdowns survive navigation instead of collapsing */
+  _restoreFolds() {
+    const s = this._openFolds.get(this._shownId);
+    if (!s) return;
+    this._sections.querySelectorAll(".detail-fold").forEach(f => {
+      if (!s.has(f.querySelector(".detail-fold-head span").textContent))
+        return;
+      f.classList.add("open");
+      f.querySelector(".detail-fold-head")
+        .setAttribute("aria-expanded", "true");
+    });
   },
 
   /** links route by what they lead to: a paper opens the next

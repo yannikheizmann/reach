@@ -346,6 +346,29 @@ export class App {
         secondTitle !== firstTitle,
         backTitle + " | " + fwdTitle));
     }
+    // dropdown folds remember their open state: navigate away and
+    // back — the fold must still be open (regression guard)
+    {
+      let foldId = null;
+      for (const id of [...this.visibleIds()].slice(0, 30)) {
+        if (m.get(id).kind === "literature") continue;
+        this.select(id);
+        if (this._els.detail.querySelector(
+            ".detail-sections .detail-fold")) { foldId = id; break; }
+      }
+      if (foldId) {
+        this._els.detail
+          .querySelector(".detail-sections .detail-fold-head").click();
+        const otherId = [...this.visibleIds()].find(
+          id => id !== foldId && m.get(id).kind !== "literature");
+        this.select(otherId);
+        this.select(foldId);
+        const fold = this._els.detail.querySelector(
+          ".detail-sections .detail-fold");
+        checks.push(t("fold state survives navigation",
+          !!fold && fold.classList.contains("open"), foldId));
+      }
+    }
     // navigate into a collapsed subtree from outside
     if (this.state.collapsed.size) {
       const c = [...this.state.collapsed][0];
