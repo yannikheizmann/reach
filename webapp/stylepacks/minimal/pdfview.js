@@ -18,11 +18,11 @@ export function createPdfView(el) {
     `<button class="pdf-btn pz-in" title="zoom in">+</button>` +
     `</div>` +
     `<div class="pdfview-find">` +
-    `<input class="pf-q" placeholder="search in paper"` +
-    ` spellcheck="false" />` +
     `<button class="pdf-btn pf-prev" title="previous match">‹</button>` +
     `<span class="pf-count"></span>` +
     `<button class="pdf-btn pf-next" title="next match">›</button>` +
+    `<input class="pf-q" placeholder="search in paper"` +
+    ` spellcheck="false" />` +
     `</div>` +
     `</div>` +
     `<div class="pdfview-pages"></div>`;
@@ -32,12 +32,22 @@ export function createPdfView(el) {
   const count = el.querySelector(".pf-count");
   const input = el.querySelector(".pf-q");
 
+  // the container itself: the panel reports fold visibility via
+  // show() — a clipped-away viewer renders nothing until told
+  let visible = null;   // unknown until the panel says
+  const ro = new ResizeObserver(() => renderVisible());
+  ro.observe(cont);
+
   let doc = null, url = null, token = 0;
   let scale = 1;
-  let pages = [];          // { i, div, canvas, hl, dirty }
-  let textIndex = null;    // per page: { text, items, baseH }
+  let pages = [];          // { i, div, canvas, tl, tlBuilt, rendered, ... }
+  let textIndex = null;    // per page: { text, items }
   let matches = [], mi = -1;
+  let curPage = -1;       // the page carrying the red mark
   let io = null;
+
+  const esc = (s) => s.replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   // ---- documents are shared per url: re-opening a paper is
   // instant and the worker does the parsing once
@@ -62,17 +72,18 @@ export function createPdfView(el) {
       const div = document.createElement("div");
       div.className = "pdfview-pg";
       div.dataset.i = i;
-      div.innerHTML = `<canvas></canvas><div class="pdfview-hl"></div>`;
+      div.innerHTML = `<canvas></canvas>`;
       div.style.width = vp.width * scale + "px";
       div.style.height = vp.height * scale + "px";
       cont.appendChild(div);
       pages.push({ i, div, canvas: div.querySelector("canvas"),
-                   hl: div.querySelector(".pdfview-hl"),
+                   tl: null, tlBuilt: false, rendered: false,
                    baseW: vp.width, baseH: vp.height, dirty: true });
     }
     if (io) io.disconnect();
     io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) renderPage(+e.target.dataset.i);
+      if (e.isIntersecting && visible)
+        renderPage(+e.target.dataset.i);
     }), { root: cont, rootMargin: "600px" });
     pages.forEach(p => io.observe(p.div));
     renderVisible();
@@ -94,12 +105,20 @@ export function createPdfView(el) {
       const ctx = p.canvas.getContext("2d");
       ctx.scale(dpr, dpr);
       page.render({ canvasContext: ctx, viewport: vp }).promise
-        .then(() => drawHl(i))
+        .then(() => {
+          p.rendered = true;
+          if (matches.length) {
+            ensureTl(i - 1);
+            applyHl(i - 1);
+          }
+        })
         .catch(() => {});
     }).catch(() => {});
   }
 
   function renderVisible() {
+    // render nothing until the panel confirms the view is shown
+    if (!visible || !cont.clientHeight) return;
     const cr = cont.getBoundingClientRect();
     pages.forEach(p => {
       const r = p.div.getBoundingClientRect();
@@ -117,14 +136,14 @@ export function createPdfView(el) {
     val.textContent = Math.round(s * 100) + "%";
     pages.forEach(p => {
       p.dirty = true;
+      p.rendered = false;
       p.div.style.width = p.baseW * scale + "px";
       p.div.style.height = p.baseH * scale + "px";
       p.canvas.width = 0;         // cleared until re-rendered
-      p.hl.innerHTML = "";
+      if (p.tl) { p.tl.remove(); p.tl = null; p.tlBuilt = false; }
     });
     renderVisible();
     cont.scrollTop = frac * cont.scrollHeight;
-    drawAllHl();
   }
   el.querySelector(".pz-out").addEventListener("click", () =>
     setScale(scale / 1.25));
@@ -150,49 +169,101 @@ export function createPdfView(el) {
     }
   }
 
-  // approximate rects for a match: per-char advance is taken to
-  // be the item width spread over its characters — precise
-  // enough to sit on the found words
-  function rectsFor(pi, start, end) {
-    const pg = textIndex[pi], out = [];
-    for (const it of pg.items) {
-      const s = Math.max(start, it.start);
-      const e = Math.min(end, it.start + it.str.length);
-      if (e <= s) continue;
-      const cw = it.w / it.str.length;
-      const dx = cw * (s - it.start);
-      out.push({ x: (it.x + dx) * scale,
-                 y: (pages[pi].baseH - it.y - it.h) * scale,
-                 w: cw * (e - s) * scale, h: it.h * scale });
-    }
-    return out;
-  }
-
-  // baseH per page lives on the page records; textIndex aligns
-  // with pages by index
-  function drawHl(pi) {
+  // ---- the highlight: a real text layer ---------------------
+  // Each pdf text run becomes an invisible positioned span holding
+  // the actual glyphs; every run is stretched to its true pdf
+  // width. A match is wrapped in an inline element inside its
+  // run — so the colour sits precisely behind the found words,
+  // with the text showing through, not a rect painted over them.
+  function ensureTl(pi) {
     const p = pages[pi];
-    if (!p) return;
-    const mine = matches.map((m, k) => [m, k])
-      .filter(([m]) => m.page === pi);
-    p.hl.innerHTML = mine.map(([m, k]) => rectsFor(pi, m.start, m.end)
-      .map(r => `<span${k === mi ? ' class="cur"' : ""}` +
-        ` style="left:${r.x}px;top:${r.y}px;width:${r.w}px;` +
-        `height:${r.h}px"></span>`).join("")).join("");
+    if (!p || p.tlBuilt || !textIndex) return;
+    p.tlBuilt = true;
+    const pg = textIndex[pi];
+    const tl = document.createElement("div");
+    tl.className = "pdfview-tl";
+    p.tl = tl;
+    const frag = document.createDocumentFragment();
+    pg.items.forEach((it) => {
+      const s = document.createElement("span");
+      s.textContent = it.str;
+      const fs = it.h * scale;
+      s.style.left = it.x * scale + "px";
+      s.style.top = ((p.baseH - it.y) * scale - fs * .8) + "px";
+      s.style.fontSize = fs + "px";
+      frag.appendChild(s);
+    });
+    tl.appendChild(frag);
+    p.div.appendChild(tl);
+    // one reflow, then stretch each run to its true pdf width
+    pg.items.forEach((it, j) => {
+      const s = tl.children[j];
+      const w = it.w * scale;
+      const m = s.getBoundingClientRect().width;
+      if (w > 0 && m > 0) s.style.transform = "scaleX(" + (w / m) + ")";
+    });
   }
 
-  function drawAllHl() {
-    pages.forEach((_, pi) => drawHl(pi));
+  // wrap the matches of one page into its runs
+  function applyHl(pi) {
+    const p = pages[pi];
+    if (!p || !p.tlBuilt) return;
+    const pg = textIndex[pi];
+    const per = [];                // per item: [[from, to, cur]]
+    matches.forEach((m, k) => {
+      if (m.page !== pi) return;
+      for (let j = 0; j < pg.items.length; j++) {
+        const it = pg.items[j];
+        const s = Math.max(m.start, it.start);
+        const e = Math.min(m.end, it.start + it.str.length);
+        if (e <= s) continue;
+        (per[j] || (per[j] = [])).push([s - it.start, e - it.start,
+                                        k === mi]);
+      }
+    });
+    pg.items.forEach((it, j) => {
+      const span = p.tl.children[j];
+      const rs = per[j];
+      if (!rs || !rs.length) { span.textContent = it.str; return; }
+      rs.sort((a, b) => a[0] - b[0]);
+      let html = "", at = 0;
+      for (const [s, e, cur] of rs) {
+        html += esc(it.str.slice(at, s)) +
+          `<i class="hl${cur ? " cur" : ""}">` +
+          esc(it.str.slice(s, e)) + "</i>";
+        at = e;
+      }
+      span.innerHTML = html + esc(it.str.slice(at));
+    });
+  }
+
+  // re-apply the wraps wherever a layer exists; matched pages
+  // that are still blank get their layer when they render
+  function applyHlAll() {
+    pages.forEach((p, pi) => {
+      if (!p.rendered) return;
+      if (matches.some(m => m.page === pi)) {
+        ensureTl(pi);
+        applyHl(pi);
+      } else if (p.tlBuilt) applyHl(pi);
+    });
   }
 
   function gotoMatch() {
     if (mi < 0 || mi >= matches.length) return;
     const m = matches[mi];
     const p = pages[m.page];
-    p.div.scrollIntoView({ block: "center" });
-    drawAllHl();
-    const cur = p.hl.querySelector(".cur");
+    // re-wrap the page every time: the red mark must follow the
+    // walk even within one page
+    ensureTl(m.page);
+    applyHl(m.page);
+    // and lift it from the page we are leaving
+    if (curPage >= 0 && curPage !== m.page &&
+        pages[curPage].tlBuilt) applyHl(curPage);
+    curPage = m.page;
+    const cur = p.tl && p.tl.querySelector(".hl.cur");
     if (cur) {
+      cur.scrollIntoView({ block: "center" });
       cur.classList.add("pulse");
       setTimeout(() => cur.classList.remove("pulse"), 900);
     }
@@ -203,8 +274,9 @@ export function createPdfView(el) {
     const q = input.value.trim();
     clearTimeout(searchTimer);
     if (!q) {
-      matches = []; mi = -1; count.textContent = "";
-      drawAllHl(); return;
+      matches = []; mi = -1; curPage = -1; count.textContent = "";
+      pages.forEach((p, pi) => { if (p.tlBuilt) applyHl(pi); });
+      return;
     }
     searchTimer = setTimeout(async () => {
       await ensureIndex();
@@ -219,9 +291,10 @@ export function createPdfView(el) {
         }
       });
       mi = matches.length ? 0 : -1;
+      curPage = -1;
       count.textContent = matches.length
         ? (mi + 1) + "/" + matches.length : "0";
-      drawAllHl();
+      applyHlAll();
       if (mi >= 0) gotoMatch();
     }, 250);
   }
@@ -245,10 +318,15 @@ export function createPdfView(el) {
   });
 
   return {
-    load,
+    load, el,
+    show(v) {
+      visible = v;
+      if (v) renderVisible();
+    },
     destroy() {
       token++;
       if (io) io.disconnect();
+      ro.disconnect();
     },
   };
 }

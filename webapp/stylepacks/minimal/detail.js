@@ -67,6 +67,9 @@ export const DetailPanel = {
       const fold = h.closest(".detail-fold");
       const open = fold.classList.toggle("open");
       h.setAttribute("aria-expanded", String(open));
+      // the reader inside a pdf fold renders only while shown
+      if (this._foldView && fold.contains(this._foldView.el))
+        this._foldView.show(open);
       if (!this._shownId || !this._sections.contains(fold)) return;
       const label = h.querySelector("span").textContent;
       let s = this._openFolds.get(this._shownId);
@@ -362,6 +365,9 @@ export const DetailPanel = {
         slot.innerHTML = `<div class="pdf-frame"></div>`;
         this._foldView = createPdfView(slot.firstChild);
         this._foldView.load(url);
+        // it may still be hidden inside a closed fold — the
+        // fold toggle tells it when it is on screen
+        this._foldView.show(fold.classList.contains("open"));
       })
       .catch(() => this._pdfUnavailable(node));
   },
@@ -412,6 +418,7 @@ export const DetailPanel = {
     this._stageView = createPdfView(
       this._sections.querySelector(".pdf-stage"));
     this._stageView.load(url);
+    this._stageView.show(true);
     this._inner.scrollTop = 0;
   },
 
