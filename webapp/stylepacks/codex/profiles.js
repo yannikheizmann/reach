@@ -26,6 +26,7 @@ export const reachWeb = {
     "--accent": "#2A0000",
     "--accent-2": "#6F5252",
     "--cream": "#FFEAA5",
+    "--rose": "#DA8C8C",        // the reach accent (website --rose)
     "--signal": "#E5482D",      // novel / added / active
     "--shadow": "0 6px 20px rgba(42, 0, 0, .12)",
     "--shadow-side": "6px 0 24px rgba(42, 0, 0, .10)",
