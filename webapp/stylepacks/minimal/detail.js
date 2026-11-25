@@ -12,10 +12,9 @@ import { createPdfView } from "./pdfview.js";
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-// the folds that stand OPEN on a fresh node: the summary and
-// both connection lists. Everything else (the pdf dropdown)
-// starts closed — unless the visitor said otherwise
-const OPEN_BY_DEFAULT = new Set(["summary", "literature", "connections"]);
+// the folds that stand OPEN on a fresh node: the summary, both
+// connection lists, and the paper's pdf reader
+const OPEN_BY_DEFAULT = new Set(["summary", "literature", "connections", "pdf"]);
 
 export const DetailPanel = {
   meta: { name: "minimal/sheet", kind: "DetailPanel" },
@@ -28,7 +27,7 @@ export const DetailPanel = {
     this._menuEl = null;
     this._shownId = null;      // the node currently rendered
     // node id -> Map(fold label -> the visitor's last say, open
-    // or closed). Labels without a say fall to their default
+    // or closed). Labels without a say stand open
     this._foldState = new Map();
     el.innerHTML =
       `<div class="detail-chrome">
@@ -616,8 +615,7 @@ export const DetailPanel = {
   _restoreFolds() {
     const s = this._foldState.get(this._shownId);
     // every fold of the shown node: the visitor's last say when
-    // there is one, else the default — the summary and both
-    // connection lists stand open, the pdf starts closed
+    // there is one, else the default — they all stand open
     const folds = [...this._sections.querySelectorAll(".detail-fold")];
     if (this._fold && !this._fold.hidden) folds.push(this._fold);
     folds.forEach(f => {
