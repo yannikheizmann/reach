@@ -501,10 +501,10 @@ export const DetailPanel = {
       r.lines.map((_, j) => colLen(r, j))));
     const H = top + maxLen + 34;
     const midy = (cy + 6 + top - 24) / 2;
-    // the hover twin: a DARKER version of this node's own pastel
-    // — the same hue, deep enough to read clearly against the
-    // resting fill — text and outline light up in it
-    const deep = (hex) => {
+    // the hover twin: the node's own pastel, DARKENED — same
+    // hue, same saturation, less light. Nothing else changes
+    // on hover: no outline, the name keeps its ink
+    const darker = (hex) => {
       const [r, g, b] = [1, 3, 5].map(i =>
         parseInt(hex.slice(i, i + 2), 16) / 255);
       const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
@@ -515,8 +515,7 @@ export const DetailPanel = {
           : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
         h /= 6;
       }
-      if (s > .15) s = Math.max(s, .65);   // greys keep their calm
-      l = .46;
+      l = Math.max(.5, l - .18);
       const a = s * Math.min(l, 1 - l);
       const ch = (nn) => {
         const k = (nn + h * 12) % 12;
@@ -547,8 +546,12 @@ export const DetailPanel = {
       const isRoot = model.rootId() === r.id;
       const kc = !fam && !isRoot &&
         kindColor((model.get(r.id) || {}).kind);
-      const hi = fam ? deep(fam.fill)
-        : isRoot ? deep("#2A0000") : deep(kc.fill);
+      // the hub's color is a faint ink wash — its darker self is
+      // the same wash, stronger
+      const hi = fam ? darker(fam.fill)
+        : isRoot
+          ? "color-mix(in srgb, var(--fg) 16%, transparent)"
+          : darker(kc.fill);
       const frameStyle = fam
         ? `--frame:${fam.fill}`
         : isRoot
