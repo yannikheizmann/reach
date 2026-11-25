@@ -88,22 +88,9 @@ export const Renderer = {
       const round = ns.shape === "circle";
       return `<li>${sw(shape(ns, round ? 13 : 24, 13))}${esc(ns.kc.label)}</li>`;
     });
-    const order = Object.keys(P.status);
-    const stats = [...inView.status.keys()]
-      .sort((a, b) => order.indexOf(a) - order.indexOf(b))
-      .map(st => {
-        const ss = P.status[st];
-        const stroke = ss.active ? P.active : "var(--fg)";
-        return `<li>${sw(`<rect x="-12" y="-7" width="24" height="14"
-          rx="3" fill="var(--bg)"
-          stroke="${stroke}" stroke-width="${Math.max(ss.width, 1.6)}"
-          ${ss.dash ? `stroke-dasharray="${ss.dash}"` : ""}
-          ${ss.active ? `class="st-active"` : ""}
-          ${ss.fade ? `opacity="${ss.fade}"` : ""}/>`)}${esc(ss.label)}</li>`;
-      });
-    return `<section><h4>Kind</h4><ul>${kinds.join("")}</ul></section>` +
-      (stats.length
-        ? `<section><h4>Status</h4><ul>${stats.join("")}</ul></section>` : "");
+    // statuses no longer have a visual channel (the border was it);
+    // the legend shows kinds only
+    return `<section><h4>Kind</h4><ul>${kinds.join("")}</ul></section>`;
   },
 
   supportsLayout() { return false; },   // positions: Layouter slot
@@ -334,17 +321,13 @@ export const Renderer = {
       const y0 = -(lines.length - 1) / 2 * lh;
       const rx = ns.shape === "square" ? 0
         : ns.shape === "rect" ? t.box.radius : h / 2;
-      const fill = ss.hollow ? "var(--bg)" : kc.fill;
-      const stroke = sel ? "var(--fg)" : ns.stroke;
-      const sw = sel ? 2.6 : ss.hollow ? Math.max(ss.width, 1.8) : ss.width;
       const op = opStr(n.id);
       boxes.push(`<g data-id="${esc(n.id)}"
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(deg)})"${op}>
         <title>${esc(n.title)} — ${esc(kc.label)}${ns.status ? " · " + esc(ns.status) : ""}</title>
         <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"
-          rx="${f(rx)}" fill="${fill}"${sw ? ` stroke="${stroke}"
-          stroke-width="${sw}"${ss.dash && !sel ? ` stroke-dasharray="${ss.dash}"` : ""}` : ""}
-          ${ss.active ? `class="st-active"` : ""}/>
+          rx="${f(rx)}" fill="${kc.fill}"${sel
+          ? ` stroke="var(--fg)" stroke-width="2.6"` : ""}/>
         <text text-anchor="middle" fill="${kc.text}"
           font-weight="600" font-size="${f(size)}">${lines.map((l, i) =>
           `<tspan x="0" y="${f(y0 + i * lh + size * .35)}">${esc(l)}</tspan>`
