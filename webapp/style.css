@@ -26,8 +26,40 @@ body {
   display: flex;
   align-items: center;
   padding: 0 26px;
-  border-bottom: 1.5px solid var(--border);
   background: var(--bg-panel);
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow);
+}
+/* the soft edge (as on resotec): no border — the section simply
+   ends. A slight shadow grounds it, and a staggered blur ramp
+   dissolves the canvas content close underneath: four strips, each
+   blurring less and fading out later, so the blur is strongest at
+   the edge and melts away over 16px. */
+.edge-blur {
+  position: absolute; top: 100%; left: 0; right: 0;
+  height: 16px; pointer-events: none;
+}
+.edge-blur i { position: absolute; inset: 0; }
+.edge-blur i:nth-child(1) {
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  mask-image: linear-gradient(to bottom, #fff 0%, transparent 15%);
+  -webkit-mask-image: linear-gradient(to bottom, #fff 0%, transparent 15%);
+}
+.edge-blur i:nth-child(2) {
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, #fff 0%, transparent 35%);
+  -webkit-mask-image: linear-gradient(to bottom, #fff 0%, transparent 35%);
+}
+.edge-blur i:nth-child(3) {
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to bottom, #fff 0%, transparent 65%);
+  -webkit-mask-image: linear-gradient(to bottom, #fff 0%, transparent 65%);
+}
+.edge-blur i:nth-child(4) {
+  backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px);
+  mask-image: linear-gradient(to bottom, #fff 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #fff 0%, transparent 100%);
 }
 .hdr-brand { display: flex; align-items: center; gap: 14px; }
 .hdr-logo { width: 32px; height: 32px; fill: var(--fg); }

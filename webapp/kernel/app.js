@@ -86,7 +86,12 @@ export class App {
     this._els.header.innerHTML =
       `<span class="hdr-brand">` +
       `<svg class="hdr-logo" viewBox="-118 -118 236 236">${petals}</svg>` +
-      `<span class="wordmark">reach</span></span>`;
+      `<span class="wordmark">reach</span></span>` +
+      // the soft edge: strips below the bar that blur the canvas
+      // right underneath it, each a little less and fading a little
+      // later — strongest at the edge, melting away (as on resotec)
+      `<span class="edge-blur" aria-hidden="true">` +
+      `<i></i><i></i><i></i><i></i></span>`;
     this._els.main = document.getElementById("app-main");
     // 2. theme
     const theme = reg.resolve("Theme");
