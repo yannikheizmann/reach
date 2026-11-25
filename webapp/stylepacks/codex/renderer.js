@@ -384,7 +384,10 @@ export const Renderer = {
         }
         // trunks leave the hub rim at a twisted angle (a swirl);
         // every other link — satellites included — leaves its
-        // parent's outer tip, then swings into the child's inner tip
+        // parent's outer tip, then swings into the child's inner tip.
+        // The link wears the family STRAND TINT of the subtree it
+        // feeds — the same hue those nodes carry on the graph
+        const tint = famTint.get(e.to);
         const aOut = a.r ? a.r + (da ? da.w : 0) / 2 : hub.r;
         const bIn = b.r - (db ? db.w : 0) / 2;
         const a0 = a.r ? a.a : b.a - t.link.twist;
@@ -396,7 +399,7 @@ export const Renderer = {
         const p1 = pol(b.a, bIn);
         tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
           `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
-          ` stroke="${t.link.color}"${opStr(e.to)}/>`);
+          ` stroke="${tint ? tint.fill : t.link.color}"${opStr(e.to)}/>`);
       } else {
         const q = 1 - t.link.crossPull;
         const co = (lit.size && dimOf(e.from) === 1 && dimOf(e.to) === 1

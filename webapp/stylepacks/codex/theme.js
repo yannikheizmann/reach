@@ -117,12 +117,14 @@ export const Theme = {
       fixed: { fitLayer: 1, fitSlack: 0.62,
         fade: [1, 1, 0.32, 0.08, 0.02] },
       link: {
-        color: PROFILE.link.color,   // one neutral color, all boxes
+        color: PROFILE.link.color,   // neutral ink — attributes,
+        //                              and anything without a family
         swing: 0.4,        // control-arm share of the span: small =
         //                  long straight ends, bend in the middle
         twist: 0.5,        // radians the trunks swirl out of the hub
         minSwing: 26,      // minimum sigmoid bend for short hops (px)
-        width: 1.5, opacity: .6,
+        width: 2.1, opacity: .75,   // family strands carry color now:
+        //                           a touch more weight to show it
         crossWidth: .7, crossOpacity: .25, crossColor: PROFILE.link.crossColor,
         crossPull: 0.35,   // how far cross-links bend to the center
       },
