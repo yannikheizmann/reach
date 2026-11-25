@@ -494,8 +494,12 @@ export const Renderer = {
         const ns2 = t.nodeStyle(m, s.id);
         inView.kind.set(ns2.kc.label, ns2);
         if (ns2.status) inView.status.set(ns2.status, ns2);
+        // the lift survives selection: the selected node's badges
+        // (or the selected badge itself) stay presented as long
+        // as the selection lasts — baked, not a hover fling
+        const lifted = sel || state.selection === s.id;
         return `<g data-id="${esc(s.id)}"` +
-          ` class="badge${dimOf(s.id) < 1 ? " dim" : ""}">` +
+          ` class="badge${dimOf(s.id) < 1 ? " dim" : ""}${lifted ? " lift" : ""}">` +
           `<title>${esc(s.n.title)} — ${esc(ns2.kc.label)}</title>` +
           `<g transform="translate(0,${f(-h / 2)})"><g class="badge-dot">` +
           // the bar: a soft chrome halo around the lifted dot —
@@ -556,6 +560,8 @@ export const Renderer = {
     this._key = [...visible].sort().join("|");
     this._hovId = null;   // the overlay's elements died with the
     //                        redraw; the next pointerover re-lights
+    this._selId = state.selection || null;   // the hover pass
+    //        must never unlift the selection's presented badges
     this.fit();
     this._laid = true;
   },
@@ -759,11 +765,16 @@ export const Renderer = {
         onSpine(el.dataset.a) && onSpine(el.dataset.b)
           ? el.dataset.full || "" : el.dataset.ghost || "";
     }
-    // the hovered node's badges grow and rise — a superscript
-    // lifting off the crown of the node
-    for (const el of this.svg.querySelectorAll("g.badge"))
-      el.classList.toggle("lift",
-        !!id && el.parentNode.getAttribute("data-id") === id);
+    // the hovered node's badges grow and rise — and the
+    // SELECTION's stay presented: the baked lift survives any
+    // hover flutter (its owner, or the badge itself, selected)
+    const selId = this._selId;
+    for (const el of this.svg.querySelectorAll("g.badge")) {
+      const oid = el.parentNode.getAttribute("data-id");
+      el.classList.toggle("lift", oid === selId ||
+        el.getAttribute("data-id") === selId ||
+        (!!id && oid === id));
+    }
   },
 
   _bindPointer() {
