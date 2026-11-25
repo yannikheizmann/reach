@@ -31,10 +31,13 @@ export const DetailPanel = {
     this._fold = el.querySelector(".detail-fold");
     this._foldDoc = this._fold.querySelector(".detail-doc");
     this._inner = el.querySelector(".detail-inner");
-    el.querySelector(".detail-fold-head").addEventListener("click", () => {
-      const open = this._fold.classList.toggle("open");
-      el.querySelector(".detail-fold-head")
-        .setAttribute("aria-expanded", String(open));
+    // one delegated listener drives every fold — the summary one
+    // mounted here and any rendered later (literature)
+    el.addEventListener("click", (ev) => {
+      const h = ev.target.closest(".detail-fold-head");
+      if (!h) return;
+      const open = h.closest(".detail-fold").classList.toggle("open");
+      h.setAttribute("aria-expanded", String(open));
     });
   },
 
@@ -53,22 +56,39 @@ export const DetailPanel = {
     } else {
       this._fold.hidden = true;
     }
-    let html = "";
+    // connections split by what they lead to: literature (the
+    // _literature bundles and the papers) folds away into its own
+    // dropdown, everything else stays open under connections
     const outs = model.incident(node.id).filter(e => e.from === node.id);
     const ins = model.incident(node.id).filter(e => e.to === node.id);
-    if (outs.length || ins.length) {
-      const link = (e, dir) => {
-        const other = model.get(dir === "out" ? e.to : e.from);
-        return `<span class="edge-link" data-id="${dir === "out" ? e.to : e.from}">${other ? other.title : (dir === "out" ? e.to : e.from)}</span>` +
-          `<span class="edge-type">${e.type}</span>`;
-      };
-      html += `<h3>connections</h3><div class="edge-list">` +
-        outs.map(e => `<div class="edge-row">→ ${link(e, "out")}` +
-          `${e.note ? `<span class="edge-note">${e.note}</span>` : ""}</div>`).join("") +
-        ins.map(e => `<div class="edge-row">← ${link(e, "in")}` +
-          `${e.note ? `<span class="edge-note">${e.note}</span>` : ""}</div>`).join("") +
-        `</div>`;
+    const lit = [], rest = [];
+    for (const [e, dir] of [...outs.map(e => [e, "out"]),
+                            ...ins.map(e => [e, "in"])]) {
+      const other = model.get(dir === "out" ? e.to : e.from);
+      (other && other.kind === "literature" ? lit : rest).push([e, dir]);
     }
+    const row = ([e, dir]) => {
+      const oid = dir === "out" ? e.to : e.from;
+      const other = model.get(oid);
+      return `<div class="edge-row">${dir === "out" ? "→" : "←"} ` +
+        `<span class="edge-link" data-id="${oid}">` +
+        `${other ? other.title : oid}</span>` +
+        (e.note ? `<span class="edge-note">${e.note}</span>` : "") +
+        `</div>`;
+    };
+    const fold = (label, rows) =>
+      `<div class="detail-fold"><button class="detail-fold-head"` +
+      ` aria-expanded="false"><svg class="detail-fold-chv" width="9"` +
+      ` height="9" viewBox="0 0 8 8"><path d="M2 1l4 3-4 3"` +
+      ` fill="none" stroke="currentColor" stroke-width="1.4"/></svg>` +
+      `<span>${label}</span></button>` +
+      `<div class="detail-fold-body"><div>${rows}</div></div></div>`;
+    let html = "";
+    if (rest.length)
+      html += `<h3>connections</h3><div class="edge-list">` +
+        rest.map(row).join("") + `</div>`;
+    if (lit.length)
+      html += fold("literature", lit.map(row).join(""));
     this._sections.innerHTML = html;
     this._sections.querySelectorAll(".edge-link").forEach(s =>
       s.addEventListener("click", () => this.ctx.select(s.dataset.id)));

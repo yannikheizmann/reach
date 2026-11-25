@@ -241,7 +241,8 @@ body {
   transition: grid-template-rows .25s ease;
 }
 .detail-fold.open .detail-fold-body { grid-template-rows: 1fr; }
-.detail-fold-body > .detail-doc { overflow: hidden; }
+.detail-fold-body > * { overflow: hidden; }
+.detail-fold .edge-row { padding: 5px 0 5px 4px; }
 .detail-doc {
   font: 400 clamp(17px, 1.3vw, 26px)/1.6 var(--lmr, Georgia, serif);
   color: var(--fg);
