@@ -28,7 +28,7 @@ body {
   padding: 0 26px;
   background: var(--bg-panel);
   position: relative;
-  z-index: 2;
+  z-index: 3;
   box-shadow: var(--shadow);
 }
 /* the soft edge (as on resotec): no border — the section simply
@@ -92,7 +92,7 @@ body {
 
 #app-main {
   display: grid;
-  height: calc(100% - 48px);
+  height: calc(100% - 64px);
   grid-template-columns: 300px 1fr 0px;
   grid-template-rows: 100%;
 }
@@ -110,10 +110,14 @@ body {
 #app-sidebar {
   position: relative;
   z-index: 2;
+  margin-top: -64px;      /* run up behind the bar — the bar's
+                            shadow and blur ramp fall onto this
+                            pane, and its own right shadow runs
+                            the full height */
+  padding: 82px 18px 18px;
   background: var(--bg-panel);
   box-shadow: var(--shadow-side, var(--shadow));
   overflow: visible;
-  padding: 18px;
   display: flex; flex-direction: column; gap: 10px;
 }
 #app-canvas {
