@@ -87,6 +87,15 @@ export const Renderer = {
         rx="${rx}" fill="${ns.kc.fill}"/>`;
     };
     const kinds = [...inView.kind.values()].map(ns => {
+      if (ns.kc.label === "research") {   // strands: the folded ramp
+        const R = P.family.ramp;
+        return `<li>${sw(`<defs><linearGradient id="fgrad" x1="0" y1="0"
+          x2="1" y2="0">${R.map((c, i) =>
+          `<stop offset="${+(i / (R.length - 1)).toFixed(3)}"
+            stop-color="${c}"/>`).join("")}</linearGradient></defs>
+          <rect x="-13" y="-9" width="26" height="18" rx="3"
+          fill="url(#fgrad)"/>`)}research strands</li>`;
+      }
       const round = ns.shape === "circle";
       return `<li>${sw(shape(ns, round ? 13 : 24, 13))}${esc(ns.kc.label)}</li>`;
     });
@@ -139,6 +148,45 @@ export const Renderer = {
     this.layout = this.ctx.app.registry.resolve("Layouter")
       .compute(m, state, { visible, options: t.radial, sizes, gap: t.label.gap });
     const P = this.layout.nodes;
+    // strand tint: every research node carries its FAMILY's hue.
+    // The purple->blue ramp is FOLDED over the circle: each
+    // family takes theta = (rank + 1/2)/n in the orderer's
+    // arrangement, t = 1 - |1 - 2*theta| — adjacent strands stay
+    // color-close anywhere on the circle (no seam), diametrically
+    // opposite strands collapse onto the same hue. Deeper nodes
+    // inherit their family's tint; attributes keep their kind
+    // colors (fill = kind stays true for chips).
+    const famTint = new Map();
+    {
+      const root = m.rootId();
+      const fams = (state.order && state.order.get(root))
+        || m.children(root);
+      const famText = t.profile.family.text;
+      const n = fams.length;
+      // centered families only reach u in [1/n, 1 - 1/n] of the
+      // ramp; stretch so the outermost families land on the very
+      // purple and the very blue end of the range
+      const span = n > 2 ? n / (n - 2) : 1;
+      fams.forEach((fid, r) => {
+        const u = 1 - Math.abs(1 - 2 * (r + .5) / n);
+        famTint.set(fid, {
+          fill: t.familyColor(Math.max(0, Math.min(1, .5 + (u - .5) * span))),
+          text: famText,
+          label: t.kindColor("direction").label,
+        });
+      });
+      for (const id of Object.keys(P)) {
+        const q = P[id];
+        if (!q || q.sat || !q.depth) continue;
+        let cur = id, d = q.depth;
+        while (d > 1) {
+          cur = m.parent(cur);
+          if (!cur) break;
+          d = (P[cur] && P[cur].depth) || 0;
+        }
+        if (d === 1 && famTint.has(cur)) famTint.set(id, famTint.get(cur));
+      }
+    }
     // the fixed view's depth fade: rings beyond the framed layer
     // turn to ghosts, brighter towards the middle. An attribute
     // chip inherits its OWNER's layer — it sits beside it.
@@ -322,7 +370,8 @@ export const Renderer = {
     // fill = kind (+ origin), shape = kind, border + motion = status
     const inView = { kind: new Map(), status: new Map() };
     for (const { n, p, lines, w, h, deg, sel, size } of dims.values()) {
-      const ns = t.nodeStyle(m, n.id), kc = ns.kc, ss = ns.ss;
+      const ns = t.nodeStyle(m, n.id), ss = ns.ss;
+      const kc = famTint.get(n.id) || ns.kc;
       inView.kind.set(kc.label, ns);
       if (ns.status) inView.status.set(ns.status, ns);
       const lh = size * t.box.lineGap;

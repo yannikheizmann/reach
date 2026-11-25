@@ -137,6 +137,7 @@ export class App {
     if (params.get("selftest")) this._selftest();
     if (params.get("debug")) this._debug();
     if (params.get("layout")) this._layoutDump();
+    if (params.get("colors")) this._colorsDebug();
     return this;
   }
 
@@ -197,6 +198,50 @@ export class App {
     pre.id = "layout-dump";
     pre.textContent = JSON.stringify(dump);
     document.body.appendChild(pre);
+  }
+
+  /** ?colors=1 — the strand color debug page: the full family
+   *  ramp, the interval the fold actually uses, and every
+   *  family's position, u and hex — so the range can be judged
+   *  and tuned with eyes, not guesses */
+  _colorsDebug() {
+    const m = this.state.model;
+    const t = this.registry.resolve("Theme").tokens();
+    const root = m.rootId();
+    const fams = (this.state.order && this.state.order.get(root))
+      || m.children(root);
+    const n = fams.length;
+    const span = n > 2 ? n / (n - 2) : 1;
+    const samples = 40, bars = [];
+    for (let i = 0; i < samples; i++)
+      bars.push(`<span style="flex:1;background:${t.familyColor(i / (samples - 1))}"></span>`);
+    const rows = fams.map((fid, r) => {
+      const u = 1 - Math.abs(1 - 2 * (r + .5) / n);
+      const uu = Math.max(0, Math.min(1, .5 + (u - .5) * span));
+      const hex = t.familyColor(uu);
+      return `<div style="display:flex;align-items:center;gap:12px;margin:6px 0">
+        <span style="width:34px;height:22px;border-radius:4px;background:${hex}"></span>
+        <code style="color:${hex}">${hex}</code>
+        <span style="opacity:.55;width:210px">rank ${r} · theta ${((r + .5) / n).toFixed(3)} · u ${u.toFixed(3)} -> ${uu.toFixed(3)}</span>
+        <span style="flex:1">${((m.get(fid) || {}).title || fid).slice(0, 60)}</span>
+      </div>`;
+    }).join("");
+    const el = document.createElement("div");
+    el.id = "colors-debug";
+    el.style.cssText = "position:fixed;inset:0;z-index:99;overflow:auto;" +
+      "background:#14101E;color:#FFF7E0;padding:32px;font-size:13px";
+    el.innerHTML = `<h2 style="margin:0 0 4px">family ramp (full range)</h2>
+      <p style="opacity:.6;margin:0 0 12px">anchors ${t.profile.family.ramp.join(" · ")} —
+      the fold stretches the used interval to the full ramp
+      (outermost families on the very ends)</p>
+      <div style="display:flex;height:34px;border-radius:6px;overflow:hidden">${bars.join("")}</div>
+      <h2 style="margin:24px 0 4px">families (n=${n}, orderer arrangement)</h2>
+      <p style="opacity:.6;margin:0 0 12px">theta = (rank + 1/2)/n; u = 1 - |1 - 2*theta| (fold);
+      u stretched by n/(n-2) = ${span.toFixed(3)}</p>
+      ${rows}
+      <p style="opacity:.55;margin-top:20px">adjacent families color-close anywhere on the
+      circle (no seam); diametrically opposite families collapse onto the same hue</p>`;
+    document.body.appendChild(el);
   }
 
   /** Headless smoke suite (?selftest=1): exercises the booted

@@ -42,6 +42,15 @@ export const reachWeb = {
     edgeGap: 10,                // margin the edges keep from the text
   },
 
+  // research strands: the families' color voice — a dark
+  // purple -> blue ramp, folded over the circle (adjacent
+  // strands color-close, opposite strands collapse; the orderer's
+  // arrangement drives it, so connected strands sit close)
+  family: {
+    ramp: ["#410D7E", "#2F3FA3", "#0A5FB0"],
+    text: "#FFF7E0",
+  },
+
   // ---- the visual grammar: every channel carries one meaning ----
   // FILL = kind (and origin): what a node is
   kind: {
