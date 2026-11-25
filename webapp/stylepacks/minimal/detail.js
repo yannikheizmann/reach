@@ -435,20 +435,63 @@ export const DetailPanel = {
    *  the MIDDLE — what it leads to on the right, what leads to
    *  it (parents, other nodes' edges pointing here) on the
    *  left — a sigmoid strand (the graph's own style) running
-   *  to each connection's node: a rounded rectangle in the fill
-   *  that node wears on the main graph, near edges aligned to
-   *  face the dot, its name on ONE horizontal line, centered in
-   *  the node, cut with an ellipsis when it runs long (the full
-   *  title rides along as a hover tooltip). The whole node is
-   *  one button — hover it, click it, anywhere on it; hover
-   *  darkens the node's own color, nothing else */
+   *  to each connection's node: a rounded rectangle in the
+   *  fill that node wears on the main graph, near edges aligned
+   *  to face the dot. Every width is MEASURED with the real
+   *  label font, so nothing ever overflows: a name wraps to a
+   *  second line, and only when two lines still can't hold it
+   *  does it cut off with an ellipsis; nodes stay inside the
+   *  page on both sides, text stays inside its node. The
+   *  viewBox is pinned at 620 so the type never shrinks. The
+   *  whole node is one button — hover it, click it, anywhere
+   *  on it; hover darkens the node's own color, nothing else */
   _connViz(rest) {
     const { model, famTint } = this.ctx.getState();
-    const ADV = 7, PADX = 12;      // per-char width, side air
-    const RH = 30, GAP = 12;       // node height, row gap
-    const MAXW = 460, NMAX = 40;   // width cap, note cut
-    const SIDE = 96;               // room between dot and rows
-    const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+    const PADX = 12, GAP = 12;      // side air, row gap
+    const RH1 = 30, RH2 = 44, PITCH = 16;   // node heights, line pitch
+    const W = 620, SIDE = 48, EDGE = 16;     // viewBox, strand run, margin
+    const ROOM = W / 2 - SIDE - EDGE;       // a side's whole row budget
+    const LINEW = ROOM - 2 * PADX;         // ... minus the node's air
+    // measure with the real fonts, so the fits are true
+    const css = getComputedStyle(document.documentElement);
+    const mctx = document.createElement("canvas").getContext("2d");
+    const fontOf = (v, size) =>
+      `400 ${size}px ${css.getPropertyValue(v) || "Georgia, serif"}`;
+    const tw = (s) => (mctx.font = fontOf("--fat", 13),
+      mctx.measureText(s).width);
+    const twNote = (s) => (mctx.font = fontOf("--ui", 9.5),
+      mctx.measureText(s).width);
+    // wrap to one line, or two balanced lines; only when two
+    // lines can't hold it, cut off with an ellipsis
+    const greedyPx = (words, maxw) => {
+      const out = [];
+      let cur = "";
+      for (const w of words) {
+        const t = cur ? cur + " " + w : w;
+        if (cur && tw(t) > maxw) { out.push(cur); cur = w; }
+        else cur = t;
+      }
+      if (cur) out.push(cur);
+      return out;
+    };
+    const wrap2 = (s) => {
+      if (tw(s) <= LINEW) return [s];
+      const words = s.split(/\s+/);
+      let lo = tw(s) / 2, hi = LINEW;
+      while (lo < hi) {
+        const mid = (lo + hi) / 2;
+        if (greedyPx(words, mid).length <= 2) hi = mid;
+        else lo = mid + .5;
+      }
+      const two = greedyPx(words, lo);
+      if (two.length <= 2) return two;
+      // too long for two lines: fill the first, cut the second
+      const l1 = greedyPx(words, LINEW)[0];
+      let rest = s.slice(l1.length).trim();
+      while (tw(rest + "…") > LINEW && rest.length > 1)
+        rest = rest.slice(0, -1);
+      return [l1, rest + "…"];
+    };
     // the hover twin: the node's own pastel, DARKENED — same
     // hue, same saturation, less light. Nothing else changes
     // on hover: no outline, the name keeps its ink
@@ -477,36 +520,41 @@ export const DetailPanel = {
     // carry their kind color on the graph — take it from there
     const kindColor = this.ctx.app.registry.resolve("Theme")
       .tokens().kindColor;
+    // what we lead to goes right; what leads to us goes left
     const mk = ([e, dir]) => {
       const oid = dir === "out" ? e.to : e.from;
       const o = model.get(oid);
-      const note = cut(e.note || "", NMAX);
-      // the name takes whatever room the note leaves it
-      const room = MAXW - 2 * PADX - (note ? note.length * 5.4 + 8 : 0);
-      return { id: oid, dir, full: (o && o.title) || oid,
-        name: cut((o && o.title) || oid, Math.floor(room / ADV)),
-        note };
+      const full = (o && o.title) || oid;
+      const lines = wrap2(full);
+      // an edge note rides inline only when the name took one
+      // line by itself and the note truly fits beside it
+      const note = e.note || "";
+      const room = LINEW - tw(full) - 6;
+      const inline = lines.length === 1 && note &&
+        twNote(note) <= room;
+      return { id: oid, dir, full, lines,
+        note: inline ? note : "" };
     };
-    // what we lead to goes right; what leads to us goes left
     const right = rest.filter(([, d]) => d === "out").map(mk);
     const left = rest.filter(([, d]) => d === "in").map(mk);
-    const wOf = (r) => r.name.length * ADV +
-      (r.note ? r.note.length * 5.4 + 8 : 0) + 2 * PADX;
-    const maxW = (a) => Math.max(0, ...a.map(wOf));
-    const W = Math.max(620, 2 * SIDE + maxW(left) + maxW(right) + 60);
+    const wOf = (r) => Math.max(...r.lines.map(tw)) +
+      (r.note ? twNote(r.note) + 6 : 0) + 2 * PADX;
+    const hOf = (r) => r.lines.length === 1 ? RH1 : RH2;
     const cx = W / 2;
-    const rowH = (n) => n * RH + Math.max(0, n - 1) * GAP;
-    const H = Math.max(rowH(left.length), rowH(right.length)) + 24;
+    const stackH = (items) => items.reduce((s, r) => s + hOf(r), 0) +
+      Math.max(0, items.length - 1) * GAP;
+    const H = Math.max(stackH(left), stackH(right)) + 24;
     const cy = H / 2;
     // each side stacks its rows, centered on the dot's height
-    const centers = (items) => {
-      let y = cy - rowH(items.length) / 2 + RH / 2;
-      return items.map(() => { const ry = y; y += RH + GAP; return ry; });
+    const stack = (items) => {
+      let y = cy - stackH(items) / 2;
+      return items.map(r => { const ry = y + hOf(r) / 2;
+        y += hOf(r) + GAP; return ry; });
     };
-    const rysL = centers(left), rysR = centers(right);
+    const rysL = stack(left), rysR = stack(right);
     let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
-    // side: "r" rows sit right of the dot and face left;
-    // "l" rows sit left of it and face right
+    // side "r": rows sit right of the dot and face left;
+    // side "l": rows sit left of it and face right
     const emit = (r, ry, side) => {
       const w = wOf(r);
       const x = side === "r" ? cx + SIDE : cx - SIDE - w;
@@ -531,16 +579,20 @@ export const DetailPanel = {
         : `M ${cx - 6},${cy} C ${mx},${cy} ${mx},${ry} ${x + w + 6},${ry}`;
       let g = `<path class="conn-strand" d="${strand}"/>`;
       g += `<rect class="conn-frame"` +
-        ` x="${x}" y="${ry - RH / 2}" width="${w}" height="${RH}"` +
-        ` rx="5" style="${frameStyle}"/>`;
-      g += `<text class="edge-link" data-id="${r.id}"` +
-        ` x="${x + w / 2}" y="${ry}"` +
-        ` text-anchor="middle" dominant-baseline="central">` +
-        esc(r.name) +
-        (r.note
-          ? `<tspan class="conn-note" dx="6">${esc(r.note)}</tspan>`
-          : "") +
-        `</text>`;
+        ` x="${x}" y="${ry - hOf(r) / 2}" width="${w}"` +
+        ` height="${hOf(r)}" rx="5" style="${frameStyle}"/>`;
+      // every line centers in the node, both ways
+      const dy = r.lines.length === 1 ? [0] : [-PITCH / 2, PITCH / 2];
+      r.lines.forEach((line, j) => {
+        g += `<text class="edge-link" data-id="${r.id}"` +
+          ` x="${x + w / 2}" y="${ry + dy[j]}"` +
+          ` text-anchor="middle" dominant-baseline="central">` +
+          esc(line) +
+          (j === 0 && r.note
+            ? `<tspan class="conn-note" dx="6">${esc(r.note)}</tspan>`
+            : "") +
+          `</text>`;
+      });
       inner += `<g class="conn-block" data-id="${r.id}"` +
         ` style="--hi:${hi}">` +
         `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
