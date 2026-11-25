@@ -435,54 +435,36 @@ export const DetailPanel = {
    *  the node we are on, a sigmoid connector (the graph's own
    *  strand style) running from it to each connection's node —
    *  a frame flush at the top, washed in the fill that node
-   *  wears on the main graph, its wrapped name written bottom-
-   *  up in short vertical columns, each centered in its cell */
+   *  wears on the main graph, its name on ONE vertical line,
+   *  centered, cut with an ellipsis when it runs long (the
+   *  full title rides along as a hover tooltip) */
   _connViz(rest) {
     const { model, famTint } = this.ctx.getState();
-    const wrap = (s, max) => {
-      const out = [];
-      let cur = "";
-      for (const w of s.split(/\s+/)) {
-        if (cur && (cur + " " + w).length > max) { out.push(cur); cur = w; }
-        else cur = cur ? cur + " " + w : w;
-      }
-      if (cur) out.push(cur);
-      return out;
-    };
-    // decide the line count first — never more than three —
-    // then find the narrowest width that fits it, which leaves
-    // the lines as balanced as they can be
-    const linesFor = (s) => {
-      const target = Math.min(3, Math.max(1, Math.ceil(s.length / 22)));
-      if (target === 1) return [s];
-      let lo = 12, hi = s.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (wrap(s, mid).length <= target) hi = mid;
-        else lo = mid + 1;
-      }
-      return wrap(s, lo);
-    };
+    // one line per name, one cut: longer names end in "…"
+    const MAX = 30, NMAX = 40;
+    const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
     const info = rest.map(([e, dir]) => {
       const oid = dir === "out" ? e.to : e.from;
       const o = model.get(oid);
-      return { id: oid,
-               name: (o && o.title) || oid, note: e.note || "" };
-    }).map(r => ({ ...r, lines: linesFor(r.name) }));
-    const LH = 17, ADV = 7;             // column pitch, per-char descent
-    const content = info.reduce((s, r) => s + r.lines.length * LH, 0);
-    // the blocks spread over 80% of the column width
-    const W = Math.max(620, Math.ceil(content / 0.8) + 40);
-    const gap = info.length > 1
-      ? (0.8 * W - content) / (info.length - 1) : 0;
+      const full = (o && o.title) || oid;
+      return { id: oid, full, name: cut(full, MAX),
+        note: cut(e.note || "", NMAX) };
+    });
+    const LH = 17, ADV = 7, PAD = 6;  // column width, per-char
+    // descent, frame air — a block is one column
+    const n = info.length, FW = LH + 2 * PAD;
+    // the frames (not the bare columns) spread over 80% of the
+    // column width — the viewBox widens first whenever the
+    // frames alone need more room than that
+    const W = Math.max(620, Math.ceil(n * FW / 0.8) + 40);
+    const gap = n > 1
+      ? Math.max(0, (0.8 * W - n * FW) / (n - 1)) : 0;
     const cx = W / 2, cy = 12, top = 120; // the names hang well
     // below the dot
-    const colLen = (r, j) =>
-      (j === r.lines.length - 1 && r.note
-        ? r.lines[j].length * ADV + r.note.length * 5.4 + 6
-        : r.lines[j].length * ADV);
-    const maxLen = Math.max(...info.flatMap(r =>
-      r.lines.map((_, j) => colLen(r, j))));
+    const colLen = (r) =>
+      r.name.length * ADV + (r.note ? r.note.length * 5.4 + 6 : 0);
+    const lens = info.map(colLen);
+    const maxLen = Math.max(...lens);
     const H = top + maxLen + 34;
     const midy = (cy + 6 + top - 24) / 2;
     // the resting fill and its hover twin: the same hue, pushed
@@ -514,18 +496,14 @@ export const DetailPanel = {
     // carry their kind color on the graph — take it from there
     const kindColor = this.ctx.app.registry.resolve("Theme")
       .tokens().kindColor;
-    let x = info.length === 1
-      ? (W - info[0].lines.length * LH) / 2 : 0.1 * W;
+    let x = n === 1 ? (W - FW) / 2 : 0.1 * W;
     let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
-    for (const r of info) {
-      const k = r.lines.length;
-      const blockCx = x + k * LH / 2;
-      const lens = r.lines.map((_, j) => colLen(r, j));
-      const bmax = Math.max(...lens);
-      const sx = blockCx;
+    for (let i = 0; i < n; i++) {
+      const r = info[i], len = lens[i];
+      const blockCx = x + FW / 2;
       let g = `<path class="conn-strand"` +
         ` d="M ${cx},${cy + 6}` +
-        ` C ${cx},${midy} ${sx},${midy} ${sx},${top - 24}"/>`;
+        ` C ${cx},${midy} ${blockCx},${midy} ${blockCx},${top - 24}"/>`;
       // each block wears its node: the same family fill it
       // carries on the main graph, drawn around it — fill only,
       // no border. The hub is a bare stack (a faint ink wash);
@@ -535,36 +513,34 @@ export const DetailPanel = {
       const isRoot = model.rootId() === r.id;
       const kc = !fam && !isRoot &&
         kindColor((model.get(r.id) || {}).kind);
+      // the hover twin: a really bright hue of this node's own
+      // color — text and outline light up in it, the fill keeps
+      // its calm so the name stays readable
+      const hi = fam ? bright(fam.fill)
+        : isRoot ? bright("#2A0000") : bright(kc.fill);
       const frameStyle = fam
-        ? `--frame:${fam.fill};--frame-hi:${bright(fam.fill)}`
+        ? `--frame:${fam.fill}`
         : isRoot
-          ? `--frame:color-mix(in srgb, var(--fg) 6%, transparent);` +
-            `--frame-hi:color-mix(in srgb, var(--fg) 14%, transparent)`
-          : `--frame:color-mix(in srgb, ${kc.fill} 15%, transparent);` +
-            `--frame-hi:${bright(kc.fill)}`;
+          ? `--frame:color-mix(in srgb, var(--fg) 6%, transparent)`
+          : `--frame:color-mix(in srgb, ${kc.fill} 15%, transparent)`;
       g += `<rect class="conn-frame"` +
-        ` x="${blockCx - k * LH / 2 - 6}" y="${top - 10}"` +
-        ` width="${k * LH + 12}" height="${bmax + 20}"` +
-        ` rx="5" style="${frameStyle}"/>`;
-      // every column centers on its cell both ways: on the
-      // frame's middle vertically, on the cell's middle
-      // horizontally — the anchor does the centering with real
-      // font metrics, no offsets to guess
-      const midY = top - 10 + (bmax + 20) / 2;
-      r.lines.forEach((line, j) => {
-        const ax = blockCx - k * LH / 2 + j * LH + LH / 2;
-        g += `<text class="edge-link" data-id="${r.id}"` +
-          ` x="${ax}" y="${midY}"` +
-          ` text-anchor="middle" dominant-baseline="central"` +
-          ` transform="rotate(270 ${ax} ${midY})">` +
-          esc(line) +
-          (j === k - 1 && r.note
-            ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
-            : "") +
-          `</text>`;
-      });
-      inner += `<g class="conn-block">${g}</g>`;
-      x += k * LH + gap;
+        ` x="${x}" y="${top - 10}" width="${FW}"` +
+        ` height="${len + 20}" rx="5" style="${frameStyle}"/>`;
+      // the one column centers on the frame's middle; the
+      // anchor does the centering with real font metrics
+      const midY = top - 10 + (len + 20) / 2;
+      g += `<text class="edge-link" data-id="${r.id}"` +
+        ` x="${blockCx}" y="${midY}"` +
+        ` text-anchor="middle" dominant-baseline="central"` +
+        ` transform="rotate(270 ${blockCx} ${midY})">` +
+        `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
+        esc(r.name) +
+        (r.note
+          ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
+          : "") +
+        `</text>`;
+      inner += `<g class="conn-block" style="--hi:${hi}">${g}</g>`;
+      x += FW + gap;
     }
     return `<svg class="conn-viz" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
   },
