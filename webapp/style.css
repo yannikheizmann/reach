@@ -231,7 +231,7 @@ body {
   width: 100%; border: none; background: none; cursor: pointer;
   padding: 9px 0; margin: 0 0 2px;
   font: 500 12px var(--mono); letter-spacing: .12em;
-  text-transform: uppercase; color: var(--fg-dim);
+  text-transform: uppercase; color: var(--fg);
 }
 .detail-fold-chv { transition: transform .2s ease; flex: none; }
 .detail-fold.open .detail-fold-chv { transform: rotate(90deg); }
@@ -260,7 +260,7 @@ body {
 .detail-sections { margin-top: 14px; }
 .detail-sections h3 {
   font: 500 12px var(--mono); letter-spacing: .12em;
-  text-transform: uppercase; color: var(--fg-dim); margin: 18px 0 8px;
+  text-transform: uppercase; color: var(--fg); margin: 18px 0 8px;
 }
 .edge-row { font-size: 15px; padding: 5px 0; display: flex;
   gap: 7px; align-items: baseline; flex-wrap: wrap; }

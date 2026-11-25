@@ -44,7 +44,7 @@ export const DetailPanel = {
     el.classList.add("open");
     el.querySelector(".detail-title").textContent = node.title;
     el.querySelector(".detail-summary").textContent =
-      node.summary || "";
+      this._abstract(node);
     // the .summary text sits in one collapsible section — the
     // open/closed state persists while browsing from node to node
     if (node.summaryDoc) {
@@ -73,6 +73,16 @@ export const DetailPanel = {
     this._sections.querySelectorAll(".edge-link").forEach(s =>
       s.addEventListener("click", () => this.ctx.select(s.dataset.id)));
     this._inner.scrollTop = 0;
+  },
+
+  /** the node's abstract: the opening text of its .meta body —
+   *  the leading heading (it duplicates the title) and anything
+   *  from the first section heading on are stripped away */
+  _abstract(node) {
+    const body = (node.docText || "")
+      .replace(/^#[^\n]*\n+/, "");
+    const cut = body.search(/^#{2,}/m);
+    return (cut > 0 ? body.slice(0, cut) : body).trim();
   },
 
   hide() { this.el.classList.remove("open"); },
