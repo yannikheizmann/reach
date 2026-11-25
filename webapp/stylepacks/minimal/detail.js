@@ -14,11 +14,28 @@ export const DetailPanel = {
          <button class="detail-close" title="close (Esc)">✕</button>
          <h2 class="detail-title"></h2>
          <p class="detail-summary"></p>
+         <div class="detail-fold" hidden>
+           <button class="detail-fold-head" aria-expanded="false">
+             <svg class="detail-fold-chv" width="9" height="9"
+               viewBox="0 0 8 8"><path d="M2 1l4 3-4 3" fill="none"
+               stroke="currentColor" stroke-width="1.4"/></svg>
+             <span>summary</span>
+           </button>
+           <div class="detail-fold-body"><div class="detail-doc"></div></div>
+         </div>
          <div class="detail-sections"></div>
        </div>`;
     el.querySelector(".detail-close")
       .addEventListener("click", () => ctx.select(null));
     this._sections = el.querySelector(".detail-sections");
+    this._fold = el.querySelector(".detail-fold");
+    this._foldDoc = this._fold.querySelector(".detail-doc");
+    this._inner = el.querySelector(".detail-inner");
+    el.querySelector(".detail-fold-head").addEventListener("click", () => {
+      const open = this._fold.classList.toggle("open");
+      el.querySelector(".detail-fold-head")
+        .setAttribute("aria-expanded", String(open));
+    });
   },
 
   show(node) {
@@ -28,32 +45,15 @@ export const DetailPanel = {
     el.querySelector(".detail-title").textContent = node.title;
     el.querySelector(".detail-summary").textContent =
       node.summary || "";
-    let html = "";
-    if (node.goalDoc) {
-      html += `<h3>goal — frozen formulation</h3>` +
-        `<div class="detail-doc">${window.marked.parse(node.goalDoc)}</div>`;
-    }
-    if (node.contextDoc) {
-      html += `<h3>context — what is known going in</h3>` +
-        `<div class="detail-doc">${window.marked.parse(node.contextDoc)}</div>`;
-    }
-    if (node.docText) {
-      html += `<h3>result statement${node.doc ? " — .meta" : ""}</h3>` +
-        `<div class="detail-doc">${window.marked.parse(node.docText)}</div>`;
-    }
-    if (node.logDoc) {
-      html += `<h3>log — tests, results, adjudication</h3>` +
-        `<div class="detail-doc">${window.marked.parse(node.logDoc)}</div>`;
-    }
+    // the .summary text sits in one collapsible section — the
+    // open/closed state persists while browsing from node to node
     if (node.summaryDoc) {
-      if (node.kind === "experiment") {
-        html += `<h3>summary — results & interpretation</h3>` +
-          `<div class="detail-doc">${window.marked.parse(node.summaryDoc)}</div>`;
-      } else {
-        html += `<h3>field overview — .summary</h3>` +
-          `<div class="detail-doc">${window.marked.parse(node.summaryDoc)}</div>`;
-      }
+      this._fold.hidden = false;
+      this._foldDoc.innerHTML = window.marked.parse(node.summaryDoc);
+    } else {
+      this._fold.hidden = true;
     }
+    let html = "";
     const outs = model.incident(node.id).filter(e => e.from === node.id);
     const ins = model.incident(node.id).filter(e => e.to === node.id);
     if (outs.length || ins.length) {
@@ -69,15 +69,10 @@ export const DetailPanel = {
           `${e.note ? `<span class="edge-note">${e.note}</span>` : ""}</div>`).join("") +
         `</div>`;
     }
-    if (node.files && node.files.length) {
-      html += `<h3>files (${node.files.length})</h3><div class="file-list">` +
-        node.files.map(f => `<span class="file-chip">${f}</span>`)
-          .join("") + `</div>`;
-    }
     this._sections.innerHTML = html;
     this._sections.querySelectorAll(".edge-link").forEach(s =>
       s.addEventListener("click", () => this.ctx.select(s.dataset.id)));
-    this._sections.scrollTop = 0;
+    this._inner.scrollTop = 0;
   },
 
   hide() { this.el.classList.remove("open"); },

@@ -32,6 +32,7 @@ export const reachWeb = {
     "--shadow-side-l": "-6px 0 24px rgba(42, 0, 0, .10)",
     "--font": "Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif",
     "--fat": "'Abril Fatface', 'Bodoni 72', Georgia, serif",
+    "--lmr": "'Latin Modern Roman', 'Bodoni 72', Georgia, serif",
     "--mono": "'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace",
   },
   hub: {                        // the root: a bare stack — no disc.
