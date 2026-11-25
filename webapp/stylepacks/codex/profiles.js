@@ -28,6 +28,7 @@ export const reachWeb = {
     "--cream": "#FFEAA5",
     "--signal": "#E5482D",      // novel / added / active
     "--shadow": "0 6px 20px rgba(42, 0, 0, .12)",
+    "--shadow-side": "6px 0 24px rgba(42, 0, 0, .10)",
     "--font": "Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif",
     "--fat": "'Abril Fatface', 'Bodoni 72', Georgia, serif",
     "--mono": "'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace",

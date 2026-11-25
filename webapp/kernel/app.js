@@ -116,6 +116,13 @@ export class App {
     if (!reg.widgets().length) {
       this._els.sidebar.style.display = "none";
       this._els.main.classList.add("no-sidebar");
+    } else {
+      // the sidebar ends in the same soft edge as the header, on
+      // its right: no rule — a slight side shadow and a blur ramp
+      // that dissolves the canvas content close under the panel
+      this._els.sidebar.insertAdjacentHTML("beforeend",
+        `<span class="edge-blur v" aria-hidden="true">` +
+        `<i></i><i></i><i></i><i></i></span>`);
     }
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];

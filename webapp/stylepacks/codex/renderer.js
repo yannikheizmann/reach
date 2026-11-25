@@ -33,8 +33,6 @@ export const Renderer = {
                font-family:var(--font);user-select:none"><g></g></svg>`);
     this.svg = el.querySelector("svg.codex");
     this.g = this.svg.firstElementChild;
-    el.insertAdjacentHTML("beforeend", `<div class="codex-legend"></div>`);
-    this.legend = el.querySelector(".codex-legend");
     this._bindPointer();
     new ResizeObserver(() => this._laid && this.fit()).observe(el);
   },
@@ -395,7 +393,11 @@ export const Renderer = {
           `<tspan x="0" y="${f(y0 + i * lh + size * .35)}">${esc(l)}</tspan>`
         ).join("")}</text></g>`);
     }
-    this.legend.innerHTML = this._legend(inView);
+    // the legend is the codex-legend sidebar widget — the
+    // renderer owns its content because it knows what is in view
+    const leg = this.ctx.app.registry.widgets()
+      .find(w => w.meta && w.meta.name === "codex-legend");
+    leg?.setContent(this._legend(inView));
 
     this.g.innerHTML =
       `<g fill="none" stroke="${t.link.crossColor}"

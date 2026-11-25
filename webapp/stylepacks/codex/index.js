@@ -12,6 +12,7 @@ import { Layouter } from "../../layouts/radial.js";
 import { Orderer } from "../../layouts/order.js";
 import { Theme } from "./theme.js";
 import { Renderer } from "./renderer.js";
+import { Legend } from "./legend.js";
 
 export const codexPack = {
   DataSource,
@@ -20,5 +21,5 @@ export const codexPack = {
   Orderer,
   DetailPanel,
   Theme,
-  Widgets: [],
+  Widgets: [Legend],
 };
