@@ -447,6 +447,11 @@ body {
 }
 .detail-back:hover { color: var(--rose, var(--fg)); }
 .lit-dot { color: var(--rose, var(--accent)); flex: none; }
+/* the bullet never sits alone: the title wraps inside its own
+   box, so long names flow under their first line (a hanging
+   indent) instead of dropping the dot to a line of its own */
+.lit-row { flex-wrap: nowrap; }
+.lit-row .edge-link { flex: 1; min-width: 0; }
 /* the pdf dropdown: the paper in our own reader; the fold head
    carries the way out to the browser */
 .pdf-actions { margin-left: auto; display: flex; gap: 16px; }
