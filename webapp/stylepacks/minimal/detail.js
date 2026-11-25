@@ -460,7 +460,10 @@ export const DetailPanel = {
    *  topics sit together — and each topic's closest relative,
    *  when the spiral keeps them apart, is tied to it by a
    *  dotted strand. Citations run dashed on top, wherever
-   *  they land — statements, the canvas grammar. Every width is
+   *  they land — statements, the canvas grammar — citer ->
+   *  cited, an arrowhead at the cited dot. Hovering a
+   *  keyword greys everything but its run — the canvas's
+   *  ghost, with its timing. Every width is
    *  measured with the real fonts. */
   _litGraph(node) {
     const { model } = this.ctx.getState();
@@ -750,6 +753,8 @@ export const DetailPanel = {
     // the ring, from its keyword to its last paper — the cluster
     // structure, drawn. A run that wraps the spiral continues on
     // the next ring; ungrouped papers claim no bracket
+    const grpIx = new Map();
+    for (const g of groups) grpIx.set(g, grpIx.size);
     const groupOf = new Map();
     for (const g of groups) for (const p of g.ps) groupOf.set(p, g);
     const arcs = [];
@@ -766,7 +771,7 @@ export const DetailPanel = {
         if (a1 != null && a1 - seg.a0 >= .02) {
           const [x0, y0] = pol(seg.a0, ra), [x1, y1] = pol(a1, ra);
           const large = a1 - seg.a0 > Math.PI ? 1 : 0;
-          arcs.push(`<path class="lit-arc"` +
+          arcs.push(`<path class="lit-arc" data-grp="${grpIx.get(seg.g)}"` +
             ` d="M${x0.toFixed(1)},${y0.toFixed(1)}` +
             `A${ra.toFixed(1)} ${ra.toFixed(1)} 0 ${large} 1` +
             ` ${x1.toFixed(1)},${y1.toFixed(1)}"/>`);
@@ -815,12 +820,17 @@ export const DetailPanel = {
     const strands = [];
     for (const [a, b] of cites) {
       const [x0, y0] = pos(a), [x1, y1] = pos(b);
+      const cx = (x0 + x1) / 2 * .6, cy = (y0 + y1) / 2 * .6;
+      // the strand stops just outside the cited dot, its
+      // arrowhead landing there and pointing at it — the
+      // direction citer -> cited reads without a legend
+      const dx = x1 - cx, dy = y1 - cy, dl = Math.hypot(dx, dy) || 1;
+      const ex = x1 - dx / dl * 7, ey = y1 - dy / dl * 7;
       strands.push(`<path class="lit-cite" data-a="${esc(a)}"` +
-        ` data-b="${esc(b)}"` +
+        ` data-b="${esc(b)}" marker-end="url(#lit-arrow)"` +
         ` d="M${x0.toFixed(1)},${y0.toFixed(1)}` +
-        `Q${((x0 + x1) / 2 * .6).toFixed(1)},` +
-        `${((y0 + y1) / 2 * .6).toFixed(1)}` +
-        ` ${x1.toFixed(1)},${y1.toFixed(1)}"/>`);
+        `Q${cx.toFixed(1)},${cy.toFixed(1)}` +
+        ` ${ex.toFixed(1)},${ey.toFixed(1)}"/>`);
     }
     // the affinity strands: keyword to keyword, dotted green —
     // each attaches where its keywords hang, inside the bands
@@ -843,13 +853,16 @@ export const DetailPanel = {
       const k = it.p || it.g, a = ang.get(k);
       const [x, y] = pos(k);
       if (it.g) {         // the group's keyword hangs inside
-        items.push(`<g transform="translate(${x.toFixed(1)},` +  // its bracket's head
+        items.push(`<g class="lit-kwg" data-grp="${grpIx.get(it.g)}"` +  // its bracket's head
+          ` transform="translate(${x.toFixed(1)},` +
           `${y.toFixed(1)})">` +
           labelAt(a, it.g.kw, "lit-kw", true) + `</g>`);
         continue;
       }
       const n = model.get(it.p);
-      items.push(`<g class="lit-g edge-link" data-id="${esc(it.p)}"` +
+      const gp = groupOf.get(it.p);
+      items.push(`<g class="lit-g edge-link"` +
+        ` data-grp="${gp ? grpIx.get(gp) : ""}" data-id="${esc(it.p)}"` +
         ` transform="translate(${x.toFixed(1)},${y.toFixed(1)})">` +
         `<title>${esc(n.paperTitle || n.title)}</title>` +
         `<circle r="5"/>` + labelAt(a, shortTitle(it.p), "lit-t") +
@@ -870,8 +883,12 @@ export const DetailPanel = {
     }
     const rMax = ringsIt.length ? ringsIt[ringsIt.length - 1].r : R0;
     const E = Math.ceil(rMax + 34);
+    const defs = `<defs><marker id="lit-arrow" viewBox="0 0 10 10"` +
+      ` refX="10" refY="5" markerWidth="6.5" markerHeight="6.5"` +
+      ` orient="auto"><path d="M0,0L10,5L0,10z"` +
+      ` fill="rgba(42, 0, 0, .28)"/></marker></defs>`;
     return `<svg class="lit-graph" viewBox="${-E} ${-E} ${2 * E} ${2 * E}">` +
-      `${strands.join("")}${affs.join("")}${arcs.join("")}` +
+      `${defs}${strands.join("")}${affs.join("")}${arcs.join("")}` +
       `${items.join("")}${core}</svg>`;
   },
 
@@ -1077,6 +1094,46 @@ export const DetailPanel = {
     // the whole connection node navigates: rect, name, strand
     this._sections.querySelectorAll(".conn-block").forEach(b =>
       b.addEventListener("click", () => this._open(b.dataset.id, false)));
+    // the lit subgraph's topic spine: hovering a keyword keeps
+    // its run — papers, brackets, the citations touching it,
+    // its affinity strands — at full strength while the rest
+    // greys to a ghost, the same language the canvas hover
+    // speaks, with its timing
+    const svg = this._sections.querySelector("svg.lit-graph");
+    if (!svg) return;
+    const kws = [...svg.querySelectorAll("g.lit-kwg")];
+    if (!kws.length) return;
+    const papers = [...svg.querySelectorAll("g.lit-g")];
+    const arcs = [...svg.querySelectorAll("path.lit-arc")];
+    const cites = [...svg.querySelectorAll("path.lit-cite")];
+    const affs = [...svg.querySelectorAll("path.lit-aff")];
+    const grpOf = new Map(papers.map(g => [g.dataset.id, g.dataset.grp]));
+    const GHOST = .15;              // the canvas's dim
+    const spine = (kwg) => {
+      const gi = kwg.dataset.grp;
+      const kt = kwg.querySelector("text").textContent;
+      for (const el of papers)
+        el.style.opacity = el.dataset.grp === gi ? "" : GHOST;
+      for (const el of kws)
+        el.style.opacity = el === kwg ? "" : GHOST;
+      for (const el of arcs)
+        el.style.opacity = el.dataset.grp === gi ? "" : GHOST;
+      for (const el of cites)
+        el.style.opacity =
+          grpOf.get(el.dataset.a) === gi ||
+          grpOf.get(el.dataset.b) === gi ? "" : GHOST;
+      for (const el of affs)
+        el.style.opacity =
+          el.dataset.ka === kt || el.dataset.kb === kt ? "" : GHOST;
+    };
+    const clear = () => {
+      for (const el of [...papers, ...kws, ...arcs, ...cites, ...affs])
+        el.style.opacity = "";
+    };
+    for (const k of kws) {
+      k.addEventListener("pointerenter", () => spine(k));
+      k.addEventListener("pointerleave", clear);
+    }
   },
 
   /** the node's abstract: the opening text of its .meta body —
