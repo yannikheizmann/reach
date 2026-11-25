@@ -348,8 +348,11 @@ body {
   stroke-width: 1.5; stroke-linecap: round;
   stroke-linejoin: round; }
 .conn-viz text.edge-link { fill: var(--fg); cursor: pointer;
+  text-decoration: none;
   font: 400 13px var(--fat, Georgia, serif); }
 .conn-viz g:hover text.edge-link { fill: var(--rose, #DA8C8C); }
+.conn-viz g:hover .conn-frame { stroke: var(--rose, #DA8C8C);
+  stroke-width: 1.5; }
 .conn-viz .conn-frame { pointer-events: none; }
 .conn-viz .conn-note { fill-opacity: .55;
   font: 400 9.5px var(--ui, sans-serif); }

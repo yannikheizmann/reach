@@ -433,10 +433,10 @@ export const DetailPanel = {
 
   /** the connections overview as a top-down tree: a dot for
    *  the node we are on, a sigmoid connector (the graph's own
-   *  strand style) running from it to the top of each
-   *  connection's name — wrapped like a node label, written
-   *  bottom-up in short vertical lines — each block washed in
-   *  the very fill its node wears on the graph, no border */
+   *  strand style) running from it to each connection's node —
+   *  a frame flush at the top, washed in the fill that node
+   *  wears on the main graph, its wrapped name written bottom-
+   *  up in short vertical columns, each centered in its cell */
   _connViz(rest) {
     const { model, famTint } = this.ctx.getState();
     const wrap = (s, max) => {
@@ -496,7 +496,8 @@ export const DetailPanel = {
       const k = r.lines.length;
       const blockCx = x + k * LH / 2;
       const lens = r.lines.map((_, j) => colLen(r, j));
-      const sx = blockCx + 5;
+      const bmax = Math.max(...lens);
+      const sx = blockCx;
       let g = `<path class="conn-strand"` +
         ` d="M ${cx},${cy + 6}` +
         ` C ${cx},${midy} ${sx},${midy} ${sx},${top - 24}"/>`;
@@ -510,20 +511,24 @@ export const DetailPanel = {
       const kc = !fam && !isRoot &&
         kindColor((model.get(r.id) || {}).kind);
       g += `<rect class="conn-frame"` +
-        ` x="${blockCx - k * LH / 2 - 10}" y="${top - 10}"` +
-        ` width="${k * LH + 20}" height="${Math.max(...lens) + 20}"` +
+        ` x="${blockCx - k * LH / 2 - 6}" y="${top - 10}"` +
+        ` width="${k * LH + 12}" height="${bmax + 20}"` +
         ` rx="5" style="${fam
           ? `fill:${fam.fill}`
           : isRoot
             ? "fill:var(--fg);fill-opacity:.06"
             : `fill:${kc.fill};fill-opacity:.15`}"/>`;
+      // every column centers on its cell both ways: on the
+      // frame's middle vertically, on the cell's middle
+      // horizontally — the anchor does the centering with real
+      // font metrics, no offsets to guess
+      const midY = top - 10 + (bmax + 20) / 2;
       r.lines.forEach((line, j) => {
-        // bottom-end anchor: the text reads upward, vertical
-        const ax = blockCx - k * LH / 2 + j * LH + LH / 2 + 5;
-        const ay = top + lens[j];
+        const ax = blockCx - k * LH / 2 + j * LH + LH / 2;
         g += `<text class="edge-link" data-id="${r.id}"` +
-          ` x="${ax}" y="${ay}"` +
-          ` transform="rotate(270 ${ax} ${ay})">` +
+          ` x="${ax}" y="${midY}"` +
+          ` text-anchor="middle" dominant-baseline="central"` +
+          ` transform="rotate(270 ${ax} ${midY})">` +
           esc(line) +
           (j === k - 1 && r.note
             ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
