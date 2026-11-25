@@ -231,6 +231,15 @@ export const Renderer = {
         ((t.nodeStyle(m, id).ss.fade ?? 1) || 1) * d;
       return o < 1 ? ` opacity="${+o.toFixed(3)}"` : "";
     };
+    // the hover spine works LIVE, without a redraw: every drawn
+    // element carries both of its possible strengths — the
+    // full lit-spine one and the off-spine ghost — so a pointer
+    // pass can flip them while the baked (selection) opacities
+    // sleep underneath, untouched, and clear back to them
+    const ssFade = (id) => (t.nodeStyle(m, id).ss.fade ?? 1) || 1;
+    const fullOf = (id) => +ssFade(id).toFixed(3);
+    const ghostOf = (id) =>
+      +(fadeOf(layerOf(id)) * ssFade(id) * DIM).toFixed(3);
     this.extentAt = {};
 
     // ---- the hub first: its radius feeds the fit and the trunks ----
@@ -379,7 +388,9 @@ export const Renderer = {
           const c1 = [p1[0] - tb[0] * sg * arm, p1[1] - tb[1] * sg * arm];
           tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
             `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
-            ` stroke="${t.link.color}"${opStr(e.to)}/>`);
+            ` stroke="${t.link.color}" data-to="${esc(e.to)}"` +
+            ` data-full="${fullOf(e.to)}" data-ghost="${ghostOf(e.to)}"` +
+            `${opStr(e.to)}/>`);
           continue;
         }
         // trunks leave the hub rim at a twisted angle (a swirl);
@@ -399,16 +410,23 @@ export const Renderer = {
         const p1 = pol(b.a, bIn);
         tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
           `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
-          ` stroke="${tint ? tint.fill : t.link.color}"${opStr(e.to)}/>`);
+          ` stroke="${tint ? tint.fill : t.link.color}" data-to="${esc(e.to)}"` +
+          ` data-full="${fullOf(e.to)}" data-ghost="${ghostOf(e.to)}"` +
+          `${opStr(e.to)}/>`);
       } else {
         const q = 1 - t.link.crossPull;
         const co = (lit.size && dimOf(e.from) === 1 && dimOf(e.to) === 1
             ? 1    // an edge inside the lit spine: full strength
             : Math.min(fadeOf(layerOf(e.from)), fadeOf(layerOf(e.to)))) *
           Math.min(dimOf(e.from), dimOf(e.to));
+        // the hover pass lights a cross edge only when BOTH ends
+        // sit on the hovered spine
+        const gh = +(Math.min(fadeOf(layerOf(e.from)),
+          fadeOf(layerOf(e.to))) * DIM).toFixed(3);
         cross.push(`<path d="M${f(a.x)},${f(a.y)}Q` +
           `${f((a.x + b.x) / 2 * q)},${f((a.y + b.y) / 2 * q)} ` +
-          `${f(b.x)},${f(b.y)}"${co < 1
+          `${f(b.x)},${f(b.y)}" data-a="${esc(e.from)}" data-b="${esc(e.to)}"` +
+          ` data-full="1" data-ghost="${gh}"${co < 1
             ? ` opacity="${+co.toFixed(3)}"` : ""}/>`);
       }
     }
@@ -438,7 +456,9 @@ export const Renderer = {
         : ns.shape === "rect" ? t.box.radius : h / 2;
       const op = opStr(n.id);
       labs.push({ id: n.id, x: p.x, y: p.y, deg });
-      boxes.push(`<g data-id="${esc(n.id)}"${dimOf(n.id) < 1
+      boxes.push(`<g data-id="${esc(n.id)}"` +
+        ` data-full="${fullOf(n.id)}" data-ghost="${ghostOf(n.id)}"` +
+        `${dimOf(n.id) < 1
           ? ' class="dim"' : ""}
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(rdeg)})"${op}>
         <title>${esc(n.title)} — ${esc(kc.label)}${ns.status ? " · " + esc(ns.status) : ""}</title>
@@ -484,6 +504,8 @@ export const Renderer = {
 
     this._visN = Object.keys(P).length;
     this._key = [...visible].sort().join("|");
+    this._hovId = null;   // the overlay's elements died with the
+    //                        redraw; the next pointerover re-lights
     this.fit();
     this._laid = true;
   },
@@ -638,6 +660,49 @@ export const Renderer = {
     drive(step);
   },
 
+  /** Hovering previews the selection's language without any of
+   * its consequences: the hovered node's spine (path to the root,
+   * subtree to the leaves, satellites riding lit owners) keeps
+   * its colors while everything else greys to its ghost. Purely
+   * an overlay — the baked opacities (hub view, or the active
+   * selection's spine) sleep underneath, and clearing the hover
+   * restores them without a redraw. */
+  _hover(id) {
+    if (this._hovId === id) return;
+    this._hovId = id;
+    const app = this.ctx.app;
+    if (!app) return;
+    const m = app.state.model;
+    const spine = new Set();
+    if (id) {
+      spine.add(id);
+      for (const x of m.subtree(id)) spine.add(x);
+      for (const a of m.ancestors(id)) spine.add(a);
+      spine.add(m.rootId());
+    }
+    const P = (this.layout && this.layout.nodes) || {};
+    const onSpine = (x) => spine.has(x) ||
+      (P[x] && P[x].sat && P[x].owner != null && spine.has(P[x].owner));
+    for (const el of this.svg.querySelectorAll("g[data-id]")) {
+      if (!spine.size) { el.style.opacity = ""; continue; }
+      el.style.opacity =
+        onSpine(el.getAttribute("data-id")) ? el.dataset.full || ""
+        : el.dataset.ghost || "";
+    }
+    for (const el of this.svg.querySelectorAll("path[data-to]")) {
+      if (!spine.size) { el.style.opacity = ""; continue; }
+      el.style.opacity =
+        onSpine(el.dataset.to) ? el.dataset.full || ""
+        : el.dataset.ghost || "";
+    }
+    for (const el of this.svg.querySelectorAll("path[data-a]")) {
+      if (!spine.size) { el.style.opacity = ""; continue; }
+      el.style.opacity =
+        onSpine(el.dataset.a) && onSpine(el.dataset.b)
+          ? el.dataset.full || "" : el.dataset.ghost || "";
+    }
+  },
+
   _bindPointer() {
     // the FIXED view: clicks only. No wheel, no drag, no double
     // click — the camera never moves. A click selects (detail
@@ -649,6 +714,15 @@ export const Renderer = {
       if (!el) return bus.emit("canvas:background-click", {});
       bus.emit("node:selected", { id: el.getAttribute("data-id") });
     });
+    // the hover spine: pointerover resolves on every element
+    // boundary, so moving within one node is a no-op and moving
+    // to an edge or the background clears
+    svg.addEventListener("pointerover", (ev) => {
+      const el = ev.target && ev.target.closest &&
+        ev.target.closest("[data-id]");
+      this._hover(el ? el.getAttribute("data-id") : null);
+    });
+    svg.addEventListener("pointerleave", () => this._hover(null));
   },
 
   getGeometry() {
