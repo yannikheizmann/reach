@@ -78,14 +78,14 @@ export const DetailPanel = {
     });
     // right-click a link → its context menu; middle-click → new tab
     el.addEventListener("contextmenu", (ev) => {
-      const link = ev.target.closest(".edge-link");
+      const link = ev.target.closest(".edge-link, .conn-block");
       if (!link) return;
       ev.preventDefault();
       this._menu(ev.clientX, ev.clientY, link.dataset.id);
     });
     el.addEventListener("auxclick", (ev) => {
       if (ev.button !== 1) return;
-      const link = ev.target.closest(".edge-link");
+      const link = ev.target.closest(".edge-link, .conn-block");
       if (!link) return;
       ev.preventDefault();
       this._open(link.dataset.id, true);
@@ -431,19 +431,23 @@ export const DetailPanel = {
     return html;
   },
 
-  /** the connections overview: a dot for the node we are on at
-   *  the LEFT, a sigmoid strand (the graph's own style) run-
-   *  ning to each connection's node — a rounded rectangle in
-   *  the fill that node wears on the main graph, left edges
-   *  aligned, its name on ONE horizontal line, centered in the
-   *  node, cut with an ellipsis when it runs long (the full
-   *  title rides along as a hover tooltip). Hover darkens the
-   *  node's own color — nothing else */
+  /** the connections overview: a dot for the node we are on in
+   *  the MIDDLE — what it leads to on the right, what leads to
+   *  it (parents, other nodes' edges pointing here) on the
+   *  left — a sigmoid strand (the graph's own style) running
+   *  to each connection's node: a rounded rectangle in the fill
+   *  that node wears on the main graph, near edges aligned to
+   *  face the dot, its name on ONE horizontal line, centered in
+   *  the node, cut with an ellipsis when it runs long (the full
+   *  title rides along as a hover tooltip). The whole node is
+   *  one button — hover it, click it, anywhere on it; hover
+   *  darkens the node's own color, nothing else */
   _connViz(rest) {
     const { model, famTint } = this.ctx.getState();
     const ADV = 7, PADX = 12;      // per-char width, side air
     const RH = 30, GAP = 12;       // node height, row gap
     const MAXW = 460, NMAX = 40;   // width cap, note cut
+    const SIDE = 96;               // room between dot and rows
     const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
     // the hover twin: the node's own pastel, DARKENED — same
     // hue, same saturation, less light. Nothing else changes
@@ -473,27 +477,40 @@ export const DetailPanel = {
     // carry their kind color on the graph — take it from there
     const kindColor = this.ctx.app.registry.resolve("Theme")
       .tokens().kindColor;
-    const info = rest.map(([e, dir]) => {
+    const mk = ([e, dir]) => {
       const oid = dir === "out" ? e.to : e.from;
       const o = model.get(oid);
       const note = cut(e.note || "", NMAX);
       // the name takes whatever room the note leaves it
       const room = MAXW - 2 * PADX - (note ? note.length * 5.4 + 8 : 0);
-      return { id: oid, full: (o && o.title) || oid,
+      return { id: oid, dir, full: (o && o.title) || oid,
         name: cut((o && o.title) || oid, Math.floor(room / ADV)),
         note };
-    });
+    };
+    // what we lead to goes right; what leads to us goes left
+    const right = rest.filter(([, d]) => d === "out").map(mk);
+    const left = rest.filter(([, d]) => d === "in").map(mk);
     const wOf = (r) => r.name.length * ADV +
       (r.note ? r.note.length * 5.4 + 8 : 0) + 2 * PADX;
-    const n = info.length;
-    const W = 620, X0 = 96, dx = 20;  // viewBox, rectangles' left
-    // edge, the dot
-    const H = n * RH + (n - 1) * GAP + 24;
-    const cy = H / 2, mx = (dx + X0) / 2;
-    let y = 12;
-    let inner = `<circle class="conn-root" cx="${dx}" cy="${cy}" r="4"/>`;
-    for (const r of info) {
-      const ry = y + RH / 2;
+    const maxW = (a) => Math.max(0, ...a.map(wOf));
+    const W = Math.max(620, 2 * SIDE + maxW(left) + maxW(right) + 60);
+    const cx = W / 2;
+    const rowH = (n) => n * RH + Math.max(0, n - 1) * GAP;
+    const H = Math.max(rowH(left.length), rowH(right.length)) + 24;
+    const cy = H / 2;
+    // each side stacks its rows, centered on the dot's height
+    const centers = (items) => {
+      let y = cy - rowH(items.length) / 2 + RH / 2;
+      return items.map(() => { const ry = y; y += RH + GAP; return ry; });
+    };
+    const rysL = centers(left), rysR = centers(right);
+    let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
+    // side: "r" rows sit right of the dot and face left;
+    // "l" rows sit left of it and face right
+    const emit = (r, ry, side) => {
+      const w = wOf(r);
+      const x = side === "r" ? cx + SIDE : cx - SIDE - w;
+      const mx = side === "r" ? (cx + x) / 2 : (cx + x + w) / 2;
       const fam = famTint && famTint.get(r.id);
       const isRoot = model.rootId() === r.id;
       const kc = !fam && !isRoot &&
@@ -509,23 +526,28 @@ export const DetailPanel = {
         : isRoot
           ? `--frame:color-mix(in srgb, var(--fg) 6%, transparent)`
           : `--frame:color-mix(in srgb, ${kc.fill} 15%, transparent)`;
-      let g = `<path class="conn-strand"` +
-        ` d="M ${dx + 6},${cy} C ${mx},${cy} ${mx},${ry} ${X0 - 6},${ry}"/>`;
+      const strand = side === "r"
+        ? `M ${cx + 6},${cy} C ${mx},${cy} ${mx},${ry} ${x - 6},${ry}`
+        : `M ${cx - 6},${cy} C ${mx},${cy} ${mx},${ry} ${x + w + 6},${ry}`;
+      let g = `<path class="conn-strand" d="${strand}"/>`;
       g += `<rect class="conn-frame"` +
-        ` x="${X0}" y="${y}" width="${wOf(r)}" height="${RH}"` +
+        ` x="${x}" y="${ry - RH / 2}" width="${w}" height="${RH}"` +
         ` rx="5" style="${frameStyle}"/>`;
       g += `<text class="edge-link" data-id="${r.id}"` +
-        ` x="${X0 + wOf(r) / 2}" y="${ry}"` +
+        ` x="${x + w / 2}" y="${ry}"` +
         ` text-anchor="middle" dominant-baseline="central">` +
-        `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
         esc(r.name) +
         (r.note
           ? `<tspan class="conn-note" dx="6">${esc(r.note)}</tspan>`
           : "") +
         `</text>`;
-      inner += `<g class="conn-block" style="--hi:${hi}">${g}</g>`;
-      y += RH + GAP;
-    }
+      inner += `<g class="conn-block" data-id="${r.id}"` +
+        ` style="--hi:${hi}">` +
+        `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
+        `${g}</g>`;
+    };
+    left.forEach((r, i) => emit(r, rysL[i], "l"));
+    right.forEach((r, i) => emit(r, rysR[i], "r"));
     return `<svg class="conn-viz" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
   },
 
@@ -546,8 +568,15 @@ export const DetailPanel = {
   /** links route by what they lead to: a paper opens the next
    *  tab right here in the panel; anything else also selects */
   _bindLinks() {
-    this._sections.querySelectorAll(".edge-link").forEach(s =>
-      s.addEventListener("click", () => this._open(s.dataset.id, false)));
+    this._sections.querySelectorAll(".edge-link").forEach(s => {
+      // a connection node is one button already — its text
+      // doesn't need a binding of its own
+      if (s.closest(".conn-viz")) return;
+      s.addEventListener("click", () => this._open(s.dataset.id, false));
+    });
+    // the whole connection node navigates: rect, name, strand
+    this._sections.querySelectorAll(".conn-block").forEach(b =>
+      b.addEventListener("click", () => this._open(b.dataset.id, false)));
   },
 
   /** the node's abstract: the opening text of its .meta body —

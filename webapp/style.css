@@ -353,8 +353,10 @@ body {
 .conn-viz text.edge-link { fill: var(--fg); cursor: pointer;
   text-decoration: none;
   font: 400 13px var(--fat, Georgia, serif); }
-/* the hover is one thing only: the node's own color darkens */
-.conn-viz .conn-frame { fill: var(--frame); pointer-events: none;
+/* the hover is one thing only: the node's own color darkens —
+   and the whole node is the trigger, not just its text */
+.conn-viz g.conn-block { cursor: pointer; }
+.conn-viz .conn-frame { fill: var(--frame);
   transition: fill .15s ease; }
 .conn-viz g:hover .conn-frame { fill: var(--hi, var(--frame)); }
 .conn-viz .conn-note { fill-opacity: .55;
