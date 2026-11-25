@@ -431,11 +431,211 @@ export const DetailPanel = {
       `<div class="detail-fold-body"><div>${rows}</div></div></div>`;
 
     let html = "";
-    if (entries.length)
-      html += fold("literature", entries.map(litRow).join(""));
+    if (entries.length) {
+      // a bundle shows its papers as a graph, not a list; a
+      // paper (also kind literature) keeps its cited-papers rows
+      const rows = entries.map(litRow).join("");
+      html += fold("literature", node.kind === "literature"
+        ? (this._litGraph(node) || rows)
+        : rows);
+    }
     if (rest.length)
       html += fold("connections", this._connViz(rest));
     return html;
+  },
+
+  /** a literature bundle's papers as a SUBGRAPH, structured by
+   *  cross-citation exactly as the research tree identifies its
+   *  roots: papers others cite sit at the core — the "general"
+   *  research, most-cited first — their citers ring outward by
+   *  citation depth, papers with no recorded citations drift at
+   *  the periphery in year order. The whole graph orbits the
+   *  research node the bundle belongs to; citations run dashed
+   *  (statements, the canvas grammar) and every dot opens its
+   *  paper. All widths measured with the real fonts. */
+  _litGraph(node) {
+    const { model } = this.ctx.getState();
+    const papers = model.children(node.id) || [];
+    if (!papers.length) return "";
+    const inside = new Set(papers);
+    const push = (M, k, v) =>
+      (M.has(k) ? M.get(k).push(v) : M.set(k, [v]));
+    const citers = new Map();      // cited <- its citers
+    const citesWhat = new Map();   // citer -> what it cites
+    const seenE = new Set();       // incident yields each edge at
+    for (const p of papers)        // both endpoints — keep one
+      for (const e of model.incident(p)) {
+        if (e.type !== "cites" || !inside.has(e.from) ||
+            !inside.has(e.to) || e.from === e.to) continue;
+        const k = e.from + ">" + e.to;
+        if (seenE.has(k)) continue;
+        seenE.add(k);
+        push(citers, e.to, e.from);
+        push(citesWhat, e.from, e.to);
+      }
+    // real-font measurement for true fits
+    const css = getComputedStyle(document.documentElement);
+    const mctx = document.createElement("canvas").getContext("2d");
+    const ui = css.getPropertyValue("--ui") || "sans-serif";
+    mctx.font = `400 10px ${ui}`;
+    const yearOf = (p) => {
+      const y = model.get(p).year;
+      if (y) return +y;
+      const m = p.split("/").pop().match(/[12]\d{3}/);
+      return m ? +m[0] : 9999;
+    };
+    // the label: who + when, from the id's author-year shape
+    // (the id's own last segment — never the whole path)
+    const labelOf = (p) => {
+      const m = p.split("/").pop().match(/^(.*?)-([12]\d{3})(?:-|$)/);
+      if (m) return `${m[1]} ${m[2]}`;
+      return (model.get(p).title || p).split(/\s+/)[0];
+    };
+    const LW = new Map();          // measured label width per paper
+    for (const p of papers)
+      LW.set(p, Math.max(26, mctx.measureText(labelOf(p)).width + 4));
+    // the forest: cited papers are the roots (most-cited first);
+    // a citer hangs off the most general paper it cites
+    const roots = papers.filter(p => citers.has(p))
+      .sort((a, b) => citers.get(b).length - citers.get(a).length ||
+        yearOf(a) - yearOf(b));
+    const parentOf = new Map(), kidsOf = new Map();
+    for (const p of papers) {
+      const ts = (citesWhat.get(p) || []).filter(t => citers.has(t));
+      if (!ts.length) continue;
+      const par = ts.reduce((a, b) =>
+        roots.indexOf(a) <= roots.indexOf(b) ? a : b);
+      parentOf.set(p, par);
+      push(kidsOf, par, p);
+    }
+    const depth = new Map(roots.map(r => [r, 0]));
+    const q = [...roots];
+    while (q.length) { const t = q.shift();
+      for (const c of kidsOf.get(t) || [])
+        if (!depth.has(c)) { depth.set(c, depth.get(t) + 1); q.push(c); } }
+    const loose = papers.filter(p => !depth.has(p))
+      .sort((a, b) => yearOf(a) - yearOf(b));
+    const maxD = Math.max(-1, ...[...depth.values()]);
+    // rings: root ring radius and the radial step; sectors sized
+    // by each root's subtree mass at its widest ring, scaled up
+    // when the circle cannot hold them
+    const GAP = 12, MARG = .07;
+    let R0 = 92, DR = 66;
+    const secOf = (root) => {          // the widest RING decides:
+      const ringW = new Map();         // each ring's label mass at
+      const walk = (p, d) => {         // its own radius
+        ringW.set(d, (ringW.get(d) || 0) + LW.get(p) + GAP);
+        for (const c of kidsOf.get(p) || []) walk(c, d + 1);
+      };
+      walk(root, 0);
+      let s = 0;
+      for (const [d, w] of ringW)
+        s = Math.max(s, w / (R0 + d * DR));
+      return s + MARG;
+    };
+    let secs = roots.map(secOf);
+    const tot = () => secs.reduce((a, b) => a + b, 0);
+    if (tot() > 2 * Math.PI - .2) {
+      const f = tot() / (2 * Math.PI - .2);
+      R0 *= f; DR *= f; secs = roots.map(secOf);
+    }
+    const ang = new Map(), rad = new Map();
+    const place = (p, a0, a1, d) => {
+      ang.set(p, (a0 + a1) / 2); rad.set(p, R0 + d * DR);
+      const kids = kidsOf.get(p) || [];
+      if (!kids.length) return;
+      const wts = kids.map(k => { let c = 1; const st = [k];
+        while (st.length) { const t = st.pop();
+          for (const cc of kidsOf.get(t) || []) { c++; st.push(cc); } }
+        return c; });
+      const T = wts.reduce((a, b) => a + b, 0);
+      let acc = a0;
+      kids.forEach((k, i) => { const w = (a1 - a0) * wts[i] / T;
+        place(k, acc, acc + w, d + 1); acc += w; });
+    };
+    let acc = -Math.PI / 2;
+    roots.forEach((r, i) => { place(r, acc, acc + secs[i], 0);
+      acc += secs[i]; });
+    // the periphery: no recorded citations — packed into year-
+    // ordered rings (oldest innermost), as many rings as the
+    // labels need, so the graph stays compact and legible
+    const rL0 = R0 + (maxD + 1.45) * DR + 8;
+    let rMax = R0 + Math.max(maxD, 0) * DR;
+    if (loose.length) {
+      const CAP = 2 * Math.PI - .12;
+      const ringsL = [];
+      let cur = [], rr = rL0, used = 0;
+      for (const p of loose) {
+        if (cur.length && used + (LW.get(p) + GAP) / rr > CAP) {
+          ringsL.push({ ps: cur, r: rr });
+          cur = []; rr += DR; used = 0;
+        }
+        cur.push(p);
+        used += (LW.get(p) + GAP) / rr;
+      }
+      if (cur.length) ringsL.push({ ps: cur, r: rr });
+      for (const ring of ringsL) {
+        const ps = ring.ps, rq = ring.r;
+        rMax = Math.max(rMax, rq);
+        const wsum = ps.reduce((a, p) => a + (LW.get(p) + GAP) / rq, 0);
+        const spread = (2 * Math.PI) / wsum;  // even, full circle
+        let la = -Math.PI / 2;
+        for (const p of ps) {
+          const w = (LW.get(p) + GAP) / rq * spread;
+          ang.set(p, la + w / 2); rad.set(p, rq); la += w;
+        }
+      }
+    }
+    const pol = (a, r) => [r * Math.sin(a), -r * Math.cos(a)];
+    const pos = (p) => pol(ang.get(p), rad.get(p));
+    // citation strands: dashed, sagging toward the core
+    const strands = [];
+    for (const [cited, cs] of citers)
+      for (const c of cs) {
+        const [x0, y0] = pos(c), [x1, y1] = pos(cited);
+        strands.push(`<path class="lit-cite" data-a="${esc(c)}"` +
+          ` data-b="${esc(cited)}"` +
+          ` d="M${x0.toFixed(1)},${y0.toFixed(1)}` +
+          `Q${(x0 + x1) / 2 * .6},${(y0 + y1) / 2 * .6}` +
+          ` ${x1.toFixed(1)},${y1.toFixed(1)}"/>`);
+      }
+    const dots = papers.map(p => {
+      const [x, y] = pos(p), n = model.get(p), a = ang.get(p);
+      // the label rides the ring tangent, turning with the
+      // circle like the canvas ring does: its extent is purely
+      // tangential (the packing budgets exactly that), its
+      // radial sliver sits just outside the dot — so it can
+      // never reach the core, its own dot, or the next ring.
+      // The bottom half reads upright (flipped tangent), its
+      // glyphs riding just inside the offset instead.
+      const bottom = Math.cos(a) < 0;
+      const deg = ((bottom ? a - Math.PI : a) * 180 / Math.PI)
+        .toFixed(1);
+      const off = bottom ? 26 : 19;
+      const ox = Math.sin(a) * off, oy = -Math.cos(a) * off;
+      return `<g class="lit-g edge-link" data-id="${esc(p)}"` +
+        ` transform="translate(${x.toFixed(1)},${y.toFixed(1)})">` +
+        `<title>${esc(n.paperTitle || n.title)}</title>` +
+        `<circle r="5"/><text` +
+        ` transform="translate(${ox.toFixed(1)},${oy.toFixed(1)})` +
+        ` rotate(${deg})" text-anchor="middle">` +
+        `${esc(labelOf(p))}</text></g>`;
+    }).join("");
+    // the core: the research node this bundle belongs to
+    let core = "";
+    const owner = model.parent(node.id);
+    if (owner && model.get(owner)) {
+      mctx.font = `600 12px ${ui}`;
+      let t = model.get(owner).title;
+      const maxW = 2 * R0 - 56;
+      while (mctx.measureText(t + "…") > maxW && t.length > 1)
+        t = t.slice(0, -1);
+      core = `<text class="lit-core edge-link" data-id="${esc(owner)}"` +
+        ` text-anchor="middle" y="4">${esc(t + (mctx.measureText(t) > maxW ? "…" : ""))}</text>`;
+    }
+    const E = Math.ceil(rMax + 34);
+    return `<svg class="lit-graph" viewBox="${-E} ${-E} ${2 * E} ${2 * E}">` +
+      `${strands.join("")}${dots}${core}</svg>`;
   },
 
   /** the connections overview: a dot for the node we are on in

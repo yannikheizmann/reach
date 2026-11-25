@@ -447,6 +447,19 @@ body {
 }
 .detail-back:hover { color: var(--rose, var(--fg)); }
 .lit-dot { color: var(--rose, var(--accent)); flex: none; }
+/* the literature subgraph: a bundle's papers orbit the research
+   node they belong to; the most-cited (the general research)
+   sit at the core, citations run dashed — statements, the same
+   grammar the canvas speaks */
+.lit-graph { width: 100%; display: block; }
+.lit-graph .lit-g { cursor: pointer; }
+.lit-graph .lit-g circle { fill: #2E6B46; }
+.lit-graph .lit-g text { fill: var(--fg); opacity: .8;
+  font: 400 10px var(--ui, sans-serif); }
+.lit-graph .lit-cite { fill: none; stroke: rgba(42, 0, 0, .28);
+  stroke-width: 1; stroke-dasharray: 4 5; stroke-linecap: round; }
+.lit-graph .lit-core { fill: var(--fg); cursor: pointer;
+  font: 600 12px var(--ui, sans-serif); }
 /* the bullet never sits alone: the title wraps inside its own
    box, so long names flow under their first line (a hanging
    indent) instead of dropping the dot to a line of its own */
