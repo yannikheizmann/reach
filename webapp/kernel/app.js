@@ -323,6 +323,29 @@ export class App {
       return !!v && Math.abs(v.x - c.clientWidth / 2) +
         Math.abs(v.y - c.clientHeight / 2) > 1;
     })()));
+    // browser-like panel navigation: back/forward return through
+    // the visited history (regression guard for the tab system)
+    {
+      const dEl = this._els.detail;
+      const firstId = this.state.selection;
+      const firstTitle =
+        dEl.querySelector(".detail-title").textContent;
+      const secondId = [...this.visibleIds()].find(id =>
+        id !== firstId && m.get(id).kind !== "literature");
+      this.select(secondId);
+      const secondTitle =
+        dEl.querySelector(".detail-title").textContent;
+      dEl.querySelector(".nav-back").click();
+      const backTitle =
+        dEl.querySelector(".detail-title").textContent;
+      dEl.querySelector(".nav-fwd").click();
+      const fwdTitle =
+        dEl.querySelector(".detail-title").textContent;
+      checks.push(t("tab back/forward navigate",
+        backTitle === firstTitle && fwdTitle === secondTitle &&
+        secondTitle !== firstTitle,
+        backTitle + " | " + fwdTitle));
+    }
     // navigate into a collapsed subtree from outside
     if (this.state.collapsed.size) {
       const c = [...this.state.collapsed][0];

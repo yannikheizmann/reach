@@ -1,9 +1,11 @@
 /**
- * stylepacks/minimal — DetailPanel: a reading surface showing a
- * node — title, abstract, rendered content doc, and connections
- * as clickable links. A literature PAPER opens as its own tab
- * inside the panel: the real title from the bib entry, the
- * abstract, the authors — the fixed view stays where it is.
+ * stylepacks/minimal — DetailPanel: a reading surface with
+ * browser-like navigation. A chrome bar at the top carries the
+ * back/forward arrows and the open tabs, each with its own
+ * history. Clicking a link (or a canvas node) navigates the
+ * active tab; right-clicking a link — or middle-clicking it —
+ * opens it in a new tab. Papers open as tabs without moving
+ * the fixed view; everything else also selects on the canvas.
  */
 export const DetailPanel = {
   meta: { name: "minimal/sheet", kind: "DetailPanel" },
@@ -11,9 +13,17 @@ export const DetailPanel = {
   mount(el, ctx) {
     this.el = el;
     this.ctx = ctx;
+    this.tabs = [];        // [{ hist: [node ids], pos }]
+    this.active = -1;      // index into tabs
+    this._menuEl = null;
     el.innerHTML =
-      `<div class="detail-inner">
+      `<div class="detail-chrome">
+         <button class="nav-btn nav-back" title="back">‹</button>
+         <button class="nav-btn nav-fwd" title="forward">›</button>
+         <div class="tab-strip"></div>
          <button class="detail-close" title="close (Esc)">✕</button>
+       </div>
+       <div class="detail-inner">
          <h2 class="detail-title"></h2>
          <p class="detail-summary"></p>
          <p class="detail-authors" hidden></p>
@@ -30,6 +40,11 @@ export const DetailPanel = {
        </div>`;
     el.querySelector(".detail-close")
       .addEventListener("click", () => ctx.select(null));
+    this._backBtn = el.querySelector(".nav-back");
+    this._fwdBtn = el.querySelector(".nav-fwd");
+    this._strip = el.querySelector(".tab-strip");
+    this._backBtn.addEventListener("click", () => this._back());
+    this._fwdBtn.addEventListener("click", () => this._fwd());
     this._sections = el.querySelector(".detail-sections");
     this._fold = el.querySelector(".detail-fold");
     this._foldDoc = this._fold.querySelector(".detail-doc");
@@ -42,17 +57,192 @@ export const DetailPanel = {
       const open = h.closest(".detail-fold").classList.toggle("open");
       h.setAttribute("aria-expanded", String(open));
     });
+    // right-click a link → its context menu; middle-click → new tab
+    el.addEventListener("contextmenu", (ev) => {
+      const link = ev.target.closest(".edge-link");
+      if (!link) return;
+      ev.preventDefault();
+      this._menu(ev.clientX, ev.clientY, link.dataset.id);
+    });
+    el.addEventListener("auxclick", (ev) => {
+      if (ev.button !== 1) return;
+      const link = ev.target.closest(".edge-link");
+      if (!link) return;
+      ev.preventDefault();
+      this._open(link.dataset.id, true);
+    });
+    // the context menu closes on any click or Escape anywhere
+    document.addEventListener("click", (ev) => {
+      if (this._menuEl && !this._menuEl.contains(ev.target))
+        this._menuClose();
+    }, true);
+    document.addEventListener("keydown", (ev) => {
+      if (this._menuEl && ev.key === "Escape") {
+        this._menuClose();
+        ev.stopPropagation();
+      }
+    }, true);
   },
 
+  /** the kernel's entry: a canvas selection navigates the active
+   *  tab — a re-show of the node it is already on (back/forward,
+   *  tab switch, canvas re-click) only repaints */
   show(node) {
+    this.el.classList.add("open");
+    this._nav(node.id, false);
+    this._render(node);
+  },
+
+  hide() { this.el.classList.remove("open"); },
+
+  /* ---------------- tab + history model ---------------- */
+
+  /** record a visit: the active tab navigates (its forward
+   *  history dies, like in a browser); newTab pushes a fresh tab */
+  _nav(id, newTab) {
+    if (newTab || !this.tabs.length) {
+      this.tabs.push({ hist: [id], pos: 0 });
+      this.active = this.tabs.length - 1;
+    } else {
+      const tb = this.tabs[this.active];
+      if (tb.hist[tb.pos] !== id) {
+        tb.hist = tb.hist.slice(0, tb.pos + 1);
+        tb.hist.push(id);
+        tb.pos = tb.hist.length - 1;
+      }
+    }
+    this._renderTabs();
+  },
+
+  _open(id, newTab) {
+    const { model } = this.ctx.getState();
+    const n = model.get(id);
+    if (!n) return;
+    const kids = model.children(id);
+    const paper = n.kind === "literature" && !(kids && kids.length);
+    // tab bookkeeping first: the select below re-shows the node,
+    // and that re-show must land on the tab that already holds it
+    this._nav(id, newTab);
+    if (paper)
+      this._render(n);          // papers never move the fixed view
+    else
+      this.ctx.select(id);      // select re-shows → no double push
+  },
+
+  _goto(id) {
+    const { model } = this.ctx.getState();
+    const n = model.get(id);
+    if (!n) return;
+    const kids = model.children(id);
+    const paper = n.kind === "literature" && !(kids && kids.length);
+    this._renderTabs();
+    if (paper)
+      this._render(n);
+    else
+      this.ctx.select(id);      // pan: the canvas follows history
+  },
+
+  _back() {
+    const tb = this.tabs[this.active];
+    if (tb && tb.pos > 0) {
+      tb.pos--;
+      this._goto(tb.hist[tb.pos]);
+    }
+  },
+
+  _fwd() {
+    const tb = this.tabs[this.active];
+    if (tb && tb.pos < tb.hist.length - 1) {
+      tb.pos++;
+      this._goto(tb.hist[tb.pos]);
+    }
+  },
+
+  _switchTab(i) {
+    if (i === this.active || !this.tabs[i]) return;
+    this.active = i;
+    const tb = this.tabs[i];
+    this._goto(tb.hist[tb.pos]);
+  },
+
+  _closeTab(i) {
+    if (!this.tabs[i]) return;
+    this.tabs.splice(i, 1);
+    if (!this.tabs.length) {
+      this.active = -1;
+      this._renderTabs();        // leave a clean strip behind
+      this.ctx.select(null);    // closing the last tab closes the panel
+      return;
+    }
+    if (this.active >= this.tabs.length)
+      this.active = this.tabs.length - 1;
+    else if (i < this.active)
+      this.active--;            // keep the same tab focused
+    const tb = this.tabs[this.active];
+    this._goto(tb.hist[tb.pos]);
+  },
+
+  _renderTabs() {
+    const { model } = this.ctx.getState();
+    const tb = this.tabs[this.active];
+    this._backBtn.disabled = !tb || tb.pos === 0;
+    this._fwdBtn.disabled = !tb || tb.pos >= tb.hist.length - 1;
+    this._strip.innerHTML = this.tabs.map((t, i) => {
+      const n = model.get(t.hist[t.pos]);
+      const title = n ? (n.paperTitle || n.title) : "·";
+      return `<div class="tab${i === this.active ? " active" : ""}"` +
+        ` data-i="${i}"><span class="tab-title">${title}</span>` +
+        `<button class="tab-x" data-i="${i}"` +
+        ` title="close tab">✕</button></div>`;
+    }).join("");
+    this._strip.querySelectorAll(".tab").forEach(t =>
+      t.addEventListener("click", (ev) => {
+        if (ev.target.closest(".tab-x")) return;
+        this._switchTab(+t.dataset.i);
+      }));
+    this._strip.querySelectorAll(".tab-x").forEach(x =>
+      x.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        this._closeTab(+x.dataset.i);
+      }));
+  },
+
+  /* ---------------- the context menu ---------------- */
+
+  _menu(x, y, id) {
+    this._menuClose();
+    const menu = document.createElement("div");
+    menu.className = "ctx-menu";
+    const item = document.createElement("button");
+    item.textContent = "open in new tab";
+    item.addEventListener("click", () => {
+      this._menuClose();
+      this._open(id, true);
+    });
+    menu.appendChild(item);
+    document.body.appendChild(menu);
+    const r = menu.getBoundingClientRect();
+    menu.style.left =
+      Math.max(8, Math.min(x, window.innerWidth - r.width - 8)) + "px";
+    menu.style.top =
+      Math.max(8, Math.min(y, window.innerHeight - r.height - 8)) + "px";
+    this._menuEl = menu;
+  },
+
+  _menuClose() {
+    if (this._menuEl) { this._menuEl.remove(); this._menuEl = null; }
+  },
+
+  /* ---------------- rendering ---------------- */
+
+  _render(node) {
     const { model } = this.ctx.getState();
     const kids = model.children(node.id);
     // a literature PAPER (a leaf — bundles have children) opens
     // as its own tab in the panel, not as the selected node
     if (node.kind === "literature" && !(kids && kids.length))
-      return this._showPaper(node);
+      return this._renderPaper(node);
     const el = this.el;
-    el.classList.add("open");
     el.querySelector(".detail-title").textContent = node.title;
     const abs = el.querySelector(".detail-summary");
     abs.textContent = this._abstract(node);
@@ -73,11 +263,9 @@ export const DetailPanel = {
 
   /** a paper's tab: the real title from the bib entry, the
    *  abstract underneath it, the authors and venue below — and
-   *  never the note's prose. Back returns to the selection. */
-  _showPaper(node) {
-    const { model, selection } = this.ctx.getState();
+   *  never the note's prose */
+  _renderPaper(node) {
     const el = this.el;
-    el.classList.add("open");
     el.querySelector(".detail-title").textContent =
       node.paperTitle || node.title;
     const abs = el.querySelector(".detail-summary");
@@ -92,18 +280,7 @@ export const DetailPanel = {
     au.textContent = who.join(" — ");
     au.hidden = !who.length;
     this._fold.hidden = true;
-    let html = "";
-    if (selection && selection !== node.id) {
-      const sel = model.get(selection);
-      html += `<div class="detail-back" data-id="${selection}">` +
-        `← back to ${sel ? sel.title : selection}</div>`;
-    }
-    html += this._connections(node, true);
-    this._sections.innerHTML = html;
-    const back = this._sections.querySelector(".detail-back");
-    if (back)
-      back.addEventListener("click", () =>
-        this.show(this.ctx.getState().model.get(back.dataset.id)));
+    this._sections.innerHTML = this._connections(node, true);
     this._bindLinks();
     this._inner.scrollTop = 0;
   },
@@ -166,20 +343,10 @@ export const DetailPanel = {
   },
 
   /** links route by what they lead to: a paper opens the next
-   *  tab right here in the panel; anything else is selected —
-   *  the fixed view pans to it */
+   *  tab right here in the panel; anything else also selects */
   _bindLinks() {
-    const { model } = this.ctx.getState();
     this._sections.querySelectorAll(".edge-link").forEach(s =>
-      s.addEventListener("click", () => {
-        const id = s.dataset.id;
-        const n = model.get(id);
-        const kids = model.children(id);
-        if (n && n.kind === "literature" && !(kids && kids.length))
-          this._showPaper(n);
-        else
-          this.ctx.select(id);
-      }));
+      s.addEventListener("click", () => this._open(s.dataset.id, false)));
   },
 
   /** the node's abstract: the opening text of its .meta body —
@@ -191,6 +358,4 @@ export const DetailPanel = {
     const cut = body.search(/^#{2,}/m);
     return (cut > 0 ? body.slice(0, cut) : body).trim();
   },
-
-  hide() { this.el.classList.remove("open"); },
 };
