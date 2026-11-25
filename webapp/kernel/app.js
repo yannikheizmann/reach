@@ -407,6 +407,32 @@ export class App {
     const probe = m.nodes()[Math.min(5, m.nodes().length - 1)];
     const hits = m.search(probe.title.split(" ")[0], 3);
     checks.push(t("search works", hits.length > 0, hits.length));
+    // selection greys everything off the lit spine: the chosen
+    // node, its path to the root, its subtree to the leaves
+    {
+      const pick = [...this.visibleIds()].find(id =>
+        id !== m.rootId() && (m.children(id) || []).length &&
+        m.get(id).kind !== "literature");
+      if (pick) {
+        this.select(pick);
+        const want = new Set([pick, m.rootId(),
+          ...m.subtree(pick), ...m.ancestors(pick)]);
+        const isAttr = this.registry.resolve("Layouter").isAttribute;
+        for (const a of m.ancestors(pick))
+          for (const c of m.children(a) || [])
+            if (isAttr(m, c)) want.add(c);   // satellites ride lit owners
+        const gs = [...this._els.canvas.querySelectorAll("g[data-id]")];
+        const litIds = gs.filter(g => !g.classList.contains("dim"))
+          .map(g => g.getAttribute("data-id"));
+        const dimIds = gs.filter(g => g.classList.contains("dim"))
+          .map(g => g.getAttribute("data-id"));
+        checks.push(t("selection greys the off-spine nodes",
+          gs.length > 1 &&
+          litIds.every(x => want.has(x)) &&
+          dimIds.every(x => !want.has(x)) &&
+          litIds.length + dimIds.length === gs.length, pick));
+      }
+    }
     // the rail starts collapsed; its handle pulls it out and back
     {
       const main = this._els.main;

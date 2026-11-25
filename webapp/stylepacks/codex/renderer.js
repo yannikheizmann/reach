@@ -189,6 +189,26 @@ export const Renderer = {
     // the panel reads it to draw every connection in the very
     // color its node wears here — one source of truth
     state.famTint = famTint;
+    // selection emphasis: the LIT SPINE — the chosen node, its
+    // whole path up to the root, and its subtree down to the
+    // leaves — keeps its colors while everything else greys out
+    // to a ghost of itself (the same language the deep rings
+    // speak). A satellite rides its owner: lit owner, lit chip
+    const DIM = .15;
+    const lit = new Set();
+    if (state.selection) {
+      lit.add(state.selection);
+      for (const id of m.subtree(state.selection)) lit.add(id);
+      for (const a of m.ancestors(state.selection)) lit.add(a);
+      lit.add(m.rootId());
+    }
+    const dimOf = (id) => {
+      if (!lit.size) return 1;          // nothing selected: no dim
+      if (lit.has(id)) return 1;
+      const p = P[id];
+      if (p && p.sat && p.owner != null && lit.has(p.owner)) return 1;
+      return DIM;
+    };
     // the fixed view's depth fade: rings beyond the framed layer
     // turn to ghosts, brighter towards the middle. An attribute
     // chip inherits its OWNER's layer — it sits beside it.
@@ -204,7 +224,7 @@ export const Renderer = {
     };
     const opStr = (id) => {
       const o = fadeOf(layerOf(id)) *
-        ((t.nodeStyle(m, id).ss.fade ?? 1) || 1);
+        ((t.nodeStyle(m, id).ss.fade ?? 1) || 1) * dimOf(id);
       return o < 1 ? ` opacity="${+o.toFixed(3)}"` : "";
     };
     this.extentAt = {};
@@ -360,7 +380,8 @@ export const Renderer = {
       } else {
         const q = 1 - t.link.crossPull;
         const co = Math.min(fadeOf(layerOf(e.from)),
-          fadeOf(layerOf(e.to)));
+          fadeOf(layerOf(e.to))) *
+          Math.min(dimOf(e.from), dimOf(e.to));
         cross.push(`<path d="M${f(a.x)},${f(a.y)}Q` +
           `${f((a.x + b.x) / 2 * q)},${f((a.y + b.y) / 2 * q)} ` +
           `${f(b.x)},${f(b.y)}"${co < 1
@@ -381,7 +402,8 @@ export const Renderer = {
       const rx = ns.shape === "square" ? 0
         : ns.shape === "rect" ? t.box.radius : h / 2;
       const op = opStr(n.id);
-      boxes.push(`<g data-id="${esc(n.id)}"
+      boxes.push(`<g data-id="${esc(n.id)}"${dimOf(n.id) < 1
+          ? ' class="dim"' : ""}
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(deg)})"${op}>
         <title>${esc(n.title)} — ${esc(kc.label)}${ns.status ? " · " + esc(ns.status) : ""}</title>
         <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"
