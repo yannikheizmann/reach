@@ -435,8 +435,8 @@ export const DetailPanel = {
    *  the node we are on, a sigmoid connector (the graph's own
    *  strand style) running from it to the top of each
    *  connection's name — wrapped like a node label, written
-   *  bottom-up in short vertical lines — each block framed in
-   *  the very fill and border its node wears on the graph */
+   *  bottom-up in short vertical lines — each block washed in
+   *  the very fill its node wears on the graph, no border */
   _connViz(rest) {
     const { model, famTint } = this.ctx.getState();
     const wrap = (s, max) => {
@@ -500,11 +500,11 @@ export const DetailPanel = {
       let g = `<path class="conn-strand"` +
         ` d="M ${cx},${cy + 6}` +
         ` C ${cx},${midy} ${sx},${midy} ${sx},${top - 24}"/>`;
-      // each block wears its node: the same family fill and
-      // border it carries on the main graph, drawn around it.
-      // The hub is a bare ink stack (no fill, ink outline);
+      // each block wears its node: the same family fill it
+      // carries on the main graph, drawn around it — fill only,
+      // no border. The hub is a bare stack (a faint ink wash);
       // nodes off the family ramp (papers, chips) wear their
-      // kind color as the border
+      // kind color as a light wash
       const fam = famTint && famTint.get(r.id);
       const isRoot = model.rootId() === r.id;
       const kc = !fam && !isRoot &&
@@ -513,10 +513,10 @@ export const DetailPanel = {
         ` x="${blockCx - k * LH / 2 - 10}" y="${top - 10}"` +
         ` width="${k * LH + 20}" height="${Math.max(...lens) + 20}"` +
         ` rx="5" style="${fam
-          ? `fill:${fam.fill};stroke:${fam.text}`
+          ? `fill:${fam.fill}`
           : isRoot
-            ? "fill:none;stroke:var(--fg)"
-            : `fill:${kc.fill};fill-opacity:.15;stroke:${kc.fill}`}"/>`;
+            ? "fill:var(--fg);fill-opacity:.06"
+            : `fill:${kc.fill};fill-opacity:.15`}"/>`;
       r.lines.forEach((line, j) => {
         // bottom-end anchor: the text reads upward, vertical
         const ax = blockCx - k * LH / 2 + j * LH + LH / 2 + 5;
