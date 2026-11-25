@@ -126,6 +126,27 @@ export class App {
       this._els.sidebar.insertAdjacentHTML("beforeend",
         `<span class="edge-blur v" aria-hidden="true">` +
         `<i></i><i></i><i></i><i></i></span>`);
+      // the rail starts COLLAPSED — nothing lives in it yet but
+      // the legend — and a slim handle at the canvas's left
+      // edge pulls it out and pushes it back
+      this._els.main.classList.add("rail-closed");
+      const toggle = document.createElement("button");
+      toggle.className = "rail-toggle";
+      toggle.title = "legend";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.innerHTML = `<svg width="9" height="9" viewBox="0 0 8 8">` +
+        `<path d="M6 1L2 4l4 3" fill="none" stroke="currentColor"` +
+        ` stroke-width="1.4"/></svg>`;
+      toggle.addEventListener("click", () => {
+        const closed = this._els.main.classList.toggle("rail-closed");
+        toggle.setAttribute("aria-expanded", String(!closed));
+        // the fixed view refits once the rail's motion has ended —
+        // against the final width, not the mid-flight one
+        clearTimeout(this._railT);
+        this._railT = setTimeout(() =>
+          this.renderer.focusNode(this.state.selection), 340);
+      });
+      this._els.main.appendChild(toggle);
     }
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
@@ -386,6 +407,18 @@ export class App {
     const probe = m.nodes()[Math.min(5, m.nodes().length - 1)];
     const hits = m.search(probe.title.split(" ")[0], 3);
     checks.push(t("search works", hits.length > 0, hits.length));
+    // the rail starts collapsed; its handle pulls it out and back
+    {
+      const main = this._els.main;
+      const handle = main.querySelector(".rail-toggle");
+      const wasClosed = main.classList.contains("rail-closed");
+      handle.click();
+      const opened = !main.classList.contains("rail-closed");
+      handle.click();
+      checks.push(t("rail collapsed by default, handle opens it",
+        wasClosed && opened && main.classList.contains("rail-closed"),
+        ""));
+    }
     const pre = document.createElement("pre");
     pre.id = "selftest-result";
     const failed = checks.filter(c => !c.ok);

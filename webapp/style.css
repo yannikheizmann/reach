@@ -107,7 +107,44 @@ body {
   grid-template-columns: 300px 1fr 0px;
   grid-template-rows: 100%;
   transition: grid-template-columns .3s ease;
+  position: relative;
 }
+
+/* the rail starts collapsed; the handle at the canvas's left
+   edge opens it. Same track arithmetic as the hidden panel */
+#app-main.rail-closed { grid-template-columns: 0px 1fr 0px; }
+#app-main.rail-closed.detail-open { grid-template-columns: 0px 1fr 50vw; }
+#app-main.rail-closed #app-sidebar {
+  overflow: hidden;           /* clip the legend while it folds */
+  min-width: 0;
+  box-shadow: none;           /* nothing left to ground at x = 0 */
+  padding-left: 0; padding-right: 0;   /* the strip folds fully away */
+}
+#app-main.rail-closed #app-sidebar .edge-blur { display: none; }
+
+/* the rail's handle: a slim pill straddling the rail's edge,
+   its chevron flipping with the state */
+.rail-toggle {
+  position: absolute; z-index: 3;
+  top: 50%; left: 300px;
+  transform: translate(-50%, -50%);
+  transition: left .3s ease, transform .3s ease, color .15s ease,
+    box-shadow .15s ease;
+  background: var(--bg-panel);
+  color: var(--fg-dim);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  width: 22px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.rail-toggle:hover { color: var(--fg); }
+#app-main.rail-closed .rail-toggle {
+  left: 0; transform: translate(-1px, -50%);
+}
+.rail-toggle svg { transition: transform .3s ease; }
+#app-main.rail-closed .rail-toggle svg { transform: rotate(180deg); }
 
 /* explicit tracks: hidden regions vacate their column, never
    shift the canvas into the wrong track */
@@ -127,6 +164,7 @@ body {
                             pane, and its own right shadow runs
                             the full height */
   padding: 82px 18px 18px;
+  transition: padding .3s ease;   /* folds away with the rail */
   background: var(--bg-panel);
   box-shadow: var(--shadow-side, var(--shadow));
   overflow: visible;
