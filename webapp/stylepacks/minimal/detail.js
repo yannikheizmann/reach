@@ -56,9 +56,9 @@ export const DetailPanel = {
     } else {
       this._fold.hidden = true;
     }
-    // connections split by what they lead to: literature (the
-    // _literature bundles and the papers) folds away into its own
-    // dropdown, everything else stays open under connections
+    // connections split by what they lead to: literature folds
+    // away into its own dropdown, everything else stays open
+    // under connections
     const outs = model.incident(node.id).filter(e => e.from === node.id);
     const ins = model.incident(node.id).filter(e => e.to === node.id);
     const lit = [], rest = [];
@@ -76,6 +76,23 @@ export const DetailPanel = {
         (e.note ? `<span class="edge-note">${e.note}</span>` : "") +
         `</div>`;
     };
+    // the literature dropdown opens the LIST of literature: a
+    // bundle (the _literature child) never appears itself — its
+    // papers are the entries; a paper reached directly (cites)
+    // is its own entry
+    const seen = new Set(), entries = [];
+    for (const [e, dir] of lit) {
+      const oid = dir === "out" ? e.to : e.from;
+      const kids = model.children(oid);
+      for (const id of (kids && kids.length) ? kids : [oid])
+        if (!seen.has(id)) { seen.add(id); entries.push(id); }
+    }
+    const litRow = (id) => {
+      const n = model.get(id);
+      return `<div class="edge-row">` +
+        `<span class="edge-link" data-id="${id}">` +
+        `${n ? n.title : id}</span></div>`;
+    };
     const fold = (label, rows) =>
       `<div class="detail-fold"><button class="detail-fold-head"` +
       ` aria-expanded="false"><svg class="detail-fold-chv" width="9"` +
@@ -87,8 +104,8 @@ export const DetailPanel = {
     if (rest.length)
       html += `<h3>connections</h3><div class="edge-list">` +
         rest.map(row).join("") + `</div>`;
-    if (lit.length)
-      html += fold("literature", lit.map(row).join(""));
+    if (entries.length)
+      html += fold("literature", entries.map(litRow).join(""));
     this._sections.innerHTML = html;
     this._sections.querySelectorAll(".edge-link").forEach(s =>
       s.addEventListener("click", () => this.ctx.select(s.dataset.id)));
