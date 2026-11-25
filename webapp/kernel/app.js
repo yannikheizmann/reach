@@ -346,8 +346,9 @@ export class App {
         secondTitle !== firstTitle,
         backTitle + " | " + fwdTitle));
     }
-    // dropdown folds remember their open state: navigate away and
-    // back — the fold must still be open (regression guard)
+    // folds stand OPEN by default and remember a manual say:
+    // close this one, navigate away and back — it must have
+    // been open first and stayed closed after (regression guard)
     {
       let foldId = null;
       for (const id of [...this.visibleIds()].slice(0, 30)) {
@@ -357,16 +358,18 @@ export class App {
             ".detail-sections .detail-fold")) { foldId = id; break; }
       }
       if (foldId) {
-        this._els.detail
-          .querySelector(".detail-sections .detail-fold-head").click();
+        const fold0 = this._els.detail.querySelector(
+          ".detail-sections .detail-fold");
+        const wasOpen = fold0.classList.contains("open");
+        fold0.querySelector(".detail-fold-head").click();
         const otherId = [...this.visibleIds()].find(
           id => id !== foldId && m.get(id).kind !== "literature");
         this.select(otherId);
         this.select(foldId);
         const fold = this._els.detail.querySelector(
           ".detail-sections .detail-fold");
-        checks.push(t("fold state survives navigation",
-          !!fold && fold.classList.contains("open"), foldId));
+        checks.push(t("folds open by default and remember a close",
+          wasOpen && !!fold && !fold.classList.contains("open"), foldId));
       }
     }
     // navigate into a collapsed subtree from outside

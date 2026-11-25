@@ -12,6 +12,11 @@ import { createPdfView } from "./pdfview.js";
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// the folds that stand OPEN on a fresh node: the summary and
+// both connection lists. Everything else (the pdf dropdown)
+// starts closed — unless the visitor said otherwise
+const OPEN_BY_DEFAULT = new Set(["summary", "literature", "connections"]);
+
 export const DetailPanel = {
   meta: { name: "minimal/sheet", kind: "DetailPanel" },
 
@@ -22,7 +27,9 @@ export const DetailPanel = {
     this.active = -1;      // index into tabs
     this._menuEl = null;
     this._shownId = null;      // the node currently rendered
-    this._openFolds = new Map();  // node id -> Set(open fold labels)
+    // node id -> Map(fold label -> the visitor's last say, open
+    // or closed). Labels without a say fall to their default
+    this._foldState = new Map();
     el.innerHTML =
       `<div class="detail-chrome">
          <button class="nav-btn nav-back" title="back">‹</button>
@@ -57,9 +64,9 @@ export const DetailPanel = {
     this._foldDoc = this._fold.querySelector(".detail-doc");
     this._inner = el.querySelector(".detail-inner");
     // one delegated listener drives every fold — the summary one
-    // mounted here and any rendered later (literature); rendered
-    // folds remember their open state per node, so returning to
-    // a node restores them as they were left
+    // mounted here and any rendered later (literature,
+    // connections, the pdf); every fold remembers the visitor's
+    // last say per node, so returning to a node restores it
     el.addEventListener("click", (ev) => {
       if (ev.target.closest(".pdf-act")) return;   // wired apart
       const h = ev.target.closest(".detail-fold-head");
@@ -70,11 +77,12 @@ export const DetailPanel = {
       // the reader inside a pdf fold renders only while shown
       if (this._foldView && fold.contains(this._foldView.el))
         this._foldView.show(open);
-      if (!this._shownId || !this._sections.contains(fold)) return;
+      if (!this._shownId ||
+          (!this._sections.contains(fold) && fold !== this._fold)) return;
       const label = h.querySelector("span").textContent;
-      let s = this._openFolds.get(this._shownId);
-      if (!s) { s = new Set(); this._openFolds.set(this._shownId, s); }
-      open ? s.add(label) : s.delete(label);
+      let s = this._foldState.get(this._shownId);
+      if (!s) { s = new Map(); this._foldState.set(this._shownId, s); }
+      s.set(label, open);
     });
     // right-click a link → its context menu; middle-click → new tab
     el.addEventListener("contextmenu", (ev) => {
@@ -606,14 +614,19 @@ export const DetailPanel = {
   /** re-open the folds this node's view was left with — the
    *  dropdowns survive navigation instead of collapsing */
   _restoreFolds() {
-    const s = this._openFolds.get(this._shownId);
-    if (!s) return;
-    this._sections.querySelectorAll(".detail-fold").forEach(f => {
-      if (!s.has(f.querySelector(".detail-fold-head span").textContent))
-        return;
-      f.classList.add("open");
+    const s = this._foldState.get(this._shownId);
+    // every fold of the shown node: the visitor's last say when
+    // there is one, else the default — the summary and both
+    // connection lists stand open, the pdf starts closed
+    const folds = [...this._sections.querySelectorAll(".detail-fold")];
+    if (this._fold && !this._fold.hidden) folds.push(this._fold);
+    folds.forEach(f => {
+      const label = f.querySelector(".detail-fold-head span").textContent;
+      const open = s && s.has(label) ? s.get(label)
+        : OPEN_BY_DEFAULT.has(label);
+      f.classList.toggle("open", open);
       f.querySelector(".detail-fold-head")
-        .setAttribute("aria-expanded", "true");
+        .setAttribute("aria-expanded", String(open));
     });
   },
 
