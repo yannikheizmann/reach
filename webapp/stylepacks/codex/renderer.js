@@ -335,19 +335,18 @@ export const Renderer = {
     }
 
     // ---- the selection turn: the whole graph rotates about the
-    // hub — clockwise or counter-clockwise, whichever is CLOSER —
-    // until the chosen node sits exactly on the horizontal
-    // through the hub (east or west, the nearer end). The hub's
-    // own stack counter-rotates so the root stays upright
+    // hub — clockwise or counter-clockwise, whichever way is
+    // CLOSER — until the chosen node sits exactly on the
+    // horizontal through the hub, on its EAST end: the root to
+    // the node's LEFT. The hub's own stack counter-rotates so
+    // the root stays upright
     this.rot = 0;
     {
       const sp = state.selection && P[state.selection];
       if (sp && sp.a != null) {
         const norm = (x) => { while (x <= -Math.PI) x += 2 * Math.PI;
           while (x > Math.PI) x -= 2 * Math.PI; return x; };
-        const dEast = norm(Math.PI / 2 - sp.a);
-        const dWest = norm(-Math.PI / 2 - sp.a);
-        this.rot = Math.abs(dEast) <= Math.abs(dWest) ? dEast : dWest;
+        this.rot = norm(Math.PI / 2 - sp.a);
       }
     }
 
