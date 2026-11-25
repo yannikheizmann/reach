@@ -221,7 +221,7 @@ export class App {
       this._els.header.textContent.includes(
         m.meta().title || "") && !!m.meta().title));
     checks.push(t("canvas mounted",
-      !!this._els.canvas.querySelector("canvas")));
+      !!(this._els.canvas.querySelector("svg, canvas"))));
     checks.push(t("startCollapsed applied",
       (m.meta().startCollapsed || [])
         .every(p => this.state.collapsed.has(p)),

@@ -29,7 +29,7 @@ export const Renderer = {
     this._mctx = document.createElement("canvas").getContext("2d");
     el.insertAdjacentHTML("beforeend",
       `<svg class="codex" width="100%" height="100%"
-        style="display:block;position:absolute;inset:0;cursor:grab;
+        style="display:block;position:absolute;inset:0;
                font-family:var(--font);user-select:none"><g></g></svg>`);
     this.svg = el.querySelector("svg.codex");
     this.g = this.svg.firstElementChild;
@@ -147,10 +147,25 @@ export const Renderer = {
     this.layout = this.ctx.app.registry.resolve("Layouter")
       .compute(m, state, { visible, options: t.radial, sizes, gap: t.label.gap });
     const P = this.layout.nodes;
-    const focus = state.focusMode && state.focusRoot
-      ? new Set([state.focusRoot, ...m.neighborhood(state.focusRoot, 1)])
-      : null;
-    const dim = (id) => (focus && !focus.has(id) ? ` opacity=".12"` : "");
+    // the fixed view's depth fade: rings beyond the framed layer
+    // turn to ghosts, brighter towards the middle. An attribute
+    // chip inherits its OWNER's layer — it sits beside it.
+    const fx = t.fixed || { fade: [1, 1, .32, .08, .02] };
+    const fadeOf = (d) =>
+      fx.fade[Math.max(0, Math.min(d, fx.fade.length - 1))];
+    const layerOf = (id) => {
+      const p = P[id];
+      if (!p) return 0;
+      if (p.sat && p.owner != null && P[p.owner])
+        return P[p.owner].depth;
+      return p.depth;
+    };
+    const opStr = (id) => {
+      const o = fadeOf(layerOf(id)) *
+        ((t.nodeStyle(m, id).ss.fade ?? 1) || 1);
+      return o < 1 ? ` opacity="${+o.toFixed(3)}"` : "";
+    };
+    this.extentAt = {};
 
     // ---- the hub first: its radius feeds the fit and the trunks ----
     const hub = this._hub(m, P, state.selection);
@@ -202,6 +217,8 @@ export const Renderer = {
       this.extent = Math.max(this.extent,
         p.r + w / 2 + t.label.gap,
         Math.hypot(Math.abs(p.x) + h / 2, Math.abs(p.y) + h / 2) + 6);
+      this.extentAt[p.depth] = Math.max(this.extentAt[p.depth] || 0,
+        p.r + w / 2 + t.label.gap);
       dims.set(id, { n, p, lines, w, h, deg, sel, kc, size });
     }
 
@@ -240,6 +257,8 @@ export const Renderer = {
           if (deg > 90) deg -= 180;
           if (deg < -90) deg += 180;
           this.extent = Math.max(this.extent, p.r + s.h / 2 + g);
+          this.extentAt[pa.depth] = Math.max(this.extentAt[pa.depth] || 0,
+            p.r + s.h / 2 + g);
           dims.set(s.id, { n: s.n, p, lines: s.lines, w: s.w, h: s.h,
             deg, sel: s.sel, kc: s.kc, size: s.size, chip: true });
         });
@@ -275,7 +294,7 @@ export const Renderer = {
           const c1 = [p1[0] - tb[0] * sg * arm, p1[1] - tb[1] * sg * arm];
           tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
             `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
-            ` stroke="${t.link.color}"${dim(e.to)}/>`);
+            ` stroke="${t.link.color}"${opStr(e.to)}/>`);
           continue;
         }
         // trunks leave the hub rim at a twisted angle (a swirl);
@@ -292,12 +311,15 @@ export const Renderer = {
         const p1 = pol(b.a, bIn);
         tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
           `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
-          ` stroke="${t.link.color}"${dim(e.to)}/>`);
+          ` stroke="${t.link.color}"${opStr(e.to)}/>`);
       } else {
         const q = 1 - t.link.crossPull;
+        const co = Math.min(fadeOf(layerOf(e.from)),
+          fadeOf(layerOf(e.to)));
         cross.push(`<path d="M${f(a.x)},${f(a.y)}Q` +
           `${f((a.x + b.x) / 2 * q)},${f((a.y + b.y) / 2 * q)} ` +
-          `${f(b.x)},${f(b.y)}"/>`);
+          `${f(b.x)},${f(b.y)}"${co < 1
+            ? ` opacity="${+co.toFixed(3)}"` : ""}/>`);
       }
     }
 
@@ -315,7 +337,7 @@ export const Renderer = {
       const fill = ss.hollow ? "var(--bg)" : kc.fill;
       const stroke = sel ? "var(--fg)" : ns.stroke;
       const sw = sel ? 2.6 : ss.hollow ? Math.max(ss.width, 1.8) : ss.width;
-      const op = dim(n.id) || (ss.fade ? ` opacity="${ss.fade}"` : "");
+      const op = opStr(n.id);
       boxes.push(`<g data-id="${esc(n.id)}"
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(deg)})"${op}>
         <title>${esc(n.title)} — ${esc(kc.label)}${ns.status ? " · " + esc(ns.status) : ""}</title>
@@ -387,19 +409,25 @@ export const Renderer = {
   },
 
   fit() {
+    // the FIXED framing: built once around the hub + the framed
+    // ring's outer edge, plus ghost room beyond it. The camera
+    // never moves otherwise.
     const { width: w, height: h } = this.el.getBoundingClientRect();
-    if (!w || !h || !this.extent) return;
-    const k = Math.min(w, h) / (2 * this.extent + 40);
+    if (!w || !h || !this.layout) return;
+    const t = this.t, fx = t.fixed || {};
+    const fl = Math.max(1, fx.fitLayer || 1);
+    const slack = ((t.radial && t.radial.ringGap) || 200)
+      * (fx.fitSlack ?? .6);
+    const fitR = Math.max(this.extentAt[fl] || 0, this.hubR * 2.2)
+      + slack;
+    const k = Math.min(w, h) / (2 * fitR);
     this._setView({ k, x: w / 2, y: h / 2 });
   },
 
-  focusNode(id) {
-    const p = id && this.layout && this.layout.nodes[id];
-    if (!p) return this.fit();
-    const { width: w, height: h } = this.el.getBoundingClientRect();
-    const k = Math.max(this.view.k, 1);
-    this._setView({ k, x: w / 2 - p.x * k, y: h / 2 - p.y * k });
-  },
+  /** the view is FIXED: no pan, no zoom, no camera moves. The
+   *  method stays in the kernel contract (other packs use it),
+   *  but here focusing never touches the camera. */
+  focusNode() {},
 
   _setView(v) {
     this.view = v;
@@ -408,42 +436,15 @@ export const Renderer = {
   },
 
   _bindPointer() {
+    // the FIXED view: clicks only. No wheel, no drag, no double
+    // click — the camera never moves. A click selects (detail
+    // panel), the background deselects.
     const svg = this.svg, bus = this.ctx.bus;
-    let drag = null;
-    svg.addEventListener("wheel", (ev) => {
-      ev.preventDefault();
-      const b = svg.getBoundingClientRect();
-      const px = ev.clientX - b.left, py = ev.clientY - b.top;
-      const v = this.view;
-      const k = Math.min(Math.max(
-        v.k * Math.exp(-ev.deltaY * .0015), .03), 8);
-      this._setView({ k, x: px - (px - v.x) * k / v.k,
-        y: py - (py - v.y) * k / v.k });
-    }, { passive: false });
-    svg.addEventListener("pointerdown", (ev) => {
-      drag = { x: ev.clientX, y: ev.clientY, v: this.view, moved: false };
-      svg.setPointerCapture(ev.pointerId);
-    });
-    svg.addEventListener("pointermove", (ev) => {
-      if (!drag) return;
-      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-      if (drag.moved)
-        this._setView({ k: drag.v.k, x: drag.v.x + dx, y: drag.v.y + dy });
-    });
-    svg.addEventListener("pointerup", (ev) => {
-      const moved = drag && drag.moved;
-      drag = null;
-      if (moved) return;
+    svg.addEventListener("click", (ev) => {
       const hit = document.elementFromPoint(ev.clientX, ev.clientY);
       const el = hit && hit.closest && hit.closest("[data-id]");
       if (!el) return bus.emit("canvas:background-click", {});
-      const id = el.getAttribute("data-id");
-      const last = this._lastClick;
-      if (last && last.id === id && Date.now() - last.at < 350)
-        bus.emit("node:toggle-collapse", { id });
-      else bus.emit("node:selected", { id });
-      this._lastClick = { id, at: Date.now() };
+      bus.emit("node:selected", { id: el.getAttribute("data-id") });
     });
   },
 

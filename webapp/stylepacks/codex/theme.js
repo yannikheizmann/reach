@@ -58,6 +58,14 @@ export const Theme = {
       // passed to the Layouter (see layouts/radial.js for the keys)
       radial: { leafAlign: "depth", leafSpacing: 6, innerRadius: 410,
         ringGap: 260, branchGap: 7.5, stagger: "auto", startAngle: 0 },
+      // the FIXED view: the webapp boots framed on the hub + the
+      // first ring and never moves — no pan, no wheel, no zoom.
+      // fitLayer: the deepest ring the frame is built around;
+      // fitSlack: ghost room beyond it, in fractions of ringGap;
+      // fade: opacity by layer (index = layer; hub 0, ring 1=1) —
+      // the rest turns to ghosts, brighter towards the middle
+      fixed: { fitLayer: 1, fitSlack: 0.62,
+        fade: [1, 1, 0.32, 0.08, 0.02] },
       link: {
         color: PROFILE.link.color,   // one neutral color, all boxes
         swing: 0.4,        // control-arm share of the span: small =
