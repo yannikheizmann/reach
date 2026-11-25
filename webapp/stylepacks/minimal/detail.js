@@ -59,6 +59,7 @@ export const DetailPanel = {
     // folds remember their open state per node, so returning to
     // a node restores them as they were left
     el.addEventListener("click", (ev) => {
+      if (ev.target.closest(".pdf-act")) return;   // wired apart
       const h = ev.target.closest(".detail-fold-head");
       if (!h) return;
       const fold = h.closest(".detail-fold");
@@ -144,6 +145,9 @@ export const DetailPanel = {
 
   _goto(id) {
     const { model } = this.ctx.getState();
+    this._renderTabs();
+    if (id.startsWith("pdf:"))
+      return this._renderPdfTab(id.slice(4));
     const n = model.get(id);
     if (!n) return;
     const kids = model.children(id);
@@ -201,8 +205,11 @@ export const DetailPanel = {
     this._backBtn.disabled = !tb || tb.pos === 0;
     this._fwdBtn.disabled = !tb || tb.pos >= tb.hist.length - 1;
     this._strip.innerHTML = this.tabs.map((t, i) => {
-      const n = model.get(t.hist[t.pos]);
-      const title = n ? (n.paperTitle || n.title) : "·";
+      const cur = t.hist[t.pos];
+      const isPdf = cur.startsWith("pdf:");
+      const n = model.get(isPdf ? cur.slice(4) : cur);
+      const title = (n ? (n.paperTitle || n.title) : "·") +
+        (isPdf ? " — pdf" : "");
       return `<div class="tab${i === this.active ? " active" : ""}"` +
         ` data-i="${i}"><span class="tab-title">${title}</span>` +
         `<button class="tab-x" data-i="${i}"` +
@@ -298,9 +305,67 @@ export const DetailPanel = {
     abs.innerHTML = paras.map(p => `<p>${esc(p)}</p>`).join("");
     abs.hidden = !paras.length;
     this._fold.hidden = true;
-    this._sections.innerHTML = this._connections(node, true);
+    let html = "";
+    if (node.pdf)
+      html += this._pdfFold(node);
+    html += this._connections(node, true);
+    this._sections.innerHTML = html;
+    this._sections.querySelectorAll(".pdf-act").forEach(a =>
+      a.addEventListener("click", () =>
+        a.dataset.act === "browser"
+          ? window.open("/pdf/" + encodeURIComponent(node.id), "_blank")
+          : this._openPdfTab(node.id)));
     this._restoreFolds();
     this._bindLinks();
+    this._inner.scrollTop = 0;
+  },
+
+  /** the pdf dropdown under the abstract: the paper itself,
+   *  rendered by the browser's viewer (zoom, search); the head
+   *  carries the two ways out — a browser tab, a reach tab */
+  _pdfFold(node) {
+    const url = "/pdf/" + encodeURIComponent(node.id);
+    return `<div class="detail-fold"><button class="detail-fold-head"` +
+      ` aria-expanded="false"><svg class="detail-fold-chv" width="9"` +
+      ` height="9" viewBox="0 0 8 8"><path d="M2 1l4 3-4 3"` +
+      ` fill="none" stroke="currentColor" stroke-width="1.4"/></svg>` +
+      `<span>pdf</span><span class="pdf-actions">` +
+      `<span class="pdf-act" data-act="browser">browser ↗</span>` +
+      `<span class="pdf-act" data-act="tab">reach tab</span>` +
+      `</span></button>` +
+      `<div class="detail-fold-body"><div>` +
+      `<iframe class="pdf-frame" src="${url}"></iframe>` +
+      `</div></div></div>`;
+  },
+
+  /** a reach tab that IS the pdf — history entries carry the
+   *  "pdf:" prefix and render the viewer full-panel */
+  _openPdfTab(id) {
+    this._nav("pdf:" + id, true);
+    this._renderPdfTab(id);
+  },
+
+  _renderPdfTab(id) {
+    const { model } = this.ctx.getState();
+    const n = model.get(id);
+    this._shownId = null;
+    const el = this.el;
+    el.classList.add("open");
+    el.querySelector(".detail-title").textContent =
+      (n && (n.paperTitle || n.title)) || id;
+    el.querySelector(".detail-authors").hidden = true;
+    const abs = el.querySelector(".detail-summary");
+    abs.innerHTML = "";
+    abs.hidden = true;
+    this._fold.hidden = true;
+    const url = "/pdf/" + encodeURIComponent(id);
+    this._sections.innerHTML =
+      `<div class="pdf-stagebar">` +
+      `<span class="pdf-act" data-act="browser">` +
+      `open in a browser tab ↗</span></div>` +
+      `<iframe class="pdf-stage" src="${url}"></iframe>`;
+    this._sections.querySelector(".pdf-act")
+      .addEventListener("click", () => window.open(url, "_blank"));
     this._inner.scrollTop = 0;
   },
 

@@ -35,6 +35,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import webbrowser
 from http.server import HTTPServer, SimpleHTTPRequestHandler
@@ -378,6 +379,24 @@ def _http_get(url, timeout):
         raise
 
 
+def _http_bytes(url, timeout=120):
+    """A binary GET — PDFs must not pass through the text
+    decoder. Same pragmatic SSL fallback as _http_get."""
+    req = urllib.request.Request(url, headers={"User-Agent": ARXIV_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+    except urllib.error.URLError as e:
+        if "CERTIFICATE_VERIFY_FAILED" in str(getattr(e, "reason", "")):
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            with urllib.request.urlopen(req, timeout=timeout,
+                                        context=ctx) as r:
+                return r.read()
+        raise
+
+
 def fetch_arxiv_many(pairs, timeout=30):
     """Batched public abstracts for a whole _literature bundle:
     one request per ~40 ids (arXiv throttles single-id queries),
@@ -441,6 +460,7 @@ class Graph:
         self.base = None
         self.goal_text = ""
         self._lit_index = {}     # bib key -> node id (project-wide)
+        self._pdfs = {}          # node id -> {local, arxiv} sources
         self._lit_refs = []      # (node id, [referenced keys])
         self._uid = {}           # declared stable id -> node id
         self._pending_edges = [] # (rel, edge) — resolved after the walk
@@ -731,6 +751,13 @@ class Graph:
             files = [fn for fn in (e["key"] + ".md", e["key"] + ".pdf")
                      if os.path.isfile(os.path.join(cpath, fn))]
             aid = arxiv_id_from(f.get("url") or "")
+            pdf_local = os.path.isfile(
+                os.path.join(cpath, e["key"] + ".pdf"))
+            if pdf_local or aid:
+                self._pdfs[nid] = {
+                    "local": os.path.join(cpath, e["key"] + ".pdf")
+                    if pdf_local else None,
+                    "arxiv": aid or None}
             title = clean_bibtex(f.get("title")) or e["key"]
             summary = f.get("year")
             ab = ""
@@ -800,6 +827,11 @@ class Graph:
                                       or "") or None,
                 "year": f.get("year") or None,
                 "abstract": abstract or None,
+                # a readable pdf: the corpus's own file, or the
+                # arXiv original — the panel serves it via
+                # /pdf/<node id>
+                "pdf": (e["key"] + ".pdf") if pdf_local
+                else ("arxiv" if aid else None),
             }
             self.edges.append({"from": crel, "to": nid,
                                "type": "contains", "note": "",
@@ -1197,6 +1229,10 @@ class Graph:
             f.write("window.GRAPH_DATA = ")
             json.dump(data, f, ensure_ascii=False)
             f.write(";\n")
+        ppath = os.path.join(outdir, "data", "pdfs.json")
+        with open(ppath, "w", encoding="utf-8") as f:
+            json.dump(self._pdfs, f, ensure_ascii=False)
+        print("wrote %s (%d readable)" % (ppath, len(self._pdfs)))
         print("nodes: %d  edges: %d" % (len(data["nodes"]),
                                         len(data["edges"])))
         print("wrote %s" % jpath)
@@ -1244,10 +1280,65 @@ class Graph:
 
 
 class _NoCacheHandler(SimpleHTTPRequestHandler):
-    """Dev server: never let the browser replay a stale build."""
+    """Dev server: never let the browser replay a stale build.
+    /pdf/<node id> serves a paper's pdf: a corpus file when one
+    exists, else the arXiv original, downloaded on first request
+    and cached under data/.pdf-cache/."""
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         SimpleHTTPRequestHandler.end_headers(self)
+
+    def do_GET(self):
+        if self.path.startswith("/pdf/"):
+            return self._pdf(urllib.parse.unquote(self.path[5:]))
+        SimpleHTTPRequestHandler.do_GET(self)
+
+    def _not_found(self, msg):
+        body = msg.encode("utf-8")
+        self.send_response(404)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _send_pdf(self, path):
+        with open(path, "rb") as f:
+            data = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/pdf")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _pdf(self, nid):
+        try:
+            with open(os.path.join("data", "pdfs.json"),
+                      encoding="utf-8") as f:
+                entries = json.load(f)
+        except OSError:
+            return self._not_found("no pdf manifest (rebuild)")
+        e = entries.get(nid)
+        if not e:
+            return self._not_found("no pdf for " + nid)
+        if e.get("local") and os.path.isfile(e["local"]):
+            return self._send_pdf(e["local"])
+        aid = e.get("arxiv")
+        if not aid:
+            return self._not_found("no pdf source for " + nid)
+        cache = os.path.join("data", ".pdf-cache", aid + ".pdf")
+        if not os.path.isfile(cache):
+            try:
+                pdf = _http_bytes("https://arxiv.org/pdf/" + aid)
+            except Exception as ex:
+                return self._not_found(
+                    "could not fetch the pdf for %s (%s)" % (aid, ex))
+            if b"%PDF" not in pdf[:1024]:
+                return self._not_found(
+                    "arXiv did not serve a pdf for " + aid)
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            with open(cache, "wb") as f:
+                f.write(pdf)
+        self._send_pdf(cache)
 
 
 def serve(webdir, port):
