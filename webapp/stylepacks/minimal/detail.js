@@ -7,6 +7,8 @@
  * opens it in a new tab. Papers open as tabs without moving
  * the fixed view; everything else also selects on the canvas.
  */
+import { createPdfView } from "./pdfview.js";
+
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -256,6 +258,7 @@ export const DetailPanel = {
   /* ---------------- rendering ---------------- */
 
   _render(node) {
+    this._killPdfViews();
     const { model } = this.ctx.getState();
     const kids = model.children(node.id);
     // a literature PAPER (a leaf — bundles have children) opens
@@ -354,8 +357,11 @@ export const DetailPanel = {
             a.dataset.act === "browser"
               ? window.open(url, "_blank")
               : this._openPdfTab(node.id)));
-        fold.querySelector(".pdf-slot").innerHTML =
-          `<iframe class="pdf-frame" src="${url}"></iframe>`;
+        // the in-app reader: zoom + text search, no iframe
+        const slot = fold.querySelector(".pdf-slot");
+        slot.innerHTML = `<div class="pdf-frame"></div>`;
+        this._foldView = createPdfView(slot.firstChild);
+        this._foldView.load(url);
       })
       .catch(() => this._pdfUnavailable(node));
   },
@@ -382,6 +388,7 @@ export const DetailPanel = {
   },
 
   _renderPdfTab(id) {
+    this._killPdfViews();
     const { model } = this.ctx.getState();
     const n = model.get(id);
     this._shownId = null;
@@ -399,10 +406,21 @@ export const DetailPanel = {
       `<div class="pdf-stagebar">` +
       `<span class="pdf-act" data-act="browser">` +
       `open in a browser tab ↗</span></div>` +
-      `<iframe class="pdf-stage" src="${url}"></iframe>`;
+      `<div class="pdf-stage"></div>`;
     this._sections.querySelector(".pdf-act")
       .addEventListener("click", () => window.open(url, "_blank"));
+    this._stageView = createPdfView(
+      this._sections.querySelector(".pdf-stage"));
+    this._stageView.load(url);
     this._inner.scrollTop = 0;
+  },
+
+  /** the previous render's readers are gone with its dom —
+   *  tell them to stop observing before it's wiped */
+  _killPdfViews() {
+    if (this._foldView) { this._foldView.destroy(); this._foldView = null; }
+    if (this._stageView) { this._stageView.destroy();
+      this._stageView = null; }
   },
 
   /** connections html: everything else stays open under
