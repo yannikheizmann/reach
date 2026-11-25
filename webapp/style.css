@@ -384,7 +384,7 @@ body {
 .pdfview { display: flex; flex-direction: column; height: 100%; }
 .pdfview-bar { display: flex; align-items: center; gap: 18px;
   padding: 5px 10px; flex: none;
-  box-shadow: 0 4px 14px rgba(42, 0, 0, .18);
+  box-shadow: 0 3px 10px rgba(42, 0, 0, .12);
   font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); }
 .pdfview-zoom, .pdfview-find { display: flex;
   align-items: center; gap: 2px; }

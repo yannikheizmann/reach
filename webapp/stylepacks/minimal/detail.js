@@ -383,11 +383,11 @@ export const DetailPanel = {
     if (this._foldView) { this._foldView.destroy(); this._foldView = null; }
   },
 
-  /** connections html: everything else stays open under
-   *  connections; literature folds away into its own dropdown
-   *  that opens the LIST of literature — a bundle never appears
-   *  itself, its papers are the entries; a paper reached
-   *  directly (cites) is its own entry */
+  /** connections html: literature folds away into its own
+   *  dropdown directly under the summary, connections run
+   *  beneath it — a bundle never appears itself, its papers
+   *  are the entries; a paper reached directly (cites) is its
+   *  own entry */
   _connections(node, excludeParent) {
     const { model } = this.ctx.getState();
     const outs = model.incident(node.id).filter(e => e.from === node.id);
@@ -432,11 +432,11 @@ export const DetailPanel = {
       `<span>${label}</span></button>` +
       `<div class="detail-fold-body"><div>${rows}</div></div></div>`;
     let html = "";
+    if (entries.length)
+      html += fold("literature", entries.map(litRow).join(""));
     if (rest.length)
       html += `<h3>connections</h3><div class="edge-list">` +
         rest.map(row).join("") + `</div>`;
-    if (entries.length)
-      html += fold("literature", entries.map(litRow).join(""));
     return html;
   },
 
