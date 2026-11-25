@@ -39,23 +39,25 @@ export const Renderer = {
     new ResizeObserver(() => this._laid && this.fit()).observe(el);
   },
 
-  /** measured width of `text` at `size` px (weight as in css) */
-  mw(text, size, weight = "") {
-    this._mctx.font = `${weight ? weight + " " : ""}${size}px ${this.font}`;
+  /** measured width of `text` at `size` px (weight + family as
+   *  drawn — the no-overflow rule needs the real metrics) */
+  mw(text, size, weight = "", family) {
+    this._mctx.font = `${weight ? weight + " " : ""}${size}px ${family || this.font}`;
     return this._mctx.measureText(text).width;
   },
 
   /** greedy wrap by MEASURED width; overlong words are split.
    *  Returns lines that each fit maxW. */
-  wrap(text, maxW, size, weight = "") {
+  wrap(text, maxW, size, weight = "", family) {
     const out = [];
     for (const word of String(text).split(/\s+/)) {
       const last = out[out.length - 1];
-      if (last !== undefined && this.mw(last + " " + word, size, weight) <= maxW)
+      if (last !== undefined &&
+          this.mw(last + " " + word, size, weight, family) <= maxW)
         out[out.length - 1] = last + " " + word;
       else {
         let w = word;
-        while (this.mw(w, size, weight) > maxW) {   // unbreakable token:
+        while (this.mw(w, size, weight, family) > maxW) {   // unbreakable
           const room = Math.max(1, Math.floor(w.length * .8));  // grow node
           out.push(w.slice(0, room)); w = w.slice(room);
         }
@@ -125,8 +127,10 @@ export const Renderer = {
         const size = d === 1 ? t.label.branch : d === 2 ? t.label.mid
           : t.label.size;
         const lines = this.wrap(n.title + (folded ? " +" : ""),
-          d === 1 ? t.label.branchWidth : t.box.maxWidth, size, "600");
-        const lw = Math.max(...lines.map(l => this.mw(l, size, "600")));
+          d === 1 ? t.label.branchWidth : t.box.maxWidth,
+          size, t.label.weight, t.label.font);
+        const lw = Math.max(...lines.map(
+          l => this.mw(l, size, t.label.weight, t.label.font)));
         sizes.set(id, { w: lw + 2 * t.box.padX,
           h: lines.length * size * t.box.lineGap + 2 * t.box.padY });
       }
@@ -174,16 +178,17 @@ export const Renderer = {
       const maxW = p.depth === 1 ? t.label.branchWidth : t.box.maxWidth;
       const kc = t.kindColor(n.kind);   // colors live in the profile
       let lines = this.wrap(n.title + (folded ? " +" : ""),
-        maxW, size, "600");
+        maxW, size, t.label.weight, t.label.font);
       if (lines.length > t.box.maxLines) {          // cut with "…", then
         lines = lines.slice(0, t.box.maxLines);      // re-fit the last line
         let last = lines[lines.length - 1];
         while (last.length > 1 &&
-               this.mw(last + "…", size, "600") > maxW)
+               this.mw(last + "…", size, t.label.weight, t.label.font) > maxW)
           last = last.slice(0, -1);
         lines[lines.length - 1] = last + "…";
       }
-      const lw = Math.max(...lines.map(l => this.mw(l, size, "600")));
+      const lw = Math.max(...lines.map(
+        l => this.mw(l, size, t.label.weight, t.label.font)));
       const w = lw + 2 * t.box.padX;                // radial length
       const h = lines.length * size * t.box.lineGap + 2 * t.box.padY;
       // attributes are placed as a GROUP after this loop: the group
@@ -329,7 +334,9 @@ export const Renderer = {
           rx="${f(rx)}" fill="${kc.fill}"${sel
           ? ` stroke="var(--fg)" stroke-width="2.6"` : ""}/>
         <text text-anchor="middle" fill="${kc.text}"
-          font-weight="600" font-size="${f(size)}">${lines.map((l, i) =>
+          font-weight="${f(t.label.weight)}"
+          font-family="${esc(t.label.font)}"
+          font-size="${f(size)}">${lines.map((l, i) =>
           `<tspan x="0" y="${f(y0 + i * lh + size * .35)}">${esc(l)}</tspan>`
         ).join("")}</text></g>`);
     }
@@ -358,8 +365,9 @@ export const Renderer = {
     const t = this.t, root = m.get(m.rootId());
     const lh = t.label.rootSize * 1.25;
     const lines = this.wrap(root.title, t.label.rootWidth,
-      t.label.rootSize, "600");
-    const tw = Math.max(...lines.map(l => this.mw(l, t.label.rootSize, "600")));
+      t.label.rootSize, t.label.weight, t.label.font);
+    const tw = Math.max(...lines.map(
+      l => this.mw(l, t.label.rootSize, t.label.weight, t.label.font)));
     const th = lines.length * lh;
     const markR = t.hub.markR, gap = t.label.gap;
     const stackH = 2 * markR + gap + th;      // mark on top, then title
@@ -381,7 +389,8 @@ export const Renderer = {
         transform="rotate(${k * 22.5})"/>`;
     const sc = markR / 118;
     const svg = `<g data-id="${esc(root.id)}" style="cursor:pointer">
-      <text text-anchor="middle" font-weight="600"
+      <text text-anchor="middle" font-weight="${f(t.label.weight)}"
+        font-family="${esc(t.label.font)}"
         font-size="${t.label.rootSize}" fill="${t.hub.text}">${lines.map((l, i) =>
         `<tspan x="0" y="${f(titleCY + (i - (lines.length - 1) / 2) * lh
           + t.label.rootSize * .32)}">${esc(l)}</tspan>`).join("")}</text>

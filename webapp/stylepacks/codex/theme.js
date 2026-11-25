@@ -47,7 +47,7 @@ export const Theme = {
       box: {
         radius: 4,             // corner rounding of "rect" boxes
         padX: 8, padY: 5,
-        maxWidth: 210,          // px cap on a line: box length bound;
+        maxWidth: 240,          // px cap on a line: box length bound;
                                // the box always fits its measured text
         maxLines: 2,           // labels wrap; boxes point outward, so
         lineGap: 1.25,         //   lines stack across the thin side
@@ -77,13 +77,18 @@ export const Theme = {
         crossPull: 0.35,   // how far cross-links bend to the center
       },
       label: {
-        size: 13.5,       // deep rings
-        mid: 15,           // ring 2
-        branch: 18,         // ring 1 (families)
-        branchWidth: 250,   // wider cap for family labels
-        maxChars: 30,      // cap on chars per wrapped line = box length
-        gap: 12,           // air between boxes along the ring
-        rootSize: 20, rootWidth: 240,
+        size: 15,         // deep rings
+        mid: 17,          // ring 2
+        branch: 22,       // ring 1 (families)
+        branchWidth: 300,  // wider cap for family labels
+        maxChars: 30,     // cap on chars per wrapped line = box length
+        gap: 12,          // air between boxes along the ring
+        rootSize: 30, rootWidth: 360,
+        // the reach font on every canvas title: the hub goal and
+        // all research nodes in Abril Fatface — the face the
+        // website wordmark uses (weight 400 is all it has)
+        font: "Abril Fatface",
+        weight: 400,
       },
       node: { typeColor: () => "#2A0000", typeColors: {},
         sizeByDepth: () => null },
