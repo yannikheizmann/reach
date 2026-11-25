@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>reach — research, within reach</title>
-  <meta name="description" content="Let an AI agent research for weeks. Come back to a map: what was known, what it found, and what still needs your review.">
+  <meta name="description" content="AI agents can now do research on their own. reach is an open protocol and a live map that let people keep up with what they find.">
   <meta name="theme-color" content="#2A0000">
   <meta property="og:title" content="reach — research, within reach">
-  <meta property="og:description" content="Let an AI agent research for weeks. Come back to a map: what was known, what it found, and what still needs your review.">
+  <meta property="og:description" content="AI agents can now do research on their own. reach is an open protocol and a live map that let people keep up with what they find.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -17,8 +17,8 @@
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
-    <g id="mark"><!-- mark:start --><path transform="rotate(-90)" d="M0 0L42.31 2.76C54.06 3.52 72.5 6.49 85.33 12.6A13.96 13.96 0 0 0 91.34 13.96C96.71 13.96 100 8.66 100 0C100 -8.66 96.71 -13.96 91.34 -13.96A13.96 13.96 0 0 0 85.33 -12.6C72.5 -6.49 54.06 -3.52 42.31 -2.76Z"/><path transform="rotate(-67.5)" d="M0 0L18.87 1.23C24.1 1.57 32.33 2.89 38.05 5.62A6.23 6.23 0 0 0 40.73 6.23C43.12 6.23 44.59 3.86 44.59 0C44.59 -3.86 43.12 -6.23 40.73 -6.23A6.23 6.23 0 0 0 38.05 -5.62C32.33 -2.89 24.1 -1.57 18.87 -1.23Z"/><path transform="rotate(-45)" d="M0 0L45.65 2.97C58.32 3.8 78.22 7 92.06 13.6A15.07 15.07 0 0 0 98.55 15.07C104.34 15.07 107.89 9.34 107.89 0C107.89 -9.34 104.34 -15.07 98.55 -15.07A15.07 15.07 0 0 0 92.06 -13.6C78.22 -7 58.32 -3.8 45.65 -2.97Z"/><path transform="rotate(-22.5)" d="M0 0L21.2 1.38C27.08 1.76 36.32 3.25 42.75 6.31A7 7 0 0 0 45.76 7C48.45 7 50.1 4.34 50.1 0C50.1 -4.34 48.45 -7 45.76 -7A7 7 0 0 0 42.75 -6.31C36.32 -3.25 27.08 -1.76 21.2 -1.38Z"/><path transform="rotate(0)" d="M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z"/><path transform="rotate(22.5)" d="M0 0L21.2 1.38C27.08 1.76 36.32 3.25 42.75 6.31A7 7 0 0 0 45.76 7C48.45 7 50.1 4.34 50.1 0C50.1 -4.34 48.45 -7 45.76 -7A7 7 0 0 0 42.75 -6.31C36.32 -3.25 27.08 -1.76 21.2 -1.38Z"/><path transform="rotate(45)" d="M0 0L45.65 2.97C58.32 3.8 78.22 7 92.06 13.6A15.07 15.07 0 0 0 98.55 15.07C104.34 15.07 107.89 9.34 107.89 0C107.89 -9.34 104.34 -15.07 98.55 -15.07A15.07 15.07 0 0 0 92.06 -13.6C78.22 -7 58.32 -3.8 45.65 -2.97Z"/><path transform="rotate(67.5)" d="M0 0L18.87 1.23C24.1 1.57 32.33 2.89 38.05 5.62A6.23 6.23 0 0 0 40.73 6.23C43.12 6.23 44.59 3.86 44.59 0C44.59 -3.86 43.12 -6.23 40.73 -6.23A6.23 6.23 0 0 0 38.05 -5.62C32.33 -2.89 24.1 -1.57 18.87 -1.23Z"/><path transform="rotate(90)" d="M0 0L42.31 2.76C54.06 3.52 72.5 6.49 85.33 12.6A13.96 13.96 0 0 0 91.34 13.96C96.71 13.96 100 8.66 100 0C100 -8.66 96.71 -13.96 91.34 -13.96A13.96 13.96 0 0 0 85.33 -12.6C72.5 -6.49 54.06 -3.52 42.31 -2.76Z"/><path transform="rotate(112.5)" d="M0 0L18.87 1.23C24.1 1.57 32.33 2.89 38.05 5.62A6.23 6.23 0 0 0 40.73 6.23C43.12 6.23 44.59 3.86 44.59 0C44.59 -3.86 43.12 -6.23 40.73 -6.23A6.23 6.23 0 0 0 38.05 -5.62C32.33 -2.89 24.1 -1.57 18.87 -1.23Z"/><path transform="rotate(135)" d="M0 0L45.65 2.97C58.32 3.8 78.22 7 92.06 13.6A15.07 15.07 0 0 0 98.55 15.07C104.34 15.07 107.89 9.34 107.89 0C107.89 -9.34 104.34 -15.07 98.55 -15.07A15.07 15.07 0 0 0 92.06 -13.6C78.22 -7 58.32 -3.8 45.65 -2.97Z"/><path transform="rotate(157.5)" d="M0 0L21.2 1.38C27.08 1.76 36.32 3.25 42.75 6.31A7 7 0 0 0 45.76 7C48.45 7 50.1 4.34 50.1 0C50.1 -4.34 48.45 -7 45.76 -7A7 7 0 0 0 42.75 -6.31C36.32 -3.25 27.08 -1.76 21.2 -1.38Z"/><path transform="rotate(180)" d="M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z"/><path transform="rotate(202.5)" d="M0 0L21.2 1.38C27.08 1.76 36.32 3.25 42.75 6.31A7 7 0 0 0 45.76 7C48.45 7 50.1 4.34 50.1 0C50.1 -4.34 48.45 -7 45.76 -7A7 7 0 0 0 42.75 -6.31C36.32 -3.25 27.08 -1.76 21.2 -1.38Z"/><path transform="rotate(225)" d="M0 0L45.65 2.97C58.32 3.8 78.22 7 92.06 13.6A15.07 15.07 0 0 0 98.55 15.07C104.34 15.07 107.89 9.34 107.89 0C107.89 -9.34 104.34 -15.07 98.55 -15.07A15.07 15.07 0 0 0 92.06 -13.6C78.22 -7 58.32 -3.8 45.65 -2.97Z"/><path transform="rotate(247.5)" d="M0 0L18.87 1.23C24.1 1.57 32.33 2.89 38.05 5.62A6.23 6.23 0 0 0 40.73 6.23C43.12 6.23 44.59 3.86 44.59 0C44.59 -3.86 43.12 -6.23 40.73 -6.23A6.23 6.23 0 0 0 38.05 -5.62C32.33 -2.89 24.1 -1.57 18.87 -1.23Z"/><!-- mark:end --></g>
-    <g id="mark-small"><!-- mark-small:start --><path transform="rotate(-90)" d="M0 0L36 3.17C47.72 4.2 69.84 8.78 82.67 14.89A16.5 16.5 0 0 0 89.77 16.5C96.11 16.5 100 10.23 100 0C100 -10.23 96.11 -16.5 89.77 -16.5A16.5 16.5 0 0 0 82.67 -14.89C69.84 -8.78 47.72 -4.2 36 -3.17Z"/><path transform="rotate(-67.5)" d="M0 0L17.28 1.52C22.91 2.02 33.52 4.21 39.68 7.15A7.92 7.92 0 0 0 43.09 7.92C46.13 7.92 48 4.91 48 0C48 -4.91 46.13 -7.92 43.09 -7.92A7.92 7.92 0 0 0 39.68 -7.15C33.52 -4.21 22.91 -2.02 17.28 -1.52Z"/><path transform="rotate(-45)" d="M0 0L38.84 3.42C51.49 4.53 75.35 9.47 89.19 16.07A17.8 17.8 0 0 0 96.85 17.8C103.7 17.8 107.89 11.04 107.89 0C107.89 -11.04 103.7 -17.8 96.85 -17.8A17.8 17.8 0 0 0 89.19 -16.07C75.35 -9.47 51.49 -4.53 38.84 -3.42Z"/><path transform="rotate(-22.5)" d="M0 0L19.42 1.71C25.74 2.27 37.67 4.73 44.58 8.03A8.9 8.9 0 0 0 48.41 8.9C51.84 8.9 53.93 5.52 53.93 0C53.93 -5.52 51.84 -8.9 48.41 -8.9A8.9 8.9 0 0 0 44.58 -8.03C37.67 -4.73 25.74 -2.27 19.42 -1.71Z"/><path transform="rotate(0)" d="M0 0L42.48 3.74C56.32 4.96 82.41 10.35 97.55 17.57A19.47 19.47 0 0 0 105.93 19.47C113.41 19.47 118 12.07 118 0C118 -12.07 113.41 -19.47 105.93 -19.47A19.47 19.47 0 0 0 97.55 -17.57C82.41 -10.35 56.32 -4.96 42.48 -3.74Z"/><path transform="rotate(22.5)" d="M0 0L19.42 1.71C25.74 2.27 37.67 4.73 44.58 8.03A8.9 8.9 0 0 0 48.41 8.9C51.84 8.9 53.93 5.52 53.93 0C53.93 -5.52 51.84 -8.9 48.41 -8.9A8.9 8.9 0 0 0 44.58 -8.03C37.67 -4.73 25.74 -2.27 19.42 -1.71Z"/><path transform="rotate(45)" d="M0 0L38.84 3.42C51.49 4.53 75.35 9.47 89.19 16.07A17.8 17.8 0 0 0 96.85 17.8C103.7 17.8 107.89 11.04 107.89 0C107.89 -11.04 103.7 -17.8 96.85 -17.8A17.8 17.8 0 0 0 89.19 -16.07C75.35 -9.47 51.49 -4.53 38.84 -3.42Z"/><path transform="rotate(67.5)" d="M0 0L17.28 1.52C22.91 2.02 33.52 4.21 39.68 7.15A7.92 7.92 0 0 0 43.09 7.92C46.13 7.92 48 4.91 48 0C48 -4.91 46.13 -7.92 43.09 -7.92A7.92 7.92 0 0 0 39.68 -7.15C33.52 -4.21 22.91 -2.02 17.28 -1.52Z"/><path transform="rotate(90)" d="M0 0L36 3.17C47.72 4.2 69.84 8.78 82.67 14.89A16.5 16.5 0 0 0 89.77 16.5C96.11 16.5 100 10.23 100 0C100 -10.23 96.11 -16.5 89.77 -16.5A16.5 16.5 0 0 0 82.67 -14.89C69.84 -8.78 47.72 -4.2 36 -3.17Z"/><path transform="rotate(112.5)" d="M0 0L17.28 1.52C22.91 2.02 33.52 4.21 39.68 7.15A7.92 7.92 0 0 0 43.09 7.92C46.13 7.92 48 4.91 48 0C48 -4.91 46.13 -7.92 43.09 -7.92A7.92 7.92 0 0 0 39.68 -7.15C33.52 -4.21 22.91 -2.02 17.28 -1.52Z"/><path transform="rotate(135)" d="M0 0L38.84 3.42C51.49 4.53 75.35 9.47 89.19 16.07A17.8 17.8 0 0 0 96.85 17.8C103.7 17.8 107.89 11.04 107.89 0C107.89 -11.04 103.7 -17.8 96.85 -17.8A17.8 17.8 0 0 0 89.19 -16.07C75.35 -9.47 51.49 -4.53 38.84 -3.42Z"/><path transform="rotate(157.5)" d="M0 0L19.42 1.71C25.74 2.27 37.67 4.73 44.58 8.03A8.9 8.9 0 0 0 48.41 8.9C51.84 8.9 53.93 5.52 53.93 0C53.93 -5.52 51.84 -8.9 48.41 -8.9A8.9 8.9 0 0 0 44.58 -8.03C37.67 -4.73 25.74 -2.27 19.42 -1.71Z"/><path transform="rotate(180)" d="M0 0L42.48 3.74C56.32 4.96 82.41 10.35 97.55 17.57A19.47 19.47 0 0 0 105.93 19.47C113.41 19.47 118 12.07 118 0C118 -12.07 113.41 -19.47 105.93 -19.47A19.47 19.47 0 0 0 97.55 -17.57C82.41 -10.35 56.32 -4.96 42.48 -3.74Z"/><path transform="rotate(202.5)" d="M0 0L19.42 1.71C25.74 2.27 37.67 4.73 44.58 8.03A8.9 8.9 0 0 0 48.41 8.9C51.84 8.9 53.93 5.52 53.93 0C53.93 -5.52 51.84 -8.9 48.41 -8.9A8.9 8.9 0 0 0 44.58 -8.03C37.67 -4.73 25.74 -2.27 19.42 -1.71Z"/><path transform="rotate(225)" d="M0 0L38.84 3.42C51.49 4.53 75.35 9.47 89.19 16.07A17.8 17.8 0 0 0 96.85 17.8C103.7 17.8 107.89 11.04 107.89 0C107.89 -11.04 103.7 -17.8 96.85 -17.8A17.8 17.8 0 0 0 89.19 -16.07C75.35 -9.47 51.49 -4.53 38.84 -3.42Z"/><path transform="rotate(247.5)" d="M0 0L17.28 1.52C22.91 2.02 33.52 4.21 39.68 7.15A7.92 7.92 0 0 0 43.09 7.92C46.13 7.92 48 4.91 48 0C48 -4.91 46.13 -7.92 43.09 -7.92A7.92 7.92 0 0 0 39.68 -7.15C33.52 -4.21 22.91 -2.02 17.28 -1.52Z"/><!-- mark-small:end --></g>
+    <g id="mark"><!-- mark:start --><path transform="rotate(-90)" d="M0 0L42.31 2.76C54.06 3.52 72.5 6.49 85.33 12.6A13.96 13.96 0 0 0 91.34 13.96C96.71 13.96 100 8.66 100 0C100 -8.66 96.71 -13.96 91.34 -13.96A13.96 13.96 0 0 0 85.33 -12.6C72.5 -6.49 54.06 -3.52 42.31 -2.76Z"/><path transform="rotate(-67.5)" d="M0 0L18.47 1.2C23.6 1.54 31.66 2.83 37.25 5.5A6.1 6.1 0 0 0 39.88 6.1C42.22 6.1 43.66 3.78 43.66 0C43.66 -3.78 42.22 -6.1 39.88 -6.1A6.1 6.1 0 0 0 37.25 -5.5C31.66 -2.83 23.6 -1.54 18.47 -1.2Z"/><path transform="rotate(-45)" d="M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z"/><path transform="rotate(-22.5)" d="M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z"/><path transform="rotate(0)" d="M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z"/><path transform="rotate(22.5)" d="M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z"/><path transform="rotate(45)" d="M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z"/><path transform="rotate(67.5)" d="M0 0L18.47 1.2C23.6 1.54 31.66 2.83 37.25 5.5A6.1 6.1 0 0 0 39.88 6.1C42.22 6.1 43.66 3.78 43.66 0C43.66 -3.78 42.22 -6.1 39.88 -6.1A6.1 6.1 0 0 0 37.25 -5.5C31.66 -2.83 23.6 -1.54 18.47 -1.2Z"/><path transform="rotate(90)" d="M0 0L42.31 2.76C54.06 3.52 72.5 6.49 85.33 12.6A13.96 13.96 0 0 0 91.34 13.96C96.71 13.96 100 8.66 100 0C100 -8.66 96.71 -13.96 91.34 -13.96A13.96 13.96 0 0 0 85.33 -12.6C72.5 -6.49 54.06 -3.52 42.31 -2.76Z"/><path transform="rotate(112.5)" d="M0 0L18.47 1.2C23.6 1.54 31.66 2.83 37.25 5.5A6.1 6.1 0 0 0 39.88 6.1C42.22 6.1 43.66 3.78 43.66 0C43.66 -3.78 42.22 -6.1 39.88 -6.1A6.1 6.1 0 0 0 37.25 -5.5C31.66 -2.83 23.6 -1.54 18.47 -1.2Z"/><path transform="rotate(135)" d="M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z"/><path transform="rotate(157.5)" d="M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z"/><path transform="rotate(180)" d="M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z"/><path transform="rotate(202.5)" d="M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z"/><path transform="rotate(225)" d="M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z"/><path transform="rotate(247.5)" d="M0 0L18.47 1.2C23.6 1.54 31.66 2.83 37.25 5.5A6.1 6.1 0 0 0 39.88 6.1C42.22 6.1 43.66 3.78 43.66 0C43.66 -3.78 42.22 -6.1 39.88 -6.1A6.1 6.1 0 0 0 37.25 -5.5C31.66 -2.83 23.6 -1.54 18.47 -1.2Z"/><!-- mark:end --></g>
+    <g id="mark-small"><!-- mark-small:start --><path transform="rotate(-90)" d="M0 0L36 3.17C47.72 4.2 69.84 8.78 82.67 14.89A16.5 16.5 0 0 0 89.77 16.5C96.11 16.5 100 10.23 100 0C100 -10.23 96.11 -16.5 89.77 -16.5A16.5 16.5 0 0 0 82.67 -14.89C69.84 -8.78 47.72 -4.2 36 -3.17Z"/><path transform="rotate(-67.5)" d="M0 0L16.92 1.49C22.43 1.97 32.83 4.12 38.85 7A7.76 7.76 0 0 0 42.19 7.76C45.17 7.76 47 4.81 47 0C47 -4.81 45.17 -7.76 42.19 -7.76A7.76 7.76 0 0 0 38.85 -7C32.83 -4.12 22.43 -1.97 16.92 -1.49Z"/><path transform="rotate(-45)" d="M0 0L29.52 2.6C39.13 3.44 57.27 7.2 67.79 12.21A13.53 13.53 0 0 0 73.61 13.53C78.81 13.53 82 8.39 82 0C82 -8.39 78.81 -13.53 73.61 -13.53A13.53 13.53 0 0 0 67.79 -12.21C57.27 -7.2 39.13 -3.44 29.52 -2.6Z"/><path transform="rotate(-22.5)" d="M0 0L19.97 1.76C26.47 2.33 38.73 4.87 45.85 8.26A9.15 9.15 0 0 0 49.79 9.15C53.3 9.15 55.46 5.67 55.46 0C55.46 -5.67 53.3 -9.15 49.79 -9.15A9.15 9.15 0 0 0 45.85 -8.26C38.73 -4.87 26.47 -2.33 19.97 -1.76Z"/><path transform="rotate(0)" d="M0 0L42.48 3.74C56.32 4.96 82.41 10.35 97.55 17.57A19.47 19.47 0 0 0 105.93 19.47C113.41 19.47 118 12.07 118 0C118 -12.07 113.41 -19.47 105.93 -19.47A19.47 19.47 0 0 0 97.55 -17.57C82.41 -10.35 56.32 -4.96 42.48 -3.74Z"/><path transform="rotate(22.5)" d="M0 0L19.97 1.76C26.47 2.33 38.73 4.87 45.85 8.26A9.15 9.15 0 0 0 49.79 9.15C53.3 9.15 55.46 5.67 55.46 0C55.46 -5.67 53.3 -9.15 49.79 -9.15A9.15 9.15 0 0 0 45.85 -8.26C38.73 -4.87 26.47 -2.33 19.97 -1.76Z"/><path transform="rotate(45)" d="M0 0L29.52 2.6C39.13 3.44 57.27 7.2 67.79 12.21A13.53 13.53 0 0 0 73.61 13.53C78.81 13.53 82 8.39 82 0C82 -8.39 78.81 -13.53 73.61 -13.53A13.53 13.53 0 0 0 67.79 -12.21C57.27 -7.2 39.13 -3.44 29.52 -2.6Z"/><path transform="rotate(67.5)" d="M0 0L16.92 1.49C22.43 1.97 32.83 4.12 38.85 7A7.76 7.76 0 0 0 42.19 7.76C45.17 7.76 47 4.81 47 0C47 -4.81 45.17 -7.76 42.19 -7.76A7.76 7.76 0 0 0 38.85 -7C32.83 -4.12 22.43 -1.97 16.92 -1.49Z"/><path transform="rotate(90)" d="M0 0L36 3.17C47.72 4.2 69.84 8.78 82.67 14.89A16.5 16.5 0 0 0 89.77 16.5C96.11 16.5 100 10.23 100 0C100 -10.23 96.11 -16.5 89.77 -16.5A16.5 16.5 0 0 0 82.67 -14.89C69.84 -8.78 47.72 -4.2 36 -3.17Z"/><path transform="rotate(112.5)" d="M0 0L16.92 1.49C22.43 1.97 32.83 4.12 38.85 7A7.76 7.76 0 0 0 42.19 7.76C45.17 7.76 47 4.81 47 0C47 -4.81 45.17 -7.76 42.19 -7.76A7.76 7.76 0 0 0 38.85 -7C32.83 -4.12 22.43 -1.97 16.92 -1.49Z"/><path transform="rotate(135)" d="M0 0L29.52 2.6C39.13 3.44 57.27 7.2 67.79 12.21A13.53 13.53 0 0 0 73.61 13.53C78.81 13.53 82 8.39 82 0C82 -8.39 78.81 -13.53 73.61 -13.53A13.53 13.53 0 0 0 67.79 -12.21C57.27 -7.2 39.13 -3.44 29.52 -2.6Z"/><path transform="rotate(157.5)" d="M0 0L19.97 1.76C26.47 2.33 38.73 4.87 45.85 8.26A9.15 9.15 0 0 0 49.79 9.15C53.3 9.15 55.46 5.67 55.46 0C55.46 -5.67 53.3 -9.15 49.79 -9.15A9.15 9.15 0 0 0 45.85 -8.26C38.73 -4.87 26.47 -2.33 19.97 -1.76Z"/><path transform="rotate(180)" d="M0 0L42.48 3.74C56.32 4.96 82.41 10.35 97.55 17.57A19.47 19.47 0 0 0 105.93 19.47C113.41 19.47 118 12.07 118 0C118 -12.07 113.41 -19.47 105.93 -19.47A19.47 19.47 0 0 0 97.55 -17.57C82.41 -10.35 56.32 -4.96 42.48 -3.74Z"/><path transform="rotate(202.5)" d="M0 0L19.97 1.76C26.47 2.33 38.73 4.87 45.85 8.26A9.15 9.15 0 0 0 49.79 9.15C53.3 9.15 55.46 5.67 55.46 0C55.46 -5.67 53.3 -9.15 49.79 -9.15A9.15 9.15 0 0 0 45.85 -8.26C38.73 -4.87 26.47 -2.33 19.97 -1.76Z"/><path transform="rotate(225)" d="M0 0L29.52 2.6C39.13 3.44 57.27 7.2 67.79 12.21A13.53 13.53 0 0 0 73.61 13.53C78.81 13.53 82 8.39 82 0C82 -8.39 78.81 -13.53 73.61 -13.53A13.53 13.53 0 0 0 67.79 -12.21C57.27 -7.2 39.13 -3.44 29.52 -2.6Z"/><path transform="rotate(247.5)" d="M0 0L16.92 1.49C22.43 1.97 32.83 4.12 38.85 7A7.76 7.76 0 0 0 42.19 7.76C45.17 7.76 47 4.81 47 0C47 -4.81 45.17 -7.76 42.19 -7.76A7.76 7.76 0 0 0 38.85 -7C32.83 -4.12 22.43 -1.97 16.92 -1.49Z"/><!-- mark-small:end --></g>
     <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -33,14 +33,13 @@
     <span class="wordmark">reach</span>
   </a>
   <nav class="nav__links" aria-label="Sections">
-    <a href="#idea">Idea</a>
-    <a href="#how">How it works</a>
-    <a href="#app">The app</a>
-    <a href="#opportunities">Opportunities</a>
+    <a href="#shift">The shift</a>
+    <a href="#missing">What's missing</a>
+    <a href="#stance">Where it stands</a>
+    <a href="protocol.html">Protocol</a>
   </nav>
   <div class="nav__actions">
-    <a class="nav__preview" href="#get" data-link="preview">Web preview</a>
-    <a class="btn btn--ink btn--sm" href="#get" data-link="download">Download</a>
+    <a class="btn btn--sm" href="https://github.com/yannikheizmann/reach">GitHub</a>
   </div>
 </header>
 
@@ -48,48 +47,39 @@
 
   <section class="hero">
     <div class="hero__card">
-      <div class="hero__glow" aria-hidden="true"></div>
       <svg class="hero__graph graph graph--dark" id="hero-graph" viewBox="-520 -520 1040 1040" aria-hidden="true"></svg>
       <div class="hero__shade" aria-hidden="true"></div>
 
+      <p class="hero__meta"><span><i class="badge__dot"></i>Open source</span><span class="oval">A mission, not a product</span></p>
+
       <div class="hero__content">
-        <p class="badge"><span class="badge__dot"></span>In development · preview coming soon</p>
         <h1 class="hero__title">
           <span class="line"><span>Research,</span></span>
           <span class="line"><span>within <em class="wordmark">reach</em>.</span></span>
         </h1>
-        <p class="hero__lede">Let an AI agent research for weeks. Come back to a map: what was known, what it found, and what still needs your eyes.</p>
+        <div class="hero__lede">
+          <p>AI agents are starting to do research on their own: reading, hypothesising, running experiments, proving things. Soon, most research will be many of them working in parallel.</p>
+          <p>That changes what the hard part is. Not producing results — keeping track of them. reach is one open language for research: written by agents, readable by people.</p>
+        </div>
         <div class="hero__cta">
-          <a class="btn btn--cream" href="#get" data-link="download"><svg class="icon"><use href="#i-down"/></svg>Download the app<span class="soon">soon</span></a>
-          <a class="btn btn--ghost-light" href="#get" data-link="preview">Open web preview<span class="soon">soon</span></a>
+          <a class="btn btn--cream" href="https://github.com/yannikheizmann/reach">View on GitHub<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost-light" href="protocol.html">Read the protocol</a>
         </div>
       </div>
 
-      <aside class="hero__ticker" aria-hidden="true">
-        <div class="ticker">
-          <ul class="ticker__track">
-            <li><i class="dot dot--field"></i>literature</li>
-            <li><i class="dot dot--hypothesis"></i>hypothesis</li>
-            <li><i class="dot dot--field"></i>experiment</li>
-            <li><i class="dot dot--proven"></i>proven result</li>
-            <li><i class="dot dot--open"></i>open question</li>
-            <li><i class="dot dot--dead"></i>dead end</li>
-            <li><i class="dot dot--added"></i>added by agent</li>
-            <li><i class="dot dot--field"></i>literature</li>
-            <li><i class="dot dot--hypothesis"></i>hypothesis</li>
-            <li><i class="dot dot--field"></i>experiment</li>
-            <li><i class="dot dot--proven"></i>proven result</li>
-            <li><i class="dot dot--open"></i>open question</li>
-            <li><i class="dot dot--dead"></i>dead end</li>
-            <li><i class="dot dot--added"></i>added by agent</li>
-          </ul>
-        </div>
-        <p class="hero__live"><span class="badge__dot"></span>a research map, growing</p>
-      </aside>
+      <ul class="hero__legend" aria-hidden="true">
+        <li>existing knowledge<i class="dot dot--field"></i></li>
+        <li>proven<i class="dot dot--proven"></i></li>
+        <li>hypothesis<i class="dot dot--hypothesis"></i></li>
+        <li>open question<i class="dot dot--open"></i></li>
+        <li>added by an agent<i class="dot dot--added"></i></li>
+      </ul>
+
+      <p class="strip"><span>reach / 2026</span><span>An open protocol for research done by agents</span><span>Munich</span></p>
     </div>
   </section>
 
-  <section class="story" id="idea">
+  <section class="story" id="shift">
     <div class="story__beat">
       <div class="tile tile--log" data-reveal aria-hidden="true">
         <div class="log">
@@ -111,52 +101,150 @@
           <p>[d05 09:17] exp-014 started</p>
         </div>
       </div>
-      <p class="story__line" data-words>Your agent just spent two weeks on a research question.</p>
+      <p class="story__line" data-words>AI agents can now do research on their own: read, hypothesise, test, prove.</p>
     </div>
 
     <div class="story__beat story__beat--flip">
       <div class="tile tile--files" data-reveal aria-hidden="true">
-        <span style="--r:-7deg;--x:-12%;--y:-32%">results-e030.json</span>
-        <span style="--r:5deg;--x:10%;--y:-16%">run-record.md</span>
-        <span style="--r:-3deg;--x:-8%;--y:0%">notes-final-v2.md</span>
-        <span style="--r:8deg;--x:11%;--y:16%">verify-output.txt</span>
-        <span style="--r:-5deg;--x:-9%;--y:32%">audit-04.log</span>
+        <span style="--r:-7deg;--x:-12%;--y:-32%">agent-01 · topology</span>
+        <span style="--r:5deg;--x:10%;--y:-16%">agent-02 · pruning</span>
+        <span style="--r:-3deg;--x:-8%;--y:0%">agent-03 · proofs</span>
+        <span style="--r:8deg;--x:11%;--y:16%">agent-04 · audit</span>
+        <span style="--r:-5deg;--x:-9%;--y:32%">agent-05 · survey</span>
       </div>
-      <p class="story__line" data-words>It left behind thousands of files, logs and half-finished ideas.</p>
+      <p class="story__line" data-words>Soon, most research will be many agents working in parallel.</p>
     </div>
 
     <div class="story__beat">
       <div class="tile tile--unknown" data-reveal aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-      <p class="story__line" data-words>Which results hold? Which were dead ends? What changed since Tuesday?</p>
+      <p class="story__line" data-words>Producing results is no longer the hard part. Keeping track of them is.</p>
     </div>
 
-    <p class="story__line story__line--centre" data-words>Most people scroll logs.</p>
+    <p class="story__line story__line--centre" data-words>The bottleneck is keeping up.</p>
+    <p class="story__sub" data-reveal>Tracking progress across dozens of runs. Understanding a field that has moved since you last looked. Trusting work you never saw happen.</p>
   </section>
 
   <section class="band">
-    <div class="band__chips" aria-hidden="true">
-      <span class="chip chip--float" style="--x:9%;--y:16%;--t:7s"><i class="dot dot--proven"></i>proven · 5 of 5 seeds</span>
-      <span class="chip chip--float" style="--x:74%;--y:12%;--t:9s"><i class="dot dot--hypothesis"></i>hypothesis H-12</span>
-      <span class="chip chip--float" style="--x:82%;--y:68%;--t:8s"><i class="dot dot--open"></i>open question</span>
-      <span class="chip chip--float" style="--x:6%;--y:72%;--t:10s"><i class="dot dot--added"></i>added by agent · day 9</span>
-      <span class="chip chip--float chip--wide" style="--x:38%;--y:84%;--t:11s"><i class="dot dot--dead"></i>dead end, and why</span>
-    </div>
     <div class="band__inner">
       <h2 class="band__title" data-reveal>Meet <span class="wordmark">reach</span>.</h2>
-      <p class="band__sub" data-reveal style="--d:1">Read your research like a map.</p>
+      <p class="band__sub" data-reveal style="--d:1">One shared language for research — written by agents, read by people, open to everyone.</p>
     </div>
+  </section>
+
+  <section class="section" id="missing">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><b>1</b>What's missing</p>
+      <h2 class="title">The capability arrived. The record didn't.</h2>
+    </header>
+
+    <div class="bento bento--dark">
+      <article class="card card--wide card--split" data-reveal>
+        <div>
+          <span class="card__n">1</span>
+          <p class="card__text"><strong>A protocol for the work.</strong> One structure for everything an agent produces: the goal, the literature, every experiment, every claim. Any agent can write it. Any tool can read it.</p>
+          <a class="link" href="protocol.html">Read the protocol<svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="tree" aria-hidden="true">
+          <p style="--i:0"><span>nn-representations/</span></p>
+          <p style="--i:1"><span>  GOAL.md</span><em>charter</em></p>
+          <p style="--i:2"><span>  _reach/</span><em>root question</em></p>
+          <p style="--i:3"><span>    piecewise-linear/</span><em>field</em></p>
+          <p style="--i:4"><span>      _literature/</span><em>what was known</em></p>
+          <p style="--i:5"><span>      pruning-order/</span><em>new direction</em></p>
+          <p style="--i:6"><span>        _experiments/exp-031/</span><em>experiment</em></p>
+          <p style="--i:7"><span>        _claims/bound-holds/</span><em>claim</em></p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal style="--d:1">
+        <span class="card__n">2</span>
+        <p class="card__text"><strong>A live map of the field.</strong> See a whole research field and the progress inside it as it happens: what was established, and what agents have added.</p>
+        <svg class="graph graph--dark card__graph card__graph--stack" id="mini-graph" viewBox="-230 -230 460 460" aria-hidden="true"></svg>
+      </article>
+
+      <article class="card" data-reveal style="--d:2">
+        <span class="card__n">3</span>
+        <p class="card__text"><strong>Tools for agents to find their way.</strong> Skills and MCP tools that let an agent explore a reach knowledge base, move through a field and find where it can be extended. <span class="oval">Coming</span></p>
+        <div class="mock mock--trace" aria-hidden="true">
+          <div class="trace"><i class="dot dot--field"></i><span><b>explore</b>a reach knowledge base</span></div>
+          <div class="trace"><i class="dot dot--field"></i><span><b>traverse</b>a research field</span></div>
+          <div class="trace"><i class="dot dot--added"></i><span><b>extend</b>where the field is still open</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="stance">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><b>2</b>Where reach stands</p>
+      <h2 class="title">A way to keep up, not a shortcut.</h2>
+    </header>
+
+    <div class="bento bento--text">
+      <article class="card" data-reveal>
+        <p class="card__text"><strong>Not a research button.</strong> Letting anyone type "do this research" and collect the output is not the goal. More results that nobody can follow would help no one.</p>
+        <p class="card__text">reach works on the other half of the problem: one language that agents and people share, open to everyone, so that our understanding keeps level with what is being discovered as the pace picks up.</p>
+      </article>
+      <article class="card" data-reveal style="--d:1">
+        <p class="card__text"><strong>Not tied to a vendor.</strong> reach is a framework, not a feature inside Claude or Codex. You choose the model provider and the harness.</p>
+        <p class="card__text">That includes providers that run models inside trusted execution environments (TEEs), such as TrustedTokens, for research that has to stay private.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--rose" id="enables">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><b>3</b>What it enables</p>
+      <h2 class="title">One representation, many tools.</h2>
+    </header>
+
+    <ol class="roadmap">
+      <li data-reveal>
+        <span class="roadmap__n">01</span>
+        <div>
+          <h3>Share a whole field</h3>
+          <p>A research programme in the protocol is a folder. Package it, send it, and the other person opens the same map you see.</p>
+        </div>
+        <span class="tag">next</span>
+      </li>
+      <li data-reveal>
+        <span class="roadmap__n">02</span>
+        <div>
+          <h3>Let agents build on it</h3>
+          <p>An agent can pick up a field where the last one stopped, instead of starting from the papers again.</p>
+        </div>
+        <span class="tag">next</span>
+      </li>
+      <li data-reveal>
+        <span class="roadmap__n">03</span>
+        <div>
+          <h3>Teach from it</h3>
+          <p>Because the structure is explicit, tools can turn a field into explanations, courses or educational videos.</p>
+        </div>
+        <span class="tag">later</span>
+      </li>
+      <li data-reveal>
+        <span class="roadmap__n">04</span>
+        <div>
+          <h3>Whatever comes next</h3>
+          <p>The protocol is open. Anything that can read folders can build on it.</p>
+        </div>
+        <span class="tag tag--now">open</span>
+      </li>
+    </ol>
   </section>
 
   <section class="section" id="how">
     <header class="section__head" data-reveal>
-      <p class="eyebrow">First, set the direction</p>
+      <p class="eyebrow"><b>4</b>How it's used</p>
       <h2 class="title">Describe. Connect. Start.</h2>
     </header>
 
     <div class="bento">
       <article class="card card--wide" data-reveal>
+        <span class="card__n">1</span>
         <p class="card__text"><strong>Describe a research goal.</strong> A plain-language charter your agent has to answer to: the question, the ambition, the rules.</p>
         <div class="mock mock--goal" aria-hidden="true">
           <div class="mock__tab"><span>GOAL.md</span></div>
@@ -165,7 +253,8 @@
       </article>
 
       <article class="card" data-reveal style="--d:1">
-        <p class="card__text"><strong>Connect a model and a harness.</strong> Bring your own provider. OpenCode first, more to follow.</p>
+        <span class="card__n">2</span>
+        <p class="card__text"><strong>Connect a model and a harness.</strong> Any provider, with your own key. OpenCode is the first harness; more will follow.</p>
         <div class="mock mock--connect" aria-hidden="true">
           <div class="row" style="--i:0"><span><b>Model</b>your own key</span><i class="switch"></i></div>
           <div class="row" style="--i:1"><span><b>Harness</b>OpenCode</span><i class="switch"></i></div>
@@ -174,6 +263,7 @@
       </article>
 
       <article class="card" data-reveal style="--d:2">
+        <span class="card__n">3</span>
         <p class="card__text"><strong>Start a long run.</strong> Days or weeks, unattended. The map fills in while you're away.</p>
         <div class="mock mock--run" id="run" aria-hidden="true">
           <div class="run__head"><span class="run__day">Day <b data-run="day">1</b> of 14</span><span class="run__state"><span class="badge__dot"></span>running</span></div>
@@ -186,62 +276,23 @@
         </div>
       </article>
     </div>
-
-    <header class="section__head section__head--second" data-reveal>
-      <p class="eyebrow">Then, come back to a map</p>
-      <h2 class="title">See what your agent found.</h2>
-    </header>
-
-    <div class="bento bento--dark">
-      <article class="card card--wide card--split" data-reveal>
-        <div>
-          <p class="card__text"><strong>What existed, and what was added.</strong> The field as it stood, and every node your agent contributed, clearly marked and ready for review.</p>
-          <ul class="legend">
-            <li><i class="dot dot--field"></i>existing knowledge</li>
-            <li><i class="dot dot--proven"></i>proven</li>
-            <li><i class="dot dot--open"></i>open</li>
-            <li><i class="dot dot--added"></i>added by your agent</li>
-          </ul>
-        </div>
-        <svg class="graph graph--dark card__graph" id="mini-graph" viewBox="-230 -230 460 460" aria-hidden="true"></svg>
-      </article>
-
-      <article class="card" data-reveal style="--d:1">
-        <p class="card__text"><strong>Review in minutes.</strong> Accept, question or reject each addition. Nothing becomes knowledge until you say so.</p>
-        <div class="mock mock--queue" aria-hidden="true">
-          <div class="qcard" style="--i:2"><span class="tag tag--open">open question</span><b>Does it survive past depth 8?</b></div>
-          <div class="qcard" style="--i:1"><span class="tag tag--proven">result</span><b>Bound holds out of sample</b></div>
-          <div class="qcard" style="--i:0"><span class="tag tag--hypothesis">hypothesis</span><b>Region adjacency predicts pruning order</b><em><svg class="icon"><use href="#i-check"/></svg></em></div>
-        </div>
-      </article>
-
-      <article class="card" data-reveal style="--d:2">
-        <p class="card__text"><strong>Every claim keeps its evidence.</strong> Trace a result back to the experiment and the log behind it.</p>
-        <div class="mock mock--trace" aria-hidden="true">
-          <div class="trace"><i class="dot dot--proven"></i><span><b>claim</b>holds on 5 of 5 seeds</span></div>
-          <div class="trace"><i class="dot dot--field"></i><span><b>experiment</b>exp-031</span></div>
-          <div class="trace"><i class="dot dot--field"></i><span><b>log</b>d08 14:22 · run-record.md</span></div>
-        </div>
-      </article>
-    </div>
   </section>
 
   <section class="section section--app" id="app">
-    <header class="section__head" data-reveal>
-      <p class="eyebrow">A first look</p>
+    <p class="eyebrow" data-reveal><b>5</b>A first look</p>
+    <div class="app-top" data-reveal>
       <h2 class="title">One research programme, one place.</h2>
-    </header>
-
-    <div class="tabs" role="tablist" aria-label="App views" data-reveal>
-      <button class="tabs__btn is-active" role="tab" aria-selected="true" data-view="map">Map</button>
-      <button class="tabs__btn" role="tab" aria-selected="false" data-view="review">Review</button>
-      <button class="tabs__btn" role="tab" aria-selected="false" data-view="goal">Goal</button>
-      <i class="tabs__pill" aria-hidden="true"></i>
+      <div class="tabs" role="tablist" aria-label="App views">
+        <button class="tabs__btn is-active" role="tab" aria-selected="true" data-view="map">Map</button>
+        <button class="tabs__btn" role="tab" aria-selected="false" data-view="review">Review</button>
+        <button class="tabs__btn" role="tab" aria-selected="false" data-view="goal">Goal</button>
+        <i class="tabs__pill" aria-hidden="true"></i>
+      </div>
     </div>
 
     <div class="app" id="app-mock" data-view="map" data-reveal role="group" aria-label="Illustrative preview of the reach app">
       <div class="app__bar">
-        <span class="app__lights"><i></i><i></i><i></i></span>
+        <span class="wordmark">reach</span>
         <span class="app__name">nn-representations</span>
         <span class="app__run"><span class="badge__dot"></span>day 9 of 14 · running</span>
       </div>
@@ -312,88 +363,18 @@
     <p class="caption" data-reveal>Illustrative preview. The app is in development.</p>
   </section>
 
-  <section class="section" id="opportunities">
-    <header class="section__head" data-reveal>
-      <p class="eyebrow">Where this goes</p>
-      <h2 class="title">More than a viewer.</h2>
-    </header>
-
-    <ol class="roadmap">
-      <li data-reveal>
-        <span class="roadmap__n">01</span>
-        <div>
-          <h3>An open format</h3>
-          <p>A research project is just folders and a few small files. Any agent harness can write it. Any tool can read it.</p>
-        </div>
-        <span class="tag tag--now">today</span>
-      </li>
-      <li data-reveal>
-        <span class="roadmap__n">02</span>
-        <div>
-          <h3>Review for teams and labs</h3>
-          <p>As agents take on more of the work, people need a place to check it: provenance, sign-off and history for every claim.</p>
-        </div>
-        <span class="tag">next</span>
-      </li>
-      <li data-reveal>
-        <span class="roadmap__n">03</span>
-        <div>
-          <h3>A shared map of a field</h3>
-          <p>Publish a research graph as a link. Anyone can see where a field stands, what's established and what's open, without reading a hundred papers first.</p>
-        </div>
-        <span class="tag">next</span>
-      </li>
-      <li data-reveal>
-        <span class="roadmap__n">04</span>
-        <div>
-          <h3>Room to run experiments</h3>
-          <p>Infrastructure for agents to run and reproduce experiments, with results landing straight on the map.</p>
-        </div>
-        <span class="tag">later</span>
-      </li>
-    </ol>
-  </section>
-
-  <section class="section section--format" id="format">
-    <div class="format">
-      <div class="format__text" data-reveal>
-        <p class="eyebrow">The format</p>
-        <h2 class="title">It's just folders.</h2>
-        <p class="lede">Every folder is a node. A small <code>.meta</code> file gives it a title, a type and a status. That is the whole format: readable by people, writable by agents, versioned with git.</p>
-      </div>
-      <div class="tree" id="tree" data-reveal style="--d:1" aria-hidden="true">
-        <p style="--i:0"><span>nn-representations/</span></p>
-        <p style="--i:1"><span>  GOAL.md</span><em>charter</em></p>
-        <p style="--i:2"><span>  _reach/</span><em>root question</em></p>
-        <p style="--i:3"><span>    piecewise-linear/</span><em><i class="dot dot--field"></i>field</em></p>
-        <p style="--i:4"><span>      region-counting/</span><em><i class="dot dot--proven"></i>proven</em></p>
-        <p style="--i:5"><span>        _experiments/exp-031/</span><em><i class="dot dot--field"></i>experiment</em></p>
-        <p style="--i:6"><span>      pruning-order/</span><em><i class="dot dot--added"></i>added</em></p>
-        <p style="--i:7"><span>    algebraic-topology/</span><em><i class="dot dot--field"></i>field</em></p>
-        <p style="--i:8"><span>      gluing-invariants/</span><em><i class="dot dot--open"></i>open</em></p>
-      </div>
-    </div>
-  </section>
-
   <section class="get" id="get">
     <div class="get__card">
       <svg class="get__mark" id="bloom" data-mark="full" viewBox="-120 -102 240 204" aria-hidden="true"></svg>
       <div class="get__copy">
-        <h2 class="get__title" data-reveal>Stop re-searching.</h2>
-        <p class="get__sub" data-reveal style="--d:1">Reach for the results in front of you.</p>
+        <h2 class="get__title" data-reveal>Research is speeding up.</h2>
+        <p class="get__sub" data-reveal style="--d:1">reach is how people keep up — open, and built in the open.</p>
       </div>
       <div class="get__options">
-        <article class="option" data-reveal style="--d:2">
-          <p class="option__kind">Desktop app</p>
-          <p class="option__note">macOS · Windows · Linux</p>
-          <a class="btn btn--cream" href="#get" data-link="download"><svg class="icon"><use href="#i-down"/></svg>Download<span class="soon">soon</span></a>
-        </article>
-        <article class="option" data-reveal style="--d:3">
-          <p class="option__kind">Web preview</p>
-          <p class="option__note">Explore a real research map in your browser</p>
-          <a class="btn btn--ghost-light" href="#get" data-link="preview">Open preview<svg class="icon"><use href="#i-arrow"/></svg><span class="soon">soon</span></a>
-        </article>
+        <a class="btn btn--cream" href="https://github.com/yannikheizmann/reach">View on GitHub<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost-light" href="protocol.html">Read the protocol</a>
       </div>
+      <p class="get__note" data-reveal style="--d:2">A desktop app and a web preview are in development. The format and the repository come first — the map needs a language before it needs an app.</p>
     </div>
   </section>
 
@@ -406,23 +387,24 @@
   </div>
   <nav class="footer__cols" aria-label="Footer">
     <div>
-      <p>Product</p>
-      <a href="#idea">Idea</a>
-      <a href="#how">How it works</a>
-      <a href="#app">The app</a>
+      <p>Mission</p>
+      <a href="#shift">The shift</a>
+      <a href="#missing">What's missing</a>
+      <a href="#stance">Where it stands</a>
     </div>
     <div>
-      <p>Direction</p>
-      <a href="#opportunities">Opportunities</a>
-      <a href="#format">The format</a>
+      <p>The project</p>
+      <a href="#enables">What it enables</a>
+      <a href="#how">How it's used</a>
+      <a href="#app">A first look</a>
     </div>
     <div>
-      <p>Get reach</p>
-      <a href="#get" data-link="download">Download</a>
-      <a href="#get" data-link="preview">Web preview</a>
+      <p>Build on it</p>
+      <a href="protocol.html">Protocol</a>
+      <a href="https://github.com/yannikheizmann/reach">GitHub</a>
     </div>
   </nav>
-  <p class="footer__legal"><span>© 2026 reach</span><span>Made in Munich</span></p>
+  <p class="footer__legal"><span>© 2026 reach · MIT licence</span><span>Made in Munich</span></p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

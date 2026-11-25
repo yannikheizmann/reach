@@ -26,6 +26,7 @@ Usage:
 Zero third-party dependencies. Python 3.9+.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -38,7 +39,11 @@ import urllib.request
 import webbrowser
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
-DEFAULT_IGNORE = {".git", "__pycache__", "node_modules", ".DS_Store"}
+#: `__meta__` folders are compile artifacts (like node_modules after
+#: a node compile): the crawler writes each node's structural index
+#: there and never reads it back as graph content
+DEFAULT_IGNORE = {".git", "__pycache__", "node_modules", ".DS_Store",
+                  "__meta__"}
 
 
 def read_text(path, limit=None):
@@ -215,6 +220,20 @@ def check_claim(node_id, origin, status):
               "context states — %r is a claim status; open a novel "
               "sub-node for the agent's own line"
               % (node_id, status))
+
+
+@register
+class CodeNode(Node):
+    """The executable artifacts of the folder containing the reserved
+    `_code` folder — scripts, notebooks, run logs. Each FILE inside
+    is one code record (title = its filename, body = the file).
+    Inside experiment and claim folders `_code/` remains an artifact
+    folder (files ride along with the owning node, nothing is
+    drawn); as a direct child of a research node it is an attribute
+    bundle, like _literature/_experiments/_claims."""
+    kind = "code"
+    display = "Code"
+    folder_names = ("_code",)
 
 
 def kind_for_folder(name):
@@ -556,7 +575,8 @@ class Graph:
             crel = "%s/%s" % (rel, name) if rel != "." else name
             cpath = os.path.join(folder, name)
             cfiles = [f for f in sorted(os.listdir(cpath))
-                      if f != ".meta"]
+                      if f != ".meta"
+                      and os.path.isfile(os.path.join(cpath, f))]
             K = kind_for_folder(name)          # registered node kind
             m = self.meta_for(crel, cpath, cfiles)
             if not m["title"]:
@@ -603,6 +623,8 @@ class Graph:
                 self._register_experiments(crel, cpath, depth + 1)
             elif K is ClaimNode:
                 self._register_claims(crel, cpath, depth + 1)
+            elif K is CodeNode:
+                self._register_code(crel, cpath, depth + 1)
             elif RK:
                 for rf in cfiles:
                     if not rf.endswith(RK.record_ext) or rf == ".meta":
@@ -623,7 +645,8 @@ class Graph:
                     self.edges.append({"from": crel, "to": relf,
                                        "type": "contains", "note": "",
                                        "origin": "tree"})
-            if K in (LiteratureNode, ExperimentNode, ClaimNode):
+            if K in (LiteratureNode, ExperimentNode, ClaimNode,
+                     CodeNode):
                 continue        # children already registered internally
             self._walk(cpath, crel, depth + 1)
 
@@ -745,6 +768,29 @@ class Graph:
                 or display_title_from_slug(rf[:-3]),
                 "status": None, "summary": None, "doc": None,
                 "docText": rtext, "files": [], "isFile": True,
+            }
+            self.edges.append({"from": crel, "to": relf,
+                               "type": "contains", "note": "",
+                               "origin": "tree"})
+
+    def _register_code(self, crel, cpath, depth):
+        """Reserved `_code` folder: one FILE = one code record —
+        scripts, notebooks, logs, raw outputs (title = filename,
+        body = the file). No front matter, no recursion: the
+        folder's listing is its content."""
+        for rf in sorted(os.listdir(cpath)):
+            p = os.path.join(cpath, rf)
+            if not os.path.isfile(p) or rf in self.ignore:
+                continue
+            relf = crel + "/" + rf
+            self.nodes[relf] = {
+                "id": relf, "parent": crel, "depth": depth,
+                "path": relf, "kind": CodeNode.kind,
+                "uid": None, "origin": None, "type": CodeNode.kind,
+                "title": rf,
+                "status": None, "summary": None, "source": None,
+                "doc": None, "docText": read_text(p), "files": [],
+                "isFile": True,
             }
             self.edges.append({"from": crel, "to": relf,
                                "type": "contains", "note": "",
@@ -932,6 +978,125 @@ class Graph:
             for end, src in self.dangling[:10]:
                 print("    %s (from %s)" % (end, src))
 
+    # -- compile artifacts (__meta__) -------------------------------
+    def _sat_kinds(self):
+        """Attribute kinds: everything registered that is neither a
+        research direction nor the root (literature, experiment,
+        claim...) — the same notion the webapp's satKinds carries."""
+        return {K.kind for K in NODE_KINDS
+                if K is not RootNode and K is not DirectionNode}
+
+    def write_meta(self):
+        """Per-folder `__meta__`, like node_modules after a node
+        compile: every node folder receives `__meta__/node.json`
+        with its structural coordinates — layer, position in that
+        layer, parent, children (research + attributes) — and the
+        entry folder receives `__meta__/graph.json`, the whole-project
+        index. Fingerprints are Merkle-style (`fp`: the node's
+        compiled content, `treeFp`: content + children's treeFps),
+        so two compiles can be diffed cheaply and unchanged subtrees
+        identified — the basis for incremental recompiles and later
+        live updates while the agent works."""
+        stamp = time.strftime("%Y-%m-%dT%H:%M:%S")
+        sats = self._sat_kinds()
+        # ordered children (contains edges, in crawl order)
+        kids = {nid: [] for nid in self.nodes}
+        for e in self.edges:
+            if e["type"] == "contains" and e["from"] in kids \
+                    and e["to"] in self.nodes:
+                kids[e["from"]].append(e["to"])
+        # position in layer: the crawl is deterministic, so insertion
+        # order IS the canonical order
+        layerPos, counters = {}, {}
+        for nid in self.nodes:
+            d = self.nodes[nid]["depth"]
+            layerPos[nid] = counters.get(d, 0)
+            counters[d] = layerPos[nid] + 1
+        # content fingerprints (the compiled node data)
+        fp = {}
+        for nid, n in self.nodes.items():
+            blob = json.dumps(n, sort_keys=True, ensure_ascii=False,
+                              default=str).encode()
+            fp[nid] = hashlib.sha256(blob).hexdigest()[:16]
+        # subtree fingerprints, bottom-up
+        treeFp = dict(fp)
+        for nid in sorted(self.nodes,
+                          key=lambda i: -self.nodes[i]["depth"]):
+            h = hashlib.sha256()
+            h.update(treeFp[nid].encode())
+            for c in sorted(kids[nid]):
+                h.update(treeFp[c].encode())
+            treeFp[nid] = h.hexdigest()[:16]
+
+        def rec(nid):
+            n = self.nodes[nid]
+            ch = kids[nid]
+            return {
+                "id": nid, "kind": n.get("kind"), "type": n.get("type"),
+                "title": n.get("title"), "status": n.get("status"),
+                "origin": n.get("origin"), "uid": n.get("uid"),
+                "layer": n["depth"], "posInLayer": layerPos[nid],
+                "parent": n["parent"],
+                "children": ch,
+                "researchChildren": [
+                    c for c in ch
+                    if (self.nodes[c].get("kind") or "") not in sats],
+                "attributeChildren": [
+                    c for c in ch
+                    if (self.nodes[c].get("kind") or "") in sats],
+                "isFile": bool(n.get("isFile")),
+                "fp": fp[nid], "treeFp": treeFp[nid],
+                "compiledAt": stamp,
+            }
+
+        # stable writes: only touch files whose content changed (so
+        # watchers later see real changes, and mtimes mean something)
+        def put(path, obj):
+            blob = json.dumps(obj, indent=1, sort_keys=True,
+                              ensure_ascii=False) + "\n"
+            try:
+                with open(path, encoding="utf-8") as f:
+                    if f.read() == blob:
+                        return
+            except OSError:
+                pass
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(blob)
+
+        index = {}
+        for nid, n in self.nodes.items():
+            r = rec(nid)
+            index[nid] = r
+            if n.get("isFile"):
+                continue            # record nodes live in the parent's
+            folder = self.base if nid == "." \
+                else os.path.join(self.base, nid)
+            if not os.path.isdir(folder):
+                print("  warning: no folder for %s — meta skipped" % nid)
+                continue
+            put(os.path.join(folder, "__meta__", "node.json"), r)
+        layers = {}
+        for nid in sorted(index, key=lambda i: (index[i]["layer"],
+                                                index[i]["posInLayer"])):
+            layers.setdefault(str(index[nid]["layer"]), []).append(nid)
+        counts = {}
+        for nid in index:
+            k = index[nid]["kind"] or "node"
+            counts[k] = counts.get(k, 0) + 1
+        put(os.path.join(self.base, "__meta__", "graph.json"), {
+            "compiledAt": stamp,
+            "root": ".",
+            "rootTreeFp": treeFp["."],
+            "layers": layers,
+            "counts": counts,
+            "nodes": index,
+        })
+        print("meta: %d node folders indexed (%s)"
+              % (sum(1 for n in self.nodes.values()
+                     if not n.get("isFile")), stamp))
+        return self
+
     # -- output -----------------------------------------------------
     def data(self):
         mi = self.meta.get("meta", {})
@@ -956,6 +1121,7 @@ class Graph:
     def write(self, outdir):
         os.makedirs(os.path.join(outdir, "data"), exist_ok=True)
         data = self.data()
+        ipath = os.path.join(outdir, "index.html")
         jpath = os.path.join(outdir, "data", "graph.json")
         with open(jpath, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False)
@@ -969,12 +1135,58 @@ class Graph:
                                         len(data["edges"])))
         print("wrote %s" % jpath)
         print("wrote %s" % jspath)
+        # stamp the build from the FULL payload so any content change
+        # busts the browser cache (index.html carries ?v=<stamp>)
+        with open(jspath, "rb") as f:
+            stamp = hashlib.sha256(f.read()).hexdigest()[:12]
+        if os.path.exists(ipath):
+            with open(ipath, encoding="utf-8") as f:
+                html = f.read()
+            html = re.sub(r'data/graph-data\.js(\?v=\w*)?',
+                          "data/graph-data.js?v=" + stamp, html)
+            html = self._version_modules(outdir, html)
+            with open(ipath, "w", encoding="utf-8") as f:
+                f.write(html)
         return jpath
+
+    @staticmethod
+    def _version_modules(outdir, html):
+        """Content-hash every ES module of the webapp: an import map
+        sends each module URL to <path>?v=<hash>, and the entry script
+        is stamped the same way. Changed code always gets a new URL,
+        so no browser cache can replay an old module."""
+        imports = {}
+        for dp, dns, fns in os.walk(outdir):
+            dns[:] = sorted(d for d in dns if d not in ("data", "vendor")
+                            and not d.startswith("."))
+            for fn in sorted(fns):
+                if not fn.endswith(".js"):
+                    continue
+                full = os.path.join(dp, fn)
+                rel = os.path.relpath(full, outdir).replace(os.sep, "/")
+                with open(full, "rb") as f:
+                    h = hashlib.sha256(f.read()).hexdigest()[:10]
+                imports["./" + rel] = "./%s?v=%s" % (rel, h)
+        imap = json.dumps({"imports": imports}, indent=1)
+        html = re.sub(
+            r'(<script type="importmap" id="reach-modules">).*?(</script>)',
+            lambda m: m.group(1) + imap + m.group(2), html, flags=re.S)
+        if "./config.js" in imports:
+            html = re.sub(r'src="config\.js(\?v=\w*)?"',
+                          'src="%s"' % imports["./config.js"][2:], html)
+        return html
+
+
+class _NoCacheHandler(SimpleHTTPRequestHandler):
+    """Dev server: never let the browser replay a stale build."""
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        SimpleHTTPRequestHandler.end_headers(self)
 
 
 def serve(webdir, port):
     os.chdir(webdir)
-    httpd = HTTPServer(("127.0.0.1", port), SimpleHTTPRequestHandler)
+    httpd = HTTPServer(("127.0.0.1", port), _NoCacheHandler)
     url = "http://127.0.0.1:%d/index.html" % port
     print("serving %s at %s (Ctrl+C to stop)" % (webdir, url))
     threading.Timer(0.5, lambda: webbrowser.open(url)).start()
@@ -1001,6 +1213,7 @@ def main():
           % (root, find_entry(root) or "NOT FOUND"))
     g = Graph(root).crawl()
     g.write(a.out)
+    g.write_meta()
     if a.serve:
         serve(a.out, a.serve)
 

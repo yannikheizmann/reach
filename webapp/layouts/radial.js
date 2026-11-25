@@ -29,7 +29,7 @@ export const DEFAULTS = {
   leafAlign: "rim", leafSpacing: 6, innerRadius: 280, ringGap: 110,
   ringRoom: 46, branchGap: 7.5,
   startAngle: 0, satGap: 70, satDrop: 0,
-  satKinds: ["literature", "experiment", "claim"],
+  satKinds: ["literature", "experiment", "claim", "code"],
   stagger: "auto",   // "auto" | true | false — see below
   chipRows: 4, chipGap: 4,   // attribute chip grid beside a node
 };

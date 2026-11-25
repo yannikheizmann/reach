@@ -10,7 +10,8 @@
   const TRACED = { short: 0.4366, slope: 0.06517, flare: 0.4231, radius: 0.13965, join: 115.5, handleIn: 0.1177, handleOut: 0.1421 };
 
   // Departures from the poster, where every long arm is equally long and every bulb ends in a half circle.
-  const STRETCH = 1.18; // left and right arms relative to top and bottom
+  const STRETCH = 1.18; // left and right arms, and the short arms beside them, relative to top and bottom
+  const DIAGONAL = 0.82; // the four diagonal long arms relative to top and bottom
   const CAP = 0.62; // depth of the bulb's outer half; 1 is the poster's half circle
   const SQUARE = 0.62; // corner tightness of that outer half; 0.5523 is a true ellipse
 
@@ -19,6 +20,18 @@
     // Thicker wedges and bulbs so the mark stays legible at favicon and navigation sizes.
     small: { ...TRACED, short: 0.47, slope: 0.088, flare: 0.36, radius: 0.165 },
   };
+
+  // One half turn of arms, clockwise from the top; the other half repeats it.
+  const LENGTHS = [
+    () => 1,
+    (shape) => shape.short,
+    () => DIAGONAL,
+    (shape) => shape.short * STRETCH,
+    () => STRETCH,
+    (shape) => shape.short * STRETCH,
+    () => DIAGONAL,
+    (shape) => shape.short,
+  ];
 
   const round = (n) => +n.toFixed(2);
 
@@ -47,9 +60,7 @@
     const shape = VARIANTS[variant];
     return Array.from({ length: ARM_COUNT }, (_, index) => {
       const angle = -90 + (index * 360) / ARM_COUNT;
-      const a = (angle * Math.PI) / 180;
-      const envelope = 1 / Math.hypot(Math.cos(a) / STRETCH, Math.sin(a));
-      const length = scale * envelope * (index % 2 ? shape.short : 1);
+      const length = scale * LENGTHS[index % 8](shape);
       return { angle, length, bulb: length * shape.radius, d: armPath(length, shape) };
     });
   }

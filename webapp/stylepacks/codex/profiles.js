@@ -49,12 +49,13 @@ export const reachWeb = {
     experiment:         { fill: "#6F5252", text: "#FFF7E0", label: "experiments" },
     claim:              { fill: "#E9B93A", text: "#2A0000", label: "claim" },
     literature:         { fill: "#2E6B46", text: "#FFF7E0", label: "literature" },
+    code:               { fill: "#4E5A78", text: "#FFF7E0", label: "code" },
     default:            { fill: "#A39090", text: "#2A0000", label: "other" },
   },
   // SHAPE = kind: rect (soft corners), square (sharp), pill, circle
   shape: {
     direction: "rect", experiment: "square", claim: "pill",
-    literature: "circle", default: "rect",
+    literature: "circle", code: "square", default: "rect",
   },
   // BORDER + MOTION = status: where a node stands in its life
   status: {

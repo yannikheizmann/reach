@@ -141,6 +141,8 @@
   }
 
   const RING_STEPS = [0, 1, 1.85, 2.56, 3.1];
+  // The root of every graph is the logo; its arms are this many node radii long.
+  const ROOT_MARK = 2.6;
 
   class RadialGraph {
     constructor(svg, tree, options) {
@@ -224,7 +226,8 @@
           svgEl("circle", { class: "n__ring", r: radius + 3.5 }, node.g);
         }
         svgEl("circle", { class: "n__select", r: radius + 7 }, node.g);
-        svgEl("circle", { class: "n__dot", r: radius }, node.g);
+        if (node.depth) svgEl("circle", { class: "n__dot", r: radius }, node.g);
+        else svgEl("use", { class: "n__mark", href: "#mark-small", transform: `scale(${(radius * ROOT_MARK) / 100})` }, node.g);
         if (node.label && (node.depth <= this.o.labelDepth || node.added)) {
           const [x, y] = this.labelOffset(node, radius + 9);
           const side = Math.abs(x) < (radius + 9) * 0.35 ? "middle" : x > 0 ? "start" : "end";
@@ -237,7 +240,7 @@
 
     // Leaves are labelled outwards; inner nodes sideways, clear of the edges to their parent and children.
     labelOffset(node, gap) {
-      if (!node.depth) return [0, gap + 4];
+      if (!node.depth) return [0, (gap - 9) * ROOT_MARK + 6];
       if (!node.kids.length) return [Math.cos(node.angle) * gap, Math.sin(node.angle) * gap];
       const up = Math.cos(node.angle) > 0 ? -1 : 1;
       return [-Math.sin(node.angle) * gap * up, Math.cos(node.angle) * gap * up];

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Graph Protocol — reach</title>
+  <meta name="description" content="The Research Graph Protocol: one folder structure for research done by agents, readable by people and by tools.">
+  <meta name="theme-color" content="#2A0000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="mark"><!-- mark:start --><path transform="rotate(-90)" d="M0 0L42.31 2.76C54.06 3.52 72.5 6.49 85.33 12.6A13.96 13.96 0 0 0 91.34 13.96C96.71 13.96 100 8.66 100 0C100 -8.66 96.71 -13.96 91.34 -13.96A13.96 13.96 0 0 0 85.33 -12.6C72.5 -6.49 54.06 -3.52 42.31 -2.76Z"/><path transform="rotate(-67.5)" d="M0 0L18.47 1.2C23.6 1.54 31.66 2.83 37.25 5.5A6.1 6.1 0 0 0 39.88 6.1C42.22 6.1 43.66 3.78 43.66 0C43.66 -3.78 42.22 -6.1 39.88 -6.1A6.1 6.1 0 0 0 37.25 -5.5C31.66 -2.83 23.6 -1.54 18.47 -1.2Z"/><path transform="rotate(-45)" d="M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z"/><path transform="rotate(-22.5)" d="M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z"/><path transform="rotate(0)" d="M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z"/><path transform="rotate(22.5)" d="M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z"/><path transform="rotate(45)" d="M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z"/><path transform="rotate(67.5)" d="M0 0L18.47 1.2C23.6 1.54 31.66 2.83 37.25 5.5A6.1 6.1 0 0 0 39.88 6.1C42.22 6.1 43.66 3.78 43.66 0C43.66 -3.78 42.22 -6.1 39.88 -6.1A6.1 6.1 0 0 0 37.25 -5.5C31.66 -2.83 23.6 -1.54 18.47 -1.2Z"/><path transform="rotate(90)" d="M0 0L42.31 2.76C54.06 3.52 72.5 6.49 85.33 12.6A13.96 13.96 0 0 0 91.34 13.96C96.71 13.96 100 8.66 100 0C100 -8.66 96.71 -13.96 91.34 -13.96A13.96 13.96 0 0 0 85.33 -12.6C72.5 -6.49 54.06 -3.52 42.31 -2.76Z"/><path transform="rotate(112.5)" d="M0 0L18.47 1.2C23.6 1.54 31.66 2.83 37.25 5.5A6.1 6.1 0 0 0 39.88 6.1C42.22 6.1 43.66 3.78 43.66 0C43.66 -3.78 42.22 -6.1 39.88 -6.1A6.1 6.1 0 0 0 37.25 -5.5C31.66 -2.83 23.6 -1.54 18.47 -1.2Z"/><path transform="rotate(135)" d="M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z"/><path transform="rotate(157.5)" d="M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z"/><path transform="rotate(180)" d="M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z"/><path transform="rotate(202.5)" d="M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z"/><path transform="rotate(225)" d="M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z"/><path transform="rotate(247.5)" d="M0 0L18.47 1.2C23.6 1.54 31.66 2.83 37.25 5.5A6.1 6.1 0 0 0 39.88 6.1C42.22 6.1 43.66 3.78 43.66 0C43.66 -3.78 42.22 -6.1 39.88 -6.1A6.1 6.1 0 0 0 37.25 -5.5C31.66 -2.83 23.6 -1.54 18.47 -1.2Z"/><!-- mark:end --></g>
+    <g id="mark-small"><!-- mark-small:start --><path transform="rotate(-90)" d="M0 0L36 3.17C47.72 4.2 69.84 8.78 82.67 14.89A16.5 16.5 0 0 0 89.77 16.5C96.11 16.5 100 10.23 100 0C100 -10.23 96.11 -16.5 89.77 -16.5A16.5 16.5 0 0 0 82.67 -14.89C69.84 -8.78 47.72 -4.2 36 -3.17Z"/><path transform="rotate(-67.5)" d="M0 0L16.92 1.49C22.43 1.97 32.83 4.12 38.85 7A7.76 7.76 0 0 0 42.19 7.76C45.17 7.76 47 4.81 47 0C47 -4.81 45.17 -7.76 42.19 -7.76A7.76 7.76 0 0 0 38.85 -7C32.83 -4.12 22.43 -1.97 16.92 -1.49Z"/><path transform="rotate(-45)" d="M0 0L29.52 2.6C39.13 3.44 57.27 7.2 67.79 12.21A13.53 13.53 0 0 0 73.61 13.53C78.81 13.53 82 8.39 82 0C82 -8.39 78.81 -13.53 73.61 -13.53A13.53 13.53 0 0 0 67.79 -12.21C57.27 -7.2 39.13 -3.44 29.52 -2.6Z"/><path transform="rotate(-22.5)" d="M0 0L19.97 1.76C26.47 2.33 38.73 4.87 45.85 8.26A9.15 9.15 0 0 0 49.79 9.15C53.3 9.15 55.46 5.67 55.46 0C55.46 -5.67 53.3 -9.15 49.79 -9.15A9.15 9.15 0 0 0 45.85 -8.26C38.73 -4.87 26.47 -2.33 19.97 -1.76Z"/><path transform="rotate(0)" d="M0 0L42.48 3.74C56.32 4.96 82.41 10.35 97.55 17.57A19.47 19.47 0 0 0 105.93 19.47C113.41 19.47 118 12.07 118 0C118 -12.07 113.41 -19.47 105.93 -19.47A19.47 19.47 0 0 0 97.55 -17.57C82.41 -10.35 56.32 -4.96 42.48 -3.74Z"/><path transform="rotate(22.5)" d="M0 0L19.97 1.76C26.47 2.33 38.73 4.87 45.85 8.26A9.15 9.15 0 0 0 49.79 9.15C53.3 9.15 55.46 5.67 55.46 0C55.46 -5.67 53.3 -9.15 49.79 -9.15A9.15 9.15 0 0 0 45.85 -8.26C38.73 -4.87 26.47 -2.33 19.97 -1.76Z"/><path transform="rotate(45)" d="M0 0L29.52 2.6C39.13 3.44 57.27 7.2 67.79 12.21A13.53 13.53 0 0 0 73.61 13.53C78.81 13.53 82 8.39 82 0C82 -8.39 78.81 -13.53 73.61 -13.53A13.53 13.53 0 0 0 67.79 -12.21C57.27 -7.2 39.13 -3.44 29.52 -2.6Z"/><path transform="rotate(67.5)" d="M0 0L16.92 1.49C22.43 1.97 32.83 4.12 38.85 7A7.76 7.76 0 0 0 42.19 7.76C45.17 7.76 47 4.81 47 0C47 -4.81 45.17 -7.76 42.19 -7.76A7.76 7.76 0 0 0 38.85 -7C32.83 -4.12 22.43 -1.97 16.92 -1.49Z"/><path transform="rotate(90)" d="M0 0L36 3.17C47.72 4.2 69.84 8.78 82.67 14.89A16.5 16.5 0 0 0 89.77 16.5C96.11 16.5 100 10.23 100 0C100 -10.23 96.11 -16.5 89.77 -16.5A16.5 16.5 0 0 0 82.67 -14.89C69.84 -8.78 47.72 -4.2 36 -3.17Z"/><path transform="rotate(112.5)" d="M0 0L16.92 1.49C22.43 1.97 32.83 4.12 38.85 7A7.76 7.76 0 0 0 42.19 7.76C45.17 7.76 47 4.81 47 0C47 -4.81 45.17 -7.76 42.19 -7.76A7.76 7.76 0 0 0 38.85 -7C32.83 -4.12 22.43 -1.97 16.92 -1.49Z"/><path transform="rotate(135)" d="M0 0L29.52 2.6C39.13 3.44 57.27 7.2 67.79 12.21A13.53 13.53 0 0 0 73.61 13.53C78.81 13.53 82 8.39 82 0C82 -8.39 78.81 -13.53 73.61 -13.53A13.53 13.53 0 0 0 67.79 -12.21C57.27 -7.2 39.13 -3.44 29.52 -2.6Z"/><path transform="rotate(157.5)" d="M0 0L19.97 1.76C26.47 2.33 38.73 4.87 45.85 8.26A9.15 9.15 0 0 0 49.79 9.15C53.3 9.15 55.46 5.67 55.46 0C55.46 -5.67 53.3 -9.15 49.79 -9.15A9.15 9.15 0 0 0 45.85 -8.26C38.73 -4.87 26.47 -2.33 19.97 -1.76Z"/><path transform="rotate(180)" d="M0 0L42.48 3.74C56.32 4.96 82.41 10.35 97.55 17.57A19.47 19.47 0 0 0 105.93 19.47C113.41 19.47 118 12.07 118 0C118 -12.07 113.41 -19.47 105.93 -19.47A19.47 19.47 0 0 0 97.55 -17.57C82.41 -10.35 56.32 -4.96 42.48 -3.74Z"/><path transform="rotate(202.5)" d="M0 0L19.97 1.76C26.47 2.33 38.73 4.87 45.85 8.26A9.15 9.15 0 0 0 49.79 9.15C53.3 9.15 55.46 5.67 55.46 0C55.46 -5.67 53.3 -9.15 49.79 -9.15A9.15 9.15 0 0 0 45.85 -8.26C38.73 -4.87 26.47 -2.33 19.97 -1.76Z"/><path transform="rotate(225)" d="M0 0L29.52 2.6C39.13 3.44 57.27 7.2 67.79 12.21A13.53 13.53 0 0 0 73.61 13.53C78.81 13.53 82 8.39 82 0C82 -8.39 78.81 -13.53 73.61 -13.53A13.53 13.53 0 0 0 67.79 -12.21C57.27 -7.2 39.13 -3.44 29.52 -2.6Z"/><path transform="rotate(247.5)" d="M0 0L16.92 1.49C22.43 1.97 32.83 4.12 38.85 7A7.76 7.76 0 0 0 42.19 7.76C45.17 7.76 47 4.81 47 0C47 -4.81 45.17 -7.76 42.19 -7.76A7.76 7.76 0 0 0 38.85 -7C32.83 -4.12 22.43 -1.97 16.92 -1.49Z"/><!-- mark-small:end --></g>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-q" viewBox="0 0 16 16"><path d="M5.8 6.1a2.3 2.3 0 1 1 3.4 2c-.8.5-1.2.9-1.2 1.8M8 12.4v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="reach, home">
+    <svg class="mark" data-mark="small" viewBox="-120 -102 240 204" aria-hidden="true"><use href="#mark-small"/></svg>
+    <span class="wordmark">reach</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="index.html#shift">The shift</a>
+    <a href="index.html#missing">What's missing</a>
+    <a href="index.html#stance">Where it stands</a>
+    <a href="protocol.html">Protocol</a>
+  </nav>
+  <div class="nav__actions">
+    <a class="btn btn--sm" href="https://github.com/yannikheizmann/reach">GitHub</a>
+  </div>
+</header>
+
+<main class="docs" id="top">
+  <aside class="docs__toc" aria-label="On this page">
+    <p class="label">On this page</p>
+    <a href="#what">What it is</a><a href="#principles">Principles</a><a href="#layout">Project layout</a><a href="#nodes">Nodes</a><a href="#reserved">Reserved folders</a><a href="#edges">Edges</a><a href="#state">Status and origin</a><a href="#read">Reading a project</a><a href="#agents">For agents</a>
+    <a class="docs__src" href="https://github.com/yannikheizmann/reach/blob/main/FORMAT.md">Full specification<svg class="icon"><use href="#i-arrow"/></svg></a>
+  </aside>
+
+  <article class="prose">
+    <header class="prose__head">
+      <p class="eyebrow"><b>RGP</b>Protocol · draft · working name</p>
+      <h1 class="title">Research Graph Protocol</h1>
+      <p class="lede">One structure for research done by agents. A research programme is a folder tree: folders are nodes, small files say what each node is, and declared edges connect them. People can read it, agents can write it, and any tool can turn it into a map.</p>
+    </header>
+
+    <section id="what">
+      <h2>What it is</h2>
+      <p>The Model Context Protocol gave agents one way to talk to tools. The Research Graph Protocol aims to do the same for research: one way for an agent to write down what it knew, what it tried and what it found, so that the result does not depend on which agent, harness or model produced it.</p>
+      <p>It is a file format, not a service. A project is a directory you can read in an editor, version with git, and send to someone else. The reach viewer is one tool that reads it; it does not have to be the only one.</p>
+      <p class="note">This page is an overview of a draft. The protocol is still changing, and <a href="https://github.com/yannikheizmann/reach/blob/main/FORMAT.md"><code>FORMAT.md</code></a> in the repository is the authoritative text.</p>
+    </section>
+
+    <section id="principles">
+      <h2>Principles</h2>
+      <ul>
+        <li><strong>Folders are nodes.</strong> The tree gives every node one home. Research that belongs to several fields at once is expressed with edges, not by duplicating it.</li>
+        <li><strong>Organise by research structure, not by document kind.</strong> A hypothesis keeps its record, its tests and its experiments together. A folder called "experiments" holding every experiment hides the structure the graph is meant to show.</li>
+        <li><strong>Prose carries the domain; structure carries the process.</strong> Descriptions speak only the language of the field. File locations, identifiers and provenance live in folder names, statuses and edges.</li>
+        <li><strong>Nothing is guessed.</strong> Prose never creates an edge, and a reference to something that does not exist is reported rather than resolved silently.</li>
+        <li><strong>A minimal project still works.</strong> One entry folder with one <code>.meta</code> file is a valid project with a single node.</li>
+      </ul>
+    </section>
+
+    <section id="layout">
+      <h2>Project layout</h2>
+      <pre><code>&lt;project&gt;/
+  GOAL.md            optional   the charter: the binding goal and the rules
+  _reach/            required   the entry folder; the graph lives in here
+    .meta            required   the root node: the broad question
+    &lt;field&gt;/                    first fan-out: one folder per research field
+      .meta
+      _literature/              what was known
+      &lt;direction&gt;/              nested as deep as the research goes
+        .meta
+        .edges                  declared relations to other nodes
+        _experiments/           the agent's own work
+        _claims/                what came out of it</code></pre>
+      <p>Everything beside <code>_reach/</code> (git data, tooling, logs) is project context and not part of the graph. A folder that is empty is scaffolding and only becomes a node once it has content.</p>
+    </section>
+
+    <section id="nodes">
+      <h2>Nodes</h2>
+      <p>Every folder inside the entry folder is a node. A folder with subfolders is a direction; a leaf folder is an atomic unit. Depth carries meaning, and branches may be unequally deep.</p>
+      <p>Each node is described by one file, <code>.meta</code>: machine-readable front matter, then a short abstract whose first heading is the node's display title. Folder names are slugs, not names.</p>
+      <pre><code>---
+id: coarse-gluing-invariants
+status: registered
+origin: novel
+---
+# Coarse gluing invariants
+
+A short, high-level abstract in the language of the field.</code></pre>
+      <p>The <code>id</code> is the node's stable handle. It must be unique in the project and it survives the folder being moved or renamed, which is what lets other nodes refer to it safely.</p>
+    </section>
+
+    <section id="reserved">
+      <h2>Reserved folders</h2>
+      <p>A folder whose name begins with an underscore is named by the protocol, not by the research. Each one has a single meaning.</p>
+      <h3><code>_literature/</code> — what was known</h3>
+      <p>The background literature of the node that contains it, kept as BibTeX. <code>references.bib</code> is the database and every entry becomes a literature node. A note file named after the entry's key becomes that node's content; a <code>references</code> field listing other keys draws citation edges between works. Adding a paper to the graph means adding an entry.</p>
+      <h3><code>_experiments/</code> — what the agent did</h3>
+      <p>The layer where new work happens. One subfolder is one experiment, with a fixed layout. Slots that are not needed are simply absent.</p>
+      <pre><code>_experiments/exp-031/
+  .meta        identity, and the result in two short paragraphs
+  GOAL.md      the goal, frozen before the run
+  CONTEXT.md   what was known going in
+  LOG.md       dated log of tests and results
+  _code/       what was executed
+  _output/     the output data, in any format</code></pre>
+      <p>An experiment that contains its own <code>_experiments/</code> is a group: the code is shared at group level and the sub-experiments are its instances.</p>
+      <h3><code>_claims/</code> — what came out of it</h3>
+      <p>The formalised outcomes of a node's research. One subfolder is one claim, and the body of its <code>.meta</code> is the claim statement, frozen when it is registered. A claim can carry its findings, its formalisation, a proof and its limitations, and its edges point to the experiments that support it. Open questions belong to research nodes, never to claims.</p>
+    </section>
+
+    <section id="edges">
+      <h2>Edges</h2>
+      <p>Two kinds of edge are drawn automatically: <code>contains</code>, from every folder to its children, and <code>cites</code>, between literature entries that reference each other.</p>
+      <p>Everything else is declared. A node lists its relations in a file called <code>.edges</code>:</p>
+      <pre><code>[
+  {"to": "@region-counting", "type": "informs", "note": "reuses its bound"},
+  {"to": "@exp-031", "type": "tested-by"}
+]</code></pre>
+      <p>A target written as <code>@id</code> is a stable reference. It survives renames, and it may be written before the target exists: the edge stays dormant, with a warning, until a node declares that id.</p>
+      <p>The edge type is free text with a suggested vocabulary: <code>tested-by</code>, <code>informs</code>, <code>answers</code>, <code>asks</code>, <code>amends</code>, <code>contradicts</code>, <code>supersedes</code>, <code>reuses</code>, <code>limits</code>, <code>follows</code>, <code>records</code>, <code>same-family</code>.</p>
+    </section>
+
+    <section id="state">
+      <h2>Status and origin</h2>
+      <p>A node's <code>status</code> is the agent's live workflow state on it. It comes from a fixed set, so that an ongoing programme can be observed without reading prose. All nuance belongs in the description.</p>
+      <table>
+        <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody><tr><td><code>scouting</code></td><td>being scoped; no registered claims yet</td></tr><tr><td><code>probing</code></td><td>probes in flight</td></tr><tr><td><code>registered</code></td><td>preregistration frozen; awaiting a run</td></tr><tr><td><code>in-flight</code></td><td>a run is executing right now</td></tr><tr><td><code>landed</code></td><td>results landed and adjudicated</td></tr><tr><td><code>closed</code></td><td>finished, negative or positive; content frozen</td></tr><tr><td><code>parked</code></td><td>deliberately not pursued; findings preserved</td></tr><tr><td><code>superseded</code></td><td>replaced by another node</td></tr><tr><td><code>user-gated</code></td><td>waiting on a person's decision</td></tr><tr><td><code>dormant</code></td><td>alive on mandate but no active work</td></tr></tbody>
+      </table>
+      <p>A node's <code>origin</code> says where the research comes from. It is one of two values:</p>
+      <ul>
+        <li><code>established</code>: a research field that existed before, which the agent works within.</li>
+        <li><code>novel</code>: a line of research the agent opened itself.</li>
+      </ul>
+      <p>One rule follows from this, and it is what makes a map honest about who did what. <strong>An agent never makes progress inside an established node.</strong> Its own work, however small, is always a new <code>novel</code> node nested under the established context, with the prior work in its <code>_literature/</code> and the build-on relations in its <code>.edges</code>.</p>
+      <p>The frontier of a field is therefore never stored. It is derived: the agent-created leaf directions that still have a live status.</p>
+    </section>
+
+    <section id="read">
+      <h2>Reading a project</h2>
+      <p>The reference implementation is a crawler that walks the entry folder and writes one graph document, and a viewer that renders it. Both run locally with no third-party Python dependencies.</p>
+      <pre><code>uv sync
+uv run reach projects/NN -o webapp --serve    # crawl a project and open the map</code></pre>
+      <p>The crawler validates as it goes: unknown statuses and dangling edges are reported, not repaired.</p>
+    </section>
+
+    <section id="agents">
+      <h2>For agents</h2>
+      <p>An agent needs nothing special to write the protocol: it creates folders and small text files. That is deliberate. It keeps the protocol independent of any model, harness or vendor.</p>
+      <p>Reading is where tooling helps. Skills and MCP tools for exploring a reach knowledge base, traversing a field and finding where it can be extended are planned and not yet available.</p>
+      <p><a class="link" href="https://github.com/yannikheizmann/reach">Follow the work on GitHub<svg class="icon"><use href="#i-arrow"/></svg></a></p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">
+    <svg class="mark" data-mark="full" viewBox="-120 -102 240 204" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="wordmark">reach</span>
+  </div>
+  <nav class="footer__cols" aria-label="Footer">
+    <div>
+      <p>Mission</p>
+      <a href="index.html#shift">The shift</a>
+      <a href="index.html#missing">What's missing</a>
+      <a href="index.html#stance">Where it stands</a>
+    </div>
+    <div>
+      <p>The project</p>
+      <a href="index.html#enables">What it enables</a>
+      <a href="index.html#how">How it's used</a>
+      <a href="index.html#app">A first look</a>
+    </div>
+    <div>
+      <p>Build on it</p>
+      <a href="protocol.html">Protocol</a>
+      <a href="https://github.com/yannikheizmann/reach">GitHub</a>
+    </div>
+  </nav>
+  <p class="footer__legal"><span>© 2026 reach · MIT licence</span><span>Made in Munich</span></p>
+</footer>
+
+</body>
+</html>
