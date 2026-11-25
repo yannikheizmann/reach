@@ -41,8 +41,18 @@ export const KINDS = {
 
   /** Computes node positions independent of any renderer, for
    *  renderers without native layouts.
-   *  Required: compute(model, state) -> {id: {x, y}} */
-  Layouter: ["compute"],
+   *  Required: compute(model, state, {visible, options}?) ->
+   *  positions per node id (shape is the layouter's own; e.g.
+   *  layouts/radial.js adds polar coordinates). `options` come
+   *  from the Theme, so a theme can reshape the layout. */
+  Layouter: ["compute", "isAttribute"],
+
+  /** Chooses the order of every node's children (which branches sit
+   *  next to which), independent of geometry and renderer. Computed
+   *  once at boot on the full tree, so folding never reshuffles.
+   *  Required: order(model, options) -> Map<id, childIds[]>
+   *  (options come from the Theme's tokens().order). */
+  Orderer: ["order"],
 
   /** Renders the content of the currently selected node.
    *  Required: mount(el, ctx); show(node); hide(). */

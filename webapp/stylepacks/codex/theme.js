@@ -1,0 +1,86 @@
+/**
+ * stylepacks/codex — Theme: the default look of the radial view.
+ * Pure data. All COLORS come from a swappable color profile
+ * (profiles.js); this file only binds the profile to the view's
+ * structure (box metrics, fan geometry, connector swing, labels).
+ */
+import { reachWeb } from "./profiles.js";
+
+const PROFILE = reachWeb;        // <- swap the color profile here
+
+export const Theme = {
+  meta: { name: "codex/" + PROFILE.name, kind: "Theme" },
+
+  tokens() {
+    return {
+      name: "codex-" + PROFILE.name,
+      vars: PROFILE.vars,
+      // color lookup for a node box, by kind
+      kindColor: (kind) =>
+        PROFILE.kind[kind] || PROFILE.kind.default,
+      // the full visual of a node: fill/text from kind (+ origin),
+      // shape from kind, border + motion from status (bundles take
+      // the most telling status of their contents)
+      nodeStyle(model, id) {
+        const n = model.get(id);
+        const kc = (n.origin === "novel" && PROFILE.kind[n.kind + ":novel"])
+          || PROFILE.kind[n.kind] || PROFILE.kind.default;
+        let st = n.status;
+        if (!st && model.hasChildren(id)) {
+          const seen = new Set(model.subtree(id)
+            .map(c => (model.get(c) || {}).status).filter(Boolean));
+          st = PROFILE.statusRank.find(x => seen.has(x)) || null;
+        }
+        const ss = PROFILE.status[st] || PROFILE.status.default;
+        return { kc, status: st || null, ss,
+          shape: PROFILE.shape[n.kind] || PROFILE.shape.default,
+          stroke: ss.active ? PROFILE.active : kc.text };
+      },
+      profile: PROFILE,
+      activeStatuses: Object.keys(PROFILE.status)
+        .filter(k => PROFILE.status[k].active),
+      hub: PROFILE.hub,
+      chip: {                  // attribute satellites: small colored
+        len: 20, thick: 9,     // chips, no text — the kind is read
+        radius: 3,             // from the color (see the legend);
+      },                       // the title shows on hover
+      box: {
+        radius: 4,             // corner rounding of "rect" boxes
+        padX: 8, padY: 5,
+        maxWidth: 210,          // px cap on a line: box length bound;
+                               // the box always fits its measured text
+        maxLines: 2,           // labels wrap; boxes point outward, so
+        lineGap: 1.25,         //   lines stack across the thin side
+      },
+      // passed to the Orderer (see layouts/order.js DEFAULTS and
+      // layouts/ORDERING.md); empty = the validated defaults
+      order: {},
+      // passed to the Layouter (see layouts/radial.js for the keys)
+      radial: { leafAlign: "rim", leafSpacing: 6, innerRadius: 410,
+        ringGap: 260, branchGap: 7.5, stagger: "auto", startAngle: 0 },
+      link: {
+        color: PROFILE.link.color,   // one neutral color, all boxes
+        swing: 0.4,        // control-arm share of the span: small =
+        //                  long straight ends, bend in the middle
+        twist: 0.5,        // radians the trunks swirl out of the hub
+        minSwing: 26,      // minimum sigmoid bend for short hops (px)
+        width: 1.5, opacity: .6,
+        crossWidth: .7, crossOpacity: .25, crossColor: PROFILE.link.crossColor,
+        crossPull: 0.35,   // how far cross-links bend to the center
+      },
+      label: {
+        size: 13.5,       // deep rings
+        mid: 15,           // ring 2
+        branch: 18,         // ring 1 (families)
+        branchWidth: 250,   // wider cap for family labels
+        maxChars: 30,      // cap on chars per wrapped line = box length
+        gap: 12,           // air between boxes along the ring
+        rootSize: 20, rootWidth: 240,
+      },
+      node: { typeColor: () => "#2A0000", typeColors: {},
+        sizeByDepth: () => null },
+      edge: { typeColor: () => PROFILE.link.color, typeColors: {} },
+      status: { match: () => null },
+    };
+  },
+};

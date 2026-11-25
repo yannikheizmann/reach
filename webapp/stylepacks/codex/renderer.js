@@ -1,0 +1,461 @@
+/**
+ * stylepacks/codex — Renderer: plain SVG, no dependencies.
+ * Positions come from the registered Layouter (layouts/radial.js);
+ * colors come from the color profile via the Theme. This file only
+ * draws: swung tree connectors, faint cross-links, boxed nodes with
+ * wrapped labels, and the root hub.
+ *
+ * INVARIANT: no text ever overflows its node. Every string is
+ * measured (real font, canvas measureText) BEFORE the node is
+ * sized; nodes grow to fit their content. This holds for any
+ * project, any title length.
+ */
+const esc = (s) => String(s).replace(/[&<>"]/g,
+  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const f = (v) => v.toFixed(1);
+const pol = (a, r) => [r * Math.sin(a), -r * Math.cos(a)];
+
+export const Renderer = {
+  meta: { name: "codex/svg", kind: "Renderer" },
+
+  mount(el, ctx) {
+    this.ctx = ctx;
+    this.el = el;
+    this.t = ctx.app.registry.resolve("Theme").tokens();
+    this.view = { k: 1, x: 0, y: 0 };
+    // text measurement: the same font the page uses, real metrics
+    const cs = getComputedStyle(document.documentElement);
+    this.font = cs.getPropertyValue("--font").trim() || "sans-serif";
+    this._mctx = document.createElement("canvas").getContext("2d");
+    el.insertAdjacentHTML("beforeend",
+      `<svg class="codex" width="100%" height="100%"
+        style="display:block;position:absolute;inset:0;cursor:grab;
+               font-family:var(--font);user-select:none"><g></g></svg>`);
+    this.svg = el.querySelector("svg.codex");
+    this.g = this.svg.firstElementChild;
+    el.insertAdjacentHTML("beforeend", `<div class="codex-legend"></div>`);
+    this.legend = el.querySelector(".codex-legend");
+    this._bindPointer();
+    new ResizeObserver(() => this._laid && this.fit()).observe(el);
+  },
+
+  /** measured width of `text` at `size` px (weight as in css) */
+  mw(text, size, weight = "") {
+    this._mctx.font = `${weight ? weight + " " : ""}${size}px ${this.font}`;
+    return this._mctx.measureText(text).width;
+  },
+
+  /** greedy wrap by MEASURED width; overlong words are split.
+   *  Returns lines that each fit maxW. */
+  wrap(text, maxW, size, weight = "") {
+    const out = [];
+    for (const word of String(text).split(/\s+/)) {
+      const last = out[out.length - 1];
+      if (last !== undefined && this.mw(last + " " + word, size, weight) <= maxW)
+        out[out.length - 1] = last + " " + word;
+      else {
+        let w = word;
+        while (this.mw(w, size, weight) > maxW) {   // unbreakable token:
+          const room = Math.max(1, Math.floor(w.length * .8));  // grow node
+          out.push(w.slice(0, room)); w = w.slice(room);
+        }
+        if (w) out.push(w);
+      }
+    }
+    return out.length ? out : [""];
+  },
+
+  /** chip size of an attribute: circles are round */
+  _chip(m, id) {
+    const t = this.t, sh = t.nodeStyle(m, id).shape;
+    return sh === "circle"
+      ? { w: t.chip.thick + 2, h: t.chip.thick + 2 }
+      : { w: t.chip.len, h: t.chip.thick };
+  },
+
+  /** legend: one row per kind and per status actually in view */
+  _legend(inView) {
+    const t = this.t, P = t.profile;
+    const sw = (body) =>
+      `<svg width="30" height="18" viewBox="-15 -9 30 18">${body}</svg>`;
+    const shape = (ns, w, h) => {
+      const rx = ns.shape === "square" ? 0
+        : ns.shape === "rect" ? t.box.radius : h / 2;
+      return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}"
+        rx="${rx}" fill="${ns.kc.fill}"/>`;
+    };
+    const kinds = [...inView.kind.values()].map(ns => {
+      const round = ns.shape === "circle";
+      return `<li>${sw(shape(ns, round ? 13 : 24, 13))}${esc(ns.kc.label)}</li>`;
+    });
+    const order = Object.keys(P.status);
+    const stats = [...inView.status.keys()]
+      .sort((a, b) => order.indexOf(a) - order.indexOf(b))
+      .map(st => {
+        const ss = P.status[st];
+        const stroke = ss.active ? P.active : "var(--fg)";
+        return `<li>${sw(`<rect x="-12" y="-7" width="24" height="14"
+          rx="3" fill="var(--bg)"
+          stroke="${stroke}" stroke-width="${Math.max(ss.width, 1.6)}"
+          ${ss.dash ? `stroke-dasharray="${ss.dash}"` : ""}
+          ${ss.active ? `class="st-active"` : ""}
+          ${ss.fade ? `opacity="${ss.fade}"` : ""}/>`)}${esc(ss.label)}</li>`;
+      });
+    return `<section><h4>Kind</h4><ul>${kinds.join("")}</ul></section>` +
+      (stats.length
+        ? `<section><h4>Status</h4><ul>${stats.join("")}</ul></section>` : "");
+  },
+
+  supportsLayout() { return false; },   // positions: Layouter slot
+  applyPositions() {},
+  runLayout() { this._key = null; },
+
+  update(state, { visible }) {
+    const m = state.model, t = this.t;
+    // pre-measure every visible box: the layout must budget ring
+    // room for each node AND its attribute satellites, so it needs
+    // real sizes before placing anything (same metrics as pass 1)
+    const sizes = new Map();
+    {
+      const depth = new Map([[m.rootId(), 0]]);
+      const stack = [m.rootId()];
+      while (stack.length) {
+        const cur = stack.pop();
+        for (const c of m.children(cur))
+          if (!depth.has(c)) { depth.set(c, depth.get(cur) + 1); stack.push(c); }
+      }
+      const lay = this.ctx.app.registry.resolve("Layouter");
+      for (const id of visible) {
+        const n = m.get(id);
+        if (!n || id === m.rootId()) continue;
+        if (lay.isAttribute(m, id)) {
+          sizes.set(id, this._chip(m, id));
+          continue;
+        }
+        const folded = m.hasChildren(id) &&
+          !m.children(id).some(c => visible.has(c));
+        const d = depth.get(id) || 2;
+        const size = d === 1 ? t.label.branch : d === 2 ? t.label.mid
+          : t.label.size;
+        const lines = this.wrap(n.title + (folded ? " +" : ""),
+          d === 1 ? t.label.branchWidth : t.box.maxWidth, size, "600");
+        const lw = Math.max(...lines.map(l => this.mw(l, size, "600")));
+        sizes.set(id, { w: lw + 2 * t.box.padX,
+          h: lines.length * size * t.box.lineGap + 2 * t.box.padY });
+      }
+    }
+    this.layout = this.ctx.app.registry.resolve("Layouter")
+      .compute(m, state, { visible, options: t.radial, sizes, gap: t.label.gap });
+    const P = this.layout.nodes;
+    const focus = state.focusMode && state.focusRoot
+      ? new Set([state.focusRoot, ...m.neighborhood(state.focusRoot, 1)])
+      : null;
+    const dim = (id) => (focus && !focus.has(id) ? ` opacity=".12"` : "");
+
+    // ---- the hub first: its radius feeds the fit and the trunks ----
+    const hub = this._hub(m, P, state.selection);
+    this.hubR = hub.r;
+    const cross = [], tree = [], boxes = [];
+    this.extent = hub.r + t.label.gap;
+
+    // ---- pass 1: measure every node; boxes grow to fit the text ----
+    const dims = new Map();
+    const sats = [];             // attributes: placed as a group (pass 1b)
+    for (const [id, p] of Object.entries(P)) {
+      if (p.depth === 0) continue;
+      const n = m.get(id);
+      const folded = m.hasChildren(id) &&
+        !m.children(id).some(c => visible.has(c));
+      const sel = state.selection === id;
+      const size = p.depth === 1 ? t.label.branch
+        : p.depth === 2 ? t.label.mid : t.label.size;
+      const maxW = p.depth === 1 ? t.label.branchWidth : t.box.maxWidth;
+      const kc = t.kindColor(n.kind);   // colors live in the profile
+      let lines = this.wrap(n.title + (folded ? " +" : ""),
+        maxW, size, "600");
+      if (lines.length > t.box.maxLines) {          // cut with "…", then
+        lines = lines.slice(0, t.box.maxLines);      // re-fit the last line
+        let last = lines[lines.length - 1];
+        while (last.length > 1 &&
+               this.mw(last + "…", size, "600") > maxW)
+          last = last.slice(0, -1);
+        lines[lines.length - 1] = last + "…";
+      }
+      const lw = Math.max(...lines.map(l => this.mw(l, size, "600")));
+      const w = lw + 2 * t.box.padX;                // radial length
+      const h = lines.length * size * t.box.lineGap + 2 * t.box.padY;
+      // attributes are placed as a GROUP after this loop: the group
+      // is centered on the parent's angle, which needs every
+      // attribute's measured length before the first can be placed
+      if (p.sat) {
+        const cz = this._chip(m, id);
+        sats.push({ id, p, n, w: cz.w, h: cz.h,
+          lines: [], sel, kc, size, chip: true });
+        continue;
+      }
+      // never render text upside down: readings flip at the vertical
+      let deg = p.a * 180 / Math.PI - 90;
+      while (deg > 180) deg -= 360;
+      while (deg < -180) deg += 360;
+      if (deg > 90) deg -= 180;
+      if (deg < -90) deg += 180;
+      this.extent = Math.max(this.extent,
+        p.r + w / 2 + t.label.gap,
+        Math.hypot(Math.abs(p.x) + h / 2, Math.abs(p.y) + h / 2) + 6);
+      dims.set(id, { n, p, lines, w, h, deg, sel, kc, size });
+    }
+
+    // ---- pass 1b: the attribute layer is the node's own ring. The
+    // radial direction is research layer to research layer; the
+    // direction into a node's attributes runs AROUND the ring.
+    // Each attribute is orthogonal (reads along the ring) and sits
+    // CENTERED NEXT TO its node — same radius, a measured gap along
+    // the ring from its side; further attributes continue down the
+    // ring beside it. All measured ----
+    {
+      // chip grid beside the owner: rows centered on the owner's
+      // radius, columns running counterclockwise from its side
+      const byOwner = new Map();
+      for (const s of sats) {
+        const q = s.p.owner;
+        if (!byOwner.has(q)) byOwner.set(q, []);
+        byOwner.get(q).push(s);
+      }
+      const g = t.label.gap, cg = t.radial.chipGap ?? 4;
+      for (const [pid, group] of byOwner) {
+        const pa = P[pid], pd = dims.get(pid);
+        const rows = pa.grid ? pa.grid.rows : 1;
+        const ha = pd ? pd.h : 24;
+        group.forEach((s, i) => {
+          const p = s.p;
+          const col = Math.floor(i / rows), row = i % rows;
+          const off = ha / 2 + g + col * (s.w + cg) + s.w / 2;
+          p.a = pa.a - off / Math.max(pa.r, 200);
+          p.r = pa.r + (row - (rows - 1) / 2) * (s.h + cg);
+          p.x = p.r * Math.sin(p.a);
+          p.y = -p.r * Math.cos(p.a);
+          let deg = p.a * 180 / Math.PI;             // orthogonal
+          while (deg > 180) deg -= 360;
+          while (deg < -180) deg += 360;
+          if (deg > 90) deg -= 180;
+          if (deg < -90) deg += 180;
+          this.extent = Math.max(this.extent, p.r + s.h / 2 + g);
+          dims.set(s.id, { n: s.n, p, lines: s.lines, w: s.w, h: s.h,
+            deg, sel: s.sel, kc: s.kc, size: s.size, chip: true });
+        });
+      }
+    }
+
+    // ---- pass 2: edges attach tip-to-tip: they leave the parent's
+    // outer end and arrive at the child's inner end; each node sits
+    // at the end of its path ----
+    for (const e of m.edges()) {
+      const a = P[e.from], b = P[e.to];
+      if (!a || !b) continue;
+      if (e.type === "contains") {
+        const da = dims.get(e.from), db = dims.get(e.to);
+        if (b.sat && a.sat) continue;   // inside a chip grid
+        if (b.sat) {
+          // attribute link: leaves the node's very CENTER and runs
+          // AROUND the ring into the attribute's near tip — a
+          // ring-hugging sigmoid, tangential at both ends
+          const ta = [Math.cos(a.a), Math.sin(a.a)];
+          const tb = [Math.cos(b.a), Math.sin(b.a)];
+          const L = db ? db.w : 120;
+          // which side of the node the attribute sits on
+          let d = (b.a - a.a) % (2 * Math.PI);
+          if (d > Math.PI) d -= 2 * Math.PI;
+          if (d < -Math.PI) d += 2 * Math.PI;
+          const sg = d < 0 ? -1 : 1;
+          const arm = t.link.minSwing;
+          const p0 = [a.x, a.y];
+          const c0 = [p0[0] + ta[0] * sg * arm, p0[1] + ta[1] * sg * arm];
+          const p1 = [b.x - tb[0] * sg * (L / 2 + 2),
+                      b.y - tb[1] * sg * (L / 2 + 2)];
+          const c1 = [p1[0] - tb[0] * sg * arm, p1[1] - tb[1] * sg * arm];
+          tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
+            `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
+            ` stroke="${t.link.color}"${dim(e.to)}/>`);
+          continue;
+        }
+        // trunks leave the hub rim at a twisted angle (a swirl);
+        // every other link — satellites included — leaves its
+        // parent's outer tip, then swings into the child's inner tip
+        const aOut = a.r ? a.r + (da ? da.w : 0) / 2 : hub.r + 4;
+        const bIn = b.r - (db ? db.w : 0) / 2;
+        const a0 = a.r ? a.a : b.a - t.link.twist;
+        const p0 = pol(a0, aOut);
+        // sigmoid: radial control arms at both ends; short hops
+        // (satellites) keep a visible minimum bend
+        const sw = Math.max((bIn - aOut) * t.link.swing, t.link.minSwing);
+        const c0 = pol(a0, aOut + sw), c1 = pol(b.a, bIn - sw);
+        const p1 = pol(b.a, bIn);
+        tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
+          `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
+          ` stroke="${t.link.color}"${dim(e.to)}/>`);
+      } else {
+        const q = 1 - t.link.crossPull;
+        cross.push(`<path d="M${f(a.x)},${f(a.y)}Q` +
+          `${f((a.x + b.x) / 2 * q)},${f((a.y + b.y) / 2 * q)} ` +
+          `${f(b.x)},${f(b.y)}"/>`);
+      }
+    }
+
+    // ---- pass 3: draw the boxes at the ends of their paths ----
+    // fill = kind (+ origin), shape = kind, border + motion = status
+    const inView = { kind: new Map(), status: new Map() };
+    for (const { n, p, lines, w, h, deg, sel, size } of dims.values()) {
+      const ns = t.nodeStyle(m, n.id), kc = ns.kc, ss = ns.ss;
+      inView.kind.set(kc.label, ns);
+      if (ns.status) inView.status.set(ns.status, ns);
+      const lh = size * t.box.lineGap;
+      const y0 = -(lines.length - 1) / 2 * lh;
+      const rx = ns.shape === "square" ? 0
+        : ns.shape === "rect" ? t.box.radius : h / 2;
+      const fill = ss.hollow ? "var(--bg)" : kc.fill;
+      const stroke = sel ? "var(--fg)" : ns.stroke;
+      const sw = sel ? 2.6 : ss.hollow ? Math.max(ss.width, 1.8) : ss.width;
+      const op = dim(n.id) || (ss.fade ? ` opacity="${ss.fade}"` : "");
+      boxes.push(`<g data-id="${esc(n.id)}"
+        transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(deg)})"${op}>
+        <title>${esc(n.title)} — ${esc(kc.label)}${ns.status ? " · " + esc(ns.status) : ""}</title>
+        <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"
+          rx="${f(rx)}" fill="${fill}"${sw ? ` stroke="${stroke}"
+          stroke-width="${sw}"${ss.dash && !sel ? ` stroke-dasharray="${ss.dash}"` : ""}` : ""}
+          ${ss.active ? `class="st-active"` : ""}/>
+        <text text-anchor="middle" fill="${kc.text}"
+          font-weight="600" font-size="${f(size)}">${lines.map((l, i) =>
+          `<tspan x="0" y="${f(y0 + i * lh + size * .35)}">${esc(l)}</tspan>`
+        ).join("")}</text></g>`);
+    }
+    this.legend.innerHTML = this._legend(inView);
+
+    this.g.innerHTML =
+      `<g fill="none" stroke="${t.link.crossColor}"
+        stroke-width="${t.link.crossWidth}"
+        opacity="${t.link.crossOpacity}">${cross.join("")}</g>
+       <g fill="none" stroke-width="${t.link.width}"
+        opacity="${t.link.opacity}">${tree.join("")}</g>
+       <g style="cursor:pointer">${boxes.join("")}</g>
+       ${hub.svg}`;
+
+    this._visN = Object.keys(P).length;
+    this._key = [...visible].sort().join("|");
+    this.fit();
+    this._laid = true;
+  },
+
+  /** The root hub: white disc, thick profile border, goal title and
+   *  the reach mark stacked inside. The disc GROWS to fit the
+   *  measured content — the title can never overflow it. */
+  _hub(m, P, sel) {
+    const t = this.t, root = m.get(m.rootId());
+    const lh = t.label.rootSize * 1.25;
+    const lines = this.wrap(root.title, t.label.rootWidth,
+      t.label.rootSize, "600");
+    const tw = Math.max(...lines.map(l => this.mw(l, t.label.rootSize, "600")));
+    const th = lines.length * lh;
+    const markR = t.hub.markR, gap = t.label.gap;
+    const stackH = th + gap + 2 * markR;
+    const top = -stackH / 2;
+    const titleCY = top + th / 2, markCY = top + th + gap + markR;
+    // every content rectangle must sit inside the disc
+    const r = Math.max(
+      Math.hypot(tw / 2 + 14, Math.abs(titleCY) + th / 2 + 14),
+      Math.hypot(markR + 14, Math.abs(markCY) + markR + 14));
+    const PETALS = [
+      "M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z",
+      "M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z",
+      "M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z",
+    ];   // big, small, medium (website/assets/reach-mark.svg)
+    let petals = "";
+    for (let k = 0; k < 16; k++)
+      petals += `<path d="${PETALS[[0, 1, 2, 1][k % 4]]}"
+        transform="rotate(${k * 22.5})"/>`;
+    const sc = markR / 118;
+    const svg = `<g data-id="${esc(root.id)}" style="cursor:pointer">
+      <circle r="${f(r)}" fill="${t.hub.fill}"
+        stroke="${t.hub.border}" stroke-width="${sel ? 5 : t.hub.borderWidth}"/>
+      <text text-anchor="middle" font-weight="600"
+        font-size="${t.label.rootSize}" fill="${t.hub.text}">${lines.map((l, i) =>
+        `<tspan x="0" y="${f(titleCY + (i - (lines.length - 1) / 2) * lh
+          + t.label.rootSize * .32)}">${esc(l)}</tspan>`).join("")}</text>
+      <g fill="${t.hub.mark}"
+        transform="translate(0,${f(markCY)}) scale(${sc.toFixed(4)})">
+        ${petals}</g></g>`;
+    return { r, svg };
+  },
+
+  fit() {
+    const { width: w, height: h } = this.el.getBoundingClientRect();
+    if (!w || !h || !this.extent) return;
+    const k = Math.min(w, h) / (2 * this.extent + 40);
+    this._setView({ k, x: w / 2, y: h / 2 });
+  },
+
+  focusNode(id) {
+    const p = id && this.layout && this.layout.nodes[id];
+    if (!p) return this.fit();
+    const { width: w, height: h } = this.el.getBoundingClientRect();
+    const k = Math.max(this.view.k, 1);
+    this._setView({ k, x: w / 2 - p.x * k, y: h / 2 - p.y * k });
+  },
+
+  _setView(v) {
+    this.view = v;
+    this.g.setAttribute("transform",
+      `translate(${f(v.x)},${f(v.y)}) scale(${v.k.toFixed(4)})`);
+  },
+
+  _bindPointer() {
+    const svg = this.svg, bus = this.ctx.bus;
+    let drag = null;
+    svg.addEventListener("wheel", (ev) => {
+      ev.preventDefault();
+      const b = svg.getBoundingClientRect();
+      const px = ev.clientX - b.left, py = ev.clientY - b.top;
+      const v = this.view;
+      const k = Math.min(Math.max(
+        v.k * Math.exp(-ev.deltaY * .0015), .03), 8);
+      this._setView({ k, x: px - (px - v.x) * k / v.k,
+        y: py - (py - v.y) * k / v.k });
+    }, { passive: false });
+    svg.addEventListener("pointerdown", (ev) => {
+      drag = { x: ev.clientX, y: ev.clientY, v: this.view, moved: false };
+      svg.setPointerCapture(ev.pointerId);
+    });
+    svg.addEventListener("pointermove", (ev) => {
+      if (!drag) return;
+      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      if (drag.moved)
+        this._setView({ k: drag.v.k, x: drag.v.x + dx, y: drag.v.y + dy });
+    });
+    svg.addEventListener("pointerup", (ev) => {
+      const moved = drag && drag.moved;
+      drag = null;
+      if (moved) return;
+      const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+      const el = hit && hit.closest && hit.closest("[data-id]");
+      if (!el) return bus.emit("canvas:background-click", {});
+      const id = el.getAttribute("data-id");
+      const last = this._lastClick;
+      if (last && last.id === id && Date.now() - last.at < 350)
+        bus.emit("node:toggle-collapse", { id });
+      else bus.emit("node:selected", { id });
+      this._lastClick = { id, at: Date.now() };
+    });
+  },
+
+  getGeometry() {
+    const b = this.el.getBoundingClientRect();
+    return { overlaps: this.layout && this.layout.overlaps,
+      diag: this.layout && this.layout.diag,
+      zoom: this.view.k, pan: { x: this.view.x, y: this.view.y },
+      container: { w: b.width, h: b.height },
+      radius: this.layout && this.layout.radius,
+      extent: this.extent, visible: this._visN, hubR: this.hubR };
+  },
+
+  destroy() { this.svg && this.svg.remove(); },
+};

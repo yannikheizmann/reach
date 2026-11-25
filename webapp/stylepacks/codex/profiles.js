@@ -1,0 +1,78 @@
+/**
+ * stylepacks/codex/profiles — color profiles.
+ *
+ * A profile is PURE DATA and fixes every color of the view: the
+ * canvas vars, the hub (center), one entry per node kind, and the
+ * link colors. Swapping the whole look of the visualization means
+ * selecting a different profile in theme.js — one line, no renderer
+ * changes. Add a new profile by adding an object here.
+ *
+ * reachWeb — the palette of the reach website (website/styles.css):
+ *   ink #2A0000, cream #FFEAA5, cream-text #FFF7E0, rose #DA8C8C,
+ *   mint #CAE9CA, mint-deep #2E6B46, mauve #B9A9A9, ink-3 #A39090;
+ *   direction blue added for the graph view.
+ */
+export const reachWeb = {
+  name: "reach-web",
+  vars: {                       // page-level CSS variables
+    "--bg": "#FFFFFF",          // paper
+    "--bg-panel": "#FFFFFF",
+    "--bg-inset": "#FFF7E0",    // cream-text, as an inset tint
+    "--border": "#2A0000",      // ink rules, as on the website
+    "--border-soft": "rgba(42, 0, 0, 0.16)",
+    "--fg": "#2A0000",          // ink
+    "--fg-2": "#6F5252",        // ink-2
+    "--fg-dim": "#A39090",      // ink-3
+    "--accent": "#2A0000",
+    "--accent-2": "#6F5252",
+    "--cream": "#FFEAA5",
+    "--signal": "#E5482D",      // novel / added / active
+    "--shadow": "0 6px 20px rgba(42, 0, 0, .12)",
+    "--font": "Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "--fat": "'Abril Fatface', 'Bodoni 72', Georgia, serif",
+    "--mono": "'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace",
+  },
+  hub: {                        // the root: goal text + reach mark
+    fill: "#FFFFFF",            // white disc
+    border: "#2A0000",          // thick dark red border
+    borderWidth: 3,
+    text: "#2A0000",            // goal text in ink
+    mark: "#2A0000",            // small dark red reach logo
+    markR: 26,                  // logo radius in px (under the title)
+  },
+
+  // ---- the visual grammar: every channel carries one meaning ----
+  // FILL = kind (and origin): what a node is
+  kind: {
+    direction:          { fill: "#A9C4E5", text: "#1F3B63", label: "research" },
+    "direction:novel":  { fill: "#F5B3A5", text: "#7A1A0A", label: "research · novel" },
+    experiment:         { fill: "#6F5252", text: "#FFF7E0", label: "experiments" },
+    claim:              { fill: "#E9B93A", text: "#2A0000", label: "claim" },
+    literature:         { fill: "#2E6B46", text: "#FFF7E0", label: "literature" },
+    default:            { fill: "#A39090", text: "#2A0000", label: "other" },
+  },
+  // SHAPE = kind: rect (soft corners), square (sharp), pill, circle
+  shape: {
+    direction: "rect", experiment: "square", claim: "pill",
+    literature: "circle", default: "rect",
+  },
+  // BORDER + MOTION = status: where a node stands in its life
+  status: {
+    "registered": { dash: "5 3",  width: 1.6, label: "registered · planned" },
+    "in-flight":  { dash: "",     width: 2.2, active: true, label: "in flight" },
+    "probing":    { dash: "",     width: 2.2, active: true, label: "probing" },
+    "landed":     { dash: "",     width: 1.1, label: "landed" },
+    "parked":     { dash: "1.5 3", width: 1.6, fade: 0.55, label: "parked" },
+    "closed":     { dash: "",     width: 2.4, label: "closed" },
+    default:      { dash: "",     width: 0,   label: "no status" },
+  },
+  // bundles (an _experiments folder…) take the status of their
+  // contents, the most telling one winning
+  statusRank: ["in-flight", "probing", "registered", "parked",
+               "landed", "closed"],
+  active: "#E5482D",            // stroke color of active nodes
+  link: {
+    color: "rgba(42, 0, 0, 0.28)",      // tree connectors
+    crossColor: "rgba(42, 0, 0, 0.14)",
+  },
+};

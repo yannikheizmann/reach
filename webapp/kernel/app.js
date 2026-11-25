@@ -73,15 +73,37 @@ export class App {
     document.title = this.state.model.meta().title || "research graph";
     // shell identity (title bar content comes from the data, not code)
     const meta = this.state.model.meta();
+    // top bar: wordmark, project, views, live activity
+    const tk = reg.resolve("Theme").tokens();
+    const activeSt = new Set(tk.activeStatuses || []);
+    const nActive = this.state.model.nodes()
+      .filter(n => activeSt.has(n.status)).length;
     this._els.header.innerHTML =
-      `<h1>${meta.title || "research graph"}</h1>` +
+      `<span class="wordmark">reach</span>` +
+      `<span class="hdr-project"><h1>${meta.title || "research graph"}</h1>` +
       (meta.subtitle
-        ? `<span class="subtitle">${meta.subtitle}</span>` : "");
+        ? `<span class="subtitle">${meta.subtitle}</span>` : "") +
+      `</span>` +
+      `<nav class="hdr-tabs" role="tablist">` +
+      `<button class="is-active" role="tab" aria-selected="true">Map</button>` +
+      `<button role="tab" disabled title="coming soon">Review</button>` +
+      `<button role="tab" disabled title="coming soon">Goal</button></nav>` +
+      `<span class="hdr-run">` +
+      (nActive ? `<i class="badge-dot"></i>${nActive} active` : "idle") +
+      ` · ${this.state.model.nodes().length} nodes</span>`;
     this._els.main = document.getElementById("app-main");
     // 2. theme
     const theme = reg.resolve("Theme");
     this._applyTheme(theme);
-    // 3. renderer
+    // 2b. branch order (optional slot): which siblings sit together
+    const orderer = reg._slots["Orderer"];
+    this.state.order = orderer
+      ? orderer.order(this.state.model, theme.tokens().order || {})
+      : null;
+    // 3. renderer — after every declared font face has loaded, so
+    // text is measured with the real metrics (no-overflow rule)
+    await Promise.all([...document.fonts].map(f => f.load()))
+      .catch(() => {});
     this.renderer = reg.resolve("Renderer");
     this.renderer.mount(this._els.canvas, this.ctx);
     // 4. detail panel
@@ -127,6 +149,8 @@ export class App {
       extra: extra === undefined ? "" : String(extra) });
     const checks = [];
     const vis0 = this.visibleIds();
+    const isAttr = (id) =>
+      this.registry.resolve("Layouter").isAttribute(m, id);
     checks.push(t("ready", this.state.ready));
     checks.push(t("model nodes > 0", m.nodes().length > 0,
       m.nodes().length));
@@ -144,7 +168,9 @@ export class App {
       [...this.state.collapsed].join(",")));
     checks.push(t("collapsed subtrees hidden",
       [...this.state.collapsed].every(c =>
-        m.subtree(c).every(id => !vis0.has(id)))));
+        m.subtree(c).every(id => vis0.has(id)
+          ? (m.parent(id) === c && isAttr(id) && !isAttr(c))
+          : true))));;
     const someId = m.nodes()[Math.floor(
       m.nodes().length / 2)].id;
     this.select(someId);
@@ -266,9 +292,19 @@ export class App {
   visibleIds() {
     const s = this.state, m = s.model;
     if (!m) return new Set();
-    const dead = new Set(); // ids hidden by collapsed ancestors
-    for (const c of s.collapsed)
-      for (const id of m.subtree(c)) dead.add(id);
+    // ids hidden by collapsed ancestors — with one exception: the
+    // ATTRIBUTES of a folded research node stay in view, sitting
+    // beside it as satellites while its fan is folded. Attribute
+    // nodes themselves keep their contents folded (their papers,
+    // experiments… open on explicit unfold, not by attachment)
+    const isAttr = (id) =>
+      this.registry.resolve("Layouter").isAttribute(m, id);
+    const dead = new Set();
+    for (const c of s.collapsed) {
+      const open = !isAttr(c);   // research nodes disclose attributes
+      for (const id of m.subtree(c))
+        if (!(open && m.parent(id) === c && isAttr(id))) dead.add(id);
+    }
     let ids = m.nodes().map(n => n.id).filter(
       id => !dead.has(id) && !s.hidden.has(id));
     if (s.focusMode && s.focusRoot) {
