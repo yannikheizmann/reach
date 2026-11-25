@@ -444,198 +444,294 @@ export const DetailPanel = {
     return html;
   },
 
-  /** a literature bundle's papers as a SUBGRAPH, structured by
-   *  cross-citation exactly as the research tree identifies its
-   *  roots: papers others cite sit at the core — the "general"
-   *  research, most-cited first — their citers ring outward by
-   *  citation depth, papers with no recorded citations drift at
-   *  the periphery in year order. The whole graph orbits the
-   *  research node the bundle belongs to; citations run dashed
-   *  (statements, the canvas grammar) and every dot opens its
-   *  paper. All widths measured with the real fonts. */
+  /** a literature bundle's papers as a SUBGRAPH, grouped by what
+   *  the papers are ABOUT: their titles (the claim) plus the id's
+   *  own slug (the identity), tf-idf scored inside the bundle —
+   *  terms rare among THESE papers weigh
+   *  most, so a precise research node's literature sorts itself.
+   *  Each group rides the rings as a run headed by its keyword
+   *  (the bundle's green), its papers in year order; the runs
+   *  flow around the research node the bundle belongs to in one
+   *  continuous spiral. Citations run dashed on top, wherever
+   *  they land — statements, the canvas grammar. Every width is
+   *  measured with the real fonts. */
   _litGraph(node) {
     const { model } = this.ctx.getState();
-    const papers = model.children(node.id) || [];
-    if (!papers.length) return "";
+    // the bundle's papers: bib-backed nodes only — the author's
+    // own .md notes stay in the rows, out of the graph
+    const papers = (model.children(node.id) || []).filter(p => {
+      const n = model.get(p);
+      return n && (n.paperTitle || n.pdf);
+    });
+    if (papers.length < 2) return "";
     const inside = new Set(papers);
-    const push = (M, k, v) =>
-      (M.has(k) ? M.get(k).push(v) : M.set(k, [v]));
-    const citers = new Map();      // cited <- its citers
-    const citesWhat = new Map();   // citer -> what it cites
-    const seenE = new Set();       // incident yields each edge at
-    for (const p of papers)        // both endpoints — keep one
+    // the bundle's cross-citations (each edge lives at both
+    // endpoints' incident lists — keep one copy)
+    const seenE = new Set(), cites = [];
+    for (const p of papers)
       for (const e of model.incident(p)) {
         if (e.type !== "cites" || !inside.has(e.from) ||
             !inside.has(e.to) || e.from === e.to) continue;
         const k = e.from + ">" + e.to;
-        if (seenE.has(k)) continue;
-        seenE.add(k);
-        push(citers, e.to, e.from);
-        push(citesWhat, e.from, e.to);
+        if (!seenE.has(k)) { seenE.add(k); cites.push([e.from, e.to]); }
       }
     // real-font measurement for true fits
     const css = getComputedStyle(document.documentElement);
     const mctx = document.createElement("canvas").getContext("2d");
     const ui = css.getPropertyValue("--ui") || "sans-serif";
-    mctx.font = `400 10px ${ui}`;
     const yearOf = (p) => {
       const y = model.get(p).year;
       if (y) return +y;
       const m = p.split("/").pop().match(/[12]\d{3}/);
       return m ? +m[0] : 9999;
     };
-    // the label: who + when, from the id's author-year shape
-    // (the id's own last segment — never the whole path)
-    const labelOf = (p) => {
-      const m = p.split("/").pop().match(/^(.*?)-([12]\d{3})(?:-|$)/);
-      if (m) return `${m[1]} ${m[2]}`;
-      return (model.get(p).title || p).split(/\s+/)[0];
+    // ---- grouping: what the papers are about ----
+    const STOP = new Set(("a an the of for and or to in on with " +
+      "without via under over between within by from as at is are " +
+      "be been we us our show shows showing that this these those " +
+      "it its their there then than can could may might will would " +
+      "shall should not no nor also using used use uses based both " +
+      "each other more most such some any how what which who whom " +
+      "when where while during through into onto about across per " +
+      "but if thus hence however moreover furthermore finally " +
+      "first second third new novel metadata provenance rebuild " +
+      "fetched fetch litnote establishes companion verbatim " +
+      "recorded placeholder captured far significant add yes them " +
+      "part name typically descriptively nearly effort exist " +
+      "needed title description wave").split(" "));
+    const fold = (w) => w.length > 3 && w.endsWith("s") &&
+      !w.endsWith("ss") ? w.slice(0, -1) : w;
+    // a recorded name beats a placeholder; placeholder marks
+    // themselves never reach the terms
+    const scrub = (t) => {
+      const m = (t || "").match(/recorded as\s+"([^"]*)"/);
+      if (m) return m[1];
+      return (t || "").replace(/\[[^\]]*\]/g, " ")
+        .replace(/\([^)]*(recorded|captured)[^)]*\)/gi, " ");
     };
-    const LW = new Map();          // measured label width per paper
-    for (const p of papers)
-      LW.set(p, Math.max(26, mctx.measureText(labelOf(p)).width + 4));
-    // the forest: cited papers are the roots (most-cited first);
-    // a citer hangs off the most general paper it cites
-    const roots = papers.filter(p => citers.has(p))
-      .sort((a, b) => citers.get(b).length - citers.get(a).length ||
-        yearOf(a) - yearOf(b));
-    const parentOf = new Map(), kidsOf = new Map();
+    // the id's own slug is the paper's identity (author-year-slug
+    // shape): its terms speak when the title is a placeholder
+    const slug = (p) => p.split("/").pop().replace(/\.md$/, "")
+      .split("-").filter(t => t && !/^[12]\d{3}$/.test(t));
+    const words = (s) => (s.toLowerCase()
+      .replace(/\$|\\[a-zA-Z]+|[{}_%*]/g, " ")
+      .match(/[a-z][a-z-]{2,}/g) || [])
+      .map(w => w.replace(/-+$/, ""))
+      .filter(w => !STOP.has(w)).map(fold);
+    const docs = new Map();          // paper -> term counts
+    const titleW = new Map();        // paper -> its TITLE terms
     for (const p of papers) {
-      const ts = (citesWhat.get(p) || []).filter(t => citers.has(t));
-      if (!ts.length) continue;
-      const par = ts.reduce((a, b) =>
-        roots.indexOf(a) <= roots.indexOf(b) ? a : b);
-      parentOf.set(p, par);
-      push(kidsOf, par, p);
+      const n = model.get(p);
+      const tw = words(scrub(n.paperTitle || n.title));
+      titleW.set(p, tw.length >= 2 ? new Set(tw) : new Set());
+      const tf = new Map();
+      const bump = (w, k) => tf.set(w, (tf.get(w) || 0) + k);
+      // the title is the claim — its terms count twice; a
+      // placeholder defers to the slug
+      if (tw.length >= 2) for (const w of tw) bump(w, 2);
+      for (const w of slug(p)) bump(w, 2);
+      docs.set(p, tf);
     }
-    const depth = new Map(roots.map(r => [r, 0]));
-    const q = [...roots];
-    while (q.length) { const t = q.shift();
-      for (const c of kidsOf.get(t) || [])
-        if (!depth.has(c)) { depth.set(c, depth.get(t) + 1); q.push(c); } }
-    const loose = papers.filter(p => !depth.has(p))
-      .sort((a, b) => yearOf(a) - yearOf(b));
-    const maxD = Math.max(-1, ...[...depth.values()]);
-    // rings: root ring radius and the radial step; sectors sized
-    // by each root's subtree mass at its widest ring, scaled up
-    // when the circle cannot hold them
-    const GAP = 12, MARG = .07;
-    let R0 = 92, DR = 66;
-    const secOf = (root) => {          // the widest RING decides:
-      const ringW = new Map();         // each ring's label mass at
-      const walk = (p, d) => {         // its own radius
-        ringW.set(d, (ringW.get(d) || 0) + LW.get(p) + GAP);
-        for (const c of kidsOf.get(p) || []) walk(c, d + 1);
-      };
-      walk(root, 0);
+    const N = papers.length;
+    const df = new Map();
+    for (const [, tf] of docs)
+      for (const w of tf.keys()) df.set(w, (df.get(w) || 0) + 1);
+    const idf = (w) => Math.log(1 + N / (df.get(w) || 1));
+    const vec = new Map();
+    for (const [p, tf] of docs) {
+      const v = new Map(); let n2 = 0;
+      for (const [w, c] of tf) {
+        const x = (1 + Math.log(c)) * idf(w);
+        v.set(w, x); n2 += x * x;
+      }
+      vec.set(p, { v, n: Math.sqrt(n2) });
+    }
+    const simCache = new Map();
+    const sim = (a, b) => {
+      const k = a + "|" + b;
+      if (simCache.has(k)) return simCache.get(k);
+      const A = vec.get(a), B = vec.get(b);
       let s = 0;
-      for (const [d, w] of ringW)
-        s = Math.max(s, w / (R0 + d * DR));
-      return s + MARG;
+      if (A.n && B.n) {
+        const [sm, bg] = A.v.size <= B.v.size ? [A, B] : [B, A];
+        for (const [w, x] of sm.v) {
+          const y = bg.v.get(w); if (y) s += x * y;
+        }
+        s /= A.n * B.n;
+      }
+      simCache.set(k, s);
+      return s;
     };
-    let secs = roots.map(secOf);
-    const tot = () => secs.reduce((a, b) => a + b, 0);
-    if (tot() > 2 * Math.PI - .2) {
-      const f = tot() / (2 * Math.PI - .2);
-      R0 *= f; DR *= f; secs = roots.map(secOf);
+    // complete-link merge on cosine similarity: every paper in a
+    // group resembles every other — no drifting chains
+    const TAU = 0.08;
+    let cl = papers.map(p => [p]);
+    for (;;) {
+      let bi = -1, bj = -1, bs = TAU;
+      for (let i = 0; i < cl.length; i++)
+        for (let j = i + 1; j < cl.length; j++) {
+          let s = 1;
+          for (const a of cl[i]) for (const b of cl[j])
+            s = Math.min(s, sim(a, b));
+          if (s > bs) { bs = s; bi = i; bj = j; }
+        }
+      if (bi < 0) break;
+      cl[bi] = cl[bi].concat(cl[bj]);
+      cl.splice(bj, 1);
     }
-    const ang = new Map(), rad = new Map();
-    const place = (p, a0, a1, d) => {
-      ang.set(p, (a0 + a1) / 2); rad.set(p, R0 + d * DR);
-      const kids = kidsOf.get(p) || [];
-      if (!kids.length) return;
-      const wts = kids.map(k => { let c = 1; const st = [k];
-        while (st.length) { const t = st.pop();
-          for (const cc of kidsOf.get(t) || []) { c++; st.push(cc); } }
-        return c; });
-      const T = wts.reduce((a, b) => a + b, 0);
-      let acc = a0;
-      kids.forEach((k, i) => { const w = (a1 - a0) * wts[i] / T;
-        place(k, acc, acc + w, d + 1); acc += w; });
+    // a group is named by its most characteristic term: common
+    // inside the group, rare across the bundle — title terms only,
+    // the slug is identity, not topic
+    const name = (ps) => {
+      const cnt = new Map();
+      for (const p of ps)
+        for (const w of titleW.get(p))
+          cnt.set(w, (cnt.get(w) || 0) + 1);
+      let best = "", bw = -1;
+      for (const [w, k] of cnt) {
+        const sc = (k / ps.length) * idf(w);
+        if (sc > bw) { bw = sc; best = w; }
+      }
+      if (best) return best;
+      // no shared title term: the group's slugs speak instead
+      let fb = "", fw = -1;
+      for (const p of ps)
+        for (const w of slug(p)) {
+          const sc = idf(w) || 0;
+          if (sc > fw) { fw = sc; fb = w; }
+        }
+      return fb || "papers";
     };
-    let acc = -Math.PI / 2;
-    roots.forEach((r, i) => { place(r, acc, acc + secs[i], 0);
-      acc += secs[i]; });
-    // the periphery: no recorded citations — packed into year-
-    // ordered rings (oldest innermost), as many rings as the
-    // labels need, so the graph stays compact and legible
-    const rL0 = R0 + (maxD + 1.45) * DR + 8;
-    let rMax = R0 + Math.max(maxD, 0) * DR;
-    if (loose.length) {
-      const CAP = 2 * Math.PI - .12;
-      const ringsL = [];
-      let cur = [], rr = rL0, used = 0;
-      for (const p of loose) {
-        if (cur.length && used + (LW.get(p) + GAP) / rr > CAP) {
-          ringsL.push({ ps: cur, r: rr });
+    const groups = cl.filter(c => c.length >= 2)
+      .map(c => ({ ps: c.slice()
+        .sort((a, b) => yearOf(a) - yearOf(b) || (a < b ? -1 : 1)),
+        kw: name(c) }))
+      .sort((a, b) => b.ps.length - a.ps.length ||
+        (a.kw < b.kw ? -1 : 1));
+    const singles = cl.filter(c => c.length === 1).map(c => c[0])
+      .sort((a, b) => yearOf(a) - yearOf(b) || (a < b ? -1 : 1));
+    // ---- the run: groups as inline section headers, their
+    // papers in year order behind them, singletons trailing ----
+    mctx.font = `400 10px ${ui}`;
+    // each paper's label: the opening of its title, cut to fit
+    const TITLE_W = 118;
+    const shortTitle = (p) => {
+      const n = model.get(p);
+      const ws = scrub(n.paperTitle || n.title)
+        .replace(/\$|\\[a-zA-Z]+|[{}_%]/g, " ").trim()
+        .split(/\s+/).filter(w => w && !/^(a|an|the)$/i.test(w));
+      let s = "";
+      for (const w of ws) {
+        const t = s ? s + " " + w : w;
+        if (s && mctx.measureText(t).width > TITLE_W) return s + " …";
+        s = t;
+      }
+      if (!s) s = slug(p).join(" ") || p.split("/").pop();
+      return s;
+    };
+    const LW = new Map();
+    for (const p of papers)
+      LW.set(p, Math.max(30, mctx.measureText(shortTitle(p)).width + 4));
+    mctx.font = `600 10px ${ui}`;
+    const KW_GAP = 30;               // a section break before each
+    const kwW = new Map();            // keyword
+    for (const g of groups)
+      kwW.set(g, Math.max(30, mctx.measureText(g.kw).width + 4));
+    const GAP = 12;
+    const seq = [];
+    for (const g of groups) {
+      seq.push({ g, w: kwW.get(g) + KW_GAP });
+      for (const p of g.ps) seq.push({ p, w: LW.get(p) });
+    }
+    for (const p of singles) seq.push({ p, w: LW.get(p) });
+    // the spiral: rings fill from the west clockwise, each new
+    // ring starting where the last one ended
+    const R0 = 150, DR = 66, CAP = 2 * Math.PI - .12;
+    const ringsIt = [];
+    {
+      let cur = [], rr = R0, used = 0;
+      for (const it of seq) {
+        const w = (it.w + GAP) / rr;
+        if (cur.length && used + w > CAP) {
+          ringsIt.push({ items: cur, r: rr });
           cur = []; rr += DR; used = 0;
         }
-        cur.push(p);
-        used += (LW.get(p) + GAP) / rr;
+        cur.push(it);
+        used += (it.w + GAP) / rr;
       }
-      if (cur.length) ringsL.push({ ps: cur, r: rr });
-      for (const ring of ringsL) {
-        const ps = ring.ps, rq = ring.r;
-        rMax = Math.max(rMax, rq);
-        const wsum = ps.reduce((a, p) => a + (LW.get(p) + GAP) / rq, 0);
-        const spread = (2 * Math.PI) / wsum;  // even, full circle
-        let la = -Math.PI / 2;
-        for (const p of ps) {
-          const w = (LW.get(p) + GAP) / rq * spread;
-          ang.set(p, la + w / 2); rad.set(p, rq); la += w;
-        }
+      if (cur.length) ringsIt.push({ items: cur, r: rr });
+    }
+    const ang = new Map(), rad = new Map();
+    for (const ring of ringsIt) {
+      let a = -Math.PI / 2;
+      for (const it of ring.items) {
+        const w = (it.w + GAP) / ring.r;
+        ang.set(it.p || it.g, a + w / 2);
+        rad.set(it.p || it.g, ring.r);
+        a += w;
       }
     }
     const pol = (a, r) => [r * Math.sin(a), -r * Math.cos(a)];
-    const pos = (p) => pol(ang.get(p), rad.get(p));
-    // citation strands: dashed, sagging toward the core
-    const strands = [];
-    for (const [cited, cs] of citers)
-      for (const c of cs) {
-        const [x0, y0] = pos(c), [x1, y1] = pos(cited);
-        strands.push(`<path class="lit-cite" data-a="${esc(c)}"` +
-          ` data-b="${esc(cited)}"` +
-          ` d="M${x0.toFixed(1)},${y0.toFixed(1)}` +
-          `Q${(x0 + x1) / 2 * .6},${(y0 + y1) / 2 * .6}` +
-          ` ${x1.toFixed(1)},${y1.toFixed(1)}"/>`);
-      }
-    const dots = papers.map(p => {
-      const [x, y] = pos(p), n = model.get(p), a = ang.get(p);
-      // the label rides the ring tangent, turning with the
-      // circle like the canvas ring does: its extent is purely
-      // tangential (the packing budgets exactly that), its
-      // radial sliver sits just outside the dot — so it can
-      // never reach the core, its own dot, or the next ring.
-      // The bottom half reads upright (flipped tangent), its
-      // glyphs riding just inside the offset instead.
+    const pos = (k) => pol(ang.get(k), rad.get(k));
+    // a label riding the ring tangent, turning with the circle
+    // like the canvas ring does: its extent is purely
+    // tangential (the packing budgets exactly that), its radial
+    // sliver sits outside the dot — it can never reach the core,
+    // its own dot, or a neighboring ring. The bottom half reads
+    // upright, glyphs riding just inside the offset instead.
+    const labelAt = (a, text, cls) => {
       const bottom = Math.cos(a) < 0;
       const deg = ((bottom ? a - Math.PI : a) * 180 / Math.PI)
         .toFixed(1);
       const off = bottom ? 26 : 19;
       const ox = Math.sin(a) * off, oy = -Math.cos(a) * off;
-      return `<g class="lit-g edge-link" data-id="${esc(p)}"` +
+      return `<text class="${cls}"` +
+        ` transform="translate(${ox.toFixed(1)},${oy.toFixed(1)})` +
+        ` rotate(${deg})" text-anchor="middle">${esc(text)}</text>`;
+    };
+    const strands = [];
+    for (const [a, b] of cites) {
+      const [x0, y0] = pos(a), [x1, y1] = pos(b);
+      strands.push(`<path class="lit-cite" data-a="${esc(a)}"` +
+        ` data-b="${esc(b)}"` +
+        ` d="M${x0.toFixed(1)},${y0.toFixed(1)}` +
+        `Q${((x0 + x1) / 2 * .6).toFixed(1)},` +
+        `${((y0 + y1) / 2 * .6).toFixed(1)}` +
+        ` ${x1.toFixed(1)},${y1.toFixed(1)}"/>`);
+    }
+    const items = [];
+    for (const it of seq) {
+      const k = it.p || it.g, a = ang.get(k);
+      const [x, y] = pos(k);
+      if (it.g) {         // the group's keyword heads its run
+        items.push(`<g transform="translate(${x.toFixed(1)},` +
+          `${y.toFixed(1)})">` + labelAt(a, it.g.kw, "lit-kw") +
+          `</g>`);
+        continue;
+      }
+      const n = model.get(it.p);
+      items.push(`<g class="lit-g edge-link" data-id="${esc(it.p)}"` +
         ` transform="translate(${x.toFixed(1)},${y.toFixed(1)})">` +
         `<title>${esc(n.paperTitle || n.title)}</title>` +
-        `<circle r="5"/><text` +
-        ` transform="translate(${ox.toFixed(1)},${oy.toFixed(1)})` +
-        ` rotate(${deg})" text-anchor="middle">` +
-        `${esc(labelOf(p))}</text></g>`;
-    }).join("");
+        `<circle r="5"/>` + labelAt(a, shortTitle(it.p), "lit-t") +
+        `</g>`);
+    }
     // the core: the research node this bundle belongs to
     let core = "";
     const owner = model.parent(node.id);
     if (owner && model.get(owner)) {
       mctx.font = `600 12px ${ui}`;
       let t = model.get(owner).title;
-      const maxW = 2 * R0 - 56;
+      const maxW = 2 * R0 - 32;
       while (mctx.measureText(t + "…") > maxW && t.length > 1)
         t = t.slice(0, -1);
       core = `<text class="lit-core edge-link" data-id="${esc(owner)}"` +
         ` text-anchor="middle" y="4">${esc(t + (mctx.measureText(t) > maxW ? "…" : ""))}</text>`;
     }
+    const rMax = ringsIt.length ? ringsIt[ringsIt.length - 1].r : R0;
     const E = Math.ceil(rMax + 34);
     return `<svg class="lit-graph" viewBox="${-E} ${-E} ${2 * E} ${2 * E}">` +
-      `${strands.join("")}${dots}${core}</svg>`;
+      `${strands.join("")}${items.join("")}${core}</svg>`;
   },
 
   /** the connections overview: a dot for the node we are on in
