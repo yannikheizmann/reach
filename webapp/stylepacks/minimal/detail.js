@@ -431,76 +431,20 @@ export const DetailPanel = {
     return html;
   },
 
-  /** the connections overview as a top-down tree: a dot for
-   *  the node we are on, a sigmoid connector (the graph's own
-   *  strand style) running to each connection's node — a frame
-   *  flush at the top, washed in the fill that node wears on
-   *  the main graph, its wrapped name in centered vertical
-   *  columns; names collapse to ONE cut line only when there
-   *  are too many connections to sit next to each other */
+  /** the connections overview: a dot for the node we are on at
+   *  the LEFT, a sigmoid strand (the graph's own style) run-
+   *  ning to each connection's node — a rounded rectangle in
+   *  the fill that node wears on the main graph, left edges
+   *  aligned, its name on ONE horizontal line, centered in the
+   *  node, cut with an ellipsis when it runs long (the full
+   *  title rides along as a hover tooltip). Hover darkens the
+   *  node's own color — nothing else */
   _connViz(rest) {
     const { model, famTint } = this.ctx.getState();
-    const LH = 17, ADV = 7, PAD = 6;  // column pitch, per-char
-    // descent, frame air
-    const MAX = 30, NMAX = 40, MIN_GAP = 12;
+    const ADV = 7, PADX = 12;      // per-char width, side air
+    const RH = 30, GAP = 12;       // node height, row gap
+    const MAXW = 460, NMAX = 40;   // width cap, note cut
     const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
-    const wrap = (s, max) => {
-      const out = [];
-      let cur = "";
-      for (const w of s.split(/\s+/)) {
-        if (cur && (cur + " " + w).length > max) { out.push(cur); cur = w; }
-        else cur = cur ? cur + " " + w : w;
-      }
-      if (cur) out.push(cur);
-      return out;
-    };
-    // balanced wrap: decide the line count first — never more
-    // than three — then find the narrowest width that fits it
-    const linesFor = (s) => {
-      const target = Math.min(3, Math.max(1, Math.ceil(s.length / 22)));
-      if (target === 1) return [s];
-      let lo = 12, hi = s.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (wrap(s, mid).length <= target) hi = mid;
-        else lo = mid + 1;
-      }
-      return wrap(s, lo);
-    };
-    const base = rest.map(([e, dir]) => {
-      const oid = dir === "out" ? e.to : e.from;
-      const o = model.get(oid);
-      return { id: oid, full: (o && o.title) || oid,
-        note: cut(e.note || "", NMAX) };
-    });
-    // wrapped by default; collapse to one cut line only when
-    // the wrapped frames could not sit next to each other in
-    // the column (80% of the 620 viewBox, frames with air)
-    const tryWrap = base.map(r => ({ ...r, lines: linesFor(r.full) }));
-    const need = tryWrap.reduce((s, r) =>
-      s + r.lines.length * LH + 2 * PAD, 0) + (base.length - 1) * MIN_GAP;
-    const oneLine = need > .8 * 620;
-    const info = oneLine
-      ? base.map(r => ({ ...r, lines: [cut(r.full, MAX)] }))
-      : tryWrap;
-    const n = info.length;
-    const frameW = (r) => r.lines.length * LH + 2 * PAD;
-    const content = info.reduce((s, r) => s + frameW(r), 0);
-    // the frames — the unit of the spread — fill 80% of the
-    // column; the viewBox widens first whenever they need more
-    const W = Math.max(620, Math.ceil(content / 0.8) + 40);
-    const gap = n > 1
-      ? Math.max(0, (0.8 * W - content) / (n - 1)) : 0;
-    const cx = W / 2, cy = 12, top = 120; // the names hang well
-    // below the dot
-    const colLen = (r, j) =>
-      (j === r.lines.length - 1 && r.note
-        ? r.lines[j].length * ADV + r.note.length * 5.4 + 6
-        : r.lines[j].length * ADV);
-    const maxLen = Math.max(...info.flatMap(r =>
-      r.lines.map((_, j) => colLen(r, j))));
-    const H = top + maxLen + 34;
-    const midy = (cy + 6 + top - 24) / 2;
     // the hover twin: the node's own pastel, DARKENED — same
     // hue, same saturation, less light. Nothing else changes
     // on hover: no outline, the name keeps its ink
@@ -529,19 +473,27 @@ export const DetailPanel = {
     // carry their kind color on the graph — take it from there
     const kindColor = this.ctx.app.registry.resolve("Theme")
       .tokens().kindColor;
-    let x = n === 1 ? (W - frameW(info[0])) / 2 : 0.1 * W;
-    let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
+    const info = rest.map(([e, dir]) => {
+      const oid = dir === "out" ? e.to : e.from;
+      const o = model.get(oid);
+      const note = cut(e.note || "", NMAX);
+      // the name takes whatever room the note leaves it
+      const room = MAXW - 2 * PADX - (note ? note.length * 5.4 + 8 : 0);
+      return { id: oid, full: (o && o.title) || oid,
+        name: cut((o && o.title) || oid, Math.floor(room / ADV)),
+        note };
+    });
+    const wOf = (r) => r.name.length * ADV +
+      (r.note ? r.note.length * 5.4 + 8 : 0) + 2 * PADX;
+    const n = info.length;
+    const W = 620, X0 = 96, dx = 20;  // viewBox, rectangles' left
+    // edge, the dot
+    const H = n * RH + (n - 1) * GAP + 24;
+    const cy = H / 2, mx = (dx + X0) / 2;
+    let y = 12;
+    let inner = `<circle class="conn-root" cx="${dx}" cy="${cy}" r="4"/>`;
     for (const r of info) {
-      const k = r.lines.length, fw = frameW(r);
-      const blockCx = x + fw / 2;
-      let g = `<path class="conn-strand"` +
-        ` d="M ${cx},${cy + 6}` +
-        ` C ${cx},${midy} ${blockCx},${midy} ${blockCx},${top - 24}"/>`;
-      // each block wears its node: the same family fill it
-      // carries on the main graph, drawn around it — fill only,
-      // no border. The hub is a bare stack (a faint ink wash);
-      // nodes off the family ramp (papers, chips) wear their
-      // kind color as a light wash
+      const ry = y + RH / 2;
       const fam = famTint && famTint.get(r.id);
       const isRoot = model.rootId() === r.id;
       const kc = !fam && !isRoot &&
@@ -557,31 +509,22 @@ export const DetailPanel = {
         : isRoot
           ? `--frame:color-mix(in srgb, var(--fg) 6%, transparent)`
           : `--frame:color-mix(in srgb, ${kc.fill} 15%, transparent)`;
-      const lens = r.lines.map((_, j) => colLen(r, j));
-      const bmax = Math.max(...lens);
+      let g = `<path class="conn-strand"` +
+        ` d="M ${dx + 6},${cy} C ${mx},${cy} ${mx},${ry} ${X0 - 6},${ry}"/>`;
       g += `<rect class="conn-frame"` +
-        ` x="${x}" y="${top - 10}" width="${fw}"` +
-        ` height="${bmax + 20}" rx="5" style="${frameStyle}"/>`;
-      // every column centers on its cell both ways: on the
-      // frame's middle vertically, on the cell's middle
-      // horizontally — the anchor does the centering with real
-      // font metrics, no offsets to guess
-      const midY = top - 10 + (bmax + 20) / 2;
-      r.lines.forEach((line, j) => {
-        const ax = blockCx - k * LH / 2 + j * LH + LH / 2;
-        g += `<text class="edge-link" data-id="${r.id}"` +
-          ` x="${ax}" y="${midY}"` +
-          ` text-anchor="middle" dominant-baseline="central"` +
-          ` transform="rotate(270 ${ax} ${midY})">` +
-          `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
-          esc(line) +
-          (j === k - 1 && r.note
-            ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
-            : "") +
-          `</text>`;
-      });
+        ` x="${X0}" y="${y}" width="${wOf(r)}" height="${RH}"` +
+        ` rx="5" style="${frameStyle}"/>`;
+      g += `<text class="edge-link" data-id="${r.id}"` +
+        ` x="${X0 + wOf(r) / 2}" y="${ry}"` +
+        ` text-anchor="middle" dominant-baseline="central">` +
+        `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
+        esc(r.name) +
+        (r.note
+          ? `<tspan class="conn-note" dx="6">${esc(r.note)}</tspan>`
+          : "") +
+        `</text>`;
       inner += `<g class="conn-block" style="--hi:${hi}">${g}</g>`;
-      x += fw + gap;
+      y += RH + GAP;
     }
     return `<svg class="conn-viz" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
   },
