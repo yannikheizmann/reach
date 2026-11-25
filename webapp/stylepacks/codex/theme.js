@@ -59,7 +59,7 @@ export const Theme = {
       // layouts/ORDERING.md); empty = the validated defaults
       order: {},
       // passed to the Layouter (see layouts/radial.js for the keys)
-      radial: { leafAlign: "depth", leafSpacing: 6, innerRadius: 410,
+      radial: { leafAlign: "depth", leafSpacing: 6, innerRadius: 580,
         ringGap: 260, branchGap: 7.5, stagger: "auto", startAngle: 0 },
       // the FIXED view: the webapp boots framed on the hub + the
       // first ring and never moves — no pan, no wheel, no zoom.
