@@ -300,7 +300,7 @@ export const Renderer = {
         // trunks leave the hub rim at a twisted angle (a swirl);
         // every other link — satellites included — leaves its
         // parent's outer tip, then swings into the child's inner tip
-        const aOut = a.r ? a.r + (da ? da.w : 0) / 2 : hub.r + 4;
+        const aOut = a.r ? a.r + (da ? da.w : 0) / 2 : hub.r;
         const bIn = b.r - (db ? db.w : 0) / 2;
         const a0 = a.r ? a.a : b.a - t.link.twist;
         const p0 = pol(a0, aOut);
@@ -367,9 +367,10 @@ export const Renderer = {
     this._laid = true;
   },
 
-  /** The root hub: white disc, thick profile border, goal title and
-   *  the reach mark stacked inside. The disc GROWS to fit the
-   *  measured content — the title can never overflow it. */
+  /** The root hub: a bare stack — the reach mark centered ABOVE
+   *  the goal title, no disc around either. The hub "radius" is
+   *  the stack's extent plus the small gap the edges keep from
+   *  the text; trunks leave exactly there. */
   _hub(m, P, sel) {
     const t = this.t, root = m.get(m.rootId());
     const lh = t.label.rootSize * 1.25;
@@ -378,13 +379,14 @@ export const Renderer = {
     const tw = Math.max(...lines.map(l => this.mw(l, t.label.rootSize, "600")));
     const th = lines.length * lh;
     const markR = t.hub.markR, gap = t.label.gap;
-    const stackH = th + gap + 2 * markR;
+    const stackH = 2 * markR + gap + th;      // mark on top, then title
     const top = -stackH / 2;
-    const titleCY = top + th / 2, markCY = top + th + gap + markR;
-    // every content rectangle must sit inside the disc
-    const r = Math.max(
-      Math.hypot(tw / 2 + 14, Math.abs(titleCY) + th / 2 + 14),
-      Math.hypot(markR + 14, Math.abs(markCY) + markR + 14));
+    const markCY = top + markR;
+    const titleCY = top + 2 * markR + gap + th / 2;
+    const r = Math.max(                       // stack extent + edge gap
+      Math.hypot(markR, Math.abs(markCY) + markR),
+      Math.hypot(tw / 2, Math.abs(titleCY) + th / 2))
+      + (t.hub.edgeGap ?? 8);
     const PETALS = [
       "M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z",
       "M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z",
@@ -396,8 +398,6 @@ export const Renderer = {
         transform="rotate(${k * 22.5})"/>`;
     const sc = markR / 118;
     const svg = `<g data-id="${esc(root.id)}" style="cursor:pointer">
-      <circle r="${f(r)}" fill="${t.hub.fill}"
-        stroke="${t.hub.border}" stroke-width="${sel ? 5 : t.hub.borderWidth}"/>
       <text text-anchor="middle" font-weight="600"
         font-size="${t.label.rootSize}" fill="${t.hub.text}">${lines.map((l, i) =>
         `<tspan x="0" y="${f(titleCY + (i - (lines.length - 1) / 2) * lh

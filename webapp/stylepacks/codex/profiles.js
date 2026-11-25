@@ -32,13 +32,14 @@ export const reachWeb = {
     "--fat": "'Abril Fatface', 'Bodoni 72', Georgia, serif",
     "--mono": "'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace",
   },
-  hub: {                        // the root: goal text + reach mark
-    fill: "#FFFFFF",            // white disc
-    border: "#2A0000",          // thick dark red border
-    borderWidth: 3,
+  hub: {                        // the root: a bare stack — no disc.
+                                // the reach mark centered ABOVE the
+                                // goal text, edges start at the
+                                // stack's extent + edgeGap
     text: "#2A0000",            // goal text in ink
     mark: "#2A0000",            // small dark red reach logo
-    markR: 26,                  // logo radius in px (under the title)
+    markR: 26,                  // logo radius in px (above the title)
+    edgeGap: 10,                // margin the edges keep from the text
   },
 
   // ---- the visual grammar: every channel carries one meaning ----
