@@ -223,8 +223,12 @@ export const Renderer = {
       return p.depth;
     };
     const opStr = (id) => {
-      const o = fadeOf(layerOf(id)) *
-        ((t.nodeStyle(m, id).ss.fade ?? 1) || 1) * dimOf(id);
+      const d = dimOf(id);
+      // a lit spine node wears its color at FULL strength — the
+      // depth ghosting yields to the selection; off-spine nodes
+      // keep their ring fade underneath the grey
+      const o = (lit.size && d === 1 ? 1 : fadeOf(layerOf(id))) *
+        ((t.nodeStyle(m, id).ss.fade ?? 1) || 1) * d;
       return o < 1 ? ` opacity="${+o.toFixed(3)}"` : "";
     };
     this.extentAt = {};
@@ -379,8 +383,9 @@ export const Renderer = {
           ` stroke="${t.link.color}"${opStr(e.to)}/>`);
       } else {
         const q = 1 - t.link.crossPull;
-        const co = Math.min(fadeOf(layerOf(e.from)),
-          fadeOf(layerOf(e.to))) *
+        const co = (lit.size && dimOf(e.from) === 1 && dimOf(e.to) === 1
+            ? 1    // an edge inside the lit spine: full strength
+            : Math.min(fadeOf(layerOf(e.from)), fadeOf(layerOf(e.to)))) *
           Math.min(dimOf(e.from), dimOf(e.to));
         cross.push(`<path d="M${f(a.x)},${f(a.y)}Q` +
           `${f((a.x + b.x) / 2 * q)},${f((a.y + b.y) / 2 * q)} ` +
