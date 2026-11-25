@@ -431,6 +431,22 @@ export class App {
           litIds.every(x => want.has(x)) &&
           dimIds.every(x => !want.has(x)) &&
           litIds.length + dimIds.length === gs.length, pick));
+        // and the turn keeps every label readable: no text goes
+        // past the vertical on screen (the hub counter-rotates
+        // and stays upright by construction)
+        if (this.renderer.rot) {
+          const th = this.renderer.rot * 180 / Math.PI;
+          const bad = gs
+            .filter(g => g.getAttribute("data-id") !== m.rootId())
+            .filter(g => {
+              const r = parseFloat((g.getAttribute("transform")
+                .match(/rotate\(([-\d.]+)\)/) || [0, 0])[1]);
+              const a = r + th;
+              return a > 90.01 || a <= -90.01;
+            });
+          checks.push(t("turn flips upside-down labels",
+            bad.length === 0, bad.length));
+        }
       }
     }
     // the rail starts collapsed; its handle pulls it out and back

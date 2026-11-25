@@ -413,11 +413,19 @@ export const Renderer = {
     // ---- pass 3: draw the boxes at the ends of their paths ----
     // fill = kind (+ origin), shape = kind, border + motion = status
     const inView = { kind: new Map(), status: new Map() };
+    const theta = (this.rot || 0) * 180 / Math.PI;   // the turn, degrees
     for (const { n, p, lines, w, h, deg, sel, size } of dims.values()) {
       const ns = t.nodeStyle(m, n.id), ss = ns.ss;
       const kc = famTint.get(n.id) || ns.kc;
       inView.kind.set(kc.label, ns);
       if (ns.status) inView.status.set(ns.status, ns);
+      // the graph has TURNED for the selection — a node whose
+      // label would go past the vertical on screen flips around:
+      // the box is symmetric, so it keeps its exact footprint
+      // (the strands still meet it), and the text reads upright
+      let rdeg = deg;
+      for (let a = deg + theta; a > 90; a -= 180) rdeg -= 180;
+      for (let a = deg + theta; a <= -90; a += 180) rdeg += 180;
       const lh = size * t.box.lineGap;
       const y0 = -(lines.length - 1) / 2 * lh;
       const rx = ns.shape === "square" ? 0
@@ -425,7 +433,7 @@ export const Renderer = {
       const op = opStr(n.id);
       boxes.push(`<g data-id="${esc(n.id)}"${dimOf(n.id) < 1
           ? ' class="dim"' : ""}
-        transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(deg)})"${op}>
+        transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(rdeg)})"${op}>
         <title>${esc(n.title)} — ${esc(kc.label)}${ns.status ? " · " + esc(ns.status) : ""}</title>
         <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"
           rx="${f(rx)}" fill="${kc.fill}"${sel
