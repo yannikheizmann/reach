@@ -401,15 +401,6 @@ export const DetailPanel = {
       const other = model.get(oid);
       (other && other.kind === "literature" ? lit : rest).push([e, dir]);
     }
-    const row = ([e, dir]) => {
-      const oid = dir === "out" ? e.to : e.from;
-      const other = model.get(oid);
-      return `<div class="edge-row">${dir === "out" ? "→" : "←"} ` +
-        `<span class="edge-link" data-id="${oid}">` +
-        `${other ? other.title : oid}</span>` +
-        (e.note ? `<span class="edge-note">${e.note}</span>` : "") +
-        `</div>`;
-    };
     const seen = new Set(), entries = [];
     for (const [e, dir] of lit) {
       const oid = dir === "out" ? e.to : e.from;
@@ -431,13 +422,54 @@ export const DetailPanel = {
       ` fill="none" stroke="currentColor" stroke-width="1.4"/></svg>` +
       `<span>${label}</span></button>` +
       `<div class="detail-fold-body"><div>${rows}</div></div></div>`;
+
     let html = "";
     if (entries.length)
       html += fold("literature", entries.map(litRow).join(""));
     if (rest.length)
-      html += `<h3>connections</h3><div class="edge-list">` +
-        rest.map(row).join("") + `</div>`;
+      html += `<h3>connections</h3>` + this._connViz(rest);
     return html;
+  },
+
+  /** the connections overview as a top-down tree: a dot for
+   *  the node we are on, strands dropping away beneath it,
+   *  and each connection's name written down its own strand —
+   *  rose strands lead out, ink strands come in */
+  _connViz(rest) {
+    const { model } = this.ctx.getState();
+    const n = rest.length;
+    const info = rest.map(([e, dir]) => {
+      const oid = dir === "out" ? e.to : e.from;
+      const o = model.get(oid);
+      return { id: oid, dir,
+               name: (o && o.title) || oid, note: e.note || "" };
+    });
+    const chars = Math.max(...info.map(r =>
+      r.name.length + (r.note ? r.note.length + 2 : 0)));
+    const H = Math.max(110, 46 + chars * 7 + 34);
+    const spread = n === 1 ? 9 : Math.min(28, 5 + n * 2.4);
+    const cx = 310, cy = 14;
+    let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
+    info.forEach((r, i) => {
+      const t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;   // −1 … 1
+      const th = t * spread * Math.PI / 180;           // from straight down
+      const L = 14 + (r.name.length + (r.note ? r.note.length + 2 : 0)) * 7;
+      const sin = Math.sin(th), cos = Math.cos(th);
+      const tx = cx + sin * 12, ty = cy + cos * 12;
+      inner += `<line class="conn-strand ${r.dir}"` +
+        ` x1="${cx + sin * 8}" y1="${cy + cos * 8}"` +
+        ` x2="${cx + sin * L}" y2="${cy + cos * L}"/>` +
+        `<text class="edge-link ${r.dir}" data-id="${r.id}"` +
+        ` x="${tx}" y="${ty}" transform="rotate(${90 - t * spread} ${tx} ${ty})">` +
+        esc(r.name) +
+        (r.note
+          ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
+          : "") +
+        `</text>`;
+    });
+    return `<svg class="conn-viz" viewBox="0 0 620 ${H}">${inner}</svg>` +
+      `<div class="conn-legend"><span class="lg-out">→</span> leads out` +
+      ` · <span class="lg-in">←</span> comes in</div>`;
   },
 
   /** re-open the folds this node's view was left with — the
