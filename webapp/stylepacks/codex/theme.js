@@ -84,11 +84,12 @@ export const Theme = {
         maxChars: 30,     // cap on chars per wrapped line = box length
         gap: 12,          // air between boxes along the ring
         rootSize: 30, rootWidth: 360,
-        // the reach font on every canvas title: the hub goal and
-        // all research nodes in Abril Fatface — the face the
-        // website wordmark uses (weight 400 is all it has)
-        font: "Abril Fatface",
-        weight: 400,
+        // tier typography: the reach face at the hub and ring 1,
+        // the standard LaTeX voice (Latin Modern Roman — the
+        // maintained Computer Modern) on the deeper research rings
+        rootFont: "Abril Fatface", rootWeight: 400,
+        branchFont: "Abril Fatface", branchWeight: 400,
+        deepFont: "Latin Modern Roman", deepWeight: 700,
       },
       node: { typeColor: () => "#2A0000", typeColors: {},
         sizeByDepth: () => null },

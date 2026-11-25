@@ -126,11 +126,12 @@ export const Renderer = {
         const d = depth.get(id) || 2;
         const size = d === 1 ? t.label.branch : d === 2 ? t.label.mid
           : t.label.size;
+        const fw = d === 1 ? [t.label.branchFont, t.label.branchWeight]
+          : [t.label.deepFont, t.label.deepWeight];
         const lines = this.wrap(n.title + (folded ? " +" : ""),
           d === 1 ? t.label.branchWidth : t.box.maxWidth,
-          size, t.label.weight, t.label.font);
-        const lw = Math.max(...lines.map(
-          l => this.mw(l, size, t.label.weight, t.label.font)));
+          size, fw[1], fw[0]);
+        const lw = Math.max(...lines.map(l => this.mw(l, size, fw[1], fw[0])));
         sizes.set(id, { w: lw + 2 * t.box.padX,
           h: lines.length * size * t.box.lineGap + 2 * t.box.padY });
       }
@@ -177,18 +178,20 @@ export const Renderer = {
         : p.depth === 2 ? t.label.mid : t.label.size;
       const maxW = p.depth === 1 ? t.label.branchWidth : t.box.maxWidth;
       const kc = t.kindColor(n.kind);   // colors live in the profile
+      const fw = p.depth === 1
+        ? [t.label.branchFont, t.label.branchWeight]
+        : [t.label.deepFont, t.label.deepWeight];
       let lines = this.wrap(n.title + (folded ? " +" : ""),
-        maxW, size, t.label.weight, t.label.font);
+        maxW, size, fw[1], fw[0]);
       if (lines.length > t.box.maxLines) {          // cut with "…", then
         lines = lines.slice(0, t.box.maxLines);      // re-fit the last line
         let last = lines[lines.length - 1];
         while (last.length > 1 &&
-               this.mw(last + "…", size, t.label.weight, t.label.font) > maxW)
+               this.mw(last + "…", size, fw[1], fw[0]) > maxW)
           last = last.slice(0, -1);
         lines[lines.length - 1] = last + "…";
       }
-      const lw = Math.max(...lines.map(
-        l => this.mw(l, size, t.label.weight, t.label.font)));
+      const lw = Math.max(...lines.map(l => this.mw(l, size, fw[1], fw[0])));
       const w = lw + 2 * t.box.padX;                // radial length
       const h = lines.length * size * t.box.lineGap + 2 * t.box.padY;
       // attributes are placed as a GROUP after this loop: the group
@@ -334,8 +337,10 @@ export const Renderer = {
           rx="${f(rx)}" fill="${kc.fill}"${sel
           ? ` stroke="var(--fg)" stroke-width="2.6"` : ""}/>
         <text text-anchor="middle" fill="${kc.text}"
-          font-weight="${f(t.label.weight)}"
-          font-family="${esc(t.label.font)}"
+          font-weight="${f(p.depth === 1 ? t.label.branchWeight
+            : t.label.deepWeight)}"
+          font-family="${esc(p.depth === 1
+            ? t.label.branchFont : t.label.deepFont)}"
           font-size="${f(size)}">${lines.map((l, i) =>
           `<tspan x="0" y="${f(y0 + i * lh + size * .35)}">${esc(l)}</tspan>`
         ).join("")}</text></g>`);
@@ -365,9 +370,9 @@ export const Renderer = {
     const t = this.t, root = m.get(m.rootId());
     const lh = t.label.rootSize * 1.25;
     const lines = this.wrap(root.title, t.label.rootWidth,
-      t.label.rootSize, t.label.weight, t.label.font);
+      t.label.rootSize, t.label.rootWeight, t.label.rootFont);
     const tw = Math.max(...lines.map(
-      l => this.mw(l, t.label.rootSize, t.label.weight, t.label.font)));
+      l => this.mw(l, t.label.rootSize, t.label.rootWeight, t.label.rootFont)));
     const th = lines.length * lh;
     const markR = t.hub.markR, gap = t.label.gap;
     const stackH = 2 * markR + gap + th;      // mark on top, then title
@@ -389,8 +394,8 @@ export const Renderer = {
         transform="rotate(${k * 22.5})"/>`;
     const sc = markR / 118;
     const svg = `<g data-id="${esc(root.id)}" style="cursor:pointer">
-      <text text-anchor="middle" font-weight="${f(t.label.weight)}"
-        font-family="${esc(t.label.font)}"
+      <text text-anchor="middle" font-weight="${f(t.label.rootWeight)}"
+        font-family="${esc(t.label.rootFont)}"
         font-size="${t.label.rootSize}" fill="${t.hub.text}">${lines.map((l, i) =>
         `<tspan x="0" y="${f(titleCY + (i - (lines.length - 1) / 2) * lh
           + t.label.rootSize * .32)}">${esc(l)}</tspan>`).join("")}</text>

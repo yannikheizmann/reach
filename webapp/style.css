@@ -5,6 +5,10 @@
 @font-face { font-family: "Archivo"; src: url("fonts/archivo-vf.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
 @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+/* Latin Modern Roman — the standard LaTeX face (lmodern, the
+   maintained Computer Modern) */
+@font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-regular.otf") format("opentype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-bold.otf") format("opentype"); font-weight: 700; font-display: block; }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
