@@ -358,8 +358,8 @@ body {
 }
 .detail-back:hover { color: var(--rose, var(--fg)); }
 .lit-dot { color: var(--rose, var(--accent)); flex: none; }
-/* the pdf dropdown: the paper in the browser's own viewer; the
-   fold head carries the two ways out */
+/* the pdf dropdown: the paper in our own reader; the fold head
+   carries the way out to the browser */
 .pdf-actions { margin-left: auto; display: flex; gap: 16px; }
 /* the dropdown waits greyed until the server confirms the pdf
    is servable; unobtainable papers keep it greyed with the
@@ -373,24 +373,18 @@ body {
   text-decoration: underline dotted; }
 .pdf-act:hover { color: var(--fg); }
 /* the viewer element carries both the slot class and .pdfview —
-   these two assert the size over .pdfview's height:100% */
+   this asserts the size over .pdfview's height:100% */
 .pdfview.pdf-frame { height: clamp(320px, 60vh, 900px); }
-.pdfview.pdf-stage { height: calc(100vh - 230px); min-height: 420px; }
 .pdf-frame { width: 100%;
   border: 0; display: block; border-radius: 10px;
   background: color-mix(in srgb, var(--fg) 14%, transparent);
   overflow: hidden; }
-.pdf-stage { width: 100%;
-  border-radius: 10px; background:
-  color-mix(in srgb, var(--fg) 14%, transparent);
-  overflow: hidden; }
-.pdf-stagebar { margin: 2px 0 10px; display: flex; }
 /* the in-app reader (PDF.js): a chrome bar with zoom and text
    search, pages as canvases below, highlights over them */
 .pdfview { display: flex; flex-direction: column; height: 100%; }
 .pdfview-bar { display: flex; align-items: center; gap: 18px;
   padding: 5px 10px; flex: none;
-  box-shadow: 0 2px 8px rgba(42, 0, 0, .12);
+  box-shadow: 0 4px 14px rgba(42, 0, 0, .18);
   font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); }
 .pdfview-zoom, .pdfview-find { display: flex;
   align-items: center; gap: 2px; }
@@ -422,12 +416,14 @@ body {
   white-space: pre; line-height: 1; transform-origin: 0 0;
   font-family: serif; }
 .pdfview-tl i { font-style: normal; border-radius: 1px;
-  background: rgba(255, 213, 79, .5); }
-.pdfview-tl i.cur { background: rgba(214, 94, 96, .8); }
+  background: var(--cream, #FFEAA5); }
+.pdfview-tl i.cur { background: var(--rose, #DA8C8C); }
 .pdfview-tl i.pulse { animation: pdfpulse .9s ease-out; }
 @keyframes pdfpulse {
-  0% { box-shadow: 0 0 0 3px rgba(214, 94, 96, .9); }
-  100% { box-shadow: 0 0 0 8px rgba(214, 94, 96, 0); } }
+  0% { box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--rose, #DA8C8C) 90%, transparent); }
+  100% { box-shadow: 0 0 0 8px
+    color-mix(in srgb, var(--rose, #DA8C8C) 0%, transparent); } }
 .edge-type { font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif);
   border: 1px solid var(--border);
   border-radius: 999px; padding: 1px 8px; color: var(--fg-dim); }

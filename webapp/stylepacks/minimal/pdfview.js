@@ -21,7 +21,7 @@ export function createPdfView(el) {
     `<button class="pdf-btn pf-prev" title="previous match">‹</button>` +
     `<span class="pf-count"></span>` +
     `<button class="pdf-btn pf-next" title="next match">›</button>` +
-    `<input class="pf-q" placeholder="search in paper"` +
+    `<input class="pf-q" placeholder="search in pdf"` +
     ` spellcheck="false" />` +
     `</div>` +
     `</div>` +

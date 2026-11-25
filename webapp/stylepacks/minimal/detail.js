@@ -151,8 +151,6 @@ export const DetailPanel = {
   _goto(id) {
     const { model } = this.ctx.getState();
     this._renderTabs();
-    if (id.startsWith("pdf:"))
-      return this._renderPdfTab(id.slice(4));
     const n = model.get(id);
     if (!n) return;
     const kids = model.children(id);
@@ -210,11 +208,8 @@ export const DetailPanel = {
     this._backBtn.disabled = !tb || tb.pos === 0;
     this._fwdBtn.disabled = !tb || tb.pos >= tb.hist.length - 1;
     this._strip.innerHTML = this.tabs.map((t, i) => {
-      const cur = t.hist[t.pos];
-      const isPdf = cur.startsWith("pdf:");
-      const n = model.get(isPdf ? cur.slice(4) : cur);
-      const title = (n ? (n.paperTitle || n.title) : "·") +
-        (isPdf ? " — pdf" : "");
+      const n = model.get(t.hist[t.pos]);
+      const title = n ? (n.paperTitle || n.title) : "·";
       return `<div class="tab${i === this.active ? " active" : ""}"` +
         ` data-i="${i}"><span class="tab-title">${title}</span>` +
         `<button class="tab-x" data-i="${i}"` +
@@ -325,9 +320,9 @@ export const DetailPanel = {
 
   /** the pdf dropdown under the abstract: mounted greyed while
    *  the server is asked whether the paper is servable — a real
-   *  viewer (and the two ways out) only appears on a 200; a 404
-   *  greys it out with 'no pdf available', never a broken
-   *  viewer */
+   *  viewer (and the way out to the browser) only appears on a
+   *  200; a 404 greys it out with 'no pdf available', never a
+   *  broken viewer */
   _pdfFold(node) {
     return `<div class="detail-fold pdf-wait">` +
       `<button class="detail-fold-head" aria-expanded="false">` +
@@ -352,14 +347,10 @@ export const DetailPanel = {
         const acts = document.createElement("span");
         acts.className = "pdf-actions";
         acts.innerHTML =
-          `<span class="pdf-act" data-act="browser">browser ↗</span>` +
-          `<span class="pdf-act" data-act="tab">reach tab</span>`;
+          `<span class="pdf-act" data-act="browser">browser ↗</span>`;
         head.appendChild(acts);
-        acts.querySelectorAll(".pdf-act").forEach(a =>
-          a.addEventListener("click", () =>
-            a.dataset.act === "browser"
-              ? window.open(url, "_blank")
-              : this._openPdfTab(node.id)));
+        acts.querySelector(".pdf-act").addEventListener("click", () =>
+          window.open(url, "_blank"));
         // the in-app reader: zoom + text search, no iframe
         const slot = fold.querySelector(".pdf-slot");
         slot.innerHTML = `<div class="pdf-frame"></div>`;
@@ -386,48 +377,10 @@ export const DetailPanel = {
     fold.querySelector(".detail-fold-head").appendChild(note);
   },
 
-  /** a reach tab that IS the pdf — history entries carry the
-   *  "pdf:" prefix and render the viewer full-panel */
-  _openPdfTab(id) {
-    this._nav("pdf:" + id, true);
-    this._renderPdfTab(id);
-  },
-
-  _renderPdfTab(id) {
-    this._killPdfViews();
-    const { model } = this.ctx.getState();
-    const n = model.get(id);
-    this._shownId = null;
-    const el = this.el;
-    el.classList.add("open");
-    el.querySelector(".detail-title").textContent =
-      (n && (n.paperTitle || n.title)) || id;
-    el.querySelector(".detail-authors").hidden = true;
-    const abs = el.querySelector(".detail-summary");
-    abs.innerHTML = "";
-    abs.hidden = true;
-    this._fold.hidden = true;
-    const url = "/pdf/" + encodeURIComponent(id);
-    this._sections.innerHTML =
-      `<div class="pdf-stagebar">` +
-      `<span class="pdf-act" data-act="browser">` +
-      `open in a browser tab ↗</span></div>` +
-      `<div class="pdf-stage"></div>`;
-    this._sections.querySelector(".pdf-act")
-      .addEventListener("click", () => window.open(url, "_blank"));
-    this._stageView = createPdfView(
-      this._sections.querySelector(".pdf-stage"));
-    this._stageView.load(url);
-    this._stageView.show(true);
-    this._inner.scrollTop = 0;
-  },
-
-  /** the previous render's readers are gone with its dom —
-   *  tell them to stop observing before it's wiped */
+  /** the previous render's reader is gone with its dom —
+   *  tell it to stop observing before it's wiped */
   _killPdfViews() {
     if (this._foldView) { this._foldView.destroy(); this._foldView = null; }
-    if (this._stageView) { this._stageView.destroy();
-      this._stageView = null; }
   },
 
   /** connections html: everything else stays open under
