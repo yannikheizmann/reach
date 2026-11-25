@@ -46,9 +46,10 @@ export const Theme = {
       },                       // the title shows on hover
       box: {
         radius: 4,             // corner rounding of "rect" boxes
-        padX: 16, padY: 10,     // air between the text and the
-                               // rectangle — the box grows, and the
-                               // ring rooms/loads follow (measured)
+        padX: 34, padY: 20,     // air between the text and the
+                               // rectangle — generous, visible air;
+                               // boxes grow and the ring rooms/
+                               // loads follow (all measured)
         maxWidth: 240,          // px cap on a line: box length bound;
                                // the box always fits its measured text
         maxLines: 2,           // labels wrap; boxes point outward, so
