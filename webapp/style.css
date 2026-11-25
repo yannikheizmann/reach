@@ -372,8 +372,8 @@ body {
   border: 1px solid var(--border); padding: 5px 9px; }
 /* one rhythm for every fold: the same margin above the first
    section as between the sections, whatever is open */
-.detail-sections { margin-top: 6px; }
-.detail-sections .detail-fold + .detail-fold { margin-top: 6px; }
+.detail-sections { margin-top: 12px; }
+.detail-sections .detail-fold + .detail-fold { margin-top: 12px; }
 .detail-sections h3 {
   font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); letter-spacing: .12em;
   text-transform: uppercase; color: var(--rose, var(--fg));
