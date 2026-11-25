@@ -305,22 +305,23 @@ export const DetailPanel = {
     abs.innerHTML = paras.map(p => `<p>${esc(p)}</p>`).join("");
     abs.hidden = !paras.length;
     this._fold.hidden = true;
-    let html = "";
-    if (node.pdf)
-      html += this._pdfFold(node);
+    let html = this._pdfFold(node);    // every paper page carries it
     html += this._connections(node, true);
     this._sections.innerHTML = html;
     this._restoreFolds();
     this._bindLinks();
     if (node.pdf)
-      this._probePdf(node);
+      this._probePdf(node);            // a claimed source: ask
+    else
+      this._pdfUnavailable(node);      // none claimed at all
     this._inner.scrollTop = 0;
   },
 
   /** the pdf dropdown under the abstract: mounted greyed while
    *  the server is asked whether the paper is servable — a real
    *  viewer (and the two ways out) only appears on a 200; a 404
-   *  removes the dropdown entirely, never a broken viewer */
+   *  greys it out with 'no pdf available', never a broken
+   *  viewer */
   _pdfFold(node) {
     return `<div class="detail-fold pdf-wait">` +
       `<button class="detail-fold-head" aria-expanded="false">` +
@@ -339,7 +340,7 @@ export const DetailPanel = {
         const fold = this._sections.querySelector(".pdf-wait");
         if (!fold || this._shownId !== node.id) return;
         if (!r.ok)
-          return fold.remove();   // nothing to show, no dropdown
+          return this._pdfUnavailable(node);
         fold.classList.remove("pdf-wait");
         const head = fold.querySelector(".detail-fold-head");
         const acts = document.createElement("span");
@@ -356,10 +357,21 @@ export const DetailPanel = {
         fold.querySelector(".pdf-slot").innerHTML =
           `<iframe class="pdf-frame" src="${url}"></iframe>`;
       })
-      .catch(() => {
-        const fold = this._sections.querySelector(".pdf-wait");
-        if (fold && this._shownId === node.id) fold.remove();
-      });
+      .catch(() => this._pdfUnavailable(node));
+  },
+
+  /** grey the dropdown out with its reason — a paper with no
+   *  claimed source lands here directly, a failed probe here
+   *  after the ask */
+  _pdfUnavailable(node) {
+    const fold = this._sections.querySelector(".pdf-wait");
+    if (!fold || this._shownId !== node.id) return;
+    fold.classList.remove("pdf-wait");
+    fold.classList.add("pdf-none");
+    const note = document.createElement("span");
+    note.className = "pdf-none-note";
+    note.textContent = "— no pdf available";
+    fold.querySelector(".detail-fold-head").appendChild(note);
   },
 
   /** a reach tab that IS the pdf — history entries carry the
