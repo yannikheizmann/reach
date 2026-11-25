@@ -294,6 +294,8 @@ body {
   font: 400 clamp(17px, 1.3vw, 26px)/1.5 var(--lmr, Georgia, serif);
   color: var(--fg-2);
 }
+.detail-summary p { margin: 0 0 14px; }
+.detail-summary p:last-child { margin: 0; }
 .detail-fold-head {
   display: flex; align-items: center; gap: 8px;
   width: 100%; border: none; background: none; cursor: pointer;
@@ -344,7 +346,7 @@ body {
 /* a paper's tab: who wrote it, where — set small under the
    abstract; back returns to the selected node */
 .detail-authors {
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   font: 400 clamp(14px, 1.05vw, 21px)/1.5 var(--lmr, Georgia, serif);
   font-style: italic; color: var(--fg-dim);
 }

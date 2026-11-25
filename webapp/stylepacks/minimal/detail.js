@@ -7,6 +7,9 @@
  * opens it in a new tab. Papers open as tabs without moving
  * the fixed view; everything else also selects on the canvas.
  */
+const esc = (s) => s.replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 export const DetailPanel = {
   meta: { name: "minimal/sheet", kind: "DetailPanel" },
 
@@ -27,8 +30,8 @@ export const DetailPanel = {
        </div>
        <div class="detail-inner">
          <h2 class="detail-title"></h2>
-         <p class="detail-summary"></p>
          <p class="detail-authors" hidden></p>
+         <div class="detail-summary"></div>
          <div class="detail-fold" hidden>
            <button class="detail-fold-head" aria-expanded="false">
              <svg class="detail-fold-chv" width="9" height="9"
@@ -274,16 +277,13 @@ export const DetailPanel = {
   },
 
   /** a paper's tab: the real title from the bib entry, the
-   *  abstract underneath it, the authors and venue below — and
-   *  never the note's prose */
+   *  authors underneath it, and below that the summary — the
+   *  note's text when one exists, else the fetched abstract */
   _renderPaper(node) {
     this._shownId = node.id;
     const el = this.el;
     el.querySelector(".detail-title").textContent =
       node.paperTitle || node.title;
-    const abs = el.querySelector(".detail-summary");
-    abs.textContent = node.abstract || "";
-    abs.hidden = !abs.textContent;
     const au = el.querySelector(".detail-authors");
     const who = [];
     if (node.authors && node.authors.length)
@@ -292,6 +292,11 @@ export const DetailPanel = {
     if (venue) who.push(venue);
     au.textContent = who.join(" — ");
     au.hidden = !who.length;
+    const abs = el.querySelector(".detail-summary");
+    const paras = (node.abstract || "").split(/\n\s*\n/)
+      .map(p => p.trim()).filter(Boolean);
+    abs.innerHTML = paras.map(p => `<p>${esc(p)}</p>`).join("");
+    abs.hidden = !paras.length;
     this._fold.hidden = true;
     this._sections.innerHTML = this._connections(node, true);
     this._restoreFolds();

@@ -738,13 +738,15 @@ class Graph:
                 cache = os.path.join(cpath, ".cache", e["key"] + ".txt")
                 if os.path.isfile(cache):
                     ab = read_text(cache)
-            # the abstract: the agent's `abstract:` front matter in
-            # the note when it wrote one, else the fetched public
-            # abstract — never invented, never the note's prose
+            # the paper's summary block: the note's text — an
+            # `abstract:` front matter line when the agent wrote
+            # one, else the note's body — replaces the fetched
+            # abstract; without a note, the fetched one stands
             abstract = ""
             if note_text:
-                nfm, _ = parse_front_matter(note_text)
-                abstract = str(nfm.get("abstract") or "").strip()
+                nfm, nbody = parse_front_matter(note_text)
+                abstract = str(nfm.get("abstract") or "").strip() \
+                    or re.sub(r"^#[^\n]*\n+", "", nbody).strip()
             if not abstract and ab:
                 _, _, abstract = ab.partition("\n\n")
                 abstract = abstract.strip()
@@ -821,7 +823,7 @@ class Graph:
                 continue
             relf = crel + "/" + rf
             rtext = read_text(os.path.join(cpath, rf))
-            rfm, _ = parse_front_matter(rtext)
+            rfm, rbody = parse_front_matter(rtext)
             self.nodes[relf] = {
                 "id": relf, "parent": crel, "depth": depth,
                 "path": relf, "kind": LiteratureNode.kind,
@@ -831,7 +833,7 @@ class Graph:
                 "status": None, "summary": None, "doc": None,
                 "docText": rtext, "files": [], "isFile": True,
                 "abstract": str(rfm.get("abstract") or "").strip()
-                or None,
+                or re.sub(r"^#[^\n]*\n+", "", rbody).strip() or None,
             }
             self.edges.append({"from": crel, "to": relf,
                                "type": "contains", "note": "",
