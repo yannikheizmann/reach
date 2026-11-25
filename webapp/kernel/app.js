@@ -107,9 +107,12 @@ export class App {
       .catch(() => {});
     this.renderer = reg.resolve("Renderer");
     this.renderer.mount(this._els.canvas, this.ctx);
-    // 4. detail panel
+    // 4. detail panel — ends in the same soft edge, on its left
     this.detail = reg.resolve("DetailPanel");
     this.detail.mount(this._els.detail, this.ctx);
+    this._els.detail.insertAdjacentHTML("beforeend",
+      `<span class="edge-blur l" aria-hidden="true">` +
+      `<i></i><i></i><i></i><i></i></span>`);
     // 5. widgets (search, filters, legend, goal view, ...)
     for (const w of reg.widgets()) w.mount(this._els.sidebar, this.ctx);
     // a pack with no widgets leaves a clean plane: no sidebar column
@@ -312,6 +315,14 @@ export class App {
        (secsEl && secsEl.textContent) || "").trim().length > 0));
     checks.push(t("selection recorded",
       this.state.selection === someId, someId));
+    // the selection must PAN the fixed view off the hub center:
+    // the selected node centered, not the hub (regression guard
+    // for the focusNode pan)
+    checks.push(t("select pans the view to the node", (() => {
+      const c = this._els.canvas, v = this.renderer.view;
+      return !!v && Math.abs(v.x - c.clientWidth / 2) +
+        Math.abs(v.y - c.clientHeight / 2) > 1;
+    })()));
     // navigate into a collapsed subtree from outside
     if (this.state.collapsed.size) {
       const c = [...this.state.collapsed][0];
@@ -387,8 +398,12 @@ export class App {
       this.detail.hide();
     }
     this._els.main.classList.toggle("detail-open", !!node);
-    this._update("select");
+    // pan BEFORE the redraw: update() refits at its end, and that
+    // fit must not recompute the hub zoom on the narrower canvas
+    // before the focus owns the camera (it would clobber the
+    // stored zoom the pan keeps)
     if (!fromRenderer) this.renderer.focusNode(id);
+    this._update("select");
   }
 
   toggleCollapse(id) {

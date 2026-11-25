@@ -460,9 +460,12 @@ export const Renderer = {
   fit() {
     // the FIXED framing: built once around the hub + the framed
     // ring's outer edge, plus ghost room beyond it. The camera
-    // never moves otherwise.
+    // never moves on its own — the only motion is the selection
+    // pan (focusNode): same zoom, translated so the selected
+    // node sits centered in the canvas that remains beside the
+    // open detail panel.
     const { width: w, height: h } = this.el.getBoundingClientRect();
-    if (!w || !h || !this.layout) return;
+    if (!w || !h) return;
     const t = this.t, fx = t.fixed || {};
     const fl = Math.max(1, fx.fitLayer || 1);
     const slack = ((t.radial && t.radial.ringGap) || 200)
@@ -470,13 +473,31 @@ export const Renderer = {
     const fitR = Math.max(this.extentAt[fl] || 0, this.hubR * 2.2)
       + slack;
     const k = Math.min(w, h) / (2 * fitR);
+    const p = this._focus && this.layout?.nodes?.[this._focus];
+    if (p) {
+      const kk = this._k || k;
+      return this._setView(
+        { k: kk, x: w / 2 - kk * p.x, y: h / 2 - kk * p.y });
+    }
+    if (this._focus) {
+      // focus set but the node is not placed yet (a collapsed
+      // subtree just expanded): keep the stored zoom, hub center,
+      // until the next layout places the node — never clobber _k
+      return this._setView(
+        { k: this._k || k, x: w / 2, y: h / 2 });
+    }
+    this._k = k;
     this._setView({ k, x: w / 2, y: h / 2 });
   },
 
-  /** the view is FIXED: no pan, no zoom, no camera moves. The
-   *  method stays in the kernel contract (other packs use it),
-   *  but here focusing never touches the camera. */
-  focusNode() {},
+  /** the view stays FIXED — no user pan or zoom — but a selection
+   *  pans the whole graph (the hub framing's zoom, translation
+   *  only) so the node sits centered in the canvas left of the
+   *  open detail panel; deselecting returns the hub framing. */
+  focusNode(id) {
+    this._focus = id || null;
+    this.fit();
+  },
 
   _setView(v) {
     this.view = v;
