@@ -151,7 +151,9 @@ export const Layouter = {
       const load = rs.reduce((t, id) => t + runPxOf(id), 0) / radii[d];
       if (wantStagger && rs.length > 3 && load > 2 * Math.PI * .98)
         stagD.set(d, true);
-      radii[d + 1] = radii[d] + rG
+      // the next ring starts beyond this ring's boxes (and its
+      // stagger sublevel): radial room is measured, never assumed
+      radii[d + 1] = radii[d] + Math.max(rG, radialMaxAt(d) + g)
         + (stagD.get(d) ? radialMaxAt(d) + g : 0);
     }
     // the rim: one pitch past the deepest band; leaves stagger when
@@ -165,9 +167,16 @@ export const Layouter = {
       : leafStag ? leaves.length * runMax / (4 * Math.PI)
       : leafSum / (2 * Math.PI);
     const chainOff = radii[maxDepth + 1] - iR;   // absolute part of rim
+    // ring 1 is an ABSOLUTE clearance from the hub: the scale
+    // fixpoint stretches the gaps BETWEEN rings so deep demand
+    // never pushes the first layer away from the center. If a
+    // project's first fan-out alone overflows the ring, it grows
+    // just enough to fit (the scale cannot help it).
+    const ring1Need = (ringRunsAt(1) || []).reduce(
+      (t, id) => t + runPxOf(id), 0) / (2 * Math.PI * .98);
     const ringAt = (d, sc) => d === 0 ? 0
-      : (d === maxDepth + 1 ? iR * sc + chainOff
-      : iR * sc + (radii[d] - iR));
+      : d === 1 ? Math.max(iR, ring1Need)
+      : iR + (radii[d] - iR) * sc;
     const rimAt = (sc) => Math.max(ringAt(maxDepth + 1, sc), rimNeed);
 
     // bottom-up sector spans (radians) at the current scale
