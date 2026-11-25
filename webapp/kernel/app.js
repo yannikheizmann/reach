@@ -71,26 +71,22 @@ export class App {
     this.state.collapsed = new Set(
       this.state.model.meta().startCollapsed || []);
     document.title = this.state.model.meta().title || "research graph";
-    // shell identity (title bar content comes from the data, not code)
-    const meta = this.state.model.meta();
-    // top bar: wordmark, project, views, live activity
-    const tk = reg.resolve("Theme").tokens();
-    const activeSt = new Set(tk.activeStatuses || []);
-    const nActive = this.state.model.nodes()
-      .filter(n => activeSt.has(n.status)).length;
+    // shell identity: the brand alone for now — the reach mark +
+    // wordmark, leftmost. Project identity, views and run state
+    // return later as real UI elements.
+    const MARK = [
+      "M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z",
+      "M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z",
+      "M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z",
+    ];   // big, small, medium (website/assets/reach-mark.svg)
+    let petals = "";
+    for (let k = 0; k < 16; k++)
+      petals += `<path d="${MARK[[0, 1, 2, 1][k % 4]]}"
+        transform="rotate(${k * 22.5})"/>`;
     this._els.header.innerHTML =
-      `<span class="wordmark">reach</span>` +
-      `<span class="hdr-project"><h1>${meta.title || "research graph"}</h1>` +
-      (meta.subtitle
-        ? `<span class="subtitle">${meta.subtitle}</span>` : "") +
-      `</span>` +
-      `<nav class="hdr-tabs" role="tablist">` +
-      `<button class="is-active" role="tab" aria-selected="true">Map</button>` +
-      `<button role="tab" disabled title="coming soon">Review</button>` +
-      `<button role="tab" disabled title="coming soon">Goal</button></nav>` +
-      `<span class="hdr-run">` +
-      (nActive ? `<i class="badge-dot"></i>${nActive} active` : "idle") +
-      ` · ${this.state.model.nodes().length} nodes</span>`;
+      `<span class="hdr-brand">` +
+      `<svg class="hdr-logo" viewBox="-118 -118 236 236">${petals}</svg>` +
+      `<span class="wordmark">reach</span></span>`;
     this._els.main = document.getElementById("app-main");
     // 2. theme
     const theme = reg.resolve("Theme");
@@ -268,9 +264,8 @@ export class App {
     checks.push(t("model edges > 0 when >1 node",
       m.nodes().length === 1 || m.edges().length > 0,
       m.edges().length));
-    checks.push(t("header shows title",
-      this._els.header.textContent.includes(
-        m.meta().title || "") && !!m.meta().title));
+    checks.push(t("header shows brand",
+      this._els.header.textContent.includes("reach")));
     checks.push(t("canvas mounted",
       !!(this._els.canvas.querySelector("svg, canvas"))));
     checks.push(t("startCollapsed applied",

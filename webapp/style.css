@@ -20,52 +20,22 @@ body {
   overflow: hidden;
 }
 
-/* top bar — after the reach website's app mock */
+/* top bar — the brand alone: reach mark + wordmark, leftmost */
 #app-header {
-  height: 48px;
+  height: 64px;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 0 18px;
+  padding: 0 26px;
   border-bottom: 1.5px solid var(--border);
   background: var(--bg-panel);
 }
+.hdr-brand { display: flex; align-items: center; gap: 14px; }
+.hdr-logo { width: 32px; height: 32px; fill: var(--fg); }
 #app-header .wordmark {
-  font-family: var(--fat); font-size: 24px; line-height: 1;
+  font-family: var(--fat); font-size: 30px; line-height: 1;
   letter-spacing: -0.012em; text-transform: lowercase;
-  padding-bottom: 3px; color: var(--fg);
+  padding-bottom: 4px; color: var(--fg);
 }
-.hdr-project {
-  display: flex; align-items: baseline; gap: 12px; min-width: 0;
-  padding-left: 18px; border-left: 1.5px solid var(--border);
-  flex: 1 1 auto;
-}
-#app-header h1 {
-  font-size: 13px; margin: 0; font-weight: 700;
-  letter-spacing: .02em;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-#app-header .subtitle {
-  font-family: var(--mono); color: var(--fg-dim); font-size: 11px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.hdr-tabs { display: inline-grid; grid-auto-flow: column;
-  border: 1.5px solid var(--border); flex: none; }
-.hdr-tabs button {
-  font: 700 10.5px var(--font); letter-spacing: .09em;
-  text-transform: uppercase; padding: 7px 14px; border: 0;
-  background: none; color: var(--fg); cursor: pointer;
-}
-.hdr-tabs button + button { border-left: 1.5px solid var(--border); }
-.hdr-tabs button.is-active { background: var(--fg); color: var(--cream); }
-.hdr-tabs button:disabled { color: var(--fg-dim); cursor: default; }
-.hdr-run {
-  display: inline-flex; align-items: center; gap: 8px; flex: none;
-  font: 700 10.5px var(--font); letter-spacing: .09em;
-  text-transform: uppercase; white-space: nowrap;
-}
-.badge-dot { width: 7px; height: 7px; border-radius: 50%;
-  background: var(--signal); animation: rv-blink 1.6s steps(1) infinite; }
 
 /* state motion: active nodes blink like the website's run badge */
 @keyframes rv-blink { 50% { opacity: .15; } }
