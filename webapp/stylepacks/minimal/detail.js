@@ -435,8 +435,8 @@ export const DetailPanel = {
    *  the node we are on, a sigmoid connector (the graph's own
    *  strand style) running from it to the top of each
    *  connection's name — wrapped like a node label, written
-   *  straight down in short vertical lines; a small arrow
-   *  marks whether it leads out or comes in */
+   *  bottom-up in short lines, every line leaning the same
+   *  slight way: bottoms left, tops right */
   _connViz(rest) {
     const { model } = this.ctx.getState();
     const wrap = (s, max) => {
@@ -466,40 +466,49 @@ export const DetailPanel = {
     const info = rest.map(([e, dir]) => {
       const oid = dir === "out" ? e.to : e.from;
       const o = model.get(oid);
-      return { id: oid, arrow: dir === "out" ? "→" : "←",
+      return { id: oid,
                name: (o && o.title) || oid, note: e.note || "" };
     }).map(r => ({ ...r, lines: linesFor(r.name) }));
-    const LH = 17, ADV = 7, GAP = 24;   // column pitch, per-char
-    // descent, block gap
-    const total = info.reduce((s, r) => s + r.lines.length * LH + GAP, 0);
-    const W = Math.max(620, total + 40);
-    const cx = W / 2, cy = 12, top = 74; // text top — a good stretch
-    // of sigmoid between the dot and the names
-    const colH = (r, j) =>
+    const LH = 17, ADV = 7;             // column pitch, per-char descent
+    const LEAN = 8;                     // one common tilt, degrees:
+    // bottoms left, tops right
+    const rad = LEAN * Math.PI / 180;
+    const content = info.reduce((s, r) => s + r.lines.length * LH, 0);
+    // the blocks spread over 80% of the column width
+    const W = Math.max(620, Math.ceil(content / 0.8) + 40);
+    const gap = info.length > 1
+      ? (0.8 * W - content) / (info.length - 1) : 0;
+    const cx = W / 2, cy = 12, top = 120; // the names hang well
+    // below the dot
+    const colLen = (r, j) =>
       (j === r.lines.length - 1 && r.note
         ? r.lines[j].length * ADV + r.note.length * 5.4 + 6
         : r.lines[j].length * ADV);
-    const maxH = Math.max(...info.flatMap(r =>
-      r.lines.map((_, j) => colH(r, j))));
-    const H = top + maxH + 30;
-    const midy = (cy + 6 + top - 26) / 2;
-    let x = (W - total) / 2;
+    const maxLen = Math.max(...info.flatMap(r =>
+      r.lines.map((_, j) => colLen(r, j))));
+    const H = top + maxLen + 34;
+    const midy = (cy + 6 + top - 24) / 2;
+    let x = info.length === 1
+      ? (W - info[0].lines.length * LH) / 2 : 0.1 * W;
     let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
     for (const r of info) {
       const k = r.lines.length;
-      const blockCx = x + (k * LH + GAP) / 2;
-      // the sigmoid: leaves the dot straight down, bends
-      // horizontal, arrives straight into the name
+      const blockCx = x + k * LH / 2;
+      const lens = r.lines.map((_, j) => colLen(r, j));
+      const avg = lens.reduce((a, b) => a + b, 0) / k;
+      // the sigmoid arrives over the leaning tops of the block
+      const sx = blockCx + 5 + Math.sin(rad) * avg;
       let g = `<path class="conn-strand"` +
         ` d="M ${cx},${cy + 6}` +
-        ` C ${cx},${midy} ${blockCx},${midy} ${blockCx},${top - 26}"/>` +
-        `<text class="conn-arrow" x="${blockCx}" y="${top - 11}"` +
-        ` text-anchor="middle">${r.arrow}</text>`;
+        ` C ${cx},${midy} ${sx},${midy} ${sx},${top - 24}"/>`;
       r.lines.forEach((line, j) => {
-        const colx = blockCx - k * LH / 2 + j * LH + LH / 2 - 5;
+        // bottom-end anchor: the text reads upward, leaning
+        // the one common way
+        const ax = blockCx - k * LH / 2 + j * LH + LH / 2 + 5;
+        const ay = top + lens[j];
         g += `<text class="edge-link" data-id="${r.id}"` +
-          ` x="${colx}" y="${top}"` +
-          ` transform="rotate(90 ${colx} ${top})">` +
+          ` x="${ax}" y="${ay}"` +
+          ` transform="rotate(${270 + LEAN} ${ax} ${ay})">` +
           esc(line) +
           (j === k - 1 && r.note
             ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
@@ -507,7 +516,7 @@ export const DetailPanel = {
           `</text>`;
       });
       inner += `<g class="conn-block">${g}</g>`;
-      x += k * LH + GAP;
+      x += k * LH + gap;
     }
     return `<svg class="conn-viz" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
   },
