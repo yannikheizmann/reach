@@ -449,9 +449,11 @@ export const DetailPanel = {
    *  own slug (the identity), tf-idf scored inside the bundle —
    *  terms rare among THESE papers weigh
    *  most, so a precise research node's literature sorts itself.
-   *  Each group rides the rings as a run headed by its keyword
-   *  (the bundle's green), its papers in year order; the runs
-   *  flow around the research node the bundle belongs to in one
+   *  Each group rides the rings as a run: its keyword hangs
+   *  inside the head of a green bracket spanning its papers —
+   *  the cluster structure, drawn — with the papers in year
+   *  order; the runs flow around the research node the bundle
+   *  belongs to in one
    *  continuous spiral. Citations run dashed on top, wherever
    *  they land — statements, the canvas grammar. Every width is
    *  measured with the real fonts. */
@@ -632,8 +634,8 @@ export const DetailPanel = {
     const LW = new Map();
     for (const p of papers)
       LW.set(p, Math.max(30, mctx.measureText(shortTitle(p)).width + 4));
-    mctx.font = `600 10px ${ui}`;
-    const KW_GAP = 30;               // a section break before each
+    mctx.font = `600 11px ${ui}`;
+    const KW_GAP = 38;               // a section break before each
     const kwW = new Map();            // keyword
     for (const g of groups)
       kwW.set(g, Math.max(30, mctx.measureText(g.kw).width + 4));
@@ -673,17 +675,67 @@ export const DetailPanel = {
     }
     const pol = (a, r) => [r * Math.sin(a), -r * Math.cos(a)];
     const pos = (k) => pol(ang.get(k), rad.get(k));
+    // each group's territory: a green bracket riding just inside
+    // the ring, from its keyword to its last paper — the cluster
+    // structure, drawn. A run that wraps the spiral continues on
+    // the next ring; ungrouped papers claim no bracket
+    const groupOf = new Map();
+    for (const g of groups) for (const p of g.ps) groupOf.set(p, g);
+    const arcs = [];
+    for (const ring of ringsIt) {
+      const r = ring.r, ra = r - 11;
+      let seg = null;               // { g, a0, aLast, wLast }
+      const close = (aWrap) => {
+        if (!seg) return;
+        // no papers on this ring: the keyword's run wrapped —
+        // stub the bracket to the ring's end, where the spiral
+        // (and the run) continues on the next ring
+        const a1 = seg.aLast != null
+          ? seg.aLast + (seg.wLast / 2 + 4) / r : aWrap;
+        if (a1 != null && a1 - seg.a0 >= .02) {
+          const [x0, y0] = pol(seg.a0, ra), [x1, y1] = pol(a1, ra);
+          const large = a1 - seg.a0 > Math.PI ? 1 : 0;
+          arcs.push(`<path class="lit-arc"` +
+            ` d="M${x0.toFixed(1)},${y0.toFixed(1)}` +
+            `A${ra.toFixed(1)} ${ra.toFixed(1)} 0 ${large} 1` +
+            ` ${x1.toFixed(1)},${y1.toFixed(1)}"/>`);
+        }
+        seg = null;
+      };
+      for (const it of ring.items) {
+        const a = ang.get(it.p || it.g);
+        if (it.g) {                  // the head opens its bracket
+          close();
+          seg = { g: it.g, a0: a + (kwW.get(it.g) / 2 + 4) / r };
+          continue;
+        }
+        const g = groupOf.get(it.p) || null;
+        if (g !== (seg && seg.g)) {  // a wrapped run continues, or
+          close();                   // an ungrouped single passes
+          if (g) seg = { g, a0: a - (LW.get(it.p) / 2 + 4) / r };
+        }
+        if (seg) { seg.aLast = a; seg.wLast = LW.get(it.p); }
+      }
+      // the ring's consumed end, for a wrapped run's stub
+      const last = ring.items[ring.items.length - 1];
+      close(ang.get(last.p || last.g) + (last.w + GAP) / (2 * r));
+    }
     // a label riding the ring tangent, turning with the circle
     // like the canvas ring does: its extent is purely
     // tangential (the packing budgets exactly that), its radial
     // sliver sits outside the dot — it can never reach the core,
     // its own dot, or a neighboring ring. The bottom half reads
     // upright, glyphs riding just inside the offset instead.
-    const labelAt = (a, text, cls) => {
+    // Inward labels ride the band just INSIDE the ring — also
+    // empty by construction (the previous ring's labels end 33px
+    // in, the dots start 5px out) — where the group keywords
+    // hang, inside their brackets.
+    const labelAt = (a, text, cls, inward) => {
       const bottom = Math.cos(a) < 0;
       const deg = ((bottom ? a - Math.PI : a) * 180 / Math.PI)
         .toFixed(1);
-      const off = bottom ? 26 : 19;
+      const off = inward ? (bottom ? -14 : -20)
+        : (bottom ? 26 : 19);
       const ox = Math.sin(a) * off, oy = -Math.cos(a) * off;
       return `<text class="${cls}"` +
         ` transform="translate(${ox.toFixed(1)},${oy.toFixed(1)})` +
@@ -703,10 +755,10 @@ export const DetailPanel = {
     for (const it of seq) {
       const k = it.p || it.g, a = ang.get(k);
       const [x, y] = pos(k);
-      if (it.g) {         // the group's keyword heads its run
-        items.push(`<g transform="translate(${x.toFixed(1)},` +
-          `${y.toFixed(1)})">` + labelAt(a, it.g.kw, "lit-kw") +
-          `</g>`);
+      if (it.g) {         // the group's keyword hangs inside
+        items.push(`<g transform="translate(${x.toFixed(1)},` +  // its bracket's head
+          `${y.toFixed(1)})">` +
+          labelAt(a, it.g.kw, "lit-kw", true) + `</g>`);
         continue;
       }
       const n = model.get(it.p);
@@ -722,7 +774,8 @@ export const DetailPanel = {
     if (owner && model.get(owner)) {
       mctx.font = `600 12px ${ui}`;
       let t = model.get(owner).title;
-      const maxW = 2 * R0 - 32;
+      const maxW = 2 * (R0 - 31);    // clear of the first ring's
+                                     // keyword band
       while (mctx.measureText(t + "…") > maxW && t.length > 1)
         t = t.slice(0, -1);
       core = `<text class="lit-core edge-link" data-id="${esc(owner)}"` +
@@ -731,7 +784,7 @@ export const DetailPanel = {
     const rMax = ringsIt.length ? ringsIt[ringsIt.length - 1].r : R0;
     const E = Math.ceil(rMax + 34);
     return `<svg class="lit-graph" viewBox="${-E} ${-E} ${2 * E} ${2 * E}">` +
-      `${strands.join("")}${items.join("")}${core}</svg>`;
+      `${strands.join("")}${arcs.join("")}${items.join("")}${core}</svg>`;
   },
 
   /** the connections overview: a dot for the node we are on in
