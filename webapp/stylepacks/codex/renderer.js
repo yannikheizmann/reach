@@ -459,6 +459,8 @@ export const Renderer = {
     this.g.innerHTML =
       `<g fill="none" stroke="${t.link.crossColor}"
         stroke-width="${t.link.crossWidth}"
+        stroke-dasharray="${t.link.crossDash}"
+        stroke-linecap="round"
         opacity="${t.link.crossOpacity}">${cross.join("")}</g>
        <g fill="none" stroke-width="${t.link.width}"
         opacity="${t.link.opacity}">${tree.join("")}</g>
