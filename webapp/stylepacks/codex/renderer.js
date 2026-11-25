@@ -498,6 +498,11 @@ export const Renderer = {
           ` class="badge${dimOf(s.id) < 1 ? " dim" : ""}">` +
           `<title>${esc(s.n.title)} — ${esc(ns2.kc.label)}</title>` +
           `<g transform="translate(0,${f(-h / 2)})"><g class="badge-dot">` +
+          // the bar: a soft chrome halo around the lifted dot —
+          // the strip the traffic lights sit on. Sized in the
+          // dot's own units (it rides the grow scale); widens
+          // when further kinds join as dots. Pointer-transparent
+          `<rect class="badge-bar" x="-9.5" y="-9.5" width="19" height="19" rx="9.5"/>` +
           `<circle r="${f(t.chip.thick / 2 + 1)}" fill="${ns2.kc.fill}"/>` +
           `</g></g></g>`;
       }).join("");
