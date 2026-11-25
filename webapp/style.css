@@ -175,11 +175,12 @@ body {
   background: var(--bg);
   outline: none;
 }
-/* the hover spine breathes in and out with the same quickness
-   as every other hover in the app; the baked opacities cut on
+/* the hover spine moves with the same breath as the selection
+   glide — the same 460ms in-out cubic — so hover and click
+   speak one timing language; the baked opacities cut on
    redraw (new elements, no transition to run) */
 #app-canvas svg g[data-id], #app-canvas svg path {
-  transition: opacity .15s ease; }
+  transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
 #app-detail {
   position: relative;
   z-index: 2;
