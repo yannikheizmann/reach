@@ -136,7 +136,67 @@ export class App {
     const params = new URLSearchParams(location.search);
     if (params.get("selftest")) this._selftest();
     if (params.get("debug")) this._debug();
+    if (params.get("layout")) this._layoutDump();
     return this;
+  }
+
+  /** ?layout=1 — the position index: every node stored by layer,
+   *  position in that layer (angular order), ring radius, stagger
+   *  sublevel, angle, parent, and children — not pixels on screen,
+   *  but the structural coordinates, so questions like "which rings
+   *  do the children of X sit on" can be answered immediately.
+   *  Also exposed as window.__reachLayout for live console queries */
+  _layoutDump() {
+    const m = this.state.model;
+    const lay = this.renderer && this.renderer.layout;
+    if (!lay) return;
+    const isA = (id) => this.registry.resolve("Layouter")
+      .isAttribute(m, id);
+    const rows = [];
+    for (const [id, n] of Object.entries(lay.nodes)) {
+      if (n.sat || !n.depth) continue;
+      const kids = m.children(id) || [];
+      rows.push({
+        id,
+        title: ((m.get(id) || {}).title || "").slice(0, 80),
+        layer: n.depth,
+        ring: Math.round(n.r || 0),
+        sublevel: n.level || 0,
+        angle: +(((n.a || 0) * 180 / Math.PI).toFixed(1)),
+        parent: m.parent(id),
+        researchChildren: kids.filter(c => !isA(c)),
+        attributeChildren: kids.filter(isA),
+      });
+    }
+    const layers = {};
+    for (const row of rows) (layers[row.layer] ||= []).push(row);
+    for (const arr of Object.values(layers)) {
+      arr.sort((x, y) => x.angle - y.angle);
+      arr.forEach((x, i) => { x.pos = i; });
+    }
+    // child-ring spread per node: the distinct rings its research
+    // children occupy (layout contract: at most 2 = one layer's two
+    // stagger sublevels)
+    const childRings = {};
+    for (const row of rows) {
+      const rings = [...new Set(row.researchChildren
+        .map(c => lay.nodes[c])
+        .filter(n => n && !n.sat)
+        .map(n => Math.round(n.r)))]
+        .sort((a, b) => a - b);
+      if (rings.length) childRings[row.id] = rings;
+    }
+    const dump = {
+      radius: Math.round(lay.radius),
+      overlaps: lay.overlaps,
+      layers,
+      childRings,
+    };
+    window.__reachLayout = dump;
+    const pre = document.createElement("pre");
+    pre.id = "layout-dump";
+    pre.textContent = JSON.stringify(dump);
+    document.body.appendChild(pre);
   }
 
   /** Headless smoke suite (?selftest=1): exercises the booted

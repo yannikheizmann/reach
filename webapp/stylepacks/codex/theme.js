@@ -56,7 +56,7 @@ export const Theme = {
       // layouts/ORDERING.md); empty = the validated defaults
       order: {},
       // passed to the Layouter (see layouts/radial.js for the keys)
-      radial: { leafAlign: "rim", leafSpacing: 6, innerRadius: 410,
+      radial: { leafAlign: "depth", leafSpacing: 6, innerRadius: 410,
         ringGap: 260, branchGap: 7.5, stagger: "auto", startAngle: 0 },
       link: {
         color: PROFILE.link.color,   // one neutral color, all boxes

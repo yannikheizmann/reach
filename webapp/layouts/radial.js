@@ -4,8 +4,11 @@
  * and cartesian coordinates per visible node.
  *
  * Options (all overridable via theme tokens().radial):
- *   leafAlign    "rim"  — every leaf sits on the outer ring
- *                "depth"— radius follows tree depth
+ *   leafAlign    "depth"— radius follows tree depth: a node's
+ *                direct children always sit on the NEXT layer (its
+ *                two stagger sublevels at most) — never further out
+ *                "rim"  — every leaf sits on the outer ring (children
+ *                can then skip rings; kept for compatibility)
  *   leafSpacing  px of arc per leaf on the outer ring
  *   innerRadius  radius of the first ring (room around the hub)
  *   ringGap      minimum px between two depth rings
@@ -113,15 +116,19 @@ export const Layouter = {
         (runsAt.get(d) || runsAt.set(d, []).get(d)).push(id);
     }
     const cRunsAt = (d) => (runsAt.get(d) || []).filter(id => !isLeafN(id));
+    const rimMode = o.leafAlign === "rim";
+    // runs on ring d: in depth mode true leaves sit on their own
+    // layer's ring and count like any other run
+    const ringRunsAt = (d) => rimMode ? cRunsAt(d) : (runsAt.get(d) || []);
     const radialAll = new Map();         // depth -> longest box (px)
     for (const [id, d] of Object.entries(depthOf)) {
       if (d === 0) continue;
       const w = S(id) ? S(id).w : 160;
       radialAll.set(d, Math.max(radialAll.get(d) || 0, w));
     }
-    const runMaxAt = (d) => { const rs = cRunsAt(d);
+    const runMaxAt = (d) => { const rs = ringRunsAt(d);
       return rs.length ? Math.max(...rs.map(runPxOf)) : 0; };
-    const radialMaxAt = (d) => { const rs = cRunsAt(d);
+    const radialMaxAt = (d) => { const rs = ringRunsAt(d);
       return rs.length ? Math.max(...rs.map(id => S(id) ? S(id).w : 160)) : 0; };
     const leaves = Object.keys(depthOf)
       .filter(id => depthOf[id] > 0 && isLeafN(id));
@@ -140,7 +147,7 @@ export const Layouter = {
     const stagD = new Map();
     const radii = [0, iR];
     for (let d = 1; d <= maxDepth; d++) {
-      const rs = cRunsAt(d);
+      const rs = ringRunsAt(d);
       const load = rs.reduce((t, id) => t + runPxOf(id), 0) / radii[d];
       if (wantStagger && rs.length > 3 && load > 2 * Math.PI * .98)
         stagD.set(d, true);
@@ -149,12 +156,13 @@ export const Layouter = {
     }
     // the rim: one pitch past the deepest band; leaves stagger when
     // they alone overflow it
-    const leafStag = wantStagger && leaves.length > 3
+    const leafStag = wantStagger && rimMode && leaves.length > 3
       && leafSum / radii[maxDepth + 1] > 2 * Math.PI;
     // staggered runs each need half the ring's longest run (proven:
     // a same-level neighbor is two sectors away, so the pair needs
     // runMax and gets exactly 2 x runMax/2)
-    const rimNeed = leafStag ? leaves.length * runMax / (4 * Math.PI)
+    const rimNeed = !rimMode ? 0
+      : leafStag ? leaves.length * runMax / (4 * Math.PI)
       : leafSum / (2 * Math.PI);
     const chainOff = radii[maxDepth + 1] - iR;   // absolute part of rim
     const ringAt = (d, sc) => d === 0 ? 0
@@ -167,15 +175,15 @@ export const Layouter = {
     const spansAt = (sc) => {
       out = {};
       const rim = rimAt(sc);
-      const RR = (d, leaf) => leaf ? rim : ringAt(d, sc);
+      const RR = (d, leaf) => (rimMode && leaf) ? rim : ringAt(d, sc);
       const bgPhi = (o.branchGap * o.leafSpacing) / RR(1, false);
       const spanOf = (id, d) => {
         const n = out[id] = { id, depth: d, leaf: isLeafN(id) };
         const cs = kids(id).filter(c => !isA(c));
         let own = d === 0 ? 0 : runPx(id, d) / Math.max(RR(d, n.leaf), 1);
-        if (!cs.length && stagD.get(d) && !n.leaf)
+        if (!cs.length && stagD.get(d) && (!rimMode || !n.leaf))
           own = (runMaxAt(d) / 2) / Math.max(RR(d, false), 1);
-        if (!cs.length && leafStag && n.leaf)
+        if (!cs.length && rimMode && leafStag && n.leaf)
           own = (runMax / 2) / Math.max(rim, 1);
         if (!cs.length) return (n.span = own);
         let sum = 0;
@@ -201,7 +209,7 @@ export const Layouter = {
     // leftover angle is shared out equally: every sector and gap
     // grows by the same factor so the fan fills the full circle
     const f = total > 0 && total < 2 * Math.PI ? 2 * Math.PI / total : 1;
-    const RR = (d, leaf) => leaf ? rimR : ringAt(d, scale);
+    const RR = (d, leaf) => (rimMode && leaf) ? rimR : ringAt(d, scale);
     const bgPhi = ((o.branchGap * o.leafSpacing) / RR(1, false)) * f;
 
     // top-down: place each sector, children centered in it.
@@ -243,13 +251,16 @@ export const Layouter = {
         const mid = (at[0] + at[at.length - 1]) / 2;
         n.a = Math.min(Math.max(mid, lo), hi);
       }
-      const stag = n.leaf ? leafStag : stagD.get(d);
+      const stag = rimMode
+        ? (n.leaf ? leafStag : stagD.get(d))
+        : stagD.get(d);
       if (stag && d > 0) {                // the layer splits in two
-        const k = n.leaf ? "rim" : d;
+        const k = (rimMode && n.leaf) ? "rim" : d;
         const ct = lvlCt.get(k) || 0;
         lvlCt.set(k, ct + 1);
         n.level = ct % 2;
-        n.r = rr + n.level * (n.leaf ? stagDr : radialAll.get(d) + g);
+        n.r = rr + n.level *
+          ((rimMode && n.leaf) ? stagDr : radialAll.get(d) + g);
       } else n.level = 0;
       cursor = a0 + sector;
       return n.a;
@@ -258,7 +269,10 @@ export const Layouter = {
 
     // pass 2: radii (fixed pitch, sublevels where staggered),
     // absolute angles
-    const radius = rimR + (leafStag ? stagDr : 0);
+    const radius = rimMode
+      ? rimR + (leafStag ? stagDr : 0)
+      : ringAt(maxDepth, scale)
+        + (stagD.get(maxDepth) ? radialAll.get(maxDepth) + g : 0);
     for (const n of Object.values(out)) {
       if (n.sat) continue;
       if (n.r === undefined)
@@ -304,7 +318,11 @@ export const Layouter = {
           let da = (y.a - x.a) % (2 * Math.PI);
           if (da < 0) da += 2 * Math.PI;
           const need = (n) => S(n.id) ? S(n.id).h : 40;
-          if (da * x.r < (need(x) + need(y)) / 2 - .5) overlaps++;
+          const clear = da * x.r - (need(x) + need(y)) / 2;
+          if (clear < -0.5) overlaps++;
+          if (!diag.worst || clear < diag.worst.clear)
+            diag.worst = { a: x.id, b: y.id, r: x.r,
+              clear: +clear.toFixed(1) };
         }
       }
     }
