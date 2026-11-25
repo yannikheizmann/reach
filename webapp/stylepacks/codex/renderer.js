@@ -417,6 +417,9 @@ export const Renderer = {
     // fill = kind (+ origin), shape = kind, border + motion = status
     const inView = { kind: new Map(), status: new Map() };
     const theta = (this.rot || 0) * 180 / Math.PI;   // the turn, degrees
+    const labs = [];   // label writer's source: base angle + spot of
+    //                    every box, so the turn's flip can be
+    //                    replayed per frame while the graph glides
     for (const { n, p, lines, w, h, deg, sel, size } of dims.values()) {
       const ns = t.nodeStyle(m, n.id), ss = ns.ss;
       const kc = famTint.get(n.id) || ns.kc;
@@ -434,6 +437,7 @@ export const Renderer = {
       const rx = ns.shape === "square" ? 0
         : ns.shape === "rect" ? t.box.radius : h / 2;
       const op = opStr(n.id);
+      labs.push({ id: n.id, x: p.x, y: p.y, deg });
       boxes.push(`<g data-id="${esc(n.id)}"${dimOf(n.id) < 1
           ? ' class="dim"' : ""}
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(rdeg)})"${op}>
@@ -465,10 +469,18 @@ export const Renderer = {
        <g fill="none" stroke-width="${t.link.width}"
         opacity="${t.link.opacity}">${tree.join("")}</g>
        <g style="cursor:pointer">${boxes.join("")}</g>
-       ${this.rot
-         ? `<g transform="rotate(${f(-this.rot * 180 / Math.PI)})">` +
-           `${hub.svg}</g>`
-         : hub.svg}`;
+       <g data-hub transform="rotate(${f(-(this.rot || 0) * 180 / Math.PI)})">${hub.svg}</g>`;
+
+    // resolve the label writer's element refs (only now, after
+    // innerHTML) — the turn's per-frame flip needs each box's
+    // <g> at hand, and the hub's counter-rotation group too
+    {
+      const byId = new Map();
+      for (const el of this.g.querySelectorAll("g[data-id]"))
+        byId.set(el.getAttribute("data-id"), el);
+      this._labs = labs.map(L => ({ ...L, el: byId.get(L.id) }));
+      this._hubG = this.g.querySelector("[data-hub]");
+    }
 
     this._visN = Object.keys(P).length;
     this._key = [...visible].sort().join("|");
@@ -566,11 +578,64 @@ export const Renderer = {
   },
 
   _setView(v) {
+    // the framing eases over instead of cutting: a selection
+    // (and the turn it takes) GLIDES — the graph reads as one
+    // continuous place. this.view keeps the committed framing
+    // (geometry, probes); the tween only paints the ride.
     this.view = v;
-    const r = (this.rot || 0) * 180 / Math.PI;
-    this.g.setAttribute("transform",
-      `translate(${f(v.x)},${f(v.y)}) scale(${v.k.toFixed(4)})` +
-      (r ? ` rotate(${f(r)})` : ""));
+    const D2R = 180 / Math.PI;
+    const to = { x: v.x, y: v.y, k: v.k, r: this.rot || 0 };
+    const tf = (s) => this.g.setAttribute("transform",
+      `translate(${f(s.x)},${f(s.y)}) scale(${s.k.toFixed(4)})` +
+      ` rotate(${f(s.r * D2R)})`);
+    // the turn painted per frame: each label flips at the exact
+    // screen-vertical it crosses (never a beat early), and the
+    // hub's stack counter-rotates in step
+    const setLabels = (r) => {
+      const th = r * D2R;
+      for (const L of this._labs || []) {
+        let rd = L.deg;
+        for (let a = L.deg + th; a > 90; a -= 180) rd -= 180;
+        for (let a = L.deg + th; a <= -90; a += 180) rd += 180;
+        L.el?.setAttribute("transform",
+          `translate(${f(L.x)},${f(L.y)}) rotate(${f(rd)})`);
+      }
+      this._hubG?.setAttribute("transform", `rotate(${f(-th)})`);
+    };
+    cancelAnimationFrame(this._tw);
+    const from = this._pv || to;
+    let dr = to.r - from.r;
+    while (dr > Math.PI) dr -= 2 * Math.PI;
+    while (dr < -Math.PI) dr += 2 * Math.PI;
+    const glide = this._laid &&
+      (Math.abs(to.x - from.x) > .5 || Math.abs(to.y - from.y) > .5 ||
+        Math.abs(to.k - from.k) > .01 || Math.abs(dr) > .01);
+    if (!glide) { this._pv = to; tf(to); return; }
+    // one generation per tween: retargeting cancels every driver
+    // of the previous one — the rAF AND its timer fallback
+    const gen = this._twGen = (this._twGen || 0) + 1;    const drive = (cb) => {
+      let fired = false;
+      const run = () => { if (fired || gen !== this._twGen) return;
+        fired = true; cb(); };
+      requestAnimationFrame(run);          // the real ride, 60fps
+      setTimeout(run, 32);   // headless has no frames: timers
+    };                        // carry the glide there (probes)
+    const t0 = performance.now(), DUR = 460;
+    const step = () => {
+      // performance.now, not the rAF timestamp: the timer
+      // fallback drives steps with no argument
+      const u = Math.min(1, (performance.now() - t0) / DUR);
+      const e = u < .5 ? 4 * u * u * u
+        : 1 - Math.pow(-2 * u + 2, 3) / 2;   // ease in-out, cubic
+      const s = { x: from.x + (to.x - from.x) * e,
+        y: from.y + (to.y - from.y) * e,
+        k: from.k + (to.k - from.k) * e, r: from.r + dr * e };
+      this._pv = s;
+      tf(s);
+      setLabels(s.r);
+      if (u < 1) drive(step);
+    };
+    drive(step);
   },
 
   _bindPointer() {
