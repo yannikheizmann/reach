@@ -438,6 +438,7 @@ export class App {
           const th = this.renderer.rot * 180 / Math.PI;
           const bad = gs
             .filter(g => g.getAttribute("data-id") !== m.rootId())
+            .filter(g => g.getAttribute("transform"))   // badges ride owners
             .filter(g => {
               const r = parseFloat((g.getAttribute("transform")
                 .match(/rotate\(([-\d.]+)\)/) || [0, 0])[1]);

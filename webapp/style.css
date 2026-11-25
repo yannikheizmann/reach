@@ -181,6 +181,17 @@ body {
    redraw (new elements, no transition to run) */
 #app-canvas svg g[data-id], #app-canvas svg path {
   transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
+/* the literature badge: a superscript dot resting just above the
+   node's crown, in the node's own reading frame. Hovering the
+   node (or the dot) lifts and grows it. The circle sits at its
+   group's origin, so scaling about the fill-box center scales
+   it about its own center */
+#app-canvas .badge-dot {
+  transform: translateY(-12px);
+  transform-box: fill-box; transform-origin: center;
+  transition: transform .46s cubic-bezier(.65, 0, .35, 1); }
+#app-canvas g.badge.lift .badge-dot {
+  transform: translateY(-24px) scale(2.15); }
 #app-detail {
   position: relative;
   z-index: 2;

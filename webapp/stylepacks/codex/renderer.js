@@ -319,9 +319,36 @@ export const Renderer = {
       const g = t.label.gap, cg = t.radial.chipGap ?? 4;
       for (const [pid, group] of byOwner) {
         const pa = P[pid], pd = dims.get(pid);
-        const rows = pa.grid ? pa.grid.rows : 1;
         const ha = pd ? pd.h : 24;
-        group.forEach((s, i) => {
+        // literature rides its owner: a badge DOT at the node's
+        // top edge, in the node's own reading frame — a
+        // superscript, no edge. (Other attribute kinds keep
+        // the ring grid until they migrate the same way.) The
+        // badge's P is only the camera's anchor — the dot itself
+        // is drawn inside the owner's group
+        let grid = group;
+        if (pd && group.some(s => s.n.kind === "literature")) {
+          const badges = group.filter(s => s.n.kind === "literature");
+          pd.badges = badges;
+          grid = group.filter(s => s.n.kind !== "literature");
+          // the top edge in the reading frame: outward for nodes
+          // that read upright, inward for flipped ones
+          let raw = pa.a * 180 / Math.PI - 90;
+          while (raw > 180) raw -= 360;
+          while (raw < -180) raw += 360;
+          const out = Math.abs(raw) <= 90 ? 1 : -1;
+          for (const s of badges) {
+            const p = s.p;
+            p.r = pa.r + out * (ha / 2 + 18);
+            p.a = pa.a;
+            p.x = p.r * Math.sin(p.a);
+            p.y = -p.r * Math.cos(p.a);
+          }
+          if (out > 0) this.extent = Math.max(this.extent,
+            pa.r + ha / 2 + 34);
+        }
+        const rows = pa.grid ? pa.grid.rows : 1;
+        grid.forEach((s, i) => {
           const p = s.p;
           const col = Math.floor(i / rows), row = i % rows;
           const off = ha / 2 + g + col * (s.w + cg) + s.w / 2;
@@ -368,6 +395,8 @@ export const Renderer = {
       if (e.type === "contains") {
         const da = dims.get(e.from), db = dims.get(e.to);
         if (b.sat && a.sat) continue;   // inside a chip grid
+        if (b.sat && m.get(e.to).kind === "literature")
+          continue;   // a literature badge rides its owner — no edge
         if (b.sat) {
           // attribute link: leaves the node's very CENTER and runs
           // AROUND the ring into the attribute's near tip — a
@@ -438,7 +467,8 @@ export const Renderer = {
     const labs = [];   // label writer's source: base angle + spot of
     //                    every box, so the turn's flip can be
     //                    replayed per frame while the graph glides
-    for (const { n, p, lines, w, h, deg, sel, size } of dims.values()) {
+    for (const pd of dims.values()) {
+      const { n, p, lines, w, h, deg, sel, size } = pd;
       const ns = t.nodeStyle(m, n.id), ss = ns.ss;
       const kc = famTint.get(n.id) || ns.kc;
       inView.kind.set(kc.label, ns);
@@ -456,6 +486,21 @@ export const Renderer = {
         : ns.shape === "rect" ? t.box.radius : h / 2;
       const op = opStr(n.id);
       labs.push({ id: n.id, x: p.x, y: p.y, deg });
+      // the owner's literature badges ride inside its group, at
+      // the top edge of its reading frame: the dot scales about
+      // its own center (transform-origin), so the lift and grow
+      // the pointer pass toggles stay purely visual
+      const badges = (pd.badges || []).map(s => {
+        const ns2 = t.nodeStyle(m, s.id);
+        inView.kind.set(ns2.kc.label, ns2);
+        if (ns2.status) inView.status.set(ns2.status, ns2);
+        return `<g data-id="${esc(s.id)}"` +
+          ` class="badge${dimOf(s.id) < 1 ? " dim" : ""}">` +
+          `<title>${esc(s.n.title)} — ${esc(ns2.kc.label)}</title>` +
+          `<g transform="translate(0,${f(-h / 2)})"><g class="badge-dot">` +
+          `<circle r="${f(t.chip.thick / 2 + 1)}" fill="${ns2.kc.fill}"/>` +
+          `</g></g></g>`;
+      }).join("");
       boxes.push(`<g data-id="${esc(n.id)}"` +
         ` data-full="${fullOf(n.id)}" data-ghost="${ghostOf(n.id)}"` +
         `${dimOf(n.id) < 1
@@ -472,7 +517,7 @@ export const Renderer = {
             ? t.label.branchFont : t.label.deepFont)}"
           font-size="${f(size)}">${lines.map((l, i) =>
           `<tspan x="0" y="${f(y0 + i * lh + size * .35)}">${esc(l)}</tspan>`
-        ).join("")}</text></g>`);
+        ).join("")}</text>${badges}</g>`);
     }
     // the legend is the codex-legend sidebar widget — the
     // renderer owns its content because it knows what is in view
@@ -673,6 +718,11 @@ export const Renderer = {
     const app = this.ctx.app;
     if (!app) return;
     const m = app.state.model;
+    const PP = (this.layout && this.layout.nodes) || {};
+    // hovering a literature badge feels like hovering its owner
+    if (id && PP[id] && PP[id].sat &&
+        (m.get(id) || {}).kind === "literature")
+      id = PP[id].owner != null ? PP[id].owner : id;
     const spine = new Set();
     if (id) {
       spine.add(id);
@@ -680,10 +730,13 @@ export const Renderer = {
       for (const a of m.ancestors(id)) spine.add(a);
       spine.add(m.rootId());
     }
-    const P = (this.layout && this.layout.nodes) || {};
+    const P = PP;
     const onSpine = (x) => spine.has(x) ||
       (P[x] && P[x].sat && P[x].owner != null && spine.has(P[x].owner));
     for (const el of this.svg.querySelectorAll("g[data-id]")) {
+      // badges ride inside their owner's group — its opacity
+      // already covers them (their own would double-dim)
+      if (el.classList.contains("badge")) continue;
       if (!spine.size) { el.style.opacity = ""; continue; }
       el.style.opacity =
         onSpine(el.getAttribute("data-id")) ? el.dataset.full || ""
@@ -701,6 +754,11 @@ export const Renderer = {
         onSpine(el.dataset.a) && onSpine(el.dataset.b)
           ? el.dataset.full || "" : el.dataset.ghost || "";
     }
+    // the hovered node's badges grow and rise — a superscript
+    // lifting off the crown of the node
+    for (const el of this.svg.querySelectorAll("g.badge"))
+      el.classList.toggle("lift",
+        !!id && el.parentNode.getAttribute("data-id") === id);
   },
 
   _bindPointer() {
