@@ -427,7 +427,7 @@ export const DetailPanel = {
     if (entries.length)
       html += fold("literature", entries.map(litRow).join(""));
     if (rest.length)
-      html += `<h3>connections</h3>` + this._connViz(rest);
+      html += fold("connections", this._connViz(rest));
     return html;
   },
 
