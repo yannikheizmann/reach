@@ -32,6 +32,8 @@ export const reachWeb = {
     "--shadow-side": "6px 0 24px rgba(42, 0, 0, .10)",
     "--shadow-side-l": "-6px 0 24px rgba(42, 0, 0, .10)",
     "--font": "Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "--ui": "-apple-system, BlinkMacSystemFont, 'Segoe UI', " +
+            "Roboto, 'Helvetica Neue', Arial, sans-serif",
     "--fat": "'Abril Fatface', 'Bodoni 72', Georgia, serif",
     "--lmr": "'Latin Modern Roman', 'Bodoni 72', Georgia, serif",
     "--mono": "'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace",

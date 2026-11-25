@@ -90,14 +90,14 @@ body {
   border-radius: 10px;
 }
 .codex-legend h4 {
-  margin: 0 0 8px; font: 500 10px var(--mono); letter-spacing: .12em;
+  margin: 0 0 8px; font: 500 10px var(--ui, sans-serif); letter-spacing: .12em;
   text-transform: uppercase; color: var(--fg-dim);
 }
 .codex-legend ul { list-style: none; margin: 0; padding: 0;
   display: grid; gap: 7px; }
 .codex-legend li {
   display: flex; align-items: center; gap: 8px;
-  font: 500 11px var(--mono); color: var(--fg);
+  font: 500 11px var(--ui, sans-serif); color: var(--fg);
   letter-spacing: .02em;
 }
 
@@ -231,12 +231,20 @@ body {
   overflow-x: auto; scrollbar-width: none;
 }
 .tab-strip::-webkit-scrollbar { display: none; }
+/* a hairline separates each tab from its neighbour, in the gap
+   (not inside any tab's own background) */
+.tab + .tab::before {
+  content: ""; position: absolute; left: -3px; top: 50%;
+  width: 1px; height: 16px; background: var(--border);
+  transform: translateY(-50%);
+}
 .tab {
+  position: relative;
   display: flex; align-items: center; gap: 8px;
   flex: 1 1 0; min-width: 0; max-width: 190px;
   padding: 6px 10px; border-radius: 8px; cursor: pointer;
   color: var(--fg-dim);
-  font: 400 clamp(13px, 1vw, 20px)/1.2 var(--lmr, Georgia, serif);
+  font: 400 clamp(13px, 1vw, 20px)/1.2 var(--ui, sans-serif);
 }
 .tab:hover:not(.active) { color: var(--fg); }
 .tab.active { background: var(--bg-inset); color: var(--fg); }
@@ -261,7 +269,7 @@ body {
   display: block; width: 100%; text-align: left;
   background: none; border: none; cursor: pointer;
   padding: 7px 10px; border-radius: 6px; color: var(--fg);
-  font: 400 clamp(14px, 1.05vw, 21px) var(--lmr, Georgia, serif);
+  font: 400 clamp(14px, 1.05vw, 21px) var(--ui, sans-serif);
 }
 .ctx-menu button:hover { background: var(--bg-inset); }
 .detail-close {
@@ -284,7 +292,7 @@ body {
   display: flex; align-items: center; gap: 8px;
   width: 100%; border: none; background: none; cursor: pointer;
   padding: 9px 0; margin: 0 0 2px;
-  font: 500 clamp(11px, .86vw, 17px) var(--mono);
+  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif);
   letter-spacing: .12em;
   text-transform: uppercase; color: var(--rose, var(--fg));
 }
@@ -318,7 +326,7 @@ body {
   border: 1px solid var(--border); padding: 5px 9px; }
 .detail-sections { margin-top: 14px; }
 .detail-sections h3 {
-  font: 500 clamp(11px, .86vw, 17px) var(--mono); letter-spacing: .12em;
+  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); letter-spacing: .12em;
   text-transform: uppercase; color: var(--rose, var(--fg));
   margin: 18px 0 8px;
 }
@@ -335,14 +343,14 @@ body {
   font-style: italic; color: var(--fg-dim);
 }
 .detail-back {
-  font: 500 clamp(11px, .86vw, 17px) var(--mono);
+  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif);
   letter-spacing: .12em; text-transform: uppercase;
   color: var(--fg-dim); cursor: pointer;
   padding: 4px 0; margin: 0 0 12px; width: fit-content;
 }
 .detail-back:hover { color: var(--rose, var(--fg)); }
 .lit-dot { color: var(--rose, var(--accent)); flex: none; }
-.edge-type { font: 500 clamp(11px, .86vw, 17px) var(--mono);
+.edge-type { font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif);
   border: 1px solid var(--border);
   border-radius: 999px; padding: 1px 8px; color: var(--fg-dim); }
 .edge-note { color: var(--fg-dim); font-size: clamp(12px, .95vw, 18px); }
@@ -371,5 +379,5 @@ body {
 .fatal {
   margin: 20px; padding: 16px; border-radius: 10px;
   border: 1px solid #f85149; color: #f85149;
-  font-family: var(--mono); font-size: 12px;
+  font-family: var(--ui, sans-serif); font-size: 12px;
 }
