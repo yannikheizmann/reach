@@ -501,10 +501,10 @@ export const DetailPanel = {
       r.lines.map((_, j) => colLen(r, j))));
     const H = top + maxLen + 34;
     const midy = (cy + 6 + top - 24) / 2;
-    // the hover twin: a BRIGHT PASTEL of this node's own color —
-    // the same hue, luminous and airy — text and outline light
-    // up in it, the resting fill keeps its calm
-    const bright = (hex) => {
+    // the hover twin: a DARKER version of this node's own pastel
+    // — the same hue, deep enough to read clearly against the
+    // resting fill — text and outline light up in it
+    const deep = (hex) => {
       const [r, g, b] = [1, 3, 5].map(i =>
         parseInt(hex.slice(i, i + 2), 16) / 255);
       const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
@@ -515,8 +515,8 @@ export const DetailPanel = {
           : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
         h /= 6;
       }
-      if (s > .15) s = Math.max(s, .78);   // greys keep their calm
-      l = .86;
+      if (s > .15) s = Math.max(s, .65);   // greys keep their calm
+      l = .46;
       const a = s * Math.min(l, 1 - l);
       const ch = (nn) => {
         const k = (nn + h * 12) % 12;
@@ -547,8 +547,8 @@ export const DetailPanel = {
       const isRoot = model.rootId() === r.id;
       const kc = !fam && !isRoot &&
         kindColor((model.get(r.id) || {}).kind);
-      const hi = fam ? bright(fam.fill)
-        : isRoot ? bright("#2A0000") : bright(kc.fill);
+      const hi = fam ? deep(fam.fill)
+        : isRoot ? deep("#2A0000") : deep(kc.fill);
       const frameStyle = fam
         ? `--frame:${fam.fill}`
         : isRoot
