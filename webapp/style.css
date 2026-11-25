@@ -235,7 +235,7 @@ body {
    (not inside any tab's own background) */
 .tab + .tab::before {
   content: ""; position: absolute; left: -3px; top: 50%;
-  width: 1px; height: 16px; background: var(--border);
+  width: 2px; height: 16px; background: var(--fg-dim);
   transform: translateY(-50%);
 }
 /* Safari-like: a separator disappears when the tab on either
