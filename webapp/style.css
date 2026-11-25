@@ -350,10 +350,9 @@ body {
 .conn-viz text.edge-link { fill: var(--fg); cursor: pointer;
   text-decoration: none;
   font: 400 13px var(--fat, Georgia, serif); }
-.conn-viz g:hover text.edge-link { fill: var(--rose, #DA8C8C); }
-.conn-viz g:hover .conn-frame { stroke: var(--rose, #DA8C8C);
-  stroke-width: 1.5; }
-.conn-viz .conn-frame { pointer-events: none; }
+.conn-viz .conn-frame { fill: var(--frame); pointer-events: none;
+  transition: fill .15s ease; }
+.conn-viz g:hover .conn-frame { fill: var(--frame-hi, var(--frame)); }
 .conn-viz .conn-note { fill-opacity: .55;
   font: 400 9.5px var(--ui, sans-serif); }
 .edge-row { font-size: clamp(14px, 1.1vw, 22px); padding: 5px 0;

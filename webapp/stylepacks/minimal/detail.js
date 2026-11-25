@@ -485,6 +485,31 @@ export const DetailPanel = {
       r.lines.map((_, j) => colLen(r, j))));
     const H = top + maxLen + 34;
     const midy = (cy + 6 + top - 24) / 2;
+    // the resting fill and its hover twin: the same hue, pushed
+    // to a really bright saturation and lightness — each node
+    // lights up in its own color, never a foreign one
+    const bright = (hex) => {
+      const [r, g, b] = [1, 3, 5].map(i =>
+        parseInt(hex.slice(i, i + 2), 16) / 255);
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+      let h = 0, s = 0, l = (mx + mn) / 2;
+      if (d) {
+        s = d / (1 - Math.abs(2 * l - 1));
+        h = mx === r ? (g - b) / d + (g < b ? 6 : 0)
+          : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        h /= 6;
+      }
+      if (s > .15) s = Math.max(s, .82);   // greys keep their calm
+      l = .64;
+      const a = s * Math.min(l, 1 - l);
+      const ch = (n) => {
+        const k = (n + h * 12) % 12;
+        return Math.round(255 * (l - a
+          * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+      };
+      return "#" + [ch(0), ch(8), ch(4)]
+        .map(v => v.toString(16).padStart(2, "0")).join("");
+    };
     // nodes that ride no family ramp (papers and other chips)
     // carry their kind color on the graph — take it from there
     const kindColor = this.ctx.app.registry.resolve("Theme")
@@ -510,14 +535,17 @@ export const DetailPanel = {
       const isRoot = model.rootId() === r.id;
       const kc = !fam && !isRoot &&
         kindColor((model.get(r.id) || {}).kind);
+      const frameStyle = fam
+        ? `--frame:${fam.fill};--frame-hi:${bright(fam.fill)}`
+        : isRoot
+          ? `--frame:color-mix(in srgb, var(--fg) 6%, transparent);` +
+            `--frame-hi:color-mix(in srgb, var(--fg) 14%, transparent)`
+          : `--frame:color-mix(in srgb, ${kc.fill} 15%, transparent);` +
+            `--frame-hi:${bright(kc.fill)}`;
       g += `<rect class="conn-frame"` +
         ` x="${blockCx - k * LH / 2 - 6}" y="${top - 10}"` +
         ` width="${k * LH + 12}" height="${bmax + 20}"` +
-        ` rx="5" style="${fam
-          ? `fill:${fam.fill}`
-          : isRoot
-            ? "fill:var(--fg);fill-opacity:.06"
-            : `fill:${kc.fill};fill-opacity:.15`}"/>`;
+        ` rx="5" style="${frameStyle}"/>`;
       // every column centers on its cell both ways: on the
       // frame's middle vertically, on the cell's middle
       // horizontally — the anchor does the centering with real
