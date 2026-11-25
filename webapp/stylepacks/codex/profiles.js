@@ -49,6 +49,9 @@ export const reachWeb = {
   family: {
     ramp: ["#F2A9BC", "#CFA9EA", "#A9B4F0", "#93DED2"],
     textShade: .42,      // text = darker hue of the family fill
+    lift: .09,           // lightness wave: opposite strands share a
+                         // hue but not a lightness -> every color
+                         // unique (a helix through color space)
   },
 
   // ---- the visual grammar: every channel carries one meaning ----

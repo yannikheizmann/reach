@@ -45,16 +45,44 @@ export const Theme = {
           Math.round(parseInt(hex.slice(i, i + 2), 16) * k)
             .toString(16).padStart(2, "0")).join("");
       },
-      // u in [0,1] across the family ramp anchors (piecewise RGB)
-      familyColor: (u) => {
+      // u in [0,1] across the family ramp anchors (piecewise RGB);
+      // th in [0,1) is the family's position on the circle. The
+      // lightness wave lift*sin(2*pi*th) runs one full period
+      // around it and closes on itself: opposite strands (which
+      // the fold pairs on the same u) sit at opposite wave
+      // phases -- same hue, different lightness, so every color
+      // is unique while adjacency stays smooth. A helix through
+      // color space: the only way off the doubled interval.
+      familyColor: (u, th) => {
         const R = PROFILE.family.ramp;
         const hx = (c) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
         const seg = (R.length - 1) * Math.min(Math.max(u, 0), 1);
         const i = Math.min(Math.floor(seg), R.length - 2), k = seg - i;
-        const a = hx(R[i]), b = hx(R[i + 1]);
-        return "#" + a.map((v, j) =>
-          Math.round(v + (b[j] - v) * k).toString(16).padStart(2, "0"))
-          .join("");
+        const rgb = hx(R[i])
+          .map((v, j) => Math.round(v + (hx(R[i + 1])[j] - v) * k));
+        if (th === undefined)
+          return "#" + rgb.map(v => v.toString(16).padStart(2, "0")).join("");
+        // rgb -> hsl
+        const [r, g, b] = rgb.map(v => v / 255);
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+        let l = (mx + mn) / 2, h = 0, sat = 0;
+        if (d) {
+          sat = d / (1 - Math.abs(2 * l - 1));
+          h = mx === r ? (g - b) / d + (g < b ? 6 : 0)
+            : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+          h /= 6;
+          l = Math.max(0, Math.min(1,
+            l + (PROFILE.family.lift ?? .09) * Math.sin(2 * Math.PI * th)));
+        }
+        // hsl -> rgb
+        const a = sat * Math.min(l, 1 - l);
+        const ch = (n) => {
+          const kk = (n + h * 12) % 12;
+          return Math.max(0, Math.min(255, Math.round(255 * (l - a
+            * Math.max(-1, Math.min(kk - 3, 9 - kk, 1))))));
+        };
+        return "#" + [ch(0), ch(8), ch(4)]
+          .map(v => v.toString(16).padStart(2, "0")).join("");
       },
       activeStatuses: Object.keys(PROFILE.status)
         .filter(k => PROFILE.status[k].active),

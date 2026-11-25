@@ -170,7 +170,7 @@ export const Renderer = {
       fams.forEach((fid, r) => {
         const u = 1 - Math.abs(1 - 2 * (r + .5) / n);
         const fill = t.familyColor(
-          Math.max(0, Math.min(1, .5 + (u - .5) * span)));
+          Math.max(0, Math.min(1, .5 + (u - .5) * span)), (r + .5) / n);
         famTint.set(fid, {
           fill, text: famText(fill),
           label: t.kindColor("direction").label,
