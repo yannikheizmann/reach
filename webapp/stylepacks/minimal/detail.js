@@ -432,44 +432,42 @@ export const DetailPanel = {
   },
 
   /** the connections overview as a top-down tree: a dot for
-   *  the node we are on, strands dropping away beneath it,
-   *  and each connection's name written down its own strand —
-   *  rose strands lead out, ink strands come in */
+   *  the node we are on, the graph's own connector lines
+   *  dropping away beneath it, and each connection's name
+   *  written straight down its strand — a small arrow at the
+   *  top marks whether it leads out or comes in */
   _connViz(rest) {
     const { model } = this.ctx.getState();
     const n = rest.length;
     const info = rest.map(([e, dir]) => {
       const oid = dir === "out" ? e.to : e.from;
       const o = model.get(oid);
-      return { id: oid, dir,
+      return { id: oid, arrow: dir === "out" ? "→" : "←",
                name: (o && o.title) || oid, note: e.note || "" };
     });
     const chars = Math.max(...info.map(r =>
       r.name.length + (r.note ? r.note.length + 2 : 0)));
-    const H = Math.max(110, 46 + chars * 7 + 34);
-    const spread = n === 1 ? 9 : Math.min(28, 5 + n * 2.4);
-    const cx = 310, cy = 14;
-    let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
+    const W = 620, cy = 10, ry = 40;
+    const H = ry + chars * 7 + 34;
+    const x = (i) => n === 1 ? W / 2 : 40 + i * (W - 80) / (n - 1);
+    let inner = `<circle class="conn-root" cx="${W / 2}" cy="${cy}" r="4"/>`;
     info.forEach((r, i) => {
-      const t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;   // −1 … 1
-      const th = t * spread * Math.PI / 180;           // from straight down
-      const L = 14 + (r.name.length + (r.note ? r.note.length + 2 : 0)) * 7;
-      const sin = Math.sin(th), cos = Math.cos(th);
-      const tx = cx + sin * 12, ty = cy + cos * 12;
-      inner += `<line class="conn-strand ${r.dir}"` +
-        ` x1="${cx + sin * 8}" y1="${cy + cos * 8}"` +
-        ` x2="${cx + sin * L}" y2="${cy + cos * L}"/>` +
-        `<text class="edge-link ${r.dir}" data-id="${r.id}"` +
-        ` x="${tx}" y="${ty}" transform="rotate(${90 - t * spread} ${tx} ${ty})">` +
+      const xi = x(i);
+      const L = chars * 7 + 12;
+      inner += `<polyline class="conn-strand"` +
+        ` points="${W / 2},${cy + 6} ${xi},${ry - 6} ${xi},${ry + L}"/>` +
+        `<text class="conn-arrow" x="${xi}" y="${ry - 12}"` +
+        ` text-anchor="middle">${r.arrow}</text>` +
+        `<text class="edge-link" data-id="${r.id}"` +
+        ` x="${xi - 5}" y="${ry + 6}"` +
+        ` transform="rotate(90 ${xi - 5} ${ry + 6})">` +
         esc(r.name) +
         (r.note
           ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
           : "") +
         `</text>`;
     });
-    return `<svg class="conn-viz" viewBox="0 0 620 ${H}">${inner}</svg>` +
-      `<div class="conn-legend"><span class="lg-out">→</span> leads out` +
-      ` · <span class="lg-in">←</span> comes in</div>`;
+    return `<svg class="conn-viz" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
   },
 
   /** re-open the folds this node's view was left with — the
