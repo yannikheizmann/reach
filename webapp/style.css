@@ -192,9 +192,9 @@ body {
   transition: transform .46s cubic-bezier(.65, 0, .35, 1); }
 #app-canvas g.badge.lift .badge-dot {
   /* the lift must clear the node's edge by a real margin: the
-     halo's half is 9.5 x 2.15 = 20.4, so -30 leaves ~9.6 units
+     halo's half is 9.5 x 2.15 = 20.4, so -40 leaves ~19.6 units
      of air between the bar's bottom and the node's crown */
-  transform: translateY(-30px) scale(2.15); }
+  transform: translateY(-40px) scale(2.15); }
 /* the bar around the lifted dot — soft chrome, the strip the
    dot sits on; invisible at rest, breathing in with the lift */
 #app-canvas .badge-bar {
