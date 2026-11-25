@@ -186,6 +186,9 @@ export const Renderer = {
         if (d === 1 && famTint.has(cur)) famTint.set(id, famTint.get(cur));
       }
     }
+    // the panel reads it to draw every connection in the very
+    // color its node wears here — one source of truth
+    state.famTint = famTint;
     // the fixed view's depth fade: rings beyond the framed layer
     // turn to ghosts, brighter towards the middle. An attribute
     // chip inherits its OWNER's layer — it sits beside it.

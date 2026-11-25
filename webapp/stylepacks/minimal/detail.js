@@ -435,10 +435,10 @@ export const DetailPanel = {
    *  the node we are on, a sigmoid connector (the graph's own
    *  strand style) running from it to the top of each
    *  connection's name — wrapped like a node label, written
-   *  bottom-up in short lines, every line leaning the same
-   *  slight way: bottoms left, tops right */
+   *  bottom-up in short vertical lines — each block framed in
+   *  the very fill and border its node wears on the graph */
   _connViz(rest) {
-    const { model } = this.ctx.getState();
+    const { model, famTint } = this.ctx.getState();
     const wrap = (s, max) => {
       const out = [];
       let cur = "";
@@ -470,9 +470,6 @@ export const DetailPanel = {
                name: (o && o.title) || oid, note: e.note || "" };
     }).map(r => ({ ...r, lines: linesFor(r.name) }));
     const LH = 17, ADV = 7;             // column pitch, per-char descent
-    const LEAN = 8;                     // one common tilt, degrees:
-    // bottoms left, tops right
-    const rad = LEAN * Math.PI / 180;
     const content = info.reduce((s, r) => s + r.lines.length * LH, 0);
     // the blocks spread over 80% of the column width
     const W = Math.max(620, Math.ceil(content / 0.8) + 40);
@@ -488,6 +485,10 @@ export const DetailPanel = {
       r.lines.map((_, j) => colLen(r, j))));
     const H = top + maxLen + 34;
     const midy = (cy + 6 + top - 24) / 2;
+    // nodes that ride no family ramp (papers and other chips)
+    // carry their kind color on the graph — take it from there
+    const kindColor = this.ctx.app.registry.resolve("Theme")
+      .tokens().kindColor;
     let x = info.length === 1
       ? (W - info[0].lines.length * LH) / 2 : 0.1 * W;
     let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
@@ -495,20 +496,34 @@ export const DetailPanel = {
       const k = r.lines.length;
       const blockCx = x + k * LH / 2;
       const lens = r.lines.map((_, j) => colLen(r, j));
-      const avg = lens.reduce((a, b) => a + b, 0) / k;
-      // the sigmoid arrives over the leaning tops of the block
-      const sx = blockCx + 5 + Math.sin(rad) * avg;
+      const sx = blockCx + 5;
       let g = `<path class="conn-strand"` +
         ` d="M ${cx},${cy + 6}` +
         ` C ${cx},${midy} ${sx},${midy} ${sx},${top - 24}"/>`;
+      // each block wears its node: the same family fill and
+      // border it carries on the main graph, drawn around it.
+      // The hub is a bare ink stack (no fill, ink outline);
+      // nodes off the family ramp (papers, chips) wear their
+      // kind color as the border
+      const fam = famTint && famTint.get(r.id);
+      const isRoot = model.rootId() === r.id;
+      const kc = !fam && !isRoot &&
+        kindColor((model.get(r.id) || {}).kind);
+      g += `<rect class="conn-frame"` +
+        ` x="${blockCx - k * LH / 2 - 10}" y="${top - 10}"` +
+        ` width="${k * LH + 20}" height="${Math.max(...lens) + 20}"` +
+        ` rx="5" style="${fam
+          ? `fill:${fam.fill};stroke:${fam.text}`
+          : isRoot
+            ? "fill:none;stroke:var(--fg)"
+            : `fill:${kc.fill};fill-opacity:.15;stroke:${kc.fill}`}"/>`;
       r.lines.forEach((line, j) => {
-        // bottom-end anchor: the text reads upward, leaning
-        // the one common way
+        // bottom-end anchor: the text reads upward, vertical
         const ax = blockCx - k * LH / 2 + j * LH + LH / 2 + 5;
         const ay = top + lens[j];
         g += `<text class="edge-link" data-id="${r.id}"` +
           ` x="${ax}" y="${ay}"` +
-          ` transform="rotate(${270 + LEAN} ${ax} ${ay})">` +
+          ` transform="rotate(270 ${ax} ${ay})">` +
           esc(line) +
           (j === k - 1 && r.note
             ? `<tspan class="conn-note" dx="4">${esc(r.note)}</tspan>`
