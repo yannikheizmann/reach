@@ -238,6 +238,12 @@ body {
   width: 1px; height: 16px; background: var(--border);
   transform: translateY(-50%);
 }
+/* Safari-like: a separator disappears when the tab on either
+   side of it is hovered or selected */
+.tab:hover::before, .tab.active::before,
+.tab:hover + .tab::before, .tab.active + .tab::before {
+  content: none;
+}
 .tab {
   position: relative;
   display: flex; align-items: center; gap: 8px;
