@@ -1,7 +1,9 @@
 /**
- * stylepacks/minimal — DetailPanel: a plain white sheet showing
- * the selected node — title, summary, rendered content doc,
- * files, and connections as clickable links.
+ * stylepacks/minimal — DetailPanel: a reading surface showing a
+ * node — title, abstract, rendered content doc, and connections
+ * as clickable links. A literature PAPER opens as its own tab
+ * inside the panel: the real title from the bib entry, the
+ * abstract, the authors — the fixed view stays where it is.
  */
 export const DetailPanel = {
   meta: { name: "minimal/sheet", kind: "DetailPanel" },
@@ -14,6 +16,7 @@ export const DetailPanel = {
          <button class="detail-close" title="close (Esc)">✕</button>
          <h2 class="detail-title"></h2>
          <p class="detail-summary"></p>
+         <p class="detail-authors" hidden></p>
          <div class="detail-fold" hidden>
            <button class="detail-fold-head" aria-expanded="false">
              <svg class="detail-fold-chv" width="9" height="9"
@@ -43,11 +46,18 @@ export const DetailPanel = {
 
   show(node) {
     const { model } = this.ctx.getState();
+    const kids = model.children(node.id);
+    // a literature PAPER (a leaf — bundles have children) opens
+    // as its own tab in the panel, not as the selected node
+    if (node.kind === "literature" && !(kids && kids.length))
+      return this._showPaper(node);
     const el = this.el;
     el.classList.add("open");
     el.querySelector(".detail-title").textContent = node.title;
-    el.querySelector(".detail-summary").textContent =
-      this._abstract(node);
+    const abs = el.querySelector(".detail-summary");
+    abs.textContent = this._abstract(node);
+    abs.hidden = !abs.textContent;
+    el.querySelector(".detail-authors").hidden = true;
     // the .summary text sits in one collapsible section — the
     // open/closed state persists while browsing from node to node
     if (node.summaryDoc) {
@@ -56,15 +66,64 @@ export const DetailPanel = {
     } else {
       this._fold.hidden = true;
     }
-    // connections split by what they lead to: literature folds
-    // away into its own dropdown, everything else stays open
-    // under connections
+    this._sections.innerHTML = this._connections(node, false);
+    this._bindLinks();
+    this._inner.scrollTop = 0;
+  },
+
+  /** a paper's tab: the real title from the bib entry, the
+   *  abstract underneath it, the authors and venue below — and
+   *  never the note's prose. Back returns to the selection. */
+  _showPaper(node) {
+    const { model, selection } = this.ctx.getState();
+    const el = this.el;
+    el.classList.add("open");
+    el.querySelector(".detail-title").textContent =
+      node.paperTitle || node.title;
+    const abs = el.querySelector(".detail-summary");
+    abs.textContent = node.abstract || "";
+    abs.hidden = !abs.textContent;
+    const au = el.querySelector(".detail-authors");
+    const who = [];
+    if (node.authors && node.authors.length)
+      who.push(node.authors.join(", "));
+    const venue = [node.venue, node.year].filter(Boolean).join(", ");
+    if (venue) who.push(venue);
+    au.textContent = who.join(" — ");
+    au.hidden = !who.length;
+    this._fold.hidden = true;
+    let html = "";
+    if (selection && selection !== node.id) {
+      const sel = model.get(selection);
+      html += `<div class="detail-back" data-id="${selection}">` +
+        `← back to ${sel ? sel.title : selection}</div>`;
+    }
+    html += this._connections(node, true);
+    this._sections.innerHTML = html;
+    const back = this._sections.querySelector(".detail-back");
+    if (back)
+      back.addEventListener("click", () =>
+        this.show(this.ctx.getState().model.get(back.dataset.id)));
+    this._bindLinks();
+    this._inner.scrollTop = 0;
+  },
+
+  /** connections html: everything else stays open under
+   *  connections; literature folds away into its own dropdown
+   *  that opens the LIST of literature — a bundle never appears
+   *  itself, its papers are the entries; a paper reached
+   *  directly (cites) is its own entry */
+  _connections(node, excludeParent) {
+    const { model } = this.ctx.getState();
     const outs = model.incident(node.id).filter(e => e.from === node.id);
     const ins = model.incident(node.id).filter(e => e.to === node.id);
     const lit = [], rest = [];
     for (const [e, dir] of [...outs.map(e => [e, "out"]),
                             ...ins.map(e => [e, "in"])]) {
-      const other = model.get(dir === "out" ? e.to : e.from);
+      const oid = dir === "out" ? e.to : e.from;
+      // a paper's own bundle is its shelf, not a connection
+      if (excludeParent && oid === node.parent) continue;
+      const other = model.get(oid);
       (other && other.kind === "literature" ? lit : rest).push([e, dir]);
     }
     const row = ([e, dir]) => {
@@ -76,10 +135,6 @@ export const DetailPanel = {
         (e.note ? `<span class="edge-note">${e.note}</span>` : "") +
         `</div>`;
     };
-    // the literature dropdown opens the LIST of literature: a
-    // bundle (the _literature child) never appears itself — its
-    // papers are the entries; a paper reached directly (cites)
-    // is its own entry
     const seen = new Set(), entries = [];
     for (const [e, dir] of lit) {
       const oid = dir === "out" ? e.to : e.from;
@@ -89,9 +144,10 @@ export const DetailPanel = {
     }
     const litRow = (id) => {
       const n = model.get(id);
-      return `<div class="edge-row">` +
+      return `<div class="edge-row lit-row">` +
+        `<span class="lit-dot">•</span>` +
         `<span class="edge-link" data-id="${id}">` +
-        `${n ? n.title : id}</span></div>`;
+        `${n ? (n.paperTitle || n.title) : id}</span></div>`;
     };
     const fold = (label, rows) =>
       `<div class="detail-fold"><button class="detail-fold-head"` +
@@ -106,10 +162,24 @@ export const DetailPanel = {
         rest.map(row).join("") + `</div>`;
     if (entries.length)
       html += fold("literature", entries.map(litRow).join(""));
-    this._sections.innerHTML = html;
+    return html;
+  },
+
+  /** links route by what they lead to: a paper opens the next
+   *  tab right here in the panel; anything else is selected —
+   *  the fixed view pans to it */
+  _bindLinks() {
+    const { model } = this.ctx.getState();
     this._sections.querySelectorAll(".edge-link").forEach(s =>
-      s.addEventListener("click", () => this.ctx.select(s.dataset.id)));
-    this._inner.scrollTop = 0;
+      s.addEventListener("click", () => {
+        const id = s.dataset.id;
+        const n = model.get(id);
+        const kids = model.children(id);
+        if (n && n.kind === "literature" && !(kids && kids.length))
+          this._showPaper(n);
+        else
+          this.ctx.select(id);
+      }));
   },
 
   /** the node's abstract: the opening text of its .meta body —

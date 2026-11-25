@@ -273,6 +273,21 @@ body {
   gap: 7px; align-items: baseline; flex-wrap: wrap; }
 .edge-link { color: var(--accent); cursor: pointer;
   text-decoration: underline dotted; }
+/* a paper's tab: who wrote it, where — set small under the
+   abstract; back returns to the selected node */
+.detail-authors {
+  margin: 0 0 22px;
+  font: 400 clamp(14px, 1.05vw, 21px)/1.5 var(--lmr, Georgia, serif);
+  font-style: italic; color: var(--fg-dim);
+}
+.detail-back {
+  font: 500 clamp(11px, .86vw, 17px) var(--mono);
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg-dim); cursor: pointer;
+  padding: 4px 0; margin: 0 0 12px; width: fit-content;
+}
+.detail-back:hover { color: var(--rose, var(--fg)); }
+.lit-dot { color: var(--rose, var(--accent)); flex: none; }
 .edge-type { font: 500 clamp(11px, .86vw, 17px) var(--mono);
   border: 1px solid var(--border);
   border-radius: 999px; padding: 1px 8px; color: var(--fg-dim); }

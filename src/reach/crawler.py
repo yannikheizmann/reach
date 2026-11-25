@@ -310,6 +310,11 @@ def parse_bibtex(text):
 
 
 def _bib_fields(body):
+    # % comment lines (line-start, the corpus annotates entries
+    # with them) are dropped before parsing — otherwise they glue
+    # themselves onto the first field's key and lose it
+    body = "\n".join(l for l in body.splitlines()
+                     if not l.lstrip().startswith("%"))
     parts, depth, quote, cur = [], 0, False, []
     for ch in body:
         if ch == "{" and not quote:
@@ -373,38 +378,54 @@ def _http_get(url, timeout):
         raise
 
 
-def fetch_arxiv(aid, cache_path, timeout=30):
-    """The public abstract of an arXiv paper (the node's descriptor
-    when no note is given). Cached under _literature/.cache/<key>.txt
-    so repeated crawls stay offline; failures warn and continue."""
-    if os.path.isfile(cache_path):
-        return read_text(cache_path)
-    url = "https://export.arxiv.org/api/query?id_list=" + aid
-    xml = None
-    for attempt in range(3):
-        try:
-            xml = _http_get(url, timeout)
-            break
-        except Exception as e:
-            if attempt == 2:
-                print("  warning: could not fetch the arXiv abstract "
-                      "for %s (%s) — node keeps its bib metadata"
-                      % (aid, e))
-                return ""
-            time.sleep(10)  # arXiv throttles aggressively; back off
-    if not xml:
-        return ""
-    tm = re.search(r"<entry>.*?<title>(.*?)</title>", xml, re.S)
-    sm = re.search(r"<summary>(.*?)</summary>", xml, re.S)
-    if not sm:
-        return ""
-    abstract = re.sub(r"\s+", " ", sm.group(1)).strip()
-    title = re.sub(r"\s+", " ", tm.group(1)).strip() if tm else ""
-    out = (title + "\n\n" + abstract).strip()
-    os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-    with open(cache_path, "w", encoding="utf-8") as f:
-        f.write(out)
-    return out
+def fetch_arxiv_many(pairs, timeout=30):
+    """Batched public abstracts for a whole _literature bundle:
+    one request per ~40 ids (arXiv throttles single-id queries),
+    every answer cached under _literature/.cache/<key>.txt so
+    repeated crawls stay offline. Failures warn once and
+    continue — the papers keep their bib metadata, no abstract."""
+    todo = {}
+    for aid, cache_path in pairs:
+        if os.path.isfile(cache_path):
+            continue
+        # the request usually carries no version; the answer does
+        todo[re.sub(r"v\d+$", "", aid)] = cache_path
+    items = list(todo.items())
+    for i in range(0, len(items), 40):
+        chunk = dict(items[i:i + 40])
+        xml = None
+        for attempt in range(3):
+            try:
+                xml = _http_get(
+                    "https://export.arxiv.org/api/query?max_results=100"
+                    "&id_list=" + ",".join(chunk), timeout)
+                break
+            except Exception as e:
+                if attempt == 2:
+                    print("  warning: could not fetch %d arXiv "
+                          "abstracts (%s) — those papers keep their "
+                          "bib metadata" % (len(chunk), e))
+                    break
+                time.sleep(10)  # arXiv throttles; back off
+        if not xml:
+            continue
+        for m in re.finditer(r"<entry>(.*?)</entry>", xml, re.S):
+            body = m.group(1)
+            im = re.search(r"<id>\s*http://arxiv.org/abs/([^<]+)</id>",
+                           body)
+            sm = re.search(r"<summary>(.*?)</summary>", body, re.S)
+            tm = re.search(r"<title>(.*?)</title>", body, re.S)
+            if not im or not sm:
+                continue
+            aid = re.sub(r"v\d+$", "", im.group(1).strip())
+            cache_path = chunk.get(aid)
+            if not cache_path:
+                continue
+            abstract = re.sub(r"\s+", " ", sm.group(1)).strip()
+            title = re.sub(r"\s+", " ", tm.group(1)).strip() if tm else ""
+            os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+            with open(cache_path, "w", encoding="utf-8") as f:
+                f.write((title + "\n\n" + abstract).strip())
 
 
 class Graph:
@@ -683,9 +704,25 @@ class Graph:
         one node per entry; a sibling <key>.md note becomes the
         node's content; <key>.pdf attachments ride along in the file
         list; the `references` field draws cites edges between works
-        that are BOTH present (not all cited papers need to join)."""
+        that are BOTH present (not all cited papers need to join).
+
+        Every entry also carries the paper's own record for the
+        detail panel: the real title, authors and venue from the
+        bib, and the abstract — the agent's `abstract:` front
+        matter in the note when it wrote one, else the fetched
+        public abstract. An absent abstract stays absent; the
+        note's prose is never an abstract."""
         bib = parse_bibtex(read_text(os.path.join(cpath,
-                                                   "references.bib")))
+                                                  "references.bib")))
+        # warm the whole bundle's abstract cache in a couple of
+        # batched requests before the per-entry loop
+        wanted = []
+        for e in bib:
+            aid = arxiv_id_from(e["fields"].get("url") or "")
+            if aid:
+                wanted.append((aid, os.path.join(
+                    cpath, ".cache", e["key"] + ".txt")))
+        fetch_arxiv_many(wanted)
         for e in bib:
             f = e["fields"]
             nid = crel + "/" + e["key"]
@@ -696,6 +733,21 @@ class Graph:
             aid = arxiv_id_from(f.get("url") or "")
             title = clean_bibtex(f.get("title")) or e["key"]
             summary = f.get("year")
+            ab = ""
+            if aid:
+                cache = os.path.join(cpath, ".cache", e["key"] + ".txt")
+                if os.path.isfile(cache):
+                    ab = read_text(cache)
+            # the abstract: the agent's `abstract:` front matter in
+            # the note when it wrote one, else the fetched public
+            # abstract — never invented, never the note's prose
+            abstract = ""
+            if note_text:
+                nfm, _ = parse_front_matter(note_text)
+                abstract = str(nfm.get("abstract") or "").strip()
+            if not abstract and ab:
+                _, _, abstract = ab.partition("\n\n")
+                abstract = abstract.strip()
             if note_text:
                 # title + description from the note (like every node)
                 content = note_text
@@ -713,11 +765,9 @@ class Graph:
                     links.append("[paper page](%s)" % f["url"])
                 if aid:
                     links.append("[pdf](https://arxiv.org/pdf/%s)" % aid)
-                ab = fetch_arxiv(aid, os.path.join(
-                    cpath, ".cache", e["key"] + ".txt")) if aid else ""
                 if ab:
-                    _t, _, abstract = ab.partition("\n\n")
-                    summary = abstract
+                    _t, _, fetched = ab.partition("\n\n")
+                    summary = fetched
                 head = " · ".join(x for x in
                                   [clean_bibtex(f.get("author") or ""),
                                    f.get("year") or ""] if x)
@@ -737,6 +787,17 @@ class Graph:
                 "status": None, "summary": summary,
                 "doc": None, "docText": content, "files": files,
                 "isFile": True,
+                # the paper's own record — what the detail panel
+                # shows when a paper opens
+                "paperTitle": clean_bibtex(f.get("title")) or None,
+                "authors": [clean_bibtex(a).strip()
+                            for a in (f.get("author") or "")
+                            .split(" and ") if a.strip()] or None,
+                "venue": clean_bibtex(f.get("journal")
+                                      or f.get("booktitle")
+                                      or "") or None,
+                "year": f.get("year") or None,
+                "abstract": abstract or None,
             }
             self.edges.append({"from": crel, "to": nid,
                                "type": "contains", "note": "",
@@ -760,6 +821,7 @@ class Graph:
                 continue
             relf = crel + "/" + rf
             rtext = read_text(os.path.join(cpath, rf))
+            rfm, _ = parse_front_matter(rtext)
             self.nodes[relf] = {
                 "id": relf, "parent": crel, "depth": depth,
                 "path": relf, "kind": LiteratureNode.kind,
@@ -768,6 +830,8 @@ class Graph:
                 or display_title_from_slug(rf[:-3]),
                 "status": None, "summary": None, "doc": None,
                 "docText": rtext, "files": [], "isFile": True,
+                "abstract": str(rfm.get("abstract") or "").strip()
+                or None,
             }
             self.edges.append({"from": crel, "to": relf,
                                "type": "contains", "note": "",
