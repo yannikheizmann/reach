@@ -445,16 +445,21 @@ export const DetailPanel = {
   },
 
   /** a literature bundle's papers as a SUBGRAPH, grouped by what
-   *  the papers are ABOUT: their titles (the claim) plus the id's
-   *  own slug (the identity), tf-idf scored inside the bundle —
-   *  terms rare among THESE papers weigh
-   *  most, so a precise research node's literature sorts itself.
+   *  the papers are ABOUT: the author's own bib keywords when
+   *  the entries carry them (sharpest, weight 4), then the
+   *  titles (the claim, 2), plus the id's own slug (the
+   *  identity, 2) — tf-idf scored inside the bundle, so terms
+   *  rare among THESE papers weigh most and a precise research
+   *  node's literature sorts itself.
    *  Each group rides the rings as a run: its keyword hangs
    *  inside the head of a green bracket spanning its papers —
    *  the cluster structure, drawn — with the papers in year
    *  order; the runs flow around the research node the bundle
    *  belongs to in one
-   *  continuous spiral. Citations run dashed on top, wherever
+   *  continuous spiral, ORDERED by topic affinity — related
+   *  topics sit together — and each topic's closest relative,
+   *  when the spiral keeps them apart, is tied to it by a
+   *  dotted strand. Citations run dashed on top, wherever
    *  they land — statements, the canvas grammar. Every width is
    *  measured with the real fonts. */
   _litGraph(node) {
@@ -522,14 +527,21 @@ export const DetailPanel = {
       .filter(w => !STOP.has(w)).map(fold);
     const docs = new Map();          // paper -> term counts
     const titleW = new Map();        // paper -> its TITLE terms
+    const kwPh = new Map();          // paper -> author keyword phrases
     for (const p of papers) {
       const n = model.get(p);
       const tw = words(scrub(n.paperTitle || n.title));
       titleW.set(p, tw.length >= 2 ? new Set(tw) : new Set());
+      const ph = (n.keywords || [])
+        .map(k => k.toLowerCase().trim()).filter(Boolean);
+      kwPh.set(p, ph);
       const tf = new Map();
       const bump = (w, k) => tf.set(w, (tf.get(w) || 0) + k);
-      // the title is the claim — its terms count twice; a
-      // placeholder defers to the slug
+      // the author's own keywords are the sharpest claim, then
+      // the title; a placeholder title defers to the slug.
+      // Abstracts were measured too noisy for the vectors —
+      // they merged papers over boilerplate, not topics
+      for (const k of ph) for (const w of words(k)) bump(w, 4);
       if (tw.length >= 2) for (const w of tw) bump(w, 2);
       for (const w of slug(p)) bump(w, 2);
       docs.set(p, tf);
@@ -582,14 +594,32 @@ export const DetailPanel = {
       cl.splice(bj, 1);
     }
     // a group is named by its most characteristic term: common
-    // inside the group, rare across the bundle — title terms only,
-    // the slug is identity, not topic
+    // inside the group, rare across the bundle. The author's
+    // own keywords come first — when the group shares one, it
+    // beats anything we could derive — then title terms; the
+    // slug is identity, not topic
     const name = (ps) => {
+      const ph = new Map();
+      for (const p of ps)
+        for (const k of kwPh.get(p) || []) {
+          const ws = words(k);
+          if (!ws.length) continue;
+          const e = ph.get(k) || { k: 0, sc: 0 };
+          e.k++; e.sc += ws.reduce((a, w) => a + idf(w), 0) / ws.length;
+          ph.set(k, e);
+        }
+      let best = "", bw = -1;
+      for (const [k, e] of ph) {
+        if (e.k < 2 && ps.length >= 2) continue;
+        const sc = (e.k / ps.length) * (e.sc / e.k);
+        if (sc > bw) { bw = sc; best = k; }
+      }
+      if (best) return best;
       const cnt = new Map();
       for (const p of ps)
         for (const w of titleW.get(p))
           cnt.set(w, (cnt.get(w) || 0) + 1);
-      let best = "", bw = -1;
+      bw = -1;
       for (const [w, k] of cnt) {
         const sc = (k / ps.length) * idf(w);
         if (sc > bw) { bw = sc; best = w; }
@@ -612,6 +642,47 @@ export const DetailPanel = {
         (a.kw < b.kw ? -1 : 1));
     const singles = cl.filter(c => c.length === 1).map(c => c[0])
       .sort((a, b) => yearOf(a) - yearOf(b) || (a < b ? -1 : 1));
+    // ---- topics have relatives: the average resemblance
+    // between the groups' papers. The runs ride the spiral
+    // ordered by it — related topics sit together — and each
+    // topic's closest relative, when the spiral keeps them
+    // apart, is tied to it by a dotted strand
+    const aff = (g, h) => {
+      let s = 0;
+      for (const a of g.ps) for (const b of h.ps) s += sim(a, b);
+      return s / (g.ps.length * h.ps.length);
+    };
+    const chain = [];
+    if (groups.length) {
+      chain.push(groups[0]);
+      const pool = groups.slice(1);
+      while (pool.length) {
+        const cur = chain[chain.length - 1];
+        pool.sort((x, y) => aff(cur, y) - aff(cur, x) ||
+          y.ps.length - x.ps.length || (x.kw < y.kw ? -1 : 1));
+        chain.push(pool.shift());
+      }
+    }
+    const posIn = new Map(chain.map((g, i) => [g, i]));
+    const rel = [];
+    {
+      const seen = new Set();
+      for (const g of chain) {
+        let bf = null, bA = .05;
+        for (const h of chain) {
+          if (h === g) continue;
+          const A = aff(g, h);
+          if (A > bA) { bA = A; bf = h; }
+        }
+        if (!bf || Math.abs(posIn.get(g) - posIn.get(bf)) <= 1)
+          continue;
+        const key = g.kw < bf.kw ? g.kw + "|" + bf.kw
+          : bf.kw + "|" + g.kw;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        rel.push([g, bf]);
+      }
+    }
     // ---- the run: groups as inline section headers, their
     // papers in year order behind them, singletons trailing ----
     mctx.font = `400 10px ${ui}`;
@@ -641,7 +712,7 @@ export const DetailPanel = {
       kwW.set(g, Math.max(30, mctx.measureText(g.kw).width + 4));
     const GAP = 12;
     const seq = [];
-    for (const g of groups) {
+    for (const g of chain) {
       seq.push({ g, w: kwW.get(g) + KW_GAP });
       for (const p of g.ps) seq.push({ p, w: LW.get(p) });
     }
@@ -751,6 +822,22 @@ export const DetailPanel = {
         `${((y0 + y1) / 2 * .6).toFixed(1)}` +
         ` ${x1.toFixed(1)},${y1.toFixed(1)}"/>`);
     }
+    // the affinity strands: keyword to keyword, dotted green —
+    // each attaches where its keywords hang, inside the bands
+    const kwAt = (gr) => {
+      const a = ang.get(gr);
+      return pol(a, rad.get(gr) - 17);
+    };
+    const affs = [];
+    for (const [g, h] of rel) {
+      const [x0, y0] = kwAt(g), [x1, y1] = kwAt(h);
+      affs.push(`<path class="lit-aff" data-ka="${esc(g.kw)}"` +
+        ` data-kb="${esc(h.kw)}"` +
+        ` d="M${x0.toFixed(1)},${y0.toFixed(1)}` +
+        `Q${((x0 + x1) / 2 * .6).toFixed(1)},` +
+        `${((y0 + y1) / 2 * .6).toFixed(1)}` +
+        ` ${x1.toFixed(1)},${y1.toFixed(1)}"/>`);
+    }
     const items = [];
     for (const it of seq) {
       const k = it.p || it.g, a = ang.get(k);
@@ -784,7 +871,8 @@ export const DetailPanel = {
     const rMax = ringsIt.length ? ringsIt[ringsIt.length - 1].r : R0;
     const E = Math.ceil(rMax + 34);
     return `<svg class="lit-graph" viewBox="${-E} ${-E} ${2 * E} ${2 * E}">` +
-      `${strands.join("")}${arcs.join("")}${items.join("")}${core}</svg>`;
+      `${strands.join("")}${affs.join("")}${arcs.join("")}` +
+      `${items.join("")}${core}</svg>`;
   },
 
   /** the connections overview: a dot for the node we are on in

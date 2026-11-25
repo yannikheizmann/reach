@@ -819,6 +819,11 @@ class Graph:
                 # the paper's own record — what the detail panel
                 # shows when a paper opens
                 "paperTitle": clean_bibtex(f.get("title")) or None,
+                # the author's own topic words, when the entry
+                # carries them — the sharpest clustering signal
+                "keywords": [k.strip() for k in re.split(
+                    r"[;,]", clean_bibtex(f.get("keywords") or ""))
+                    if k.strip()] or None,
                 "authors": [clean_bibtex(a).strip()
                             for a in (f.get("author") or "")
                             .split(" and ") if a.strip()] or None,
