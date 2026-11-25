@@ -361,6 +361,9 @@ body {
 /* the pdf dropdown: the paper in the browser's own viewer; the
    fold head carries the two ways out */
 .pdf-actions { margin-left: auto; display: flex; gap: 16px; }
+/* the dropdown waits greyed until the server confirms the pdf
+   is servable; a 404 removes it before it is ever clickable */
+.pdf-wait .detail-fold-head { opacity: .45; pointer-events: none; }
 .pdf-act { text-transform: none; letter-spacing: normal;
   font-weight: 400; color: var(--fg-dim); cursor: pointer;
   text-decoration: underline dotted; }

@@ -310,32 +310,56 @@ export const DetailPanel = {
       html += this._pdfFold(node);
     html += this._connections(node, true);
     this._sections.innerHTML = html;
-    this._sections.querySelectorAll(".pdf-act").forEach(a =>
-      a.addEventListener("click", () =>
-        a.dataset.act === "browser"
-          ? window.open("/pdf/" + encodeURIComponent(node.id), "_blank")
-          : this._openPdfTab(node.id)));
     this._restoreFolds();
     this._bindLinks();
+    if (node.pdf)
+      this._probePdf(node);
     this._inner.scrollTop = 0;
   },
 
-  /** the pdf dropdown under the abstract: the paper itself,
-   *  rendered by the browser's viewer (zoom, search); the head
-   *  carries the two ways out — a browser tab, a reach tab */
+  /** the pdf dropdown under the abstract: mounted greyed while
+   *  the server is asked whether the paper is servable — a real
+   *  viewer (and the two ways out) only appears on a 200; a 404
+   *  removes the dropdown entirely, never a broken viewer */
   _pdfFold(node) {
+    return `<div class="detail-fold pdf-wait">` +
+      `<button class="detail-fold-head" aria-expanded="false">` +
+      `<svg class="detail-fold-chv" width="9" height="9"` +
+      ` viewBox="0 0 8 8"><path d="M2 1l4 3-4 3" fill="none"` +
+      ` stroke="currentColor" stroke-width="1.4"/></svg>` +
+      `<span>pdf</span></button>` +
+      `<div class="detail-fold-body"><div class="pdf-slot"></div>` +
+      `</div></div>`;
+  },
+
+  _probePdf(node) {
     const url = "/pdf/" + encodeURIComponent(node.id);
-    return `<div class="detail-fold"><button class="detail-fold-head"` +
-      ` aria-expanded="false"><svg class="detail-fold-chv" width="9"` +
-      ` height="9" viewBox="0 0 8 8"><path d="M2 1l4 3-4 3"` +
-      ` fill="none" stroke="currentColor" stroke-width="1.4"/></svg>` +
-      `<span>pdf</span><span class="pdf-actions">` +
-      `<span class="pdf-act" data-act="browser">browser ↗</span>` +
-      `<span class="pdf-act" data-act="tab">reach tab</span>` +
-      `</span></button>` +
-      `<div class="detail-fold-body"><div>` +
-      `<iframe class="pdf-frame" src="${url}"></iframe>` +
-      `</div></div></div>`;
+    fetch(url, { method: "HEAD" })
+      .then(r => {
+        const fold = this._sections.querySelector(".pdf-wait");
+        if (!fold || this._shownId !== node.id) return;
+        if (!r.ok)
+          return fold.remove();   // nothing to show, no dropdown
+        fold.classList.remove("pdf-wait");
+        const head = fold.querySelector(".detail-fold-head");
+        const acts = document.createElement("span");
+        acts.className = "pdf-actions";
+        acts.innerHTML =
+          `<span class="pdf-act" data-act="browser">browser ↗</span>` +
+          `<span class="pdf-act" data-act="tab">reach tab</span>`;
+        head.appendChild(acts);
+        acts.querySelectorAll(".pdf-act").forEach(a =>
+          a.addEventListener("click", () =>
+            a.dataset.act === "browser"
+              ? window.open(url, "_blank")
+              : this._openPdfTab(node.id)));
+        fold.querySelector(".pdf-slot").innerHTML =
+          `<iframe class="pdf-frame" src="${url}"></iframe>`;
+      })
+      .catch(() => {
+        const fold = this._sections.querySelector(".pdf-wait");
+        if (fold && this._shownId === node.id) fold.remove();
+      });
   },
 
   /** a reach tab that IS the pdf — history entries carry the

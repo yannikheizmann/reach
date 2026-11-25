@@ -1293,6 +1293,15 @@ class _NoCacheHandler(SimpleHTTPRequestHandler):
             return self._pdf(urllib.parse.unquote(self.path[5:]))
         SimpleHTTPRequestHandler.do_GET(self)
 
+    def do_HEAD(self):
+        # the panel asks before it mounts a viewer: a 200 here
+        # means the pdf is servable (an uncached arXiv one is
+        # downloaded right now, so the answer is honest)
+        if self.path.startswith("/pdf/"):
+            return self._pdf(urllib.parse.unquote(self.path[5:]),
+                             head=True)
+        SimpleHTTPRequestHandler.do_HEAD(self)
+
     def _not_found(self, msg):
         body = msg.encode("utf-8")
         self.send_response(404)
@@ -1301,16 +1310,16 @@ class _NoCacheHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _send_pdf(self, path):
-        with open(path, "rb") as f:
-            data = f.read()
+    def _send_pdf(self, path, head=False):
         self.send_response(200)
         self.send_header("Content-Type", "application/pdf")
-        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Content-Length", str(os.path.getsize(path)))
         self.end_headers()
-        self.wfile.write(data)
+        if not head:
+            with open(path, "rb") as f:
+                self.wfile.write(f.read())
 
-    def _pdf(self, nid):
+    def _pdf(self, nid, head=False):
         try:
             with open(os.path.join("data", "pdfs.json"),
                       encoding="utf-8") as f:
@@ -1321,7 +1330,7 @@ class _NoCacheHandler(SimpleHTTPRequestHandler):
         if not e:
             return self._not_found("no pdf for " + nid)
         if e.get("local") and os.path.isfile(e["local"]):
-            return self._send_pdf(e["local"])
+            return self._send_pdf(e["local"], head)
         aid = e.get("arxiv")
         if not aid:
             return self._not_found("no pdf source for " + nid)
@@ -1338,7 +1347,7 @@ class _NoCacheHandler(SimpleHTTPRequestHandler):
             os.makedirs(os.path.dirname(cache), exist_ok=True)
             with open(cache, "wb") as f:
                 f.write(pdf)
-        self._send_pdf(cache)
+        self._send_pdf(cache, head)
 
 
 def serve(webdir, port):
