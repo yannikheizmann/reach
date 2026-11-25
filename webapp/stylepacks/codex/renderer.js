@@ -334,6 +334,23 @@ export const Renderer = {
       }
     }
 
+    // ---- the selection turn: the whole graph rotates about the
+    // hub — clockwise or counter-clockwise, whichever is CLOSER —
+    // until the chosen node sits exactly on the horizontal
+    // through the hub (east or west, the nearer end). The hub's
+    // own stack counter-rotates so the root stays upright
+    this.rot = 0;
+    {
+      const sp = state.selection && P[state.selection];
+      if (sp && sp.a != null) {
+        const norm = (x) => { while (x <= -Math.PI) x += 2 * Math.PI;
+          while (x > Math.PI) x -= 2 * Math.PI; return x; };
+        const dEast = norm(Math.PI / 2 - sp.a);
+        const dWest = norm(-Math.PI / 2 - sp.a);
+        this.rot = Math.abs(dEast) <= Math.abs(dWest) ? dEast : dWest;
+      }
+    }
+
     // ---- pass 2: edges attach tip-to-tip: they leave the parent's
     // outer end and arrive at the child's inner end; each node sits
     // at the end of its path ----
@@ -436,7 +453,10 @@ export const Renderer = {
        <g fill="none" stroke-width="${t.link.width}"
         opacity="${t.link.opacity}">${tree.join("")}</g>
        <g style="cursor:pointer">${boxes.join("")}</g>
-       ${hub.svg}`;
+       ${this.rot
+         ? `<g transform="rotate(${f(-this.rot * 180 / Math.PI)})">` +
+           `${hub.svg}</g>`
+         : hub.svg}`;
 
     this._visN = Object.keys(P).length;
     this._key = [...visible].sort().join("|");
@@ -506,8 +526,12 @@ export const Renderer = {
     const p = this._focus && this.layout?.nodes?.[this._focus];
     if (p) {
       const kk = this._k || k;
+      // the graph has TURNED about the hub for the selection —
+      // center the node where it actually sits after the turn
+      const c = Math.cos(this.rot || 0), s = Math.sin(this.rot || 0);
+      const rx = p.x * c - p.y * s, ry = p.x * s + p.y * c;
       return this._setView(
-        { k: kk, x: w / 2 - kk * p.x, y: h / 2 - kk * p.y });
+        { k: kk, x: w / 2 - kk * rx, y: h / 2 - kk * ry });
     }
     if (this._focus) {
       // focus set but the node is not placed yet (a collapsed
@@ -531,8 +555,10 @@ export const Renderer = {
 
   _setView(v) {
     this.view = v;
+    const r = (this.rot || 0) * 180 / Math.PI;
     this.g.setAttribute("transform",
-      `translate(${f(v.x)},${f(v.y)}) scale(${v.k.toFixed(4)})`);
+      `translate(${f(v.x)},${f(v.y)}) scale(${v.k.toFixed(4)})` +
+      (r ? ` rotate(${f(r)})` : ""));
   },
 
   _bindPointer() {
@@ -553,6 +579,7 @@ export const Renderer = {
     return { overlaps: this.layout && this.layout.overlaps,
       diag: this.layout && this.layout.diag,
       zoom: this.view.k, pan: { x: this.view.x, y: this.view.y },
+      rot: this.rot || 0,
       container: { w: b.width, h: b.height },
       radius: this.layout && this.layout.radius,
       extent: this.extent, visible: this._visN, hubR: this.hubR };
