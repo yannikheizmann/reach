@@ -37,6 +37,25 @@ export const Theme = {
           stroke: ss.active ? PROFILE.active : kc.text };
       },
       profile: PROFILE,
+      // the title color on a family fill: a darker hue of that
+      // same color (each channel scaled toward black)
+      familyText: (hex) => {
+        const k = (PROFILE.family.textShade ?? .42);
+        return "#" + [1, 3, 5].map(i =>
+          Math.round(parseInt(hex.slice(i, i + 2), 16) * k)
+            .toString(16).padStart(2, "0")).join("");
+      },
+      // u in [0,1] across the family ramp anchors (piecewise RGB)
+      familyColor: (u) => {
+        const R = PROFILE.family.ramp;
+        const hx = (c) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+        const seg = (R.length - 1) * Math.min(Math.max(u, 0), 1);
+        const i = Math.min(Math.floor(seg), R.length - 2), k = seg - i;
+        const a = hx(R[i]), b = hx(R[i + 1]);
+        return "#" + a.map((v, j) =>
+          Math.round(v + (b[j] - v) * k).toString(16).padStart(2, "0"))
+          .join("");
+      },
       activeStatuses: Object.keys(PROFILE.status)
         .filter(k => PROFILE.status[k].active),
       hub: PROFILE.hub,

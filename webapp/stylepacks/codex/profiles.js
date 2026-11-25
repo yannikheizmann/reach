@@ -47,8 +47,8 @@ export const reachWeb = {
   // strands color-close, opposite strands collapse; the orderer's
   // arrangement drives it, so connected strands sit close)
   family: {
-    ramp: ["#410D7E", "#2F3FA3", "#0A5FB0"],
-    text: "#FFF7E0",
+    ramp: ["#F2A9BC", "#CFA9EA", "#A9B4F0", "#93DED2"],
+    textShade: .42,      // text = darker hue of the family fill
   },
 
   // ---- the visual grammar: every channel carries one meaning ----

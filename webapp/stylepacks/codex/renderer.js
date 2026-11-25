@@ -161,7 +161,7 @@ export const Renderer = {
       const root = m.rootId();
       const fams = (state.order && state.order.get(root))
         || m.children(root);
-      const famText = t.profile.family.text;
+      const famText = t.familyText;
       const n = fams.length;
       // centered families only reach u in [1/n, 1 - 1/n] of the
       // ramp; stretch so the outermost families land on the very
@@ -169,9 +169,10 @@ export const Renderer = {
       const span = n > 2 ? n / (n - 2) : 1;
       fams.forEach((fid, r) => {
         const u = 1 - Math.abs(1 - 2 * (r + .5) / n);
+        const fill = t.familyColor(
+          Math.max(0, Math.min(1, .5 + (u - .5) * span)));
         famTint.set(fid, {
-          fill: t.familyColor(Math.max(0, Math.min(1, .5 + (u - .5) * span))),
-          text: famText,
+          fill, text: famText(fill),
           label: t.kindColor("direction").label,
         });
       });

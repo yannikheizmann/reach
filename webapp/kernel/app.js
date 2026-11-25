@@ -218,10 +218,13 @@ export class App {
     const rows = fams.map((fid, r) => {
       const u = 1 - Math.abs(1 - 2 * (r + .5) / n);
       const uu = Math.max(0, Math.min(1, .5 + (u - .5) * span));
-      const hex = t.familyColor(uu);
+      const hex = t.familyColor(uu), tx = t.familyText(hex);
       return `<div style="display:flex;align-items:center;gap:12px;margin:6px 0">
-        <span style="width:34px;height:22px;border-radius:4px;background:${hex}"></span>
+        <span style="width:34px;height:22px;border-radius:4px;background:${hex};
+          color:${tx};display:inline-flex;align-items:center;
+          justify-content:center;font-weight:600">Aa</span>
         <code style="color:${hex}">${hex}</code>
+        <code style="color:${tx}">${tx}</code>
         <span style="opacity:.55;width:210px">rank ${r} · theta ${((r + .5) / n).toFixed(3)} · u ${u.toFixed(3)} -> ${uu.toFixed(3)}</span>
         <span style="flex:1">${((m.get(fid) || {}).title || fid).slice(0, 60)}</span>
       </div>`;
