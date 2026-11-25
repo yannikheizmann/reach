@@ -449,13 +449,27 @@ export const DetailPanel = {
       if (cur) out.push(cur);
       return out;
     };
+    // decide the line count first — never more than three —
+    // then find the narrowest width that fits it, which leaves
+    // the lines as balanced as they can be
+    const linesFor = (s) => {
+      const target = Math.min(3, Math.max(1, Math.ceil(s.length / 22)));
+      if (target === 1) return [s];
+      let lo = 12, hi = s.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (wrap(s, mid).length <= target) hi = mid;
+        else lo = mid + 1;
+      }
+      return wrap(s, lo);
+    };
     const info = rest.map(([e, dir]) => {
       const oid = dir === "out" ? e.to : e.from;
       const o = model.get(oid);
       return { id: oid, arrow: dir === "out" ? "→" : "←",
                name: (o && o.title) || oid, note: e.note || "" };
-    }).map(r => ({ ...r, lines: wrap(r.name, 14) }));
-    const LH = 15, ADV = 7, GAP = 24;   // column pitch, per-char
+    }).map(r => ({ ...r, lines: linesFor(r.name) }));
+    const LH = 17, ADV = 7, GAP = 24;   // column pitch, per-char
     // descent, block gap
     const total = info.reduce((s, r) => s + r.lines.length * LH + GAP, 0);
     const W = Math.max(620, total + 40);
