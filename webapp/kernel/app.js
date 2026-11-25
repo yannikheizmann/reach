@@ -278,6 +278,17 @@ export class App {
       m.edges().length));
     checks.push(t("header shows brand",
       this._els.header.textContent.includes("reach")));
+    // regression guard: the brand must be a row — a sized logo and
+    // the wordmark to its right, all inside the bar. (A 425b4a3
+    // patch once deleted these rules; nothing caught it.)
+    checks.push(t("header brand in a row", (() => {
+      const b = this._els.header.querySelector(".hdr-brand");
+      const s = b?.querySelector("svg"), w = b?.querySelector(".wordmark");
+      if (!b || !s || !w) return false;
+      const sb = s.getBoundingClientRect(), wb = w.getBoundingClientRect();
+      return getComputedStyle(b).display === "flex" &&
+        Math.round(sb.height) <= 64 && wb.left > sb.right - 1;
+    })()));
     checks.push(t("canvas mounted",
       !!(this._els.canvas.querySelector("svg, canvas"))));
     checks.push(t("startCollapsed applied",
