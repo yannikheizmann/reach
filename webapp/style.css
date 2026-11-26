@@ -355,6 +355,13 @@ body {
   font: 400 clamp(26px, 2.15vw, 48px)/1.12 var(--fat, var(--font));
   letter-spacing: .01em; color: var(--fg);
 }
+/* a literature bundle's title carries its green — the same dot
+   the canvas badges speak */
+.detail-title.t-lit::before {
+  content: ""; display: inline-block; width: 12px; height: 12px;
+  border-radius: 50%; background: #2E6B46;
+  margin-right: 10px; vertical-align: baseline;
+}
 .detail-summary {
   margin: 0 0 20px;
   font: 400 clamp(17px, 1.3vw, 26px)/1.5 var(--lmr, Georgia, serif);
@@ -456,7 +463,8 @@ body {
 .lit-graph .lit-g circle { fill: #2E6B46; }
 .lit-graph .lit-g text { fill: var(--fg); opacity: .8;
   font: 400 10px var(--ui, sans-serif); }
-.lit-graph .lit-kw { fill: #2E6B46;
+.lit-graph .lit-kwb { fill: #2E6B46; }
+.lit-graph .lit-kw { fill: #fff;
   font: 600 11px var(--ui, sans-serif); pointer-events: all; }
 /* the topic spine fades with the same breath as every other
    motion — one timing language; on a redraw the new elements

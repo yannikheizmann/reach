@@ -272,7 +272,11 @@ export const DetailPanel = {
       return this._renderPaper(node);
     this._shownId = node.id;
     const el = this.el;
-    el.querySelector(".detail-title").textContent = node.title;
+    const title = el.querySelector(".detail-title");
+    title.textContent = node.title;
+    // a literature bundle wears its green — the same dot the
+    // canvas badges speak
+    title.classList.toggle("t-lit", node.kind === "literature");
     const abs = el.querySelector(".detail-summary");
     abs.textContent = this._abstract(node);
     abs.hidden = !abs.textContent;
@@ -297,6 +301,7 @@ export const DetailPanel = {
   _renderPaper(node) {
     this._shownId = node.id;
     const el = this.el;
+    el.querySelector(".detail-title").classList.remove("t-lit");
     el.querySelector(".detail-title").textContent =
       node.paperTitle || node.title;
     const au = el.querySelector(".detail-authors");
@@ -850,10 +855,11 @@ export const DetailPanel = {
         ` ${ex.toFixed(1)},${ey.toFixed(1)}"/>`);
     }
     // the affinity strands: keyword to keyword, dotted green —
-    // each attaches where its keywords hang, inside the bands
+    // each attaches where its keyword pill rides, inside the
+    // bands, disappearing under it
     const kwAt = (gr) => {
       const a = ang.get(gr);
-      return pol(a, rad.get(gr) - 17);
+      return pol(a, rad.get(gr) - 22);
     };
     const affs = [];
     for (const [g, h] of rel) {
@@ -870,10 +876,26 @@ export const DetailPanel = {
       const k = it.p || it.g, a = ang.get(k);
       const [x, y] = pos(k);
       if (it.g) {         // the group's keyword hangs inside
-        items.push(`<g class="lit-kwg" data-grp="${grpIx.get(it.g)}"` +  // its bracket's head
+        // its bracket's head — as a solid green pill, so the
+        // topics pop against the ink. The pill rides the same
+        // inner band the bare text did, a breath off its own
+        // bracket line
+        const w = kwW.get(it.g);
+        const bottom = Math.cos(a) < 0;
+        const deg = ((bottom ? a - Math.PI : a) * 180 / Math.PI)
+          .toFixed(1);
+        const off = bottom ? -15.5 : -20;
+        const ox = (Math.sin(a) * off).toFixed(1),
+              oy = (-Math.cos(a) * off).toFixed(1);
+        items.push(`<g class="lit-kwg" data-grp="${grpIx.get(it.g)}"` +
           ` transform="translate(${x.toFixed(1)},` +
           `${y.toFixed(1)})">` +
-          labelAt(a, it.g.kw, "lit-kw", true) + `</g>`);
+          `<g transform="translate(${ox},${oy}) rotate(${deg})">` +
+          `<rect class="lit-kwb" x="${(-w / 2 - 4).toFixed(1)}"` +
+          ` y="-11.5" width="${(w + 8).toFixed(1)}" height="15.5"` +
+          ` rx="4"/>` +
+          `<text class="lit-kw" text-anchor="middle">${esc(it.g.kw)}</text>` +
+          `</g></g>`);
         continue;
       }
       const n = model.get(it.p);
@@ -891,8 +913,8 @@ export const DetailPanel = {
     if (owner && model.get(owner)) {
       mctx.font = `600 12px ${ui}`;
       let t = model.get(owner).title;
-      const maxW = 2 * (R0 - 31);    // clear of the first ring's
-                                     // keyword band
+      const maxW = 2 * (R0 - 35);    // clear of the first ring's
+                                     // keyword pills
       while (mctx.measureText(t + "…") > maxW && t.length > 1)
         t = t.slice(0, -1);
       core = `<text class="lit-core edge-link" data-id="${esc(owner)}"` +
