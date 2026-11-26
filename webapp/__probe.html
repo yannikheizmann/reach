@@ -1336,12 +1336,19 @@
           const txR = fw5
             ? fw5.querySelector(".lit-findwin-t")
               .getBoundingClientRect() : null;
+          // the pointer itself must find the link — the card
+          // around it is untouchable by design, and a
+          // synthetic click ignores pointer-events
+          const mid5 = ob ? doc.elementFromPoint(
+            obR.left + obR.width / 2,
+            obR.top + obR.height / 2) : null;
           ok(bid, "the window carries the way in",
             !!ob && ob === fw5.lastElementChild &&
               obR.top >= txR.bottom - 1 &&
               od.textDecorationLine === "underline" &&
-              od.textDecorationStyle === "dotted",
-            ob ? "a dotted link at the window's foot" : "none");
+              od.textDecorationStyle === "dotted" &&
+              (!!mid5 && (mid5 === ob || ob.contains(mid5))),
+            ob ? "a dotted link the pointer can reach" : "none");
           if (ob) {
             const base5 = curG5.dataset.id.split("/").pop();
             const tip5 = curG5.dataset.title;
