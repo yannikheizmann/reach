@@ -591,7 +591,11 @@ body {
   font: 500 clamp(12px, .95vw, 18px) var(--ui, sans-serif); }
 .pdf-btn:hover { color: var(--fg); background: var(--bg-inset); }
 .pdfview-pages { flex: 1; min-height: 0; overflow-y: auto;
-  display: flex; flex-direction: column; align-items: center;
+  display: flex; flex-direction: column;
+  /* safe center: centered while the page fits, pinned to the
+     start once it is wider than the view — a plain center
+     would push the left overflow where no scroll can reach */
+  align-items: safe center;
   gap: 14px; padding: 12px; }
 .pdfview-pg { position: relative; background: #fff;
   box-shadow: 0 1px 5px rgba(0, 0, 0, .35); flex: none; }

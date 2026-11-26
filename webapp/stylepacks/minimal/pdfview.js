@@ -149,6 +149,25 @@ export function createPdfView(el) {
     setScale(scale / 1.25));
   el.querySelector(".pz-in").addEventListener("click", () =>
     setScale(scale * 1.25));
+  // the same camera the lit graph speaks: a pinch (ctrl+wheel
+  // on the trackpad) over the pages zooms around the pointer —
+  // the point beneath it stays put, the same exponential per
+  // notch, the same 4x ceiling. A plain wheel keeps scrolling
+  // the document
+  cont.addEventListener("wheel", (ev) => {
+    if (!ev.ctrlKey || !pages.length) return;
+    ev.preventDefault();
+    const ns = Math.max(.4, Math.min(4,
+      scale * Math.exp(-ev.deltaY * .01)));
+    if (ns === scale) return;
+    const r = cont.getBoundingClientRect();
+    const fx = ev.clientX - r.left, fy = ev.clientY - r.top;
+    const ox = fx + cont.scrollLeft, oy = fy + cont.scrollTop;
+    const old = scale;
+    setScale(ns);
+    cont.scrollLeft = ox * (ns / old) - fx;
+    cont.scrollTop = oy * (ns / old) - fy;
+  }, { passive: false });
 
   // ---- search -------------------------------------------------
   async function ensureIndex() {

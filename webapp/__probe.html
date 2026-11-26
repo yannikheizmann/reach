@@ -1008,6 +1008,40 @@
       ok(bid, "paper title has no lit icon",
         !doc.querySelector(".detail-title").classList.contains("t-lit"));
 
+      // ---- the pdf window speaks the same camera: a pinch
+      //      over the pages zooms around the pointer — the
+      //      content point beneath it stays put ----
+      {
+        const frame2 = doc.querySelector(".pdfview-pages");
+        if (!frame2) {
+          ok(bid, "pdf pinch zooms around the pointer", true,
+            "no pdf view mounted");
+        } else {
+          // let the first page render before pinching
+          for (let i = 0; i < 28; i++) {
+            const c0 = frame2.querySelector("canvas");
+            if (c0 && c0.getBoundingClientRect().width > 10) break;
+            await wait(250);
+          }
+          const pg = frame2.querySelector(".pdfview-pg");
+          const r2 = frame2.getBoundingClientRect();
+          const cx = r2.left + r2.width / 2, cy = r2.top + r2.height / 2;
+          const w0 = pg.getBoundingClientRect().width;
+          const ox0 = frame2.scrollLeft + (cx - r2.left);
+          const oy0 = frame2.scrollTop + (cy - r2.top);
+          frame2.dispatchEvent(new win.WheelEvent("wheel",
+            { bubbles: true, cancelable: true, ctrlKey: true,
+              clientX: cx, clientY: cy, deltaY: -120 }));
+          const f = pg.getBoundingClientRect().width / w0;
+          const ox1 = frame2.scrollLeft + (cx - r2.left);
+          const oy1 = frame2.scrollTop + (cy - r2.top);
+          ok(bid, "pdf pinch zooms around the pointer",
+            f > 1.05 && Math.abs(ox1 - ox0 * f) < 3 &&
+              Math.abs(oy1 - oy0 * f) < 3,
+            `x ${ox0.toFixed(1)} -> ${ox1.toFixed(1)}, f=${f.toFixed(2)}`);
+        }
+      }
+
       await deselect();
     }
     // ---- the #n= deep link: the URL a new tab opens boots this
