@@ -682,12 +682,16 @@ body {
    pdf widths; a match is an inline wrap inside its run, so the
    colour sits exactly behind the found words */
 .pdfview-tl { position: absolute; inset: 0; overflow: hidden;
-  pointer-events: none; }
+  pointer-events: none; transform-origin: 0 0; }
 .pdfview-tl span { position: absolute; color: transparent;
   white-space: pre; line-height: 1; transform-origin: 0 0;
   font-family: serif; }
 .pdfview-tl i { font-style: normal; border-radius: 1px;
   background: var(--cream, #FFEAA5); }
+/* a found word takes the pointer where it lies — clicking it
+   makes it the current hit; everything else in the layer
+   stays untouchable, the page scrolls as one piece */
+.pdfview-tl i.hl { pointer-events: auto; cursor: pointer; }
 .pdfview-tl i.cur { background: var(--rose, #DA8C8C); }
 .pdfview-tl i.pulse { animation: pdfpulse .9s ease-out; }
 @keyframes pdfpulse {

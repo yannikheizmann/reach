@@ -1348,6 +1348,129 @@
             f > 1.05 && Math.abs(ox1 - ox0 * f) < 3 &&
               Math.abs(oy1 - oy0 * f) < 3,
             `x ${ox0.toFixed(1)} -> ${ox1.toFixed(1)}, f=${f.toFixed(2)}`);
+
+          // ---- the search through the pages: a word that
+          //      truly lives in this pdf, read from the
+          //      document itself ----
+          const word = pid ? await (async () => {
+            const d2 = await win.pdfjsLib.getDocument(
+              "/pdf/" + encodeURIComponent(pid)).promise;
+            const p2 = await d2.getPage(1);
+            const tc = await p2.getTextContent();
+            return tc.items.map(x => x.str).join(" ")
+              .toLowerCase().split(/[^a-z]+/)
+              .find(w => w && w.length > 4) || null;
+          })() : null;
+          if (!word) {
+            ok(bid, "the pdf search finds its word", true,
+              "no pdf text");
+          } else {
+            const pbar = doc.querySelector(".pdfview-bar");
+            const fin = pbar.querySelector(".pf-q");
+            const cnt2 = pbar.querySelector(".pf-count");
+            fin.value = word;
+            fin.dispatchEvent(new win.Event("input",
+              { bubbles: true }));
+            let found = "";
+            for (let i = 0; i < 80; i++) {
+              const c = cnt2.textContent;
+              if (/^[0-9]+\/[0-9]+$/.test(c) || c === "0") {
+                found = c; break;
+              }
+              await wait(250);
+            }
+            ok(bid, "the pdf search finds its word",
+              /^[0-9]+\/[0-9]+$/.test(found) &&
+                +found.split("/")[1] > 0,
+              `"${word}" -> ${found}`);
+
+            // the marks: the current one rose, the finds cream
+            const curM = doc.querySelector(
+              ".pdfview-tl i.hl.cur");
+            const yelM = doc.querySelector(
+              ".pdfview-tl i.hl:not(.cur)");
+            ok(bid, "the marks wear the find colours",
+              !!curM &&
+                getComputedStyle(curM).backgroundColor
+                  === "rgb(218, 140, 140)" &&
+                (!yelM || getComputedStyle(yelM).backgroundColor
+                  === "rgb(255, 234, 165)"),
+              curM ? "rose current, cream finds" : "no mark");
+
+            // the layer rides the zoom in place — one node,
+            // one uniform scale, never torn down and rebuilt
+            const tl0 = curM.closest(".pdfview-tl");
+            frame2.dispatchEvent(new win.WheelEvent("wheel",
+              { bubbles: true, cancelable: true, ctrlKey: true,
+                clientX: cx, clientY: cy, deltaY: -120 }));
+            await wait(1400);            // the ceiling: 4x
+            const mt = getComputedStyle(tl0).transform
+              .match(/matrix\(([\d.]+)/);
+            const hlA = tl0.querySelector("i.hl");
+            const hrA = hlA.getBoundingClientRect();
+            const drA = hlA.closest(".pdfview-pg")
+              .getBoundingClientRect();
+            ok(bid, "the marks ride the zoom in place",
+              tl0.isConnected && !!mt &&
+                Math.abs(+mt[1] - 4) < .01 &&
+                hrA.left >= drA.left - 1 &&
+                hrA.right <= drA.right + 1 &&
+                hrA.top >= drA.top - 1 &&
+                hrA.bottom <= drA.bottom + 1,
+              `layer scale ${mt ? +mt[1] : "?"}, want 4`);
+
+            // six alternating pinches with no breathing room —
+            // renders overlap and none may tear the page
+            for (let i = 0; i < 6; i++)
+              frame2.dispatchEvent(new win.WheelEvent("wheel",
+                { bubbles: true, cancelable: true, ctrlKey: true,
+                  clientX: cx, clientY: cy,
+                  deltaY: i % 2 ? 120 : -120 }));
+            await wait(2200);
+            const cv0 = frame2.querySelector("canvas");
+            let torn = false, opaque = 0;
+            try {
+              const ink = cv0.getContext("2d")
+                .getImageData(0, 0, cv0.width, cv0.height).data;
+              let samples = 0;
+              for (let i = 3; i < ink.length; i += 400) {
+                samples++;
+                if (ink[i] === 255) opaque++;
+              }
+              torn = cv0.width !==
+                Math.round(cv0.getBoundingClientRect().width);
+            } catch (e) { torn = true; }
+            ok(bid, "rapid pinches never tear the page",
+              !torn && opaque > 0 &&
+                cv0.getBoundingClientRect().width > 10,
+              `${opaque} opaque samples, ` +
+                `bitmap ${cv0.width}px`);
+
+            // a yellow where it lies: clicking makes it the
+            // current red, the counter jumps to its index, and
+            // the page holds still — the reader is already
+            // looking at it
+            const y2 = [...doc.querySelectorAll(
+              ".pdfview-tl i.hl:not(.cur)")]
+              .find(el => el.getBoundingClientRect().width > 0);
+            if (y2) {
+              const k2 = +y2.dataset.m;
+              const total2 = cnt2.textContent.split("/")[1];
+              const stBefore = frame2.scrollTop;
+              y2.dispatchEvent(new win.MouseEvent("click",
+                { bubbles: true }));
+              const curAfter = doc.querySelector(
+                ".pdfview-tl i.hl.cur");
+              ok(bid, "a clicked yellow becomes the current",
+                !!curAfter && +curAfter.dataset.m === k2 &&
+                  cnt2.textContent === (k2 + 1) + "/" + total2 &&
+                  Math.abs(frame2.scrollTop - stBefore) < 2,
+                `${cnt2.textContent}, mark ${k2 + 1}, no scroll`);
+            } else {
+              ok(bid, "a clicked yellow becomes the current",
+                true, "no second visible hit");
+            }
+          }
         }
       }
 

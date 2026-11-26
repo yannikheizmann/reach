@@ -128,6 +128,12 @@ export function createPdfView(el) {
     const t = token;
     doc.getPage(i).then(page => {
       if (t !== token) return;     // a new load superseded
+      // a pinch fires zooms faster than pages render: the
+      // render still in flight is cancelled before the canvas
+      // is touched — two renders sharing one canvas tear the
+      // page, its y-flip included, bitmaps come out upside
+      // down and half drawn
+      if (p.task) { try { p.task.cancel(); } catch (e) {} }
       const vp = page.getViewport({ scale });
       const dpr = window.devicePixelRatio || 1;
       p.canvas.width = vp.width * dpr;
@@ -136,15 +142,15 @@ export function createPdfView(el) {
       p.canvas.style.height = vp.height + "px";
       const ctx = p.canvas.getContext("2d");
       ctx.scale(dpr, dpr);
-      page.render({ canvasContext: ctx, viewport: vp }).promise
-        .then(() => {
-          p.rendered = true;
-          if (matches.length) {
-            ensureTl(i - 1);
-            applyHl(i - 1);
-          }
-        })
-        .catch(() => {});
+      p.task = page.render({ canvasContext: ctx, viewport: vp });
+      p.task.promise.then(() => {
+        p.task = null;
+        p.rendered = true;
+        if (matches.length) {
+          ensureTl(i - 1);
+          applyHl(i - 1);
+        }
+      }).catch(() => {});
     }).catch(() => {});
   }
 
@@ -171,8 +177,14 @@ export function createPdfView(el) {
       p.rendered = false;
       p.div.style.width = p.baseW * scale + "px";
       p.div.style.height = p.baseH * scale + "px";
-      p.canvas.width = 0;         // cleared until re-rendered
-      if (p.tl) { p.tl.remove(); p.tl = null; p.tlBuilt = false; }
+      // the old bitmap stretches to fill while the page
+      // re-renders — no blank flash mid-pinch — and the text
+      // layer is never torn down: built once at pdf scale, it
+      // rides one uniform transform, so the marks track the
+      // zoom live instead of drifting back in later
+      p.canvas.style.width = p.baseW * scale + "px";
+      p.canvas.style.height = p.baseH * scale + "px";
+      if (p.tl) p.tl.style.transform = "scale(" + scale + ")";
     });
     renderVisible();
     cont.scrollTop = frac * cont.scrollHeight;
@@ -226,6 +238,9 @@ export function createPdfView(el) {
   // width. A match is wrapped in an inline element inside its
   // run — so the colour sits precisely behind the found words,
   // with the text showing through, not a rect painted over them.
+  // The layer is built once at pdf-unit scale; zooms never touch
+  // it again beyond the one uniform scale() on the layer itself,
+  // so marks and glyphs can never fall out of step
   function ensureTl(pi) {
     const p = pages[pi];
     if (!p || p.tlBuilt || !textIndex) return;
@@ -233,25 +248,28 @@ export function createPdfView(el) {
     const pg = textIndex[pi];
     const tl = document.createElement("div");
     tl.className = "pdfview-tl";
+    tl.style.transformOrigin = "0 0";
+    tl.style.transform = "scale(" + scale + ")";
     p.tl = tl;
     const frag = document.createDocumentFragment();
     pg.items.forEach((it) => {
       const s = document.createElement("span");
       s.textContent = it.str;
-      const fs = it.h * scale;
-      s.style.left = it.x * scale + "px";
-      s.style.top = ((p.baseH - it.y) * scale - fs * .8) + "px";
+      const fs = it.h;             // pdf units: the transform scales
+      s.style.left = it.x + "px";
+      s.style.top = (p.baseH - it.y - fs * .8) + "px";
       s.style.fontSize = fs + "px";
       frag.appendChild(s);
     });
     tl.appendChild(frag);
     p.div.appendChild(tl);
     // one reflow, then stretch each run to its true pdf width
+    // — a ratio that no zoom can change, both sides scale alike
     pg.items.forEach((it, j) => {
       const s = tl.children[j];
-      const w = it.w * scale;
-      const m = s.getBoundingClientRect().width;
-      if (w > 0 && m > 0) s.style.transform = "scaleX(" + (w / m) + ")";
+      const m = s.getBoundingClientRect().width / scale;
+      if (it.w > 0 && m > 0)
+        s.style.transform = "scaleX(" + (it.w / m) + ")";
     });
   }
 
@@ -260,7 +278,7 @@ export function createPdfView(el) {
     const p = pages[pi];
     if (!p || !p.tlBuilt) return;
     const pg = textIndex[pi];
-    const per = [];                // per item: [[from, to, cur]]
+    const per = [];                // per item: [[from, to, cur, m]]
     matches.forEach((m, k) => {
       if (m.page !== pi) return;
       for (let j = 0; j < pg.items.length; j++) {
@@ -269,7 +287,7 @@ export function createPdfView(el) {
         const e = Math.min(m.end, it.start + it.str.length);
         if (e <= s) continue;
         (per[j] || (per[j] = [])).push([s - it.start, e - it.start,
-                                        k === mi]);
+                                        k === mi, k]);
       }
     });
     pg.items.forEach((it, j) => {
@@ -278,9 +296,9 @@ export function createPdfView(el) {
       if (!rs || !rs.length) { span.textContent = it.str; return; }
       rs.sort((a, b) => a[0] - b[0]);
       let html = "", at = 0;
-      for (const [s, e, cur] of rs) {
+      for (const [s, e, cur, k] of rs) {
         html += esc(it.str.slice(at, s)) +
-          `<i class="hl${cur ? " cur" : ""}">` +
+          `<i class="hl${cur ? " cur" : ""}" data-m="${k}">` +
           esc(it.str.slice(s, e)) + "</i>";
         at = e;
       }
@@ -300,7 +318,7 @@ export function createPdfView(el) {
     });
   }
 
-  function gotoMatch() {
+  function gotoMatch(scroll = true) {
     if (mi < 0 || mi >= matches.length) return;
     const m = matches[mi];
     const p = pages[m.page];
@@ -314,7 +332,7 @@ export function createPdfView(el) {
     curPage = m.page;
     const cur = p.tl && p.tl.querySelector(".hl.cur");
     if (cur) {
-      cur.scrollIntoView({ block: "center" });
+      if (scroll) cur.scrollIntoView({ block: "center" });
       cur.classList.add("pulse");
       setTimeout(() => cur.classList.remove("pulse"), 900);
     }
@@ -366,6 +384,19 @@ export function createPdfView(el) {
   });
   el.querySelector(".pf-next").addEventListener("click", () => {
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+  });
+  // a found word can be clicked where it lies: the yellow
+  // becomes the red current one, and the counter above jumps
+  // to that hit's index — no reeling scroll, the reader is
+  // already looking at it
+  cont.addEventListener("click", (ev) => {
+    const hl = ev.target.closest("i.hl");
+    if (!hl) return;
+    const k = +hl.dataset.m;
+    if (!(k >= 0) || k >= matches.length || k === mi) return;
+    mi = k;
+    count.textContent = (mi + 1) + "/" + matches.length;
+    gotoMatch(false);
   });
 
   return {
