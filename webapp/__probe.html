@@ -142,6 +142,28 @@
       const badge = doc.querySelector(`svg.codex g.badge[data-id="${bid}"]`);
       ok(bid, "selected badge keeps its lift",
         !!(badge && badge.classList.contains("lift")));
+      // the corridor between the node's crown and its halo is
+      // part of the badge's hover area: walked from inside the
+      // box, over the crown, up through the stem and into the
+      // lifted halo — every point must resolve to the owner or
+      // the badge, never into dead air
+      ok(bid, "the stem bridges the crown",
+        !!badge.querySelector("rect.badge-stem"));
+      {
+        const svgC = doc.querySelector("svg.codex");
+        const svgR = svgC.getBoundingClientRect();
+        const ctm = badge.querySelector("g").getCTM();
+        const dead = [];
+        for (let y = 8; y >= -56; y -= 2) {
+          const p = new win.DOMPoint(0, y).matrixTransform(ctm);
+          const hit = doc.elementFromPoint(svgR.left + p.x, svgR.top + p.y);
+          const el = hit && hit.closest && hit.closest("[data-id]");
+          const id = el ? el.getAttribute("data-id") : null;
+          if (id !== bid && id !== ownerId) dead.push(y + ":" + id);
+        }
+        ok(bid, "crown-to-halo corridor always hovers",
+          dead.length === 0, dead.slice(0, 3).join(" "));
+      }
       const cr = doc.querySelector("svg.codex").getBoundingClientRect();
       const ow = og.getBoundingClientRect();
       const dx = ow.left + ow.width / 2 - (cr.left + cr.width / 2);
@@ -215,6 +237,21 @@
       });
       ok(bid, "core chip darkens on hover (rule present)",
         hoverRule);
+      // the name's ink block sits centered in the chip's rect —
+      // horizontally exactly; vertically within the ~1.6px the
+      // font's metric box (getBBox) exceeds the real glyph ink
+      const rb = coreb.getBBox();
+      let ix0 = 1 / 0, ix1 = -1 / 0, iy0 = 1 / 0, iy1 = -1 / 0;
+      for (const t2 of coreTs) {
+        const b = t2.getBBox();
+        ix0 = Math.min(ix0, b.x); ix1 = Math.max(ix1, b.x + b.width);
+        iy0 = Math.min(iy0, b.y); iy1 = Math.max(iy1, b.y + b.height);
+      }
+      const dcx = (ix0 + ix1) / 2 - (rb.x + rb.width / 2);
+      const dcy = (iy0 + iy1) / 2 - (rb.y + rb.height / 2);
+      ok(bid, "core text centered in its chip",
+        Math.abs(dcx) < 1.5 && Math.abs(dcy) < 1.6,
+        `Δ(${dcx.toFixed(1)},${dcy.toFixed(1)})`);
 
       // the bundle title wears the literature green; the graph
       // rides bare — no folds at all on a bundle page

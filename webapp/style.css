@@ -195,10 +195,15 @@ body {
      halo's half is 9.5 x 2.15 = 20.4, so -40 leaves ~19.6 units
      of air between the bar's bottom and the node's crown */
   transform: translateY(-40px) scale(2.15); }
+#app-canvas .badge-stem {
+  /* the corridor between the crown and the halo: hit even
+     though it paints nothing — hover must never fall into
+     dead air between the node and its lifted badge */
+  fill: none; pointer-events: all; }
 /* the bar around the lifted dot — soft chrome, the strip the
    dot sits on; invisible at rest, breathing in with the lift */
 #app-canvas .badge-bar {
-  opacity: 0; pointer-events: none;
+  opacity: 0; pointer-events: all;
   fill: rgba(42, 0, 0, .07); stroke: rgba(42, 0, 0, .18);
   stroke-width: .5;
   transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
