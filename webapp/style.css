@@ -681,18 +681,25 @@ body {
 /* the text layer: invisible glyph runs stretched to their true
    pdf widths; a match is an inline wrap inside its run, so the
    colour sits exactly behind the found words */
-.pdfview-tl { position: absolute; inset: 0; overflow: hidden;
-  pointer-events: none; transform-origin: 0 0; }
+.pdfview-tl { position: absolute; left: 0; top: 0;
+  /* the layer keeps a pdf-unit box: the zoom's transform
+     scales it to the page — an inset:0 box would shrink with
+     the div and clip the runs away below 100% */
+  overflow: hidden; pointer-events: none; transform-origin: 0 0; }
 .pdfview-tl span { position: absolute; color: transparent;
   white-space: pre; line-height: 1; transform-origin: 0 0;
   font-family: serif; }
+/* the marks are tints, not paints: the glyphs on the canvas
+   read through them — a found word is still a word */
 .pdfview-tl i { font-style: normal; border-radius: 1px;
-  background: var(--cream, #FFEAA5); }
+  background: color-mix(in srgb, var(--cream, #FFEAA5) 45%,
+    transparent); }
 /* a found word takes the pointer where it lies — clicking it
    makes it the current hit; everything else in the layer
    stays untouchable, the page scrolls as one piece */
 .pdfview-tl i.hl { pointer-events: auto; cursor: pointer; }
-.pdfview-tl i.cur { background: var(--rose, #DA8C8C); }
+.pdfview-tl i.cur { background: color-mix(in srgb,
+  var(--rose, #DA8C8C) 55%, transparent); }
 .pdfview-tl i.pulse { animation: pdfpulse .9s ease-out; }
 @keyframes pdfpulse {
   0% { box-shadow: 0 0 0 3px

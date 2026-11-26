@@ -249,6 +249,11 @@ export function createPdfView(el) {
     const tl = document.createElement("div");
     tl.className = "pdfview-tl";
     tl.style.transformOrigin = "0 0";
+    // the layer's box is one pdf page at unit scale — the zoom's
+    // transform scales it to the page div, so the clip below 100%
+    // is always the page itself, never a shrinking window into it
+    tl.style.width = p.baseW + "px";
+    tl.style.height = p.baseH + "px";
     tl.style.transform = "scale(" + scale + ")";
     p.tl = tl;
     const frag = document.createDocumentFragment();

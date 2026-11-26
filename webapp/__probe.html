@@ -1389,13 +1389,38 @@
               ".pdfview-tl i.hl.cur");
             const yelM = doc.querySelector(
               ".pdfview-tl i.hl:not(.cur)");
-            ok(bid, "the marks wear the find colours",
-              !!curM &&
-                getComputedStyle(curM).backgroundColor
-                  === "rgb(218, 140, 140)" &&
-                (!yelM || getComputedStyle(yelM).backgroundColor
-                  === "rgb(255, 234, 165)"),
-              curM ? "rose current, cream finds" : "no mark");
+            // the marks are tints: their colour is the find
+            // colour at less than full alpha, so the canvas
+            // glyphs read through the highlight
+            const reCol = (s) => {
+              const m2 = s.match(/rgba?\((\d+), (\d+), (\d+)/);
+              if (m2) {
+                const a = +((s.match(/, ([\d.]+)\)$/) ||
+                  [0, "1"])[1]);
+                return [+m2[1], +m2[2], +m2[3], a];
+              }
+              const m3 = s.match(
+                /color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)/);
+              if (m3) return [
+                Math.round(+m3[1] * 255),
+                Math.round(+m3[2] * 255),
+                Math.round(+m3[3] * 255),
+                m3[4] === undefined ? 1 : +m3[4]];
+              return null;
+            };
+            const cCur = reCol(
+              getComputedStyle(curM).backgroundColor);
+            const cYel = yelM ? reCol(
+              getComputedStyle(yelM).backgroundColor) : null;
+            ok(bid, "the marks tint, the text reads through",
+              !!cCur && cCur[0] === 218 && cCur[1] === 140 &&
+                cCur[2] === 140 && cCur[3] < 1 &&
+                (!cYel || (cYel[0] === 255 && cYel[1] === 234 &&
+                  cYel[2] === 165 && cYel[3] < 1)),
+              cCur
+                ? `rose a=${cCur[3]}` +
+                  (cYel ? `, cream a=${cYel[3]}` : "")
+                : "no mark");
 
             // the layer rides the zoom in place — one node,
             // one uniform scale, never torn down and rebuilt
@@ -1470,6 +1495,43 @@
               ok(bid, "a clicked yellow becomes the current",
                 true, "no second visible hit");
             }
+
+            // zooming out to the floor: every mark that was on
+            // a rendered page stays on it and stays hit-testable
+            // — a clipped mark has a rect but nothing behind
+            // it answers the pointer
+            const fr2 = frame2.getBoundingClientRect();
+            const hlBefore = doc.querySelectorAll(
+              ".pdfview-tl i.hl").length;
+            frame2.dispatchEvent(new win.WheelEvent("wheel",
+              { bubbles: true, cancelable: true, ctrlKey: true,
+                clientX: cx, clientY: cy, deltaY: 240 }));
+            await wait(1600);
+            const hlAfter = [...doc.querySelectorAll(
+              ".pdfview-tl i.hl")];
+            const seen = hlAfter.filter(el => {
+              const r = el.getBoundingClientRect();
+              if (r.left < fr2.left || r.right > fr2.right ||
+                  r.top < fr2.top || r.bottom > fr2.bottom)
+                return true;   // outside the frame: not its fault
+              const mid = doc.elementFromPoint(
+                r.left + r.width / 2, r.top + r.height / 2);
+              return !!mid && (mid === el || el.contains(mid) ||
+                mid.contains(el));
+            }).length;
+            const inPage = hlAfter.filter(el => {
+              const r = el.getBoundingClientRect();
+              const d = el.closest(".pdfview-pg")
+                .getBoundingClientRect();
+              return r.left >= d.left - 1 &&
+                r.right <= d.right + 1 &&
+                r.top >= d.top - 1 && r.bottom <= d.bottom + 1;
+            }).length;
+            ok(bid, "zooming out keeps every mark on its page",
+              hlBefore > 0 && hlAfter.length >= hlBefore &&
+              seen === hlAfter.length && inPage === hlAfter.length,
+              `${seen} of ${hlAfter.length} hit-testable, ` +
+              `${inPage} within page, floor 40%`);
           }
         }
       }
