@@ -788,6 +788,21 @@ export const DetailPanel = {
     for (const g of groups) grpIx.set(g, grpIx.size);
     const groupOf = new Map();
     for (const g of groups) for (const p of g.ps) groupOf.set(p, g);
+    // the groups a paper TRULY belongs to: its own cluster, and
+    // every group whose keyword the paper itself claims — one of
+    // its author phrases, or a word from its title. A paper may
+    // sit in one run and still speak several topics; the lens
+    // hovering it lights these brackets
+    const ownsOf = new Map();
+    for (const p of papers) {
+      const s = new Set();
+      const own = groupOf.get(p);
+      if (own) s.add(own);
+      const claims = new Set(kwPh.get(p) || []);
+      for (const w of titleW.get(p) || []) claims.add(w);
+      for (const g of groups) if (claims.has(g.kw)) s.add(g);
+      ownsOf.set(p, [...s].map(g => grpIx.get(g)).sort((a, b) => a - b));
+    }
     const arcs = [];
     for (const ring of ringsIt) {
       const r = ring.r, ra = r - 11;
@@ -939,6 +954,7 @@ export const DetailPanel = {
       const gp = groupOf.get(it.p);
       items.push(`<g class="lit-g edge-link"` +
         ` data-grp="${gp ? grpIx.get(gp) : ""}" data-id="${esc(it.p)}"` +
+        ` data-kws="${esc(ownsOf.get(it.p).join(","))}"` +
         ` transform="translate(${x.toFixed(1)},${y.toFixed(1)})">` +
         `<title>${esc(n.paperTitle || n.title)}</title>` +
         `<circle r="5"/>` + labelAt(a, shortTitle(it.p), "lit-t") +
@@ -984,9 +1000,21 @@ export const DetailPanel = {
       const w = Math.max(...lines.map(mw)) + 16;
       const lh = 18;
       const h = 30 + (lines.length - 1) * lh;
-      const dy = lines.map((_, i) =>
-        (i - (lines.length - 1) / 2) * lh +
-          (lines.length === 1 ? 4 : 1));
+      // the VISIBLE ink centers in the rect: each line's real
+      // glyph reach — ascenders up, descenders down — measured
+      // from the font, and the whole ink block's middle lands
+      // on the chip's middle
+      const mid = (lines.length - 1) / 2;
+      let top = 1 / 0, bot = -1 / 0;
+      lines.forEach((l, i) => {
+        const mt = mctx.measureText(l);
+        const asc = mt.actualBoundingBoxAscent || 9;
+        const desc = mt.actualBoundingBoxDescent || 3;
+        top = Math.min(top, (i - mid) * lh - asc);
+        bot = Math.max(bot, (i - mid) * lh + desc);
+      });
+      const base = -(top + bot) / 2;
+      const dy = lines.map((_, i) => (i - mid) * lh + base);
       core = `<g class="lit-core edge-link" data-id="${esc(owner)}"` +
         ` style="--core-fill:${fam ? fam.fill : "#555"}">` +
         `<rect class="lit-coreb" x="${(-w / 2).toFixed(1)}"` +
@@ -1261,6 +1289,47 @@ export const DetailPanel = {
     for (const k of kws) {
       k.addEventListener("pointerenter", () => spine(k));
       k.addEventListener("pointerleave", clear);
+    }
+    // the paper lens: hovering a paper keeps itself, the papers
+    // it cites and the ones citing it, and the keywords it
+    // itself claims — their brackets drawn, their affinity
+    // strands with them, close relatives at half — while
+    // everything else greys to the ghost, run-mates included:
+    // the lens answers where this paper sits and who it talks to
+    const pspine = (pg) => {
+      const pid = pg.dataset.id;
+      const mine = new Set((pg.dataset.kws || "")
+        .split(",").filter(Boolean));
+      const linked = new Set([pid]);
+      for (const el of cites) {
+        if (el.dataset.a === pid) linked.add(el.dataset.b);
+        else if (el.dataset.b === pid) linked.add(el.dataset.a);
+      }
+      const myTexts = new Set(kws
+        .filter(k => mine.has(k.dataset.grp))
+        .map(k => k.querySelector("text").textContent));
+      const partners = new Set();
+      for (const el of affs)
+        if (myTexts.has(el.dataset.ka)) partners.add(el.dataset.kb);
+        else if (myTexts.has(el.dataset.kb)) partners.add(el.dataset.ka);
+      for (const el of papers)
+        el.style.opacity = linked.has(el.dataset.id) ? "" : GHOST;
+      for (const el of kws)
+        el.style.opacity = mine.has(el.dataset.grp) ? "" :
+          partners.has(el.querySelector("text").textContent)
+            ? .5 : GHOST;
+      for (const el of arcs)
+        el.style.opacity = mine.has(el.dataset.grp) ? "" : GHOST;
+      for (const el of cites)
+        el.style.opacity =
+          el.dataset.a === pid || el.dataset.b === pid ? "" : GHOST;
+      for (const el of affs)
+        el.style.opacity = myTexts.has(el.dataset.ka) ||
+          myTexts.has(el.dataset.kb) ? "" : GHOST;
+    };
+    for (const g of papers) {
+      g.addEventListener("pointerenter", () => pspine(g));
+      g.addEventListener("pointerleave", clear);
     }
   },
 

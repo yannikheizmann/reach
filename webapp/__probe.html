@@ -480,6 +480,69 @@
       ok(bid, "spine clears on leave", still.length === 0,
         still.length + " stuck");
 
+      // ---- the paper lens: hovering a paper keeps itself, its
+      //      citation chain, and the keywords it claims —
+      //      run-mates it never cites grey with the rest ----
+      {
+        const touching = new Set();
+        for (const s of strands) {
+          touching.add(s.dataset.a); touching.add(s.dataset.b);
+        }
+        const pg = gs.find(g => (g.dataset.kws || "").length &&
+            touching.has(g.dataset.id)) ||
+          gs.find(g => (g.dataset.kws || "").length) || gs[0];
+        const pid2 = pg.dataset.id;
+        const mine = new Set((pg.dataset.kws || "")
+          .split(",").filter(Boolean));
+        const linked = new Set([pid2]);
+        for (const s of strands) {
+          if (s.dataset.a === pid2) linked.add(s.dataset.b);
+          if (s.dataset.b === pid2) linked.add(s.dataset.a);
+        }
+        const grpText = new Map(kwgs.map(k =>
+          [k.dataset.grp, k.querySelector("text").textContent]));
+        const myTexts = new Set([...mine].map(g => grpText.get(g)));
+        const kpartners = new Set();
+        for (const l of affs)
+          if (myTexts.has(l.dataset.ka)) kpartners.add(l.dataset.kb);
+          else if (myTexts.has(l.dataset.kb)) kpartners.add(l.dataset.ka);
+        pg.dispatchEvent(new win.PointerEvent("pointerenter"));
+        let pl = [];
+        for (const g of gs)
+          if ((op(g) === "") !== linked.has(g.dataset.id))
+            pl.push("paper " + g.dataset.id.split("/").pop() +
+              "@" + JSON.stringify(op(g)));
+        for (const a of arcs)
+          if ((op(a) === "") !== mine.has(a.dataset.grp))
+            pl.push("arc@" + a.dataset.grp);
+        for (const k2 of kwgs) {
+          const want = mine.has(k2.dataset.grp) ? "" :
+            kpartners.has(k2.querySelector("text").textContent)
+              ? "0.5" : "0.15";
+          if (op(k2) !== want)
+            pl.push("kw@" + JSON.stringify(op(k2)) +
+              " want " + JSON.stringify(want));
+        }
+        for (const s of strands)
+          if ((op(s) === "") !==
+              (s.dataset.a === pid2 || s.dataset.b === pid2))
+            pl.push("cite@" + JSON.stringify(op(s)));
+        for (const l of affs) {
+          const on = myTexts.has(l.dataset.ka) ||
+            myTexts.has(l.dataset.kb);
+          if ((op(l) === "") !== on)
+            pl.push("aff " + l.dataset.ka + "~" + l.dataset.kb);
+        }
+        if (core.style.opacity !== "") pl.push("core dimmed");
+        ok(bid, "paper lens keeps its world", pl.length === 0,
+          pl.slice(0, 5).join(" | "));
+        pg.dispatchEvent(new win.PointerEvent("pointerleave"));
+        const stuck2 = [...gs, ...arcs, ...kwgs, ...strands, ...affs]
+          .filter(el => el.style.opacity !== "");
+        ok(bid, "paper lens clears on leave", stuck2.length === 0,
+          stuck2.length + " stuck");
+      }
+
       out.bundles[bid.split("/")[0]] = {
         dots: gs.length, kws: kws.map(t => t.textContent),
         strands: strands.length, arcs: arcs.length, marks: marks.length,
