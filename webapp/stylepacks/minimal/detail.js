@@ -503,6 +503,9 @@ export const DetailPanel = {
     const css = getComputedStyle(document.documentElement);
     const mctx = document.createElement("canvas").getContext("2d");
     const ui = css.getPropertyValue("--ui") || "sans-serif";
+    // the paper labels speak in the node-name font — their
+    // measures must speak it too
+    const fatFont = css.getPropertyValue("--fat") || "Georgia, serif";
     const yearOf = (p) => {
       const y = model.get(p).year;
       if (y) return +y;
@@ -719,7 +722,7 @@ export const DetailPanel = {
     }
     // ---- the run: groups as inline section headers, their
     // papers in year order behind them, singletons trailing ----
-    mctx.font = `400 10px ${ui}`;
+    mctx.font = `400 10px ${fatFont}`;
     // each paper's label: the opening of its title, cut to fit
     const TITLE_W = 118;
     const wordsOf = new Map();       // paper -> its full scrubbed
@@ -729,7 +732,7 @@ export const DetailPanel = {
       // — the slot sized from this string must be the string
       // that renders (an ambient font here once cut a label one
       // word earlier than the slot it was measured for)
-      mctx.font = `400 10px ${ui}`;
+      mctx.font = `400 10px ${fatFont}`;
       const n = model.get(p);
       const ws = scrub(n.paperTitle || n.title)
         .replace(/\$|\\[a-zA-Z]+|[{}_%]/g, " ").trim()
@@ -1382,8 +1385,8 @@ export const DetailPanel = {
       // may then spend their own slot's worth of width on more
       // of their title — never past the slot, so neighbours
       // can never collide. At the fit the original cut returns
-      const lUi = getComputedStyle(document.documentElement)
-        .getPropertyValue("--ui") || "sans-serif";
+      const lFat = getComputedStyle(document.documentElement)
+        .getPropertyValue("--fat") || "Georgia, serif";
       const lmc = document.createElement("canvas").getContext("2d");
       const labels = [...svg.querySelectorAll("g.lit-g")].flatMap(g => {
         const t = g.querySelector("text");
@@ -1404,38 +1407,53 @@ export const DetailPanel = {
         return [{ t, lw, words, dir, orig: t.textContent }];
       });
       const reveal = () => {
-        const fs = 10 * Math.pow(k, -.7);
+        // the font counter-scales with the zoom so labels do
+        // not swamp the graph — but never below a readable
+        // floor; past the floor the line breaks do the
+        // revealing instead
+        const fs = Math.max(6.5, 10 * Math.pow(k, -.7));
         svg.style.setProperty("--litz", fs.toFixed(2) + "px");
         if (k === 1) {
           for (const l of labels)
             if (l.t.textContent !== l.orig) l.t.textContent = l.orig;
           return;
         }
-        // more room the deeper the camera goes: lines unlock in
-        // stages — one below 1.6x, two below 2.6x, three below
-        // 3.6x — and past that the radial room speaks for
-        // itself: the stack may grow while it stays clear of the
-        // next ring and the frame. Every cut is measured at the
-        // size that will render (tiny fonts are not linear),
-        // every line fits its slot, and the last line wears the
-        // ellipsis it ends with
+        // lines unlock in stages with the depth — one below
+        // 1.6x, two below 2.6x, three past that. Every cut is
+        // measured at the size that will render, every line
+        // fits its slot, and a name too long for its lines
+        // keeps its ellipsis
+        const rows = k < 1.6 ? 1 : k < 2.6 ? 2 : 3;
         const lh = fs * 1.35;
-        const rows = k < 1.6 ? 1 : k < 2.6 ? 2 : k < 3.6 ? 3
-          : Math.min(5, 1 + Math.floor(22 / lh));
-        lmc.font = `400 ${fs.toFixed(2)}px ${lUi}`;
+        lmc.font = `400 ${fs.toFixed(2)}px ${lFat}`;
         for (const l of labels) {
           const out = [];
           let s = "", capped = false;
           for (const w of l.words) {
-            const t2 = s ? s + " " + w : w;
-            if (s && lmc.measureText(t2).width > l.lw) {
+            if (s && lmc.measureText(s + " " + w).width > l.lw) {
               out.push(s);
               if (out.length === rows) { capped = true; break; }
-              s = w;
-            } else s = t2;
+              s = "";
+            }
+            // a word too wide for a line of its own breaks
+            // mid-word, the way the fit cut does — and nothing
+            // follows it
+            if (lmc.measureText(w).width > l.lw) {
+              let c = w;
+              while (c.length > 1 &&
+                  lmc.measureText(c + " …").width > l.lw)
+                c = c.slice(0, -1);
+              if (s) { out.push(s); s = ""; }
+              if (out.length === rows) { capped = true; break; }
+              out.push(c + " …");
+              capped = true;
+              break;
+            }
+            s = s ? s + " " + w : w;
           }
           if (!capped && s) out.push(s);
-          if (capped && out.length) {
+          if (capped && out.length &&
+              !out[out.length - 1].endsWith("…")) {
             let last = out[out.length - 1];
             while (last &&
                 lmc.measureText(last + " …").width > l.lw)
@@ -1446,14 +1464,19 @@ export const DetailPanel = {
           if (out.length === 1) {
             if (l.t.textContent !== out[0]) l.t.textContent = out[0];
           } else {
-            const dy = l.dir * lh;
+            // reading order steps down the label's local frame —
+            // the first words always read first, top to bottom.
+            // The block rides outward of the dot either way:
+            // for the bottom half the first line sits at the
+            // anchor, for the top half the LAST line does
+            const d0 = l.dir < 0 ? -(out.length - 1) * lh : 0;
             const cur = l.t.querySelectorAll("tspan");
             const same2 = cur.length === out.length &&
               [...cur].every((ts, i) => ts.textContent === out[i] &&
-                (i === 0 || +ts.getAttribute("dy") === dy));
+                +ts.getAttribute("dy") === (i ? lh : d0));
             if (!same2)
               l.t.innerHTML = out.map((r, i) =>
-                `<tspan x="0"${i ? ` dy="${dy}"` : ""}>` +
+                `<tspan x="0" dy="${i ? lh : d0}">` +
                 `${esc(r)}</tspan>`).join("");
           }
         }
