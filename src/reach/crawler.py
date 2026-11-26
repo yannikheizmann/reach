@@ -344,6 +344,12 @@ def clean_bibtex(s):
     return re.sub(r"[{}]", "", s or "").strip()
 
 
+# the corpus annotates un-resolved bib titles in place —
+# "[Title not captured ...]", "GPFQ (recorded name; verbatim
+# title not captured)" — a cached fetch carries the real one
+PLACEHOLDER = re.compile(r"not captured", re.I)
+
+
 def arxiv_id_from(url):
     m = re.search(r"arxiv\.org/(?:abs|pdf)/([^\s?#]+)", url or "", re.I)
     if m:
@@ -807,6 +813,17 @@ class Graph:
                                e["type"], e["key"],
                                ",\n".join("  %s = {%s}" % (k, v)
                                           for k, v in f.items())))
+            # a placeholder bib title — the programme's "not
+            # captured" annotations — defers to the fetched
+            # record: the cached arXiv entry carries the real
+            # title. A note that wrote its own heading wins
+            real_title = None
+            if ab and PLACEHOLDER.search(clean_bibtex(f.get("title") or "")):
+                fetched_title = ab.partition("\n\n")[0].strip()
+                if fetched_title:
+                    real_title = fetched_title
+                    if PLACEHOLDER.search(title):
+                        title = fetched_title
             self.nodes[nid] = {
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": LiteratureNode.kind,
@@ -818,7 +835,8 @@ class Graph:
                 "isFile": True,
                 # the paper's own record — what the detail panel
                 # shows when a paper opens
-                "paperTitle": clean_bibtex(f.get("title")) or None,
+                "paperTitle": real_title
+                or clean_bibtex(f.get("title")) or None,
                 # the author's own topic words, when the entry
                 # carries them — the sharpest clustering signal
                 "keywords": [k.strip() for k in re.split(

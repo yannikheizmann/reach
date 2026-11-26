@@ -457,9 +457,9 @@ export const DetailPanel = {
    *  order; the runs flow around the research node the bundle
    *  belongs to in one
    *  continuous spiral, ORDERED by topic affinity — related
-   *  topics sit together — and each topic's closest relative,
-   *  when the spiral keeps them apart, is tied to it by a
-   *  dotted strand. Citations run dashed on top, wherever
+   *  topics sit together — and a dotted strand ties each topic
+   *  to its closest relative whenever the feeling is mutual, or
+   *  when the spiral pulled a strongly related pair apart. Citations run dashed on top, wherever
    *  they land — statements, the canvas grammar — citer ->
    *  cited, an arrowhead at the cited dot. Hovering a
    *  keyword greys everything but its run — the canvas's
@@ -508,7 +508,9 @@ export const DetailPanel = {
       "fetched fetch litnote establishes companion verbatim " +
       "recorded placeholder captured far significant add yes them " +
       "part name typically descriptively nearly effort exist " +
-      "needed title description wave").split(" "));
+      "needed title description wave analysis example study " +
+      "approach framework survey overview introduction problem " +
+      "result").split(" "));
     const fold = (w) => w.length > 3 && w.endsWith("s") &&
       !w.endsWith("ss") ? w.slice(0, -1) : w;
     // a recorded name beats a placeholder; placeholder marks
@@ -527,7 +529,9 @@ export const DetailPanel = {
       .replace(/\$|\\[a-zA-Z]+|[{}_%*]/g, " ")
       .match(/[a-z][a-z-]{2,}/g) || [])
       .map(w => w.replace(/-+$/, ""))
-      .filter(w => !STOP.has(w)).map(fold);
+      // the stop check covers the folded form too — a generic
+      // plural ("examples") must not slip through as its stem
+      .filter(w => !STOP.has(w) && !STOP.has(fold(w))).map(fold);
     const docs = new Map();          // paper -> term counts
     const titleW = new Map();        // paper -> its TITLE terms
     const kwPh = new Map();          // paper -> author keyword phrases
@@ -669,21 +673,34 @@ export const DetailPanel = {
     const posIn = new Map(chain.map((g, i) => [g, i]));
     const rel = [];
     {
-      const seen = new Set();
+      // each topic's closest relative earns a strand whenever
+      // the feeling is mutual — or when the spiral pulled a
+      // strongly related pair apart. No absolute bar: a
+      // homogeneous bundle speaks softly throughout, its
+      // strongest pairs still deserve their strands
+      const bf = new Map(), bA = new Map();
       for (const g of chain) {
-        let bf = null, bA = .05;
+        let f = null, s = 0;
         for (const h of chain) {
           if (h === g) continue;
           const A = aff(g, h);
-          if (A > bA) { bA = A; bf = h; }
+          if (A > s) { s = A; f = h; }
         }
-        if (!bf || Math.abs(posIn.get(g) - posIn.get(bf)) <= 1)
-          continue;
-        const key = g.kw < bf.kw ? g.kw + "|" + bf.kw
-          : bf.kw + "|" + g.kw;
+        if (f) { bf.set(g, f); bA.set(g, s); }
+      }
+      let maxA = 0;
+      for (const s of bA.values()) if (s > maxA) maxA = s;
+      const seen = new Set();
+      for (const g of bf.keys()) {
+        const f = bf.get(g), A = bA.get(g);
+        const mutual = bf.get(f) === g;
+        const adjacent = Math.abs(posIn.get(g) - posIn.get(f)) <= 1;
+        if (!(mutual || (!adjacent && A > .5 * maxA))) continue;
+        const key = g.kw < f.kw ? g.kw + "|" + f.kw
+          : f.kw + "|" + g.kw;
         if (seen.has(key)) continue;
         seen.add(key);
-        rel.push([g, bf]);
+        rel.push([g, f]);
       }
     }
     // ---- the run: groups as inline section headers, their
@@ -1112,15 +1129,26 @@ export const DetailPanel = {
     const spine = (kwg) => {
       const gi = kwg.dataset.grp;
       const kt = kwg.querySelector("text").textContent;
+      // the strand partners stay readable — the close
+      // relatives the hover is there to reveal
+      const partners = new Set();
+      for (const el of affs)
+        if (el.dataset.ka === kt || el.dataset.kb === kt)
+          partners.add(el.dataset.ka === kt ? el.dataset.kb
+            : el.dataset.ka);
       for (const el of papers)
         el.style.opacity = el.dataset.grp === gi ? "" : GHOST;
       for (const el of kws)
-        el.style.opacity = el === kwg ? "" : GHOST;
+        el.style.opacity = el === kwg ? "" :
+          partners.has(el.querySelector("text").textContent)
+            ? .5 : GHOST;
       for (const el of arcs)
         el.style.opacity = el.dataset.grp === gi ? "" : GHOST;
+      // only the citations INSIDE the run stay lit — a strand
+      // leaving it would light the far side of the circle
       for (const el of cites)
         el.style.opacity =
-          grpOf.get(el.dataset.a) === gi ||
+          grpOf.get(el.dataset.a) === gi &&
           grpOf.get(el.dataset.b) === gi ? "" : GHOST;
       for (const el of affs)
         el.style.opacity =
