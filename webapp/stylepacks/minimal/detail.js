@@ -405,11 +405,15 @@ export const DetailPanel = {
     const outs = model.incident(node.id).filter(e => e.from === node.id);
     const ins = model.incident(node.id).filter(e => e.to === node.id);
     const lit = [], rest = [];
+    const bundle = node.kind === "literature" &&
+      (model.children(node.id) || []).length > 0;
     for (const [e, dir] of [...outs.map(e => [e, "out"]),
                             ...ins.map(e => [e, "in"])]) {
       const oid = dir === "out" ? e.to : e.from;
-      // a paper's own bundle is its shelf, not a connection
-      if (excludeParent && oid === node.parent) continue;
+      // a paper's own bundle is its shelf, not a connection;
+      // a bundle's parent is its core — drawn in the middle
+      // of its literature, clickable — not a connection either
+      if ((excludeParent || bundle) && oid === node.parent) continue;
       const other = model.get(oid);
       (other && other.kind === "literature" ? lit : rest).push([e, dir]);
     }
@@ -459,8 +463,9 @@ export const DetailPanel = {
    *  Each group rides the rings as a run: its keyword hangs
    *  inside the head of a green bracket spanning its papers —
    *  the cluster structure, drawn — with the papers in year
-   *  order; the runs flow around the research node the bundle
-   *  belongs to in one
+   *  order; the runs flow around the node the bundle belongs
+   *  to — drawn as its chip in the middle, the bundle's one
+   *  connection — in one
    *  continuous spiral, ORDERED by topic affinity — related
    *  topics sit together — and a dotted strand ties each topic
    *  to its closest relative whenever the feeling is mutual, or
@@ -876,10 +881,10 @@ export const DetailPanel = {
       const k = it.p || it.g, a = ang.get(k);
       const [x, y] = pos(k);
       if (it.g) {         // the group's keyword hangs inside
-        // its bracket's head — as a solid green pill, so the
-        // topics pop against the ink. The pill rides the same
-        // inner band the bare text did, a breath off its own
-        // bracket line
+        // its bracket's head — green text on a rectangular
+        // marker, a transparent hue of its own color, so the
+        // topics pop against the ink. The marker rides the
+        // same inner band, a breath off its own bracket line
         const w = kwW.get(it.g);
         const bottom = Math.cos(a) < 0;
         const deg = ((bottom ? a - Math.PI : a) * 180 / Math.PI)
@@ -891,9 +896,8 @@ export const DetailPanel = {
           ` transform="translate(${x.toFixed(1)},` +
           `${y.toFixed(1)})">` +
           `<g transform="translate(${ox},${oy}) rotate(${deg})">` +
-          `<rect class="lit-kwb" x="${(-w / 2 - 4).toFixed(1)}"` +
-          ` y="-11.5" width="${(w + 8).toFixed(1)}" height="15.5"` +
-          ` rx="4"/>` +
+          `<rect class="lit-kwm" x="${(-w / 2 - 4).toFixed(1)}"` +
+          ` y="-10.5" width="${(w + 8).toFixed(1)}" height="14"/>` +
           `<text class="lit-kw" text-anchor="middle">${esc(it.g.kw)}</text>` +
           `</g></g>`);
         continue;
@@ -907,18 +911,53 @@ export const DetailPanel = {
         `<circle r="5"/>` + labelAt(a, shortTitle(it.p), "lit-t") +
         `</g>`);
     }
-    // the core: the research node this bundle belongs to
+    // the core: the node this bundle belongs to, drawn as a
+    // node — the same rounded chip the connections speak, in
+    // the fill it wears on the canvas. A bundle's one
+    // connection, riding in the middle of its literature
     let core = "";
     const owner = model.parent(node.id);
     if (owner && model.get(owner)) {
+      const { famTint } = this.ctx.getState();
+      const fam = famTint && famTint.get(owner);
       mctx.font = `600 12px ${ui}`;
-      let t = model.get(owner).title;
-      const maxW = 2 * (R0 - 35);    // clear of the first ring's
-                                     // keyword pills
-      while (mctx.measureText(t + "…") > maxW && t.length > 1)
-        t = t.slice(0, -1);
-      core = `<text class="lit-core edge-link" data-id="${esc(owner)}"` +
-        ` text-anchor="middle" y="4">${esc(t + (mctx.measureText(t) > maxW ? "…" : ""))}</text>`;
+      // the chip's corners stay clear of the first ring's
+      // keyword pills (their inner edge: R0 - 31.5)
+      const maxW = 2 * (R0 - 45);
+      const t = model.get(owner).title;
+      const cut = (s) => {
+        let x = s;
+        while (mctx.measureText(x + "…") > maxW && x.length > 1)
+          x = x.slice(0, -1);
+        return x === s ? s : x + "…";
+      };
+      // two balanced lines; the ellipsis only when two lines
+      // still can't hold it
+      let lines;
+      if (mctx.measureText(t) <= maxW) lines = [cut(t)];
+      else {
+        const words = t.split(/\s+/);
+        let l1 = words[0], i = 1;
+        while (i < words.length &&
+               mctx.measureText(l1 + " " + words[i]) <= maxW / 2) {
+          l1 += " " + words[i]; i++;
+        }
+        const rest = words.slice(i).join(" ");
+        lines = rest ? [l1, cut(rest)] : [cut(l1)];
+      }
+      const w = Math.max(...lines.map(l => mctx.measureText(l)))
+        + 16;
+      const h = lines.length === 1 ? 30 : 44;
+      const dy = lines.length === 1 ? [4] : [-8, 10];
+      core = `<g class="lit-core edge-link" data-id="${esc(owner)}">` +
+        `<rect class="lit-coreb" x="${(-w / 2).toFixed(1)}"` +
+        ` y="${-h / 2}" width="${w.toFixed(1)}" height="${h}"` +
+        ` rx="8" fill="${fam ? fam.fill : "#555"}"/>` +
+        lines.map((l, i) =>
+          `<text class="lit-core-t" text-anchor="middle"` +
+          ` fill="${fam ? fam.text : "var(--fg)"}"` +
+          ` y="${dy[i]}">${esc(l)}</text>`).join("") +
+        `</g>`;
     }
     const rMax = ringsIt.length ? ringsIt[ringsIt.length - 1].r : R0;
     const E = Math.ceil(rMax + 34);

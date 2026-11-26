@@ -355,12 +355,14 @@ body {
   font: 400 clamp(26px, 2.15vw, 48px)/1.12 var(--fat, var(--font));
   letter-spacing: .01em; color: var(--fg);
 }
-/* a literature bundle's title carries its green — the same dot
-   the canvas badges speak */
+/* a literature bundle's title carries its green — a book icon
+   in the literature color, riding centered in the title line */
 .detail-title.t-lit::before {
-  content: ""; display: inline-block; width: 12px; height: 12px;
-  border-radius: 50%; background: #2E6B46;
-  margin-right: 10px; vertical-align: baseline;
+  content: ""; display: inline-block; width: .45em; height: .45em;
+  vertical-align: middle; margin-right: .28em;
+  background-color: #2E6B46;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .detail-summary {
   margin: 0 0 20px;
@@ -463,8 +465,8 @@ body {
 .lit-graph .lit-g circle { fill: #2E6B46; }
 .lit-graph .lit-g text { fill: var(--fg); opacity: .8;
   font: 400 10px var(--ui, sans-serif); }
-.lit-graph .lit-kwb { fill: #2E6B46; }
-.lit-graph .lit-kw { fill: #fff;
+.lit-graph .lit-kwm { fill: rgba(46, 107, 70, .22); }
+.lit-graph .lit-kw { fill: #2E6B46;
   font: 600 11px var(--ui, sans-serif); pointer-events: all; }
 /* the topic spine fades with the same breath as every other
    motion — one timing language; on a redraw the new elements
@@ -479,8 +481,10 @@ body {
   stroke-dasharray: 1 4; stroke-linecap: round; }
 .lit-graph .lit-cite { fill: none; stroke: rgba(42, 0, 0, .28);
   stroke-width: 1; stroke-dasharray: 4 5; stroke-linecap: round; }
-.lit-graph .lit-core { fill: var(--fg); cursor: pointer;
-  font: 600 12px var(--ui, sans-serif); }
+.lit-graph .lit-core { cursor: pointer; }
+.lit-graph .lit-core:hover rect { filter: brightness(.85); }
+.lit-graph .lit-core-t {
+  font: 600 12px var(--ui, sans-serif); text-decoration: none; }
 /* the bullet never sits alone: the title wraps inside its own
    box, so long names flow under their first line (a hanging
    indent) instead of dropping the dot to a line of its own */
