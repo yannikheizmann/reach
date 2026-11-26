@@ -264,6 +264,8 @@ export const DetailPanel = {
 
   _render(node) {
     this._killPdfViews();
+    for (const c of document.querySelectorAll(".lit-card"))
+      c.remove();
     const { model } = this.ctx.getState();
     const kids = model.children(node.id);
     // a literature PAPER (a leaf — bundles have children) opens
@@ -910,9 +912,21 @@ export const DetailPanel = {
       const off = inward ? (bottom ? -14 : -20)
         : (bottom ? 26 : 19);
       const ox = Math.sin(a) * off, oy = -Math.cos(a) * off;
-      return `<text class="${cls}"` +
-        ` transform="translate(${ox.toFixed(1)},${oy.toFixed(1)})` +
-        ` rotate(${deg})" text-anchor="middle">${esc(text)}</text>`;
+      const xf = `translate(${ox.toFixed(1)},${oy.toFixed(1)})` +
+        ` rotate(${deg})`;
+      // the hover rides the whole thing: the name's line box,
+      // not just its glyph ink, and the corridor down to the
+      // dot — one hoverable paper, dot and name together
+      mctx.font = `400 10px ${fatFont}`;
+      const w = mctx.measureText(text).width;
+      const y0 = bottom ? -(off + 6) : -11;
+      const y1 = bottom ? 4 : off + 6;
+      return `<rect class="lit-hit" transform="${xf}"` +
+        ` x="${(-w / 2 - 8).toFixed(1)}" y="${y0.toFixed(1)}"` +
+        ` width="${(w + 16).toFixed(1)}"` +
+        ` height="${(y1 - y0).toFixed(1)}"/>` +
+        `<text class="${cls}" transform="${xf}"` +
+        ` text-anchor="middle">${esc(text)}</text>`;
     };
     const strands = [];
     for (const [a, b] of cites) {
@@ -1368,6 +1382,51 @@ export const DetailPanel = {
       g.addEventListener("pointerenter", () => pspine(g));
       g.addEventListener("pointerleave", clear);
     }
+    // the hover card: the paper's whole self, told plainly —
+    // the full name in the family serif, who wrote it, where
+    // and when underneath. It never takes the pointer (the
+    // lens keeps it), and the camera or a re-render lays it
+    // down
+    const { model } = this.ctx.getState();
+    for (const el of document.querySelectorAll(".lit-card"))
+      el.remove();
+    let card = null;
+    const cardKill = () => {
+      if (card) { card.remove(); card = null; }
+    };
+    for (const g of papers) {
+      g.addEventListener("pointerenter", () => {
+        cardKill();
+        const n = model.get(g.dataset.id);
+        if (!n) return;
+        const who = [];
+        if (n.authors && n.authors.length)
+          who.push(n.authors.join(", "));
+        const venue =
+          [n.venue, n.year].filter(Boolean).join(", ");
+        if (venue) who.push(venue);
+        card = document.createElement("div");
+        card.className = "lit-card";
+        card.innerHTML = `<div class="lit-card-t">` +
+          `${esc(n.paperTitle || n.title)}</div>` +
+          (who.length
+            ? `<div class="lit-card-a">` +
+              `${esc(who.join(" — "))}</div>` : "");
+        document.body.appendChild(card);
+        const d =
+          g.querySelector("circle").getBoundingClientRect();
+        const cw = card.offsetWidth, ch = card.offsetHeight;
+        let x = d.left + d.width / 2 - cw / 2;
+        x = Math.max(8, Math.min(x, window.innerWidth - cw - 8));
+        let y = d.bottom + 10;
+        if (y + ch > window.innerHeight - 8)
+          y = d.top - ch - 10;
+        card.style.left = x + "px";
+        card.style.top = y + "px";
+      });
+      g.addEventListener("pointerleave", cardKill);
+    }
+    svg.addEventListener("wheel", cardKill, { passive: true });
     // the graphs grow — the wheel is the camera: a pinch
     // (ctrl+wheel on the trackpad) zooms around the pointer, a
     // plain scroll pans. The fit is the floor — the whole graph

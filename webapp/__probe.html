@@ -838,6 +838,90 @@
             !!cut && cut.textContent === fitTxt,
             cut && cut.textContent);
         }
+
+        // ---- the hover area and the card: the dot, the name,
+        //      and the corridor between hover the same paper,
+        //      and the card tells the paper's whole self ----
+        {
+          const g2 = gs.find(g =>
+            g.querySelector("rect.lit-hit") &&
+            (g.dataset.words || "").split(" ")
+              .filter(Boolean).length >= 2) || gs[0];
+          const d = g2.querySelector("circle");
+          const tx = g2.querySelector("text");
+          const dr = d.getBoundingClientRect();
+          const dcx = dr.left + dr.width / 2,
+                dcy = dr.top + dr.height / 2;
+          // the label's true anchor (its transform point) and
+          // the gap between its first two words — a point in
+          // the line box that carries no glyph ink
+          const anchor = new win.DOMPoint(0, 0)
+            .matrixTransform(tx.getScreenCTM());
+          const s2 = svg.getCTM().a || 1;
+          const fatH = getComputedStyle(doc.documentElement)
+            .getPropertyValue("--fat") || "Georgia, serif";
+          const mcH = doc.createElement("canvas").getContext("2d");
+          mcH.font = `400 ${10 * s2}px ${fatH}`;
+          const t2 = tx.textContent;
+          const tot = mcH.measureText(t2).width;
+          const w1 = t2.split(" ")[0] + " ";
+          const gapX = anchor.x + mcH.measureText(w1).width -
+            tot / 2 + mcH.measureText(" ").width / 2;
+          const into = (x, y) => {
+            const el = doc.elementFromPoint(x, y);
+            return !!el && el.closest("g.lit-g") === g2;
+          };
+          ok(bid, "the dot hovers its paper", into(dcx, dcy));
+          ok(bid, "the corridor between dot and name hovers",
+            into((dcx + anchor.x) / 2, (dcy + anchor.y) / 2));
+          ok(bid, "the name's line box hovers its paper",
+            into(gapX, anchor.y));
+          // the hit rect's own geometry: in the label's local
+          // frame it must carry the name's box and reach the
+          // dot — the corridor is one piece with no dead gap
+          const hr = g2.querySelector("rect.lit-hit");
+          const rb = hr.getBBox(), tbb = tx.getBBox();
+          const th = +(hr.getAttribute("transform")
+            .match(/rotate\(([-\d.]+)\)/)[1]) * Math.PI / 180;
+          const mt = tx.getAttribute("transform")
+            .match(/translate\(([-\d.]+),([-\d.]+)\)/);
+          const lx = -(+mt[1]) * Math.cos(th) -
+            (+mt[2]) * Math.sin(th);
+          const ly = (+mt[1]) * Math.sin(th) -
+            (+mt[2]) * Math.cos(th);
+          const covers = (x, y) =>
+            x >= rb.x - .5 && x <= rb.x + rb.width + .5 &&
+            y >= rb.y - .5 && y <= rb.y + rb.height + .5;
+          ok(bid, "the hit rect carries the name and the dot",
+            tbb.x >= rb.x && tbb.y >= rb.y &&
+            tbb.x + tbb.width <= rb.x + rb.width &&
+            tbb.y + tbb.height <= rb.y + rb.height &&
+            covers(lx * .15, ly * .15) &&
+            covers(lx * .85, ly * .85),
+            `dot local ${lx.toFixed(1)},${ly.toFixed(1)}` +
+            ` rect ${rb.width.toFixed(1)}x${rb.height.toFixed(1)}`);
+          // the card: the paper's whole self, beside its dot
+          g2.dispatchEvent(new win.PointerEvent("pointerenter"));
+          const cardEl = doc.querySelector(".lit-card");
+          const full = g2.querySelector("title").textContent;
+          ok(bid, "hovering raises the paper's card",
+            !!cardEl && cardEl.querySelector(".lit-card-t")
+              .textContent === full,
+            cardEl && cardEl.querySelector(".lit-card-t")
+              .textContent);
+          if (cardEl) {
+            const cr = cardEl.getBoundingClientRect();
+            const gap = Math.max(0, cr.top - dr.bottom,
+              dr.top - cr.bottom);
+            ok(bid, "the card sits beside its dot",
+              gap < 40 && Math.abs((cr.left + cr.width / 2) -
+                (dr.left + dr.width / 2)) < 160,
+              "gap " + gap.toFixed(0));
+          }
+          g2.dispatchEvent(new win.PointerEvent("pointerleave"));
+          ok(bid, "leaving lays the card down",
+            !doc.querySelector(".lit-card"));
+        }
       }
 
       out.bundles[bid.split("/")[0]] = {

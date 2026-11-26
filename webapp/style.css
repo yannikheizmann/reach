@@ -352,6 +352,25 @@ body {
   font: 400 clamp(14px, 1.05vw, 21px) var(--ui, sans-serif);
 }
 .ctx-menu button:hover { background: var(--bg-inset); }
+/* the paper hover card: the paper's whole self, told small —
+   the full name in the family serif, who wrote it and where
+   underneath. It never takes the pointer — the lens keeps it */
+.lit-card {
+  position: fixed; z-index: 200; pointer-events: none;
+  max-width: 300px; padding: 10px 13px;
+  background: var(--bg-panel, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow, 0 8px 30px rgba(0,0,0,.3));
+}
+.lit-card-t {
+  font: 400 clamp(14px, 1.05vw, 21px)/1.3
+    var(--fat, Georgia, serif); color: var(--fg);
+}
+.lit-card-a {
+  margin-top: 5px; color: var(--fg-2, var(--fg-dim, var(--fg)));
+  font: 400 clamp(11px, .86vw, 16px)/1.45 var(--ui, sans-serif);
+}
 .detail-close {
   background: none; border: none; color: var(--fg-dim);
   font-size: clamp(15px, 1.1vw, 22px); cursor: pointer; padding: 6px;
@@ -477,6 +496,9 @@ body {
 .lit-graph .edge-link { text-decoration: none; }
 .lit-graph .lit-g { cursor: pointer; }
 .lit-graph .lit-g circle { fill: #2E6B46; }
+/* the paper's hover rides its whole self: dot, name, and the
+   corridor between — one region, no dead gap */
+.lit-graph .lit-hit { fill: none; pointer-events: all; }
 .lit-graph .lit-g text { fill: var(--fg); opacity: .8;
   /* the paper names speak in the node-name font */
   font-family: var(--fat, Georgia, serif); font-weight: 400;
