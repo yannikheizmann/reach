@@ -164,6 +164,22 @@
         ok(bid, "crown-to-halo corridor always hovers",
           dead.length === 0, dead.slice(0, 3).join(" "));
       }
+      // right-click the owner: its context menu offers the node
+      // as a new browser tab — the #n= deep link
+      {
+        og.dispatchEvent(new win.MouseEvent("contextmenu",
+          { bubbles: true, clientX: 300, clientY: 300 }));
+        const menu = doc.querySelector(".ctx-menu");
+        ok(bid, "right-click opens the node menu", !!menu);
+        let opened = null;
+        win.open = (u) => { opened = u; return null; };
+        const btn = menu && menu.querySelector("button");
+        if (btn) btn.click();
+        delete win.open;
+        ok(bid, "menu deep-links the node",
+          !!opened && opened.includes(
+            "#n=" + encodeURIComponent(ownerId)), opened);
+      }
       const cr = doc.querySelector("svg.codex").getBoundingClientRect();
       const ow = og.getBoundingClientRect();
       const dx = ow.left + ow.width / 2 - (cr.left + cr.width / 2);
@@ -498,6 +514,23 @@
         !doc.querySelector(".detail-title").classList.contains("t-lit"));
 
       await deselect();
+    }
+    // ---- the #n= deep link: the URL a new tab opens boots this
+    //      view already on that node — selection, ring, page ----
+    const deepBid = "trained-network-phenomenology/_literature";
+    app.src = "/index.html?dl=1#n=" + encodeURIComponent(deepBid);
+    await new Promise(r => app.addEventListener("load", r, { once: true }));
+    await wait(1400);
+    {
+      const dw = app.contentWindow, dd = app.contentDocument;
+      const sel = dw.__rvApp.state.selection;
+      ok(deepBid, "deep link boots selected", sel === deepBid, sel);
+      const og2 = dd.querySelector(
+        `svg.codex g[data-id="trained-network-phenomenology"]`);
+      ok(deepBid, "deep-linked owner wears the ring",
+        !!(og2 && og2.querySelector("rect[stroke]")));
+      ok(deepBid, "deep-linked panel shows the bundle page",
+        !!dd.querySelector("svg.lit-graph"));
     }
     done(out);
   } catch (e) { done({ error: String(e && e.stack || e) }); }

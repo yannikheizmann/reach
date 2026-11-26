@@ -165,6 +165,10 @@ export class App {
     this.bus.on("canvas:background-click", () => this.select(null));
     this.state.ready = true;
     this._update("boot");
+    // the deep link: #n=<id> boots the view open on that node —
+    // and a hash pasted later turns it too, like a Go button
+    this._applyHash();
+    window.addEventListener("hashchange", () => this._applyHash());
     const params = new URLSearchParams(location.search);
     if (params.get("selftest")) this._selftest();
     if (params.get("debug")) this._debug();
@@ -336,6 +340,11 @@ export class App {
        (secsEl && secsEl.textContent) || "").trim().length > 0));
     checks.push(t("selection recorded",
       this.state.selection === someId, someId));
+    // the URL mirrors the selection: #n= deep-links the node —
+    // the link a new tab re-opens on
+    checks.push(t("selection mirrored in the hash",
+      location.hash === "#n=" + encodeURIComponent(someId),
+      location.hash));
     // the selection must PAN the fixed view off the hub center:
     // the selected node centered, not the hub (regression guard
     // for the focusNode pan)
@@ -523,12 +532,32 @@ export class App {
       this.detail.hide();
     }
     this._els.main.classList.toggle("detail-open", !!node);
+    // the URL mirrors the selection — replaceState, not push,
+    // so walking the graph never stacks history; #n= is the
+    // deep link a new tab re-opens on. (file:// refuses
+    // replaceState; the app is served, but stay quiet anyway)
+    try {
+      const h = node ? "#n=" + encodeURIComponent(id) : "";
+      history.replaceState(null, "",
+        location.pathname + location.search + h);
+    } catch (e) { /* not served — the hash stays stale */ }
     // pan BEFORE the redraw: update() refits at its end, and that
     // fit must not recompute the hub zoom on the narrower canvas
     // before the focus owns the camera (it would clobber the
     // stored zoom the pan keeps)
     if (!fromRenderer) this.renderer.focusNode(id);
     this._update("select");
+  }
+
+  /** #n=<id> — the deep link: turns the view open on that node,
+   *  the same select a click performs. New tabs open this URL,
+   *  and it runs at boot so a shared link lands selected */
+  _applyHash() {
+    const deep = location.hash.match(/^#n=(.+)$/);
+    if (!deep) return;
+    const id = decodeURIComponent(deep[1]);
+    if (this.state.model.get(id) && id !== this.state.selection)
+      this.select(id);
   }
 
   toggleCollapse(id) {

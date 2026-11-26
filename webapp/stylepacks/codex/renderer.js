@@ -830,6 +830,60 @@ export const Renderer = {
       this._hover(el ? el.getAttribute("data-id") : null);
     });
     svg.addEventListener("pointerleave", () => this._hover(null));
+    // right-click a node: its context menu — the node as a new
+    // browser tab, a #n= deep link that boots this view already
+    // open on it. Middle-click goes straight there, and the
+    // native menu never mixes with ours: the graph owns
+    // right-click everywhere, background included
+    svg.addEventListener("contextmenu", (ev) => {
+      ev.preventDefault();
+      const el = ev.target.closest && ev.target.closest("[data-id]");
+      if (!el) return this._menuClose();
+      this._menu(ev.clientX, ev.clientY, el.getAttribute("data-id"));
+    });
+    svg.addEventListener("auxclick", (ev) => {
+      if (ev.button !== 1) return;
+      const el = ev.target.closest && ev.target.closest("[data-id]");
+      if (el) this._newTab(el.getAttribute("data-id"));
+    });
+    document.addEventListener("pointerdown", (ev) => {
+      if (this._menuEl && !this._menuEl.contains(ev.target))
+        this._menuClose();
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (this._menuEl && ev.key === "Escape") this._menuClose();
+    });
+  },
+
+  /** the node as a new browser tab: this same app, booted open
+   *  on the node through its #n= deep link */
+  _newTab(id) {
+    window.open(`${location.pathname}${location.search}` +
+      `#n=${encodeURIComponent(id)}`, "_blank");
+  },
+
+  _menu(x, y, id) {
+    this._menuClose();
+    const menu = document.createElement("div");
+    menu.className = "ctx-menu";
+    const item = document.createElement("button");
+    item.textContent = "open in new tab";
+    item.addEventListener("click", () => {
+      this._menuClose();
+      this._newTab(id);
+    });
+    menu.appendChild(item);
+    document.body.appendChild(menu);
+    const r = menu.getBoundingClientRect();
+    menu.style.left =
+      Math.max(8, Math.min(x, innerWidth - r.width - 8)) + "px";
+    menu.style.top =
+      Math.max(8, Math.min(y, innerHeight - r.height - 8)) + "px";
+    this._menuEl = menu;
+  },
+
+  _menuClose() {
+    if (this._menuEl) { this._menuEl.remove(); this._menuEl = null; }
   },
 
   getGeometry() {
