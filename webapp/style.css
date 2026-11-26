@@ -461,6 +461,9 @@ body {
    sit at the core, citations run dashed — statements, the same
    grammar the canvas speaks */
 .lit-graph { width: 100%; display: block; }
+/* the graph is not a link list: nothing underlines inside the
+   svg — the chips and dots speak hover for themselves */
+.lit-graph .edge-link { text-decoration: none; }
 .lit-graph .lit-g { cursor: pointer; }
 .lit-graph .lit-g circle { fill: #2E6B46; }
 .lit-graph .lit-g text { fill: var(--fg); opacity: .8;
@@ -482,7 +485,14 @@ body {
 .lit-graph .lit-cite { fill: none; stroke: rgba(42, 0, 0, .28);
   stroke-width: 1; stroke-dasharray: 4 5; stroke-linecap: round; }
 .lit-graph .lit-core { cursor: pointer; }
-.lit-graph .lit-core:hover rect { filter: brightness(.85); }
+/* the hover is the connections' one thing only: the node's own
+   color darkens — the whole chip is the trigger, not just its
+   text — riding the same .15s fill ease as the conn frames */
+.lit-graph .lit-coreb {
+  fill: var(--core-fill, #555);
+  transition: fill .15s ease; }
+.lit-graph .lit-core:hover .lit-coreb {
+  fill: color-mix(in srgb, var(--core-fill, #555) 82%, #000); }
 .lit-graph .lit-core-t {
   font: 600 12px var(--ui, sans-serif); text-decoration: none; }
 /* the bullet never sits alone: the title wraps inside its own

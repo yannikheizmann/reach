@@ -186,6 +186,35 @@
         core && core.textContent);
       ok(bid, "core points at owner", core && core.dataset.id ===
         bid.replace("/_literature", ""), core && core.dataset.id);
+      // ---- the chip in the middle stays COMPACT: a long
+      //      owner name wraps to short lines instead of one
+      //      long bar across the graph's center ----
+      const coreb = svg.querySelector("rect.lit-coreb");
+      const coreTs = [...svg.querySelectorAll("text.lit-core-t")];
+      ok(bid, "core chip stays compact",
+        !!coreb && coreb.getBBox().width <= 123,
+        coreb && coreb.getBBox().width.toFixed(0) + " wide");
+      ok(bid, "long names wrap to two+ lines",
+        ex.owner.length >= 15 ? coreTs.length >= 2 : true,
+        coreTs.length + " line(s)");
+      // no underline on the chip's name (edge-link's dotted
+      // underline must not paint inside the svg), and the
+      // hover is the connections' one thing: the chip's own
+      // color darkens — rule present, fill riding its variable
+      ok(bid, "core name not underlined",
+        getComputedStyle(core).textDecorationLine === "none",
+        getComputedStyle(core).textDecorationLine);
+      ok(bid, "core chip carries its hover fill",
+        (core.getAttribute("style") || "").includes("--core-fill") &&
+        getComputedStyle(coreb).fill !== "none",
+        core.getAttribute("style"));
+      const hoverRule = [...doc.styleSheets].some(ss => {
+        try { return [...ss.cssRules].some(r =>
+          r.selectorText && r.selectorText.includes(".lit-core:hover")); }
+        catch (e) { return false; }
+      });
+      ok(bid, "core chip darkens on hover (rule present)",
+        hoverRule);
 
       // the bundle title wears the literature green; the graph
       // rides bare — no folds at all on a bundle page

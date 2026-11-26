@@ -955,37 +955,43 @@ export const DetailPanel = {
       const fam = famTint && famTint.get(owner);
       mctx.font = `600 12px ${ui}`;
       const mw = (s) => mctx.measureText(s).width;
-      // the chip's corners stay clear of the first ring's
-      // keyword pills (their inner edge: R0 - 31.5)
-      const maxW = 2 * (R0 - 45);
+      // the chip stays COMPACT: a long name wraps to short
+      // lines instead of one long bar across the middle — its
+      // corners must stay clear of the first ring's keyword
+      // pills (their inner edge: R0 - 31.5)
+      const lineW = R0 - 45;
       const t = model.get(owner).title;
       const cut = (s) => {
         let x = s;
-        while (mw(x + "…") > maxW && x.length > 1)
+        while (mw(x + "…") > lineW && x.length > 1)
           x = x.slice(0, -1);
         return x === s ? s : x + "…";
       };
-      // two balanced lines; the ellipsis only when two lines
-      // still can't hold it
-      let lines;
-      if (mw(t) <= maxW) lines = [cut(t)];
-      else {
-        const words = t.split(/\s+/);
-        let l1 = words[0], i = 1;
-        while (i < words.length &&
-               mw(l1 + " " + words[i]) <= maxW / 2) {
-          l1 += " " + words[i]; i++;
-        }
-        const rest = words.slice(i).join(" ");
-        lines = rest ? [l1, cut(rest)] : [cut(l1)];
+      // greedy word wrap at half the clear span; a word too
+      // long for a line rides alone and takes the ellipsis.
+      // Three lines is the ceiling — the rest is cut away
+      let lines = [], cur = "";
+      for (const wd of t.split(/\s+/)) {
+        const nx = cur ? cur + " " + wd : wd;
+        if (mw(nx) <= lineW || !cur) cur = nx;
+        else { lines.push(cur); cur = wd; }
       }
+      lines.push(cur);
+      if (lines.length > 3)
+        lines = [lines[0], lines[1],
+          cut(lines.slice(2).join(" "))];
+      lines = lines.map(l => mw(l) > lineW ? cut(l) : l);
       const w = Math.max(...lines.map(mw)) + 16;
-      const h = lines.length === 1 ? 30 : 44;
-      const dy = lines.length === 1 ? [4] : [-8, 10];
-      core = `<g class="lit-core edge-link" data-id="${esc(owner)}">` +
+      const lh = 18;
+      const h = 30 + (lines.length - 1) * lh;
+      const dy = lines.map((_, i) =>
+        (i - (lines.length - 1) / 2) * lh +
+          (lines.length === 1 ? 4 : 1));
+      core = `<g class="lit-core edge-link" data-id="${esc(owner)}"` +
+        ` style="--core-fill:${fam ? fam.fill : "#555"}">` +
         `<rect class="lit-coreb" x="${(-w / 2).toFixed(1)}"` +
         ` y="${-h / 2}" width="${w.toFixed(1)}" height="${h}"` +
-        ` rx="8" fill="${fam ? fam.fill : "#555"}"/>` +
+        ` rx="8"/>` +
         lines.map((l, i) =>
           `<text class="lit-core-t" text-anchor="middle"` +
           ` fill="${fam ? fam.text : "var(--fg)"}"` +
