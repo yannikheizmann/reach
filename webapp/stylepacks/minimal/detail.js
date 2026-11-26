@@ -1420,15 +1420,18 @@ export const DetailPanel = {
             ? `<div class="lit-card-a">` +
               `${esc(who.join(" — "))}</div>` : "");
         document.body.appendChild(card);
-        // the card parks at the graph band's top corner, on the
-        // side — never under the cursor, where it would cover
-        // the very papers the lens lights for this one. Its
-        // spot never moves with the paper hovered
+        // the card parks at the panel's top corner, on the
+        // side — flush with the top end of the page's title —
+        // never under the cursor, where it would cover the
+        // very papers the lens lights for this one. Its spot
+        // never moves with the paper hovered
         const band = svg.getBoundingClientRect();
+        const tr = this.el.querySelector(".detail-title")
+          .getBoundingClientRect();
         const cw = card.offsetWidth, ch = card.offsetHeight;
         const right =
           Math.min(band.right, window.innerWidth) - 14;
-        const top = Math.max(8, Math.min(Math.max(band.top, 0) + 10,
+        const top = Math.max(8, Math.min(tr.top,
           window.innerHeight - ch - 8));
         card.style.left = (right - cw) + "px";
         card.style.top = top + "px";

@@ -354,12 +354,12 @@ body {
 .ctx-menu button:hover { background: var(--bg-inset); }
 /* the paper hover card: the paper's whole self, told small —
    the full name in the family serif, who wrote it and where
-   underneath. It never takes the pointer — the lens keeps it */
+   underneath. It floats on its shadow alone — no border — and
+   never takes the pointer: the lens keeps it */
 .lit-card {
   position: fixed; z-index: 200; pointer-events: none;
   max-width: 300px; padding: 10px 13px;
   background: var(--bg-panel, var(--bg));
-  border: 1px solid var(--border);
   border-radius: 10px;
   box-shadow: var(--shadow, 0 8px 30px rgba(0,0,0,.3));
 }

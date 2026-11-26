@@ -921,15 +921,21 @@
           if (cardEl) {
             const cr = cardEl.getBoundingClientRect();
             const band = svg.getBoundingClientRect();
+            const tr2 = doc.querySelector(".detail-title")
+              .getBoundingClientRect();
             const expR =
               Math.min(band.right, win.innerWidth) - 14;
-            const expT = Math.max(8, Math.min(
-              Math.max(band.top, 0) + 10,
+            const expT = Math.max(8, Math.min(tr2.top,
               win.innerHeight - cr.height - 8));
-            ok(bid, "the card parks at the band's top-right",
+            const ccs = getComputedStyle(cardEl);
+            ok(bid, "the card parks flush with the title's top",
               Math.abs(cr.right - expR) < 6 &&
               Math.abs(cr.top - expT) < 6,
               cr.right + " " + cr.top);
+            ok(bid, "the card floats on its shadow alone",
+              ccs.borderTopWidth === "0px" &&
+              ccs.boxShadow !== "none",
+              ccs.borderTopWidth + " / " + ccs.boxShadow.slice(0, 24));
             // the spot never depends on the paper hovered
             const r1 = cr.right, t1 = cr.top;
             const g9 = gs[gs.length - 1];
