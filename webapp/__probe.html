@@ -921,14 +921,13 @@
           if (cardEl) {
             const cr = cardEl.getBoundingClientRect();
             const band = svg.getBoundingClientRect();
-            const tr2 = doc.querySelector(".detail-title")
-              .getBoundingClientRect();
             const expR =
               Math.min(band.right, win.innerWidth) - 14;
-            const expT = Math.max(8, Math.min(tr2.top,
-              win.innerHeight - cr.height - 8));
+            const mR = win.innerWidth - expR;
+            const expT = Math.max(8,
+              win.innerHeight - cr.height - mR);
             const ccs = getComputedStyle(cardEl);
-            ok(bid, "the card parks flush with the title's top",
+            ok(bid, "the card parks at the screen's bottom corner",
               Math.abs(cr.right - expR) < 6 &&
               Math.abs(cr.top - expT) < 6,
               cr.right + " " + cr.top);
@@ -940,20 +939,22 @@
             const scs = sum && getComputedStyle(sum);
             ok(bid, "the abstract rides clamped, the card stays small",
               !sum || (sum.textContent.length > 40 &&
-                scs.webkitLineClamp === "3" &&
-                cr.height < 280),
-              sum ? "3-line clamp, card " +
+                scs.webkitLineClamp === "5" &&
+                cr.height < 340),
+              sum ? "5-line clamp, card " +
                 cr.height.toFixed(0) + "px" : "no abstract");
-            // the spot never depends on the paper hovered
-            const r1 = cr.right, t1 = cr.top;
+            // the spot never depends on the paper hovered:
+            // its corner — bottom right, the card grows
+            // upward from it
+            const r1 = cr.right, b1 = cr.bottom;
             const g9 = gs[gs.length - 1];
             g9.dispatchEvent(new win.PointerEvent("pointerenter"));
             const c2 = doc.querySelector(".lit-card");
             const cr2 = c2 && c2.getBoundingClientRect();
             ok(bid, "the card keeps its spot across papers",
               !!cr2 && Math.abs(cr2.right - r1) < 1 &&
-              Math.abs(cr2.top - t1) < 1,
-              cr2 && cr2.right + " " + cr2.top);
+              Math.abs(cr2.bottom - b1) < 1,
+              cr2 && cr2.right + " " + cr2.bottom);
             g9.dispatchEvent(new win.PointerEvent("pointerleave"));
           }
           // the camera moves under a still pointer: the card
@@ -1008,6 +1009,18 @@
           ok(bid, "the bar wears the reader's chrome",
             barBg === pdfBg && barBg !== "rgba(0, 0, 0, 0)",
             `${barBg} vs ${pdfBg}`);
+        }
+        // the white field centres in the strip: the same
+        // margin from its left end to the strip's left as
+        // from its right end to the strip's right
+        {
+          const br0 = bar.getBoundingClientRect();
+          const qr0 = q.getBoundingClientRect();
+          ok(bid, "the field centres in the strip",
+            Math.abs((qr0.left - br0.left) -
+              (br0.right - qr0.right)) < 1.5,
+            `${(qr0.left - br0.left).toFixed(1)} vs ` +
+              `${(br0.right - qr0.right).toFixed(1)}`);
         }
 
         // a real word from the first paper's title, and the
@@ -1160,26 +1173,36 @@
             cbsOn() === 1 &&
             opts.find(o => o.dataset.scope === "title")
               .querySelector(".lit-find-cb").classList
-              .contains("on"),
-          `${opts.length} rows, ${cbsOn()} on`);
+              .contains("on") &&
+            getComputedStyle(menu).borderTopWidth === "0px",
+          `${opts.length} rows, ${cbsOn()} on, borderless`);
         opts.find(o => o.dataset.scope === "title").click();
         ok(bid, "the last box never comes off",
           sBtn.textContent === "title" && cbsOn() === 1,
           sBtn.textContent);
+        const qL0 = q.getBoundingClientRect().left;
         opts.find(o => o.dataset.scope === "abstract").click();
         opts.find(o => o.dataset.scope === "summary").click();
         ok(bid, "boxes combine on the button",
-          sBtn.textContent === "title+abstract+summary" &&
+          sBtn.textContent === "all but pdf" &&
             cbsOn() === 3 && !!menu.isConnected,
           sBtn.textContent);
         opts.find(o => o.dataset.scope === "all").click();
-        ok(bid, "all ticks the lot",
-          sBtn.textContent === "all" && cbsOn() === 5,
-          sBtn.textContent);
+        const cbAll = doc.querySelector(
+          ".lit-find-menu [data-scope=\"all\"] .lit-find-cb");
+        ok(bid, "all ticks the lot, the boxes the tab's yellow",
+          sBtn.textContent === "all" && cbsOn() === 5 &&
+            getComputedStyle(cbAll).backgroundColor
+              === "rgb(255, 247, 224)",
+          `${sBtn.textContent}, ${getComputedStyle(cbAll)
+            .backgroundColor}`);
         opts.find(o => o.dataset.scope === "all").click();
         ok(bid, "all unticks to the first body",
           sBtn.textContent === "title" && cbsOn() === 1,
           sBtn.textContent);
+        ok(bid, "the field holds its ground",
+          q.getBoundingClientRect().left === qL0,
+          "unmoved through every combination");
 
         // a combined search — everything but the pdf — with a
         // word read from a real summary note, the occurrences
@@ -1222,15 +1245,8 @@
             cnt.textContent === "1/" + exp.length,
             `"${sw}" -> ${cnt.textContent} (want 1/${exp.length})`);
           const fw3 = doc.querySelector(".lit-findwin");
-          const mine = exp.filter(x => x.g === exp[0].g);
-          const byF = new Map();
-          for (const x of mine)
-            byF.set(x.label, (byF.get(x.label) || 0) + 1);
-          const tally = mine.length + " hit" +
-            (mine.length === 1 ? "" : "s") +
-            (byF.size > 1 ? " — " + [...byF]
-              .map(([f, c]) => f.toLowerCase() + " " + c)
-              .join(" · ") : "");
+          const mine = exp.filter(x => x.g === exp[0].g).length;
+          const tally = mine + " hit" + (mine === 1 ? "" : "s");
           ok(bid, "the window tallies the paper across bodies",
             !!fw3 &&
               fw3.querySelector(".lit-card-a").textContent

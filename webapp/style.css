@@ -377,28 +377,45 @@ body {
   margin-top: 6px; color: var(--fg-dim, var(--fg-2, var(--fg)));
   font: 400 clamp(10px, .78vw, 14px)/1.5 var(--ui, sans-serif);
   display: -webkit-box; -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3; overflow: hidden;
+  -webkit-line-clamp: 5; overflow: hidden;
 }
 /* the bundle search: the bar over the graph speaks the pdf
    bar's dialect — the reader's reddish chrome, scope toggle,
    query, count, the hit walk, and an x that ends it all */
 .lit-find { display: flex; align-items: center; gap: 6px;
   padding: 6px 8px; margin: 0 0 14px;
-  border-radius: 9px;
+  border-radius: 9px; position: relative;
   background: color-mix(in srgb, var(--fg) 14%, transparent); }
-.lit-find-q { flex: 1; min-width: 50px; background: var(--bg);
-  border: 1px solid transparent; color: var(--fg);
-  border-radius: 6px; padding: 2px 8px; font: inherit; }
+.lit-find-q { position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(130px, 12vw, 200px);
+  background: var(--bg); border: 1px solid transparent;
+  color: var(--fg); border-radius: 6px; padding: 1px 8px;
+  font: inherit; }
 .lit-find-q:focus { outline: none;
   border-color: var(--rose, var(--accent)); }
-.lit-find-scope { text-transform: lowercase; min-width: 62px; }
+/* the field rides dead centre of the strip by absolute
+   placement — flow centering could never balance the scope
+   against the walk cluster — so its margins to the strip's
+   ends are the same whatever boxes are ticked; the scope
+   keeps its fixed width ("all but pdf" instead of long
+   chains) and the spacer keeps the walk cluster right */
+.lit-find-sp { flex: 1; }
+.lit-find-scope { text-transform: lowercase;
+  width: 10.5em; flex: none; }
 .lit-find-scope::after { content: " ▾"; }
 .lit-find-n { color: var(--fg-dim); min-width: 3.6em;
   text-align: center; flex: none; }
 .lit-find-x { flex: none; }
 /* the scope menu: the house context menu, sized to the bar —
-   a checkbox list of the paper's bodies, "all" ticks the lot */
-.lit-find-menu { min-width: 0; padding: 4px; }
+   on its shadow alone, no border — a checkbox list of the
+   paper's bodies, "all" ticks the lot. The checked box fills
+   with the tab bar's own yellow — the same the row hover
+   wears — and an unchecked box fills white under the cursor:
+   the tick it would take */
+.lit-find-menu { min-width: 0; padding: 4px; border: none; }
+.lit-find-menu button:hover .lit-find-cb:not(.on) {
+  background: #fff; }
 .lit-find-menu button { display: flex; align-items: center;
   gap: 9px; width: 100%;
   font: 400 clamp(12px, .95vw, 18px) var(--ui, sans-serif);
@@ -406,11 +423,14 @@ body {
 .lit-find-cb { width: 12px; height: 12px; border-radius: 3px;
   border: 1px solid var(--fg-dim); flex: none;
   position: relative; }
-.lit-find-cb.on { background: var(--rose, #DA8C8C);
-  border-color: var(--rose, #DA8C8C); }
-.lit-find-cb.on::after { content: "✓"; position: absolute;
-  inset: 0; color: #fff; font-size: 10px; font-weight: 700;
-  line-height: 12px; text-align: center; }
+.lit-find-cb.on { background: var(--bg-inset); }
+/* the check is a drawn stroke, not a font glyph — fonts ride
+   their own metrics and never sit truly centred; this path's
+   stroke spans 1.75..10.25 on both axes: dead centre */
+.lit-find-cb.on::after { content: ""; position: absolute;
+  inset: 0; background: var(--fg-dim);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.6 6 5.1 8.4 9.4 3.6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.6 6 5.1 8.4 9.4 3.6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat; }
 /* the found papers wear a halo — a white barrier parts the
    ring from the green dot — in the reader's own colours: the
    finds cream, the walked hit rose, as the pdf search paints

@@ -1606,19 +1606,18 @@ export const DetailPanel = {
         (abs
           ? `<div class="lit-card-s">${esc(abs)}</div>` : "");
       document.body.appendChild(card);
-      // the card parks at the panel's top corner, on the
-      // side — flush with the top end of the page's title —
-      // never under the cursor, where it would cover the
-      // very papers the lens lights for this one. Its spot
-      // never moves with the paper hovered
+      // the card parks at the screen's bottom corner, on the
+      // side — never under the cursor, where it would cover
+      // the very papers the lens lights for this one. Its
+      // spot never moves with the paper hovered: the margin
+      // to the screen's bottom is the very margin it keeps
+      // to the screen's right
       const band = svg.getBoundingClientRect();
-      const tr = this.el.querySelector(".detail-title")
-        .getBoundingClientRect();
       const cw = card.offsetWidth, ch = card.offsetHeight;
       const right =
         Math.min(band.right, window.innerWidth) - 14;
-      const top = Math.max(8, Math.min(tr.top,
-        window.innerHeight - ch - 8));
+      const m = window.innerWidth - right;
+      const top = Math.max(8, window.innerHeight - ch - m);
       card.style.left = (right - cw) + "px";
       card.style.top = top + "px";
     };
@@ -1651,6 +1650,7 @@ export const DetailPanel = {
     bar.innerHTML =
       `<button class="pdf-btn lit-find-scope"` +
       ` title="where to search">title</button>` +
+      `<span class="lit-find-sp"></span>` +
       `<input class="lit-find-q" placeholder="search the papers"` +
       ` spellcheck="false" />` +
       `<span class="lit-find-n"></span>` +
@@ -1732,27 +1732,16 @@ export const DetailPanel = {
       if (fwin) fwin.remove();
       fwin = document.createElement("div");
       fwin.className = "lit-card lit-findwin";
-      // the paper's own tally, top right: how many hits this
-      // node carries across the sought bodies — and when more
-      // than one body answered, which gave what
-      const mine = hits.filter(x => x.g === h.g);
-      const byField = new Map();
-      for (const x of mine) {
-        const f = x.label.replace(/ p\.\d+$/, "");
-        byField.set(f, (byField.get(f) || 0) + 1);
-      }
-      const br = byField.size > 1
-        ? " — " + [...byField]
-          .map(([f, c]) => esc(f.toLowerCase()) + " " + c)
-          .join(" · ")
-        : "";
+      // the paper's own tally at the top right — how many
+      // hits this node carries, the number alone
+      const mine = hits.filter(x => x.g === h.g).length;
       const pre = h.text.slice(Math.max(0, h.s - 60), h.s);
       const post = h.text.slice(h.e, h.e + 90);
       fwin.innerHTML =
         `<div class="lit-findwin-h">` +
         `<span class="lit-card-a">in ${esc(h.label)}</span>` +
-        `<span class="lit-findwin-c">${mine.length} hit` +
-        `${mine.length === 1 ? "" : "s"}${br}</span>` +
+        `<span class="lit-findwin-c">${mine} hit` +
+        `${mine === 1 ? "" : "s"}</span>` +
         `</div>` +
         `<div class="lit-findwin-t">` +
         (h.s > 60 ? "… " : "") + esc(pre) +
@@ -1877,9 +1866,14 @@ export const DetailPanel = {
     // and any change re-runs the live query. The last box
     // never comes off — something is always sought
     const sBtn = bar.querySelector(".lit-find-scope");
-    const scopeLabel = () =>
-      scopes.size === SCOPES.length ? "all"
-        : SCOPES.filter(s => scopes.has(s)).join("+");
+    const scopeLabel = () => {
+      if (scopes.size === SCOPES.length) return "all";
+      // three of four named by the one missing — shorter than
+      // the chain, and the button keeps its fixed width
+      if (scopes.size === SCOPES.length - 1)
+        return "all but " + SCOPES.find(s => !scopes.has(s));
+      return SCOPES.filter(s => scopes.has(s)).join("+");
+    };
     let smenu = null;
     const menuClose = () => {
       if (smenu) { smenu.remove(); smenu = null; }
