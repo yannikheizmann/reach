@@ -1054,7 +1054,9 @@ export const DetailPanel = {
         `</g>`;
     }
     const rMax = ringsIt.length ? ringsIt[ringsIt.length - 1].r : R0;
-    const E = Math.ceil(rMax + 34);
+    // the outer margin covers the labels riding outward — and
+    // their stacked lines, when the camera goes deep
+    const E = Math.ceil(rMax + 52);
     const defs = `<defs><marker id="lit-arrow" viewBox="0 0 10 10"` +
       ` refX="10" refY="5" markerWidth="6.5" markerHeight="6.5"` +
       ` orient="auto"><path d="M0,0L10,5L0,10z"` +
@@ -1388,8 +1390,18 @@ export const DetailPanel = {
         const lw = +g.dataset.lw;
         const words = (g.dataset.words || "").split(" ")
           .filter(Boolean);
-        return t && words.length
-          ? [{ t, lw, words, orig: t.textContent }] : [];
+        if (!t || !words.length) return [];
+        // the lines stack AWAY from the dots: which local way is
+        // outward depends on the label's rotation — read it off
+        // the label's own ride (its translate) turned by its
+        // rotation
+        const m = t.getAttribute("transform").match(
+          /translate\(([-\d.]+),([-\d.]+)\) rotate\(([-\d.]+)\)/);
+        const dir = m
+          ? Math.sign(-Math.sin(+m[3] * Math.PI / 180) * +m[1] +
+              Math.cos(+m[3] * Math.PI / 180) * +m[2]) || 1
+          : 1;
+        return [{ t, lw, words, dir, orig: t.textContent }];
       });
       const reveal = () => {
         const fs = 10 * Math.pow(k, -.7);
@@ -1399,26 +1411,51 @@ export const DetailPanel = {
             if (l.t.textContent !== l.orig) l.t.textContent = l.orig;
           return;
         }
-        // the cut is measured at the size that will render —
-        // tiny fonts are not linear, so the slot's truth is the
-        // real measure
+        // more room the deeper the camera goes: lines unlock in
+        // stages — one below 1.6x, two below 2.6x, three below
+        // 3.6x — and past that the radial room speaks for
+        // itself: the stack may grow while it stays clear of the
+        // next ring and the frame. Every cut is measured at the
+        // size that will render (tiny fonts are not linear),
+        // every line fits its slot, and the last line wears the
+        // ellipsis it ends with
+        const lh = fs * 1.35;
+        const rows = k < 1.6 ? 1 : k < 2.6 ? 2 : k < 3.6 ? 3
+          : Math.min(5, 1 + Math.floor(22 / lh));
         lmc.font = `400 ${fs.toFixed(2)}px ${lUi}`;
         for (const l of labels) {
-          let s = "", full = true;
-          for (let i = 0; i < l.words.length; i++) {
-            const t2 = s ? s + " " + l.words[i] : l.words[i];
-            // a word that is not the last carries the ellipsis
-            // it would wear — the string that renders is the
-            // string that must fit the slot
-            const cand = i === l.words.length - 1 ? t2 : t2 + " …";
-            if (s && lmc.measureText(cand).width > l.lw) {
-              full = false;
-              break;
-            }
-            s = t2;
+          const out = [];
+          let s = "", capped = false;
+          for (const w of l.words) {
+            const t2 = s ? s + " " + w : w;
+            if (s && lmc.measureText(t2).width > l.lw) {
+              out.push(s);
+              if (out.length === rows) { capped = true; break; }
+              s = w;
+            } else s = t2;
           }
-          const txt = full ? s : s + " …";
-          if (l.t.textContent !== txt) l.t.textContent = txt;
+          if (!capped && s) out.push(s);
+          if (capped && out.length) {
+            let last = out[out.length - 1];
+            while (last &&
+                lmc.measureText(last + " …").width > l.lw)
+              last = last.split(" ").slice(0, -1).join(" ");
+            out[out.length - 1] =
+              last ? last + " …" : out[out.length - 1];
+          }
+          if (out.length === 1) {
+            if (l.t.textContent !== out[0]) l.t.textContent = out[0];
+          } else {
+            const dy = l.dir * lh;
+            const cur = l.t.querySelectorAll("tspan");
+            const same2 = cur.length === out.length &&
+              [...cur].every((ts, i) => ts.textContent === out[i] &&
+                (i === 0 || +ts.getAttribute("dy") === dy));
+            if (!same2)
+              l.t.innerHTML = out.map((r, i) =>
+                `<tspan x="0"${i ? ` dy="${dy}"` : ""}>` +
+                `${esc(r)}</tspan>`).join("");
+          }
         }
       };
       const apply = () => {

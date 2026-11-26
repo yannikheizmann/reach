@@ -679,8 +679,9 @@
           { bubbles: true }));
         ok(bid, "a double-click re-fits", same(vbs(), fit0));
         // ---- the labels reveal: deep in, a cut name grows more
-        //      characters while its font counter-scales, and no
-        //      label ever passes its own slot ----
+        //      characters while its font counter-scales, wraps
+        //      to lines stacked outward, and no line passes its
+        //      slot ----
         {
           const ui3 = getComputedStyle(doc.documentElement)
             .getPropertyValue("--ui") || "sans-serif";
@@ -697,17 +698,44 @@
             !!cut && Math.abs(parseFloat(fs) -
               10 * Math.pow(4, -.7)) < .1, fs);
           const mc3 = doc.createElement("canvas").getContext("2d");
-          const over = [];
+          const over = [], wrapped = [], stillCut = [];
           for (const g of gs) {
             const t3 = g.querySelector("text");
             mc3.font =
               `400 ${getComputedStyle(t3).fontSize} ${ui3}`;
-            if (mc3.measureText(t3.textContent).width >
-                +g.dataset.lw + 1)
-              over.push(g.dataset.id.split("/").pop());
+            const sps = [...t3.querySelectorAll("tspan")];
+            const parts = sps.length
+              ? sps.map(ts => ts.textContent) : [t3.textContent];
+            for (const part of parts)
+              if (mc3.measureText(part).width > +g.dataset.lw + 1)
+                over.push(g.dataset.id.split("/").pop());
+            if (sps.length >= 2) wrapped.push(g);
+            if (parts.join(" ").endsWith("…"))
+              stillCut.push(g.dataset.id.split("/").pop());
           }
-          ok(bid, "no label passes its slot at depth",
+          ok(bid, "no label line passes its slot at depth",
             over.length === 0, over.slice(0, 3).join(","));
+          ok(bid, "deep zoom wraps long names to lines",
+            wrapped.length > 0, wrapped.length + " wrapped");
+          ok(bid, "at full depth the names stand complete",
+            stillCut.length === 0, stillCut.slice(0, 3).join(","));
+          // the stacked lines lead AWAY from the dots
+          const sr = svg.getBoundingClientRect();
+          const ccx = sr.left + sr.width / 2,
+                ccy = sr.top + sr.height / 2;
+          const badDir = [];
+          const dist = (el) => {
+            const r2 = el.getBoundingClientRect();
+            return Math.hypot(r2.left + r2.width / 2 - ccx,
+              r2.top + r2.height / 2 - ccy);
+          };
+          for (const g of wrapped) {
+            const sps = [...g.querySelectorAll("text tspan")];
+            if (dist(sps[1]) <= dist(sps[0]))
+              badDir.push(g.dataset.id.split("/").pop());
+          }
+          ok(bid, "stacked lines lead outward",
+            badDir.length === 0, badDir.slice(0, 3).join(","));
           svg.dispatchEvent(new win.MouseEvent("dblclick",
             { bubbles: true }));
           ok(bid, "the re-fit restores the fit labels",
