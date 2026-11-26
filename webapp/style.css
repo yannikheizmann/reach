@@ -380,31 +380,39 @@ body {
   -webkit-line-clamp: 3; overflow: hidden;
 }
 /* the bundle search: the bar over the graph speaks the pdf
-   bar's dialect — scope toggle, query, count, the hit walk */
+   bar's dialect — the reader's reddish chrome, scope toggle,
+   query, count, the hit walk, and an x that ends it all */
 .lit-find { display: flex; align-items: center; gap: 6px;
   padding: 6px 8px; margin: 0 0 14px;
-  border-radius: 9px; background: var(--bg-inset);
-  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); }
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--fg) 14%, transparent); }
 .lit-find-q { flex: 1; min-width: 50px; background: var(--bg);
   border: 1px solid transparent; color: var(--fg);
   border-radius: 6px; padding: 2px 8px; font: inherit; }
 .lit-find-q:focus { outline: none;
-  border-color: var(--fg-dim, rgba(0, 0, 0, .3)); }
+  border-color: var(--rose, var(--accent)); }
 .lit-find-scope { text-transform: lowercase; min-width: 62px; }
 .lit-find-n { color: var(--fg-dim); min-width: 3.6em;
   text-align: center; flex: none; }
-/* the found papers wear a yellow ring; the walked hit wears
-   it thicker */
-.lit-graph .lit-found { fill: none;
-  stroke: #E3B505; stroke-width: 2; pointer-events: none; }
-.lit-graph .lit-found.cur { stroke-width: 3.4; }
+.lit-find-x { flex: none; }
+/* the found papers wear a halo — a white barrier parts the
+   ring from the green dot — in the reader's own colours: the
+   finds cream, the walked hit rose, as the pdf search paints
+   its matches */
+.lit-graph .lit-found { pointer-events: none; }
+.lit-graph .lit-found .lit-gap { fill: #fff; }
+.lit-graph .lit-found .lit-ring { fill: none;
+  stroke: var(--cream, #FFEAA5); stroke-width: 2; }
+.lit-graph .lit-found.cur .lit-ring {
+  stroke: var(--rose, #DA8C8C); stroke-width: 3; r: 9.5; }
 /* the window beside the walked dot: the field it was found
-   in, and the word in its own sentence */
+   in, and the word in its own sentence — the word wears the
+   rose of the pdf search's current match */
 .lit-findwin { max-width: 340px; }
 .lit-findwin-t { margin-top: 2px;
   font: 400 clamp(12px, .92vw, 18px)/1.5
     var(--ui, sans-serif); color: var(--fg); }
-.lit-findwin mark { background: rgba(227, 181, 5, .4);
+.lit-findwin mark { background: var(--rose, #DA8C8C);
   color: inherit; border-radius: 2px; padding: 0 1px; }
 
 .detail-close {

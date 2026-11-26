@@ -996,6 +996,19 @@
         ok(bid, "search bar sits over the graph",
           !!bar && bar.nextElementSibling === svg,
           bar ? "mounted" : "missing");
+        // the bar wears the reader's reddish chrome, not the
+        // page's cream inset
+        {
+          const scratch = doc.createElement("div");
+          scratch.className = "pdf-frame";
+          doc.body.appendChild(scratch);
+          const barBg = getComputedStyle(bar).backgroundColor;
+          const pdfBg = getComputedStyle(scratch).backgroundColor;
+          scratch.remove();
+          ok(bid, "the bar wears the reader's chrome",
+            barBg === pdfBg && barBg !== "rgba(0, 0, 0, 0)",
+            `${barBg} vs ${pdfBg}`);
+        }
 
         // a real word from the first paper's title, and the
         // occurrences the bar must find across every title
@@ -1018,10 +1031,35 @@
           cnt.textContent === "1/" + total,
           `"${tw}" -> ${cnt.textContent} (want 1/${total})`);
         const rings = [...svg.querySelectorAll(".lit-found")];
-        ok(bid, "carriers wear one yellow ring each",
+        ok(bid, "carriers wear one halo each",
           rings.length === carried.size &&
-            rings.every(r => carried.has(r.closest("g.lit-g"))),
-          `${rings.length} rings, ${carried.size} carriers`);
+            rings.every(h => carried.has(h.closest("g.lit-g")) &&
+              h.querySelectorAll("circle").length === 2),
+          `${rings.length} halos, ${carried.size} carriers`);
+        // the halo speaks the reader's find colours: a white
+        // barrier parts ring and dot, cream finds, rose current
+        const h0 = rings[0];
+        const gapC = h0.querySelector(".lit-gap");
+        const ringC = h0.querySelector(".lit-ring");
+        const h0cur = h0.classList.contains("cur");
+        ok(bid, "a white barrier parts ring and dot",
+          getComputedStyle(gapC).fill === "rgb(255, 255, 255)" &&
+            getComputedStyle(ringC).stroke === (h0cur
+              ? "rgb(218, 140, 140)" : "rgb(255, 234, 165)"),
+          `gap ${getComputedStyle(gapC).fill}, ` +
+            `ring ${getComputedStyle(ringC).stroke}`);
+        ok(bid, "the walked hit alone wears the rose ring",
+          svg.querySelectorAll(".lit-found.cur").length === 1 &&
+            h0cur,
+          "one current");
+        if (carried.size >= 2) {
+          const other = rings.find(h => !h.classList.contains("cur"));
+          ok(bid, "the finds wear cream",
+            !!other && getComputedStyle(other
+              .querySelector(".lit-ring")).stroke
+              === "rgb(255, 234, 165)",
+            "cream finds");
+        }
         ok(bid, "the rest ghosts",
           gs.every(g => carried.has(g)
             ? getComputedStyle(g).opacity === "1"
@@ -1131,12 +1169,12 @@
           bar.querySelector(".lit-find-scope")
             .textContent === "pdf", "pdf on");
 
-        // an empty query restores everything
-        q.value = "";
-        q.dispatchEvent(new win.Event("input", { bubbles: true }));
+        // the x ends the search and restores everything
+        bar.querySelector(".lit-find-x").click();
         await wait(600);
-        ok(bid, "an empty query restores the graph",
-          !svg.querySelector(".lit-found") &&
+        ok(bid, "the x ends the search cleanly",
+          q.value === "" && cnt.textContent === "" &&
+            !svg.querySelector(".lit-found") &&
             !doc.querySelector(".lit-findwin") &&
             gs.every(g => getComputedStyle(g).opacity === "1"),
           "clean");

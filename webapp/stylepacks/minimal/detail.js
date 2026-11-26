@@ -1657,7 +1657,9 @@ export const DetailPanel = {
       `<button class="pdf-btn lit-find-prev"` +
       ` title="previous hit">‹</button>` +
       `<button class="pdf-btn lit-find-next"` +
-      ` title="next hit">›</button>`;
+      ` title="next hit">›</button>` +
+      `<button class="pdf-btn lit-find-x"` +
+      ` title="end the search">×</button>`;
     svg.parentNode.insertBefore(bar, svg);
     const qEl = bar.querySelector(".lit-find-q");
     const cnt = bar.querySelector(".lit-find-n");
@@ -1687,14 +1689,25 @@ export const DetailPanel = {
         el.style.opacity = hits.length ? GHOST : "";
       for (const g of papers) {
         const want = lit.has(g);
-        const ring = g.querySelector(".lit-found");
-        if (want && !ring) {
-          const c = document.createElementNS(
+        const halo = g.querySelector(".lit-found");
+        if (want && !halo) {
+          // the halo: a white barrier behind the dot, the
+          // ring drawn just past it — cream for a find,
+          // rose for the walked hit
+          const h = document.createElementNS(
+            "http://www.w3.org/2000/svg", "g");
+          h.setAttribute("class", "lit-found");
+          const gap = document.createElementNS(
             "http://www.w3.org/2000/svg", "circle");
-          c.setAttribute("class", "lit-found");
-          c.setAttribute("r", 9);
-          g.insertBefore(c, g.firstChild);
-        } else if (!want && ring) ring.remove();
+          gap.setAttribute("class", "lit-gap");
+          gap.setAttribute("r", 8);
+          const ring = document.createElementNS(
+            "http://www.w3.org/2000/svg", "circle");
+          ring.setAttribute("class", "lit-ring");
+          ring.setAttribute("r", 9);
+          h.appendChild(gap); h.appendChild(ring);
+          g.insertBefore(h, g.firstChild);
+        } else if (!want && halo) halo.remove();
       }
     };
     const findKill = () => {
@@ -1817,6 +1830,12 @@ export const DetailPanel = {
       .addEventListener("click", () => walk(-1));
     bar.querySelector(".lit-find-next")
       .addEventListener("click", () => walk(1));
+    // the x lays the whole search down and hands the keyboard
+    // back — the fastest way to a clean graph
+    bar.querySelector(".lit-find-x")
+      .addEventListener("click", () => {
+        qEl.value = ""; findKill(); qEl.focus();
+      });
     bar.querySelector(".lit-find-scope")
       .addEventListener("click", (ev) => {
         scope = SCOPE[(SCOPE.indexOf(scope) + 1) % SCOPE.length];
