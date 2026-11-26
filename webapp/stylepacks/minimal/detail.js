@@ -1573,7 +1573,7 @@ export const DetailPanel = {
     // a re-render lays it down
     const { model } = this.ctx.getState();
     for (const el of document.querySelectorAll(
-      ".lit-card, .lit-findwin"))
+      ".lit-card, .lit-findwin, .lit-find-menu"))
       el.remove();
     let card = null, cardG = null;
     const cardKill = () => {
@@ -1663,8 +1663,12 @@ export const DetailPanel = {
     svg.parentNode.insertBefore(bar, svg);
     const qEl = bar.querySelector(".lit-find-q");
     const cnt = bar.querySelector(".lit-find-n");
-    const SCOPE = ["title", "abstract", "pdf"];
-    let scope = "title";            // what the words are sought in
+    // where the words are sought — a checkbox list, so any
+    // combination of the paper's bodies may be searched: the
+    // title, the abstract, the summary note, the pdf's full
+    // text; "all" ticks the lot. At least one stays on
+    const SCOPES = ["title", "abstract", "summary", "pdf"];
+    const scopes = new Set(["title"]);
     let hits = [];                 // one entry per occurrence
     let hi = -1;                   // the walk's finger
     let stok = 0;                  // async runs: last one wins
@@ -1728,10 +1732,28 @@ export const DetailPanel = {
       if (fwin) fwin.remove();
       fwin = document.createElement("div");
       fwin.className = "lit-card lit-findwin";
+      // the paper's own tally, top right: how many hits this
+      // node carries across the sought bodies — and when more
+      // than one body answered, which gave what
+      const mine = hits.filter(x => x.g === h.g);
+      const byField = new Map();
+      for (const x of mine) {
+        const f = x.label.replace(/ p\.\d+$/, "");
+        byField.set(f, (byField.get(f) || 0) + 1);
+      }
+      const br = byField.size > 1
+        ? " — " + [...byField]
+          .map(([f, c]) => esc(f.toLowerCase()) + " " + c)
+          .join(" · ")
+        : "";
       const pre = h.text.slice(Math.max(0, h.s - 60), h.s);
       const post = h.text.slice(h.e, h.e + 90);
       fwin.innerHTML =
-        `<div class="lit-card-a">in ${esc(h.label)}</div>` +
+        `<div class="lit-findwin-h">` +
+        `<span class="lit-card-a">in ${esc(h.label)}</span>` +
+        `<span class="lit-findwin-c">${mine.length} hit` +
+        `${mine.length === 1 ? "" : "s"}${br}</span>` +
+        `</div>` +
         `<div class="lit-findwin-t">` +
         (h.s > 60 ? "… " : "") + esc(pre) +
         `<mark>${esc(h.text.slice(h.s, h.e))}</mark>` +
@@ -1769,25 +1791,38 @@ export const DetailPanel = {
       const t = ++stok;
       if (!q) { findKill(); return; }
       const srcs = [];
+      let pdfDone = 0;
+      const wantsPdf = scopes.has("pdf");
       for (const g of papers) {
-        if (scope === "title") {
-          srcs.push({ g, label: "Title",
-            texts: [(g.dataset.title || "")] });
-        } else if (scope === "abstract") {
-          const n = model.get(g.dataset.id);
-          srcs.push({ g, label: "Abstract",
-            texts: [((n && n.abstract) || "")
-              .replace(/\s+/g, " ")] });
-        } else {
-          // the pdfs read whole, page by page — parsed once,
-          // cached forever (the reader shares the cache)
-          cnt.textContent = "reading" + (srcs.length
-            ? " " + srcs.length + "/" + papers.length : "") + "…";
-          const r = await pdfTextOf(
-            "/pdf/" + encodeURIComponent(g.dataset.id));
-          if (t !== stok) return;
-          srcs.push({ g, label: "PDF",
-            texts: r.pages.map(p => p.replace(/\s+/g, " ")) });
+        const n = model.get(g.dataset.id);
+        for (const sc of SCOPES) {
+          if (!scopes.has(sc)) continue;
+          if (sc === "title") {
+            srcs.push({ g, label: "Title",
+              texts: [(g.dataset.title || "")] });
+          } else if (sc === "abstract") {
+            srcs.push({ g, label: "Abstract",
+              texts: [((n && n.abstract) || "")
+                .replace(/\s+/g, " ")] });
+          } else if (sc === "summary") {
+            // the note as it reads: link labels stay, their
+            // urls go — the search follows the visible words
+            srcs.push({ g, label: "Summary",
+              texts: [((n && n.docText) || "")
+                .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+                .replace(/\s+/g, " ")] });
+          } else {
+            // the pdfs read whole, page by page — parsed once,
+            // cached forever (the reader shares the cache)
+            if (wantsPdf)
+              cnt.textContent = "reading " + (++pdfDone) +
+                "/" + papers.length + "…";
+            const r = await pdfTextOf(
+              "/pdf/" + encodeURIComponent(g.dataset.id));
+            if (t !== stok) return;
+            srcs.push({ g, label: "PDF",
+              texts: r.pages.map(p => p.replace(/\s+/g, " ")) });
+          }
         }
       }
       hits = [];
@@ -1817,7 +1852,7 @@ export const DetailPanel = {
         ev.preventDefault();
         walk(ev.shiftKey ? -1 : 1);
       } else if (ev.key === "Escape") {
-        qEl.value = ""; findKill();
+        qEl.value = ""; findKill(); menuClose();
       }
     });
     const walk = (d) => {
@@ -1836,12 +1871,62 @@ export const DetailPanel = {
       .addEventListener("click", () => {
         qEl.value = ""; findKill(); qEl.focus();
       });
-    bar.querySelector(".lit-find-scope")
-      .addEventListener("click", (ev) => {
-        scope = SCOPE[(SCOPE.indexOf(scope) + 1) % SCOPE.length];
-        ev.target.textContent = scope;
-        if (qEl.value.trim()) runSearch();
-      });
+    // the scope menu: a checkbox list — any combination of the
+    // paper's bodies, "all" ticks the lot. It stays open while
+    // boxes are ticked, closes on a click outside or Escape,
+    // and any change re-runs the live query. The last box
+    // never comes off — something is always sought
+    const sBtn = bar.querySelector(".lit-find-scope");
+    const scopeLabel = () =>
+      scopes.size === SCOPES.length ? "all"
+        : SCOPES.filter(s => scopes.has(s)).join("+");
+    let smenu = null;
+    const menuClose = () => {
+      if (smenu) { smenu.remove(); smenu = null; }
+    };
+    const menuPaint = () => {
+      const mk = (key, name, on) => {
+        const b = document.createElement("button");
+        b.className = "lit-find-opt";
+        b.dataset.scope = key;
+        b.innerHTML = `<span class="lit-find-cb` +
+          (on ? " on" : "") + `"></span>` + name;
+        b.addEventListener("click", () => {
+          if (key === "all") {
+            if (scopes.size === SCOPES.length) {
+              scopes.clear(); scopes.add("title");
+            } else SCOPES.forEach(s => scopes.add(s));
+          } else if (scopes.has(key)) {
+            if (scopes.size > 1) scopes.delete(key);
+          } else scopes.add(key);
+          sBtn.textContent = scopeLabel();
+          menuPaint();
+          if (qEl.value.trim()) runSearch();
+        });
+        return b;
+      };
+      smenu.replaceChildren(
+        mk("all", "all", scopes.size === SCOPES.length),
+        ...SCOPES.map(s => mk(s, s, scopes.has(s))));
+    };
+    const menuOpen = () => {
+      menuClose();
+      smenu = document.createElement("div");
+      smenu.className = "ctx-menu lit-find-menu";
+      menuPaint();
+      document.body.appendChild(smenu);
+      const r = sBtn.getBoundingClientRect();
+      smenu.style.left = Math.max(8, Math.min(r.left,
+        window.innerWidth - smenu.offsetWidth - 8)) + "px";
+      smenu.style.top = Math.min(r.bottom + 6,
+        window.innerHeight - smenu.offsetHeight - 8) + "px";
+    };
+    sBtn.addEventListener("click", () =>
+      smenu ? menuClose() : menuOpen());
+    document.addEventListener("pointerdown", (ev) => {
+      if (smenu && !smenu.contains(ev.target) &&
+        !sBtn.contains(ev.target)) menuClose();
+    });
     // the camera moves under the window too: it stays beside
     // its dot through pinches, pans and re-fits
     const rewin = () => {

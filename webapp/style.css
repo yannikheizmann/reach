@@ -392,9 +392,25 @@ body {
 .lit-find-q:focus { outline: none;
   border-color: var(--rose, var(--accent)); }
 .lit-find-scope { text-transform: lowercase; min-width: 62px; }
+.lit-find-scope::after { content: " ▾"; }
 .lit-find-n { color: var(--fg-dim); min-width: 3.6em;
   text-align: center; flex: none; }
 .lit-find-x { flex: none; }
+/* the scope menu: the house context menu, sized to the bar —
+   a checkbox list of the paper's bodies, "all" ticks the lot */
+.lit-find-menu { min-width: 0; padding: 4px; }
+.lit-find-menu button { display: flex; align-items: center;
+  gap: 9px; width: 100%;
+  font: 400 clamp(12px, .95vw, 18px) var(--ui, sans-serif);
+  padding: 5px 10px; }
+.lit-find-cb { width: 12px; height: 12px; border-radius: 3px;
+  border: 1px solid var(--fg-dim); flex: none;
+  position: relative; }
+.lit-find-cb.on { background: var(--rose, #DA8C8C);
+  border-color: var(--rose, #DA8C8C); }
+.lit-find-cb.on::after { content: "✓"; position: absolute;
+  inset: 0; color: #fff; font-size: 10px; font-weight: 700;
+  line-height: 12px; text-align: center; }
 /* the found papers wear a halo — a white barrier parts the
    ring from the green dot — in the reader's own colours: the
    finds cream, the walked hit rose, as the pdf search paints
@@ -406,9 +422,15 @@ body {
 .lit-graph .lit-found.cur .lit-ring {
   stroke: var(--rose, #DA8C8C); stroke-width: 3; r: 9.5; }
 /* the window beside the walked dot: the field it was found
-   in, and the word in its own sentence — the word wears the
-   rose of the pdf search's current match */
+   in with the paper's own tally at the top right, and the
+   word in its own sentence — the word wears the rose of the
+   pdf search's current match */
 .lit-findwin { max-width: 340px; }
+.lit-findwin-h { display: flex; align-items: baseline;
+  justify-content: space-between; gap: 14px; }
+.lit-findwin-c { color: var(--fg-dim); white-space: nowrap;
+  flex: none;
+  font: 400 clamp(10px, .78vw, 14px) var(--ui, sans-serif); }
 .lit-findwin-t { margin-top: 2px;
   font: 400 clamp(12px, .92vw, 18px)/1.5
     var(--ui, sans-serif); color: var(--fg); }

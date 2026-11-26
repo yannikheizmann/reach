@@ -1094,6 +1094,14 @@
             Math.abs(fwR.left - expL) < 2 &&
               Math.abs(fwR.top - expT) < 2,
             `at ${fwR.left.toFixed(0)},${fwR.top.toFixed(0)}`);
+          // the paper's own tally at the top right — for one
+          // scope just its hits in this paper
+          const n0 = [...carried][0].dataset.title
+            .toLowerCase().split(tw).length - 1;
+          ok(bid, "the window counts the paper's hits",
+            fw.querySelector(".lit-findwin-c").textContent
+              === n0 + " hit" + (n0 === 1 ? "" : "s"),
+            fw.querySelector(".lit-findwin-c").textContent);
         }
         if (total >= 2) {
           bar.querySelector(".lit-find-next").click();
@@ -1123,58 +1131,126 @@
             "restamped after the lens");
         }
 
-        // the scope toggle: abstracts — a word read from a real
-        // abstract, its occurrences counted by the probe itself
-        bar.querySelector(".lit-find-scope").click();
-        ok(bid, "the scope toggles to abstract",
-          bar.querySelector(".lit-find-scope")
-            .textContent === "abstract", "abstract on");
-        const model2 = win.__rvApp.state.model;
-        let aw = null;
-        for (const g of gs) {
-          const n = model2.get(g.dataset.id);
-          const abs = ((n && n.abstract) || "").toLowerCase();
-          const w0 = abs.split(/[^a-z]+/)
-            .find(w => w && w.length > 4);
-          if (w0) { aw = w0; break; }
-        }
-        if (aw) {
-          let atotal = 0;
-          for (const g of gs) {
-            const hay = ((model2.get(g.dataset.id) || {})
-              .abstract || "").toLowerCase();
-            let at = hay.indexOf(aw);
-            while (at >= 0) {
-              atotal++;
-              at = hay.indexOf(aw, at + aw.length);
-            }
-          }
-          q.value = aw;
-          q.dispatchEvent(new win.Event("input", { bubbles: true }));
-          await wait(800);
-          ok(bid, "abstract search finds the word",
-            cnt.textContent === "1/" + atotal,
-            `"${aw}" -> ${cnt.textContent} (want 1/${atotal})`);
-          const fw3 = doc.querySelector(".lit-findwin");
-          ok(bid, "the abstract window names its field",
-            !!fw3 && fw3.querySelector(".lit-card-a")
-              .textContent === "in Abstract",
-            fw3 ? "in Abstract" : "none");
-        } else {
-          ok(bid, "abstract search finds the word", true,
-            "no abstracts in this bundle");
-        }
-        bar.querySelector(".lit-find-scope").click();
-        ok(bid, "the scope reaches the pdfs",
-          bar.querySelector(".lit-find-scope")
-            .textContent === "pdf", "pdf on");
-
-        // the x ends the search and restores everything
+        // the x ends the search and restores everything —
+        // before the menu gymnastics, since a scope change
+        // with a live query re-runs it
         bar.querySelector(".lit-find-x").click();
         await wait(600);
         ok(bid, "the x ends the search cleanly",
           q.value === "" && cnt.textContent === "" &&
             !svg.querySelector(".lit-found") &&
+            !doc.querySelector(".lit-findwin") &&
+            gs.every(g => getComputedStyle(g).opacity === "1"),
+          "clean");
+
+        // the scope menu: a checkbox list of the paper's
+        // bodies — any combination, "all" ticks the lot, the
+        // last box never comes off
+        const sBtn = bar.querySelector(".lit-find-scope");
+        sBtn.click();
+        const menu = doc.querySelector(".lit-find-menu");
+        const opts = menu
+          ? [...menu.querySelectorAll(".lit-find-opt")] : [];
+        const cbsOn = () =>
+          menu.querySelectorAll(".lit-find-cb.on").length;
+        ok(bid, "the scope menu lists the bodies",
+          opts.length === 5 &&
+            opts.map(o => o.dataset.scope).join(",") ===
+              "all,title,abstract,summary,pdf" &&
+            cbsOn() === 1 &&
+            opts.find(o => o.dataset.scope === "title")
+              .querySelector(".lit-find-cb").classList
+              .contains("on"),
+          `${opts.length} rows, ${cbsOn()} on`);
+        opts.find(o => o.dataset.scope === "title").click();
+        ok(bid, "the last box never comes off",
+          sBtn.textContent === "title" && cbsOn() === 1,
+          sBtn.textContent);
+        opts.find(o => o.dataset.scope === "abstract").click();
+        opts.find(o => o.dataset.scope === "summary").click();
+        ok(bid, "boxes combine on the button",
+          sBtn.textContent === "title+abstract+summary" &&
+            cbsOn() === 3 && !!menu.isConnected,
+          sBtn.textContent);
+        opts.find(o => o.dataset.scope === "all").click();
+        ok(bid, "all ticks the lot",
+          sBtn.textContent === "all" && cbsOn() === 5,
+          sBtn.textContent);
+        opts.find(o => o.dataset.scope === "all").click();
+        ok(bid, "all unticks to the first body",
+          sBtn.textContent === "title" && cbsOn() === 1,
+          sBtn.textContent);
+
+        // a combined search — everything but the pdf — with a
+        // word read from a real summary note, the occurrences
+        // counted by the probe itself across every body
+        const model2 = win.__rvApp.state.model;
+        const bodies = (g) => {
+          const n = model2.get(g.dataset.id);
+          return [
+            ["Title", g.dataset.title || ""],
+            ["Abstract", ((n && n.abstract) || "")
+              .replace(/\s+/g, " ")],
+            ["Summary", ((n && n.docText) || "")
+              .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+              .replace(/\s+/g, " ")],
+          ];
+        };
+        let sw = null;
+        for (const g of gs) {
+          const t = bodies(g)[2][1].toLowerCase();
+          const w0 = t.split(/[^a-z]+/).find(w => w && w.length > 4);
+          if (w0) { sw = w0; break; }
+        }
+        if (sw) {
+          opts.find(o => o.dataset.scope === "abstract").click();
+          opts.find(o => o.dataset.scope === "summary").click();
+          const exp = [];
+          for (const g of gs)
+            for (const [label, txt] of bodies(g)) {
+              const hay = txt.toLowerCase();
+              let at = hay.indexOf(sw);
+              while (at >= 0) {
+                exp.push({ g, label });
+                at = hay.indexOf(sw, at + sw.length);
+              }
+            }
+          q.value = sw;
+          q.dispatchEvent(new win.Event("input", { bubbles: true }));
+          await wait(800);
+          ok(bid, "the combined search counts every body",
+            cnt.textContent === "1/" + exp.length,
+            `"${sw}" -> ${cnt.textContent} (want 1/${exp.length})`);
+          const fw3 = doc.querySelector(".lit-findwin");
+          const mine = exp.filter(x => x.g === exp[0].g);
+          const byF = new Map();
+          for (const x of mine)
+            byF.set(x.label, (byF.get(x.label) || 0) + 1);
+          const tally = mine.length + " hit" +
+            (mine.length === 1 ? "" : "s") +
+            (byF.size > 1 ? " — " + [...byF]
+              .map(([f, c]) => f.toLowerCase() + " " + c)
+              .join(" · ") : "");
+          ok(bid, "the window tallies the paper across bodies",
+            !!fw3 &&
+              fw3.querySelector(".lit-card-a").textContent
+                === "in " + exp[0].label &&
+              fw3.querySelector(".lit-findwin-c").textContent
+                === tally,
+            fw3 ? fw3.querySelector(".lit-findwin-c")
+              .textContent : "no window");
+        } else {
+          ok(bid, "the combined search counts every body", true,
+            "no summary notes in this bundle");
+        }
+        bar.querySelector(".lit-find-x").click();
+        await wait(600);
+        doc.dispatchEvent(new win.PointerEvent("pointerdown",
+          { bubbles: true }));
+        ok(bid, "a click outside lays the menu down",
+          !doc.querySelector(".lit-find-menu"), "menu down");
+        ok(bid, "the search ends clean",
+          q.value === "" && !svg.querySelector(".lit-found") &&
             !doc.querySelector(".lit-findwin") &&
             gs.every(g => getComputedStyle(g).opacity === "1"),
           "clean");
