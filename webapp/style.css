@@ -318,7 +318,10 @@ body {
 .tab {
   position: relative;
   display: flex; align-items: center; gap: 8px;
-  flex: 1 1 0; min-width: 0; max-width: 190px;
+  /* a tab fits its name plus its close x — short names wear
+     short tabs; the old fixed width stays as the cap long names
+     run into and cut off at */
+  flex: 0 1 auto; min-width: 0; max-width: 190px;
   padding: 6px 10px; border-radius: 8px; cursor: pointer;
   color: var(--fg-dim);
   font: 400 clamp(13px, 1vw, 20px)/1.2 var(--ui, sans-serif);
@@ -499,7 +502,9 @@ body {
 .lit-graph .lit-core:hover .lit-coreb {
   fill: color-mix(in srgb, var(--core-fill, #555) 82%, #000); }
 .lit-graph .lit-core-t {
-  font: 600 12px var(--ui, sans-serif); text-decoration: none; }
+  /* the owner's name speaks in the font node names always
+     speak — the connections' serif, not the ui sans */
+  font: 400 13px var(--fat, Georgia, serif); text-decoration: none; }
 /* the bullet never sits alone: the title wraps inside its own
    box, so long names flow under their first line (a hanging
    indent) instead of dropping the dot to a line of its own */

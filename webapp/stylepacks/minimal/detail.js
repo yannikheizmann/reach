@@ -723,6 +723,11 @@ export const DetailPanel = {
     // each paper's label: the opening of its title, cut to fit
     const TITLE_W = 118;
     const shortTitle = (p) => {
+      // the cut is measured in the label's own font, EVERY time
+      // — the slot sized from this string must be the string
+      // that renders (an ambient font here once cut a label one
+      // word earlier than the slot it was measured for)
+      mctx.font = `400 10px ${ui}`;
       const n = model.get(p);
       const ws = scrub(n.paperTitle || n.title)
         .replace(/\$|\\[a-zA-Z]+|[{}_%]/g, " ").trim()
@@ -751,8 +756,9 @@ export const DetailPanel = {
       for (const p of g.ps) seq.push({ p, w: LW.get(p) });
     }
     for (const p of singles) seq.push({ p, w: LW.get(p) });
-    // the spiral: rings fill from the west clockwise, each new
-    // ring starting where the last one ended
+    // the spiral: rings fill from the west clockwise, each one
+    // CLOSING its circle — its seam meets the next ring's start,
+    // the chain stepping outward at the west
     const R0 = 150, DR = 66, CAP = 2 * Math.PI - .12;
     const ringsIt = [];
     {
@@ -770,9 +776,20 @@ export const DetailPanel = {
     }
     const ang = new Map(), rad = new Map();
     for (const ring of ringsIt) {
+      // close the ring: the packing's leftover wedge spreads
+      // into the gaps, so every ring completes its circle — no
+      // corridor opens where the rings "don't go through". The
+      // seam of each ring meets the next ring's start at the
+      // west, the chain stepping outward there. The spread can
+      // only widen gaps, never tighten them: the packing's CAP
+      // keeps the base GAP a floor
+      const n = ring.items.length;
+      const packed = ring.items.reduce(
+        (s, it) => s + (it.w + GAP) / ring.r, 0);
+      const slack = n ? (2 * Math.PI - packed) / n : 0;
       let a = -Math.PI / 2;
       for (const it of ring.items) {
-        const w = (it.w + GAP) / ring.r;
+        const w = (it.w + GAP) / ring.r + slack;
         ang.set(it.p || it.g, a + w / 2);
         rad.set(it.p || it.g, ring.r);
         a += w;
@@ -969,7 +986,10 @@ export const DetailPanel = {
     if (owner && model.get(owner)) {
       const { famTint } = this.ctx.getState();
       const fam = famTint && famTint.get(owner);
-      mctx.font = `600 12px ${ui}`;
+      // measure in the font the name will wear — the node-name
+      // serif, the connections' spec, or the wrap lies
+      const fat = css.getPropertyValue("--fat") || "Georgia, serif";
+      mctx.font = `400 13px ${fat}`;
       const mw = (s) => mctx.measureText(s).width;
       // the chip stays COMPACT: a long name wraps to short
       // lines instead of one long bar across the middle — its
@@ -1264,8 +1284,13 @@ export const DetailPanel = {
         if (el.dataset.ka === kt || el.dataset.kb === kt)
           partners.add(el.dataset.ka === kt ? el.dataset.kb
             : el.dataset.ka);
+      // the run lights — and with it the papers that CLAIM this
+      // keyword while sitting elsewhere: membership flows both
+      // ways, the lens is the paper lens's mirror
       for (const el of papers)
-        el.style.opacity = el.dataset.grp === gi ? "" : GHOST;
+        el.style.opacity = el.dataset.grp === gi ||
+          (el.dataset.kws || "").split(",").includes(gi)
+          ? "" : GHOST;
       for (const el of kws)
         el.style.opacity = el === kwg ? "" :
           partners.has(el.querySelector("text").textContent)
