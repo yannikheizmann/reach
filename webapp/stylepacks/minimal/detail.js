@@ -1389,56 +1389,6 @@ export const DetailPanel = {
       g.addEventListener("pointerenter", () => pspine(g));
       g.addEventListener("pointerleave", clear);
     }
-    // the hover card: the paper's whole self, told plainly —
-    // the full name in the family serif, who wrote it, where
-    // and when underneath. It never takes the pointer (the
-    // lens keeps it), and the camera or a re-render lays it
-    // down
-    const { model } = this.ctx.getState();
-    for (const el of document.querySelectorAll(".lit-card"))
-      el.remove();
-    let card = null;
-    const cardKill = () => {
-      if (card) { card.remove(); card = null; }
-    };
-    for (const g of papers) {
-      g.addEventListener("pointerenter", () => {
-        cardKill();
-        const n = model.get(g.dataset.id);
-        if (!n) return;
-        const who = [];
-        if (n.authors && n.authors.length)
-          who.push(n.authors.join(", "));
-        const venue =
-          [n.venue, n.year].filter(Boolean).join(", ");
-        if (venue) who.push(venue);
-        card = document.createElement("div");
-        card.className = "lit-card";
-        card.innerHTML = `<div class="lit-card-t">` +
-          `${esc(n.paperTitle || n.title)}</div>` +
-          (who.length
-            ? `<div class="lit-card-a">` +
-              `${esc(who.join(" — "))}</div>` : "");
-        document.body.appendChild(card);
-        // the card parks at the panel's top corner, on the
-        // side — flush with the top end of the page's title —
-        // never under the cursor, where it would cover the
-        // very papers the lens lights for this one. Its spot
-        // never moves with the paper hovered
-        const band = svg.getBoundingClientRect();
-        const tr = this.el.querySelector(".detail-title")
-          .getBoundingClientRect();
-        const cw = card.offsetWidth, ch = card.offsetHeight;
-        const right =
-          Math.min(band.right, window.innerWidth) - 14;
-        const top = Math.max(8, Math.min(tr.top,
-          window.innerHeight - ch - 8));
-        card.style.left = (right - cw) + "px";
-        card.style.top = top + "px";
-      });
-      g.addEventListener("pointerleave", cardKill);
-    }
-    svg.addEventListener("wheel", cardKill, { passive: true });
     // the graphs grow — the wheel is the camera: a pinch
     // (ctrl+wheel on the trackpad) zooms around the pointer, a
     // plain scroll pans. The fit is the floor — the whole graph
@@ -1587,6 +1537,76 @@ export const DetailPanel = {
         k = 1; px = py = 0; apply();
       });
     }
+    // the hover card: the paper's whole self, told plainly —
+    // the full name in the family serif, who wrote it, where
+    // and when underneath, the abstract clamped to a hint. It
+    // never takes the pointer (the lens keeps it); a leave or
+    // a re-render lays it down
+    const { model } = this.ctx.getState();
+    for (const el of document.querySelectorAll(".lit-card"))
+      el.remove();
+    let card = null, cardG = null;
+    const cardKill = () => {
+      if (card) { card.remove(); card = null; }
+      cardG = null;
+    };
+    const cardShow = (g) => {
+      if (cardG === g) return;
+      cardKill();
+      cardG = g;
+      const n = model.get(g.dataset.id);
+      if (!n) { cardG = null; return; }
+      const who = [];
+      if (n.authors && n.authors.length)
+        who.push(n.authors.join(", "));
+      const venue =
+        [n.venue, n.year].filter(Boolean).join(", ");
+      if (venue) who.push(venue);
+      // the abstract rides along clamped — a hint, three
+      // lines small; the paper's own page keeps the whole
+      const abs = (n.abstract || "").replace(/\s+/g, " ")
+        .trim();
+      card = document.createElement("div");
+      card.className = "lit-card";
+      card.innerHTML = `<div class="lit-card-t">` +
+        `${esc(n.paperTitle || n.title)}</div>` +
+        (who.length
+          ? `<div class="lit-card-a">` +
+            `${esc(who.join(" — "))}</div>` : "") +
+        (abs
+          ? `<div class="lit-card-s">${esc(abs)}</div>` : "");
+      document.body.appendChild(card);
+      // the card parks at the panel's top corner, on the
+      // side — flush with the top end of the page's title —
+      // never under the cursor, where it would cover the
+      // very papers the lens lights for this one. Its spot
+      // never moves with the paper hovered
+      const band = svg.getBoundingClientRect();
+      const tr = this.el.querySelector(".detail-title")
+        .getBoundingClientRect();
+      const cw = card.offsetWidth, ch = card.offsetHeight;
+      const right =
+        Math.min(band.right, window.innerWidth) - 14;
+      const top = Math.max(8, Math.min(tr.top,
+        window.innerHeight - ch - 8));
+      card.style.left = (right - cw) + "px";
+      card.style.top = top + "px";
+    };
+    for (const g of papers) {
+      g.addEventListener("pointerenter", () => cardShow(g));
+      g.addEventListener("pointerleave", cardKill);
+    }
+    // the camera moves the graph under a still pointer: the
+    // card re-resolves whatever paper sits beneath it now —
+    // laid down when the pointer lands on empty graph. It
+    // runs after the camera's own wheel, so it resolves
+    // against the moved graph
+    svg.addEventListener("wheel", (ev) => {
+      const el =
+        document.elementFromPoint(ev.clientX, ev.clientY);
+      const hit = el && el.closest("g.lit-g");
+      if (hit) cardShow(hit); else cardKill();
+    }, { passive: true });
   },
 
   /** the node's abstract: the opening text of its .meta body —

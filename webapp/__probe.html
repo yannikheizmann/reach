@@ -936,6 +936,14 @@
               ccs.borderTopWidth === "0px" &&
               ccs.boxShadow !== "none",
               ccs.borderTopWidth + " / " + ccs.boxShadow.slice(0, 24));
+            const sum = cardEl.querySelector(".lit-card-s");
+            const scs = sum && getComputedStyle(sum);
+            ok(bid, "the abstract rides clamped, the card stays small",
+              !sum || (sum.textContent.length > 40 &&
+                scs.webkitLineClamp === "3" &&
+                cr.height < 280),
+              sum ? "3-line clamp, card " +
+                cr.height.toFixed(0) + "px" : "no abstract");
             // the spot never depends on the paper hovered
             const r1 = cr.right, t1 = cr.top;
             const g9 = gs[gs.length - 1];
@@ -948,6 +956,19 @@
               cr2 && cr2.right + " " + cr2.top);
             g9.dispatchEvent(new win.PointerEvent("pointerleave"));
           }
+          // the camera moves under a still pointer: the card
+          // re-resolves rather than vanishing — a zoom with
+          // the cursor on a paper keeps that paper's card
+          g2.dispatchEvent(new win.PointerEvent("pointerenter"));
+          wheel({ ctrlKey: true, deltaY: -120,
+            clientX: dcx, clientY: dcy });
+          const cz = doc.querySelector(".lit-card");
+          ok(bid, "zooming keeps the card for the paper beneath",
+            !!cz && cz.querySelector(".lit-card-t")
+              .textContent === full,
+            cz && cz.querySelector(".lit-card-t").textContent);
+          svg.dispatchEvent(new win.MouseEvent("dblclick",
+            { bubbles: true }));
           g2.dispatchEvent(new win.PointerEvent("pointerleave"));
           ok(bid, "leaving lays the card down",
             !doc.querySelector(".lit-card"));
