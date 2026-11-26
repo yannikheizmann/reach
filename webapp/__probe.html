@@ -609,6 +609,70 @@
           stuck2.length + " stuck");
       }
 
+      // ---- the graph's camera: a pinch (ctrl+wheel) zooms
+      //      around the pointer, a plain wheel pans once
+      //      zoomed, the fit is the floor and 4x the ceiling,
+      //      a double-click re-fits ----
+      {
+        const vbs = () => {
+          const v = svg.viewBox.baseVal;
+          return { x: v.x, y: v.y, w: v.width, h: v.height };
+        };
+        const same = (a, b) =>
+          Math.abs(a.x - b.x) < .01 && Math.abs(a.y - b.y) < .01 &&
+          Math.abs(a.w - b.w) < .01 && Math.abs(a.h - b.h) < .01;
+        const wheel = (o) => svg.dispatchEvent(
+          new win.WheelEvent("wheel",
+            Object.assign({ bubbles: true, cancelable: true,
+              clientX: 0, clientY: 0 }, o)));
+        const rct = svg.getBoundingClientRect();
+        const at = () => ({ clientX: rct.left + rct.width / 2,
+          clientY: rct.top + rct.height / 2 });
+        const fit0 = vbs();
+        // at the fit a plain wheel scrolls the panel, not the graph
+        const notEaten = wheel({ deltaX: 40, deltaY: 60, ...at() });
+        ok(bid, "at the fit a plain wheel scrolls the panel",
+          notEaten && same(vbs(), fit0));
+        // a pinch zooms in around the pointer — the center holds
+        wheel({ ctrlKey: true, deltaY: -30, ...at() });
+        const z1 = vbs();
+        ok(bid, "a pinch zooms in", z1.w < fit0.w * .95,
+          `${z1.w.toFixed(1)} vs ${fit0.w.toFixed(1)}`);
+        ok(bid, "the pinch anchors the pointer",
+          Math.abs(z1.x + z1.w / 2 - (fit0.x + fit0.w / 2)) < 1 &&
+          Math.abs(z1.y + z1.h / 2 - (fit0.y + fit0.h / 2)) < 1);
+        // a plain wheel pans once zoomed, wheel-units to graph
+        const s = z1.w / rct.width;
+        wheel({ deltaX: 50, deltaY: 80, ...at() });
+        const pan = vbs();
+        ok(bid, "a plain wheel pans when zoomed",
+          Math.abs(pan.x - (z1.x + 50 * s)) < 1.5 &&
+          Math.abs(pan.y - (z1.y + 80 * s)) < 1.5,
+          `Δ(${(pan.x - z1.x).toFixed(1)},${(pan.y - z1.y).toFixed(1)})`);
+        // extreme pan clamps inside the graph, a little air only
+        wheel({ deltaX: -1e5, deltaY: 1e5, ...at() });
+        const far = vbs();
+        ok(bid, "pan clamps to the graph's bounds",
+          far.x >= fit0.x - 41 && far.y >= fit0.y - 41 &&
+          far.x + far.w <= fit0.x + fit0.w + 41 &&
+          far.y + far.h <= fit0.y + fit0.h + 41);
+        // the ceilings: 4x in, the fit as the floor
+        for (let i = 0; i < 12; i++)
+          wheel({ ctrlKey: true, deltaY: -300, ...at() });
+        const top = vbs();
+        ok(bid, "zoom caps at 4x", Math.abs(top.w - fit0.w / 4) < .6,
+          `${top.w.toFixed(1)} vs ${(fit0.w / 4).toFixed(1)}`);
+        for (let i = 0; i < 12; i++)
+          wheel({ ctrlKey: true, deltaY: 300, ...at() });
+        ok(bid, "zoom-out floors at the whole graph",
+          same(vbs(), fit0));
+        // and a double-click returns to the fit from anywhere
+        wheel({ ctrlKey: true, deltaY: -100, ...at() });
+        svg.dispatchEvent(new win.MouseEvent("dblclick",
+          { bubbles: true }));
+        ok(bid, "a double-click re-fits", same(vbs(), fit0));
+      }
+
       out.bundles[bid.split("/")[0]] = {
         dots: gs.length, kws: kws.map(t => t.textContent),
         strands: strands.length, arcs: arcs.length, marks: marks.length,

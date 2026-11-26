@@ -1356,6 +1356,52 @@ export const DetailPanel = {
       g.addEventListener("pointerenter", () => pspine(g));
       g.addEventListener("pointerleave", clear);
     }
+    // the graphs grow — the wheel is the camera: a pinch
+    // (ctrl+wheel on the trackpad) zooms around the pointer, a
+    // plain scroll pans. The fit is the floor — the whole graph
+    // is the most zoomed-out there is — and 4x the ceiling; a
+    // double-click returns to the fit. At the fit a plain wheel
+    // keeps scrolling the panel
+    {
+      const bv = svg.viewBox.baseVal;
+      const base = { x: bv.x, y: bv.y, w: bv.width, h: bv.height };
+      const cx0 = base.x + base.w / 2, cy0 = base.y + base.h / 2;
+      const M = 40;                 // the window may hang a bit
+      let k = 1, px = 0, py = 0;    // scale, pan of the center
+      const apply = () => {
+        const w = base.w / k, h = base.h / k;
+        const lim = (half, whole) =>
+          k > 1 ? whole / 2 - half + M : 0;
+        const mx = lim(w / 2, base.w), my = lim(h / 2, base.h);
+        px = Math.max(Math.min(px, mx), -mx);
+        py = Math.max(Math.min(py, my), -my);
+        svg.setAttribute("viewBox",
+          `${cx0 + px - w / 2} ${cy0 + py - h / 2} ${w} ${h}`);
+      };
+      svg.addEventListener("wheel", (ev) => {
+        if (ev.ctrlKey) {
+          ev.preventDefault();
+          const A = new DOMPoint(ev.clientX, ev.clientY)
+            .matrixTransform(svg.getScreenCTM().inverse());
+          const k2 = Math.max(1, Math.min(4, k * Math.exp(-ev.deltaY * .01)));
+          if (k2 === k) return;
+          const r = k / k2;          // the anchor's pull on the center
+          px = A.x - cx0 - (A.x - cx0 - px) * r;
+          py = A.y - cy0 - (A.y - cy0 - py) * r;
+          k = k2;
+          apply();
+        } else if (k > 1) {
+          ev.preventDefault();
+          const s = (base.w / k) / svg.getBoundingClientRect().width;
+          px += ev.deltaX * s;
+          py += ev.deltaY * s;
+          apply();
+        }
+      }, { passive: false });
+      svg.addEventListener("dblclick", () => {
+        k = 1; px = py = 0; apply();
+      });
+    }
   },
 
   /** the node's abstract: the opening text of its .meta body —
