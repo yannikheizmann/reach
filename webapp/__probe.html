@@ -1144,6 +1144,33 @@
             `${cnt.textContent} at hit 2`);
         }
 
+        // a carrier's dot can be clicked where it lies: the
+        // walk lands on that paper's first hit — the count
+        // jumps to its index, the rose ring and the window
+        // move there, and the page does not open
+        {
+          const curH = svg.querySelector(".lit-found.cur");
+          const otherH = rings.find(h => h !== curH) || curH;
+          const otherG = otherH.closest("g.lit-g");
+          const expIx = expT.findIndex(x => x.g === otherG) + 1;
+          const dotC = [...otherG.querySelectorAll("circle")]
+            .pop();
+          dotC.dispatchEvent(new win.MouseEvent("click",
+            { bubbles: true }));
+          const fwJ = doc.querySelector(".lit-findwin");
+          ok(bid, "a clicked carrier takes the walk there",
+            cnt.textContent === expIx + "/" + total &&
+              svg.querySelectorAll(".lit-found.cur").length
+                === 1 &&
+              otherH.classList.contains("cur") && !!fwJ,
+            `${cnt.textContent}, want ${expIx}/${total}`);
+          ok(bid, "the click keeps the bundle",
+            !!doc.querySelector("svg.lit-graph") &&
+              !!doc.querySelector(".lit-find") &&
+              !doc.querySelector(".pdfview-pages"),
+            "still the bundle");
+        }
+
         // a hover through the lens must not wipe the search:
         // the leave re-stamps the rings and ghosts
         const ghost0 = gs.find(g => !carried.has(g));
@@ -1289,6 +1316,46 @@
           "clean");
         svg.dispatchEvent(new win.MouseEvent("dblclick",
           { bubbles: true }));
+
+        // ---- the window carries the way in: one more live
+        //      search, and its open button trades the bundle
+        //      for the paper the window names — the section's
+        //      last act, the bundle gives way ----
+        {
+          q.value = tw;
+          q.dispatchEvent(new win.Event("input",
+            { bubbles: true }));
+          await wait(900);
+          const fw5 = doc.querySelector(".lit-findwin");
+          const curG5 = svg.querySelector(".lit-found.cur")
+            .closest("g.lit-g");
+          const ob = fw5 &&
+            fw5.querySelector(".lit-findwin-open");
+          const od = ob ? getComputedStyle(ob) : null;
+          const obR = ob ? ob.getBoundingClientRect() : null;
+          const txR = fw5
+            ? fw5.querySelector(".lit-findwin-t")
+              .getBoundingClientRect() : null;
+          ok(bid, "the window carries the way in",
+            !!ob && ob === fw5.lastElementChild &&
+              obR.top >= txR.bottom - 1 &&
+              od.textDecorationLine === "underline" &&
+              od.textDecorationStyle === "dotted",
+            ob ? "a dotted link at the window's foot" : "none");
+          if (ob) {
+            const base5 = curG5.dataset.id.split("/").pop();
+            const tip5 = curG5.dataset.title;
+            ob.click();
+            await wait(1000);
+            const t5 = doc.querySelector(".detail-title")
+              .textContent;
+            ok(bid, "the window opens its paper",
+              t5 === base5 || t5 === tip5, t5);
+          } else {
+            ok(bid, "the window opens its paper", true,
+              "no window");
+          }
+        }
       }
 
       // ---- navigation: core -> research node (rows, not graph) ----

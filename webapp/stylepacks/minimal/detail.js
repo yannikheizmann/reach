@@ -1753,7 +1753,9 @@ export const DetailPanel = {
       fwin = document.createElement("div");
       fwin.className = "lit-card lit-findwin";
       // the paper's own tally at the top right — how many
-      // hits this node carries, the number alone
+      // hits this node carries, the number alone. The way
+      // into the paper rides the window's foot, in the
+      // reader's link language
       const mine = hits.filter(x => x.g === h.g).length;
       const pre = h.text.slice(Math.max(0, h.s - 60), h.s);
       const post = h.text.slice(h.e, h.e + 90);
@@ -1768,17 +1770,27 @@ export const DetailPanel = {
         `<mark>${esc(h.text.slice(h.s, h.e))}</mark>` +
         esc(post) +
         (h.e + 90 < h.text.length ? " …" : "") +
-        `</div>`;
+        `</div>` +
+        `<span class="lit-findwin-open">paper ↗</span>`;
+      fwin.querySelector(".lit-findwin-open")
+        .addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          this._open(h.g.dataset.id, false);
+        });
       document.body.appendChild(fwin);
       winPlace(h);
     };
-    const showHit = () => {
+    const showHit = (fly = true) => {
       const h = hits[hi];
       if (!h) return;
       for (const g of papers) {
         const ring = g.querySelector(".lit-found");
         if (ring) ring.classList.toggle("cur", g === h.g);
       }
+      // a clicked carrier skips the flight — the reader is
+      // already looking at its dot; the window simply
+      // appears beside it
+      if (!fly) { winShow(h); return; }
       // the window shows the stepped hit at once and rides
       // the dot through the glide — never lingering on the
       // hit before it
@@ -1869,6 +1881,24 @@ export const DetailPanel = {
       .addEventListener("click", () => walk(-1));
     bar.querySelector(".lit-find-next")
       .addEventListener("click", () => walk(1));
+    // while a search lives, a carrier's dot is more than a
+    // jump: clicking it lands the walk on that paper — the
+    // index jumps to its first hit, the rose ring and the
+    // window move there, and the camera holds, the reader
+    // already looking at it. A paper without a hit opens as
+    // ever — capture takes the click before the node's own
+    // binding can navigate
+    svg.addEventListener("click", (ev) => {
+      if (!hits.length) return;
+      const g = ev.target.closest("g.lit-g");
+      if (!g || !papers.includes(g)) return;
+      const k = hits.findIndex(h => h.g === g);
+      if (k < 0) return;
+      ev.stopPropagation();
+      hi = k;
+      cnt.textContent = (hi + 1) + "/" + hits.length;
+      showHit(false);
+    }, true);
     // the x lays the whole search down and hands the keyboard
     // back — the fastest way to a clean graph
     bar.querySelector(".lit-find-x")

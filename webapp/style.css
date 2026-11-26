@@ -451,6 +451,13 @@ body {
 .lit-findwin-c { color: var(--fg-dim); white-space: nowrap;
   flex: none;
   font: 400 clamp(10px, .78vw, 14px) var(--ui, sans-serif); }
+/* the way in rides the window's foot — the same quiet
+   dotted-underline link the reader's 'browser ↗' speaks */
+.lit-findwin-open { display: inline-block; margin-top: 6px;
+  color: var(--fg-dim); cursor: pointer;
+  text-decoration: underline dotted;
+  font: 400 clamp(10px, .78vw, 14px) var(--ui, sans-serif); }
+.lit-findwin-open:hover { color: var(--fg); }
 .lit-findwin-t { margin-top: 2px;
   font: 400 clamp(12px, .92vw, 18px)/1.5
     var(--ui, sans-serif); color: var(--fg); }
