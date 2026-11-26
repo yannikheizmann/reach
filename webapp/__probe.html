@@ -982,6 +982,168 @@
         overlaps: overlaps.length, arcHits: arcHits.length
       };
 
+      // ---- the bundle search: type a word, the papers carrying
+      //      it wear a yellow ring while the rest ghosts; the
+      //      walk flies the camera to each hit and opens a
+      //      window beside the dot showing the word in its
+      //      own sentence. The scope toggles title/abstract/pdf
+      //      ----
+      {
+        const fitW = svg.viewBox.baseVal.width;
+        const bar = doc.querySelector(".lit-find");
+        const q = bar && bar.querySelector(".lit-find-q");
+        const cnt = bar && bar.querySelector(".lit-find-n");
+        ok(bid, "search bar sits over the graph",
+          !!bar && bar.nextElementSibling === svg,
+          bar ? "mounted" : "missing");
+
+        // a real word from the first paper's title, and the
+        // occurrences the bar must find across every title
+        const tw = gs[0].dataset.title.toLowerCase()
+          .split(/[^a-z]+/).find(w => w && w.length > 3);
+        let total = 0;
+        const carried = new Set();
+        for (const g of gs) {
+          const hay = (g.dataset.title || "").toLowerCase();
+          let at = hay.indexOf(tw);
+          while (at >= 0) {
+            total++; carried.add(g);
+            at = hay.indexOf(tw, at + tw.length);
+          }
+        }
+        q.value = tw;
+        q.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(800);
+        ok(bid, "title search counts its occurrences",
+          cnt.textContent === "1/" + total,
+          `"${tw}" -> ${cnt.textContent} (want 1/${total})`);
+        const rings = [...svg.querySelectorAll(".lit-found")];
+        ok(bid, "carriers wear one yellow ring each",
+          rings.length === carried.size &&
+            rings.every(r => carried.has(r.closest("g.lit-g"))),
+          `${rings.length} rings, ${carried.size} carriers`);
+        ok(bid, "the rest ghosts",
+          gs.every(g => carried.has(g)
+            ? getComputedStyle(g).opacity === "1"
+            : getComputedStyle(g).opacity === "0.15"),
+          "the lens's language");
+
+        // the walk flew the camera in and parked a window
+        // beside the walked dot — its side where it fits
+        const vb2 = svg.viewBox.baseVal;
+        ok(bid, "the walk flies the camera to the hit",
+          Math.abs(vb2.width - fitW / 2.4) < 1,
+          `viewBox w ${vb2.width.toFixed(1)} of ${(fitW / 2.4).toFixed(1)}`);
+        const fw = doc.querySelector(".lit-findwin");
+        ok(bid, "a window names its field and the word",
+          !!fw &&
+            fw.querySelector(".lit-card-a").textContent
+              === "in Title" &&
+            fw.querySelector("mark").textContent
+              .toLowerCase().includes(tw),
+          fw ? fw.querySelector(".lit-card-a").textContent : "none");
+        if (fw) {
+          const dotR = [...carried][0]
+            .querySelector("circle").getBoundingClientRect();
+          const fwR = fw.getBoundingClientRect();
+          const expL = dotR.right + 14 + fwR.width
+            > win.innerWidth - 8
+            ? Math.max(8, dotR.left - fwR.width - 14)
+            : dotR.right + 14;
+          const expT = Math.max(8, Math.min(dotR.top - 24,
+            win.innerHeight - fwR.height - 8));
+          ok(bid, "the window parks beside the dot",
+            Math.abs(fwR.left - expL) < 2 &&
+              Math.abs(fwR.top - expT) < 2,
+            `at ${fwR.left.toFixed(0)},${fwR.top.toFixed(0)}`);
+        }
+        if (total >= 2) {
+          bar.querySelector(".lit-find-next").click();
+          await wait(1200);
+          const fw2 = doc.querySelector(".lit-findwin");
+          ok(bid, "the walk steps and the window follows",
+            cnt.textContent === "2/" + total && !!fw2 &&
+              fw2.querySelector("mark").textContent
+                .toLowerCase().includes(tw),
+            `${cnt.textContent} at hit 2`);
+        }
+
+        // a hover through the lens must not wipe the search:
+        // the leave re-stamps the rings and ghosts
+        const ghost0 = gs.find(g => !carried.has(g));
+        if (ghost0) {
+          ghost0.dispatchEvent(
+            new win.PointerEvent("pointerenter"));
+          ghost0.dispatchEvent(
+            new win.PointerEvent("pointerleave"));
+          ok(bid, "a hover lets the search repaint",
+            svg.querySelectorAll(".lit-found").length
+              === carried.size &&
+              gs.every(g => carried.has(g)
+                ? getComputedStyle(g).opacity === "1"
+                : getComputedStyle(g).opacity === "0.15"),
+            "restamped after the lens");
+        }
+
+        // the scope toggle: abstracts — a word read from a real
+        // abstract, its occurrences counted by the probe itself
+        bar.querySelector(".lit-find-scope").click();
+        ok(bid, "the scope toggles to abstract",
+          bar.querySelector(".lit-find-scope")
+            .textContent === "abstract", "abstract on");
+        const model2 = win.__rvApp.state.model;
+        let aw = null;
+        for (const g of gs) {
+          const n = model2.get(g.dataset.id);
+          const abs = ((n && n.abstract) || "").toLowerCase();
+          const w0 = abs.split(/[^a-z]+/)
+            .find(w => w && w.length > 4);
+          if (w0) { aw = w0; break; }
+        }
+        if (aw) {
+          let atotal = 0;
+          for (const g of gs) {
+            const hay = ((model2.get(g.dataset.id) || {})
+              .abstract || "").toLowerCase();
+            let at = hay.indexOf(aw);
+            while (at >= 0) {
+              atotal++;
+              at = hay.indexOf(aw, at + aw.length);
+            }
+          }
+          q.value = aw;
+          q.dispatchEvent(new win.Event("input", { bubbles: true }));
+          await wait(800);
+          ok(bid, "abstract search finds the word",
+            cnt.textContent === "1/" + atotal,
+            `"${aw}" -> ${cnt.textContent} (want 1/${atotal})`);
+          const fw3 = doc.querySelector(".lit-findwin");
+          ok(bid, "the abstract window names its field",
+            !!fw3 && fw3.querySelector(".lit-card-a")
+              .textContent === "in Abstract",
+            fw3 ? "in Abstract" : "none");
+        } else {
+          ok(bid, "abstract search finds the word", true,
+            "no abstracts in this bundle");
+        }
+        bar.querySelector(".lit-find-scope").click();
+        ok(bid, "the scope reaches the pdfs",
+          bar.querySelector(".lit-find-scope")
+            .textContent === "pdf", "pdf on");
+
+        // an empty query restores everything
+        q.value = "";
+        q.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(600);
+        ok(bid, "an empty query restores the graph",
+          !svg.querySelector(".lit-found") &&
+            !doc.querySelector(".lit-findwin") &&
+            gs.every(g => getComputedStyle(g).opacity === "1"),
+          "clean");
+        svg.dispatchEvent(new win.MouseEvent("dblclick",
+          { bubbles: true }));
+      }
+
       // ---- navigation: core -> research node (rows, not graph) ----
       clickAt(core);
       await wait(900);

@@ -379,6 +379,34 @@ body {
   display: -webkit-box; -webkit-box-orient: vertical;
   -webkit-line-clamp: 3; overflow: hidden;
 }
+/* the bundle search: the bar over the graph speaks the pdf
+   bar's dialect — scope toggle, query, count, the hit walk */
+.lit-find { display: flex; align-items: center; gap: 6px;
+  padding: 6px 8px; margin: 0 0 14px;
+  border-radius: 9px; background: var(--bg-inset);
+  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); }
+.lit-find-q { flex: 1; min-width: 50px; background: var(--bg);
+  border: 1px solid transparent; color: var(--fg);
+  border-radius: 6px; padding: 2px 8px; font: inherit; }
+.lit-find-q:focus { outline: none;
+  border-color: var(--fg-dim, rgba(0, 0, 0, .3)); }
+.lit-find-scope { text-transform: lowercase; min-width: 62px; }
+.lit-find-n { color: var(--fg-dim); min-width: 3.6em;
+  text-align: center; flex: none; }
+/* the found papers wear a yellow ring; the walked hit wears
+   it thicker */
+.lit-graph .lit-found { fill: none;
+  stroke: #E3B505; stroke-width: 2; pointer-events: none; }
+.lit-graph .lit-found.cur { stroke-width: 3.4; }
+/* the window beside the walked dot: the field it was found
+   in, and the word in its own sentence */
+.lit-findwin { max-width: 340px; }
+.lit-findwin-t { margin-top: 2px;
+  font: 400 clamp(12px, .92vw, 18px)/1.5
+    var(--ui, sans-serif); color: var(--fg); }
+.lit-findwin mark { background: rgba(227, 181, 5, .4);
+  color: inherit; border-radius: 2px; padding: 0 1px; }
+
 .detail-close {
   background: none; border: none; color: var(--fg-dim);
   font-size: clamp(15px, 1.1vw, 22px); cursor: pointer; padding: 6px;

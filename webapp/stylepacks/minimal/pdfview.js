@@ -5,6 +5,42 @@
  * occurrence and walks hit to hit. Documents are shared per
  * url, so re-opening a paper is instant.
  */
+
+// ---- documents and their texts are shared per url, across
+// every view and every search: parse once, read forever ----
+const docs = new Map();    // url -> loading promise
+const texts = new Map();   // url -> { pages: [text per page] }
+
+function getDoc(u) {
+  const lib = window.pdfjsLib;
+  if (!docs.has(u)) docs.set(u, lib.getDocument(u).promise);
+  return docs.get(u);
+}
+
+/** a pdf's full text, page by page — the bundle search reads
+ *  through it without mounting a view */
+export async function pdfTextOf(u) {
+  if (texts.has(u)) return texts.get(u);
+  const t = (async () => {
+    try {
+      const doc = await getDoc(u);
+      const pages = [];
+      for (let i = 1; i <= doc.numPages; i++) {
+        const page = await doc.getPage(i);
+        const tc = await page.getTextContent();
+        let out = "";
+        for (const it of tc.items) if (it.str) out += it.str + " ";
+        pages.push(out);
+      }
+      return { pages };
+    } catch {
+      return { pages: [] };
+    }
+  })();
+  texts.set(u, t);
+  return t;
+}
+
 export function createPdfView(el) {
   const lib = window.pdfjsLib;
   lib.GlobalWorkerOptions.workerSrc = "/vendor/pdf.worker.min.js";
@@ -49,13 +85,9 @@ export function createPdfView(el) {
   const esc = (s) => s.replace(/&/g, "&amp;")
     .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-  // ---- documents are shared per url: re-opening a paper is
-  // instant and the worker does the parsing once
-  const docs = createPdfView._docs || (createPdfView._docs = new Map());
-  const getDoc = (u) => {
-    if (!docs.has(u)) docs.set(u, lib.getDocument(u).promise);
-    return docs.get(u);
-  };
+  // ---- documents are shared per url (the module-level cache
+  // above): re-opening a paper is instant and the worker does
+  // the parsing once ----
 
   async function load(u) {
     const t = ++token;

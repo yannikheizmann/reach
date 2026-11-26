@@ -7,7 +7,7 @@
  * opens it in a new tab. Papers open as tabs without moving
  * the fixed view; everything else also selects on the canvas.
  */
-import { createPdfView } from "./pdfview.js";
+import { createPdfView, pdfTextOf } from "./pdfview.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1307,6 +1307,10 @@ export const DetailPanel = {
     const affs = [...svg.querySelectorAll("path.lit-aff")];
     const grpOf = new Map(papers.map(g => [g.dataset.id, g.dataset.grp]));
     const GHOST = .15;              // the canvas's dim
+    // the bundle search repaints over the lens: a hover paints
+    // its own spine, the leave wipes — the hook restamps the
+    // search's rings and ghosts once the hover lets go
+    let searchPaintHook = null;
     const spine = (kwg) => {
       const gi = kwg.dataset.grp;
       const kt = kwg.querySelector("text").textContent;
@@ -1343,6 +1347,7 @@ export const DetailPanel = {
     const clear = () => {
       for (const el of [...papers, ...kws, ...arcs, ...cites, ...affs])
         el.style.opacity = "";
+      if (searchPaintHook) searchPaintHook();
     };
     for (const k of kws) {
       k.addEventListener("pointerenter", () => spine(k));
@@ -1395,12 +1400,36 @@ export const DetailPanel = {
     // is the most zoomed-out there is — and 4x the ceiling; a
     // double-click returns to the fit. At the fit a plain wheel
     // keeps scrolling the panel
+    const cam = {};                // the search flies this camera
     {
       const bv = svg.viewBox.baseVal;
       const base = { x: bv.x, y: bv.y, w: bv.width, h: bv.height };
       const cx0 = base.x + base.w / 2, cy0 = base.y + base.h / 2;
       const M = 40;                 // the window may hang a bit
       let k = 1, px = 0, py = 0;    // scale, pan of the center
+      cam.k = () => k;
+      // flyTo: the search's glide to a hit — the one animated
+      // move the graph speaks, in the house's single timing
+      // language: 460ms, in-out. Ticks on timeouts, not rAF
+      // (the headless probe never fires a frame)
+      cam.flyTo = (x, y, kk, done) => {
+        const k0 = k, px0 = px, py0 = py, t0 = performance.now();
+        const step = () => {
+          const t = (performance.now() - t0) / 460;
+          if (t >= 1) {
+            k = Math.max(1, Math.min(4, kk));
+            px = x; py = y; apply(); if (done) done(); return;
+          }
+          const e = t < .5 ? 4 * t * t * t :
+            1 - Math.pow(-2 * t + 2, 3) / 2;
+          k = k0 + (Math.max(1, Math.min(4, kk)) - k0) * e;
+          px = px0 + (x - px0) * e;
+          py = py0 + (y - py0) * e;
+          apply();
+          setTimeout(step, 16);
+        };
+        step();
+      };
       // the labels reveal as the camera closes in: they shrink
       // in the graph's own units (their screen size holds) and
       // may then spend their own slot's worth of width on more
@@ -1543,7 +1572,8 @@ export const DetailPanel = {
     // never takes the pointer (the lens keeps it); a leave or
     // a re-render lays it down
     const { model } = this.ctx.getState();
-    for (const el of document.querySelectorAll(".lit-card"))
+    for (const el of document.querySelectorAll(
+      ".lit-card, .lit-findwin"))
       el.remove();
     let card = null, cardG = null;
     const cardKill = () => {
@@ -1607,6 +1637,199 @@ export const DetailPanel = {
       const hit = el && el.closest("g.lit-g");
       if (hit) cardShow(hit); else cardKill();
     }, { passive: true });
+
+    // ---- the bundle search: a bar over the graph. Type a word
+    //      and the papers carrying it wear a yellow ring while
+    //      the rest ghosts; the hits walk ‹ › like the pdf's
+    //      find, each step gliding the camera to its paper
+    //      and opening a window beside the dot that shows
+    //      where the word was found. What is searched is a
+    //      toggle: the titles, the abstracts, or the pdfs'
+    //      full text ----
+    const bar = document.createElement("div");
+    bar.className = "lit-find";
+    bar.innerHTML =
+      `<button class="pdf-btn lit-find-scope"` +
+      ` title="where to search">title</button>` +
+      `<input class="lit-find-q" placeholder="search the papers"` +
+      ` spellcheck="false" />` +
+      `<span class="lit-find-n"></span>` +
+      `<button class="pdf-btn lit-find-prev"` +
+      ` title="previous hit">‹</button>` +
+      `<button class="pdf-btn lit-find-next"` +
+      ` title="next hit">›</button>`;
+    svg.parentNode.insertBefore(bar, svg);
+    const qEl = bar.querySelector(".lit-find-q");
+    const cnt = bar.querySelector(".lit-find-n");
+    const SCOPE = ["title", "abstract", "pdf"];
+    let scope = "title";            // what the words are sought in
+    let hits = [];                 // one entry per occurrence
+    let hi = -1;                   // the walk's finger
+    let stok = 0;                  // async runs: last one wins
+    let fwin = null;               // the window beside the dot
+
+    const findIn = (text, q) => {
+      const hay = text.toLowerCase(), res = [];
+      let at = hay.indexOf(q);
+      while (at >= 0) {
+        res.push([at, at + q.length]);
+        at = hay.indexOf(q, at + q.length);
+      }
+      return res;
+    };
+    // the rings and the ghosts — also re-stamped by the lens
+    // whenever a hover lets go (searchPaintHook above)
+    const paint = () => {
+      const lit = new Set(hits.map(h => h.g));
+      for (const g of papers)
+        g.style.opacity = lit.has(g) ? "" : GHOST;
+      for (const el of [...kws, ...arcs, ...cites, ...affs])
+        el.style.opacity = hits.length ? GHOST : "";
+      for (const g of papers) {
+        const want = lit.has(g);
+        const ring = g.querySelector(".lit-found");
+        if (want && !ring) {
+          const c = document.createElementNS(
+            "http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("class", "lit-found");
+          c.setAttribute("r", 9);
+          g.insertBefore(c, g.firstChild);
+        } else if (!want && ring) ring.remove();
+      }
+    };
+    const findKill = () => {
+      hits = []; hi = -1; stok++;
+      searchPaintHook = null;       // no search: nothing to re-stamp
+      cnt.textContent = "";
+      for (const g of papers) {
+        const ring = g.querySelector(".lit-found");
+        if (ring) ring.remove();
+      }
+      for (const el of [...papers, ...kws, ...arcs,
+        ...cites, ...affs]) el.style.opacity = "";
+      if (fwin) { fwin.remove(); fwin = null; }
+    };
+    // the window beside the dot: which field, and the word in
+    // its own sentence — the match keeps its true case
+    const placeWin = (h) => {
+      if (fwin) fwin.remove();
+      fwin = document.createElement("div");
+      fwin.className = "lit-card lit-findwin";
+      const pre = h.text.slice(Math.max(0, h.s - 60), h.s);
+      const post = h.text.slice(h.e, h.e + 90);
+      fwin.innerHTML =
+        `<div class="lit-card-a">in ${esc(h.label)}</div>` +
+        `<div class="lit-findwin-t">` +
+        (h.s > 60 ? "… " : "") + esc(pre) +
+        `<mark>${esc(h.text.slice(h.s, h.e))}</mark>` +
+        esc(post) +
+        (h.e + 90 < h.text.length ? " …" : "") +
+        `</div>`;
+      document.body.appendChild(fwin);
+      const cw = fwin.offsetWidth, ch = fwin.offsetHeight;
+      const dot = h.g.querySelector("circle")
+        .getBoundingClientRect();
+      let left = dot.right + 14;
+      if (left + cw > window.innerWidth - 8)
+        left = dot.left - cw - 14;
+      const top = Math.max(8, Math.min(dot.top - 24,
+        window.innerHeight - ch - 8));
+      fwin.style.left = Math.max(8, left) + "px";
+      fwin.style.top = top + "px";
+    };
+    const showHit = () => {
+      const h = hits[hi];
+      if (!h) return;
+      for (const g of papers) {
+        const ring = g.querySelector(".lit-found");
+        if (ring) ring.classList.toggle("cur", g === h.g);
+      }
+      const m = h.g.getAttribute("transform")
+        .match(/translate\(([-\d.]+)[, ]+([-\d.]+)\)/);
+      if (m)
+        cam.flyTo(+m[1], +m[2], Math.max(cam.k(), 2.4),
+          () => placeWin(h));
+      else placeWin(h);
+    };
+    const runSearch = async () => {
+      const q = qEl.value.trim().toLowerCase();
+      const t = ++stok;
+      if (!q) { findKill(); return; }
+      const srcs = [];
+      for (const g of papers) {
+        if (scope === "title") {
+          srcs.push({ g, label: "Title",
+            texts: [(g.dataset.title || "")] });
+        } else if (scope === "abstract") {
+          const n = model.get(g.dataset.id);
+          srcs.push({ g, label: "Abstract",
+            texts: [((n && n.abstract) || "")
+              .replace(/\s+/g, " ")] });
+        } else {
+          // the pdfs read whole, page by page — parsed once,
+          // cached forever (the reader shares the cache)
+          cnt.textContent = "reading" + (srcs.length
+            ? " " + srcs.length + "/" + papers.length : "") + "…";
+          const r = await pdfTextOf(
+            "/pdf/" + encodeURIComponent(g.dataset.id));
+          if (t !== stok) return;
+          srcs.push({ g, label: "PDF",
+            texts: r.pages.map(p => p.replace(/\s+/g, " ")) });
+        }
+      }
+      hits = [];
+      for (const src of srcs)
+        src.texts.forEach((txt, pi) => {
+          for (const [s, e] of findIn(txt, q))
+            hits.push({ g: src.g,
+              label: src.label === "PDF"
+                ? `PDF p.${pi + 1}` : src.label,
+              text: txt, s, e });
+        });
+      searchPaintHook = paint;      // armed while the query lives
+      paint();
+      hi = hits.length ? 0 : -1;
+      cnt.textContent = hits.length
+        ? (hi + 1) + "/" + hits.length : "none";
+      if (hits.length) showHit();
+      else if (fwin) { fwin.remove(); fwin = null; }
+    };
+    let deb = null;
+    qEl.addEventListener("input", () => {
+      clearTimeout(deb);
+      deb = setTimeout(runSearch, 250);
+    });
+    qEl.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        walk(ev.shiftKey ? -1 : 1);
+      } else if (ev.key === "Escape") {
+        qEl.value = ""; findKill();
+      }
+    });
+    const walk = (d) => {
+      if (!hits.length) return;
+      hi = (hi + d + hits.length) % hits.length;
+      cnt.textContent = (hi + 1) + "/" + hits.length;
+      showHit();
+    };
+    bar.querySelector(".lit-find-prev")
+      .addEventListener("click", () => walk(-1));
+    bar.querySelector(".lit-find-next")
+      .addEventListener("click", () => walk(1));
+    bar.querySelector(".lit-find-scope")
+      .addEventListener("click", (ev) => {
+        scope = SCOPE[(SCOPE.indexOf(scope) + 1) % SCOPE.length];
+        ev.target.textContent = scope;
+        if (qEl.value.trim()) runSearch();
+      });
+    // the camera moves under the window too: it stays beside
+    // its dot through pinches, pans and re-fits
+    const rewin = () => {
+      if (fwin && hits[hi]) placeWin(hits[hi]);
+    };
+    svg.addEventListener("wheel", rewin, { passive: true });
+    svg.addEventListener("dblclick", rewin);
   },
 
   /** the node's abstract: the opening text of its .meta body —
