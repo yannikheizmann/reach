@@ -11,6 +11,9 @@ import { createPdfView } from "./pdfview.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// the lit labels' base size at the fit — every measure that
+// sizes or cuts a paper name speaks this size
+const LIT_FS = 11.5;
 
 // the folds that stand OPEN on a fresh node: the summary, both
 // connection lists, and the paper's pdf reader
@@ -724,9 +727,9 @@ export const DetailPanel = {
     }
     // ---- the run: groups as inline section headers, their
     // papers in year order behind them, singletons trailing ----
-    mctx.font = `400 10px ${fatFont}`;
+    mctx.font = `400 ${LIT_FS}px ${fatFont}`;
     // each paper's label: the opening of its title, cut to fit
-    const TITLE_W = 118;
+    const TITLE_W = 136;
     const wordsOf = new Map();       // paper -> its full scrubbed
                                      // words: the zoom reveals them
     const shortTitle = (p) => {
@@ -734,7 +737,7 @@ export const DetailPanel = {
       // — the slot sized from this string must be the string
       // that renders (an ambient font here once cut a label one
       // word earlier than the slot it was measured for)
-      mctx.font = `400 10px ${fatFont}`;
+      mctx.font = `400 ${LIT_FS}px ${fatFont}`;
       const n = model.get(p);
       const ws = scrub(n.paperTitle || n.title)
         .replace(/\$|\\[a-zA-Z]+|[{}_%]/g, " ").trim()
@@ -917,13 +920,13 @@ export const DetailPanel = {
       // the hover rides the whole thing: the name's line box,
       // not just its glyph ink, and the corridor down to the
       // dot — one hoverable paper, dot and name together
-      mctx.font = `400 10px ${fatFont}`;
+      mctx.font = `400 ${LIT_FS}px ${fatFont}`;
       const w = mctx.measureText(text).width;
-      const y0 = bottom ? -(off + 6) : -11;
-      const y1 = bottom ? 4 : off + 6;
+      const y0 = bottom ? -(off + 6) : -12.5;
+      const y1 = bottom ? 4.5 : off + 7;
       return `<rect class="lit-hit" transform="${xf}"` +
-        ` x="${(-w / 2 - 8).toFixed(1)}" y="${y0.toFixed(1)}"` +
-        ` width="${(w + 16).toFixed(1)}"` +
+        ` x="${(-w / 2 - 9).toFixed(1)}" y="${y0.toFixed(1)}"` +
+        ` width="${(w + 18).toFixed(1)}"` +
         ` height="${(y1 - y0).toFixed(1)}"/>` +
         `<text class="${cls}" transform="${xf}"` +
         ` text-anchor="middle">${esc(text)}</text>`;
@@ -991,13 +994,17 @@ export const DetailPanel = {
       }
       const n = model.get(it.p);
       const gp = groupOf.get(it.p);
+      // no <title> child: the native grey tooltip would speak
+      // over the hover card. The full name rides as data and
+      // the label instead
+      const full = n.paperTitle || n.title;
       items.push(`<g class="lit-g edge-link"` +
         ` data-grp="${gp ? grpIx.get(gp) : ""}" data-id="${esc(it.p)}"` +
         ` data-kws="${esc(ownsOf.get(it.p).join(","))}"` +
         ` data-lw="${LW.get(it.p)}"` +
         ` data-words="${esc(wordsOf.get(it.p).join(" "))}"` +
+        ` data-title="${esc(full)}" aria-label="${esc(full)}"` +
         ` transform="translate(${x.toFixed(1)},${y.toFixed(1)})">` +
-        `<title>${esc(n.paperTitle || n.title)}</title>` +
         `<circle r="5"/>` + labelAt(a, shortTitle(it.p), "lit-t") +
         `</g>`);
     }
@@ -1073,7 +1080,7 @@ export const DetailPanel = {
     const rMax = ringsIt.length ? ringsIt[ringsIt.length - 1].r : R0;
     // the outer margin covers the labels riding outward — and
     // their stacked lines, when the camera goes deep
-    const E = Math.ceil(rMax + 52);
+    const E = Math.ceil(rMax + 54);
     const defs = `<defs><marker id="lit-arrow" viewBox="0 0 10 10"` +
       ` refX="10" refY="5" markerWidth="6.5" markerHeight="6.5"` +
       ` orient="auto"><path d="M0,0L10,5L0,10z"` +
@@ -1413,16 +1420,18 @@ export const DetailPanel = {
             ? `<div class="lit-card-a">` +
               `${esc(who.join(" — "))}</div>` : "");
         document.body.appendChild(card);
-        const d =
-          g.querySelector("circle").getBoundingClientRect();
+        // the card parks at the graph band's top corner, on the
+        // side — never under the cursor, where it would cover
+        // the very papers the lens lights for this one. Its
+        // spot never moves with the paper hovered
+        const band = svg.getBoundingClientRect();
         const cw = card.offsetWidth, ch = card.offsetHeight;
-        let x = d.left + d.width / 2 - cw / 2;
-        x = Math.max(8, Math.min(x, window.innerWidth - cw - 8));
-        let y = d.bottom + 10;
-        if (y + ch > window.innerHeight - 8)
-          y = d.top - ch - 10;
-        card.style.left = x + "px";
-        card.style.top = y + "px";
+        const right =
+          Math.min(band.right, window.innerWidth) - 14;
+        const top = Math.max(8, Math.min(Math.max(band.top, 0) + 10,
+          window.innerHeight - ch - 8));
+        card.style.left = (right - cw) + "px";
+        card.style.top = top + "px";
       });
       g.addEventListener("pointerleave", cardKill);
     }
@@ -1470,7 +1479,7 @@ export const DetailPanel = {
         // not swamp the graph — but never below a readable
         // floor; past the floor the line breaks do the
         // revealing instead
-        const fs = Math.max(6.5, 10 * Math.pow(k, -.7));
+        const fs = Math.max(8, LIT_FS * Math.pow(k, -.7));
         svg.style.setProperty("--litz", fs.toFixed(2) + "px");
         if (k === 1) {
           for (const l of labels)

@@ -478,10 +478,14 @@
         const fat2 = css2.getPropertyValue("--fat") ||
           "Georgia, serif";
         const mc2 = doc.createElement("canvas").getContext("2d");
+        // the labels' own rendered size is the truth their
+        // slots were measured at — read it, never assume it
+        const fitFs = parseFloat(getComputedStyle(
+          svg.querySelector("g.lit-g text.lit-t")).fontSize);
         const slot = (g) => {
           const kw = g.classList.contains("lit-kwg");
           mc2.font = kw ? `600 11px ${ui2}`
-            : `400 10px ${fat2}`;
+            : `400 ${fitFs}px ${fat2}`;
           const t = g.querySelector(kw ? "text" : "text.lit-t");
           return (kw ? 44 : 0) +
             Math.max(30, mc2.measureText(t.textContent).width + 4) + 20;
@@ -722,7 +726,7 @@
             cut && cut.textContent);
           const fs = cut && getComputedStyle(cut).fontSize;
           ok(bid, "labels hold a readable floor at depth",
-            !!cut && Math.abs(parseFloat(fs) - 6.5) < .05, fs);
+            !!cut && Math.abs(parseFloat(fs) - 8) < .05, fs);
           const mc3 = doc.createElement("canvas").getContext("2d");
           // the honest spec, re-derived here: greedy word wrap at
           // the slot, three rows at this depth, mid-word breaks
@@ -861,7 +865,8 @@
           const fatH = getComputedStyle(doc.documentElement)
             .getPropertyValue("--fat") || "Georgia, serif";
           const mcH = doc.createElement("canvas").getContext("2d");
-          mcH.font = `400 ${10 * s2}px ${fatH}`;
+          mcH.font = `400 ${parseFloat(
+            getComputedStyle(tx).fontSize) * s2}px ${fatH}`;
           const t2 = tx.textContent;
           const tot = mcH.measureText(t2).width;
           const w1 = t2.split(" ")[0] + " ";
@@ -903,20 +908,39 @@
           // the card: the paper's whole self, beside its dot
           g2.dispatchEvent(new win.PointerEvent("pointerenter"));
           const cardEl = doc.querySelector(".lit-card");
-          const full = g2.querySelector("title").textContent;
+          const full = g2.dataset.title;
           ok(bid, "hovering raises the paper's card",
             !!cardEl && cardEl.querySelector(".lit-card-t")
               .textContent === full,
             cardEl && cardEl.querySelector(".lit-card-t")
               .textContent);
+          ok(bid, "no native grey tooltip over the papers",
+            !g2.querySelector("title") &&
+            g2.getAttribute("aria-label") === full,
+            g2.getAttribute("aria-label"));
           if (cardEl) {
             const cr = cardEl.getBoundingClientRect();
-            const gap = Math.max(0, cr.top - dr.bottom,
-              dr.top - cr.bottom);
-            ok(bid, "the card sits beside its dot",
-              gap < 40 && Math.abs((cr.left + cr.width / 2) -
-                (dr.left + dr.width / 2)) < 160,
-              "gap " + gap.toFixed(0));
+            const band = svg.getBoundingClientRect();
+            const expR =
+              Math.min(band.right, win.innerWidth) - 14;
+            const expT = Math.max(8, Math.min(
+              Math.max(band.top, 0) + 10,
+              win.innerHeight - cr.height - 8));
+            ok(bid, "the card parks at the band's top-right",
+              Math.abs(cr.right - expR) < 6 &&
+              Math.abs(cr.top - expT) < 6,
+              cr.right + " " + cr.top);
+            // the spot never depends on the paper hovered
+            const r1 = cr.right, t1 = cr.top;
+            const g9 = gs[gs.length - 1];
+            g9.dispatchEvent(new win.PointerEvent("pointerenter"));
+            const c2 = doc.querySelector(".lit-card");
+            const cr2 = c2 && c2.getBoundingClientRect();
+            ok(bid, "the card keeps its spot across papers",
+              !!cr2 && Math.abs(cr2.right - r1) < 1 &&
+              Math.abs(cr2.top - t1) < 1,
+              cr2 && cr2.right + " " + cr2.top);
+            g9.dispatchEvent(new win.PointerEvent("pointerleave"));
           }
           g2.dispatchEvent(new win.PointerEvent("pointerleave"));
           ok(bid, "leaving lays the card down",
@@ -946,7 +970,7 @@
       const svg2 = doc.querySelector("svg.lit-graph");
       const g0 = svg2.querySelector("g.lit-g");
       const pid = g0.dataset.id, base = pid.split("/").pop();
-      const tip = g0.querySelector("title").textContent;
+      const tip = g0.dataset.title;
       clickAt(g0.querySelector("circle"));
       await wait(900);
       const t2 = doc.querySelector(".detail-title").textContent;

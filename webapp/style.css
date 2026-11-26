@@ -504,7 +504,7 @@ body {
   font-family: var(--fat, Georgia, serif); font-weight: 400;
   /* the label's size rides the camera: it counter-scales with
      the zoom so its screen size holds while its title reveals */
-  font-size: var(--litz, 10px); }
+  font-size: var(--litz, 11.5px); }
 .lit-graph .lit-kwm { fill: rgba(46, 107, 70, .22); }
 .lit-graph .lit-kw { fill: #2E6B46;
   font: 600 11px var(--ui, sans-serif); pointer-events: all; }
