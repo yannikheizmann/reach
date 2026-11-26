@@ -475,7 +475,10 @@ body {
 .lit-graph .lit-g { cursor: pointer; }
 .lit-graph .lit-g circle { fill: #2E6B46; }
 .lit-graph .lit-g text { fill: var(--fg); opacity: .8;
-  font: 400 10px var(--ui, sans-serif); }
+  font-family: var(--ui, sans-serif); font-weight: 400;
+  /* the label's size rides the camera: it counter-scales with
+     the zoom so its screen size holds while its title reveals */
+  font-size: var(--litz, 10px); }
 .lit-graph .lit-kwm { fill: rgba(46, 107, 70, .22); }
 .lit-graph .lit-kw { fill: #2E6B46;
   font: 600 11px var(--ui, sans-serif); pointer-events: all; }

@@ -722,6 +722,8 @@ export const DetailPanel = {
     mctx.font = `400 10px ${ui}`;
     // each paper's label: the opening of its title, cut to fit
     const TITLE_W = 118;
+    const wordsOf = new Map();       // paper -> its full scrubbed
+                                     // words: the zoom reveals them
     const shortTitle = (p) => {
       // the cut is measured in the label's own font, EVERY time
       // — the slot sized from this string must be the string
@@ -732,6 +734,7 @@ export const DetailPanel = {
       const ws = scrub(n.paperTitle || n.title)
         .replace(/\$|\\[a-zA-Z]+|[{}_%]/g, " ").trim()
         .split(/\s+/).filter(w => w && !/^(a|an|the)$/i.test(w));
+      wordsOf.set(p, ws);
       let s = "";
       for (const w of ws) {
         const t = s ? s + " " + w : w;
@@ -745,11 +748,11 @@ export const DetailPanel = {
     for (const p of papers)
       LW.set(p, Math.max(30, mctx.measureText(shortTitle(p)).width + 4));
     mctx.font = `600 11px ${ui}`;
-    const KW_GAP = 38;               // a section break before each
+    const KW_GAP = 44;               // a section break before each
     const kwW = new Map();            // keyword
     for (const g of groups)
       kwW.set(g, Math.max(30, mctx.measureText(g.kw).width + 4));
-    const GAP = 12;
+    const GAP = 20;
     const seq = [];
     for (const g of chain) {
       seq.push({ g, w: kwW.get(g) + KW_GAP });
@@ -758,8 +761,10 @@ export const DetailPanel = {
     for (const p of singles) seq.push({ p, w: LW.get(p) });
     // the spiral: rings fill from the west clockwise, each one
     // CLOSING its circle — its seam meets the next ring's start,
-    // the chain stepping outward at the west
-    const R0 = 150, DR = 66, CAP = 2 * Math.PI - .12;
+    // the chain stepping outward at the west. Breathes with
+    // air: the rings stand wide apart and the gaps are real,
+    // the camera (below) closes in for the reading
+    const R0 = 165, DR = 80, CAP = 2 * Math.PI - .12;
     const ringsIt = [];
     {
       let cur = [], rr = R0, used = 0;
@@ -972,6 +977,8 @@ export const DetailPanel = {
       items.push(`<g class="lit-g edge-link"` +
         ` data-grp="${gp ? grpIx.get(gp) : ""}" data-id="${esc(it.p)}"` +
         ` data-kws="${esc(ownsOf.get(it.p).join(","))}"` +
+        ` data-lw="${LW.get(it.p)}"` +
+        ` data-words="${esc(wordsOf.get(it.p).join(" "))}"` +
         ` transform="translate(${x.toFixed(1)},${y.toFixed(1)})">` +
         `<title>${esc(n.paperTitle || n.title)}</title>` +
         `<circle r="5"/>` + labelAt(a, shortTitle(it.p), "lit-t") +
@@ -992,10 +999,10 @@ export const DetailPanel = {
       mctx.font = `400 13px ${fat}`;
       const mw = (s) => mctx.measureText(s).width;
       // the chip stays COMPACT: a long name wraps to short
-      // lines instead of one long bar across the middle — its
-      // corners must stay clear of the first ring's keyword
-      // pills (their inner edge: R0 - 31.5)
-      const lineW = R0 - 45;
+      // lines instead of one long bar across the middle — the
+      // first ring sits far out now, but the chip keeps its
+      // proven 105-unit wrap regardless
+      const lineW = 105;
       const t = model.get(owner).title;
       const cut = (s) => {
         let x = s;
@@ -1368,6 +1375,52 @@ export const DetailPanel = {
       const cx0 = base.x + base.w / 2, cy0 = base.y + base.h / 2;
       const M = 40;                 // the window may hang a bit
       let k = 1, px = 0, py = 0;    // scale, pan of the center
+      // the labels reveal as the camera closes in: they shrink
+      // in the graph's own units (their screen size holds) and
+      // may then spend their own slot's worth of width on more
+      // of their title — never past the slot, so neighbours
+      // can never collide. At the fit the original cut returns
+      const lUi = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ui") || "sans-serif";
+      const lmc = document.createElement("canvas").getContext("2d");
+      const labels = [...svg.querySelectorAll("g.lit-g")].flatMap(g => {
+        const t = g.querySelector("text");
+        const lw = +g.dataset.lw;
+        const words = (g.dataset.words || "").split(" ")
+          .filter(Boolean);
+        return t && words.length
+          ? [{ t, lw, words, orig: t.textContent }] : [];
+      });
+      const reveal = () => {
+        const fs = 10 * Math.pow(k, -.7);
+        svg.style.setProperty("--litz", fs.toFixed(2) + "px");
+        if (k === 1) {
+          for (const l of labels)
+            if (l.t.textContent !== l.orig) l.t.textContent = l.orig;
+          return;
+        }
+        // the cut is measured at the size that will render —
+        // tiny fonts are not linear, so the slot's truth is the
+        // real measure
+        lmc.font = `400 ${fs.toFixed(2)}px ${lUi}`;
+        for (const l of labels) {
+          let s = "", full = true;
+          for (let i = 0; i < l.words.length; i++) {
+            const t2 = s ? s + " " + l.words[i] : l.words[i];
+            // a word that is not the last carries the ellipsis
+            // it would wear — the string that renders is the
+            // string that must fit the slot
+            const cand = i === l.words.length - 1 ? t2 : t2 + " …";
+            if (s && lmc.measureText(cand).width > l.lw) {
+              full = false;
+              break;
+            }
+            s = t2;
+          }
+          const txt = full ? s : s + " …";
+          if (l.t.textContent !== txt) l.t.textContent = txt;
+        }
+      };
       const apply = () => {
         const w = base.w / k, h = base.h / k;
         const lim = (half, whole) =>
@@ -1377,6 +1430,7 @@ export const DetailPanel = {
         py = Math.max(Math.min(py, my), -my);
         svg.setAttribute("viewBox",
           `${cx0 + px - w / 2} ${cy0 + py - h / 2} ${w} ${h}`);
+        reveal();
       };
       svg.addEventListener("wheel", (ev) => {
         if (ev.ctrlKey) {
