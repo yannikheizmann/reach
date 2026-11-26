@@ -1411,14 +1411,17 @@ export const DetailPanel = {
       // flyTo: the search's glide to a hit — the one animated
       // move the graph speaks, in the house's single timing
       // language: 460ms, in-out. Ticks on timeouts, not rAF
-      // (the headless probe never fires a frame)
-      cam.flyTo = (x, y, kk, done) => {
+      // (the headless probe never fires a frame). The tick
+      // callback rides along every step, the done lands
+      cam.flyTo = (x, y, kk, done, tick) => {
         const k0 = k, px0 = px, py0 = py, t0 = performance.now();
         const step = () => {
           const t = (performance.now() - t0) / 460;
           if (t >= 1) {
             k = Math.max(1, Math.min(4, kk));
-            px = x; py = y; apply(); if (done) done(); return;
+            px = x; py = y; apply();
+            if (tick) tick();
+            if (done) done(); return;
           }
           const e = t < .5 ? 4 * t * t * t :
             1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1426,6 +1429,7 @@ export const DetailPanel = {
           px = px0 + (x - px0) * e;
           py = py0 + (y - py0) * e;
           apply();
+          if (tick) tick();
           setTimeout(step, 16);
         };
         step();
@@ -1727,8 +1731,24 @@ export const DetailPanel = {
       if (fwin) { fwin.remove(); fwin = null; }
     };
     // the window beside the dot: which field, and the word in
-    // its own sentence — the match keeps its true case
-    const placeWin = (h) => {
+    // its own sentence — the match keeps its true case. Built
+    // the moment the walk steps, then placed — and re-placed
+    // on every flight tick, so it rides the dot instead of
+    // lingering on the hit before it
+    const winPlace = (h) => {
+      if (!fwin) return;
+      const cw = fwin.offsetWidth, ch = fwin.offsetHeight;
+      const dot = h.g.querySelector("circle")
+        .getBoundingClientRect();
+      let left = dot.right + 14;
+      if (left + cw > window.innerWidth - 8)
+        left = dot.left - cw - 14;
+      const top = Math.max(8, Math.min(dot.top - 24,
+        window.innerHeight - ch - 8));
+      fwin.style.left = Math.max(8, left) + "px";
+      fwin.style.top = top + "px";
+    };
+    const winShow = (h) => {
       if (fwin) fwin.remove();
       fwin = document.createElement("div");
       fwin.className = "lit-card lit-findwin";
@@ -1750,16 +1770,7 @@ export const DetailPanel = {
         (h.e + 90 < h.text.length ? " …" : "") +
         `</div>`;
       document.body.appendChild(fwin);
-      const cw = fwin.offsetWidth, ch = fwin.offsetHeight;
-      const dot = h.g.querySelector("circle")
-        .getBoundingClientRect();
-      let left = dot.right + 14;
-      if (left + cw > window.innerWidth - 8)
-        left = dot.left - cw - 14;
-      const top = Math.max(8, Math.min(dot.top - 24,
-        window.innerHeight - ch - 8));
-      fwin.style.left = Math.max(8, left) + "px";
-      fwin.style.top = top + "px";
+      winPlace(h);
     };
     const showHit = () => {
       const h = hits[hi];
@@ -1768,12 +1779,16 @@ export const DetailPanel = {
         const ring = g.querySelector(".lit-found");
         if (ring) ring.classList.toggle("cur", g === h.g);
       }
+      // the window shows the stepped hit at once and rides
+      // the dot through the glide — never lingering on the
+      // hit before it
       const m = h.g.getAttribute("transform")
         .match(/translate\(([-\d.]+)[, ]+([-\d.]+)\)/);
-      if (m)
+      if (m) {
+        winShow(h);
         cam.flyTo(+m[1], +m[2], Math.max(cam.k(), 2.4),
-          () => placeWin(h));
-      else placeWin(h);
+          () => winPlace(h), () => winPlace(h));
+      } else winShow(h);
     };
     const runSearch = async () => {
       const q = qEl.value.trim().toLowerCase();
@@ -1924,7 +1939,7 @@ export const DetailPanel = {
     // the camera moves under the window too: it stays beside
     // its dot through pinches, pans and re-fits
     const rewin = () => {
-      if (fwin && hits[hi]) placeWin(hits[hi]);
+      if (fwin && hits[hi]) winPlace(hits[hi]);
     };
     svg.addEventListener("wheel", rewin, { passive: true });
     svg.addEventListener("dblclick", rewin);

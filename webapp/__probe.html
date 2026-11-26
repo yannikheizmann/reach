@@ -1027,16 +1027,17 @@
         // occurrences the bar must find across every title
         const tw = gs[0].dataset.title.toLowerCase()
           .split(/[^a-z]+/).find(w => w && w.length > 3);
-        let total = 0;
-        const carried = new Set();
+        const expT = [];
         for (const g of gs) {
           const hay = (g.dataset.title || "").toLowerCase();
           let at = hay.indexOf(tw);
           while (at >= 0) {
-            total++; carried.add(g);
+            expT.push({ g });
             at = hay.indexOf(tw, at + tw.length);
           }
         }
+        const total = expT.length;
+        const carried = new Set(expT.map(h => h.g));
         q.value = tw;
         q.dispatchEvent(new win.Event("input", { bubbles: true }));
         await wait(800);
@@ -1117,7 +1118,23 @@
             fw.querySelector(".lit-findwin-c").textContent);
         }
         if (total >= 2) {
+          // the window shows the stepped hit the moment the
+          // walk clicks — beside the new dot before the camera
+          // has moved a pixel, riding it through the glide
+          const dot2 = expT[1].g.querySelector("circle")
+            .getBoundingClientRect();
+          const onScreen = dot2.right > 0 &&
+            dot2.left < win.innerWidth &&
+            dot2.bottom > 0 && dot2.top < win.innerHeight;
           bar.querySelector(".lit-find-next").click();
+          const midW = doc.querySelector(".lit-findwin");
+          const mr = midW && midW.getBoundingClientRect();
+          ok(bid, "the window leads the flight",
+            !!midW && (!onScreen ||
+              mr.left - dot2.right < 60 ||
+              dot2.left - mr.right < 60),
+            onScreen ? "beside the dot at once" :
+              "dot off-screen, window riding");
           await wait(1200);
           const fw2 = doc.querySelector(".lit-findwin");
           ok(bid, "the walk steps and the window follows",
