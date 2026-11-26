@@ -193,13 +193,17 @@ export const Renderer = {
     // whole path up to the root, and its subtree down to the
     // leaves — keeps its colors while everything else greys out
     // to a ghost of itself (the same language the deep rings
-    // speak). A satellite rides its owner: lit owner, lit chip
+    // speak). A satellite rides its owner: lit owner, lit chip.
+    // And a literature bundle stands FOR its owner: the canvas
+    // reads its selection as the research node's — same spine,
+    // same emphasis ring, same turn, same camera
+    const selN = this._litOwner(state.selection);
     const DIM = .15;
     const lit = new Set();
-    if (state.selection) {
-      lit.add(state.selection);
-      for (const id of m.subtree(state.selection)) lit.add(id);
-      for (const a of m.ancestors(state.selection)) lit.add(a);
+    if (selN) {
+      lit.add(selN);
+      for (const id of m.subtree(selN)) lit.add(id);
+      for (const a of m.ancestors(selN)) lit.add(a);
       lit.add(m.rootId());
     }
     const dimOf = (id) => {
@@ -243,7 +247,7 @@ export const Renderer = {
     this.extentAt = {};
 
     // ---- the hub first: its radius feeds the fit and the trunks ----
-    const hub = this._hub(m, P, state.selection);
+    const hub = this._hub(m, P, selN);
     this.hubR = hub.r;
     const cross = [], tree = [], boxes = [];
     this.extent = hub.r + t.label.gap;
@@ -256,7 +260,7 @@ export const Renderer = {
       const n = m.get(id);
       const folded = m.hasChildren(id) &&
         !m.children(id).some(c => visible.has(c));
-      const sel = state.selection === id;
+      const sel = selN === id;
       const size = p.depth === 1 ? t.label.branch
         : p.depth === 2 ? t.label.mid : t.label.size;
       const maxW = p.depth === 1 ? t.label.branchWidth : t.box.maxWidth;
@@ -378,7 +382,7 @@ export const Renderer = {
     // the root stays upright
     this.rot = 0;
     {
-      const sp = state.selection && P[state.selection];
+      const sp = selN && P[selN];
       if (sp && sp.a != null) {
         const norm = (x) => { while (x <= -Math.PI) x += 2 * Math.PI;
           while (x > Math.PI) x -= 2 * Math.PI; return x; };
@@ -497,7 +501,7 @@ export const Renderer = {
         // the lift survives selection: the selected node's badges
         // (or the selected badge itself) stay presented as long
         // as the selection lasts — baked, not a hover fling
-        const lifted = sel || state.selection === s.id;
+        const lifted = sel || selN === s.id;
         return `<g data-id="${esc(s.id)}"` +
           ` class="badge${dimOf(s.id) < 1 ? " dim" : ""}${lifted ? " lift" : ""}">` +
           `<title>${esc(s.n.title)} — ${esc(ns2.kc.label)}</title>` +
@@ -560,7 +564,7 @@ export const Renderer = {
     this._key = [...visible].sort().join("|");
     this._hovId = null;   // the overlay's elements died with the
     //                        redraw; the next pointerover re-lights
-    this._selId = state.selection || null;   // the hover pass
+    this._selId = selN || null;   // the hover pass
     //        must never unlift the selection's presented badges
     this.fit();
     this._laid = true;
@@ -650,8 +654,29 @@ export const Renderer = {
    *  pans the whole graph (the hub framing's zoom, translation
    *  only) so the node sits centered in the canvas left of the
    *  open detail panel; deselecting returns the hub framing. */
+  /** A literature node stands for the research node it belongs
+   *  to: a selected bundle (or a paper inside it) reads on the
+   *  canvas as its owner being selected — spine, emphasis ring,
+   *  turn and camera all land on the research node, while the
+   *  panel keeps showing the page that was actually opened. */
+  _litOwner(id) {
+    if (!id) return id;
+    const app = this.ctx.app;
+    const m = app && app.state.model;
+    if (!m) return id;
+    const P = (this.layout && this.layout.nodes) || {};
+    for (let i = 0; i < 3 && (m.get(id) || {}).kind === "literature"; i++) {
+      const q = P[id];
+      const next = q && q.sat && q.owner != null
+        ? q.owner : m.parent(id);
+      if (!next || next === id) break;
+      id = next;
+    }
+    return id;
+  },
+
   focusNode(id) {
-    this._focus = id || null;
+    this._focus = this._litOwner(id) || null;
     this.fit();
   },
 

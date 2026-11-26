@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>lit subgraph probe</title>
+<iframe id="app" src="/index.html" width="1500" height="950" style="border:0"></iframe>
+<pre id="result">PRB"pending"</pre>
+<script>
+(async () => {
+  const app = document.getElementById("app");
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const done = o =>
+    document.getElementById("result").textContent = "PRB" + JSON.stringify(o);
+  try {
+    await new Promise(r => app.addEventListener("load", r, { once: true }));
+    await wait(1200);
+    const win = app.contentWindow, doc = app.contentDocument;
+    // kill transitions: geometry must be settled when measured
+    const st = doc.createElement("style");
+    st.textContent = "* { transition: none !important; animation: none !important }";
+    doc.head.appendChild(st);
+
+    const clickAt = (el, off) => {
+      const r = el.getBoundingClientRect();
+      el.dispatchEvent(new win.MouseEvent("click", { bubbles: true,
+        clientX: r.left + (off ? off[0] : r.width / 2),
+        clientY: r.top + (off ? off[1] : r.height / 2) }));
+    };
+    const openBadge = async (id) => {
+      const c = doc.querySelector(`g.badge[data-id="${id}"] circle`);
+      if (!c) throw new Error("no badge " + id);
+      c.dispatchEvent(new win.PointerEvent("pointerover", { bubbles: true }));
+      await wait(600);          // the full lift: the dot rides
+      clickAt(c);               // clear of the crown
+      await wait(1200);
+    };
+    const deselect = async () => {
+      const btn = doc.querySelector(".detail-close");
+      if (btn) clickAt(btn);
+      await wait(1300);
+    };
+
+    // ---- geometry: rotated quads via getBBox+getCTM, true SAT ----
+    const quadOf = (el) => {
+      const bb = el.getBBox(), m = el.getCTM();
+      return [[bb.x, bb.y], [bb.x + bb.width, bb.y],
+        [bb.x + bb.width, bb.y + bb.height], [bb.x, bb.y + bb.height]]
+        .map(([x, y]) => { const p = new win.DOMPoint(x, y).matrixTransform(m);
+          return [p.x, p.y]; });
+    };
+    const satHit = (A, B) => {
+      const axes = [];
+      for (const Q of [A, B])
+        for (let i = 0; i < 4; i++) {
+          const [x0, y0] = Q[i], [x1, y1] = Q[(i + 1) % 4];
+          const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1;
+          axes.push([-dy / l, dx / l]);
+        }
+      for (const [ax, ay] of axes) {
+        let a0 = 1 / 0, a1 = -1 / 0, b0 = 1 / 0, b1 = -1 / 0;
+        for (const [x, y] of A) { const p = x * ax + y * ay;
+          a0 = Math.min(a0, p); a1 = Math.max(a1, p); }
+        for (const [x, y] of B) { const p = x * ax + y * ay;
+          b0 = Math.min(b0, p); b1 = Math.max(b1, p); }
+        if (a1 < b0 - .25 || b1 < a0 - .25) return false;
+      }
+      return true;
+    };
+    const circleOf = (c) => {
+      const m = c.getCTM();
+      const p = new win.DOMPoint(c.getAttribute("cx") || 0,
+        c.getAttribute("cy") || 0).matrixTransform(m);
+      return [p.x, p.y,
+        (+c.getAttribute("r") || 5) * (m.a || 1)];
+    };
+    const pointInQuad = (px, py, Q) => {
+      let inside = false;
+      for (let i = 0, j = 3; i < 4; j = i++)
+        if ((Q[i][1] > py) !== (Q[j][1] > py) &&
+            px < (Q[j][0] - Q[i][0]) * (py - Q[i][1]) /
+                 (Q[j][1] - Q[i][1]) + Q[i][0]) inside = !inside;
+      return inside;
+    };
+    const distToQuad = (px, py, Q) => {
+      let d = 1 / 0;
+      for (let i = 0; i < 4; i++) {
+        const [x0, y0] = Q[i], [x1, y1] = Q[(i + 1) % 4];
+        const dx = x1 - x0, dy = y1 - y0;
+        const t = Math.max(0, Math.min(1,
+          ((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy || 1)));
+        d = Math.min(d, Math.hypot(px - (x0 + t * dx), py - (y0 + t * dy)));
+      }
+      return d;
+    };
+
+    const EXPECT = {
+      "trained-network-phenomenology/_literature":
+        { papers: 12, cites: 0, kws: 4, owner: "Trained network phenomenology" },
+      "certified-approximation/_literature":
+        { papers: 56, cites: 4, kws: 16, owner: "Certified approximation" },
+      "alternative-algebraic-formats/_literature":
+        { papers: 26, cites: 0, kws: 8, owner: "Alternative algebraic formats" },
+      "exact-function-representation/_literature":
+        { papers: 75, cites: 9, kws: 27, owner: "Exact function representation" }
+    };
+    const JUNK = new Set(["repo", "api", "captured", "session",
+      "provenance", "metadata", "fetched", "completed", "records",
+      "example", "analysi", "analysis"]);
+
+    const out = { bundles: {}, fails: [] };
+    const ok = (bundle, name, pass, detail) => {
+      if (!pass) out.fails.push(bundle + ": " + name + (detail ? " — " + detail : ""));
+    };
+
+    for (const bid of Object.keys(EXPECT)) {
+      const ex = EXPECT[bid];
+      await openBadge(bid);
+      const svg = doc.querySelector("svg.lit-graph");
+      if (!svg) {
+        out.fails.push(bid + ": no lit graph — opened: " +
+          doc.querySelector(".detail-title").textContent);
+        await deselect();
+        continue;
+      }
+
+      // ---- the canvas reads the bundle as its OWNER: the
+      //      research node wears the emphasis ring and sits at
+      //      the camera's center, its other children stay lit,
+      //      other branches dim, the lit badge keeps its lift —
+      //      while the panel shows the bundle's own page ----
+      const ownerId = bid.replace("/_literature", "");
+      const og = doc.querySelector(`svg.codex g[data-id="${ownerId}"]`);
+      ok(bid, "owner drawn on canvas", !!og);
+      ok(bid, "owner wears the emphasis ring",
+        !!(og && og.querySelector("rect[stroke]")));
+      const kids = [...doc.querySelectorAll("svg.codex g[data-id]")]
+        .filter(g => g.dataset.id.startsWith(ownerId + "/"));
+      ok(bid, "owner's subtree stays lit", kids.length > 0 &&
+        !kids.some(g => g.classList.contains("dim")),
+        kids.filter(g => g.classList.contains("dim"))
+          .map(g => g.dataset.id).slice(0, 3).join(","));
+      ok(bid, "other branches dim",
+        [...doc.querySelectorAll("svg.codex g[data-id].dim")].length > 0);
+      const badge = doc.querySelector(`svg.codex g.badge[data-id="${bid}"]`);
+      ok(bid, "selected badge keeps its lift",
+        !!(badge && badge.classList.contains("lift")));
+      const cr = doc.querySelector("svg.codex").getBoundingClientRect();
+      const ow = og.getBoundingClientRect();
+      const dx = ow.left + ow.width / 2 - (cr.left + cr.width / 2);
+      const dy = ow.top + ow.height / 2 - (cr.top + cr.height / 2);
+      ok(bid, "camera centers the owner",
+        Math.abs(dx) < 70 && Math.abs(dy) < 70,
+        `Δ(${dx.toFixed(0)},${dy.toFixed(0)})`);
+
+      const gs = [...svg.querySelectorAll("g.lit-g")];
+      const kwgs = [...svg.querySelectorAll("g.lit-kwg")];
+      const kws = [...svg.querySelectorAll("text.lit-kw")];
+      const marks = [...svg.querySelectorAll("rect.lit-kwm")];
+      const strands = [...svg.querySelectorAll("path.lit-cite")];
+      const arcs = [...svg.querySelectorAll("path.lit-arc")];
+      const affs = [...svg.querySelectorAll("path.lit-aff")];
+      const core = svg.querySelector("g.lit-core");
+
+      // counts, uniqueness, papers-only
+      const ids = gs.map(g => g.dataset.id);
+      const uniq = new Set(ids);
+      ok(bid, "dot count", gs.length === ex.papers,
+        `${gs.length} vs ${ex.papers}`);
+      ok(bid, "ids unique", uniq.size === ids.length);
+      ok(bid, "all in bundle", ids.every(i => i.startsWith(bid + "/")));
+      ok(bid, "papers only (no .md)", !ids.some(i => i.endsWith(".md")));
+      ok(bid, "strand count", strands.length === ex.cites,
+        `${strands.length} vs ${ex.cites}`);
+      ok(bid, "keyword count", kws.length === ex.kws,
+        `${kws.length} vs ${ex.kws}`);
+      ok(bid, "every keyword marked", marks.length === kws.length,
+        `${marks.length} marks vs ${kws.length} kws`);
+      ok(bid, "keywords nonempty", kws.every(t => t.textContent.trim()));
+      ok(bid, "no junk keywords",
+        !kws.some(t => JUNK.has(t.textContent.trim())),
+        kws.map(t => t.textContent).filter(t => JUNK.has(t)).join(","));
+      ok(bid, "every group bracketed", arcs.length >= kws.length,
+        `${arcs.length} arcs vs ${kws.length} kws`);
+      ok(bid, "core names owner",
+        core && core.textContent.replace("…", "")
+          .replace(/\s+/g, "")
+          .startsWith(ex.owner.replace(/\s+/g, "").slice(0, 14)),
+        core && core.textContent);
+      ok(bid, "core points at owner", core && core.dataset.id ===
+        bid.replace("/_literature", ""), core && core.dataset.id);
+
+      // the bundle title wears the literature green; the graph
+      // rides bare — no folds at all on a bundle page
+      const dtitle = doc.querySelector(".detail-title");
+      ok(bid, "bundle title carries the lit icon",
+        dtitle.classList.contains("t-lit"));
+      const folds = [...doc.querySelectorAll(".detail-fold-head")]
+        .map(b => b.textContent.trim());
+      const litFold = folds.find(x => /literature/i.test(x));
+      ok(bid, "no literature fold on the bundle page", !litFold,
+        litFold);
+      ok(bid, "graph visible without opening",
+        svg.getBoundingClientRect().height > 100);
+
+      // ---- overlap: dots, paper labels, keyword markers, core
+      //      (a keyword sits on its OWN marker and the core
+      //      text inside its OWN chip, by design — pairs
+      //      sharing a group are exempt) ----
+      const quads = [...svg.querySelectorAll("text"),
+        ...svg.querySelectorAll("rect.lit-kwm"),
+        ...svg.querySelectorAll("rect.lit-coreb")].map(el =>
+        ({ kind: "text", cls: el.className.baseVal, quad: quadOf(el),
+           grp: el.closest("g.lit-kwg, g.lit-core") }));
+      const circles = gs.map(g => {
+        const c = g.querySelector("circle");
+        return { id: g.dataset.id, c: circleOf(c) };
+      });
+      let overlaps = [];
+      for (let i = 0; i < quads.length; i++)
+        for (let j = i + 1; j < quads.length; j++)
+          if (!(quads[i].grp && quads[i].grp === quads[j].grp) &&
+              satHit(quads[i].quad, quads[j].quad))
+            overlaps.push(`text/text ${i}:${quads[i].cls}/${j}:${quads[j].cls}`);
+      for (let i = 0; i < circles.length; i++)
+        for (let j = i + 1; j < circles.length; j++) {
+          const [x0, y0, r0] = circles[i].c, [x1, y1, r1] = circles[j].c;
+          if (Math.hypot(x0 - x1, y0 - y1) < r0 + r1 - .25)
+            overlaps.push("dot/dot " + i + "/" + j);
+        }
+      for (let i = 0; i < circles.length; i++)
+        for (const q of quads) {
+          const [x, y, r] = circles[i].c;
+          if (pointInQuad(x, y, q.quad) || distToQuad(x, y, q.quad) < r - .25)
+            overlaps.push("dot/text " + i + "/" + q.cls);
+        }
+      ok(bid, "zero overlaps", overlaps.length === 0,
+        overlaps.slice(0, 4).join(" | "));
+
+      // ---- the markers never touch the bracket lines: sample
+      //      every arc (every 1.5 viewBox px) and require each
+      //      sample clear of every marker by more than the
+      //      stroke's half width — measured in USER units (the
+      //      svg renders at a different scale per bundle) ----
+      const ksc = svg.getCTM().a || 1;   // user -> screen scale
+      const markQuads = marks.map(m => quadOf(m));
+      let arcHits = [];
+      for (const a of arcs) {
+        const m = a.getAttribute("d")
+          .match(/^M([\d.-]+),([\d.-]+)A([\d.-]+) ([\d.-]+) 0 (\d) 1 ([\d.-]+),([\d.-]+)$/);
+        if (!m) { arcHits.push("arc shape"); continue; }
+        const am = a.getCTM();
+        const r = +m[3];
+        const a0 = Math.atan2(+m[1], -m[2]);
+        const a1 = Math.atan2(+m[6], -m[7]);
+        let span = a1 - a0;
+        while (span < 0) span += 2 * Math.PI;
+        const n = Math.max(8, Math.ceil(r * span / 1.5));
+        for (let i = 0; i <= n && arcHits.length < 6; i++) {
+          const t = a0 + span * i / n;
+          const p = new win.DOMPoint(r * Math.sin(t), -r * Math.cos(t))
+            .matrixTransform(am);
+          for (let k = 0; k < markQuads.length; k++) {
+            if (pointInQuad(p.x, p.y, markQuads[k]) ||
+                distToQuad(p.x, p.y, markQuads[k]) < 1.25 * ksc) {
+              arcHits.push("arc/marker " + k + " @" + t.toFixed(2));
+              break;
+            }
+          }
+        }
+      }
+      ok(bid, "markers clear of bracket lines", arcHits.length === 0,
+        arcHits.slice(0, 4).join(" | "));
+
+      // ---- citations: start rides the citer dot, the end
+      //      stops outside the cited dot where its arrowhead
+      //      lands, pointing at it (raw viewBox space) ----
+      const rawPos = new Map(gs.map(g => {
+        const t = g.getAttribute("transform")
+          .match(/translate\(([\d.-]+),([\d.-]+)\)/);
+        return [g.dataset.id, [+t[1], +t[2]]];
+      }));
+      let badEP = [];
+      for (const s of strands) {
+        const m = s.getAttribute("d")
+          .match(/^M([\d.-]+),([\d.-]+)Q([\d.-]+),([\d.-]+) ([\d.-]+),([\d.-]+)$/);
+        if (!m || !s.getAttribute("marker-end")) {
+          badEP.push("shape/marker " + s.dataset.b); continue;
+        }
+        const [x0, y0] = [+m[1], +m[2]], [cx, cy] = [+m[3], +m[4]],
+          [ex2, ey2] = [+m[5], +m[6]];
+        const A = rawPos.get(s.dataset.a), B = rawPos.get(s.dataset.b);
+        if (!A || !B) { badEP.push("missing dot"); continue; }
+        const dEnd = Math.hypot(ex2 - B[0], ey2 - B[1]);
+        const tx = ex2 - cx, ty = ey2 - cy, tl = Math.hypot(tx, ty) || 1;
+        const ux = B[0] - ex2, uy = B[1] - ey2, ul = Math.hypot(ux, uy) || 1;
+        const aim = (tx * ux + ty * uy) / (tl * ul);  // cos of the aim angle
+        if (Math.hypot(x0 - A[0], y0 - A[1]) > 1.5 ||
+            dEnd < 5.5 || dEnd > 8.5 || aim < .7)
+          badEP.push(s.dataset.a.split("/").pop() + ">" + s.dataset.b.split("/").pop());
+      }
+      ok(bid, "arrows aim at their dots", badEP.length === 0, badEP.join(","));
+
+      // ---- brackets: each keyword sits just before an arc of
+      //      its own ring, inside the ring radius ----
+      let badKw = [];
+      for (const kw of kws) {
+        const kq = quadOf(kw);
+        const kcx = (kq[0][0] + kq[2][0]) / 2, kcy = (kq[0][1] + kq[2][1]) / 2;
+        const near = arcs.map(a => {
+          const d = a.getAttribute("d");
+          const mm = d.match(/^M([\d.-]+),([\d.-]+)/);
+          const am = a.getCTM();
+          const p = new win.DOMPoint(+mm[1], +mm[2]).matrixTransform(am);
+          return Math.hypot(p.x - kcx, p.y - kcy);
+        }).sort((x, y) => x - y)[0];
+        if (near == null || near > kw.getBBox().width / 2 + 25)
+          badKw.push(kw.textContent);
+      }
+      ok(bid, "keywords anchored to brackets", badKw.length === 0,
+        badKw.slice(0, 4).join(","));
+
+      // ---- affinity links: named, unique, endpoints on the
+      //      keywords they claim to relate ----
+      const kwCenter = new Map(kws.map(kw => {
+        const q = quadOf(kw);
+        return [kw.textContent,
+          [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2]];
+      }));
+      const seenPairs = new Set();
+      let badAff = [];
+      for (const a of affs) {
+        const ka = a.dataset.ka, kb = a.dataset.kb;
+        if (!kwCenter.has(ka) || !kwCenter.has(kb)) {
+          badAff.push("unknown kw: " + ka + "~" + kb); continue;
+        }
+        const key = ka < kb ? ka + "|" + kb : kb + "|" + ka;
+        if (seenPairs.has(key)) { badAff.push("dup " + key); continue; }
+        seenPairs.add(key);
+        const m = a.getAttribute("d")
+          .match(/^M([\d.-]+),([\d.-]+)Q([\d.-]+),([\d.-]+) ([\d.-]+),([\d.-]+)$/);
+        const am = a.getCTM();
+        const p0 = new win.DOMPoint(+m[1], +m[2]).matrixTransform(am);
+        const p1 = new win.DOMPoint(+m[5], +m[6]).matrixTransform(am);
+        const A = kwCenter.get(ka), B = kwCenter.get(kb);
+        if (Math.hypot(p0.x - A[0], p0.y - A[1]) > 24 ||
+            Math.hypot(p1.x - B[0], p1.y - B[1]) > 24)
+          badAff.push("off-target " + ka + "~" + kb);
+      }
+      ok(bid, "affinity links well-formed", badAff.length === 0,
+        badAff.join(","));
+
+      // ---- the topic spine: hovering a keyword keeps its run
+      //      at full strength, its strand partners' keywords at
+      //      half, everything else at the canvas's ghost — and
+      //      only INTERNAL citations stay lit ----
+      const grpMap = new Map(gs.map(g => [g.dataset.id, g.dataset.grp]));
+      const kwg = kwgs[0];
+      const gi = kwg.dataset.grp;
+      const kt = kwg.querySelector("text").textContent;
+      const partners = new Set();
+      for (const l of affs)
+        if (l.dataset.ka === kt || l.dataset.kb === kt)
+          partners.add(l.dataset.ka === kt ? l.dataset.kb : l.dataset.ka);
+      kwg.dispatchEvent(new win.PointerEvent("pointerenter"));
+      const op = (el) => el.style.opacity;
+      let sp = [];
+      for (const g of gs)
+        if ((op(g) === "") !== (g.dataset.grp === gi))
+          sp.push("paper " + g.dataset.id.split("/").pop() +
+            "@" + JSON.stringify(op(g)));
+      for (const a of arcs)
+        if ((op(a) === "") !== (a.dataset.grp === gi))
+          sp.push("arc@" + JSON.stringify(op(a)));
+      for (const k2 of kwgs) {
+        const t2 = k2.querySelector("text").textContent;
+        const want = k2 === kwg ? "" :
+          partners.has(t2) ? "0.5" : "0.15";
+        if (op(k2) !== want)
+          sp.push("kw " + t2 + "@" + JSON.stringify(op(k2)) +
+            " want " + JSON.stringify(want));
+      }
+      for (const s of strands) {
+        const on = grpMap.get(s.dataset.a) === gi &&
+                   grpMap.get(s.dataset.b) === gi;
+        if ((op(s) === "") !== on)
+          sp.push("cite@" + JSON.stringify(op(s)));
+      }
+      for (const l of affs) {
+        const on = l.dataset.ka === kt || l.dataset.kb === kt;
+        if ((op(l) === "") !== on)
+          sp.push("aff " + l.dataset.ka + "~" + l.dataset.kb);
+      }
+      if (core.style.opacity !== "")
+        sp.push("core dimmed");
+      ok(bid, "hover spine greys the rest", sp.length === 0,
+        sp.slice(0, 5).join(" | "));
+      kwg.dispatchEvent(new win.PointerEvent("pointerleave"));
+      const still = [...gs, ...arcs, ...kwgs, ...strands, ...affs]
+        .filter(el => el.style.opacity !== "");
+      ok(bid, "spine clears on leave", still.length === 0,
+        still.length + " stuck");
+
+      out.bundles[bid.split("/")[0]] = {
+        dots: gs.length, kws: kws.map(t => t.textContent),
+        strands: strands.length, arcs: arcs.length, marks: marks.length,
+        affs: affs.map(p => p.dataset.ka + "~" + p.dataset.kb),
+        overlaps: overlaps.length, arcHits: arcHits.length
+      };
+
+      // ---- navigation: core -> research node (rows, not graph) ----
+      clickAt(core);
+      await wait(900);
+      const t1 = doc.querySelector(".detail-title").textContent;
+      ok(bid, "core click opens research node", t1 === ex.owner, t1);
+      ok(bid, "research lit fold is rows",
+        !doc.querySelector("svg.lit-graph"));
+      ok(bid, "research title has no lit icon",
+        !doc.querySelector(".detail-title").classList.contains("t-lit"));
+
+      // ---- back into the bundle, click a paper dot ----
+      await openBadge(bid);
+      const svg2 = doc.querySelector("svg.lit-graph");
+      const g0 = svg2.querySelector("g.lit-g");
+      const pid = g0.dataset.id, base = pid.split("/").pop();
+      const tip = g0.querySelector("title").textContent;
+      clickAt(g0.querySelector("circle"));
+      await wait(900);
+      const t2 = doc.querySelector(".detail-title").textContent;
+      ok(bid, "dot click opens the paper",
+        t2 === base || t2 === tip, t2);
+      ok(bid, "paper lit fold is rows (no empty graph)",
+        !doc.querySelector("svg.lit-graph"));
+      ok(bid, "paper title has no lit icon",
+        !doc.querySelector(".detail-title").classList.contains("t-lit"));
+
+      await deselect();
+    }
+    done(out);
+  } catch (e) { done({ error: String(e && e.stack || e) }); }
+})();
+</script>

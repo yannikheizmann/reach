@@ -441,12 +441,16 @@ export const DetailPanel = {
 
     let html = "";
     if (entries.length) {
-      // a bundle shows its papers as a graph, not a list; a
-      // paper (also kind literature) keeps its cited-papers rows
-      const rows = entries.map(litRow).join("");
-      html += fold("literature", node.kind === "literature"
-        ? (this._litGraph(node) || rows)
-        : rows);
+      if (bundle) {
+        // the bundle's literature IS the page: the graph rides
+        // bare, not behind a fold — nothing to open
+        html += this._litGraph(node)
+          || entries.map(litRow).join("");
+      } else {
+        // a research node's literature stays a fold of rows;
+        // a paper (also kind literature) keeps its cited rows
+        html += fold("literature", entries.map(litRow).join(""));
+      }
     }
     if (rest.length)
       html += fold("connections", this._connViz(rest));
@@ -788,13 +792,39 @@ export const DetailPanel = {
     for (const ring of ringsIt) {
       const r = ring.r, ra = r - 11;
       let seg = null;               // { g, a0, aLast, wLast }
-      const close = (aWrap) => {
+      // a keyword marker's shadow, as an angle from its slot
+      // center: the marker's edges are STRAIGHT lines, so the
+      // arc's circle cuts into them — the arc may only start
+      // (or stop) where it has LEFT the marker's radial band.
+      // A narrow marker needs no clearance at all: the arc
+      // rides outside its outer edge by construction
+      const kwEdge = (g) => {
+        const a = ang.get(g), half = kwW.get(g) / 2 + 4;
+        const bot = Math.cos(a) < 0;
+        const ro = r - (bot ? 16.5 : 24);  // the marker's origin
+        const O = ro + (bot ? 3.5 : 10.5); // its outer edge
+        const I = ro - (bot ? 10.5 : 3.5); // its inner edge
+        const qi = ra - .75;   // the stroke's innermost reach
+        const aIn = Math.acos(Math.min(1, O / qi));
+        const aOut = Math.acos(Math.max(-1, I / qi));
+        const aT = Math.asin(Math.min(1, half / qi));
+        const leave = Math.min(aT, aOut);
+        // past the band exit — or, when the arc rides outside the
+        // marker entirely, past its leading OUTER corner (the
+        // corner sits at radius hypot(O, half), not O)
+        const aC = Math.atan2(half, O);
+        return (leave > aIn ? leave : aC) + 3 / qi;
+      };
+      const close = (aWrap, aLim) => {
         if (!seg) return;
         // no papers on this ring: the keyword's run wrapped —
         // stub the bracket to the ring's end, where the spiral
-        // (and the run) continues on the next ring
+        // (and the run) continues on the next ring. A following
+        // keyword clamps the end short of ITS marker's corner
         const a1 = seg.aLast != null
-          ? seg.aLast + (seg.wLast / 2 + 4) / r : aWrap;
+          ? Math.min(seg.aLast + (seg.wLast / 2 + 4) / r,
+            aLim ?? Infinity)
+          : aWrap;
         if (a1 != null && a1 - seg.a0 >= .02) {
           const [x0, y0] = pol(seg.a0, ra), [x1, y1] = pol(a1, ra);
           const large = a1 - seg.a0 > Math.PI ? 1 : 0;
@@ -808,8 +838,8 @@ export const DetailPanel = {
       for (const it of ring.items) {
         const a = ang.get(it.p || it.g);
         if (it.g) {                  // the head opens its bracket
-          close();
-          seg = { g: it.g, a0: a + (kwW.get(it.g) / 2 + 4) / r };
+          close(undefined, a - kwEdge(it.g));
+          seg = { g: it.g, a0: a + kwEdge(it.g) };
           continue;
         }
         const g = groupOf.get(it.p) || null;
@@ -883,13 +913,16 @@ export const DetailPanel = {
       if (it.g) {         // the group's keyword hangs inside
         // its bracket's head — green text on a rectangular
         // marker, a transparent hue of its own color, so the
-        // topics pop against the ink. The marker rides the
-        // same inner band, a breath off its own bracket line
+        // topics pop against the ink. Top-half glyphs reach
+        // OUTWARD from their baseline, bottom-half inward, so
+        // the two offsets differ: the marker's outer edge must
+        // clear the bracket line (ring - 11, stroke +- .75)
+        // on both halves
         const w = kwW.get(it.g);
         const bottom = Math.cos(a) < 0;
         const deg = ((bottom ? a - Math.PI : a) * 180 / Math.PI)
           .toFixed(1);
-        const off = bottom ? -15.5 : -20;
+        const off = bottom ? -16.5 : -24;
         const ox = (Math.sin(a) * off).toFixed(1),
               oy = (-Math.cos(a) * off).toFixed(1);
         items.push(`<g class="lit-kwg" data-grp="${grpIx.get(it.g)}"` +
@@ -921,32 +954,32 @@ export const DetailPanel = {
       const { famTint } = this.ctx.getState();
       const fam = famTint && famTint.get(owner);
       mctx.font = `600 12px ${ui}`;
+      const mw = (s) => mctx.measureText(s).width;
       // the chip's corners stay clear of the first ring's
       // keyword pills (their inner edge: R0 - 31.5)
       const maxW = 2 * (R0 - 45);
       const t = model.get(owner).title;
       const cut = (s) => {
         let x = s;
-        while (mctx.measureText(x + "…") > maxW && x.length > 1)
+        while (mw(x + "…") > maxW && x.length > 1)
           x = x.slice(0, -1);
         return x === s ? s : x + "…";
       };
       // two balanced lines; the ellipsis only when two lines
       // still can't hold it
       let lines;
-      if (mctx.measureText(t) <= maxW) lines = [cut(t)];
+      if (mw(t) <= maxW) lines = [cut(t)];
       else {
         const words = t.split(/\s+/);
         let l1 = words[0], i = 1;
         while (i < words.length &&
-               mctx.measureText(l1 + " " + words[i]) <= maxW / 2) {
+               mw(l1 + " " + words[i]) <= maxW / 2) {
           l1 += " " + words[i]; i++;
         }
         const rest = words.slice(i).join(" ");
         lines = rest ? [l1, cut(rest)] : [cut(l1)];
       }
-      const w = Math.max(...lines.map(l => mctx.measureText(l)))
-        + 16;
+      const w = Math.max(...lines.map(mw)) + 16;
       const h = lines.length === 1 ? 30 : 44;
       const dy = lines.length === 1 ? [4] : [-8, 10];
       core = `<g class="lit-core edge-link" data-id="${esc(owner)}">` +
