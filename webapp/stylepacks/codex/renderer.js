@@ -447,11 +447,34 @@ export const Renderer = {
         const bIn = b.r - (db ? db.w : 0) / 2;
         const a0 = a.r ? a.a : b.a - t.link.twist;
         const p0 = pol(a0, aOut);
-        // sigmoid: radial control arms at both ends; short hops
-        // (satellites) keep a visible minimum bend
-        const sw = Math.max((bIn - aOut) * t.link.swing, t.link.minSwing);
-        const c0 = pol(a0, aOut + sw), c1 = pol(b.a, bIn - sw);
         const p1 = pol(b.a, bIn);
+        let dA = b.a - a0;
+        while (dA > Math.PI) dA -= 2 * Math.PI;
+        while (dA < -Math.PI) dA += 2 * Math.PI;
+        let c0, c1;
+        if (bIn - aOut < t.link.minSwing && Math.abs(dA) > .2) {
+          // degenerate hop: a wide parent's outer edge already
+          // reaches past its child's inner edge, and the child is
+          // flung wide — no radial gap, all swing. The long radial
+          // arms would fold the link back through the parent, a
+          // kink. Instead: a short straight stub out of the
+          // parent, one swing across, and a short straight entry
+          // into the child along the line of approach — in the
+          // extreme the swing bends back behind its own start
+          const stub = t.link.minSwing;
+          c0 = pol(a0, aOut + stub);
+          const dx = p1[0] - c0[0], dy = p1[1] - c0[1];
+          const dl = Math.hypot(dx, dy) || 1;
+          c1 = [p1[0] - dx / dl * stub, p1[1] - dy / dl * stub];
+        } else {
+          // sigmoid: radial control arms at both ends; short hops
+          // (satellites) keep a visible minimum bend. Nearly
+          // radial degenerate hops (dense graphs) land here too —
+          // the bulge reads as a straight link
+          const sw = Math.max((bIn - aOut) * t.link.swing, t.link.minSwing);
+          c0 = pol(a0, aOut + sw);
+          c1 = pol(b.a, bIn - sw);
+        }
         tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
           `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
           ` stroke="${tint ? tint.fill : t.link.color}" data-to="${esc(e.to)}"` +
