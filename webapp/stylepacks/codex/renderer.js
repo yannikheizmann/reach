@@ -23,6 +23,9 @@ export const Renderer = {
     this.el = el;
     this.t = ctx.app.registry.resolve("Theme").tokens();
     this.view = { k: 1, x: 0, y: 0 };
+    this.locked = true;          // the FIXED view is the default
+    this._fitR = 0;
+    this._home = null;
     // text measurement: the same font the page uses, real metrics
     const cs = getComputedStyle(document.documentElement);
     this.font = cs.getPropertyValue("--font").trim() || "sans-serif";
@@ -33,8 +36,37 @@ export const Renderer = {
                font-family:var(--font);user-select:none"><g></g></svg>`);
     this.svg = el.querySelector("svg.codex");
     this.g = this.svg.firstElementChild;
+    // the camera's lock: a quiet pill at the canvas's bottom-
+    // right corner, drawn icons (fonts never center glyphs) —
+    // a closed padlock while the view is fixed, an open one
+    // once the camera is the reader's
+    el.insertAdjacentHTML("beforeend",
+      `<button class="codex-lock" title="unlock the view"` +
+      ` aria-label="unlock the view">` +
+      `<svg class="lk" viewBox="0 0 24 24" fill="none"` +
+      ` stroke="currentColor" stroke-width="2"` +
+      ` stroke-linecap="round" stroke-linejoin="round">` +
+      `<rect x="5" y="11" width="14" height="9" rx="2"/>` +
+      `<path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>` +
+      `<svg class="un" viewBox="0 0 24 24" fill="none"` +
+      ` stroke="currentColor" stroke-width="2"` +
+      ` stroke-linecap="round" stroke-linejoin="round">` +
+      `<rect x="5" y="11" width="14" height="9" rx="2"/>` +
+      `<path d="M8 11V7a4 4 0 0 1 7.7-1.4"/></svg></button>`);
+    this._lockBtn = el.querySelector(".codex-lock");
+    this._lockBtn.addEventListener("click",
+      () => this._setLocked(!this.locked));
     this._bindPointer();
-    new ResizeObserver(() => this._laid && this.fit()).observe(el);
+    new ResizeObserver(() => {
+      // the pane resizes in flight (the detail panel opening,
+      // the rail folding animate the grid): a selection's
+      // framing — and the hub fit the camera rests at — must
+      // track the pane to its final width, frame by frame. A
+      // reader-moved camera (deeper zoom, panned away) is
+      // exactly that: left where the reader put it
+      if (this._laid && (this.locked || this._focus || this._atHome()))
+        this.fit();
+    }).observe(el);
   },
 
   /** measured width of `text` at `size` px (weight + family as
@@ -636,10 +668,14 @@ export const Renderer = {
       * (fx.fitSlack ?? .6);
     const fitR = Math.max(this.extentAt[fl] || 0, this.hubR * 2.2)
       + slack;
+    this._fitR = fitR;
     const k = Math.min(w, h) / (2 * fitR);
     const p = this._focus && this.layout?.nodes?.[this._focus];
     if (p) {
-      const kk = this._k || k;
+      // a reader's deeper camera (unlocked) is KEPT — a
+      // selection centers, it never zooms back out; locked,
+      // the view sits at the fit zoom already
+      const kk = (this._laid && this.view.k > k) ? this.view.k : k;
       // the graph has TURNED about the hub for the selection —
       // center the node where it actually sits after the turn
       const c = Math.cos(this.rot || 0), s = Math.sin(this.rot || 0);
@@ -655,6 +691,7 @@ export const Renderer = {
         { k: this._k || k, x: w / 2, y: h / 2 });
     }
     this._k = k;
+    this._home = { k, x: w / 2, y: h / 2 };
     this._setView({ k, x: w / 2, y: h / 2 });
   },
 
@@ -688,11 +725,53 @@ export const Renderer = {
     this.fit();
   },
 
-  _setView(v) {
+  /** is the camera resting at the hub fit it was last given?
+   *  (the fit's own committed frame, recorded at the hub branch —
+   *  stable through the pane's animated resizes, unlike a
+   *  live w/2 reading) */
+  _atHome() {
+    const h = this._home;
+    return !!(h && Math.abs(this.view.k - h.k) < 1e-6 &&
+      Math.abs(this.view.x - h.x) < 1e-6 &&
+      Math.abs(this.view.y - h.y) < 1e-6);
+  },
+
+  /** the lock: LOCKED is the fixed framing — the graph reads
+   *  as one committed picture, a selection only pans it. UNLOCKED
+   *  hands the camera to the reader, the literature view's own
+   *  language: pinch around the pointer (the fit zoom the floor,
+   *  4× the ceiling), a plain wheel pans, a double click glides
+   *  home. Locking glides the view back to the framing. */
+  _setLocked(v) {
+    this.locked = v;
+    this._lockBtn.classList.toggle("unlocked", !v);
+    this._lockBtn.title = this._lockBtn["aria-label"] =
+      v ? "unlock the view" : "lock the view";
+    if (v) this.fit();
+  },
+
+  /** pan by screen pixels, clamped the literature camera's way:
+   *  the framed graph may slide until its edge reaches the
+   *  canvas center plus 40px — never off the picture */
+  _panView(dx, dy) {
+    const { width: w, height: h } = this.el.getBoundingClientRect();
+    const k = this.view.k, R = (this._fitR || 0) * k;
+    const cl = (t, half) => {
+      const m = Math.max(0, R - half + 40);
+      return Math.max(-m, Math.min(m, t));
+    };
+    this._setView({ k,
+      x: cl(this.view.x + dx - w / 2, w / 2) + w / 2,
+      y: cl(this.view.y + dy - h / 2, h / 2) + h / 2 }, false);
+  },
+
+  _setView(v, glide = true) {
     // the framing eases over instead of cutting: a selection
     // (and the turn it takes) GLIDES — the graph reads as one
     // continuous place. this.view keeps the committed framing
     // (geometry, probes); the tween only paints the ride.
+    // glide=false is the reader's wheel camera: every tick
+    // lands instantly, no tween ever stacks.
     this.view = v;
     const D2R = 180 / Math.PI;
     const to = { x: v.x, y: v.y, k: v.k, r: this.rot || 0 };
@@ -715,13 +794,14 @@ export const Renderer = {
     };
     cancelAnimationFrame(this._tw);
     const from = this._pv || to;
+    if (!glide) { this._pv = to; tf(to); return; }
     let dr = to.r - from.r;
     while (dr > Math.PI) dr -= 2 * Math.PI;
     while (dr < -Math.PI) dr += 2 * Math.PI;
-    const glide = this._laid &&
+    const ride = this._laid &&
       (Math.abs(to.x - from.x) > .5 || Math.abs(to.y - from.y) > .5 ||
         Math.abs(to.k - from.k) > .01 || Math.abs(dr) > .01);
-    if (!glide) { this._pv = to; tf(to); return; }
+    if (!ride) { this._pv = to; tf(to); return; }
     // one generation per tween: retargeting cancels every driver
     // of the previous one — the rAF AND its timer fallback
     const gen = this._twGen = (this._twGen || 0) + 1;    const drive = (cb) => {
@@ -821,6 +901,42 @@ export const Renderer = {
       if (!el) return bus.emit("canvas:background-click", {});
       bus.emit("node:selected", { id: el.getAttribute("data-id") });
     });
+    // the unlocked camera — the literature view's language:
+    // ctrl+wheel pinches around the pointer (the fit zoom the
+    // floor, 4× the ceiling), a plain wheel pans once zoomed in
+    // (at the fit the picture is already whole), and a double
+    // click glides back to the hub framing. LOCKED, none of
+    // this exists: the fixed view stays fixed.
+    svg.addEventListener("wheel", (ev) => {
+      if (this.locked) return;
+      ev.preventDefault();
+      const b = this.el.getBoundingClientRect();
+      const sx = ev.clientX - b.left, sy = ev.clientY - b.top;
+      if (ev.ctrlKey) {
+        const k0 = this.view.k, k2 = Math.max(this._k,
+          Math.min(this._k * 4, k0 * Math.exp(-ev.deltaY * .01)));
+        if (Math.abs(k2 - k0) < 1e-9) return;
+        // unproject through the turn (rot included) so the
+        // point under the pointer stays under the pointer
+        const r = this.rot || 0, c = Math.cos(r), s = Math.sin(r);
+        const dx = (sx - this.view.x) / k0, dy = (sy - this.view.y) / k0;
+        const gx = c * dx + s * dy, gy = -s * dx + c * dy;
+        this._setView({ k: k2,
+          x: sx - k2 * (c * gx - s * gy),
+          y: sy - k2 * (s * gx + c * gy) }, false);
+      } else if (this.view.k > this._k * 1.001) {
+        this._panView(-ev.deltaX, -ev.deltaY);
+      }
+    }, { passive: false });
+    svg.addEventListener("dblclick", (ev) => {
+      if (this.locked) return;
+      ev.preventDefault();
+      // the WHOLE-graph fit — the selection itself stays put
+      const sel = this._focus;
+      this._focus = null;
+      this.fit();
+      this._focus = sel;
+    });
     // the hover spine: pointerover resolves on every element
     // boundary, so moving within one node is a no-op and moving
     // to an edge or the background clears
@@ -897,5 +1013,8 @@ export const Renderer = {
       extent: this.extent, visible: this._visN, hubR: this.hubR };
   },
 
-  destroy() { this.svg && this.svg.remove(); },
+  destroy() {
+    this._lockBtn && this._lockBtn.remove();
+    this.svg && this.svg.remove();
+  },
 };

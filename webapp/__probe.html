@@ -110,6 +110,120 @@
       if (!pass) out.fails.push(bundle + ": " + name + (detail ? " — " + detail : ""));
     };
 
+    // ---- the canvas camera's lock: a pill floating at the
+    //      canvas's bottom-right corner; locked by default (the
+    //      fixed view), a click frees the camera — a pinch that
+    //      anchors on the pointer, a plain wheel pan, a double
+    //      click home — and locking glides back to the framing ----
+    {
+      const cv = doc.getElementById("app-canvas");
+      const svgC = doc.querySelector("svg.codex");
+      const lock = doc.querySelector(".codex-lock");
+      const R = win.__rvApp.renderer;
+      // the boot's rail unfold retargets the framing's tween
+      // frame by frame (the pane animates width, each fit
+      // re-aims) — the painted transform lands last. Wait until
+      // it has stopped moving before any camera math
+      let lastTf = "";
+      for (let i = 0; i < 80; i++) {
+        const s = R.g.getAttribute("transform");
+        if (s === lastTf && i > 1) break;
+        lastTf = s;
+        await wait(100);
+      }
+      const cvR = cv.getBoundingClientRect();
+      const lkR = lock && lock.getBoundingClientRect();
+      ok("canvas", "the lock pill floats at the canvas's corner",
+        !!lock && lkR.left >= cvR.left && lkR.top >= cvR.top &&
+          lkR.right <= cvR.right && lkR.bottom <= cvR.bottom &&
+          cvR.right - lkR.right < 60 && cvR.bottom - lkR.bottom < 60,
+        lkR && `right gap ${(cvR.right - lkR.right).toFixed(0)},` +
+          ` bottom gap ${(cvR.bottom - lkR.bottom).toFixed(0)}`);
+      ok("canvas", "locked first: the padlock closed",
+        !!lock && !lock.classList.contains("unlocked") &&
+          lock.title === "unlock the view");
+      // the camera's zoom read off the renderer's own <g> — the
+      // svg's first g stops being the view root once overlays
+      // join it, and a selection TURN rotates the matrix, so
+      // the scale is the matrix's magnitude, never its a-component
+      const kOf = () => {
+        const m = R.g.getScreenCTM();
+        return m ? Math.hypot(m.a, m.b) : 0;
+      };
+      const kFit = kOf();
+      svgC.dispatchEvent(new win.WheelEvent("wheel",
+        { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -480 }));
+      ok("canvas", "locked, the wheel moves nothing",
+        Math.abs(kOf() - kFit) < 1e-6);
+      lock.click();
+      ok("canvas", "a click swings the padlock open",
+        lock.classList.contains("unlocked") &&
+          lock.title === "lock the view" &&
+          getComputedStyle(lock.querySelector(".un")).display !== "none");
+      // a visible node rides the camera
+      const nd = [...doc.querySelectorAll("svg.codex g[data-id]")]
+        .find(g => !g.closest("[data-hub]") && !g.classList.contains("dim"));
+      const ndC = () => {
+        const r = nd.getBoundingClientRect();
+        return [r.left + r.width / 2, r.top + r.height / 2];
+      };
+      const p0 = ndC();
+      svgC.dispatchEvent(new win.WheelEvent("wheel",
+        { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -53,
+          clientX: p0[0], clientY: p0[1] }));
+      ok("canvas", "the pinch zooms in around the pointer",
+        kOf() > kFit * 1.1 && kOf() < kFit * 4,
+        `${kOf().toFixed(3)} vs fit ${kFit.toFixed(3)}`);
+      const p1 = ndC();
+      ok("canvas", "the node under the pointer stays put",
+        Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 1.5,
+        `Δ(${(p1[0] - p0[0]).toFixed(2)},${(p1[1] - p0[1]).toFixed(2)})`);
+      svgC.dispatchEvent(new win.WheelEvent("wheel",
+        { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -480,
+          clientX: p0[0], clientY: p0[1] }));
+      ok("canvas", "the ceiling is 4× the fit",
+        Math.abs(kOf() - kFit * 4) < kFit * .02, kOf().toFixed(3));
+      const q0 = ndC();
+      svgC.dispatchEvent(new win.WheelEvent("wheel",
+        { bubbles: true, cancelable: true, deltaY: 120 }));
+      const q1 = ndC();
+      ok("canvas", "a plain wheel pans the zoomed view",
+        q1[1] < q0[1] - 60, `${(q1[1] - q0[1]).toFixed(1)}px`);
+      // a selection centers, never de-zooming the free camera
+      const kDeep = kOf();
+      clickAt(nd);
+      await wait(1400);
+      ok("canvas", "a selection centers without de-zooming",
+        Math.abs(kOf() - kDeep) < kDeep * .05,
+        `${kOf().toFixed(3)} vs deep ${kDeep.toFixed(3)}`);
+      // a double click glides home — the selection itself stays
+      svgC.dispatchEvent(new win.MouseEvent("dblclick",
+        { bubbles: true, cancelable: true }));
+      await wait(700);
+      ok("canvas", "the fit keeps the selection",
+        win.__rvApp.state.selection === nd.getAttribute("data-id"));
+      await deselect();
+      await wait(400);
+      // deselect returned the hub framing (the canvas is whole
+      // again — the fit zoom itself)
+      ok("canvas", "deselecting returns the hub framing",
+        Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
+      // from deep, a double click glides home to the fit
+      svgC.dispatchEvent(new win.WheelEvent("wheel",
+        { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -480,
+          clientX: p0[0], clientY: p0[1] }));
+      svgC.dispatchEvent(new win.MouseEvent("dblclick",
+        { bubbles: true, cancelable: true }));
+      await wait(700);
+      ok("canvas", "a double click glides back to the fit",
+        Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
+      lock.click();
+      await wait(700);
+      ok("canvas", "locking returns the fixed view",
+        !lock.classList.contains("unlocked") &&
+          Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
+    }
+
     for (const bid of Object.keys(EXPECT)) {
       const ex = EXPECT[bid];
       await openBadge(bid);
