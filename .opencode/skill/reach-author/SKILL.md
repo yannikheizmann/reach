@@ -27,15 +27,15 @@ on intent).
 <project>/
   GOAL.md        project charter — history, operating rules.
                  Shown via ★ in the webapp. Not a node.
-  _reach/        the entry folder (reserved name): everything
-    .meta       of the graph lives inside it. Everything next
-                 to it is project context, not graph.
-    .meta       the root node: the topic / broad question, a
-                 few sentences.
+  _reach/        the entry folder (reserved name): the graph
+                 lives here; everything next to it is project
+                 context, not graph.
+    .meta        the root node: the topic / the broad
+                 question, a few sentences.
     <family>/    one folder per major field of the topic
       .meta      every node folder carries one (see below)
-      _literature/   works relevant at this node's level
-      <subfield>/    recursion: the same node kind again,
+      _literature/  works relevant at this node's level
+      <subfield>/   recursion: the same node kind again,
                      nested arbitrarily deep
 ```
 
