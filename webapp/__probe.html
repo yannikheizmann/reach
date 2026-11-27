@@ -1753,6 +1753,57 @@
           !svg2.querySelector(".lit-found"),
           "clean again");
       }
+
+      // ---- the window dies with the pane: a live search, its
+      //      window beside the dot — close the pane and the
+      //      float goes too (nothing left to point into).
+      //      The search itself is not over: the bundle
+      //      re-opens with its query, rings and window back
+      //      from memory ----
+      {
+        const bar7 = doc.querySelector(".lit-find");
+        const q7 = bar7 && bar7.querySelector(".lit-find-q");
+        const cnt7 = bar7 && bar7.querySelector(".lit-find-n");
+        q7.value = tw;
+        q7.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(900);
+        ok(bid, "the window rides a live search again",
+          !!doc.querySelector(".lit-findwin") &&
+            /^[0-9]+\/[0-9]+$/.test(cnt7.textContent),
+          cnt7 ? cnt7.textContent : "no counter");
+        await deselect();
+        ok(bid, "closing the pane lays the window down",
+          !doc.querySelector(".lit-findwin") &&
+            !doc.querySelector(".lit-card"),
+          "no orphaned floats");
+        const c9 = doc.querySelector(
+          `g.badge[data-id="${bid}"] circle`);
+        c9.dispatchEvent(new win.PointerEvent("pointerover",
+          { bubbles: true }));
+        await wait(600);
+        clickAt(c9);
+        let bar8 = null;
+        for (let i = 0; i < 100 && !bar8; i++) {
+          await wait(15);
+          bar8 = doc.querySelector(".lit-find");
+        }
+        const q8 = bar8 && bar8.querySelector(".lit-find-q");
+        const cnt8 = bar8 && bar8.querySelector(".lit-find-n");
+        let fw8 = null;
+        for (let i = 0; i < 200 && !fw8; i++) {
+          await wait(15);
+          fw8 = doc.querySelector(".lit-findwin");
+        }
+        ok(bid, "the search rises back with its window",
+          !!bar8 && !!q8 && q8.value === tw && !!fw8 &&
+            /^[0-9]+\/[0-9]+$/.test(cnt8.textContent),
+          q8 ? `"${q8.value}", ${cnt8.textContent}` : "no query");
+        if (bar8) bar8.querySelector(".lit-find-x").click();
+        await wait(600);
+        ok(bid, "and the x lays it down again",
+          !doc.querySelector(".lit-found") &&
+            !doc.querySelector(".lit-findwin"), "clean");
+      }
       const svg2 = doc.querySelector("svg.lit-graph");
       const g0 = svg2.querySelector("g.lit-g");
       const pid = g0.dataset.id, base = pid.split("/").pop();

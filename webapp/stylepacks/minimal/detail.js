@@ -127,7 +127,17 @@ export const DetailPanel = {
     this._render(node);
   },
 
-  hide() { this.el.classList.remove("open"); },
+  hide() {
+    this.el.classList.remove("open");
+    // the floats the view raised on the body — the search's
+    // hit window, the hover cards, the scope menu — point into
+    // THIS pane; a closed pane orphans them. The search itself
+    // is not over: its memory (litSearchMem) rises the view
+    // back with its window when the bundle returns
+    for (const el of document.querySelectorAll(
+      ".lit-card, .lit-findwin, .lit-find-menu"))
+      el.remove();
+  },
 
   /* ---------------- tab + history model ---------------- */
 
