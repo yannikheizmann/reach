@@ -235,7 +235,7 @@ export const DetailPanel = {
           model.get(n.id.replace(/\/_literature$/, ""));
         if (owner) { title = owner.title; lit = true; }
       }
-      return `<div class="tab${i === this.active ? " active" : ""}"` +
+      return `<div class="tab${i === this.active ? " active" : ""}${lit ? " lit" : ""}"` +
         ` data-i="${i}"><span class="tab-title${lit ? " t-lit" : ""}">` +
         `${esc(title)}</span>` +
         `<button class="tab-x" data-i="${i}"` +

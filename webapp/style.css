@@ -328,6 +328,12 @@ body {
 }
 .tab:hover:not(.active) { color: var(--fg); }
 .tab.active { background: var(--bg-inset); color: var(--fg); }
+/* a selected literature tab shines green — the same green that
+   backs the keywords in the paper graph — not the tab bar's
+   yellow: the strip tells the two kinds of view apart at a
+   glance */
+.tab.active.lit {
+  background: rgba(46, 107, 70, .22); }
 .tab-title { overflow: hidden; text-overflow: ellipsis;
   white-space: nowrap; min-width: 0; }
 .tab-x {

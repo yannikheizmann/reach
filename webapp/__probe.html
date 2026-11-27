@@ -1736,6 +1736,27 @@
         !!(tt0 && tt1 && tt0.scrollWidth > tt0.clientWidth &&
           tt1.scrollWidth > tt1.clientWidth),
         `${tt0 && tt0.scrollWidth} vs ${tt0 && tt0.clientWidth}`);
+
+      // a selected literature tab shines green — the keyword
+      // mark's green — while a selected plain tab keeps the
+      // tab bar's yellow
+      tabs[0].click();
+      await wait(300);
+      const t0b = dd.querySelector(".tab");
+      const litBg = getComputedStyle(t0b).backgroundColor;
+      ok(deepBid, "a selected literature tab wears the green",
+        t0b.classList.contains("active") &&
+          t0b.classList.contains("lit") &&
+          litBg === "rgba(46, 107, 70, 0.22)",
+        litBg);
+      dd.querySelectorAll(".tab")[1].click();
+      await wait(300);
+      const t1b = dd.querySelectorAll(".tab")[1];
+      const regBg = getComputedStyle(t1b).backgroundColor;
+      ok(deepBid, "a selected plain tab keeps the yellow",
+        t1b.classList.contains("active") &&
+          regBg === "rgb(255, 247, 224)",
+        regBg);
     }
     done(out);
   } catch (e) { done({ error: String(e && e.stack || e) }); }
