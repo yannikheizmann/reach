@@ -47,7 +47,7 @@ def _meta_of(folder):
     return fm, title, body
 
 
-def _lint(root, g, findings):
+def _lint(root, g, findings, research=False):
     if not g.base:
         return
     for dirpath, dirnames, filenames in os.walk(g.base):
@@ -97,8 +97,10 @@ def _lint(root, g, findings):
                     "for what they investigate, not for counters"
                     % slug)
 
-        # -- front matter discipline
-        if kind == "direction":
+        # -- workflow discipline: only relevant when the project
+        #    tracks ongoing RESEARCH (reach_check research=true);
+        #    a pure field representation may omit status/origin
+        if research and kind == "direction":
             if not fm.get("status"):
                 say("suggestion", "no status — the live workflow "
                     "state makes the programme observable")
@@ -106,7 +108,7 @@ def _lint(root, g, findings):
                 say("suggestion", "no origin — established "
                     "(pre-existing field) or novel (the agent's "
                     "own line)?")
-            if fm.get("summary"):
+        if kind == "direction" and fm.get("summary"):
                 say("suggestion", "front-matter `summary` on a "
                     "research node — the summary is the text "
                     "underneath; the key is not read")
@@ -153,20 +155,24 @@ def _lint(root, g, findings):
     conformance: every crawler warning verbatim, plus the
     soft-rule lint — display titles (what the graph shows on the
     node), node abstracts (what shows on hover), slug hygiene,
-    status/origin discipline, prose-vs-structure hygiene, and
-    BibTeX completeness. Returns a verdict: clean, or a list of
-    findings to fix. Run this after every structural change
-    until it reports clean.""",
+    prose-vs-structure hygiene, and BibTeX completeness.
+    Returns a verdict: clean, or a list of findings to fix. Run
+    this after every structural change until it reports clean.
+    status/origin discipline is audited only with research=true
+    (a project presenting a complete field may omit them).""",
     [("project", "string", "path to the project root (the folder "
       "containing _reach/, GOAL.md)", True),
      ("fetch", "boolean", "also fetch missing public abstracts "
       "like the real compile does (network; default false — "
-      "answer from the cache)", False)])
-def reach_check(project, fetch=False):
+      "answer from the cache)", False),
+     ("research", "boolean", "additionally audit status/origin "
+      "discipline — only meaningful when the project tracks "
+      "ongoing research (default false)", False)])
+def reach_check(project, fetch=False, research=False):
     root = _shared.resolve(project)
     g, lines = _shared.crawl(root, fetch=bool(fetch))
     findings = []
-    _lint(root, g, findings)
+    _lint(root, g, findings, research=bool(research))
 
     warn = [l for l in lines if l.startswith("warning")]
     out = ["# reach check — %s" % os.path.basename(root), ""]
