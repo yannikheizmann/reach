@@ -47,7 +47,17 @@ on intent).
   together. A folder holding all experiments of every
   hypothesis removes exactly the structure the graph renders.
 - Material shared across families goes in its own branch,
-  connected by typed cross-edges.
+  connected by typed cross-edges. A topic that belongs under
+  several parents keeps ONE home — its main parent's folder —
+  and each other parent declares
+  `{"to": "@id", "type": "also-in"}` in its `.edges`: the node
+  appears once in the graph (under its home), faintly linked to
+  its other parents, which the pane lists as typed connections.
+- Before placing a new node — or whenever the merged structure
+  is unclear — run `uv run reach <project> --tree`: the whole
+  graph as one tree, with every declared edge merged in
+  (`name*` = the node's contents live elsewhere, but it belongs
+  here too). Never duplicate a folder to express a second home.
 - Folders containing only `.gitkeep` are scaffold and
   invisible; a node exists when its folder carries content.
 - Literature granularity follows depth: survey-grade works at
@@ -133,7 +143,9 @@ never expressed as symlinks:
   plus `from`).
 - Vocabulary: `records · tested-by · informs · answers · asks ·
   amends · contradicts · supersedes · reuses · limits ·
-  follows · same-family`.
+  follows · same-family · also-in` (`also-in`: an additional
+  PARENT — the edge's source claims the target as its child;
+  the target keeps its one folder home).
 - Work-level `type` (inside experiments/claims only):
   `hypothesis · test · experiment · finding · idea ·
   open-question · limitation · note · record · tool`.

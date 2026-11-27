@@ -1212,18 +1212,22 @@ export const DetailPanel = {
       const full = (o && o.title) || oid;
       const lines = wrap2(full);
       // an edge note rides inline only when the name took one
-      // line by itself and the note truly fits beside it
+      // line by itself and the note truly fits beside it. With
+      // no note, the TYPE claims the slot — an also-in row must
+      // read as the membership it is, not an anonymous strand
       const note = e.note || "";
+      const typ = e.type && e.type !== "link" ? e.type : "";
+      const cap = note || (typ ? `(${typ})` : "");
       const room = LINEW - tw(full) - 6;
-      const inline = lines.length === 1 && note &&
-        twNote(note) <= room;
-      return { id: oid, dir, full, lines,
-        note: inline ? note : "" };
+      const inline = lines.length === 1 && cap &&
+        twNote(cap) <= room;
+      return { id: oid, dir, full, lines, cap: inline ? cap : "",
+        note, typ };
     };
     const right = rest.filter(([, d]) => d === "out").map(mk);
     const left = rest.filter(([, d]) => d === "in").map(mk);
     const wOf = (r) => Math.max(...r.lines.map(tw)) +
-      (r.note ? twNote(r.note) + 6 : 0) + 2 * PADX;
+      (r.cap ? twNote(r.cap) + 6 : 0) + 2 * PADX;
     const hOf = (r) => r.lines.length === 1 ? RH1 : RH2;
     const cx = W / 2;
     const stackH = (items) => items.reduce((s, r) => s + hOf(r), 0) +
@@ -1273,14 +1277,15 @@ export const DetailPanel = {
           ` x="${x + w / 2}" y="${ry + dy[j]}"` +
           ` text-anchor="middle" dominant-baseline="central">` +
           esc(line) +
-          (j === 0 && r.note
-            ? `<tspan class="conn-note" dx="6">${esc(r.note)}</tspan>`
+          (j === 0 && r.cap
+            ? `<tspan class="conn-note" dx="6">${esc(r.cap)}</tspan>`
             : "") +
           `</text>`;
       });
       inner += `<g class="conn-block" data-id="${r.id}"` +
         ` style="--hi:${hi}">` +
-        `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
+        `<title>${r.typ ? esc(r.typ) + " · " : ""}${esc(r.full)}` +
+        `${r.note ? " " + esc(r.note) : ""}</title>` +
         `${g}</g>`;
     };
     left.forEach((r, i) => emit(r, rysL[i], "l"));

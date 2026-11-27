@@ -612,7 +612,8 @@ class Graph:
         files = [e for e in entries if os.path.isfile(
             os.path.join(folder, e))]
         # scaffold rule: a folder with no real content (nothing but
-        # .gitkeep) is not a node yet — it becomes one when filled
+        # .gitkeep — Finder's .DS_Store is noise, never content) is
+        # not a node yet — it becomes one when filled
         def is_scaffold(name):
             p = os.path.join(folder, name)
             if not os.path.isdir(p) or name in self.ignore:
@@ -620,7 +621,7 @@ class Graph:
             kids = os.listdir(p)
             return not any(k for k in kids
                            if os.path.isdir(os.path.join(p, k))) \
-                and set(kids) <= {".gitkeep"}
+                and set(kids) <= {".gitkeep", ".DS_Store"}
         dirs = [e for e in dirs if not is_scaffold(e)]
         for name in dirs:
             crel = "%s/%s" % (rel, name) if rel != "." else name
@@ -1390,6 +1391,55 @@ def serve(webdir, port):
         print("\nstopped")
 
 
+def print_tree(g):
+    """`reach <project> --tree`: the whole graph as a tree, the
+    way the agent needs to SEE it — the folder structure, plus
+    every declared additional edge (.edges / GRAPH.json) merged
+    in: under each related node the target appears as `name*` —
+    a REFERENCE, meaning the node's contents live somewhere
+    else in the tree, but it belongs here too. `*` lines are
+    terminal (no recursion): the node recurses at its own home.
+    File satellites (literature, code) stay out — the tree shows
+    folders, the way `tree` does."""
+    sat = {"literature", "code"}
+    kids = {}                          # parent id -> [folder node ids]
+    for nid, n in g.nodes.items():
+        if n["kind"] in sat:
+            continue
+        kids.setdefault(n["parent"], []).append(nid)
+    refs = {}                          # node id -> [(target id, type)]
+    for e in g.edges:
+        if e["origin"] != "index" or e["type"] == "cites":
+            continue
+        f, t = e["from"], e["to"]
+        if f not in g.nodes or t not in g.nodes \
+                or g.nodes[f]["kind"] in sat \
+                or g.nodes[t]["kind"] in sat \
+                or t in kids.get(f, ()):   # already a child there
+            continue
+        refs.setdefault(f, []).append((t, e["type"]))
+
+    def name(nid):
+        return nid.rsplit("/", 1)[-1] if nid != "." \
+            else (g.entry or ".")
+
+    lines = [name(".")]
+
+    def walk(nid, prefix):
+        entries = [(c, None) for c in kids.get(nid, [])] \
+            + list(refs.get(nid, []))
+        for i, (c, rtype) in enumerate(entries):
+            last = i == len(entries) - 1
+            label = name(c) + ("* (%s)" % rtype if rtype else "")
+            lines.append(prefix + ("└── " if last else "├── ")
+                         + label)
+            if rtype is None:               # references are terminal
+                walk(c, prefix + ("    " if last else "│   "))
+
+    walk(".", "")
+    print("\n".join(lines))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("project_root")
@@ -1398,11 +1448,20 @@ def main():
     ap.add_argument("--serve", nargs="?", const=8734, type=int,
                     help="serve the webapp after writing (optionally a "
                          "port number)")
+    ap.add_argument("--tree", action="store_true",
+                    help="print the whole graph as a tree — folders plus "
+                         "declared additional edges as `name*` "
+                         "references — and exit")
     a = ap.parse_args()
     root = os.path.abspath(a.project_root)
     if not os.path.isfile(os.path.join(root, "GOAL.md")):
         print("warning: no GOAL.md in %s — the project charter (★) "
               "will be empty" % root, file=sys.stderr)
+    if a.tree:
+        # offline: the tree is structure, not content — no
+        # network round-trips, just a fast merge view
+        print_tree(Graph(root, offline=True).crawl())
+        return
     print("crawling %s (entry folder: %s)"
           % (root, find_entry(root) or "NOT FOUND"))
     g = Graph(root).crawl()

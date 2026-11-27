@@ -181,7 +181,32 @@ research direction. Each reserved name has one registered meaning:
 
 `records` · `tested-by` · `informs` · `answers` · `asks` · `amends` ·
 `contradicts` · `supersedes` · `reuses` · `limits` · `follows` ·
-`same-family`
+`same-family` · `also-in`
+
+### A node with several homes
+
+A topic that belongs under several parents keeps ONE home in the
+folder tree — its main parent — and declares the additional
+memberships from each other parent's `.edges`:
+
+```json
+[{"to": "@transformers", "type": "also-in",
+  "note": "a core NLP architecture, not just an architecture"}]
+```
+
+The webapp draws these as the faint dashed links (the node itself
+appears once, under its main parent), the pane lists them among the
+node's connections, and
+
+```sh
+uv run reach <project> --tree
+```
+
+prints the whole graph as a tree with every declared membership
+merged in — the node shows up under each additional parent as
+`name*`, meaning *contents live elsewhere, but it belongs here
+too*. Use the tree view when deciding where a new node's home
+should be.
 
 ### Suggested node types
 
