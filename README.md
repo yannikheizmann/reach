@@ -64,6 +64,33 @@ No third-party Python dependencies (stdlib only; `uv` manages the
 environment and the `reach` command). Vendor JS is committed
 (cytoscape.js, marked.js — both MIT), so the viewer runs fully
 offline.
+
+## The agent side (MCP tools + authoring skill)
+
+`reach-mcp` is an MCP server (JSON-RPC over stdio, stdlib only)
+that puts the compiler in an agent's hands, so an agent working
+on a project can keep verifying its own conformance:
+
+```sh
+uv run reach-mcp --list-tools   # the overview of every tool
+uv run reach-mcp                # serve MCP on stdio
+```
+
+Registered tools: `reach_check` (the real compile plus the
+soft-rule lint — display titles, node abstracts, slug hygiene,
+prose-vs-structure, BibTeX completeness), `reach_literature_pdfs`
+(per entry: pdf attached / fetchable from the bib entry / manual
+drop needed), `reach_graph_overview` (families, status census,
+the live frontier, dangling edges), and `reach_tools_overview`
+(the registry, answerable live). Adding a tool = one module in
+`src/reach/mcp/tools/` with `@register` plus one import —
+`tools/list` and the overviews pick it up automatically.
+
+Agents authoring a reach project follow the skill at
+`.opencode/skill/reach-author/SKILL.md` (the operative form of
+`FORMAT.md` + `SPEC-NOTES.md`, including the conventions the
+compiler cannot check).
+
 ## The webapp architecture (interfaces first)
 
 The visualization layer is a **plugin system**, not an app:
@@ -101,7 +128,7 @@ uv run reach projects/NN -o webapp --serve &
 ## Layout
 
 ```
-src/reach/            # the crawler (project folder → graph data) + CLI
+src/reach/            # crawler + CLI; mcp/ = the agent's tool server
 FORMAT.md             # the project-format specification (the core)
 webapp/
   index.html          # mount shell only

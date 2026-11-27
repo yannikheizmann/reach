@@ -454,8 +454,12 @@ def fetch_arxiv_many(pairs, timeout=30):
 
 
 class Graph:
-    def __init__(self, root):
+    def __init__(self, root, offline=False):
         self.root = os.path.abspath(root)
+        # offline: never touch the network (abstracts stay
+        # whatever the cache holds) — used by the MCP tools,
+        # which must answer fast and deterministically
+        self.offline = offline
         self.meta = {}
         self.ignore = set(DEFAULT_IGNORE)
         self.nodes = {}          # id -> node dict (entry-relative ids)
@@ -748,7 +752,8 @@ class Graph:
             if aid:
                 wanted.append((aid, os.path.join(
                     cpath, ".cache", e["key"] + ".txt")))
-        fetch_arxiv_many(wanted)
+        if not self.offline:
+            fetch_arxiv_many(wanted)
         for e in bib:
             f = e["fields"]
             nid = crel + "/" + e["key"]
