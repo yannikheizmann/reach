@@ -215,11 +215,21 @@ export const Layouter = {
       scale *= total / (2 * Math.PI) * 1.001;
     }
 
-    // leftover angle is shared out equally: every sector and gap
-    // grows by the same factor so the fan fills the full circle
-    const f = total > 0 && total < 2 * Math.PI ? 2 * Math.PI / total : 1;
+    // leftover angle goes to the SECTORS, not the branch air.
+    // The air between top-level strands keeps its measured share
+    // (raw bgPhi); everything else stretches to fill the circle.
+    // Scaling the air too would give a sparse graph huge dead
+    // quadrants between a few thin strands (the survey's spans
+    // are tiny, so f is big — the air must not ride f). Dense
+    // graphs sit at the fixpoint either way: there total ≈ 2π,
+    // f ≈ 1, and the two formulas agree.
     const RR = (d, leaf) => (rimMode && leaf) ? rimR : ringAt(d, scale);
-    const bgPhi = ((o.branchGap * o.leafSpacing) / RR(1, false)) * f;
+    const bgPhi = (o.branchGap * o.leafSpacing) / RR(1, false);
+    const nB = kids(root).filter(c => !isA(c)).length;
+    const f = total > 0 && total < 2 * Math.PI
+      ? Math.max((2 * Math.PI - nB * bgPhi)
+        / Math.max(total - nB * bgPhi, 1e-9), 1)
+      : 1;
 
     // top-down: place each sector, children centered in it.
     // A staggered layer splits in two: EVERY node on it alternates
