@@ -145,20 +145,21 @@ export const Layouter = {
     // band, plus a sublevel band when ring d staggers (its runs
     // alone overflow its own circumference) — then run the scale
     // fixpoint. The DENSE BASELINE keeps the tuned compact pitch,
-    // bit for bit. The AIRY flavor additionally reserves the
-    // tallest box on each of the two adjacent rings: boxes rotate
-    // tangentially, so the box HEIGHT (a long title wraps to more
-    // lines) is the RADIAL footprint — without reserving it, a
-    // tall layer steals the clear air to the next one. Airy is
-    // used only when the baseline survey comes out sparse (the
-    // scale-1 walk fits the circle: angular room to spare means
-    // the rings may breathe radially too) — a dense graph never
-    // sees it.
-    const bandH = new Map();
+    // bit for bit; its scale inflation (research: 2.08) multiplies
+    // the pitch, which is where a dense graph's generous layer
+    // margins come from. A sparse graph never inflates, so the
+    // AIRY flavor reserves the boxes' radial footprints instead:
+    // boxes point OUTWARD (the box width is the radial extent — a
+    // long name is a deep box), so the pitch guarantees a full
+    // ring gap of clear air between the EDGES of adjacent rings,
+    // matching the dense look. Airy is used only when the baseline
+    // survey comes out sparse (the scale-1 walk fits the circle) —
+    // a dense graph never sees it.
+    const bandW = new Map();
     for (const [id, d] of Object.entries(depthOf)) {
       if (d === 0) continue;
-      const h = S(id) ? S(id).h : 40;
-      bandH.set(d, Math.max(bandH.get(d) || 0, h));
+      const w = S(id) ? S(id).w : 160;
+      bandW.set(d, Math.max(bandW.get(d) || 0, w));
     }
     const survey = (airy) => {
       const stagD = new Map();
@@ -170,11 +171,11 @@ export const Layouter = {
           stagD.set(d, true);
         // the next ring starts beyond this ring's boxes (and its
         // stagger sublevel): radial room is measured, never
-        // assumed — airy adds the tallest boxes of BOTH adjacent
+        // assumed — airy adds the widest boxes of BOTH adjacent
         // rings plus a full ring gap of clear air between edges
         radii[d + 1] = radii[d] + Math.max(rG, radialMaxAt(d) + g,
-            airy ? (bandH.get(d) || 40) / 2
-              + (bandH.get(d + 1) || 40) / 2 + rG : 0)
+            airy ? (bandW.get(d) || 160) / 2
+              + (bandW.get(d + 1) || 160) / 2 + rG : 0)
           + (stagD.get(d) ? radialMaxAt(d) + g : 0);
       }
       // the rim: one pitch past the deepest band; leaves stagger
