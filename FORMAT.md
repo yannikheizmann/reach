@@ -82,43 +82,6 @@ belongs in its own branch, connected by typed cross-edges.
 - Every file of every folder stays listed on its node — nothing is
   dropped by metadata.
 
-## Cross-references (folder-name identity)
-
-A folder's **name is its project-wide id** — not its path. Two
-research folders with the same name are **one node**: the graph
-shows a single node, parented by every folder that contains a
-folder of that name. This is how a topic that genuinely belongs
-to two branches (bats are mammals *and* they fly) is expressed
-structurally, instead of duplicating content or hiding the second
-membership in an edge note.
-
-- **The canonical**: exactly **one** occurrence of a name carries
-  content (a `.meta`, children, literature — anything). It
-  provides the node's whole content, id and ring placement; its
-  parent is the primary tree edge, exactly as today.
-- **Aliases**: every other occurrence of the name must be **an
-  empty folder** (at most a `.gitkeep` inside) **or a symlink**.
-  An alias is not a node — its only role is parenting: the crawl
-  emits one **`also-contains`** edge (alias's parent → canonical
-  node), drawn like any cross-link: one arc pointing at the single
-  node. The canonical's subtree stays where it is — an alias
-  attaches the node itself, never a copy of its children.
-- **Errors** (compilation stops):
-  - two contentful folders with the same name — near-always a
-    mistake; keep one, empty the others;
-  - a cross-reference cycle — an alias may not sit inside the
-    canonical's own subtree (a folder cannot contain, even by
-    alias, one of its ancestors; this covers self-nesting and
-    mutual pairs).
-- Scope and limits: research folders only — framework `_`-folders
-  (`_literature`, …) and the records inside them keep path
-  identity, since reserved names recur by design. The root is
-  never identified by name. A name with only empty occurrences
-  draws nothing (warned). A symlink whose name has no contentful
-  twin is walked as ordinary content (the external pull-in case),
-  which duplicates the target — prefer aliases. Projects with no
-  name collisions compile byte-identically to before.
-
 ## Node kinds
 
 Every node carries a registered structural `kind` (`root`,
@@ -197,11 +160,8 @@ research direction. Each reserved name has one registered meaning:
 - **`.edges`** (optional, inside any node folder): the node's
   declared relations — a JSON list of
   `{"to": "<target>", "type": "...", "note": "..."}`.
-  This is how dependencies on other families / nodes are expressed:
-  each entry becomes a typed graph edge. (For a topic that belongs
-  to two *parents*, folder-name identity is the structural way —
-  see § Cross-references; `.edges` are for typed relations, not
-  membership.)
+  This is how dependencies on other families / nodes are expressed
+  (no symbolic links): each entry becomes a typed graph edge.
   Target addressing: **`"@id"`** — stable reference (recommended;
   survives renames; may be written before the target exists — the
   edge stays dormant, warned, until the target declares that id) —
