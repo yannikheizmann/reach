@@ -208,6 +208,41 @@
       // again — the fit zoom itself)
       ok("canvas", "deselecting returns the hub framing",
         Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
+      // the hub itself never turns: it IS the pivot — selecting
+      // the root keeps the default orientation (the turn stays
+      // 0; the ring keeps its angles — the pane opening shifts
+      // the canvas, never the ring's direction)
+      const nid = nd.getAttribute("data-id");
+      const cOf = (sel) => {
+        const e = doc.querySelector(`svg.codex g[data-id="${sel}"]`);
+        const r = e && e.getBoundingClientRect();
+        return r ? [r.left + r.width / 2, r.top + r.height / 2]
+                 : null;
+      };
+      const ang = () => {
+        const h = cOf("."), n = cOf(nid);
+        return (h && n) ? Math.atan2(n[1] - h[1], n[0] - h[0]) : null;
+      };
+      const a0 = ang();
+      clickAt(R._hubG.querySelector('[data-id="."]'));
+      // the pane slides open and the canvas re-fits — wait for
+      // the transform to stop moving before reading the ring
+      let lastTf2 = "";
+      for (let i = 0; i < 30; i++) {
+        const s = R.g.getAttribute("transform");
+        if (s === lastTf2 && i > 1) break;
+        lastTf2 = s;
+        await wait(100);
+      }
+      const a1 = ang();
+      const dA = (a0 != null && a1 != null)
+        ? Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)) : 9;
+      ok("canvas", "selecting the root keeps the orientation",
+        win.__rvApp.state.selection === "." && R.rot === 0 &&
+          Math.abs(dA) < .01,
+        `rot ${R.rot}, Δang ${dA.toFixed(4)}`);
+      await deselect();
+      await wait(400);
       // from deep, a double click glides home to the fit
       svgC.dispatchEvent(new win.WheelEvent("wheel",
         { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -480,

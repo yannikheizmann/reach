@@ -415,7 +415,13 @@ export const Renderer = {
     this.rot = 0;
     {
       const sp = selN && P[selN];
-      if (sp && sp.a != null) {
+      // the hub itself never turns: it IS the pivot — a
+      // rotation about the hub cannot bring the hub onto the
+      // axis. (The layout still assigns the root a polar
+      // angle — the mid-angle of its children's sector, for
+      // its box math — and turning by that would spin the
+      // ring arbitrarily.)
+      if (sp && sp.a != null && sp.depth !== 0) {
         const norm = (x) => { while (x <= -Math.PI) x += 2 * Math.PI;
           while (x > Math.PI) x -= 2 * Math.PI; return x; };
         this.rot = norm(Math.PI / 2 - sp.a);
