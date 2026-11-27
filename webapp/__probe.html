@@ -1705,30 +1705,37 @@
         !!(og2 && og2.querySelector("rect[stroke]")));
       ok(deepBid, "deep-linked panel shows the bundle page",
         !!dd.querySelector("svg.lit-graph"));
-      // ---- tabs fit their name: the short "Literature" tab
-      //      shrinks below the cap with its name intact; a long
-      //      owner name runs into the cap and cuts off ----
+      // ---- tabs: a literature bundle's tab names its owner and
+      //      wears the green disc — no more bare "Literature"
+      //      twins in the strip — and long names cap and cut ----
       const core2 = dd.querySelector("svg.lit-graph g.lit-core");
       core2.dispatchEvent(new dw.MouseEvent("auxclick",
         { button: 1, bubbles: true }));
       const tabs = [...dd.querySelectorAll(".tab")];
-      const tw1 = tabs[0] && tabs[0].getBoundingClientRect().width;
-      const tw2 = tabs[1] && tabs[1].getBoundingClientRect().width;
       ok(deepBid, "two tabs after the middle-click", tabs.length === 2,
         String(tabs.length));
-      ok(deepBid, "short tab fits its name, under the cap",
-        tabs.length === 2 && tw1 < tw2 && tw1 < 190,
-        `${tw1} vs ${tw2}`);
-      ok(deepBid, "long tab caps at the fixed width",
-        tabs.length === 2 && Math.abs(tw2 - 190) < 1, String(tw2));
+      const ownerTitle = dw.__rvApp.state.model.get(
+        deepBid.replace(/\/_literature$/, "")).title;
       const tt0 = tabs[0] && tabs[0].querySelector(".tab-title");
-      ok(deepBid, "short tab's name not cut",
-        !!(tt0 && tt0.scrollWidth <= tt0.clientWidth + 1),
-        `${tt0 && tt0.scrollWidth} > ${tt0 && tt0.clientWidth}`);
+      const dot0 = tt0 && getComputedStyle(tt0, "::before");
+      ok(deepBid, "the literature tab names its owner",
+        tabs.length === 2 && !!tt0 &&
+          tt0.classList.contains("t-lit") &&
+          tt0.textContent === ownerTitle &&
+          dot0.backgroundColor === "rgb(46, 107, 70)" &&
+          dot0.content === "\"\"",
+        tt0 ? tt0.textContent : "no tab");
+      const tw1 = tabs[0] && tabs[0].getBoundingClientRect().width;
+      const tw2 = tabs[1] && tabs[1].getBoundingClientRect().width;
+      ok(deepBid, "both long names cap at the fixed width",
+        tabs.length === 2 && Math.abs(tw1 - 190) < 1 &&
+          Math.abs(tw2 - 190) < 1,
+        `${tw1} and ${tw2}`);
       const tt1 = tabs[1] && tabs[1].querySelector(".tab-title");
-      ok(deepBid, "long tab's name cuts off, fine",
-        !!(tt1 && tt1.scrollWidth > tt1.clientWidth),
-        `${tt1 && tt1.scrollWidth} vs ${tt1 && tt1.clientWidth}`);
+      ok(deepBid, "the long names cut off, fine",
+        !!(tt0 && tt1 && tt0.scrollWidth > tt0.clientWidth &&
+          tt1.scrollWidth > tt1.clientWidth),
+        `${tt0 && tt0.scrollWidth} vs ${tt0 && tt0.clientWidth}`);
     }
     done(out);
   } catch (e) { done({ error: String(e && e.stack || e) }); }

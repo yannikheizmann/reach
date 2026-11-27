@@ -224,9 +224,20 @@ export const DetailPanel = {
     this._fwdBtn.disabled = !tb || tb.pos >= tb.hist.length - 1;
     this._strip.innerHTML = this.tabs.map((t, i) => {
       const n = model.get(t.hist[t.pos]);
-      const title = n ? (n.paperTitle || n.title) : "·";
+      let title = n ? (n.paperTitle || n.title) : "·";
+      let lit = false;
+      // a literature bundle is its owner's reading list — every
+      // one of them is called "Literature", so the tab names
+      // the research it belongs to, the green disc marking what
+      // kind of view it is
+      if (n && n.id.endsWith("/_literature")) {
+        const owner =
+          model.get(n.id.replace(/\/_literature$/, ""));
+        if (owner) { title = owner.title; lit = true; }
+      }
       return `<div class="tab${i === this.active ? " active" : ""}"` +
-        ` data-i="${i}"><span class="tab-title">${title}</span>` +
+        ` data-i="${i}"><span class="tab-title${lit ? " t-lit" : ""}">` +
+        `${esc(title)}</span>` +
         `<button class="tab-x" data-i="${i}"` +
         ` title="close tab">✕</button></div>`;
     }).join("");

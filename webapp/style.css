@@ -482,7 +482,10 @@ body {
 /* a literature bundle's title carries its green — a green
    disc riding centered in the title line, the book drawn
    white within it */
-.detail-title.t-lit::before {
+/* the green disc with the book: the mark of a literature view —
+   the detail title of a bundle wears it, and so does the tab
+   that carries it, in front of the owner's name */
+.t-lit::before {
   content: ""; display: inline-block;
   width: .78em; height: .78em; border-radius: 50%;
   vertical-align: middle; margin-right: .3em;
