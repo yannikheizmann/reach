@@ -793,31 +793,50 @@ export const Renderer = {
       k2 = Math.max(this._kMin || this._k,
         Math.min(this._k * 4, k0 * mult));
     if (Math.abs(k2 - k0) < 1e-9) return;
+    // landing on the whole-graph floor is a beat of its own: the
+    // reader asked for the OVERVIEW — the picture glides to the
+    // middle of the window, every ring in view (the anchor's job
+    // ends there; from a panned position nothing else would)
+    if (this._kMin && k2 <= this._kMin) {
+      const { width: w, height: h } = this.el.getBoundingClientRect();
+      this._setView({ k: k2, x: w / 2, y: h / 2 });
+      return;
+    }
     const r = this.rot || 0, c = Math.cos(r), s = Math.sin(r);
     const dx = (sx - this.view.x) / k0, dy = (sy - this.view.y) / k0;
     const gx = c * dx + s * dy, gy = -s * dx + c * dy;
-    this._setView({ k: k2,
-      x: sx - k2 * (c * gx - s * gy),
-      y: sy - k2 * (s * gx + c * gy) }, false);
+    // the same clamp the pan rides: a pinch around an outer node
+    // must never land outside the pan bound (the next wheel tick
+    // would snap the view back — the back-and-forth twitch)
+    const { x, y } = this._clampXY(
+      sx - k2 * (c * gx - s * gy), sy - k2 * (s * gx + c * gy), k2);
+    this._setView({ k: k2, x, y }, false);
   },
 
-  /** pan by screen pixels, clamped the literature camera's way:
-   *  the WHOLE drawn graph — every ring the layout placed, not
-   *  just the framed one — may slide until its edge reaches the
-   *  canvas center plus 40px. The fit frames the first ring,
-   *  but the free camera roams the entire picture: clamping to
-   *  the fit radius would trap the reader on the first layer */
-  _panView(dx, dy) {
+  /** the pan bound, ONE language for every free-camera move: the
+   *  picture's edge may travel to the canvas center + 40px — an
+   *  outer node can be panned to the middle of the window. The
+   *  old cover-the-viewport shrink (edge stops at the border)
+   *  pinned the outer rings at the window's rim; and the pinch
+   *  ignored it entirely, so a pinch that shoved the view past
+   *  the bound snapped back on the next wheel tick — a twitch.
+   *  Pan and pinch now ride the same clamp and never fight */
+  _clampXY(x, y, k) {
     const { width: w, height: h } = this.el.getBoundingClientRect();
-    const k = this.view.k,
-      R = (this.extent || this._fitR || 0) * k;
-    const cl = (t, half) => {
-      const m = Math.max(0, R - half + 40);
-      return Math.max(-m, Math.min(m, t));
+    const m = (this.extent || this._fitR || 0) * k + 40;
+    return {
+      x: Math.max(w / 2 - m, Math.min(w / 2 + m, x)),
+      y: Math.max(h / 2 - m, Math.min(h / 2 + m, y))
     };
-    this._setView({ k,
-      x: cl(this.view.x + dx - w / 2, w / 2) + w / 2,
-      y: cl(this.view.y + dy - h / 2, h / 2) + h / 2 }, false);
+  },
+
+  /** pan by screen pixels, clamped to the WHOLE drawn extent —
+   *  every ring the layout placed, not just the framed one (the
+   *  fit radius would trap the reader on the first layer) */
+  _panView(dx, dy) {
+    const { x, y } = this._clampXY(this.view.x + dx,
+      this.view.y + dy, this.view.k);
+    this._setView({ k: this.view.k, x, y }, false);
   },
 
   _setView(v, glide = true) {
@@ -957,11 +976,11 @@ export const Renderer = {
       bus.emit("node:selected", { id: el.getAttribute("data-id") });
     });
     // the unlocked camera — the literature view's language:
-    // ctrl+wheel pinches around the pointer (the fit zoom the
-    // floor, 4× the ceiling), a plain wheel pans once zoomed in
-    // (at the fit the picture is already whole), and a double
-    // click glides back to the hub framing. LOCKED, none of
-    // this exists: the fixed view stays fixed.
+    // ctrl+wheel pinches around the pointer (the whole-graph fit
+    // the floor, 4× the fit the ceiling), a plain wheel pans at
+    // any zoom, and a double click glides back to the hub
+    // framing. LOCKED, none of this exists: the fixed view stays
+    // fixed.
     svg.addEventListener("wheel", (ev) => {
       if (this.locked) return;
       ev.preventDefault();
@@ -971,8 +990,9 @@ export const Renderer = {
         this._pinchAt(sx, sy, Math.exp(-ev.deltaY * .01));
       } else {
         // a plain wheel pans at any zoom — from the boot framing
-        // down to the whole-graph floor alike (at the floor the
-        // picture is whole and the clamp holds it still)
+        // down to the whole-graph floor alike (the edge may
+        // always travel to the canvas center + 40px, so even the
+        // outermost node can be panned to the middle)
         this._panView(-ev.deltaX, -ev.deltaY);
       }
     }, { passive: false });

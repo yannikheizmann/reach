@@ -248,22 +248,57 @@
         { bubbles: true, cancelable: true, deltaX: -1e5, deltaY: 0 }));
       {
         const b = R.el.getBoundingClientRect();
-        const mFull = R.extent * R.view.k - b.width / 2 + 40;
-        const mFit = Math.max(0, R._fitR * R.view.k - b.width / 2 + 40);
+        // the bound is the extent radius + 40 — the picture edge
+        // may travel to canvas center + 40px (the old
+        // cover-the-viewport shrink stopped it at the border, so
+        // an outer node could never reach the middle)
+        const mFull = R.extent * R.view.k + 40;
+        const mFit = R._fitR * R.view.k + 40;
         const got = Math.abs(R.view.x - b.width / 2);
         ok("canvas", "the pan clamp is the whole drawn extent",
           got > mFit + 5 && Math.abs(got - mFull) < 2,
           `traveled ${got.toFixed(0)} vs fit bound ${mFit.toFixed(0)}` +
             `, full ${mFull.toFixed(0)}`);
+        // the payoff: panned hard left, the leftmost node rides to
+        // the window's middle (the old cover-the-viewport bound
+        // pinned it ~40px inside the rim, far short of center).
+        // The box rect sits centered on its layout position, so
+        // the measured leftmost center must equal the projected
+        // one exactly
+        let left = Infinity, expL = Infinity;
+        for (const g of doc.querySelectorAll("svg.codex g[data-id]")) {
+          const rc = g.querySelector("rect");
+          if (!rc) continue;
+          const r = rc.getBoundingClientRect();
+          if (r.width <= 0) continue;
+          left = Math.min(left, r.left + r.width / 2);
+          const p = R.layout.nodes[g.getAttribute("data-id")];
+          if (p && typeof p.x === "number")
+            expL = Math.min(expL, R.view.x + R.view.k * p.x);
+        }
+        ok("canvas", "an outer node pans to the middle of the window",
+          Math.abs(left - expL) < 4 && expL > b.width / 2 - 260,
+          `leftmost ${left.toFixed(0)}, expected ${expL.toFixed(0)}` +
+            `, center ${(b.width / 2).toFixed(0)}`);
       }
       // the zoom-out floor is the WHOLE drawn graph, not the
-      // boot framing: pinch out hard and every ring is in view
+      // boot framing: pinch out hard and the picture glides in —
+      // every ring in view, centered in the window
       svgC.dispatchEvent(new win.WheelEvent("wheel",
         { bubbles: true, cancelable: true, ctrlKey: true, deltaY: 1e5,
           clientX: p0[0], clientY: p0[1] }));
+      await wait(700);   // the floor's centering glide (460ms)
       ok("canvas", "the floor frames the whole graph",
         kOf() < kFit * .5 && Math.abs(kOf() - R._kMin) < R._kMin * .02,
         `${kOf().toFixed(4)}, kMin ${(R._kMin || 0).toFixed(4)}`);
+      {
+        const bb = R.el.getBoundingClientRect();
+        ok("canvas", "the floor centers the whole picture",
+          Math.abs(R.view.x - bb.width / 2) < 2 &&
+            Math.abs(R.view.y - bb.height / 2) < 2,
+          `(${R.view.x.toFixed(0)},${R.view.y.toFixed(0)})` +
+            ` in ${bb.width.toFixed(0)}×${bb.height.toFixed(0)}`);
+      }
       // glide home again — the selection checks start from the
       // hub framing
       svgC.dispatchEvent(new win.MouseEvent("dblclick",
