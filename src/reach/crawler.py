@@ -474,6 +474,9 @@ class Graph:
         self._lit_refs = []      # (node id, [referenced keys])
         self._uid = {}           # declared stable id -> node id
         self._pending_edges = [] # (rel, edge) — resolved after the walk
+        self._names = {}          # folder name -> [occurrences]
+        self._alias_rels = set()  # rels the walk skips (aliases)
+        self._alias_edges = []    # (alias parent rel, canonical rel)
 
     # -- metadata merge (convention < node.json < GRAPH.json) -------
     def meta_for(self, rel, folder, files):
@@ -518,6 +521,129 @@ class Graph:
                                 None)
         return m
 
+    # -- folder-name identity (cross-references) --------------------
+    def _scan_names(self, folder, rel):
+        """Pre-walk scan for folder-name identity: the NAME of a
+        research folder is its project-wide id (FORMAT.md §
+        Cross-references) — two folders with the same name are ONE
+        node. This pass records every identity-eligible occurrence;
+        _resolve_names() then picks the one contentful occurrence
+        per name (the canonical) and the aliases, which the main
+        walk skips: walking an alias symlink would duplicate the
+        canonical's whole subtree under a second path.
+
+        Scope: research folders only — framework `_`-folders and
+        the records inside them keep path identity, as today. The
+        emptiness test mirrors the walk's scaffold rule exactly
+        (`.gitkeep` is the commit-marker, `.DS_Store` is Finder
+        noise) so the two passes can never disagree about a
+        folder."""
+        try:
+            entries = sorted(os.listdir(folder))
+        except OSError:
+            return
+        for name in entries:
+            p = os.path.join(folder, name)
+            if name in self.ignore or name.startswith(".") \
+                    or not os.path.isdir(p):
+                continue
+            if name.startswith("_") \
+                    or kind_for_folder(name) is not DirectionNode:
+                continue       # framework-named, or a records folder
+            crel = "%s/%s" % (rel, name) if rel != "." else name
+            kids = os.listdir(p)
+            empty = not any(k for k in kids
+                            if os.path.isdir(os.path.join(p, k))) \
+                and set(kids) <= {".gitkeep", ".DS_Store"}
+            self._names.setdefault(name, []).append({
+                "rel": crel, "parent": rel,
+                "link": os.path.islink(p), "empty": empty})
+            if not empty:
+                self._scan_names(p, crel)
+
+    def _resolve_names(self):
+        """Folder-name identity (see _scan_names): one name, one
+        node. Exactly one contentful local occurrence is the
+        CANONICAL — it provides the node's whole content and
+        placement (its path stays the node's id, its ring stays its
+        ring). Every empty or symlink occurrence of the name is an
+        ALIAS: not a node, just a second parent — the crawl emits an
+        `also-contains` edge from the alias's folder to the
+        canonical node, which the webapp draws like any cross-link:
+        one arc pointing at the single node.
+
+        Conflicts and cycles are COMPILATION ERRORS. Two contentful
+        folders with one name is near-always a mistake — which
+        content would win? And an alias may not attach a node that
+        sits inside its own subtree: the merged parent graph (tree
+        parents + alias parents) must stay acyclic, or a node would
+        become its own ancestor."""
+        errs = []
+        for name, occ in sorted(self._names.items()):
+            if len(occ) < 2:
+                continue
+            canon = [o for o in occ
+                     if not o["empty"] and not o["link"]]
+            alias = [o for o in occ if o["empty"] or o["link"]]
+            if not canon:
+                if not any(o["link"] for o in occ):
+                    print("  warning: folder name %r occurs %d times, "
+                          "all empty — no content anywhere; nothing is "
+                          "drawn (fill one, or remove the copies)"
+                          % (name, len(occ)))
+                continue
+            if len(canon) > 1:
+                errs.append(
+                    "folder name %r carries content in %d places — "
+                    "one name is one node: keep exactly one contentful "
+                    "folder and make the others empty (aliases):\n%s"
+                    % (name, len(canon),
+                       "\n".join("    " + o["rel"] for o in canon)))
+                continue
+            c = canon[0]["rel"]
+            for a in alias:
+                self._alias_edges.append((a["parent"], c))
+                self._alias_rels.add(a["rel"])
+        # cycles: every cycle must cross an alias edge, so it
+        # suffices to check per edge: if the canonical is reachable
+        # from the alias's parent by walking UP (tree parents +
+        # alias parents), the alias would make it its own ancestor
+        par = {}
+        for occ in self._names.values():
+            for o in occ:
+                par.setdefault(o["rel"], []).append(o["parent"])
+        for p, c in self._alias_edges:
+            par.setdefault(c, []).append(p)
+        for p, c in self._alias_edges:
+            if p == c:
+                errs.append(
+                    "folder named %r sits inside its own canonical "
+                    "folder — an alias cannot attach a node to itself"
+                    % c.rsplit("/", 1)[-1])
+                continue
+            seen, stack = {p}, [p]
+            while stack:
+                cur = stack.pop()
+                for q in par.get(cur, []):
+                    if q == "." or q in seen:
+                        continue
+                    if q == c:
+                        errs.append(
+                            "alias at %s would make %r its own ancestor "
+                            "— a cross-reference may not sit inside the "
+                            "canonical's subtree (cycle: %s / %s)"
+                            % (p, c, c, p))
+                        stack = []
+                        break
+                    seen.add(q)
+                    stack.append(q)
+        if errs:
+            sys.exit("error: cross-references — %d conflict(s):\n  %s"
+                      % (len(errs), "\n  ".join(errs)))
+        if self._alias_edges:
+            print("  cross-references: %d alias parent(s) resolved"
+                  % len(self._alias_edges))
+
     def crawl(self):
         self.entry = find_entry(self.root)
         if not self.entry:
@@ -537,6 +663,13 @@ class Graph:
         for rel, m in self.meta.get("nodes", {}).items():
             if os.path.isfile(os.path.join(self.base, rel)):
                 self.declared_files[rel] = m if isinstance(m, dict) else {}
+
+        # folder-name identity (cross-references) resolves BEFORE
+        # the walk: the walk must know which same-named folders are
+        # aliases (it skips them — their content belongs to the
+        # canonical elsewhere)
+        self._scan_names(self.base, ".")
+        self._resolve_names()
 
         # the root node: the entry folder's .meta (same file name
         # as every other node's description file)
@@ -566,6 +699,14 @@ class Graph:
             "files": root_files, "isFile": False,
         }
         self._walk(self.base, ".", 1)
+
+        # cross-reference aliases: each empty/symlink twin of a
+        # contentful folder parents the merged node — one
+        # `also-contains` edge per alias (endpoints are real nodes
+        # now; the webapp draws them like cross-links: one arc
+        # pointing at the single node)
+        for p, c in self._alias_edges:
+            self._add_edge(p, c, "also-contains", "", "tree")
 
         # citation relations across the WHOLE project: a paper in one
         # topic's _literature may cite a paper in another's
@@ -612,7 +753,8 @@ class Graph:
         files = [e for e in entries if os.path.isfile(
             os.path.join(folder, e))]
         # scaffold rule: a folder with no real content (nothing but
-        # .gitkeep) is not a node yet — it becomes one when filled
+        # .gitkeep; .DS_Store is Finder noise, never content) is
+        # not a node yet — it becomes one when filled
         def is_scaffold(name):
             p = os.path.join(folder, name)
             if not os.path.isdir(p) or name in self.ignore:
@@ -620,11 +762,18 @@ class Graph:
             kids = os.listdir(p)
             return not any(k for k in kids
                            if os.path.isdir(os.path.join(p, k))) \
-                and set(kids) <= {".gitkeep"}
+                and set(kids) <= {".gitkeep", ".DS_Store"}
         dirs = [e for e in dirs if not is_scaffold(e)]
         for name in dirs:
             crel = "%s/%s" % (rel, name) if rel != "." else name
             cpath = os.path.join(folder, name)
+            if crel in self._alias_rels:
+                # a cross-reference alias: a same-named contentful
+                # folder elsewhere IS the node (carries all its
+                # content and placement); this folder's only role
+                # is parenting it — the also-contains edge,
+                # resolved by the pre-walk scan
+                continue
             cfiles = [f for f in sorted(os.listdir(cpath))
                       if f != ".meta"
                       and os.path.isfile(os.path.join(cpath, f))]
