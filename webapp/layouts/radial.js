@@ -140,97 +140,128 @@ export const Layouter = {
       ? Math.max(...leaves.map(id => S(id) ? S(id).w : 160)) + g : 0;
     const wantStagger = o.stagger === true || o.stagger === "auto";
 
-    // ring radii chain, decided ring by ring at scale 1: ring d+1
-    // starts one pitch past ring d's band — plus a sublevel band
-    // when ring d staggers (its outer sublevel). A ring staggers
-    // when its runs alone overflow its own circumference
-    const stagD = new Map();
-    const radii = [0, iR];
-    for (let d = 1; d <= maxDepth; d++) {
-      const rs = ringRunsAt(d);
-      const load = rs.reduce((t, id) => t + runPxOf(id), 0) / radii[d];
-      if (wantStagger && rs.length > 3 && load > 2 * Math.PI * .98)
-        stagD.set(d, true);
-      // the next ring starts beyond this ring's boxes (and its
-      // stagger sublevel): radial room is measured, never assumed
-      radii[d + 1] = radii[d] + Math.max(rG, radialMaxAt(d) + g)
-        + (stagD.get(d) ? radialMaxAt(d) + g : 0);
+    // RING SURVEY, in two flavors. Both walk the radii chain ring
+    // by ring at scale 1 — ring d+1 starts one pitch past ring d's
+    // band, plus a sublevel band when ring d staggers (its runs
+    // alone overflow its own circumference) — then run the scale
+    // fixpoint. The DENSE BASELINE keeps the tuned compact pitch,
+    // bit for bit. The AIRY flavor additionally reserves the
+    // tallest box on each of the two adjacent rings: boxes rotate
+    // tangentially, so the box HEIGHT (a long title wraps to more
+    // lines) is the RADIAL footprint — without reserving it, a
+    // tall layer steals the clear air to the next one. Airy is
+    // used only when the baseline survey comes out sparse (the
+    // scale-1 walk fits the circle: angular room to spare means
+    // the rings may breathe radially too) — a dense graph never
+    // sees it.
+    const bandH = new Map();
+    for (const [id, d] of Object.entries(depthOf)) {
+      if (d === 0) continue;
+      const h = S(id) ? S(id).h : 40;
+      bandH.set(d, Math.max(bandH.get(d) || 0, h));
     }
-    // the rim: one pitch past the deepest band; leaves stagger when
-    // they alone overflow it
-    const leafStag = wantStagger && rimMode && leaves.length > 3
-      && leafSum / radii[maxDepth + 1] > 2 * Math.PI;
-    // staggered runs each need half the ring's longest run (proven:
-    // a same-level neighbor is two sectors away, so the pair needs
-    // runMax and gets exactly 2 x runMax/2)
-    const rimNeed = !rimMode ? 0
-      : leafStag ? leaves.length * runMax / (4 * Math.PI)
-      : leafSum / (2 * Math.PI);
-    const chainOff = radii[maxDepth + 1] - iR;   // absolute part of rim
-    // ring 1 is an ABSOLUTE clearance from the hub: the scale
-    // fixpoint stretches the gaps BETWEEN rings so deep demand
-    // never pushes the first layer away from the center. If a
-    // project's first fan-out alone overflows the ring, it grows
-    // just enough to fit (the scale cannot help it).
-    const ring1Need = (ringRunsAt(1) || []).reduce(
-      (t, id) => t + runPxOf(id), 0) / (2 * Math.PI * .98);
-    const ringAt = (d, sc) => d === 0 ? 0
-      : d === 1 ? Math.max(iR, ring1Need)
-      : iR + (radii[d] - iR) * sc;
-    const rimAt = (sc) => Math.max(ringAt(maxDepth + 1, sc), rimNeed);
+    const survey = (airy) => {
+      const stagD = new Map();
+      const radii = [0, iR];
+      for (let d = 1; d <= maxDepth; d++) {
+        const rs = ringRunsAt(d);
+        const load = rs.reduce((t, id) => t + runPxOf(id), 0) / radii[d];
+        if (wantStagger && rs.length > 3 && load > 2 * Math.PI * .98)
+          stagD.set(d, true);
+        // the next ring starts beyond this ring's boxes (and its
+        // stagger sublevel): radial room is measured, never
+        // assumed — airy adds the tallest boxes of BOTH adjacent
+        // rings plus a full ring gap of clear air between edges
+        radii[d + 1] = radii[d] + Math.max(rG, radialMaxAt(d) + g,
+            airy ? (bandH.get(d) || 40) / 2
+              + (bandH.get(d + 1) || 40) / 2 + rG : 0)
+          + (stagD.get(d) ? radialMaxAt(d) + g : 0);
+      }
+      // the rim: one pitch past the deepest band; leaves stagger
+      // when they alone overflow it
+      const leafStag = wantStagger && rimMode && leaves.length > 3
+        && leafSum / radii[maxDepth + 1] > 2 * Math.PI;
+      // staggered runs each need half the ring's longest run
+      // (proven: a same-level neighbor is two sectors away, so the
+      // pair needs runMax and gets exactly 2 x runMax/2)
+      const rimNeed = !rimMode ? 0
+        : leafStag ? leaves.length * runMax / (4 * Math.PI)
+        : leafSum / (2 * Math.PI);
+      // ring 1 is an ABSOLUTE clearance from the hub: the scale
+      // fixpoint stretches the gaps BETWEEN rings so deep demand
+      // never pushes the first layer away from the center. If a
+      // project's first fan-out alone overflows the ring, it
+      // grows just enough to fit (the scale cannot help it).
+      const ring1Need = (ringRunsAt(1) || []).reduce(
+        (t, id) => t + runPxOf(id), 0) / (2 * Math.PI * .98);
+      const ringAt = (d, sc) => d === 0 ? 0
+        : d === 1 ? Math.max(iR, ring1Need)
+        : iR + (radii[d] - iR) * sc;
+      const rimAt = (sc) => Math.max(ringAt(maxDepth + 1, sc), rimNeed);
 
-    // bottom-up sector spans (radians) at the current scale
-    let rimR = 0;
-    const spansAt = (sc) => {
-      out = {};
-      const rim = rimAt(sc);
-      const RR = (d, leaf) => (rimMode && leaf) ? rim : ringAt(d, sc);
-      const bgPhi = (o.branchGap * o.leafSpacing) / RR(1, false);
-      const spanOf = (id, d) => {
-        const n = out[id] = { id, depth: d, leaf: isLeafN(id) };
-        const cs = kids(id).filter(c => !isA(c));
-        let own = d === 0 ? 0 : runPx(id, d) / Math.max(RR(d, n.leaf), 1);
-        if (!cs.length && stagD.get(d) && (!rimMode || !n.leaf))
-          own = (runMaxAt(d) / 2) / Math.max(RR(d, false), 1);
-        if (!cs.length && rimMode && leafStag && n.leaf)
-          own = (runMax / 2) / Math.max(rim, 1);
-        if (!cs.length) return (n.span = own);
-        let sum = 0;
-        for (const c of cs) sum += spanOf(c, d + 1);
-        if (d === 0) sum += cs.length * bgPhi;
-        return (n.span = Math.max(own, sum));
+      // bottom-up sector spans (radians) at the current scale
+      let rimR = 0;
+      const spansAt = (sc) => {
+        out = {};
+        const rim = rimAt(sc);
+        const RR = (d, leaf) => (rimMode && leaf) ? rim : ringAt(d, sc);
+        const bgPhi = (o.branchGap * o.leafSpacing) / RR(1, false);
+        const spanOf = (id, d) => {
+          const n = out[id] = { id, depth: d, leaf: isLeafN(id) };
+          const cs = kids(id).filter(c => !isA(c));
+          let own = d === 0 ? 0 : runPx(id, d) / Math.max(RR(d, n.leaf), 1);
+          if (!cs.length && stagD.get(d) && (!rimMode || !n.leaf))
+            own = (runMaxAt(d) / 2) / Math.max(RR(d, false), 1);
+          if (!cs.length && rimMode && leafStag && n.leaf)
+            own = (runMax / 2) / Math.max(rim, 1);
+          if (!cs.length) return (n.span = own);
+          let sum = 0;
+          for (const c of cs) sum += spanOf(c, d + 1);
+          if (d === 0) sum += cs.length * bgPhi;
+          return (n.span = Math.max(own, sum));
+        };
+        spanOf(root, 0);
+        return out[root].span;
       };
-      spanOf(root, 0);
-      return out[root].span;
+
+      // scale fixpoint: growing the hub shrinks every ring's
+      // angles (pitch stays absolute). Stagger flags are frozen
+      // from the scale-1 walk above, so this converges
+      // monotonically. sparse: the scale-1 walk already fits the
+      // circle — the fixpoint never had to inflate. (The inflated
+      // case can overshoot to a hair under 2π, so f alone — which
+      // would read 1.000x — is NOT a sparse signal.)
+      let scale = 1, total = 0, sparse = false;
+      for (let it = 0; it < 24; it++) {
+        total = spansAt(scale);
+        if (it === 0) sparse = total < 2 * Math.PI;
+        rimR = rimAt(scale);
+        if (total <= 2 * Math.PI * 1.0001) break;
+        scale *= total / (2 * Math.PI) * 1.001;
+      }
+
+      // leftover angle goes to the SECTORS, not the branch air.
+      // The air between top-level strands keeps its measured
+      // share (raw bgPhi); everything else stretches to fill the
+      // circle. Scaling the air too would give a sparse graph
+      // huge dead quadrants between a few thin strands (the
+      // survey's spans are tiny, so f is big — the air must not
+      // ride f). Dense graphs sit at the fixpoint either way:
+      // there total ≈ 2π, f ≈ 1, and the two formulas agree.
+      const RR = (d, leaf) => (rimMode && leaf) ? rimR : ringAt(d, scale);
+      const bgPhi = (o.branchGap * o.leafSpacing) / RR(1, false);
+      const nB = kids(root).filter(c => !isA(c)).length;
+      const f = total > 0 && total < 2 * Math.PI
+        ? Math.max((2 * Math.PI - nB * bgPhi)
+          / Math.max(total - nB * bgPhi, 1e-9), 1)
+        : 1;
+      return { radii, stagD, leafStag, ringAt, rimAt,
+        scale, total, rimR, RR, bgPhi, nB, f, sparse };
     };
-
-    // scale fixpoint: growing the hub shrinks every ring's angles
-    // (pitch stays absolute). Stagger flags are frozen from the
-    // scale-1 survey above, so this converges monotonically
-    let scale = 1, total = 0;
-    for (let it = 0; it < 24; it++) {
-      total = spansAt(scale);
-      rimR = rimAt(scale);
-      if (total <= 2 * Math.PI * 1.0001) break;
-      scale *= total / (2 * Math.PI) * 1.001;
-    }
-
-    // leftover angle goes to the SECTORS, not the branch air.
-    // The air between top-level strands keeps its measured share
-    // (raw bgPhi); everything else stretches to fill the circle.
-    // Scaling the air too would give a sparse graph huge dead
-    // quadrants between a few thin strands (the survey's spans
-    // are tiny, so f is big — the air must not ride f). Dense
-    // graphs sit at the fixpoint either way: there total ≈ 2π,
-    // f ≈ 1, and the two formulas agree.
-    const RR = (d, leaf) => (rimMode && leaf) ? rimR : ringAt(d, scale);
-    const bgPhi = (o.branchGap * o.leafSpacing) / RR(1, false);
-    const nB = kids(root).filter(c => !isA(c)).length;
-    const f = total > 0 && total < 2 * Math.PI
-      ? Math.max((2 * Math.PI - nB * bgPhi)
-        / Math.max(total - nB * bgPhi, 1e-9), 1)
-      : 1;
-
+    let geo = survey(false);              // dense baseline first —
+    if (geo.sparse) geo = survey(true);   // airy only when sparse
+    const { radii, stagD, leafStag, ringAt, rimAt,
+      scale, total, rimR, RR, bgPhi, nB, f, sparse } = geo;
     // top-down: place each sector, children centered in it.
     // A staggered layer splits in two: EVERY node on it alternates
     // sublevels (runs halve their sector, containers keep theirs;
@@ -257,17 +288,33 @@ export const Layouter = {
         let block = 0;
         for (const c of cs) block += out[c].span * f;
         if (d === 0) block += cs.length * bgPhi;
-        cursor = a0 + Math.max(0, (sector - block) / 2);  // centered
+        // a single-child chain with angular slack ZIGZAGS: the
+        // corridor holds more than the chain needs, so the child
+        // swings to alternating sides of it and the parent
+        // centers on its own sector instead of following — a
+        // ladder (every box on one ray) reads as cramped, a
+        // staircase reads as spread. Only when the graph is
+        // angularly sparse (the survey never inflated its scale
+        // — room to spare) — a dense graph keeps the centered
+        // rule exactly, there is no slack to swing in
+        const slack = sector - block;
+        const swing = d > 0 && cs.length === 1 && sparse
+          && slack > block * .05
+          ? Math.min(slack * .45, block * .6) * (d % 2 ? 1 : -1)
+          : 0;
+        cursor = a0 + Math.max(0, slack / 2) + swing;
         const at = [];
         for (const c of cs) {
           at.push(place(c, d + 1, d === 0 ? cs.indexOf(c) : branch));
           if (d === 0) cursor += bgPhi;    // place() advances to its
         }                                  // own sector end already
-        // box centers on the children, CLAMPED inside its own sector
+        // box centers on the children (a swung singleton on its
+        // own corridor), CLAMPED inside its own sector
         const h = S(id) ? S(id).h : 40;
         const lo = a0 + (n.grid.px + h / 2) / rr;
         const hi = a0 + sector - (h / 2 + g) / rr;
-        const mid = (at[0] + at[at.length - 1]) / 2;
+        const mid = swing ? a0 + sector / 2
+          : (at[0] + at[at.length - 1]) / 2;
         n.a = Math.min(Math.max(mid, lo), hi);
       }
       const stag = rimMode
