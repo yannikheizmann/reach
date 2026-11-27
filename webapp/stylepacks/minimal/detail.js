@@ -2046,9 +2046,14 @@ export const DetailPanel = {
         sBtn.textContent = scopeLabel();
         const wantHi = mem.hi;
         if (mem.cam) cam.set(mem.cam.k, mem.cam.px, mem.cam.py);
+        // the remembered view lands as remembered: the
+        // ghosting takes no slow fade while it rises — the
+        // class comes off the moment the state is down
+        svg.classList.add("lit-instant");
         restoring = true;
         runSearch().then(() => {
           restoring = false;
+          svg.classList.remove("lit-instant");
           // a query typed over the rising one wins — the
           // memory does not drag the walk back
           if (qEl.value.trim() !== mem.q) return;

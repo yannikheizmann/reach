@@ -610,6 +610,11 @@ body {
    carry no transition, so nothing ghosts in */
 .lit-graph g, .lit-graph path {
   transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
+/* a view rising from the bundle's memory lands as it was
+   left: the ghosting and the rings take no slow fade — they
+   are the remembered state, not a search happening anew */
+.lit-graph.lit-instant g, .lit-graph.lit-instant path {
+  transition: none; }
 .lit-graph .lit-arc { fill: none; stroke: #2E6B46;
   stroke-opacity: .45; stroke-width: 1.5;
   stroke-linecap: round; }
