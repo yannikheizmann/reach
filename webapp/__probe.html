@@ -178,6 +178,24 @@
       ok("canvas", "the node under the pointer stays put",
         Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 1.5,
         `Δ(${(p1[0] - p0[0]).toFixed(2)},${(p1[1] - p0[1]).toFixed(2)})`);
+      // Safari's pinch: gesture events carrying the cumulative
+      // scale — no ctrl+wheel ever arrives there. The handler
+      // speaks ratios, so a synthetic pair exercises it here
+      const gEv = (t, sc) => {
+        const e = new win.Event(t, { bubbles: true, cancelable: true });
+        e.scale = sc; e.clientX = p0[0]; e.clientY = p0[1];
+        svgC.dispatchEvent(e);
+      };
+      const kG0 = kOf();
+      gEv("gesturestart", 1);
+      gEv("gesturechange", 1.6);
+      ok("canvas", "Safari's pinch zooms the same way",
+        Math.abs(kOf() - kG0 * 1.6) < kFit * .02,
+        `${kOf().toFixed(3)} = ${kG0.toFixed(3)}×1.6`);
+      const p2 = ndC();
+      ok("canvas", "the gesture pinch keeps the anchor too",
+        Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) < 1.5,
+        `Δ(${(p2[0] - p1[0]).toFixed(2)},${(p2[1] - p1[1]).toFixed(2)})`);
       svgC.dispatchEvent(new win.WheelEvent("wheel",
         { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -480,
           clientX: p0[0], clientY: p0[1] }));
@@ -828,14 +846,27 @@
         ok(bid, "the pinch anchors the pointer",
           Math.abs(z1.x + z1.w / 2 - (fit0.x + fit0.w / 2)) < 1 &&
           Math.abs(z1.y + z1.h / 2 - (fit0.y + fit0.h / 2)) < 1);
+        // Safari's gesture pinch: the same ratios, its own events
+        const gEv = (t, sc) => {
+          const e = new win.Event(t, { bubbles: true, cancelable: true });
+          e.scale = sc; Object.assign(e, at());
+          svg.dispatchEvent(e);
+        };
+        gEv("gesturestart", 1);
+        gEv("gesturechange", 1.5);
+        const z2 = vbs();
+        ok(bid, "Safari's gesture pinch zooms the same way",
+          Math.abs(z2.w - z1.w / 1.5) < .01 &&
+            Math.abs(z2.x + z2.w / 2 - (z1.x + z1.w / 2)) < 1,
+          `${z2.w.toFixed(1)} = ${z1.w.toFixed(1)}/1.5`);
         // a plain wheel pans once zoomed, wheel-units to graph
-        const s = z1.w / rct.width;
+        const s = z2.w / rct.width;
         wheel({ deltaX: 50, deltaY: 80, ...at() });
         const pan = vbs();
         ok(bid, "a plain wheel pans when zoomed",
-          Math.abs(pan.x - (z1.x + 50 * s)) < 1.5 &&
-          Math.abs(pan.y - (z1.y + 80 * s)) < 1.5,
-          `Δ(${(pan.x - z1.x).toFixed(1)},${(pan.y - z1.y).toFixed(1)})`);
+          Math.abs(pan.x - (z2.x + 50 * s)) < 1.5 &&
+          Math.abs(pan.y - (z2.y + 80 * s)) < 1.5,
+          `Δ(${(pan.x - z2.x).toFixed(1)},${(pan.y - z2.y).toFixed(1)})`);
         // extreme pan clamps inside the graph, a little air only
         wheel({ deltaX: -1e5, deltaY: 1e5, ...at() });
         const far = vbs();
@@ -1648,6 +1679,22 @@
             f > 1.05 && Math.abs(ox1 - ox0 * f) < 3 &&
               Math.abs(oy1 - oy0 * f) < 3,
             `x ${ox0.toFixed(1)} -> ${ox1.toFixed(1)}, f=${f.toFixed(2)}`);
+          // Safari's gesture pinch: the same anchor, its events
+          const pe = (t, sc) => {
+            const e = new win.Event(t, { bubbles: true,
+              cancelable: true });
+            e.scale = sc; e.clientX = cx; e.clientY = cy;
+            frame2.dispatchEvent(e);
+          };
+          pe("gesturestart", 1);
+          pe("gesturechange", 1.1);
+          const w1 = pg.getBoundingClientRect().width;
+          const ox2 = frame2.scrollLeft + (cx - r2.left);
+          ok(bid, "pdf speaks Safari's gesture pinch",
+            w1 > w0 * f * 1.05 &&
+              Math.abs(ox2 - ox0 * (w1 / w0)) < 3,
+            `x ${ox0.toFixed(1)} -> ${ox2.toFixed(1)}, ` +
+              `f2=${(w1 / w0).toFixed(2)}`);
 
           // ---- the search through the pages: a word that
           //      truly lives in this pdf, read from the

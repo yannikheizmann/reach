@@ -756,6 +756,23 @@ export const Renderer = {
     if (v) this.fit();
   },
 
+  /** the pinch, shared by the wheel ticks (Chrome/Firefox send
+   *  ctrl+wheel) and Safari's gesture stream: the fit zoom the
+   *  floor, 4× the ceiling, and — unprojected through the turn,
+   *  rot included — the point under the pointer stays under
+   *  the pointer. mult > 1 zooms in */
+  _pinchAt(sx, sy, mult) {
+    const k0 = this.view.k,
+      k2 = Math.max(this._k, Math.min(this._k * 4, k0 * mult));
+    if (Math.abs(k2 - k0) < 1e-9) return;
+    const r = this.rot || 0, c = Math.cos(r), s = Math.sin(r);
+    const dx = (sx - this.view.x) / k0, dy = (sy - this.view.y) / k0;
+    const gx = c * dx + s * dy, gy = -s * dx + c * dy;
+    this._setView({ k: k2,
+      x: sx - k2 * (c * gx - s * gy),
+      y: sy - k2 * (s * gx + c * gy) }, false);
+  },
+
   /** pan by screen pixels, clamped the literature camera's way:
    *  the framed graph may slide until its edge reaches the
    *  canvas center plus 40px — never off the picture */
@@ -919,21 +936,30 @@ export const Renderer = {
       const b = this.el.getBoundingClientRect();
       const sx = ev.clientX - b.left, sy = ev.clientY - b.top;
       if (ev.ctrlKey) {
-        const k0 = this.view.k, k2 = Math.max(this._k,
-          Math.min(this._k * 4, k0 * Math.exp(-ev.deltaY * .01)));
-        if (Math.abs(k2 - k0) < 1e-9) return;
-        // unproject through the turn (rot included) so the
-        // point under the pointer stays under the pointer
-        const r = this.rot || 0, c = Math.cos(r), s = Math.sin(r);
-        const dx = (sx - this.view.x) / k0, dy = (sy - this.view.y) / k0;
-        const gx = c * dx + s * dy, gy = -s * dx + c * dy;
-        this._setView({ k: k2,
-          x: sx - k2 * (c * gx - s * gy),
-          y: sy - k2 * (s * gx + c * gy) }, false);
+        this._pinchAt(sx, sy, Math.exp(-ev.deltaY * .01));
       } else if (this.view.k > this._k * 1.001) {
         this._panView(-ev.deltaX, -ev.deltaY);
       }
     }, { passive: false });
+    // Safari's trackpad pinch never becomes a wheel with
+    // ctrlKey — it speaks its OWN gesture events, each change
+    // carrying the cumulative scale. Ride them as the ratio to
+    // the last scale: the very pinch language of the wheel
+    // ticks, and preventDefault keeps Safari's page zoom out
+    svg.addEventListener("gesturestart", (ev) => {
+      if (this.locked) return;
+      ev.preventDefault();
+      this._gs = ev.scale;
+    });
+    svg.addEventListener("gesturechange", (ev) => {
+      if (this.locked) return;
+      ev.preventDefault();
+      const b = this.el.getBoundingClientRect();
+      this._pinchAt(ev.clientX - b.left, ev.clientY - b.top,
+        ev.scale / (this._gs || ev.scale || 1));
+      this._gs = ev.scale;
+    });
+    svg.addEventListener("gestureend", () => { this._gs = 1; });
     svg.addEventListener("dblclick", (ev) => {
       if (this.locked) return;
       ev.preventDefault();

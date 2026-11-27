@@ -1574,18 +1574,24 @@ export const DetailPanel = {
         // a returning reader finds it
         if (cam.onChange) cam.onChange();
       };
+      // the pinch, shared by the wheel ticks and Safari's
+      // gesture stream: the anchor's pull on the center keeps
+      // the point under the pointer under the pointer
+      const zoomAt = (cx, cy, mult) => {
+        const A = new DOMPoint(cx, cy)
+          .matrixTransform(svg.getScreenCTM().inverse());
+        const k2 = Math.max(1, Math.min(4, k * mult));
+        if (k2 === k) return;
+        const r = k / k2;          // the anchor's pull on the center
+        px = A.x - cx0 - (A.x - cx0 - px) * r;
+        py = A.y - cy0 - (A.y - cy0 - py) * r;
+        k = k2;
+        apply();
+      };
       svg.addEventListener("wheel", (ev) => {
         if (ev.ctrlKey) {
           ev.preventDefault();
-          const A = new DOMPoint(ev.clientX, ev.clientY)
-            .matrixTransform(svg.getScreenCTM().inverse());
-          const k2 = Math.max(1, Math.min(4, k * Math.exp(-ev.deltaY * .01)));
-          if (k2 === k) return;
-          const r = k / k2;          // the anchor's pull on the center
-          px = A.x - cx0 - (A.x - cx0 - px) * r;
-          py = A.y - cy0 - (A.y - cy0 - py) * r;
-          k = k2;
-          apply();
+          zoomAt(ev.clientX, ev.clientY, Math.exp(-ev.deltaY * .01));
         } else if (k > 1) {
           ev.preventDefault();
           const s = (base.w / k) / svg.getBoundingClientRect().width;
@@ -1594,6 +1600,18 @@ export const DetailPanel = {
           apply();
         }
       }, { passive: false });
+      // Safari's trackpad pinch speaks gesture events, never
+      // ctrl+wheel: ride the scale ratios, keep its page zoom
+      // out of the graph
+      let gs = 1;
+      svg.addEventListener("gesturestart", (ev) => {
+        ev.preventDefault(); gs = ev.scale;
+      });
+      svg.addEventListener("gesturechange", (ev) => {
+        ev.preventDefault();
+        zoomAt(ev.clientX, ev.clientY, ev.scale / (gs || ev.scale || 1));
+        gs = ev.scale;
+      });
       svg.addEventListener("dblclick", () => {
         k = 1; px = py = 0; apply();
       });

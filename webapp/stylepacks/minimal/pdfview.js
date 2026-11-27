@@ -194,24 +194,41 @@ export function createPdfView(el) {
   el.querySelector(".pz-in").addEventListener("click", () =>
     setScale(scale * 1.25));
   // the same camera the lit graph speaks: a pinch (ctrl+wheel
-  // on the trackpad) over the pages zooms around the pointer —
-  // the point beneath it stays put, the same exponential per
-  // notch, the same 4x ceiling. A plain wheel keeps scrolling
-  // the document
-  cont.addEventListener("wheel", (ev) => {
-    if (!ev.ctrlKey || !pages.length) return;
-    ev.preventDefault();
-    const ns = Math.max(.4, Math.min(4,
-      scale * Math.exp(-ev.deltaY * .01)));
+  // on the trackpad, Safari's gesture stream) over the pages
+  // zooms around the pointer — the point beneath it stays
+  // put, the same exponential per notch, the same 4x ceiling.
+  // A plain wheel keeps scrolling the document
+  const zoomAt = (cx, cy, mult) => {
+    const ns = Math.max(.4, Math.min(4, scale * mult));
     if (ns === scale) return;
     const r = cont.getBoundingClientRect();
-    const fx = ev.clientX - r.left, fy = ev.clientY - r.top;
+    const fx = cx - r.left, fy = cy - r.top;
     const ox = fx + cont.scrollLeft, oy = fy + cont.scrollTop;
     const old = scale;
     setScale(ns);
     cont.scrollLeft = ox * (ns / old) - fx;
     cont.scrollTop = oy * (ns / old) - fy;
+  };
+  cont.addEventListener("wheel", (ev) => {
+    if (!ev.ctrlKey || !pages.length) return;
+    ev.preventDefault();
+    zoomAt(ev.clientX, ev.clientY, Math.exp(-ev.deltaY * .01));
   }, { passive: false });
+  // Safari's trackpad pinch speaks gesture events, never
+  // ctrl+wheel — the same ratios, its page zoom kept out
+  {
+    let gs = 1;
+    cont.addEventListener("gesturestart", (ev) => {
+      if (!pages.length) return;
+      ev.preventDefault(); gs = ev.scale;
+    });
+    cont.addEventListener("gesturechange", (ev) => {
+      if (!pages.length) return;
+      ev.preventDefault();
+      zoomAt(ev.clientX, ev.clientY, ev.scale / (gs || ev.scale || 1));
+      gs = ev.scale;
+    });
+  }
 
   // ---- search -------------------------------------------------
   async function ensureIndex() {
