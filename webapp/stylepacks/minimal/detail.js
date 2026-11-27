@@ -1413,6 +1413,14 @@ export const DetailPanel = {
       const M = 40;                 // the window may hang a bit
       let k = 1, px = 0, py = 0;    // scale, pan of the center
       cam.k = () => k;
+      // the camera's whole self, and a way to land without a
+      // flight — a view brought back from the bundle's memory
+      // returns exactly where it was left, not re-fitted and
+      // flown in again
+      cam.state = () => ({ k, px, py });
+      cam.set = (k2, px2, py2) => {
+        k = k2; px = px2; py = py2; apply();
+      };
       // flyTo: the search's glide to a hit — the one animated
       // move the graph speaks, in the house's single timing
       // language: 460ms, in-out. Ticks on timeouts, not rAF
@@ -1550,6 +1558,10 @@ export const DetailPanel = {
         svg.setAttribute("viewBox",
           `${cx0 + px - w / 2} ${cy0 + py - h / 2} ${w} ${h}`);
         reveal();
+        // the search's memory rides the camera: wherever it
+        // settles — a zoom, a pan, a flight's end — is where
+        // a returning reader finds it
+        if (cam.onChange) cam.onChange();
       };
       svg.addEventListener("wheel", (ev) => {
         if (ev.ctrlKey) {
@@ -1682,6 +1694,8 @@ export const DetailPanel = {
     let hi = -1;                   // the walk's finger
     let stok = 0;                  // async runs: last one wins
     let fwin = null;               // the window beside the dot
+    let restoring = false;         // a view rising from memory:
+                                   // no flights, land where left
 
     const findIn = (text, q) => {
       const hay = text.toLowerCase(), res = [];
@@ -1739,13 +1753,20 @@ export const DetailPanel = {
       if (fwin) { fwin.remove(); fwin = null; }
     };
     // whatever the search is right now goes into the bundle's
-    // memory: the query in the field, the scopes ticked, and
-    // where the walk stands
+    // memory: the query in the field, the scopes ticked, where
+    // the walk stands — and where the camera sits, for a view
+    // brought back returns to the very place it was left
     const saveMem = () => {
       if (this._shownId == null) return;
+      if (!qEl.value.trim()) return;   // nothing sought: nothing to hold
       litSearchMem.set(this._shownId,
-        { q: qEl.value, scopes: [...scopes], hi });
+        { q: qEl.value, scopes: [...scopes], hi,
+          cam: cam.state() });
     };
+    // the camera writes itself in as it moves — zooms, pans,
+    // the ends of flights — so the memory always holds where
+    // the reader is actually looking
+    cam.onChange = saveMem;
     // the window beside the dot: which field, and the word in
     // its own sentence — the match keeps its true case. Built
     // the moment the walk steps, then placed — and re-placed
@@ -1820,8 +1841,9 @@ export const DetailPanel = {
       }
       // a clicked carrier skips the flight — the reader is
       // already looking at its dot; the window simply
-      // appears beside it
-      if (!fly) { winShow(h); return; }
+      // appears beside it. A view rising from memory holds
+      // the camera too: it landed where it was left
+      if (!fly || restoring) { winShow(h); return; }
       // the window shows the stepped hit at once and rides
       // the dot through the glide — never lingering on the
       // hit before it
@@ -2011,8 +2033,10 @@ export const DetailPanel = {
     // and what was left behind rises again: a search the
     // reader wandered away from comes back with the view —
     // its query in the field, its scopes ticked, its walked
-    // hit and its window. Only the x and Escape end a search
-    // for good
+    // hit and its window — and the camera returns in one
+    // step, landing exactly where it was left instead of
+    // re-fitting and flying in. Only the x and Escape end a
+    // search for good
     {
       const mem = litSearchMem.get(this._shownId);
       if (mem && mem.q) {
@@ -2021,11 +2045,17 @@ export const DetailPanel = {
         mem.scopes.forEach(s => scopes.add(s));
         sBtn.textContent = scopeLabel();
         const wantHi = mem.hi;
+        if (mem.cam) cam.set(mem.cam.k, mem.cam.px, mem.cam.py);
+        restoring = true;
         runSearch().then(() => {
+          restoring = false;
+          // a query typed over the rising one wins — the
+          // memory does not drag the walk back
+          if (qEl.value.trim() !== mem.q) return;
           if (wantHi >= 0 && wantHi < hits.length) {
             hi = wantHi;
             cnt.textContent = (hi + 1) + "/" + hits.length;
-            showHit();
+            showHit(false);
             saveMem();
           }
         });

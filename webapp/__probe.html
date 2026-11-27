@@ -990,8 +990,10 @@
       //      own sentence. The scope toggles title/abstract/pdf
       //      ----
       // the title word outlives the section's braces — the
-      // wandering check later asks for it back
+      // wandering check later asks for it back, as it does for
+      // the viewBox the camera held at the moment of leaving
       let tw = "";
+      let vbLeave = "";
       {
         const fitW = svg.viewBox.baseVal.width;
         const bar = doc.querySelector(".lit-find");
@@ -1380,6 +1382,7 @@
             if (mi) {
               const tabsBefore =
                 doc.querySelectorAll(".tab").length;
+              vbLeave = svg.getAttribute("viewBox");
               mi.click();
               await wait(1000);
               const t5 = doc.querySelector(".detail-title")
@@ -1414,12 +1417,28 @@
         !doc.querySelector(".detail-title").classList.contains("t-lit"));
 
       // ---- back into the bundle, click a paper dot ----
-      await openBadge(bid);
-      const svg2 = doc.querySelector("svg.lit-graph");
-      // the search the reader walked away from came back with
-      // the view: the query in the field, its carriers ringed,
-      // the counter counting — until the x lays it down
+      // the badge's own navigation, sampled the moment the
+      // graph remounts: the camera must return where it was
+      // left, not re-fit and fly in again
       {
+        const c8 = doc.querySelector(
+          `g.badge[data-id="${bid}"] circle`);
+        c8.dispatchEvent(new win.PointerEvent("pointerover",
+          { bubbles: true }));
+        await wait(600);          // the crown lifts
+        clickAt(c8);
+        let svg2 = null;
+        for (let i = 0; i < 100 && !svg2; i++) {
+          await wait(15);
+          svg2 = doc.querySelector("svg.lit-graph");
+        }
+        const vbBack = svg2 && svg2.getAttribute("viewBox");
+        ok(bid, "the camera returns where it was left",
+          vbBack === vbLeave, `${vbBack} vs ${vbLeave}`);
+        // the search the reader walked away from came back
+        // with the view: the query in the field, its
+        // carriers ringed, the counter counting — until the
+        // x lays it down
         const bar6 = doc.querySelector(".lit-find");
         const q6 = bar6 && bar6.querySelector(".lit-find-q");
         const cnt6 = bar6 &&
@@ -1435,6 +1454,7 @@
           !svg2.querySelector(".lit-found"),
           "clean again");
       }
+      const svg2 = doc.querySelector("svg.lit-graph");
       const g0 = svg2.querySelector("g.lit-g");
       const pid = g0.dataset.id, base = pid.split("/").pop();
       const tip = g0.dataset.title;
