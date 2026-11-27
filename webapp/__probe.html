@@ -207,6 +207,28 @@
       const q1 = ndC();
       ok("canvas", "a plain wheel pans the zoomed view",
         q1[1] < q0[1] - 60, `${(q1[1] - q0[1]).toFixed(1)}px`);
+      // the free camera roams the WHOLE picture: the pan clamp
+      // is the full drawn extent (every ring the layout placed),
+      // not the first ring's fit radius — an extreme pan
+      // travels far past the fit bound, out to where the deeper
+      // rings live, and clamps at the picture's true edge
+      svgC.dispatchEvent(new win.WheelEvent("wheel",
+        { bubbles: true, cancelable: true, deltaX: -1e5, deltaY: 0 }));
+      {
+        const b = R.el.getBoundingClientRect();
+        const mFull = R.extent * R.view.k - b.width / 2 + 40;
+        const mFit = Math.max(0, R._fitR * R.view.k - b.width / 2 + 40);
+        const got = Math.abs(R.view.x - b.width / 2);
+        ok("canvas", "the pan clamp is the whole drawn extent",
+          got > mFit + 5 && Math.abs(got - mFull) < 2,
+          `traveled ${got.toFixed(0)} vs fit bound ${mFit.toFixed(0)}` +
+            `, full ${mFull.toFixed(0)}`);
+      }
+      // glide home again — the selection checks start from the
+      // hub framing
+      svgC.dispatchEvent(new win.MouseEvent("dblclick",
+        { bubbles: true, cancelable: true }));
+      await wait(700);
       // a selection centers, never de-zooming the free camera
       const kDeep = kOf();
       clickAt(nd);

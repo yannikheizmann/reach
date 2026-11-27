@@ -774,11 +774,15 @@ export const Renderer = {
   },
 
   /** pan by screen pixels, clamped the literature camera's way:
-   *  the framed graph may slide until its edge reaches the
-   *  canvas center plus 40px — never off the picture */
+   *  the WHOLE drawn graph — every ring the layout placed, not
+   *  just the framed one — may slide until its edge reaches the
+   *  canvas center plus 40px. The fit frames the first ring,
+   *  but the free camera roams the entire picture: clamping to
+   *  the fit radius would trap the reader on the first layer */
   _panView(dx, dy) {
     const { width: w, height: h } = this.el.getBoundingClientRect();
-    const k = this.view.k, R = (this._fitR || 0) * k;
+    const k = this.view.k,
+      R = (this.extent || this._fitR || 0) * k;
     const cl = (t, half) => {
       const m = Math.max(0, R - half + 40);
       return Math.max(-m, Math.min(m, t));
