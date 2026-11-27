@@ -146,32 +146,6 @@ body {
 .rail-toggle svg { transition: transform .3s ease; }
 #app-main.rail-closed .rail-toggle svg { transform: rotate(180deg); }
 
-/* the canvas camera's lock: the same floating language as the
-   rail's handle — a quiet pill at the canvas's bottom-right.
-   Locked (the default) the view stays fixed; unlocked the
-   camera is the reader's: pinch, pan, double-click re-fit.
-   The padlock swings open with the state and darkens to say
-   the camera is free. */
-.codex-lock {
-  position: absolute; z-index: 3;
-  right: 14px; bottom: 14px;
-  width: 34px; height: 34px; padding: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--bg-panel);
-  color: var(--fg-dim);
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: color .15s ease;
-}
-.codex-lock:hover { color: var(--fg); }
-.codex-lock.unlocked { color: var(--fg); }
-.codex-lock svg { width: 16px; height: 16px; display: block; }
-.codex-lock .un { display: none; }
-.codex-lock.unlocked .lk { display: none; }
-.codex-lock.unlocked .un { display: block; }
-
 /* explicit tracks: hidden regions vacate their column, never
    shift the canvas into the wrong track */
 #app-sidebar { grid-column: 1; }

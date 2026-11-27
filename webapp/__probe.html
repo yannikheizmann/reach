@@ -110,20 +110,17 @@
       if (!pass) out.fails.push(bundle + ": " + name + (detail ? " — " + detail : ""));
     };
 
-    // ---- the canvas camera's lock: a pill floating at the
-    //      canvas's bottom-right corner; locked by default (the
-    //      fixed view), a click frees the camera — a pinch that
-    //      anchors on the pointer, a plain wheel pan, a double
-    //      click home — and locking glides back to the framing ----
+    // ---- the canvas camera is the reader's from the first
+    //      paint — one language, no lock: boot at the hub fit,
+    //      a pinch anchors on the pointer, a plain wheel pans,
+    //      a double click glides home; every ring full strength ----
     {
-      const cv = doc.getElementById("app-canvas");
       const svgC = doc.querySelector("svg.codex");
-      const lock = doc.querySelector(".codex-lock");
       const R = win.__rvApp.renderer;
-      // the boot's rail unfold retargets the framing's tween
-      // frame by frame (the pane animates width, each fit
-      // re-aims) — the painted transform lands last. Wait until
-      // it has stopped moving before any camera math
+      // the boot fit is a 460ms glide, and any pane or rail
+      // resize refits only once the geometry settles — wait
+      // until the transform has stopped moving before any
+      // camera math
       let lastTf = "";
       for (let i = 0; i < 80; i++) {
         const s = R.g.getAttribute("transform");
@@ -131,17 +128,8 @@
         lastTf = s;
         await wait(100);
       }
-      const cvR = cv.getBoundingClientRect();
-      const lkR = lock && lock.getBoundingClientRect();
-      ok("canvas", "the lock pill floats at the canvas's corner",
-        !!lock && lkR.left >= cvR.left && lkR.top >= cvR.top &&
-          lkR.right <= cvR.right && lkR.bottom <= cvR.bottom &&
-          cvR.right - lkR.right < 60 && cvR.bottom - lkR.bottom < 60,
-        lkR && `right gap ${(cvR.right - lkR.right).toFixed(0)},` +
-          ` bottom gap ${(cvR.bottom - lkR.bottom).toFixed(0)}`);
-      ok("canvas", "locked first: the padlock closed",
-        !!lock && !lock.classList.contains("unlocked") &&
-          lock.title === "unlock the view");
+      ok("canvas", "no lock pill — one camera language",
+        !doc.querySelector(".codex-lock"), "the reader owns it");
       // the camera's zoom read off the renderer's own <g> — the
       // svg's first g stops being the view root once overlays
       // join it, and a selection TURN rotates the matrix, so
@@ -151,13 +139,9 @@
         return m ? Math.hypot(m.a, m.b) : 0;
       };
       const kFit = kOf();
-      svgC.dispatchEvent(new win.WheelEvent("wheel",
-        { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -480 }));
-      ok("canvas", "locked, the wheel moves nothing",
-        Math.abs(kOf() - kFit) < 1e-6);
-      // the depth ghosting flips with the lock: fixed, the rings
-      // beyond the framed layer are ghosts; freed, every ring
-      // wears full strength (the reader roams them all)
+      // no depth ghosting ever: no fixed view remains, so the
+      // rings beyond the framed layer wear full strength from
+      // the boot itself (the reader roams them all)
       const deepOp = () => {
         const P = (R.layout && R.layout.nodes) || {};
         for (const [id, p] of Object.entries(P)) {
@@ -167,18 +151,9 @@
         }
         return null;
       };
-      const oFixed = deepOp();
-      lock.click();
-      await wait(250);
-      const oFree = deepOp();
-      ok("canvas", "the fixed view ghosts the deep rings",
-        oFixed != null && parseFloat(oFixed) < .5, String(oFixed));
-      ok("canvas", "the free camera lights every ring",
-        oFree != null && parseFloat(oFree) >= .95, String(oFree));
-      ok("canvas", "a click swings the padlock open",
-        lock.classList.contains("unlocked") &&
-          lock.title === "lock the view" &&
-          getComputedStyle(lock.querySelector(".un")).display !== "none");
+      const oBoot = deepOp();
+      ok("canvas", "no ring is ghosted — full strength at boot",
+        oBoot != null && parseFloat(oBoot) >= .95, String(oBoot));
       // a plain wheel pans from the boot framing itself — no
       // zoom-in needed first (the reader arrives, scrolls, moves)
       {
@@ -389,14 +364,18 @@
       await wait(700);
       ok("canvas", "a double click glides back to the fit",
         Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
-      lock.click();
-      await wait(700);
-      ok("canvas", "locking returns the fixed view",
-        !lock.classList.contains("unlocked") &&
-          Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
     }
 
     for (const bid of Object.keys(EXPECT)) {
+      // every bundle starts from the same place — the pane
+      // down, the camera at home. The bundle before leaves its
+      // own focus framing behind, and a deselect never
+      // recenters the reader's camera anymore: the double
+      // click is the one explicit home
+      await deselect();
+      doc.querySelector("svg.codex").dispatchEvent(
+        new win.MouseEvent("dblclick", { bubbles: true, cancelable: true }));
+      await wait(700);
       const ex = EXPECT[bid];
       await openBadge(bid);
       const svg = doc.querySelector("svg.lit-graph");

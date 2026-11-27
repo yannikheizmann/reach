@@ -23,7 +23,6 @@ export const Renderer = {
     this.el = el;
     this.t = ctx.app.registry.resolve("Theme").tokens();
     this.view = { k: 1, x: 0, y: 0 };
-    this.locked = true;          // the FIXED view is the default
     this._fitR = 0;
     this._home = null;
     // text measurement: the same font the page uses, real metrics
@@ -36,36 +35,19 @@ export const Renderer = {
                font-family:var(--font);user-select:none"><g></g></svg>`);
     this.svg = el.querySelector("svg.codex");
     this.g = this.svg.firstElementChild;
-    // the camera's lock: a quiet pill at the canvas's bottom-
-    // right corner, drawn icons (fonts never center glyphs) —
-    // a closed padlock while the view is fixed, an open one
-    // once the camera is the reader's
-    el.insertAdjacentHTML("beforeend",
-      `<button class="codex-lock" title="unlock the view"` +
-      ` aria-label="unlock the view">` +
-      `<svg class="lk" viewBox="0 0 24 24" fill="none"` +
-      ` stroke="currentColor" stroke-width="2"` +
-      ` stroke-linecap="round" stroke-linejoin="round">` +
-      `<rect x="5" y="11" width="14" height="9" rx="2"/>` +
-      `<path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>` +
-      `<svg class="un" viewBox="0 0 24 24" fill="none"` +
-      ` stroke="currentColor" stroke-width="2"` +
-      ` stroke-linecap="round" stroke-linejoin="round">` +
-      `<rect x="5" y="11" width="14" height="9" rx="2"/>` +
-      `<path d="M8 11V7a4 4 0 0 1 7.7-1.4"/></svg></button>`);
-    this._lockBtn = el.querySelector(".codex-lock");
-    this._lockBtn.addEventListener("click",
-      () => this._setLocked(!this.locked));
     this._bindPointer();
     new ResizeObserver(() => {
       // the pane resizes in flight (the detail panel opening,
-      // the rail folding animate the grid): a selection's
-      // framing — and the hub fit the camera rests at — must
-      // track the pane to its final width, frame by frame. A
-      // reader-moved camera (deeper zoom, panned away) is
-      // exactly that: left where the reader put it
-      if (this._laid && (this.locked || this._focus || this._atHome()))
-        this.fit();
+      // the rail folding animate the grid). A reader-moved
+      // camera is left exactly where the reader put it; one
+      // resting at home — or owned by a selection — tracks the
+      // pane, but never frame by frame: retargeting a tween
+      // mid-flight reads as the picture bouncing around. The
+      // fit waits for the geometry to settle, then glides once
+      // in its own 460ms language
+      if (!this._laid || !(this._focus || this._atHome())) return;
+      clearTimeout(this._fitT);
+      this._fitT = setTimeout(() => this.fit(), 180);
     }).observe(el);
   },
 
@@ -245,30 +227,14 @@ export const Renderer = {
       if (p && p.sat && p.owner != null && lit.has(p.owner)) return 1;
       return DIM;
     };
-    // the fixed view's depth fade: rings beyond the framed layer
-    // turn to ghosts, brighter towards the middle. An attribute
-    // chip inherits its OWNER's layer — it sits beside it. The
-    // FREE camera lifts it: the reader roams every ring, so all
-    // of them wear full strength (the hover spine keeps its
-    // live dim — the ghost value just loses the layer fade)
-    const free = !this.locked;
-    const fx = t.fixed || { fade: [1, 1, .32, .08, .02] };
-    const fadeOf = (d) => free ? 1 :
-      fx.fade[Math.max(0, Math.min(d, fx.fade.length - 1))];
-    const layerOf = (id) => {
-      const p = P[id];
-      if (!p) return 0;
-      if (p.sat && p.owner != null && P[p.owner])
-        return P[p.owner].depth;
-      return p.depth;
-    };
+    // no depth fade: the camera is the reader's, every ring is
+    // theirs to roam, so all of them wear full strength. The
+    // hover spine keeps its live dim — a node's ghost value
+    // carries only its own status fade (a parked one stays
+    // faded in any spine)
     const opStr = (id) => {
       const d = dimOf(id);
-      // a lit spine node wears its color at FULL strength — the
-      // depth ghosting yields to the selection; off-spine nodes
-      // keep their ring fade underneath the grey
-      const o = (lit.size && d === 1 ? 1 : fadeOf(layerOf(id))) *
-        ((t.nodeStyle(m, id).ss.fade ?? 1) || 1) * d;
+      const o = ((t.nodeStyle(m, id).ss.fade ?? 1) || 1) * d;
       return o < 1 ? ` opacity="${+o.toFixed(3)}"` : "";
     };
     // the hover spine works LIVE, without a redraw: every drawn
@@ -278,8 +244,7 @@ export const Renderer = {
     // sleep underneath, untouched, and clear back to them
     const ssFade = (id) => (t.nodeStyle(m, id).ss.fade ?? 1) || 1;
     const fullOf = (id) => +ssFade(id).toFixed(3);
-    const ghostOf = (id) =>
-      +(fadeOf(layerOf(id)) * ssFade(id) * DIM).toFixed(3);
+    const ghostOf = (id) => +(ssFade(id) * DIM).toFixed(3);
     this.extentAt = {};
 
     // ---- the hub first: its radius feeds the fit and the trunks ----
@@ -415,8 +380,12 @@ export const Renderer = {
     // CLOSER — until the chosen node sits exactly on the
     // horizontal through the hub, on its EAST end: the root to
     // the node's LEFT. The hub's own stack counter-rotates so
-    // the root stays upright
-    this.rot = 0;
+    // the root stays upright.
+    // The turn is STICKY: a deselect (or selecting the hub)
+    // keeps it. Unwinding it would spin the whole picture under
+    // the reader the moment a pane closes — the orientation is
+    // part of the view, and only the double-click home (the one
+    // explicit home command) resets it
     {
       const sp = selN && P[selN];
       // the hub itself never turns: it IS the pivot — a
@@ -490,14 +459,10 @@ export const Renderer = {
           `${opStr(e.to)}/>`);
       } else {
         const q = 1 - t.link.crossPull;
-        const co = (lit.size && dimOf(e.from) === 1 && dimOf(e.to) === 1
-            ? 1    // an edge inside the lit spine: full strength
-            : Math.min(fadeOf(layerOf(e.from)), fadeOf(layerOf(e.to)))) *
-          Math.min(dimOf(e.from), dimOf(e.to));
+        const co = Math.min(dimOf(e.from), dimOf(e.to));
         // the hover pass lights a cross edge only when BOTH ends
         // sit on the hovered spine
-        const gh = +(Math.min(fadeOf(layerOf(e.from)),
-          fadeOf(layerOf(e.to))) * DIM).toFixed(3);
+        const gh = +DIM.toFixed(3);
         cross.push(`<path d="M${f(a.x)},${f(a.y)}Q` +
           `${f((a.x + b.x) / 2 * q)},${f((a.y + b.y) / 2 * q)} ` +
           `${f(b.x)},${f(b.y)}" data-a="${esc(e.from)}" data-b="${esc(e.to)}"` +
@@ -688,9 +653,8 @@ export const Renderer = {
       (2 * ((this.extent || fitR * 3) + 40));
     const p = this._focus && this.layout?.nodes?.[this._focus];
     if (p) {
-      // a reader's deeper camera (unlocked) is KEPT — a
-      // selection centers, it never zooms back out; locked,
-      // the view sits at the fit zoom already
+      // a reader's deeper camera is KEPT — a selection centers,
+      // it never zooms back out
       const kk = (this._laid && this.view.k > k) ? this.view.k : k;
       // the graph has TURNED about the hub for the selection —
       // center the node where it actually sits after the turn
@@ -709,12 +673,12 @@ export const Renderer = {
     const home = this._atHome();
     this._k = k;
     this._home = { k, x: w / 2, y: h / 2 };
-    // the reader's free camera is never recentered: a background
-    // click (the deselect) keeps zoom and pan exactly where they
-    // are — only the turn, if any, rides home. Locking, the
-    // boot, a resize while at home, and the explicit dblclick
-    // home still frame the hub fit
-    if (!this._laid || this.locked || home || this._homeNow)
+    // the reader's camera is never recentered: a background
+    // click (the deselect) keeps zoom, pan, AND turn exactly
+    // where they are. The boot, a resize while at home, and the
+    // explicit dblclick home (which unwinds the turn to zero)
+    // still frame the hub fit
+    if (!this._laid || home || this._homeNow)
       this._setView({ k, x: w / 2, y: h / 2 });
     else
       this._setView({ k: this.view.k, x: this.view.x,
@@ -760,24 +724,6 @@ export const Renderer = {
     return !!(h && Math.abs(this.view.k - h.k) < 1e-6 &&
       Math.abs(this.view.x - h.x) < 1e-6 &&
       Math.abs(this.view.y - h.y) < 1e-6);
-  },
-
-  /** the lock: LOCKED is the fixed framing — the graph reads
-   *  as one committed picture, a selection only pans it. UNLOCKED
-   *  hands the camera to the reader, the literature view's own
-   *  language: pinch around the pointer (the fit zoom the floor,
-   *  4× the ceiling), a plain wheel pans, a double click glides
-   *  home. Locking glides the view back to the framing. */
-  _setLocked(v) {
-    this.locked = v;
-    this._lockBtn.classList.toggle("unlocked", !v);
-    this._lockBtn.title = this._lockBtn["aria-label"] =
-      v ? "unlock the view" : "lock the view";
-    if (v) this.fit();
-    // the depth ghosting flips with the lock (the free camera
-    // wears all rings at full strength) — redraw so the change
-    // lands immediately, not on the next selection
-    this.ctx.app._update("lock");
   },
 
   /** the pinch, shared by the wheel ticks (Chrome/Firefox send
@@ -975,14 +921,12 @@ export const Renderer = {
       if (!el) return bus.emit("canvas:background-click", {});
       bus.emit("node:selected", { id: el.getAttribute("data-id") });
     });
-    // the unlocked camera — the literature view's language:
+    // the reader's camera — the literature view's language:
     // ctrl+wheel pinches around the pointer (the whole-graph fit
     // the floor, 4× the fit the ceiling), a plain wheel pans at
     // any zoom, and a double click glides back to the hub
-    // framing. LOCKED, none of this exists: the fixed view stays
-    // fixed.
+    // framing
     svg.addEventListener("wheel", (ev) => {
-      if (this.locked) return;
       ev.preventDefault();
       const b = this.el.getBoundingClientRect();
       const sx = ev.clientX - b.left, sy = ev.clientY - b.top;
@@ -1002,12 +946,10 @@ export const Renderer = {
     // the last scale: the very pinch language of the wheel
     // ticks, and preventDefault keeps Safari's page zoom out
     svg.addEventListener("gesturestart", (ev) => {
-      if (this.locked) return;
       ev.preventDefault();
       this._gs = ev.scale;
     });
     svg.addEventListener("gesturechange", (ev) => {
-      if (this.locked) return;
       ev.preventDefault();
       const b = this.el.getBoundingClientRect();
       this._pinchAt(ev.clientX - b.left, ev.clientY - b.top,
@@ -1016,15 +958,19 @@ export const Renderer = {
     });
     svg.addEventListener("gestureend", () => { this._gs = 1; });
     svg.addEventListener("dblclick", (ev) => {
-      if (this.locked) return;
       ev.preventDefault();
       // the WHOLE-graph fit — the selection itself stays put.
       // This is an explicit home command: the reader's keep-view
       // must yield (a background click keeps the camera, a
-      // double click homes it)
+      // double click homes it) — and home means the orientation
+      // too: the turn unwinds to zero along the shortest way,
+      // riding the same 460ms glide. It is the ONE reset of the
+      // orientation; a deselect keeps it (closing a pane must
+      // never spin the picture under the reader)
       const sel = this._focus;
       this._focus = null;
       this._homeNow = true;
+      this.rot = 0;
       this.fit();
       this._homeNow = false;
       this._focus = sel;
@@ -1106,7 +1052,6 @@ export const Renderer = {
   },
 
   destroy() {
-    this._lockBtn && this._lockBtn.remove();
     this.svg && this.svg.remove();
   },
 };

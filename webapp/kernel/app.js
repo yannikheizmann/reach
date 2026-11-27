@@ -140,14 +140,10 @@ export class App {
       toggle.addEventListener("click", () => {
         const closed = this._els.main.classList.toggle("rail-closed");
         toggle.setAttribute("aria-expanded", String(!closed));
-        // the fixed view refits once the rail's motion has ended —
-        // against the final width, not the mid-flight one.
-        // An unlocked camera is the reader's: the fold never
-        // yanks it (a double click re-fits)
-        clearTimeout(this._railT);
-        this._railT = setTimeout(() =>
-          this.renderer.locked &&
-          this.renderer.focusNode(this.state.selection), 340);
+        // the camera is the reader's: the fold never yanks it.
+        // One resting at home tracks the pane on its own (the
+        // resize observer); a moved one stays where it is —
+        // a double click re-fits
       });
       this._els.main.appendChild(toggle);
     }
