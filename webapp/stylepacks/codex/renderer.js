@@ -762,15 +762,9 @@ export const Renderer = {
       k2 = Math.max(this._kMin || this._k,
         Math.min(this._k * 4, k0 * mult));
     if (Math.abs(k2 - k0) < 1e-9) return;
-    // landing on the whole-graph floor is a beat of its own: the
-    // reader asked for the OVERVIEW — the picture glides to the
-    // middle of the window, every ring in view (the anchor's job
-    // ends there; from a panned position nothing else would)
-    if (this._kMin && k2 <= this._kMin) {
-      const { width: w, height: h } = this.el.getBoundingClientRect();
-      this._setView({ k: k2, x: w / 2, y: h / 2 });
-      return;
-    }
+    // reaching the whole-graph floor simply stops the zoom there
+    // — no recentering beat: zooming out is not a home command,
+    // and the reader's pan stays theirs
     const r = this.rot || 0, c = Math.cos(r), s = Math.sin(r);
     const dx = (sx - this.view.x) / k0, dy = (sy - this.view.y) / k0;
     const gx = c * dx + s * dy, gy = -s * dx + c * dy;
@@ -957,9 +951,11 @@ export const Renderer = {
         this._pinchAt(sx, sy, Math.exp(-ev.deltaY * .01));
       } else {
         // a plain wheel pans at any zoom — from the boot framing
-        // down to the whole-graph floor alike (the edge may
-        // always travel to the canvas center + 40px, so even the
-        // outermost node can be panned to the middle)
+        // down to the whole-graph floor alike — but NOT while a
+        // node is selected: the view is turned to the selection,
+        // and roaming away would unmoor it. Zoom stays free; only
+        // the roam is anchored
+        if (this._focus) return;
         this._panView(-ev.deltaX, -ev.deltaY);
       }
     }, { passive: false });

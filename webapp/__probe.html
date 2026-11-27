@@ -257,20 +257,21 @@
             `, center ${(b.width / 2).toFixed(0)}`);
       }
       // the zoom-out floor is the WHOLE drawn graph, not the
-      // boot framing: pinch out hard and the picture glides in —
-      // every ring in view, centered in the window
+      // boot framing: pinch out hard and the zoom stops at the
+      // floor — every ring in view — while the reader's pan
+      // stays theirs: zooming out is not a home command
       svgC.dispatchEvent(new win.WheelEvent("wheel",
         { bubbles: true, cancelable: true, ctrlKey: true, deltaY: 1e5,
           clientX: p0[0], clientY: p0[1] }));
-      await wait(700);   // the floor's centering glide (460ms)
+      await wait(300);
       ok("canvas", "the floor frames the whole graph",
         kOf() < kFit * .5 && Math.abs(kOf() - R._kMin) < R._kMin * .02,
         `${kOf().toFixed(4)}, kMin ${(R._kMin || 0).toFixed(4)}`);
       {
         const bb = R.el.getBoundingClientRect();
-        ok("canvas", "the floor centers the whole picture",
-          Math.abs(R.view.x - bb.width / 2) < 2 &&
-            Math.abs(R.view.y - bb.height / 2) < 2,
+        ok("canvas", "the floor keeps the reader's pan (no recenter)",
+          Math.abs(R.view.x - bb.width / 2) > 4 ||
+            Math.abs(R.view.y - bb.height / 2) > 4,
           `(${R.view.x.toFixed(0)},${R.view.y.toFixed(0)})` +
             ` in ${bb.width.toFixed(0)}×${bb.height.toFixed(0)}`);
       }
@@ -286,6 +287,20 @@
       ok("canvas", "a selection centers without de-zooming",
         Math.abs(kOf() - kDeep) < kDeep * .05,
         `${kOf().toFixed(3)} vs deep ${kDeep.toFixed(3)}`);
+      // while a node is selected the roam is anchored: the view
+      // is turned to the selection, and a plain wheel must not
+      // pan it away (zoom stays free — only the roam is pinned)
+      {
+        const v0 = [R.view.x, R.view.y];
+        svgC.dispatchEvent(new win.WheelEvent("wheel",
+          { bubbles: true, cancelable: true, deltaX: -160, deltaY: 0 }));
+        await wait(200);
+        ok("canvas", "a plain wheel never pans while selected",
+          Math.abs(R.view.x - v0[0]) < 1.5 &&
+            Math.abs(R.view.y - v0[1]) < 1.5,
+          `Δ(${(R.view.x - v0[0]).toFixed(1)},` +
+            `${(R.view.y - v0[1]).toFixed(1)})`);
+      }
       // a double click glides home — the selection itself stays
       svgC.dispatchEvent(new win.MouseEvent("dblclick",
         { bubbles: true, cancelable: true }));
