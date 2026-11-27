@@ -183,6 +183,36 @@ research direction. Each reserved name has one registered meaning:
 `contradicts` · `supersedes` · `reuses` · `limits` · `follows` ·
 `same-family` · `also-in`
 
+Types are free strings — the crawler passes any word through —
+but a fixed list keeps the graph's semantics consistent. Every
+edge lives in its **source's** `.edges` and reads
+**source → type → target**:
+
+- `informs` — the target shaped the source; knowledge flow.
+  *seq2seq-alignment → attention*: attention was born from it.
+- `supersedes` — the target replaced the source.
+  *transformers → recurrent-networks*.
+- `reuses` — the source borrows the target's technique.
+- `follows` — the source directly extends the target; lineage,
+  gentler than `supersedes`.
+- `answers` — the target answers the question this node poses.
+- `asks` — the source raises the question the target addresses.
+- `amends` — the target corrects or improves the source.
+- `contradicts` — the target's finding conflicts with the
+  source's claim.
+- `limits` — the source bounds the target's applicability:
+  this is where it stops working.
+- `records` — an artifact (record file, experiment output)
+  documents the target.
+- `tested-by` — the target provides the experiment or evidence
+  testing this claim.
+- `same-family` — kinship without a claim: the two belong to
+  one lineage.
+- `also-in` — the ONE inversion: reads *target is also in
+  source*. The edge lives in the additional parent's `.edges`:
+  the parent that wants the child declares it, and the child's
+  folder never needs to know (see below).
+
 ### A node with several homes
 
 A topic that belongs under several parents keeps ONE home in the
