@@ -313,6 +313,57 @@
       // again — the fit zoom itself)
       ok("canvas", "deselecting returns the hub framing",
         Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
+      // the brand IS the root: clicking it opens the hub's own
+      // view — the same visit a hub click makes
+      {
+        doc.querySelector(".hdr-brand").click();
+        await wait(500);
+        ok("canvas", "the brand opens the root's pane",
+          win.__rvApp.state.selection ===
+            win.__rvApp.state.model.rootId() &&
+            doc.querySelector("#app-main").classList
+              .contains("detail-open"),
+          `sel ${win.__rvApp.state.selection}`);
+        // the brand is ONE hit surface: the circle around the
+        // logo, the space between mark and wordmark, and the
+        // row below the mark — no dead air anywhere
+        {
+          const lg = doc.querySelector(".hdr-logo");
+          const wm = doc.querySelector(".hdr-brand .wordmark");
+          const lr = lg.getBoundingClientRect();
+          const wr = wm.getBoundingClientRect();
+          const aa = 11.25 * Math.PI / 180;   // between two petals
+          const pts = [
+            ["petal gap", lr.left +
+              (108 * Math.cos(aa) + 118) / 236 * lr.width,
+             lr.top + (108 * Math.sin(aa) + 118) / 236 * lr.height],
+            ["mark-to-text", (lr.right + wr.left) / 2,
+             (lr.top + lr.bottom) / 2],
+            ["below the mark", (lr.left + lr.right) / 2,
+             lr.bottom + 2]];
+          const dead = pts.filter(([, x, y]) => {
+            const el = doc.elementFromPoint(x, y);
+            return !(el && el.closest && el.closest(".hdr-brand"));
+          });
+          ok("canvas", "the brand is one continuous hit surface",
+            dead.length === 0,
+            dead.map(d => d[0]).join(", ") || "whole row");
+          // and the brand ANSWERS: hovering darkens mark and
+          // wordmark — the rule must be present (a synthetic
+          // pointer never trips :hover, the lit lens checks its
+          // chip the same way)
+          const answers = [...doc.styleSheets].some(ss => {
+            try {
+              return [...ss.cssRules].some(r => r.selectorText &&
+                r.selectorText.includes(".hdr-brand:hover"));
+            } catch (e) { return false; }
+          });
+          ok("canvas", "the brand answers the pointer",
+            answers, "no hover rule");
+        }
+        await deselect();
+        await wait(400);
+      }
       // with nothing selected, a background click never recenters
       // the reader's camera: pan somewhere, click the background,
       // the zoom and pan stay exactly where they are
@@ -334,6 +385,108 @@
           `panned ${(v0[0] - v00[0]).toFixed(0)}, kept ` +
             `Δ(${(v1[0] - v0[0]).toFixed(1)},` +
             `${(v1[1] - v0[1]).toFixed(1)})`);
+      }
+      // ---- the dotted web: cross arcs SLEEP at rest — the
+      //      resting picture stays clean. Hovering a node
+      //      surfaces exactly its own arcs and keeps the nodes
+      //      they reference lit; leaving puts the web back to
+      //      sleep ----
+      {
+        const m = win.__rvApp.state.model;
+        const gOf = (id) =>
+          doc.querySelector(`svg.codex g[data-id="${id}"]`);
+        const wouldSpine = (h) => new Set([h, m.rootId(),
+          ...m.subtree(h), ...m.ancestors(h)]);
+        const arcOp = (el) => +getComputedStyle(el).opacity;
+        const edge = [...m.edges()].find(e => e.type !== "contains" &&
+          gOf(e.from) && gOf(e.to) &&
+          arcOp(gOf(e.from)) === 1 && arcOp(gOf(e.to)) === 1 &&
+          !wouldSpine(e.from).has(e.to));
+        if (edge) {
+          const arcs = [...doc.querySelectorAll("svg.codex path[data-a]")];
+          const opOf = (el) => +getComputedStyle(el).opacity;
+          ok("canvas", "the dotted web sleeps at rest",
+            arcs.length > 0 && arcs.every(a => opOf(a) === 0),
+            `${arcs.length} arcs, ` +
+              `${arcs.filter(a => opOf(a) > 0).length} awake`);
+          gOf(edge.from).dispatchEvent(new win.PointerEvent(
+            "pointerover", { bubbles: true }));
+          await wait(700);
+          const h = edge.from;
+          const mine = arcs.filter(a => a.dataset.a === h ||
+            a.dataset.b === h);
+          ok("canvas", "hover surfaces the node's own arcs",
+            mine.length > 0 &&
+              arcs.filter(a => opOf(a) > 0).length === mine.length,
+            `${arcs.filter(a => opOf(a) > 0).length} of ` +
+              `${arcs.length}, ${mine.length} its own`);
+          // the far end rides the lit set while the rest ghosts
+          const spine = wouldSpine(h);
+          const xr = new Set([edge.to]);
+          for (const a of arcs) {
+            if (a.dataset.a === h) xr.add(a.dataset.b);
+            else if (a.dataset.b === h) xr.add(a.dataset.a);
+          }
+          const ghost = [...doc.querySelectorAll("svg.codex g[data-id]")]
+            .filter(g => !g.classList.contains("badge"))
+            .find(g => {
+              const i2 = g.getAttribute("data-id");
+              return i2 !== h && !spine.has(i2) && !xr.has(i2);
+            });
+          ok("canvas", "the referenced node stays lit, the rest ghosts",
+            opOf(gOf(edge.to)) === 1 && ghost && opOf(ghost) === .15,
+            `far ${opOf(gOf(edge.to))}, ghost ${ghost && opOf(ghost)}`);
+          // ...but its tree edge does NOT: the reference lights
+          // the node alone — the path into it stays a ghost
+          const pe = doc.querySelector(
+            `svg.codex path[data-to="${CSS.escape(edge.to)}"]`);
+          ok("canvas", "hover lights the node, not its edge",
+            !!pe && opOf(pe) < .2,
+            `edge ${pe && opOf(pe)}`);
+          svgC.dispatchEvent(new win.PointerEvent("pointerleave"));
+          await wait(700);
+          ok("canvas", "leaving puts the web back to sleep",
+            arcs.every(a => opOf(a) === 0),
+            `${arcs.filter(a => opOf(a) > 0).length} stuck`);
+        }
+      }
+      // ---- "open in new tab" speaks the PANE's language: the
+      //      node menu pushes a fresh tab into the strip —
+      //      never a browser tab — and the graph follows its
+      //      selection; closing the tab puts the world back ----
+      {
+        const g = doc.querySelector(
+          'svg.codex g[data-id]:not(.badge):not([data-id="."])');
+        if (g) {
+          const nid2 = g.getAttribute("data-id");
+          const n0 = doc.querySelectorAll(".tab").length;
+          g.dispatchEvent(new win.MouseEvent("contextmenu",
+            { bubbles: true, clientX: 300, clientY: 300 }));
+          const menu = doc.querySelector(".ctx-menu");
+          const item = menu && menu.querySelector("button");
+          if (item) item.click();
+          await wait(400);
+          const tabs = [...doc.querySelectorAll(".tab")];
+          ok("canvas", "the node menu opens an in-app tab",
+            tabs.length === n0 + 1 &&
+              win.__rvApp.state.selection === nid2,
+            `${tabs.length} tabs (was ${n0}), sel ` +
+              `${win.__rvApp.state.selection}`);
+          const x = tabs[tabs.length - 1] &&
+            tabs[tabs.length - 1].querySelector(".tab-x");
+          if (x) { x.click(); await wait(400); }
+          // the tab flow turned the canvas; the turn is STICKY —
+          // only the double-click home resets it. Glide home so
+          // the world below reads the resting orientation
+          svgC.dispatchEvent(new win.MouseEvent("dblclick",
+            { bubbles: true, cancelable: true }));
+          await wait(700);
+          await deselect();
+          await wait(400);
+          ok("canvas", "closing the tab puts the strip back",
+            doc.querySelectorAll(".tab").length === n0,
+            doc.querySelectorAll(".tab").length + " tabs");
+        }
       }
       // the hub itself never turns: it IS the pivot — selecting
       // the root keeps the default orientation (the turn stays
@@ -445,20 +598,23 @@
           dead.length === 0, dead.slice(0, 3).join(" "));
       }
       // right-click the owner: its context menu offers the node
-      // as a new browser tab — the #n= deep link
+      // as a new IN-APP tab — the pane's strip, never a browser
+      // one. The push itself is proven in the canvas section;
+      // here the menu closes untouched so the walk keeps its
+      // state (the camera check below reads the walk's framing)
       {
         og.dispatchEvent(new win.MouseEvent("contextmenu",
           { bubbles: true, clientX: 300, clientY: 300 }));
         const menu = doc.querySelector(".ctx-menu");
         ok(bid, "right-click opens the node menu", !!menu);
-        let opened = null;
-        win.open = (u) => { opened = u; return null; };
-        const btn = menu && menu.querySelector("button");
-        if (btn) btn.click();
-        delete win.open;
-        ok(bid, "menu deep-links the node",
-          !!opened && opened.includes(
-            "#n=" + encodeURIComponent(ownerId)), opened);
+        const item = menu && menu.querySelector("button");
+        ok(bid, "the menu offers an in-app tab",
+          !!item && /new tab/i.test(item.textContent || ""),
+          item ? item.textContent : "missing");
+        doc.dispatchEvent(new win.PointerEvent("pointerdown",
+          { bubbles: true }));
+        ok(bid, "the menu closes without a click-through",
+          !doc.querySelector(".ctx-menu"), "still open");
       }
       const cr = doc.querySelector("svg.codex").getBoundingClientRect();
       const ow = og.getBoundingClientRect();

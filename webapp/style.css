@@ -31,13 +31,36 @@ body {
   z-index: 3;
   box-shadow: var(--shadow);
 }
-.hdr-brand { display: flex; align-items: center; gap: 14px; }
+.hdr-brand { display: flex; align-items: center; gap: 14px;
+  cursor: pointer; position: relative; }
+/* one continuous hit pane from the logo's circle to the
+   wordmark's last letter: an invisible layer over the whole
+   row — no gap between the mark and the text, no dead air
+   anywhere on the brand */
+.hdr-brand::before { content: ""; position: absolute;
+  inset: -4px -8px; }
 .hdr-logo { width: 32px; height: 32px; fill: var(--fg); }
 #app-header .wordmark {
   font-family: var(--fat); font-size: 30px; line-height: 1;
   letter-spacing: -0.012em; text-transform: lowercase;
   padding-bottom: 4px; color: var(--fg);
 }
+/* the brand is the root — it ANSWERS the pointer like any node:
+   hovering GROWS the mark (the badge dot's own language — a
+   felt lift, not a whisper) and darkens it and the wordmark the
+   reader's way (the core chip's 18% mix, the same .15s ease).
+   The petals' gaps count too: the logo's invisible envelope
+   carries the hover across its dead air */
+.hdr-logo {
+  transform-origin: center;
+  transition: fill .15s ease,
+    transform .46s cubic-bezier(.65, 0, .35, 1); }
+#app-header .wordmark { transition: color .15s ease; }
+.hdr-brand:hover .hdr-logo {
+  fill: color-mix(in srgb, var(--fg) 82%, #000);
+  transform: scale(1.3); }
+#app-header .hdr-brand:hover .wordmark {
+  color: color-mix(in srgb, var(--fg) 82%, #000); }
 /* the soft edge (as on resotec): no border — the section simply
    ends. A slight shadow grounds it, and a staggered blur ramp
    dissolves the canvas content close underneath: four strips, each

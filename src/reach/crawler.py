@@ -1276,6 +1276,16 @@ class Graph:
             html = re.sub(r'data/graph-data\.js(\?v=\w*)?',
                           "data/graph-data.js?v=" + stamp, html)
             html = self._version_modules(outdir, html)
+            # the stylesheet rides the same content-hash language:
+            # a changed style.css always gets a fresh URL, so no
+            # browser cache can replay an old look (the one link
+            # the import map cannot reach)
+            cpath = os.path.join(outdir, "style.css")
+            if os.path.exists(cpath):
+                with open(cpath, "rb") as f:
+                    cstamp = hashlib.sha256(f.read()).hexdigest()[:12]
+                html = re.sub(r'"style\.css(\?v=\w*)?"',
+                              '"style.css?v=' + cstamp + '"', html)
             with open(ipath, "w", encoding="utf-8") as f:
                 f.write(html)
         return jpath

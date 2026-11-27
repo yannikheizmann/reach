@@ -214,11 +214,22 @@ export const Renderer = {
     const selN = this._litOwner(state.selection);
     const DIM = .15;
     const lit = new Set();
+    // the surfaced CROSS-REFERENCES: their nodes light with the
+    // selection — box, badges, label — but never their tree
+    // edges. The reference is the ARC's statement; a lit path to
+    // the far node's parent would claim a lineage it does not have
+    const xlit = new Set();
     if (selN) {
       lit.add(selN);
       for (const id of m.subtree(selN)) lit.add(id);
       for (const a of m.ancestors(selN)) lit.add(a);
       lit.add(m.rootId());
+      for (const e of m.edges())
+        if (e.type !== "contains") {
+          if (e.from === selN) xlit.add(e.to);
+          else if (e.to === selN) xlit.add(e.from);
+        }
+      for (const id of lit) xlit.delete(id);   // the spine wins
     }
     const dimOf = (id) => {
       if (!lit.size) return 1;          // nothing selected: no dim
@@ -227,13 +238,23 @@ export const Renderer = {
       if (p && p.sat && p.owner != null && lit.has(p.owner)) return 1;
       return DIM;
     };
+    // a node's own strength: the spine OR a surfaced reference —
+    // its tree edge takes dimOf alone, so a referenced node
+    // lights while the path into it stays a ghost
+    const dimNodeOf = (id) => {
+      if (dimOf(id) === 1) return 1;
+      if (xlit.has(id)) return 1;
+      const p = P[id];
+      if (p && p.sat && p.owner != null && xlit.has(p.owner)) return 1;
+      return DIM;
+    };
     // no depth fade: the camera is the reader's, every ring is
     // theirs to roam, so all of them wear full strength. The
     // hover spine keeps its live dim — a node's ghost value
     // carries only its own status fade (a parked one stays
     // faded in any spine)
-    const opStr = (id) => {
-      const d = dimOf(id);
+    const opStr = (id, dimF = dimOf) => {
+      const d = dimF(id);
       const o = ((t.nodeStyle(m, id).ss.fade ?? 1) || 1) * d;
       return o < 1 ? ` opacity="${+o.toFixed(3)}"` : "";
     };
@@ -482,15 +503,18 @@ export const Renderer = {
           `${opStr(e.to)}/>`);
       } else {
         const q = 1 - t.link.crossPull;
-        const co = Math.min(dimOf(e.from), dimOf(e.to));
-        // the hover pass lights a cross edge only when BOTH ends
-        // sit on the hovered spine
-        const gh = +DIM.toFixed(3);
+        // cross arcs SLEEP HIDDEN — the resting picture stays
+        // clean; the dotted web never smears it. They surface on
+        // demand: baked here for the SELECTION (the arcs of the
+        // chosen node, its referenced nodes kept lit), and live
+        // for the hover in _hover. Never a ghost: an arc is
+        // either shown or simply not there
+        const inSel = selN && (e.from === selN || e.to === selN);
         cross.push(`<path d="M${f(a.x)},${f(a.y)}Q` +
           `${f((a.x + b.x) / 2 * q)},${f((a.y + b.y) / 2 * q)} ` +
           `${f(b.x)},${f(b.y)}" data-a="${esc(e.from)}" data-b="${esc(e.to)}"` +
-          ` data-full="1" data-ghost="${gh}"${co < 1
-            ? ` opacity="${+co.toFixed(3)}"` : ""}/>`);
+          ` data-full="1" data-ghost="0"${inSel
+            ? "" : ` opacity="0"`}/>`);
       }
     }
 
@@ -518,7 +542,7 @@ export const Renderer = {
       const y0 = -(lines.length - 1) / 2 * lh;
       const rx = ns.shape === "square" ? 0
         : ns.shape === "rect" ? t.box.radius : h / 2;
-      const op = opStr(n.id);
+      const op = opStr(n.id, dimNodeOf);
       labs.push({ id: n.id, x: p.x, y: p.y, deg });
       // the owner's literature badges ride inside its group, at
       // the top edge of its reading frame: the dot scales about
@@ -533,7 +557,7 @@ export const Renderer = {
         // as the selection lasts — baked, not a hover fling
         const lifted = sel || selN === s.id;
         return `<g data-id="${esc(s.id)}"` +
-          ` class="badge${dimOf(s.id) < 1 ? " dim" : ""}${lifted ? " lift" : ""}">` +
+          ` class="badge${dimNodeOf(s.id) < 1 ? " dim" : ""}${lifted ? " lift" : ""}">` +
           `<title>${esc(s.n.title)} — ${esc(ns2.kc.label)}</title>` +
           `<g transform="translate(0,${f(-h / 2)})">` +
           // the stem: an invisible corridor from the node's crown
@@ -554,7 +578,7 @@ export const Renderer = {
       }).join("");
       boxes.push(`<g data-id="${esc(n.id)}"` +
         ` data-full="${fullOf(n.id)}" data-ghost="${ghostOf(n.id)}"` +
-        `${dimOf(n.id) < 1
+        `${dimNodeOf(n.id) < 1
           ? ' class="dim"' : ""}
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(rdeg)})"${op}>
         <title>${esc(n.title)} — ${esc(kc.label)}${ns.status ? " · " + esc(ns.status) : ""}</title>
@@ -891,8 +915,23 @@ export const Renderer = {
       for (const a of m.ancestors(id)) spine.add(a);
       spine.add(m.rootId());
     }
+    // the hovered node's cross-references ride along: their arcs
+    // surface and their far ends stay lit, so a hover reads the
+    // node's connections without a click
+    const xr = new Set();
+    if (id)
+      for (const el of this.svg.querySelectorAll("path[data-a]")) {
+        if (el.dataset.a === id) xr.add(el.dataset.b);
+        else if (el.dataset.b === id) xr.add(el.dataset.a);
+      }
     const P = PP;
-    const onSpine = (x) => spine.has(x) ||
+    const onSpine = (x) => spine.has(x) || xr.has(x) ||
+      (P[x] && P[x].sat && P[x].owner != null &&
+        (spine.has(P[x].owner) || xr.has(P[x].owner)));
+    // a tree edge lights on the spine ALONE: a surfaced
+    // cross-reference lights its node, never the path into it —
+    // the arc states the reference, not a claimed lineage
+    const onTree = (x) => spine.has(x) ||
       (P[x] && P[x].sat && P[x].owner != null && spine.has(P[x].owner));
     for (const el of this.svg.querySelectorAll("g[data-id]")) {
       // badges ride inside their owner's group — its opacity
@@ -906,14 +945,15 @@ export const Renderer = {
     for (const el of this.svg.querySelectorAll("path[data-to]")) {
       if (!spine.size) { el.style.opacity = ""; continue; }
       el.style.opacity =
-        onSpine(el.dataset.to) ? el.dataset.full || ""
+        onTree(el.dataset.to) ? el.dataset.full || ""
         : el.dataset.ghost || "";
     }
     for (const el of this.svg.querySelectorAll("path[data-a]")) {
-      if (!spine.size) { el.style.opacity = ""; continue; }
-      el.style.opacity =
-        onSpine(el.dataset.a) && onSpine(el.dataset.b)
-          ? el.dataset.full || "" : el.dataset.ghost || "";
+      // an arc surfaces when the hovered node is one of its
+      // ends; every other arc falls back to its baked state —
+      // hidden at rest, or the selection's own
+      const hit = id && (el.dataset.a === id || el.dataset.b === id);
+      el.style.opacity = hit ? el.dataset.full || "" : "";
     }
     // the hovered node's badges grow and rise — and the
     // SELECTION's stay presented: the baked lift survives any
@@ -1004,9 +1044,9 @@ export const Renderer = {
     });
     svg.addEventListener("pointerleave", () => this._hover(null));
     // right-click a node: its context menu — the node as a new
-    // browser tab, a #n= deep link that boots this view already
-    // open on it. Middle-click goes straight there, and the
-    // native menu never mixes with ours: the graph owns
+    // IN-APP tab in the pane's strip, the same language the
+    // pane's links speak. Middle-click goes straight there, and
+    // the native menu never mixes with ours: the graph owns
     // right-click everywhere, background included
     svg.addEventListener("contextmenu", (ev) => {
       ev.preventDefault();
@@ -1028,11 +1068,12 @@ export const Renderer = {
     });
   },
 
-  /** the node as a new browser tab: this same app, booted open
-   *  on the node through its #n= deep link */
+  /** the node as a new IN-APP tab: the pane's strip, the same
+   *  language its links speak. The kernel routes the event into
+   *  the detail panel's tab model — the graph follows with its
+   *  selection, like any other visit */
   _newTab(id) {
-    window.open(`${location.pathname}${location.search}` +
-      `#n=${encodeURIComponent(id)}`, "_blank");
+    this.ctx.bus.emit("node:newtab", { id });
   },
 
   _menu(x, y, id) {

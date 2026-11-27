@@ -127,6 +127,11 @@ export const DetailPanel = {
     this._render(node);
   },
 
+  /** the canvas speaks the strip's language too: a node menu's
+   *  "open in new tab" pushes a fresh tab here, exactly like a
+   *  pane link's middle-click */
+  openTab(id) { this._open(id, true); },
+
   hide() {
     this.el.classList.remove("open");
     // the floats the view raised on the body — the search's
@@ -1212,17 +1217,17 @@ export const DetailPanel = {
       const full = (o && o.title) || oid;
       const lines = wrap2(full);
       // an edge note rides inline only when the name took one
-      // line by itself and the note truly fits beside it. With
-      // no note, the TYPE claims the slot — an also-in row must
-      // read as the membership it is, not an anonymous strand
+      // line by itself and the note truly fits beside it. The
+      // TYPE stays dark everywhere: the agent still declares it
+      // in the data, but the view speaks pure membership — an
+      // also-in row never reads as an anonymous strand
       const note = e.note || "";
-      const typ = e.type && e.type !== "link" ? e.type : "";
-      const cap = note || (typ ? `(${typ})` : "");
+      const cap = note;
       const room = LINEW - tw(full) - 6;
       const inline = lines.length === 1 && cap &&
         twNote(cap) <= room;
       return { id: oid, dir, full, lines, cap: inline ? cap : "",
-        note, typ };
+        note };
     };
     const right = rest.filter(([, d]) => d === "out").map(mk);
     const left = rest.filter(([, d]) => d === "in").map(mk);
@@ -1284,8 +1289,7 @@ export const DetailPanel = {
       });
       inner += `<g class="conn-block" data-id="${r.id}"` +
         ` style="--hi:${hi}">` +
-        `<title>${r.typ ? esc(r.typ) + " · " : ""}${esc(r.full)}` +
-        `${r.note ? " " + esc(r.note) : ""}</title>` +
+        `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
         `${g}</g>`;
     };
     left.forEach((r, i) => emit(r, rysL[i], "l"));

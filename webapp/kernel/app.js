@@ -85,13 +85,24 @@ export class App {
         transform="rotate(${k * 22.5})"/>`;
     this._els.header.innerHTML =
       `<span class="hdr-brand">` +
-      `<svg class="hdr-logo" viewBox="-118 -118 236 236">${petals}</svg>` +
+      `<svg class="hdr-logo" viewBox="-118 -118 236 236">` +
+      // the CIRCLE around the mark: its full disc catches hover
+      // and click — fill nothing, hit all (the badge corridor's
+      // language). The pane in the css carries the hit onward
+      // to the wordmark with no gap between
+      `<circle cx="0" cy="0" r="118"` +
+      ` fill="none" pointer-events="all"/>${petals}</svg>` +
       `<span class="wordmark">reach</span></span>` +
       // the soft edge: strips below the bar that blur the canvas
       // right underneath it, each a little less and fading a little
       // later — strongest at the edge, melting away (as on resotec)
       `<span class="edge-blur" aria-hidden="true">` +
       `<i></i><i></i><i></i><i></i></span>`;
+    // the brand IS the root: clicking it opens the hub's own
+    // view on the right — the same visit a hub click makes
+    this._els.header.querySelector(".hdr-brand")
+      .addEventListener("click",
+        () => this.select(this.state.model.rootId()));
     this._els.main = document.getElementById("app-main");
     // 2. theme
     const theme = reg.resolve("Theme");
@@ -155,6 +166,8 @@ export class App {
         layouter.compute(this.state.model, this.state));
     // 7. interactions
     this.bus.on("node:selected", ({ id }) => this.select(id));
+    this.bus.on("node:newtab",
+      ({ id }) => this.detail.openTab(id));
     this.bus.on("node:open", ({ id }) => {
       this.select(id);
       this.state.focusMode && this.setFocus(id);
@@ -316,6 +329,15 @@ export class App {
       return getComputedStyle(b).display === "flex" &&
         Math.round(sb.height) <= 64 && wb.left > sb.right - 1;
     })()));
+    // the brand IS the root: its click opens the hub's pane —
+    // the same visit a hub click makes
+    {
+      this._els.header.querySelector(".hdr-brand").click();
+      checks.push(t("the brand opens the root",
+        this.state.selection === m.rootId() &&
+          this._els.main.classList.contains("detail-open"),
+        this.state.selection));
+    }
     checks.push(t("canvas mounted",
       !!(this._els.canvas.querySelector("svg, canvas"))));
     checks.push(t("startCollapsed applied",
@@ -374,6 +396,33 @@ export class App {
         backTitle === firstTitle && fwdTitle === secondTitle &&
         secondTitle !== firstTitle,
         backTitle + " | " + fwdTitle));
+      // the canvas's node menu speaks the strip's language too:
+      // "open in new tab" pushes a fresh IN-APP tab, and closing
+      // it puts the strip back — never a browser tab
+      {
+        const strip = this._els.detail.querySelector(".tab-strip");
+        const n0 = strip.querySelectorAll(".tab").length;
+        const id3 = [...this.visibleIds()].find(id =>
+          m.get(id).kind !== "literature" &&
+          id !== this.state.selection &&
+          this._els.canvas
+            .querySelector(`g[data-id="${CSS.escape(id)}"]`));
+        if (id3) {
+          this.detail.openTab(id3);
+          const tabs = strip.querySelectorAll(".tab");
+          const want3 = m.get(id3).paperTitle || m.get(id3).title;
+          checks.push(t("the menu opens an in-app tab",
+            tabs.length === n0 + 1 &&
+              this.state.selection === id3 &&
+              (strip.querySelector(".tab.active .tab-title")
+                || {}).textContent === want3,
+            `${tabs.length} tabs (was ${n0})`));
+          strip.querySelector(".tab.active .tab-x").click();
+          checks.push(t("closing the tab restores the strip",
+            strip.querySelectorAll(".tab").length === n0,
+            strip.querySelectorAll(".tab").length + " tabs"));
+        }
+      }
     }
     // folds stand OPEN by default and remember a manual say:
     // close this one, navigate away and back — it must have
@@ -429,6 +478,15 @@ export class App {
         for (const a of m.ancestors(pick))
           for (const c of m.children(a) || [])
             if (isAttr(m, c)) want.add(c);   // satellites ride lit owners
+        // the selection's CROSS-REFERENCES stay lit with their
+        // arcs: the nodes the chosen node references surface
+        // instead of ghosting with the rest
+        const crossOf = new Set();
+        for (const e of m.edges())
+          if (e.type !== "contains") {
+            if (e.from === pick) { want.add(e.to); crossOf.add(e); }
+            else if (e.to === pick) { want.add(e.from); crossOf.add(e); }
+          }
         const gs = [...this._els.canvas.querySelectorAll("g[data-id]")];
         const litIds = gs.filter(g => !g.classList.contains("dim"))
           .map(g => g.getAttribute("data-id"));
@@ -455,6 +513,60 @@ export class App {
             });
           checks.push(t("turn flips upside-down labels",
             bad.length === 0, bad.length));
+        }
+        // the dotted web SLEEPS at selection too: only the chosen
+        // node's own arcs surface, and a reference lights the
+        // NODE, never the tree edge into it. The pick may carry
+        // no references of its own — walk to one that does
+        // (after the turn check: the walk reselects, and the
+        // turn must not be read mid-glide)
+        {
+          let pid = pick;
+          if (!crossOf.size) {
+            const xe = [...m.edges()].find(e =>
+              e.type !== "contains" &&
+              this._els.canvas
+                .querySelector(`g[data-id="${CSS.escape(e.from)}"]`) &&
+              this._els.canvas
+                .querySelector(`g[data-id="${CSS.escape(e.to)}"]`));
+            if (xe) { pid = xe.from; this.select(pid); }
+          }
+          const xp = [...this._els.canvas
+            .querySelectorAll("path[data-a]")];
+          const opOf = (p) => +getComputedStyle(p).opacity;
+          const mine = xp.filter(p => p.dataset.a === pid ||
+            p.dataset.b === pid);
+          if (mine.length) {
+            checks.push(t("selection surfaces its cross arcs",
+              mine.every(p => opOf(p) > 0) &&
+              xp.filter(p => opOf(p) > 0).length === mine.length,
+              `${mine.filter(p => opOf(p) > 0).length} of ` +
+                `${mine.length}, ${xp.length} arcs`));
+            // the reference lights the NODE alone: its box stays
+            // lit while the tree edge into it stays a ghost —
+            // the arc states the reference, never a lineage
+            const spine0 = new Set([pid, m.rootId(),
+              ...m.subtree(pid), ...m.ancestors(pid)]);
+            const xe2 = mine.find(p => {
+              const far = p.dataset.a === pid
+                ? p.dataset.b : p.dataset.a;
+              return !spine0.has(far) && this._els.canvas
+                .querySelector(`g[data-id="${CSS.escape(far)}"]`);
+            });
+            if (xe2) {
+              const far = xe2.dataset.a === pid
+                ? xe2.dataset.b : xe2.dataset.a;
+              const pe = this._els.canvas
+                .querySelector(`path[data-to="${CSS.escape(far)}"]`);
+              const gb = this._els.canvas
+                .querySelector(`g[data-id="${CSS.escape(far)}"]`);
+              checks.push(t("a reference lights the node, not its edge",
+                !!pe && !!gb && !gb.classList.contains("dim") &&
+                  opOf(pe) < .2,
+                `edge ${pe && opOf(pe)}, box ` +
+                  `${gb && !gb.classList.contains("dim")}`));
+            }
+          }
         }
       }
     }
