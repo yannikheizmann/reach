@@ -93,6 +93,6 @@ export const reachWeb = {
   active: "#E5482D",            // stroke color of active nodes
   link: {
     color: "rgba(42, 0, 0, 0.28)",      // tree connectors
-    crossColor: "rgba(42, 0, 0, 0.14)",
+    crossColor: "rgba(42, 0, 0, 0.32)",
   },
 };

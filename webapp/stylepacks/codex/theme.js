@@ -124,10 +124,12 @@ export const Theme = {
         minSwing: 26,      // minimum sigmoid bend for short hops (px)
         width: 2.1, opacity: .75,   // family strands carry color now:
         //                           a touch more weight to show it
-        crossWidth: 1.7, crossOpacity: .45,
+        crossWidth: 1.9, crossOpacity: .6,
         crossColor: PROFILE.link.crossColor,
-        crossDash: "5 6",  // dashed marks the semantic edges: they
-        //                   are statements, not structure
+        crossDash: "5 5",  // dashed marks the semantic edges: they
+        //                   are statements, not structure — but they
+        //                   must stay READABLE: strong enough ink to
+        //                   trace, still clearly secondary to the tree
         crossPull: 0.35,   // how far cross-links bend to the center
       },
       label: {
