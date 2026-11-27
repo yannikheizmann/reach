@@ -218,18 +218,6 @@ export const Renderer = {
       lit.add(selN);
       for (const id of m.subtree(selN)) lit.add(id);
       for (const a of m.ancestors(selN)) lit.add(a);
-      // cross-reference parents and children are real family:
-      // selecting a branch lights the nodes other branches
-      // share with it — and their subtrees — and a shared node
-      // lights every one of its parents
-      for (const e of m.edges()) {
-        if (e.type !== "also-contains") continue;
-        if (e.from === selN) {
-          lit.add(e.to);
-          for (const id of m.subtree(e.to)) lit.add(id);
-        }
-        if (e.to === selN) lit.add(e.from);
-      }
       lit.add(m.rootId());
     }
     const dimOf = (id) => {
@@ -270,10 +258,10 @@ export const Renderer = {
     const sats = [];             // attributes: placed as a group (pass 1b)
     for (const [id, p] of Object.entries(P)) {
       if (p.depth === 0) continue;
-      const n = m.get(p.id);
-      const folded = m.hasChildren(p.id) &&
-        !m.children(p.id).some(c => visible.has(c));
-      const sel = selN === p.id;
+      const n = m.get(id);
+      const folded = m.hasChildren(id) &&
+        !m.children(id).some(c => visible.has(c));
+      const sel = selN === id;
       const size = p.depth === 1 ? t.label.branch
         : p.depth === 2 ? t.label.mid : t.label.size;
       const maxW = p.depth === 1 ? t.label.branchWidth : t.box.maxWidth;
@@ -298,8 +286,8 @@ export const Renderer = {
       // is centered on the parent's angle, which needs every
       // attribute's measured length before the first can be placed
       if (p.sat) {
-        const cz = this._chip(m, p.id);
-        sats.push({ id: p.id, p, n, w: cz.w, h: cz.h,
+        const cz = this._chip(m, id);
+        sats.push({ id, p, n, w: cz.w, h: cz.h,
           lines: [], sel, kc, size, chip: true });
         continue;
       }
@@ -314,7 +302,7 @@ export const Renderer = {
         Math.hypot(Math.abs(p.x) + h / 2, Math.abs(p.y) + h / 2) + 6);
       this.extentAt[p.depth] = Math.max(this.extentAt[p.depth] || 0,
         p.r + w / 2 + t.label.gap);
-      dims.set(id, { n, p, lines, w, h, deg, sel, kc, size, key: id });
+      dims.set(id, { n, p, lines, w, h, deg, sel, kc, size });
     }
 
     // ---- pass 1b: the attribute layer is the node's own ring. The
@@ -469,28 +457,6 @@ export const Renderer = {
           ` stroke="${tint ? tint.fill : t.link.color}" data-to="${esc(e.to)}"` +
           ` data-full="${fullOf(e.to)}" data-ghost="${ghostOf(e.to)}"` +
           `${opStr(e.to)}/>`);
-      } else if (e.type === "also-contains") {
-        // a cross-reference: the shared node's SECOND instance —
-        // placed in this parent's fan like any obvious child.
-        // The same connector grammar as a tree edge (the swing,
-        // the child's family tint), just pointed at the alias
-        // instance "<id>::<this parent>"
-        const b2 = P[e.to + "::" + e.from];
-        if (!b2) continue;   // the alias instance is not placed
-        const tint = famTint.get(e.to);
-        const da = dims.get(e.from), db = dims.get(e.to + "::" + e.from);
-        const aOut = a.r ? a.r + (da ? da.w : 0) / 2 : hub.r;
-        const bIn = b2.r - (db ? db.w : 0) / 2;
-        const a0 = a.r ? a.a : b2.a - t.link.twist;
-        const sw = Math.max((bIn - aOut) * t.link.swing,
-          t.link.minSwing);
-        const p0 = pol(a0, aOut);
-        const c0 = pol(a0, aOut + sw), c1 = pol(b2.a, bIn - sw);
-        const p1 = pol(b2.a, bIn);
-        tree.push(`<path d="M${f(p0[0])},${f(p0[1])}C${f(c0[0])},${f(c0[1])} ` +
-          `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
-          ` stroke="${tint ? tint.fill : t.link.color}" data-to="${esc(e.to)}"` +
-          ` data-full="${fullOf(e.to)}" data-ghost="${ghostOf(e.to)}"${opStr(e.to)}/>`);
       } else {
         const q = 1 - t.link.crossPull;
         const co = Math.min(dimOf(e.from), dimOf(e.to));
@@ -513,7 +479,7 @@ export const Renderer = {
     //                    every box, so the turn's flip can be
     //                    replayed per frame while the graph glides
     for (const pd of dims.values()) {
-      const { n, p, lines, w, h, deg, sel, size, key } = pd;
+      const { n, p, lines, w, h, deg, sel, size } = pd;
       const ns = t.nodeStyle(m, n.id), ss = ns.ss;
       const kc = famTint.get(n.id) || ns.kc;
       inView.kind.set(kc.label, ns);
@@ -530,7 +496,7 @@ export const Renderer = {
       const rx = ns.shape === "square" ? 0
         : ns.shape === "rect" ? t.box.radius : h / 2;
       const op = opStr(n.id);
-      labs.push({ id: key, x: p.x, y: p.y, deg });
+      labs.push({ id: n.id, x: p.x, y: p.y, deg });
       // the owner's literature badges ride inside its group, at
       // the top edge of its reading frame: the dot scales about
       // its own center (transform-origin), so the lift and grow
@@ -563,7 +529,7 @@ export const Renderer = {
           `<circle r="${f(t.chip.thick / 2 + 1)}" fill="${ns2.kc.fill}"/>` +
           `</g></g></g>`;
       }).join("");
-      boxes.push(`<g data-id="${esc(n.id)}" data-key="${esc(key)}"` +
+      boxes.push(`<g data-id="${esc(n.id)}"` +
         ` data-full="${fullOf(n.id)}" data-ghost="${ghostOf(n.id)}"` +
         `${dimOf(n.id) < 1
           ? ' class="dim"' : ""}
@@ -603,8 +569,8 @@ export const Renderer = {
     // <g> at hand, and the hub's counter-rotation group too
     {
       const byId = new Map();
-      for (const el of this.g.querySelectorAll("g[data-key]"))
-        byId.set(el.getAttribute("data-key"), el);
+      for (const el of this.g.querySelectorAll("g[data-id]"))
+        byId.set(el.getAttribute("data-id"), el);
       this._labs = labs.map(L => ({ ...L, el: byId.get(L.id) }));
       this._hubG = this.g.querySelector("[data-hub]");
     }
@@ -906,18 +872,6 @@ export const Renderer = {
       spine.add(id);
       for (const x of m.subtree(id)) spine.add(x);
       for (const a of m.ancestors(id)) spine.add(a);
-      // cross-reference family, like the selection spine:
-      // hovering a branch claims its shared children (and
-      // their subtrees); hovering a shared node lights every
-      // branch that parents it
-      for (const e of m.edges()) {
-        if (e.type !== "also-contains") continue;
-        if (e.from === id) {
-          spine.add(e.to);
-          for (const x of m.subtree(e.to)) spine.add(x);
-        }
-        if (e.to === id) spine.add(e.from);
-      }
       spine.add(m.rootId());
     }
     const P = PP;
