@@ -51,9 +51,32 @@ export const Layouter = {
     const o = Object.assign({}, DEFAULTS, options);
     const root = model.rootId();
     const order = state && state.order;   // from the Orderer slot
-    const kids = (id) => ((order && order.get(id)) || model.children(id))
-      .map(c => (typeof c === "string" ? c : c.id))
-      .filter(c => !visible || visible.has(c));
+    // ---- shared children (cross-references, FORMAT.md): a node
+    // with several parents is placed once per parent — an
+    // obvious child in EVERY fan, not an arc reaching across.
+    // The canonical instance (the node's own tree parent) keeps
+    // the plain id as its key; each other parent gets its own
+    // instance, keyed "<id>::<parentId>". Alias instances are
+    // BARE: children and attributes stay with the canonical
+    const sharedP = new Map();   // parent id -> [alias child ids]
+    for (const e of model.edges()) {
+      if (e.type !== "also-contains"
+          || e.from === model.parent(e.to)) continue;
+      (sharedP.get(e.from) || sharedP.set(e.from, []).get(e.from))
+        .push(e.to);
+    }
+    const nidOf = (key) => {
+      const j = key.indexOf("::");
+      return j < 0 ? key : key.slice(0, j);
+    };
+    const kids = (key) => {
+      if (key.includes("::")) return [];   // an alias instance is bare
+      const base = ((order && order.get(key)) || model.children(key))
+        .map(c => (typeof c === "string" ? c : c.id));
+      return [...base, ...(sharedP.get(key) || [])
+          .map(c => c + "::" + key)]
+        .filter(c => !visible || visible.has(nidOf(c)));
+    };
 
     // attributes (literature, experiment, claim…) never join the
     // research fan: a research node's DIRECT attributes become chips
@@ -96,24 +119,25 @@ export const Layouter = {
     const iR = o.innerRadius, rG = o.ringGap;
     const isLeafN = (id) => !model.hasChildren(id);
     // tangential px a node's run occupies: [chips][box][air]
-    const runPx = (id, depth) =>
-      gridPx(depth ? attrsOf(id) : []).px + (S(id) ? S(id).h : 40) + g;
+    const runPx = (key, depth) =>
+      gridPx(depth ? attrsOf(key) : []).px +
+      (S(nidOf(key)) ? S(nidOf(key)).h : 40) + g;
 
     // pre-walk (independent of radii): depths, per-ring run
     // inventories. A RUN node owns a tangential slot on its ring:
     // either a true leaf (no children at all -> the rim) or an
     // attribute-only container (chips + box on its own depth ring)
     const depthOf = {};
-    (function walk(id, d) {
-      depthOf[id] = d; maxDepth = Math.max(maxDepth, d);
-      for (const c of kids(id)) if (!isA(c)) walk(c, d + 1);
+    (function walk(key, d) {
+      depthOf[key] = d; maxDepth = Math.max(maxDepth, d);
+      for (const c of kids(key)) if (!isA(nidOf(c))) walk(c, d + 1);
     })(root, 0);
     const runPxOf = (id) => runPx(id, depthOf[id]);
     const runsAt = new Map();            // depth -> run ids on that ring
-    for (const [id, d] of Object.entries(depthOf)) {
+    for (const [key, d] of Object.entries(depthOf)) {
       if (d === 0) continue;
-      if (!kids(id).some(c => !isA(c)))
-        (runsAt.get(d) || runsAt.set(d, []).get(d)).push(id);
+      if (!kids(key).some(c => !isA(nidOf(c))))
+        (runsAt.get(d) || runsAt.set(d, []).get(d)).push(key);
     }
     const cRunsAt = (d) => (runsAt.get(d) || []).filter(id => !isLeafN(id));
     const rimMode = o.leafAlign === "rim";
@@ -121,9 +145,9 @@ export const Layouter = {
     // layer's ring and count like any other run
     const ringRunsAt = (d) => rimMode ? cRunsAt(d) : (runsAt.get(d) || []);
     const radialAll = new Map();         // depth -> longest box (px)
-    for (const [id, d] of Object.entries(depthOf)) {
+    for (const [key, d] of Object.entries(depthOf)) {
       if (d === 0) continue;
-      const w = S(id) ? S(id).w : 160;
+      const w = S(nidOf(key)) ? S(nidOf(key)).w : 160;
       radialAll.set(d, Math.max(radialAll.get(d) || 0, w));
     }
     const runMaxAt = (d) => { const rs = ringRunsAt(d);
@@ -131,7 +155,7 @@ export const Layouter = {
     const radialMaxAt = (d) => { const rs = ringRunsAt(d);
       return rs.length ? Math.max(...rs.map(id => S(id) ? S(id).w : 160)) : 0; };
     const leaves = Object.keys(depthOf)
-      .filter(id => depthOf[id] > 0 && isLeafN(id));
+      .filter(key => depthOf[key] > 0 && isLeafN(nidOf(key)));
     const leafRun = new Map(leaves.map(id => [id, runPxOf(id)]));
     const runMax = leaves.length
       ? Math.max(...leaves.map(id => leafRun.get(id))) : 0;
@@ -186,10 +210,12 @@ export const Layouter = {
       const rim = rimAt(sc);
       const RR = (d, leaf) => (rimMode && leaf) ? rim : ringAt(d, sc);
       const bgPhi = (o.branchGap * o.leafSpacing) / RR(1, false);
-      const spanOf = (id, d) => {
-        const n = out[id] = { id, depth: d, leaf: isLeafN(id) };
-        const cs = kids(id).filter(c => !isA(c));
-        let own = d === 0 ? 0 : runPx(id, d) / Math.max(RR(d, n.leaf), 1);
+      const spanOf = (key, d) => {
+        const nid = nidOf(key);
+        const n = out[key] = { id: nid, key, depth: d,
+          alias: key.includes("::"), leaf: isLeafN(nid) };
+        const cs = kids(key).filter(c => !isA(nidOf(c)));
+        let own = d === 0 ? 0 : runPx(key, d) / Math.max(RR(d, n.leaf), 1);
         if (!cs.length && stagD.get(d) && (!rimMode || !n.leaf))
           own = (runMaxAt(d) / 2) / Math.max(RR(d, false), 1);
         if (!cs.length && rimMode && leafStag && n.leaf)
@@ -227,20 +253,21 @@ export const Layouter = {
     // same-level neighbors are two sectors apart and provably clear)
     let cursor = 0;
     const lvlCt = new Map();
-    const place = (id, d, branch) => {
-      const n = out[id];
+    const place = (key, d, branch) => {
+      const n = out[key];
       n.branch = branch;
-      const L = d ? attrsOf(id) : [];
+      const L = d ? attrsOf(key) : [];
       for (const c of L)
-        out[c] = { depth: d + 1, branch, sat: true, owner: id, leaf: true };
+        out[c] = { id: c, depth: d + 1, branch, sat: true,
+          owner: nidOf(key), leaf: true };
       n.grid = gridPx(L);
-      const cs = kids(id).filter(c => !isA(c));
+      const cs = kids(key).filter(c => !isA(nidOf(c)));
       const rr = Math.max(RR(d, n.leaf), 1);
       const sector = n.span * f;
       const a0 = cursor;
       if (!cs.length) {                   // run: [chips][box][air]
-        const h = S(id) ? S(id).h : 40;
-        const run = runPx(id, d) / rr;    // radians it truly needs
+        const h = S(nidOf(key)) ? S(nidOf(key)).h : 40;
+        const run = runPx(key, d) / rr;   // radians it truly needs
         n.run = true;
         n.a = a0 + (sector - run) / 2 + (n.grid.px + h / 2) / rr;
       } else {
@@ -254,7 +281,7 @@ export const Layouter = {
           if (d === 0) cursor += bgPhi;    // place() advances to its
         }                                  // own sector end already
         // box centers on the children, CLAMPED inside its own sector
-        const h = S(id) ? S(id).h : 40;
+        const h = S(nidOf(key)) ? S(nidOf(key)).h : 40;
         const lo = a0 + (n.grid.px + h / 2) / rr;
         const hi = a0 + sector - (h / 2 + g) / rr;
         const mid = (at[0] + at[at.length - 1]) / 2;
