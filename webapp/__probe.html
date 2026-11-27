@@ -989,6 +989,9 @@
       //      window beside the dot showing the word in its
       //      own sentence. The scope toggles title/abstract/pdf
       //      ----
+      // the title word outlives the section's braces — the
+      // wandering check later asks for it back
+      let tw = "";
       {
         const fitW = svg.viewBox.baseVal.width;
         const bar = doc.querySelector(".lit-find");
@@ -1025,7 +1028,7 @@
 
         // a real word from the first paper's title, and the
         // occurrences the bar must find across every title
-        const tw = gs[0].dataset.title.toLowerCase()
+        tw = gs[0].dataset.title.toLowerCase()
           .split(/[^a-z]+/).find(w => w && w.length > 3);
         const expT = [];
         for (const g of gs) {
@@ -1116,6 +1119,16 @@
             fw.querySelector(".lit-findwin-c").textContent
               === n0 + " hit" + (n0 === 1 ? "" : "s"),
             fw.querySelector(".lit-findwin-c").textContent);
+          // the window stands between the pointer and the
+          // graph: whatever node or keyword it covers, the
+          // hover finds the window, not them
+          const midW2 = doc.elementFromPoint(
+            fwR.left + fwR.width / 2,
+            fwR.top + fwR.height / 2);
+          ok(bid, "the window blocks the hover through",
+            getComputedStyle(fw).pointerEvents === "auto" &&
+              !!midW2 && (midW2 === fw || fw.contains(midW2)),
+            getComputedStyle(fw).pointerEvents);
         }
         if (total >= 2) {
           // the window shows the stepped hit the moment the
@@ -1352,13 +1365,38 @@
           if (ob) {
             const base5 = curG5.dataset.id.split("/").pop();
             const tip5 = curG5.dataset.title;
-            ob.click();
-            await wait(1000);
-            const t5 = doc.querySelector(".detail-title")
-              .textContent;
-            ok(bid, "the window opens its paper",
-              t5 === base5 || t5 === tip5, t5);
+            // the right-click on the link raises the house
+            // menu — the same one every link in the panel
+            // speaks — offering the paper in a new tab
+            ob.dispatchEvent(new win.MouseEvent("contextmenu",
+              { bubbles: true, clientX: obR.left + 5,
+                clientY: obR.top + 5 }));
+            const menu = doc.querySelector(".ctx-menu");
+            const mi = menu &&
+              [...menu.querySelectorAll("button")]
+                .find(b2 => b2.textContent === "open in new tab");
+            ok(bid, "the link's right-click raises its menu",
+              !!mi, mi ? "offering a new tab" : "no menu");
+            if (mi) {
+              const tabsBefore =
+                doc.querySelectorAll(".tab").length;
+              mi.click();
+              await wait(1000);
+              const t5 = doc.querySelector(".detail-title")
+                .textContent;
+              ok(bid, "the window opens its paper",
+                doc.querySelectorAll(".tab").length
+                  === tabsBefore + 1 &&
+                  (t5 === base5 || t5 === tip5),
+                `${doc.querySelectorAll(".tab").length} tabs, ` +
+                  t5);
+            } else {
+              ok(bid, "the window opens its paper", false,
+                "no menu item");
+            }
           } else {
+            ok(bid, "the link's right-click raises its menu",
+              true, "no window");
             ok(bid, "the window opens its paper", true,
               "no window");
           }
@@ -1378,6 +1416,25 @@
       // ---- back into the bundle, click a paper dot ----
       await openBadge(bid);
       const svg2 = doc.querySelector("svg.lit-graph");
+      // the search the reader walked away from came back with
+      // the view: the query in the field, its carriers ringed,
+      // the counter counting — until the x lays it down
+      {
+        const bar6 = doc.querySelector(".lit-find");
+        const q6 = bar6 && bar6.querySelector(".lit-find-q");
+        const cnt6 = bar6 &&
+          bar6.querySelector(".lit-find-n");
+        ok(bid, "the search survives the wandering",
+          !!q6 && q6.value === tw &&
+            !!svg2.querySelector(".lit-found") &&
+            /^[0-9]+\/[0-9]+$/.test(cnt6.textContent),
+          q6 ? `"${q6.value}", ${cnt6.textContent}` : "no bar");
+        bar6.querySelector(".lit-find-x").click();
+        await wait(600);
+        ok(bid, "and the x lays it down",
+          !svg2.querySelector(".lit-found"),
+          "clean again");
+      }
       const g0 = svg2.querySelector("g.lit-g");
       const pid = g0.dataset.id, base = pid.split("/").pop();
       const tip = g0.dataset.title;

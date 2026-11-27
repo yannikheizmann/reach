@@ -15,6 +15,11 @@ const esc = (s) => s.replace(/&/g, "&amp;")
 // sizes or cuts a paper name speaks this size
 const LIT_FS = 11.5;
 
+// a literature search the reader walks away from is not over:
+// its query, its scopes and its walked hit wait in the
+// bundle's own memory and rise again when the view comes back
+const litSearchMem = new Map();
+
 // the folds that stand OPEN on a fresh node: the summary, both
 // connection lists, and the paper's pdf reader
 const OPEN_BY_DEFAULT = new Set(["summary", "literature", "connections", "pdf"]);
@@ -1721,6 +1726,9 @@ export const DetailPanel = {
     const findKill = () => {
       hits = []; hi = -1; stok++;
       searchPaintHook = null;       // no search: nothing to re-stamp
+      // a search laid down by hand stays down — the x and
+      // Escape end it for good, wandering does not
+      litSearchMem.delete(this._shownId);
       cnt.textContent = "";
       for (const g of papers) {
         const ring = g.querySelector(".lit-found");
@@ -1729,6 +1737,14 @@ export const DetailPanel = {
       for (const el of [...papers, ...kws, ...arcs,
         ...cites, ...affs]) el.style.opacity = "";
       if (fwin) { fwin.remove(); fwin = null; }
+    };
+    // whatever the search is right now goes into the bundle's
+    // memory: the query in the field, the scopes ticked, and
+    // where the walk stands
+    const saveMem = () => {
+      if (this._shownId == null) return;
+      litSearchMem.set(this._shownId,
+        { q: qEl.value, scopes: [...scopes], hi });
     };
     // the window beside the dot: which field, and the word in
     // its own sentence — the match keeps its true case. Built
@@ -1772,11 +1788,26 @@ export const DetailPanel = {
         (h.e + 90 < h.text.length ? " …" : "") +
         `</div>` +
         `<span class="lit-findwin-open">paper ↗</span>`;
-      fwin.querySelector(".lit-findwin-open")
-        .addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          this._open(h.g.dataset.id, false);
-        });
+      const lnk = fwin.querySelector(".lit-findwin-open");
+      lnk.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        this._open(h.g.dataset.id, false);
+      });
+      // the link speaks the house right-click: the same menu
+      // every other link in the panel raises, offering the
+      // paper in a new tab — and the middle click that goes
+      // straight there
+      fwin.addEventListener("contextmenu", (ev) => {
+        if (!ev.target.closest(".lit-findwin-open")) return;
+        ev.preventDefault();
+        this._menu(ev.clientX, ev.clientY, h.g.dataset.id);
+      });
+      fwin.addEventListener("auxclick", (ev) => {
+        if (ev.button !== 1 ||
+            !ev.target.closest(".lit-findwin-open")) return;
+        ev.preventDefault();
+        this._open(h.g.dataset.id, true);
+      });
       document.body.appendChild(fwin);
       winPlace(h);
     };
@@ -1855,6 +1886,7 @@ export const DetailPanel = {
       hi = hits.length ? 0 : -1;
       cnt.textContent = hits.length
         ? (hi + 1) + "/" + hits.length : "none";
+      saveMem();
       if (hits.length) showHit();
       else if (fwin) { fwin.remove(); fwin = null; }
     };
@@ -1875,6 +1907,7 @@ export const DetailPanel = {
       if (!hits.length) return;
       hi = (hi + d + hits.length) % hits.length;
       cnt.textContent = (hi + 1) + "/" + hits.length;
+      saveMem();
       showHit();
     };
     bar.querySelector(".lit-find-prev")
@@ -1897,6 +1930,7 @@ export const DetailPanel = {
       ev.stopPropagation();
       hi = k;
       cnt.textContent = (hi + 1) + "/" + hits.length;
+      saveMem();
       showHit(false);
     }, true);
     // the x lays the whole search down and hands the keyboard
@@ -1973,6 +2007,30 @@ export const DetailPanel = {
     };
     svg.addEventListener("wheel", rewin, { passive: true });
     svg.addEventListener("dblclick", rewin);
+
+    // and what was left behind rises again: a search the
+    // reader wandered away from comes back with the view —
+    // its query in the field, its scopes ticked, its walked
+    // hit and its window. Only the x and Escape end a search
+    // for good
+    {
+      const mem = litSearchMem.get(this._shownId);
+      if (mem && mem.q) {
+        qEl.value = mem.q;
+        scopes.clear();
+        mem.scopes.forEach(s => scopes.add(s));
+        sBtn.textContent = scopeLabel();
+        const wantHi = mem.hi;
+        runSearch().then(() => {
+          if (wantHi >= 0 && wantHi < hits.length) {
+            hi = wantHi;
+            cnt.textContent = (hi + 1) + "/" + hits.length;
+            showHit();
+            saveMem();
+          }
+        });
+      }
+    }
   },
 
   /** the node's abstract: the opening text of its .meta body —
