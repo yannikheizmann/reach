@@ -247,9 +247,13 @@ export const Renderer = {
     };
     // the fixed view's depth fade: rings beyond the framed layer
     // turn to ghosts, brighter towards the middle. An attribute
-    // chip inherits its OWNER's layer — it sits beside it.
+    // chip inherits its OWNER's layer — it sits beside it. The
+    // FREE camera lifts it: the reader roams every ring, so all
+    // of them wear full strength (the hover spine keeps its
+    // live dim — the ghost value just loses the layer fade)
+    const free = !this.locked;
     const fx = t.fixed || { fade: [1, 1, .32, .08, .02] };
-    const fadeOf = (d) =>
+    const fadeOf = (d) => free ? 1 :
       fx.fade[Math.max(0, Math.min(d, fx.fade.length - 1))];
     const layerOf = (id) => {
       const p = P[id];
@@ -676,6 +680,12 @@ export const Renderer = {
       + slack;
     this._fitR = fitR;
     const k = Math.min(w, h) / (2 * fitR);
+    // the free camera's zoom-out floor: the WHOLE drawn graph —
+    // every ring the layout placed — fits the window, plus air.
+    // The boot framing (the fixed view's fit, the dblclick home)
+    // stays what it is; the reader just zooms out past it
+    this._kMin = Math.min(w, h) /
+      (2 * ((this.extent || fitR * 3) + 40));
     const p = this._focus && this.layout?.nodes?.[this._focus];
     if (p) {
       // a reader's deeper camera (unlocked) is KEPT — a
@@ -696,9 +706,19 @@ export const Renderer = {
       return this._setView(
         { k: this._k || k, x: w / 2, y: h / 2 });
     }
+    const home = this._atHome();
     this._k = k;
     this._home = { k, x: w / 2, y: h / 2 };
-    this._setView({ k, x: w / 2, y: h / 2 });
+    // the reader's free camera is never recentered: a background
+    // click (the deselect) keeps zoom and pan exactly where they
+    // are — only the turn, if any, rides home. Locking, the
+    // boot, a resize while at home, and the explicit dblclick
+    // home still frame the hub fit
+    if (!this._laid || this.locked || home || this._homeNow)
+      this._setView({ k, x: w / 2, y: h / 2 });
+    else
+      this._setView({ k: this.view.k, x: this.view.x,
+        y: this.view.y });
   },
 
   /** the view stays FIXED — no user pan or zoom — but a selection
@@ -754,6 +774,10 @@ export const Renderer = {
     this._lockBtn.title = this._lockBtn["aria-label"] =
       v ? "unlock the view" : "lock the view";
     if (v) this.fit();
+    // the depth ghosting flips with the lock (the free camera
+    // wears all rings at full strength) — redraw so the change
+    // lands immediately, not on the next selection
+    this.ctx.app._update("lock");
   },
 
   /** the pinch, shared by the wheel ticks (Chrome/Firefox send
@@ -763,7 +787,11 @@ export const Renderer = {
    *  the pointer. mult > 1 zooms in */
   _pinchAt(sx, sy, mult) {
     const k0 = this.view.k,
-      k2 = Math.max(this._k, Math.min(this._k * 4, k0 * mult));
+      // the whole-graph fit the floor, 4× the boot fit the
+      // ceiling — the reader may roam out to every ring and in
+      // to the boot framing's own magnification
+      k2 = Math.max(this._kMin || this._k,
+        Math.min(this._k * 4, k0 * mult));
     if (Math.abs(k2 - k0) < 1e-9) return;
     const r = this.rot || 0, c = Math.cos(r), s = Math.sin(r);
     const dx = (sx - this.view.x) / k0, dy = (sy - this.view.y) / k0;
@@ -941,7 +969,10 @@ export const Renderer = {
       const sx = ev.clientX - b.left, sy = ev.clientY - b.top;
       if (ev.ctrlKey) {
         this._pinchAt(sx, sy, Math.exp(-ev.deltaY * .01));
-      } else if (this.view.k > this._k * 1.001) {
+      } else {
+        // a plain wheel pans at any zoom — from the boot framing
+        // down to the whole-graph floor alike (at the floor the
+        // picture is whole and the clamp holds it still)
         this._panView(-ev.deltaX, -ev.deltaY);
       }
     }, { passive: false });
@@ -967,10 +998,15 @@ export const Renderer = {
     svg.addEventListener("dblclick", (ev) => {
       if (this.locked) return;
       ev.preventDefault();
-      // the WHOLE-graph fit — the selection itself stays put
+      // the WHOLE-graph fit — the selection itself stays put.
+      // This is an explicit home command: the reader's keep-view
+      // must yield (a background click keeps the camera, a
+      // double click homes it)
       const sel = this._focus;
       this._focus = null;
+      this._homeNow = true;
       this.fit();
+      this._homeNow = false;
       this._focus = sel;
     });
     // the hover spine: pointerover resolves on every element

@@ -155,11 +155,43 @@
         { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -480 }));
       ok("canvas", "locked, the wheel moves nothing",
         Math.abs(kOf() - kFit) < 1e-6);
+      // the depth ghosting flips with the lock: fixed, the rings
+      // beyond the framed layer are ghosts; freed, every ring
+      // wears full strength (the reader roams them all)
+      const deepOp = () => {
+        const P = (R.layout && R.layout.nodes) || {};
+        for (const [id, p] of Object.entries(P)) {
+          if (!p || p.depth < 2) continue;
+          const el = doc.querySelector(`svg.codex g[data-id="${id}"]`);
+          if (el) return el.getAttribute("opacity") ?? "1";
+        }
+        return null;
+      };
+      const oFixed = deepOp();
       lock.click();
+      await wait(250);
+      const oFree = deepOp();
+      ok("canvas", "the fixed view ghosts the deep rings",
+        oFixed != null && parseFloat(oFixed) < .5, String(oFixed));
+      ok("canvas", "the free camera lights every ring",
+        oFree != null && parseFloat(oFree) >= .95, String(oFree));
       ok("canvas", "a click swings the padlock open",
         lock.classList.contains("unlocked") &&
           lock.title === "lock the view" &&
           getComputedStyle(lock.querySelector(".un")).display !== "none");
+      // a plain wheel pans from the boot framing itself — no
+      // zoom-in needed first (the reader arrives, scrolls, moves)
+      {
+        const v0 = [R.view.x, R.view.y];
+        svgC.dispatchEvent(new win.WheelEvent("wheel",
+          { bubbles: true, cancelable: true, deltaX: 120 }));
+        ok("canvas", "a plain wheel pans at the boot fit",
+          Math.abs(R.view.x - v0[0]) > 40 || Math.abs(R.view.y - v0[1]) > 40,
+          `Δ(${(R.view.x - v0[0]).toFixed(1)},${(R.view.y - v0[1]).toFixed(1)})`);
+        svgC.dispatchEvent(new win.MouseEvent("dblclick",
+          { bubbles: true, cancelable: true }));
+        await wait(600);
+      }
       // a visible node rides the camera
       const nd = [...doc.querySelectorAll("svg.codex g[data-id]")]
         .find(g => !g.closest("[data-hub]") && !g.classList.contains("dim"));
@@ -224,6 +256,14 @@
           `traveled ${got.toFixed(0)} vs fit bound ${mFit.toFixed(0)}` +
             `, full ${mFull.toFixed(0)}`);
       }
+      // the zoom-out floor is the WHOLE drawn graph, not the
+      // boot framing: pinch out hard and every ring is in view
+      svgC.dispatchEvent(new win.WheelEvent("wheel",
+        { bubbles: true, cancelable: true, ctrlKey: true, deltaY: 1e5,
+          clientX: p0[0], clientY: p0[1] }));
+      ok("canvas", "the floor frames the whole graph",
+        kOf() < kFit * .5 && Math.abs(kOf() - R._kMin) < R._kMin * .02,
+        `${kOf().toFixed(4)}, kMin ${(R._kMin || 0).toFixed(4)}`);
       // glide home again — the selection checks start from the
       // hub framing
       svgC.dispatchEvent(new win.MouseEvent("dblclick",
@@ -248,6 +288,28 @@
       // again — the fit zoom itself)
       ok("canvas", "deselecting returns the hub framing",
         Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
+      // with nothing selected, a background click never recenters
+      // the reader's camera: pan somewhere, click the background,
+      // the zoom and pan stay exactly where they are
+      {
+        const v00 = [R.view.x, R.view.y];
+        svgC.dispatchEvent(new win.WheelEvent("wheel",
+          { bubbles: true, cancelable: true, deltaX: -160 }));
+        await wait(150);
+        const v0 = [R.view.x, R.view.y];
+        svgC.dispatchEvent(new win.MouseEvent("click",
+          { bubbles: true, cancelable: true,
+            clientX: 30, clientY: 30 }));
+        await wait(700);
+        const v1 = [R.view.x, R.view.y];
+        ok("canvas", "a background click keeps the reader's camera",
+          Math.abs(v0[0] - v00[0]) > 40 &&
+            Math.abs(v1[0] - v0[0]) < 1.5 &&
+            Math.abs(v1[1] - v0[1]) < 1.5,
+          `panned ${(v0[0] - v00[0]).toFixed(0)}, kept ` +
+            `Δ(${(v1[0] - v0[0]).toFixed(1)},` +
+            `${(v1[1] - v0[1]).toFixed(1)})`);
+      }
       // the hub itself never turns: it IS the pivot — selecting
       // the root keeps the default orientation (the turn stays
       // 0; the ring keeps its angles — the pane opening shifts
