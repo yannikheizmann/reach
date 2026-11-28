@@ -733,6 +733,13 @@ export const Renderer = {
     // open detail panel.
     const { width: w, height: h } = this.el.getBoundingClientRect();
     if (!w || !h) return;
+    // the boot's snap is armed for TWO fits: focusNode's own
+    // (the node centered) and the select redraw's refit — by
+    // then the graph has TURNED about the hub for the
+    // selection, and that framing must land in place too, or
+    // the boot still spins into place. Each fit consumes one
+    const snap = this._snap > 0;
+    if (snap) this._snap--;
     const t = this.t, fx = t.fixed || {};
     const fl = Math.max(1, fx.fitLayer || 1);
     const slack = ((t.radial && t.radial.ringGap) || 200)
@@ -763,14 +770,14 @@ export const Renderer = {
       const cw = this._settleW();
       return this._setView(
         { k: kk, x: cw / 2 - kk * rx, y: h / 2 - kk * ry },
-        !this._snap);
+        !snap);
     }
     if (this._focus) {
       // focus set but the node is not placed yet (a collapsed
       // subtree just expanded): keep the stored zoom, hub center,
       // until the next layout places the node — never clobber _k
       return this._setView(
-        { k: this._k || k, x: w / 2, y: h / 2 }, !this._snap);
+        { k: this._k || k, x: w / 2, y: h / 2 }, !snap);
     }
     const home = this._atHome();
     this._k = k;
@@ -844,11 +851,12 @@ export const Renderer = {
   focusNode(id, opts) {
     this._focus = this._litOwner(id) || null;
     // snap: land the camera with no glide — the boot's deep
-    // link opens SETTLED (a hash pasted later still glides,
-    // the Go button it is)
-    this._snap = !!(opts && opts.snap);
+    // link opens SETTLED. Armed for two fits (focusNode's own
+    // pan plus the select redraw's refit, which re-centers
+    // after the hub turn); a hash pasted later still glides,
+    // the Go button it is
+    this._snap = opts && opts.snap ? 2 : 0;
     this.fit();
-    this._snap = false;
   },
 
   /** is the camera resting at the hub fit it was last given?
