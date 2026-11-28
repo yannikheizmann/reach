@@ -725,8 +725,13 @@ export const Renderer = {
       // center the node where it actually sits after the turn
       const c = Math.cos(this.rot || 0), s = Math.sin(this.rot || 0);
       const rx = p.x * c - p.y * s, ry = p.x * s + p.y * c;
+      // the canvas the node centers in is the one the pane's
+      // opening settles to: one ride from wherever the camera
+      // rests to the node's mark — never a two-leg trip through
+      // the center of a canvas that is already gone
+      const cw = this._settleW();
       return this._setView(
-        { k: kk, x: w / 2 - kk * rx, y: h / 2 - kk * ry });
+        { k: kk, x: cw / 2 - kk * rx, y: h / 2 - kk * ry });
     }
     if (this._focus) {
       // focus set but the node is not placed yet (a collapsed
@@ -773,6 +778,35 @@ export const Renderer = {
       id = next;
     }
     return id;
+  },
+
+  /** the canvas column's width once the pane's animated opening
+   *  has settled. The live width mid-open is a lie a selection
+   *  must not center on: the node would land mid-screen under
+   *  the arriving pane — a beat toward the center — then ride a
+   *  second leg once the geometry rests. An offstage twin of
+   *  the main grid — same classes (the grid's columns live
+   *  there), no children, no transition to answer for — reads
+   *  the settled columns straight off. Falls back to the live
+   *  width whenever the grid refuses to speak */
+  _settleW() {
+    const live = this.el.getBoundingClientRect().width;
+    const main = document.getElementById("app-main");
+    if (!main || !main.parentNode) return live;
+    let probe = null;
+    try {
+      probe = main.cloneNode(false);
+      probe.style.cssText =
+        "position:fixed;left:-99999px;top:0;visibility:hidden;" +
+        "pointer-events:none;width:" +
+        main.getBoundingClientRect().width + "px;height:1px;";
+      main.parentNode.appendChild(probe);
+      const w = parseFloat(
+        (getComputedStyle(probe).gridTemplateColumns || "")
+          .split(/\s+/)[1]);
+      return isFinite(w) && w > 0 ? w : live;
+    } catch (e) { return live; }
+    finally { if (probe) probe.remove(); }
   },
 
   focusNode(id) {
