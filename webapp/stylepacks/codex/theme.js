@@ -140,11 +140,12 @@ export const Theme = {
         maxChars: 30,     // cap on chars per wrapped line = box length
         gap: 12,          // air between boxes along the ring
         rootSize: 30, rootWidth: 360,
-        // tier typography: the reach face at the hub and ring 1,
-        // the standard LaTeX voice (Latin Modern Roman — the
-        // maintained Computer Modern) on the deeper research rings
+        // one canvas voice: the standard LaTeX face (Latin
+        // Modern Roman — the maintained Computer Modern) for
+        // every node name, ring 1 included; the hub alone
+        // speaks the reach face
         rootFont: "Abril Fatface", rootWeight: 400,
-        branchFont: "Abril Fatface", branchWeight: 400,
+        branchFont: "Latin Modern Roman", branchWeight: 700,
         deepFont: "Latin Modern Roman", deepWeight: 700,
       },
       node: { typeColor: () => "#2A0000", typeColors: {},
