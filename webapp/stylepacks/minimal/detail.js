@@ -1348,6 +1348,7 @@ export const DetailPanel = {
     const PADX = 12, GAP = 12;      // side air, row gap
     const RH1 = 30, RH2 = 44, PITCH = 16;   // node heights, line pitch
     const W = 620, SIDE = 48, EDGE = 16;     // viewBox, strand run, margin
+    const MARKR = 8;   // the reach mark's petal reach, from center
     const ROOM = W / 2 - SIDE - EDGE;       // a side's whole row budget
     const LINEW = ROOM - 2 * PADX;         // ... minus the node's air
     // measure with the real fonts, so the fits are true
@@ -1442,7 +1443,15 @@ export const DetailPanel = {
     const wOf = (r) => Math.max(...r.lines.map(tw)) +
       (r.cap ? twNote(r.cap) + 6 : 0) + 2 * PADX;
     const hOf = (r) => r.lines.length === 1 ? RH1 : RH2;
-    const cx = W / 2;
+    // the ROOT's connections run one way — everything it
+    // reaches, nothing reaching back — so at mid-fold its mark
+    // would strand in a blank left half. The drawn assembly
+    // centers instead: mark and rows slide left together.
+    // Every other node keeps the dot mid-fold — its parent
+    // always rides the left, the in/out symmetry is the picture
+    let cx = W / 2;
+    if (nid === model.rootId() && !left.length && right.length)
+      cx = (W + MARKR - SIDE - Math.max(...right.map(wOf))) / 2;
     const stackH = (items) => items.reduce((s, r) => s + hOf(r), 0) +
       Math.max(0, items.length - 1) * GAP;
     const H = Math.max(stackH(left), stackH(right)) + 24;
@@ -1455,14 +1464,37 @@ export const DetailPanel = {
     };
     const rysL = stack(left), rysR = stack(right);
     // the middle dot speaks the viewed node's own color — the
-    // same fill it wears on the main graph (the hub alone stays
-    // ink: on the graph it wears the ink wash)
+    // same fill it wears on the main graph. The ROOT alone
+    // wears the reach mark instead: the same node is the hub
+    // on the graph, and the hub's story is the mark itself
+    // (still ink — the root carries no family hue anywhere)
     const onode = model.get(nid);
-    const own = nid === model.rootId() ? null
+    const isRootNid = nid === model.rootId();
+    const own = isRootNid ? null
       : (famTint && famTint.get(nid))
       || (onode && kindColor(onode.kind));
-    let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"` +
-      `${own ? ` style="--own:${own.fill}"` : ""}/>`;
+    let inner;
+    if (isRootNid) {
+      // the reach mark (website/assets/reach-mark.svg): sixteen
+      // petals about the center — big, small, medium, small...
+      const PETALS = [
+        "M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z",
+        "M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z",
+        "M0 0L34.69 2.26C44.33 2.89 59.45 5.32 69.97 10.34A11.45 11.45 0 0 0 74.9 11.45C79.3 11.45 82 7.1 82 0C82 -7.1 79.3 -11.45 74.9 -11.45A11.45 11.45 0 0 0 69.97 -10.34C59.45 -5.32 44.33 -2.89 34.69 -2.26Z",
+      ];
+      let petals = "";
+      for (let k = 0; k < 16; k++)
+        petals += `<path d="${PETALS[[0, 1, 2, 1][k % 4]]}"
+          transform="rotate(${k * 22.5})"/>`;
+      // the petals are mostly gaps, so the mark reads lighter
+      // than a solid dot — it sits at twice the dot's girth
+      const sc = MARKR / 118;
+      inner = `<g class="conn-root"
+        transform="translate(${cx},${cy}) scale(${sc})">${petals}</g>`;
+    } else {
+      inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"` +
+        `${own ? ` style="--own:${own.fill}"` : ""}/>`;
+    }
     // strands ride their own layer UNDER the nodes — a strand
     // is the connection itself, a pure drawing: it never joins
     // its node's button (no hover, no click, no pointer at all)
@@ -1488,9 +1520,14 @@ export const DetailPanel = {
         : isRoot
           ? `--frame:color-mix(in srgb, var(--fg) 6%, transparent)`
           : `--frame:color-mix(in srgb, ${kc.fill} 15%, transparent)`;
+      // the strand starts clear of whatever sits mid-fold: the
+      // dot (radius 4) gets its 2 units of air, the mark's
+      // petals (out to MARKR) get the same — no strand ever
+      // strikes the flower
+      const clear = (isRootNid ? MARKR : 4) + 2;
       const strand = side === "r"
-        ? `M ${cx + 6},${cy} C ${mx},${cy} ${mx},${ry} ${x - 6},${ry}`
-        : `M ${cx - 6},${cy} C ${mx},${cy} ${mx},${ry} ${x + w + 6},${ry}`;
+        ? `M ${cx + clear},${cy} C ${mx},${cy} ${mx},${ry} ${x - 6},${ry}`
+        : `M ${cx - clear},${cy} C ${mx},${cy} ${mx},${ry} ${x + w + 6},${ry}`;
       // the strand wears the very color its node wears on the
       // main graph — the canvas's own grammar: the tree's
       // strands carry the child's family fill, solid, so
