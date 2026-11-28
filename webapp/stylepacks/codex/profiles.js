@@ -48,10 +48,15 @@ export const reachWeb = {
     edgeGap: 10,                // margin the edges keep from the text
   },
 
-  // research strands: the families' color voice — a dark
-  // purple -> blue ramp, folded over the circle (adjacent
-  // strands color-close, opposite strands collapse; the orderer's
-  // arrangement drives it, so connected strands sit close)
+  // research strands: the families' color voice — the defined
+  // interval, pink -> lavender -> periwinkle -> teal, covered in
+  // full at any family count: with enough strands the ramp is
+  // FOLDED over the circle (adjacent strands color-close, the
+  // lightness wave keeps mirrored pairs unique); with few
+  // strands the interval walks the diametric way instead — end
+  // strands opposite each other on the circle, each side
+  // filling the middle toward the end it sits heuristically
+  // nearer (see renderer's famTint)
   family: {
     ramp: ["#F2A9BC", "#CFA9EA", "#A9B4F0", "#93DED2"],
     textShade: .42,      // text = darker hue of the family fill

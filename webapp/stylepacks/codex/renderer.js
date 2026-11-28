@@ -101,8 +101,8 @@ export const Renderer = {
         rx="${rx}" fill="${ns.kc.fill}"/>`;
     };
     const kinds = [...inView.kind.values()].map(ns => {
-      if (ns.kc.label === "research") {   // strands: the folded ramp
-        const R = P.family.ramp;
+      if (ns.kc.label === "research") {   // strands: the defined ramp
+        const R = t.profile.family.ramp;
         return `<li>${sw(`<defs><linearGradient id="fgrad" x1="0" y1="0"
           x2="1" y2="0">${R.map((c, i) =>
           `<stop offset="${+(i / (R.length - 1)).toFixed(3)}"
@@ -162,14 +162,25 @@ export const Renderer = {
     this.layout = this.ctx.app.registry.resolve("Layouter")
       .compute(m, state, { visible, options: t.radial, sizes, gap: t.label.gap });
     const P = this.layout.nodes;
-    // strand tint: every research node carries its FAMILY's hue.
-    // The purple->blue ramp is FOLDED over the circle: each
-    // family takes theta = (rank + 1/2)/n in the orderer's
-    // arrangement, t = 1 - |1 - 2*theta| — adjacent strands stay
-    // color-close anywhere on the circle (no seam), diametrically
-    // opposite strands collapse onto the same hue. Deeper nodes
-    // inherit their family's tint; attributes keep their kind
-    // colors (fill = kind stays true for chips).
+    // strand tint: every research node carries its FAMILY's hue,
+    // from the defined interval — pink -> lavender -> periwinkle
+    // -> teal — covered in full at ANY family count, in the
+    // orderer's arrangement (theta = (rank + 1/2)/n), so related
+    // strands get neighboring colors. With enough strands the
+    // ramp is FOLDED over the circle, t = 1 - |1 - 2*theta|:
+    // adjacent strands stay color-close anywhere on the circle
+    // (no seam), and the stretch lands the outermost families
+    // on the very ends — eight strands walk the whole interval
+    // out and back (the research graph rides this branch, its
+    // colors unchanged from the original system). With few
+    // strands the fold collapses onto the two ends and skips
+    // the middle (four strands wear only pink and teal) — so
+    // there the interval walks the DIAMETRIC way instead: end
+    // strands opposite each other on the circle, each side
+    // filling the middle toward the end it sits heuristically
+    // nearer (see below). Deeper nodes inherit their family's
+    // tint; attributes keep their kind colors (fill = kind
+    // stays true for chips).
     const famTint = new Map();
     {
       const root = m.rootId();
@@ -177,14 +188,34 @@ export const Renderer = {
         || m.children(root);
       const famText = t.familyText;
       const n = fams.length;
+      const fold = n >= 8;
       // centered families only reach u in [1/n, 1 - 1/n] of the
       // ramp; stretch so the outermost families land on the very
       // purple and the very blue end of the range
       const span = n > 2 ? n / (n - 2) : 1;
+      // few strands: the diametric walk. The strand at rank 0
+      // and its diametric opposite (rank mid = floor(n/2)) sit
+      // on the interval's two ends — exact opposites, never
+      // adjacent; each side walks the interval between them in
+      // (mid+1)-ths, the strand heuristically closer to an end
+      // taking the position nearer it, and every opposing pair
+      // landing on u and 1-u. Four strands hit the four ramp
+      // anchors exactly: pink, lavender, teal, periwinkle.
+      const mid = Math.floor(n / 2);
       fams.forEach((fid, r) => {
-        const u = 1 - Math.abs(1 - 2 * (r + .5) / n);
-        const fill = t.familyColor(
-          Math.max(0, Math.min(1, .5 + (u - .5) * span)), (r + .5) / n);
+        const th = (r + .5) / n;
+        let fill;
+        if (fold) {
+          fill = t.familyColor(
+            Math.max(0, Math.min(1,
+              .5 + ((1 - Math.abs(1 - 2 * th)) - .5) * span)), th);
+        } else {
+          const u = r === 0 ? 0
+            : r === mid ? 1
+            : r < mid ? r / (mid + 1)
+            : 1 - (n - r) / (mid + 1);
+          fill = t.familyColor(u);
+        }
         famTint.set(fid, {
           fill, text: famText(fill),
           label: t.kindColor("direction").label,

@@ -1410,7 +1410,7 @@ export const DetailPanel = {
       return "#" + [ch(0), ch(8), ch(4)]
         .map(v => v.toString(16).padStart(2, "0")).join("");
     };
-    // nodes that ride no family ramp (papers and other chips)
+    // nodes that ride no family hue (papers and other chips)
     // carry their kind color on the graph — take it from there
     const kindColor = this.ctx.app.registry.resolve("Theme")
       .tokens().kindColor;

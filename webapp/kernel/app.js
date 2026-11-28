@@ -240,10 +240,9 @@ export class App {
     document.body.appendChild(pre);
   }
 
-  /** ?colors=1 — the strand color debug page: the full family
-   *  ramp, the interval the fold actually uses, and every
-   *  family's position, u and hex — so the range can be judged
-   *  and tuned with eyes, not guesses */
+  /** ?colors=1 — the strand color debug page: the defined
+   *  interval and every family's place on it, with hexes — so
+   *  the range can be judged and tuned with eyes, not guesses */
   _colorsDebug() {
     const m = this.state.model;
     const t = this.registry.resolve("Theme").tokens();
@@ -251,22 +250,33 @@ export class App {
     const fams = (this.state.order && this.state.order.get(root))
       || m.children(root);
     const n = fams.length;
-    const span = n > 2 ? n / (n - 2) : 1;
     const samples = 40, bars = [];
     for (let i = 0; i < samples; i++)
       bars.push(`<span style="flex:1;background:${t.familyColor(i / (samples - 1))}"></span>`);
     const rows = fams.map((fid, r) => {
-      const u = 1 - Math.abs(1 - 2 * (r + .5) / n);
-      const uu = Math.max(0, Math.min(1, .5 + (u - .5) * span));
       const th = (r + .5) / n;
-      const hex = t.familyColor(uu, th), tx = t.familyText(hex);
+      const fold = n >= 8;
+      let u;
+      if (fold) {
+        const span = n > 2 ? n / (n - 2) : 1;
+        u = Math.max(0, Math.min(1,
+          .5 + ((1 - Math.abs(1 - 2 * th)) - .5) * span));
+      } else {
+        const mid = Math.floor(n / 2);
+        u = r === 0 ? 0
+          : r === mid ? 1
+          : r < mid ? r / (mid + 1)
+          : 1 - (n - r) / (mid + 1);
+      }
+      const hex = t.familyColor(u, fold ? th : undefined),
+        tx = t.familyText(hex);
       return `<div style="display:flex;align-items:center;gap:12px;margin:6px 0">
         <span style="width:34px;height:22px;border-radius:4px;background:${hex};
           color:${tx};display:inline-flex;align-items:center;
           justify-content:center;font-weight:600">Aa</span>
         <code style="color:${hex}">${hex}</code>
         <code style="color:${tx}">${tx}</code>
-        <span style="opacity:.55;width:210px">rank ${r} · theta ${((r + .5) / n).toFixed(3)} · u ${u.toFixed(3)} -> ${uu.toFixed(3)}</span>
+        <span style="opacity:.55;width:210px">rank ${r} · theta ${th.toFixed(3)} · u ${u.toFixed(3)}${fold ? " (folded)" : " (diametric)"}</span>
         <span style="flex:1">${((m.get(fid) || {}).title || fid).slice(0, 60)}</span>
       </div>`;
     }).join("");
@@ -274,19 +284,19 @@ export class App {
     el.id = "colors-debug";
     el.style.cssText = "position:fixed;inset:0;z-index:99;overflow:auto;" +
       "background:#14101E;color:#FFF7E0;padding:32px;font-size:13px";
-    el.innerHTML = `<h2 style="margin:0 0 4px">family ramp (full range)</h2>
-      <p style="opacity:.6;margin:0 0 12px">anchors ${t.profile.family.ramp.join(" · ")} —
-      the fold stretches the used interval to the full ramp
-      (outermost families on the very ends)</p>
+    el.innerHTML = `<h2 style="margin:0 0 4px">family interval (the defined ramp)</h2>
+      <p style="opacity:.6;margin:0 0 12px">${t.profile.family.ramp.join(" · ")} —
+      covered in full at any family count</p>
       <div style="display:flex;height:34px;border-radius:6px;overflow:hidden">${bars.join("")}</div>
       <h2 style="margin:24px 0 4px">families (n=${n}, orderer arrangement)</h2>
-      <p style="opacity:.6;margin:0 0 12px">theta = (rank + 1/2)/n; u = 1 - |1 - 2*theta| (fold);
-      u stretched by n/(n-2) = ${span.toFixed(3)}</p>
+      <p style="opacity:.6;margin:0 0 12px">theta = (rank + 1/2)/n;
+      ${n >= 8
+        ? "the fold walks the ramp out and back (adjacent strands color-close, opposite strands paired by the lightness wave) — this many strands cover the whole interval, so the original system stands"
+        : "the diametric walk — the end strands (rank 0 and its opposite) sit on the interval's two ends, each side fills the middle toward the end it sits heuristically nearer; every opposing pair lands on u and 1-u"}</p>
       ${rows}
-      <p style="opacity:.55;margin-top:20px">adjacent families color-close anywhere on the
-      circle (no seam); the lightness wave (lift = ${t.profile.family.lift}) runs one
-      period around it — opposite strands share a hue, never a lightness: every
-      color unique, the helix through color space</p>`;
+      <p style="opacity:.55;margin-top:20px">piecewise RGB between the anchors${n >= 8
+        ? "; the lightness wave (lift = " + t.profile.family.lift + ") keeps the fold's mirrored pairs unique"
+        : "; no fold, no lightness wave — with four strands every family lands on a ramp anchor exactly"}</p>`;
     document.body.appendChild(el);
   }
 
