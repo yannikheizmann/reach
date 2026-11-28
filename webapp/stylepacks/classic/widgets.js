@@ -3,6 +3,7 @@
  * goal charter, focus toggle. Each is an independent Widget
  * module implementing the kernel contract.
  */
+import { md } from "../../kernel/md.js";
 
 export const SearchWidget = {
   meta: { name: "classic/search", kind: "Widget" },
@@ -174,7 +175,7 @@ export const GoalWidget = {
     this.btn.addEventListener("click", () => {
       const m = ctx.getState().model;
       this.modal.querySelector(".goal-doc").innerHTML =
-        window.marked.parse(m.meta().goal || "_(no GOAL.md)_");
+        md(m.meta().goal || "_(no GOAL.md)_");
       this.modal.classList.add("open");
     });
   },

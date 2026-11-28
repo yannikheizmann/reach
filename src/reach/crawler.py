@@ -26,6 +26,7 @@ Usage:
 Zero third-party dependencies. Python 3.9+.
 """
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -1245,9 +1246,64 @@ class Graph:
             "edges": self.edges,
         }
 
+    def _inline_images(self, data):
+        """VS Code renders an md image against the workspace it
+        sits in; the webapp is self-contained — no project files
+        are served — so a local image is embedded as a data URI
+        at compile time, resolved from the node's own folder the
+        way a .md file resolves it. Remote URLs pass untouched;
+        a target that does not resolve (or one too heavy to
+        embed) is left for the preview to miss — the same
+        honesty as a broken link anywhere."""
+        base = self.base
+        img_re = re.compile(r'!\[([^\]]*)\]\(([^)]+)\)')
+        mimes = {".png": "image/png", ".jpg": "image/jpeg",
+                 ".jpeg": "image/jpeg", ".gif": "image/gif",
+                 ".webp": "image/webp", ".svg": "image/svg+xml",
+                 ".bmp": "image/bmp"}
+
+        def embed(text, ref_dir):
+            def sub(m):
+                alt, src = m.group(1), m.group(2).strip()
+                # remote (and protocol-relative) targets are the
+                # browser's to fetch, not ours to inline
+                if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", src) \
+                        or src.startswith("//"):
+                    return m.group(0)
+                src = urllib.parse.unquote(src.split()[0])
+                for cand in (os.path.join(ref_dir, src),
+                             os.path.join(base, src)):
+                    if os.path.isfile(cand):
+                        mt = mimes.get(
+                            os.path.splitext(cand)[1].lower())
+                        if not mt or os.path.getsize(cand) \
+                                > 8 * 1024 * 1024:
+                            return m.group(0)
+                        with open(cand, "rb") as f:
+                            b64 = base64.b64encode(
+                                f.read()).decode("ascii")
+                        return "![%s](data:%s;base64,%s)" \
+                            % (alt, mt, b64)
+                return m.group(0)
+            return img_re.sub(sub, text)
+
+        for n in data.get("nodes", []):
+            ref = os.path.join(base, n.get("path") or ".")
+            if n.get("isFile"):
+                ref = os.path.dirname(ref) or base
+            for k in ("docText", "summaryDoc", "goalDoc",
+                      "contextDoc", "logDoc", "abstract",
+                      "summary"):
+                if isinstance(n.get(k), str):
+                    n[k] = embed(n[k], ref)
+        meta = data.get("meta", {})
+        if isinstance(meta.get("goal"), str):
+            meta["goal"] = embed(meta["goal"], base)
+        return data
+
     def write(self, outdir):
         os.makedirs(os.path.join(outdir, "data"), exist_ok=True)
-        data = self.data()
+        data = self._inline_images(self.data())
         ipath = os.path.join(outdir, "index.html")
         jpath = os.path.join(outdir, "data", "graph.json")
         with open(jpath, "w", encoding="utf-8") as f:

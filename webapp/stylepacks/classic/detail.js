@@ -5,6 +5,8 @@
  * summary), its rendered content doc, its file list, and its
  * incident edges as clickable jumps.
  */
+import { md } from "../../kernel/md.js";
+
 export const DetailPanel = {
   meta: { name: "classic/markdown-panel", kind: "DetailPanel" },
 
@@ -63,7 +65,7 @@ export const DetailPanel = {
       html += `<section><h3>content` +
         `${node.doc ? ` — ${node.doc}` : ""}</h3>` +
         `<div class="detail-doc">${
-          window.marked.parse(node.docText)}</div></section>`;
+          md(node.docText)}</div></section>`;
     }
     const edges = model.incident(node.id, { tree: true });
     const link = (e, dir) =>

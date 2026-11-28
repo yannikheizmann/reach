@@ -10,6 +10,7 @@
  * sized; nodes grow to fit their content. This holds for any
  * project, any title length.
  */
+import { md } from "../../kernel/md.js";
 const esc = (s) => String(s).replace(/[&<>"]/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f = (v) => v.toFixed(1);
@@ -922,10 +923,13 @@ export const Renderer = {
   /** Hovering previews the selection's language without any of
    * its consequences: the hovered node's spine (path to the root,
    * subtree to the leaves, satellites riding lit owners) keeps
-   * its colors while everything else greys to its ghost. Purely
-   * an overlay — the baked opacities (hub view, or the active
-   * selection's spine) sleep underneath, and clearing the hover
-   * restores them without a redraw. */
+   * its colors while everything else greys to its ghost — and
+   * the SELECTED node itself rides along, never its chain:
+   * the reader's pick stays lit through any hover while the
+   * world — the pick's own spine included — greys around it.
+   * Purely an overlay — the baked opacities (hub view, or the
+   * active selection's spine) sleep underneath, and clearing
+   * the hover restores them without a redraw. */
   _hover(id) {
     if (this._hovId === id) return;
     this._hovId = id;
@@ -947,6 +951,15 @@ export const Renderer = {
       for (const a of m.ancestors(id)) spine.add(a);
       spine.add(m.rootId());
     }
+    // the pick survives any hover — the node ALONE, never its
+    // chain: hovering another chain greys the world to it, and
+    // the picked node stays lit on that stage while its own
+    // spine greys with the world. It rides only while a hover
+    // is live — a cleared pointer hands the stage back to the
+    // baked state, where the selection's full chain is lit
+    const selId = this._selId;
+    const pick = new Set();
+    if (id && selId) pick.add(selId);
     // the hovered node's cross-references ride along: their arcs
     // surface and their far ends stay lit, so a hover reads the
     // node's connections without a click
@@ -957,7 +970,7 @@ export const Renderer = {
         else if (el.dataset.b === id) xr.add(el.dataset.a);
       }
     const P = PP;
-    const onSpine = (x) => spine.has(x) || xr.has(x) ||
+    const onSpine = (x) => spine.has(x) || pick.has(x) || xr.has(x) ||
       (P[x] && P[x].sat && P[x].owner != null &&
         (spine.has(P[x].owner) || xr.has(P[x].owner)));
     // a tree edge lights on the spine ALONE: a surfaced
@@ -990,7 +1003,6 @@ export const Renderer = {
     // the hovered node's badges grow and rise — and the
     // SELECTION's stay presented: the baked lift survives any
     // hover flutter (its owner, or the badge itself, selected)
-    const selId = this._selId;
     for (const el of this.svg.querySelectorAll("g.badge")) {
       const oid = el.parentNode.getAttribute("data-id");
       el.classList.toggle("lift", oid === selId ||
@@ -1017,17 +1029,22 @@ export const Renderer = {
     const app = this.ctx.app;
     const n = id && app && app.state.model.get(id);
     if (!n) return;
-    // the summary's start as a hint: its heading drops (the
-    // title above already names the node), whitespace folds,
-    // a long document ends at an ellipsis — the card is a
-    // breath, the pane keeps the whole story
+    // the summary's start as a hint: its headings drop (the
+    // title above already names the node — a leading RUN of
+    // them, not just the first), whitespace folds, a long
+    // document ends at an ellipsis — the card is a breath, the
+    // pane keeps the whole story
     const raw = (n.summaryDoc || n.docText || "")
-      .replace(/^#[^\n]*\n+/, "").replace(/\s+/g, " ").trim();
+      .replace(/^(?:#[^\n]*\n+)+/, "").replace(/\s+/g, " ").trim();
     const sum = raw.length > 300 ? raw.slice(0, 300) + " …" : raw;
     const card = document.createElement("div");
     card.className = "lit-card";
+    // the hint renders its markdown — fat, italic, code, the
+    // math — the same language the pane speaks; a `**` never
+    // reaches a reader's eyes. Inline only: a clamped breath
+    // carries no blocks, and display math settles to inline
     card.innerHTML = `<div class="lit-card-t">${esc(n.title)}</div>` +
-      (sum ? `<div class="lit-card-s">${esc(sum)}</div>` : "");
+      (sum ? `<div class="lit-card-s">${md(sum, { inline: true })}</div>` : "");
     document.body.appendChild(card);
     this._card = card;
     this._cardId = id;

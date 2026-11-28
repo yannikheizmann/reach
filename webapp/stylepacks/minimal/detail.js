@@ -8,6 +8,7 @@
  * the fixed view; everything else also selects on the canvas.
  */
 import { createPdfView, pdfTextOf } from "./pdfview.js";
+import { md } from "../../kernel/md.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -282,7 +283,7 @@ export const DetailPanel = {
         this._tabCardTimer = setTimeout(() => {
           this._tabCardTimer = null;
           const card = document.createElement("div");
-          card.className = "lit-card";
+          card.className = "lit-card lit-tabname";
           card.innerHTML =
             `<div class="lit-card-t">${esc(span.textContent)}</div>`;
           // the card rides the pane's own coordinate space, not
@@ -295,6 +296,66 @@ export const DetailPanel = {
           card.style.position = "absolute";
           this.el.appendChild(card);
           this._tabCard = card;
+          // the card is only as wide as its name NEEDS — never a
+          // fixed slab. Shrink-to-fit alone can't do this: it
+          // measures the UNWRAPPED name, then just caps it at
+          // the max, leaving a full-width card around two short
+          // lines. So: count the lines the max allows, then
+          // binary-search the tightest width that still holds
+          // that count — the card hugs its wrapped text. The
+          // height rides the lines and the padding is
+          // symmetric, so the name sits centered both ways
+          {
+            const ct = card.firstChild;
+            const lcs = getComputedStyle(ct);
+            const lh = parseFloat(lcs.lineHeight) ||
+              1.3 * parseFloat(lcs.fontSize);
+            const ccs = getComputedStyle(card);
+            const cap = parseFloat(ccs.maxWidth) || 300;
+            const padX = parseFloat(ccs.paddingLeft) +
+              parseFloat(ccs.paddingRight);
+            const lines = (w) => {
+              card.style.width = w + "px";
+              return Math.round(
+                ct.getBoundingClientRect().height / lh);
+            };
+            // the widest unbreakable word sets the floor: a
+            // lone compound can overflow any width the search
+            // would settle on, so the card never narrows below
+            // the word it must carry
+            let wordW = 0;
+            {
+              const probe = document.createElement("span");
+              probe.style.cssText =
+                "position:absolute;visibility:hidden;" +
+                "white-space:nowrap";
+              probe.style.fontFamily = lcs.fontFamily;
+              probe.style.fontSize = lcs.fontSize;
+              probe.style.fontWeight = lcs.fontWeight;
+              probe.style.fontStyle = lcs.fontStyle;
+              probe.style.letterSpacing = lcs.letterSpacing;
+              for (const w of ct.textContent.split(/\s+/)) {
+                probe.textContent = w;
+                this.el.appendChild(probe);
+                wordW = Math.max(wordW,
+                  probe.getBoundingClientRect().width);
+              }
+              probe.remove();
+            }
+            const floor = Math.min(wordW + padX, cap);
+            const nMax = lines(cap);
+            if (nMax > 1) {
+              let lo = 0, hi = cap;
+              while (hi - lo > 2) {
+                const mid = (lo + hi) >> 1;
+                if (lines(mid) <= nMax) hi = mid;
+                else lo = mid;
+              }
+              // settle at the tightest width the lines and the
+              // widest word both allow
+              lines(Math.max(hi, floor));
+            } else card.style.width = "";
+          }
           const hr = this.el.getBoundingClientRect();
           const r = t.getBoundingClientRect();
           card.style.left = Math.max(14,
@@ -363,14 +424,16 @@ export const DetailPanel = {
     // canvas badges speak
     title.classList.toggle("t-lit", node.kind === "literature");
     const abs = el.querySelector(".detail-summary");
-    abs.textContent = this._abstract(node);
+    // the abstract renders its markdown — the pane speaks the
+    // same .md language everywhere a reader meets the text
+    abs.innerHTML = md(this._abstract(node));
     abs.hidden = !abs.textContent;
     el.querySelector(".detail-authors").hidden = true;
     // the .summary text sits in one collapsible section — the
     // open/closed state persists while browsing from node to node
     if (node.summaryDoc) {
       this._fold.hidden = false;
-      this._foldDoc.innerHTML = window.marked.parse(node.summaryDoc);
+      this._foldDoc.innerHTML = md(node.summaryDoc);
     } else {
       this._fold.hidden = true;
     }
@@ -398,10 +461,10 @@ export const DetailPanel = {
     au.textContent = who.join(" — ");
     au.hidden = !who.length;
     const abs = el.querySelector(".detail-summary");
-    const paras = (node.abstract || "").split(/\n\s*\n/)
-      .map(p => p.trim()).filter(Boolean);
-    abs.innerHTML = paras.map(p => `<p>${esc(p)}</p>`).join("");
-    abs.hidden = !paras.length;
+    // the paper's abstract renders its markdown — fat, italic,
+    // the math — the same language as every other surface
+    abs.innerHTML = md(node.abstract);
+    abs.hidden = !abs.textContent;
     this._fold.hidden = true;
     let html = this._pdfFold(node);    // every paper page carries it
     html += this._connections(node, true);
@@ -1712,7 +1775,9 @@ export const DetailPanel = {
         [n.venue, n.year].filter(Boolean).join(", ");
       if (venue) who.push(venue);
       // the abstract rides along clamped — a hint, three
-      // lines small; the paper's own page keeps the whole
+      // lines small; the paper's own page keeps the whole. It
+      // renders its markdown inline — a `**` never shows raw,
+      // display math settles to inline so the clamp holds
       const abs = (n.abstract || "").replace(/\s+/g, " ")
         .trim();
       card = document.createElement("div");
@@ -1723,7 +1788,8 @@ export const DetailPanel = {
           ? `<div class="lit-card-a">` +
             `${esc(who.join(" — "))}</div>` : "") +
         (abs
-          ? `<div class="lit-card-s">${esc(abs)}</div>` : "");
+          ? `<div class="lit-card-s">` +
+            `${md(abs, { inline: true })}</div>` : "");
       document.body.appendChild(card);
       // the card parks at the screen's bottom corner, on the
       // side — never under the cursor, where it would cover

@@ -306,6 +306,80 @@
           `Δ(${(R.view.x - v0[0]).toFixed(1)},` +
             `${(R.view.y - v0[1]).toFixed(1)})`);
       }
+      // the pick survives any hover — the node ALONE, never its
+      // chain: hovering another chain greys the world to that
+      // chain, the picked node stays lit on its stage while its
+      // own spine greys with the world
+      {
+        const sId = nd.getAttribute("data-id");
+        const mm = win.__rvApp.state.model;
+        const selG = doc.querySelector(
+          `svg.codex g[data-id="${CSS.escape(sId)}"]:not(.badge)`);
+        const chain = [...mm.ancestors(sId), ...mm.subtree(sId)]
+          .filter(x => x !== sId && x !== mm.rootId());
+        const chainIds = new Set(chain);
+        const vis = (g) => {
+          const r = g.getBoundingClientRect();
+          return r.width > 0 && r.bottom > 0 && r.top < win.innerHeight &&
+            r.right > 0 && r.left < win.innerWidth;
+        };
+        const anc = (id) => new Set(mm.ancestors(id));
+        // the hover target: a node from a DIFFERENT branch —
+        // its chain shares no member with the pick's (the root
+        // aside), so the pick's spine greys unless the hover's
+        // own references light a member legitimately
+        const other = [...doc.querySelectorAll(
+            "svg.codex g[data-id]:not(.badge):not(.dim)")]
+          .find(g => {
+            if (g === selG || g.closest("[data-hub]") || !vis(g))
+              return false;
+            const oid = g.getAttribute("data-id");
+            return !chainIds.has(oid) &&
+              ![...anc(oid)].some(a => chainIds.has(a));
+          });
+        if (selG && other) {
+          const oid = other.getAttribute("data-id");
+          const oSub = new Set(mm.subtree(oid));
+          const oXr = new Set();
+          for (const e of mm.edges())
+            if (e.type !== "contains") {
+              if (e.from === oid) oXr.add(e.to);
+              else if (e.to === oid) oXr.add(e.from);
+            }
+          const witIds = chain.filter(x => !anc(oid).has(x) &&
+            !oSub.has(x) && !oXr.has(x));
+          const wits = witIds.map(x => doc.querySelector(
+              `svg.codex g[data-id="${CSS.escape(x)}"]:not(.badge)`))
+            .filter(g => g && vis(g));
+          other.dispatchEvent(new win.PointerEvent("pointerover",
+            { bubbles: true }));
+          await wait(300);
+          const ghosted = [...doc.querySelectorAll(
+              "svg.codex g[data-id]:not(.badge)")]
+            .some(g => vis(g) && g.style.opacity === g.dataset.ghost);
+          const grey = wits.filter(g =>
+            g.style.opacity === (g.dataset.ghost || ""));
+          ok("canvas", "the pick survives a hover — the node alone",
+            selG.style.opacity === (selG.dataset.full || "") &&
+              other.style.opacity === (other.dataset.full || "") &&
+              ghosted && (!wits.length || grey.length === wits.length),
+            `sel ${selG.style.opacity}/${selG.dataset.full}, ` +
+              `hov ${other.style.opacity}, dim engaged ${ghosted}, ` +
+              `chain grey ${grey.length}/${wits.length}`);
+          svgC.dispatchEvent(new win.PointerEvent("pointerleave",
+            { bubbles: true }));
+          await wait(200);
+          // the cleared pointer hands the stage back to the
+          // bake: the selection's full chain lights again
+          ok("canvas", "clearing the hover restores the chain",
+            !wits.length ||
+              wits.every(g => g.style.opacity === "" ||
+                g.style.opacity === (g.dataset.full || "")),
+            `restored ${wits.filter(g => g.style.opacity === "" ||
+              g.style.opacity === (g.dataset.full || "")).length}` +
+              `/${wits.length}`);
+        }
+      }
       // while selected the zoom anchors to the NODE itself, not
       // the wheel's own point: the reader may pinch in and out
       // freely and the node stays on its centered mark — a pinch
@@ -494,6 +568,54 @@
             !doc.querySelector(".lit-card"), "still up");
         }
       }
+      // ---- the .md language everywhere: a node whose breath
+      //      carries ** tells it fat — on the card AND in the
+      //      pane — never raw markup in a reader's eye ----
+      {
+        const mm2 = win.__rvApp.state.model;
+        // a regular node whose breath carries a real ** pair —
+        // never a literature one: selecting it would open the
+        // lit view and turn the canvas away from the research
+        // graph. A stray unmatched ** is honest markup, not a
+        // rendering failure
+        const breath2 = (n) => ((n.summaryDoc || n.docText ||
+          n.abstract || "")
+          .replace(/^(?:#[^\n]*\n+)+/, "").replace(/\s+/g, " "))
+          .slice(0, 300);
+        const mdN = mm2.nodes().find(n =>
+          n.kind !== "literature" && /\*\*[^*]+\*\*/.test(breath2(n)));
+        const g = mdN && doc.querySelector(
+          `svg.codex g[data-id="${CSS.escape(mdN.id)}"]:not(.badge)`);
+        if (g && g.getBoundingClientRect().width > 0) {
+          g.dispatchEvent(new win.PointerEvent("pointerover",
+            { bubbles: true }));
+          await wait(200);
+          const s = doc.querySelector(".lit-card .lit-card-s");
+          ok("canvas", "the card renders its markdown",
+            !!s && !!s.querySelector("strong") &&
+              !/\*\*[^*]+\*\*/.test(s.textContent),
+            s ? "fat, not raw" : "no card");
+          svgC.dispatchEvent(new win.PointerEvent("pointerleave",
+            { bubbles: true }));
+          await wait(150);
+          // the pane speaks the same language: the selected
+          // node's abstract renders its markdown too
+          win.__rvApp.select(mdN.id);
+          await wait(400);
+          const sm = doc.querySelector(".detail-summary");
+          ok("canvas", "the pane renders its markdown",
+            !!sm && !/\*\*[^*]+\*\*/.test(sm.textContent),
+            sm ? "no raw pairs" : "no summary");
+          // the selection turned the canvas — the turn is
+          // STICKY; glide home so the world reads the resting
+          // orientation (every selecting block's epilogue)
+          svgC.dispatchEvent(new win.MouseEvent("dblclick",
+            { bubbles: true, cancelable: true }));
+          await wait(700);
+          await deselect();
+          await wait(400);
+        }
+      }
       // ---- the native grey tooltip is banned app-wide: the
       //      browser's own hover box never speaks — no svg
       //      <title>, no title attribute, anywhere in the app ----
@@ -577,6 +699,13 @@
             cut || !doc.querySelector(".lit-card"),
             cut ? "already cut" : "silent");
           if (!cut) span.style.width = "10px";
+          // force the wrap case: a name longer than the card's
+          // cap could ever hold on one line — the card must wrap
+          // it AND stay only as wide as the lines need
+          const realName = span.textContent;
+          span.textContent = "A deliberately long node title " +
+            "that outgrows the card's cap and must wrap while " +
+            "the card hugs it tightly around its lines";
           enter();
           ok("canvas", "the card waits its breath",
             !doc.querySelector(".lit-card"), "spoke at once");
@@ -594,12 +723,28 @@
                 parseFloat(ccs.borderWidth) === 0 &&
                 cr.top >= tr.bottom - 1,
               `top ${Math.round(cr.top)} under ${Math.round(tr.bottom)}`);
+            // the card hugs its name: the letters centered, the
+            // width only what the wrapped lines need — never the
+            // full slab the max would allow
+            const tcd = tc.querySelector(".lit-card-t");
+            const lcs = getComputedStyle(tcd);
+            const lh = parseFloat(lcs.lineHeight) ||
+              1.3 * parseFloat(lcs.fontSize);
+            const nL = Math.round(
+              tcd.getBoundingClientRect().height / lh);
+            const cap = parseFloat(ccs.maxWidth) || 300;
+            ok("canvas", "the tab card hugs its centered name",
+              ccs.textAlign === "center" && nL > 1 &&
+                cr.width < cap + 1,
+              `align ${ccs.textAlign}, ${nL} lines, ` +
+                `w ${Math.round(cr.width)} cap ${cap}`);
           }
           tab.dispatchEvent(new win.PointerEvent("pointerleave",
             { bubbles: true }));
           ok("canvas", "leaving the tab lays the card down",
             !doc.querySelector(".lit-card"), "still up");
           span.style.width = "";
+          span.textContent = realName;
           // the selection turned the canvas — the turn is
           // STICKY; glide home so the world reads the resting
           // orientation for the hub below (the tab flow's own
@@ -1497,6 +1642,16 @@
             !g2.querySelector("title") &&
             g2.getAttribute("aria-label") === full,
             g2.getAttribute("aria-label"));
+          // the abstract renders its markdown: fat, never a raw
+          // ** — the same .md language as every other surface
+          const nd = win.__rvApp.state.model.get(g2.dataset.id);
+          if (nd && /\*\*[^*]+\*\*/.test(nd.abstract || "")) {
+            const s2 = cardEl && cardEl.querySelector(".lit-card-s");
+            ok(bid, "the paper card renders its markdown",
+              !!s2 && !!s2.querySelector("strong") &&
+              !/\*\*[^*]+\*\*/.test(s2.textContent),
+              s2 ? "fat, not raw" : "no abstract line");
+          }
           if (cardEl) {
             const cr = cardEl.getBoundingClientRect();
             const band = svg.getBoundingClientRect();

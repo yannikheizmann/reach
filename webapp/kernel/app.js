@@ -16,6 +16,7 @@
  */
 
 import { kinds } from "../core/kinds.js";
+import { md } from "./md.js";
 
 export class EventBus {
   constructor() { this._subs = new Map(); }
@@ -617,6 +618,44 @@ export class App {
           !document.querySelector(".lit-card"), "still up"));
       }
     }
+    // the .md language speaks everywhere a reader meets text:
+    // the module renders fat, italic, and math the VS Code way,
+    // and a live hover card never shows a raw **
+    {
+      const h = md("**fat** and *lean*, $x^2$ inline", { inline: true });
+      checks.push(t("md renders fat, italic, math",
+        h.includes("<strong>fat</strong>") &&
+          h.includes("<em>lean</em>") && h.includes("katex"),
+        h.slice(0, 60)));
+      const hb = md("$$E = m c^2$$");
+      checks.push(t("md renders display math",
+        hb.includes("katex-display"), hb.slice(0, 40)));
+      // a regular node whose breath carries a real ** pair —
+      // never a literature one (its group is a badge); a stray
+      // unmatched ** is honest markup, not a rendering failure
+      const breath = (n) => ((n.summaryDoc || n.docText ||
+        n.abstract || "")
+        .replace(/^(?:#[^\n]*\n+)+/, "").replace(/\s+/g, " "))
+        .slice(0, 300);
+      const mdN = m.nodes().find(n =>
+        n.kind !== "literature" && /\*\*[^*]+\*\*/.test(breath(n)));
+      if (mdN) {
+        const g = this._els.canvas.querySelector(
+          `svg g[data-id="${CSS.escape(mdN.id)}"]:not(.badge)`);
+        if (g && g.getBoundingClientRect().width > 0) {
+          g.dispatchEvent(new PointerEvent("pointerover",
+            { bubbles: true }));
+          const card = document.querySelector(".lit-card .lit-card-s");
+          checks.push(t("the hover card renders its markdown",
+            !!card && !!card.querySelector("strong") &&
+              !/\*\*[^*]+\*\*/.test(card.textContent),
+            card ? card.textContent.slice(0, 44) : "no card"));
+          this._els.canvas.querySelector("svg")
+            .dispatchEvent(new PointerEvent("pointerleave",
+              { bubbles: true }));
+        }
+      }
+    }
     // the tab's own card: a name the strip cut short is told
     // whole on hover — the app's card, never the platform's
     // grey box; an uncut name stays silent, leaving lays it
@@ -635,6 +674,13 @@ export class App {
           cut || !document.querySelector(".lit-card"),
           cut ? "already cut" : "silent"));
         if (!cut) span.style.width = "10px";
+        // force the wrap case: the name must wrap inside the
+        // card — and the card must stay only as wide as its
+        // wrapped lines need
+        const realName = span.textContent;
+        span.textContent = "A deliberately long node title " +
+          "that outgrows the card's cap and must wrap while " +
+          "the card hugs it tightly around its lines";
         enter();
         // the breath: the card never speaks at once — a quick
         // pass over the tab stays silent, the native boxes'
@@ -647,11 +693,97 @@ export class App {
         checks.push(t("hovering a cut tab shows its card",
           !!tc && tc.textContent.includes(span.textContent),
           tc ? tc.textContent.slice(0, 44) : "no card"));
+        if (tc) {
+          const ccs = getComputedStyle(tc);
+          const tcd = tc.querySelector(".lit-card-t");
+          const lcs = getComputedStyle(tcd);
+          const lh = parseFloat(lcs.lineHeight) ||
+            1.3 * parseFloat(lcs.fontSize);
+          const nL = Math.round(
+            tcd.getBoundingClientRect().height / lh);
+          const cap = parseFloat(ccs.maxWidth) || 300;
+          checks.push(t("the tab card hugs its centered name",
+            ccs.textAlign === "center" && nL > 1 &&
+              tc.getBoundingClientRect().width < cap + 1,
+            `align ${ccs.textAlign}, ${nL} lines, cap ${cap}`));
+        }
         tab.dispatchEvent(new PointerEvent("pointerleave",
           { bubbles: true }));
         checks.push(t("leaving the tab lays the card down",
           !document.querySelector(".lit-card"), "still up"));
         span.style.width = "";
+        span.textContent = realName;
+      }
+    }
+    // the pick survives any hover — the node ALONE, never its
+    // chain: hovering another chain greys the world to that
+    // chain, the picked node stays lit on its stage while its
+    // own spine greys with the world; the pointer never erases
+    // the pick
+    {
+      const sel = this.state.selection;
+      const selG = sel && this._els.canvas.querySelector(
+        `g[data-id="${CSS.escape(sel)}"]:not(.badge)`);
+      const chain = sel ? [...m.ancestors(sel), ...m.subtree(sel)]
+        .filter(x => x !== sel && x !== m.rootId()) : [];
+      const chainIds = new Set(chain);
+      const vis = (g) => g.getBoundingClientRect().width > 0;
+      const anc = (id) => new Set(m.ancestors(id));
+      // the hover target: a node from a DIFFERENT branch — its
+      // chain shares no member with the pick's (the root aside),
+      // so the pick's spine greys unless the hover's own
+      // references light a member legitimately
+      const other = selG && [...this._els.canvas.querySelectorAll(
+          "g[data-id]:not(.badge):not(.dim)")]
+        .find(g => {
+          if (g === selG || g.closest("[data-hub]") || !vis(g))
+            return false;
+          const oid = g.getAttribute("data-id");
+          return !chainIds.has(oid) &&
+            ![...anc(oid)].some(a => chainIds.has(a));
+        });
+      if (selG && other) {
+        // the pick's chain members the hover cannot light: not
+        // on its spine (different branch), not its references'
+        // far ends — these MUST grey; one that lights despite
+        // both is the chain riding along
+        const oid = other.getAttribute("data-id");
+        const oSub = new Set(m.subtree(oid));
+        const oXr = new Set();
+        for (const e of m.edges())
+          if (e.type !== "contains") {
+            if (e.from === oid) oXr.add(e.to);
+            else if (e.to === oid) oXr.add(e.from);
+          }
+        const witIds = chain.filter(x => !anc(oid).has(x) &&
+          !oSub.has(x) && !oXr.has(x));
+        const wits = witIds.map(x => this._els.canvas.querySelector(
+            `g[data-id="${CSS.escape(x)}"]:not(.badge)`))
+          .filter(g => g && vis(g));
+        other.dispatchEvent(new PointerEvent("pointerover",
+          { bubbles: true }));
+        const ghosted = [...this._els.canvas.querySelectorAll(
+            "g[data-id]:not(.badge)")]
+          .some(g => vis(g) && g.style.opacity === g.dataset.ghost);
+        const grey = wits.filter(g =>
+          g.style.opacity === (g.dataset.ghost || ""));
+        checks.push(t("the pick survives a hover — the node alone",
+          selG.style.opacity === (selG.dataset.full || "") &&
+            ghosted && (!wits.length || grey.length === wits.length),
+          `sel ${selG.style.opacity}/${selG.dataset.full}, ` +
+            `chain grey ${grey.length}/${wits.length}`));
+        this._els.canvas.querySelector("svg")
+          .dispatchEvent(new PointerEvent("pointerleave",
+            { bubbles: true }));
+        // the cleared pointer hands the stage back to the bake:
+        // the selection's full chain lights again underneath
+        checks.push(t("clearing the hover restores the chain",
+          !wits.length ||
+            wits.every(g => g.style.opacity === "" ||
+              g.style.opacity === (g.dataset.full || "")),
+          `restored ${wits.filter(g => g.style.opacity === "" ||
+            g.style.opacity === (g.dataset.full || "")).length}` +
+            `/${wits.length}`));
       }
     }
     const pre = document.createElement("pre");
