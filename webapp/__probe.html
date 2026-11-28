@@ -469,6 +469,14 @@
             !doc.querySelector(".lit-card"), "still up");
         }
       }
+      // ---- the native grey tooltip is banned app-wide: the
+      //      browser's own hover box never speaks — no svg
+      //      <title>, no title attribute, anywhere in the app ----
+      ok("canvas", "no native tooltip anywhere",
+        !doc.querySelector("svg title") &&
+          !doc.querySelector("[title]"),
+        doc.querySelector("[title]") ?
+          "a title attribute lives" : "clean");
       // ---- "open in new tab" speaks the PANE's language: the
       //      node menu pushes a fresh tab into the strip —
       //      never a browser tab — and the graph follows its

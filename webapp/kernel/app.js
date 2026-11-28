@@ -135,7 +135,6 @@ export class App {
       this._els.main.classList.add("rail-closed");
       const toggle = document.createElement("button");
       toggle.className = "rail-toggle";
-      toggle.title = "legend";
       toggle.setAttribute("aria-expanded", "false");
       toggle.innerHTML = `<svg width="9" height="9" viewBox="0 0 8 8">` +
         `<path d="M6 1L2 4l4 3" fill="none" stroke="currentColor"` +
@@ -333,6 +332,14 @@ export class App {
     }
     checks.push(t("canvas mounted",
       !!(this._els.canvas.querySelector("svg, canvas"))));
+    // the native grey tooltip is banned app-wide: the browser's
+    // own hover box never speaks — where a hint helps, the app
+    // tells it its own way (the node card, the badge lift)
+    checks.push(t("no native tooltip anywhere",
+      !document.querySelector("svg title") &&
+        !document.querySelector("[title]"),
+      document.querySelector("[title]") ?
+        "a title attribute lives" : "clean"));
     checks.push(t("startCollapsed applied",
       (m.meta().startCollapsed || [])
         .every(p => this.state.collapsed.has(p)),

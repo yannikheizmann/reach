@@ -157,7 +157,6 @@ export const GoalWidget = {
     this.btn = document.createElement("button");
     this.btn.className = "goal-btn";
     this.btn.textContent = "★ the goal";
-    this.btn.title = "show the project's overarching goal (GOAL.md)";
     el.prepend(this.btn);
     this.modal = document.createElement("div");
     this.modal.className = "goal-modal";

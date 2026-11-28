@@ -14,7 +14,7 @@ export const DetailPanel = {
     el.innerHTML =
       `<div class="detail-inner">
          <div class="detail-head">
-           <button class="detail-close" title="close">✕</button>
+           <button class="detail-close">✕</button>
            <div class="detail-badges"></div>
            <h2 class="detail-title"></h2>
            <p class="detail-summary"></p>

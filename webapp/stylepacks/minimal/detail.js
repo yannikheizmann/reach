@@ -39,10 +39,10 @@ export const DetailPanel = {
     this._foldState = new Map();
     el.innerHTML =
       `<div class="detail-chrome">
-         <button class="nav-btn nav-back" title="back">‹</button>
-         <button class="nav-btn nav-fwd" title="forward">›</button>
+         <button class="nav-btn nav-back">‹</button>
+         <button class="nav-btn nav-fwd">›</button>
          <div class="tab-strip"></div>
-         <button class="detail-close" title="close (Esc)">✕</button>
+         <button class="detail-close">✕</button>
        </div>
        <div class="detail-inner">
          <h2 class="detail-title"></h2>
@@ -253,8 +253,7 @@ export const DetailPanel = {
       return `<div class="tab${i === this.active ? " active" : ""}${lit ? " lit" : ""}"` +
         ` data-i="${i}"><span class="tab-title${lit ? " t-lit" : ""}">` +
         `${esc(title)}</span>` +
-        `<button class="tab-x" data-i="${i}"` +
-        ` title="close tab">✕</button></div>`;
+        `<button class="tab-x" data-i="${i}">✕</button></div>`;
     }).join("");
     this._strip.querySelectorAll(".tab").forEach(t =>
       t.addEventListener("click", (ev) => {
@@ -1289,7 +1288,8 @@ export const DetailPanel = {
       });
       inner += `<g class="conn-block" data-id="${r.id}"` +
         ` style="--hi:${hi}">` +
-        `<title>${esc(r.full)}${r.note ? " " + esc(r.note) : ""}</title>` +
+        // no <title> child: the native grey tooltip is banned
+        // app-wide — the row's own caption speaks
         `${g}</g>`;
     };
     left.forEach((r, i) => emit(r, rysL[i], "l"));
@@ -1717,18 +1717,14 @@ export const DetailPanel = {
     const bar = document.createElement("div");
     bar.className = "lit-find";
     bar.innerHTML =
-      `<button class="pdf-btn lit-find-scope"` +
-      ` title="where to search">title</button>` +
+      `<button class="pdf-btn lit-find-scope">title</button>` +
       `<span class="lit-find-sp"></span>` +
       `<input class="lit-find-q" placeholder="search the papers"` +
       ` spellcheck="false" />` +
       `<span class="lit-find-n"></span>` +
-      `<button class="pdf-btn lit-find-prev"` +
-      ` title="previous hit">‹</button>` +
-      `<button class="pdf-btn lit-find-next"` +
-      ` title="next hit">›</button>` +
-      `<button class="pdf-btn lit-find-x"` +
-      ` title="end the search">×</button>`;
+      `<button class="pdf-btn lit-find-prev">‹</button>` +
+      `<button class="pdf-btn lit-find-next">›</button>` +
+      `<button class="pdf-btn lit-find-x">×</button>`;
     svg.parentNode.insertBefore(bar, svg);
     const qEl = bar.querySelector(".lit-find-q");
     const cnt = bar.querySelector(".lit-find-n");

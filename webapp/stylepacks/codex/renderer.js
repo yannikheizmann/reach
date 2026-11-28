@@ -558,7 +558,8 @@ export const Renderer = {
         const lifted = sel || selN === s.id;
         return `<g data-id="${esc(s.id)}"` +
           ` class="badge${dimNodeOf(s.id) < 1 ? " dim" : ""}${lifted ? " lift" : ""}">` +
-          `<title>${esc(s.n.title)} — ${esc(ns2.kc.label)}</title>` +
+          // no <title> child: the native grey tooltip is banned
+          // app-wide — the badge's own lift speaks for it
           `<g transform="translate(0,${f(-h / 2)})">` +
           // the stem: an invisible corridor from the node's crown
           // up into the halo's underside — the pointer never
@@ -581,7 +582,8 @@ export const Renderer = {
         `${dimNodeOf(n.id) < 1
           ? ' class="dim"' : ""}
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(rdeg)})"${op}>
-        <title>${esc(n.title)} — ${esc(kc.label)}${ns.status ? " · " + esc(ns.status) : ""}</title>
+        ${"" /* no <title> child: the native grey tooltip is
+               banned app-wide — the hover card speaks instead */}
         <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"
           rx="${f(rx)}" fill="${kc.fill}"${sel
           ? ` stroke="var(--fg)" stroke-width="2.6"` : ""}/>

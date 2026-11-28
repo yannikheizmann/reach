@@ -49,14 +49,14 @@ export function createPdfView(el) {
   el.innerHTML =
     `<div class="pdfview-bar">` +
     `<div class="pdfview-zoom">` +
-    `<button class="pdf-btn pz-out" title="zoom out">−</button>` +
+    `<button class="pdf-btn pz-out">−</button>` +
     `<span class="pz-val">100%</span>` +
-    `<button class="pdf-btn pz-in" title="zoom in">+</button>` +
+    `<button class="pdf-btn pz-in">+</button>` +
     `</div>` +
     `<div class="pdfview-find">` +
-    `<button class="pdf-btn pf-prev" title="previous match">‹</button>` +
+    `<button class="pdf-btn pf-prev">‹</button>` +
     `<span class="pf-count"></span>` +
-    `<button class="pdf-btn pf-next" title="next match">›</button>` +
+    `<button class="pdf-btn pf-next">›</button>` +
     `<input class="pf-q" placeholder="search in pdf"` +
     ` spellcheck="false" />` +
     `</div>` +
