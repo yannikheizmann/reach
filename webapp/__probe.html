@@ -170,8 +170,13 @@
       // a visible node rides the camera
       const nd = [...doc.querySelectorAll("svg.codex g[data-id]")]
         .find(g => !g.closest("[data-hub]") && !g.classList.contains("dim"));
+      // the anchor reads the node's own BOX — the group's rect
+      // unions the badge too, and a hover lifts it (the wheel
+      // re-resolves the hover as the graph moves), so the group
+      // is a ruler that changes shape mid-check
       const ndC = () => {
-        const r = nd.getBoundingClientRect();
+        const r = (nd.querySelector(":scope > rect") || nd)
+          .getBoundingClientRect();
         return [r.left + r.width / 2, r.top + r.height / 2];
       };
       const p0 = ndC();
@@ -313,77 +318,43 @@
       // again — the fit zoom itself)
       ok("canvas", "deselecting returns the hub framing",
         Math.abs(kOf() - kFit) < kFit * .02, kOf().toFixed(3));
-      // the brand IS the root: clicking it opens the hub's own
-      // view — the same visit a hub click makes
+      // the brand is the brand — pure display: a click on the
+      // top bar's mark opens nothing (the root's own story
+      // lives on the canvas hub)
       {
+        const sel0 = win.__rvApp.state.selection;
         doc.querySelector(".hdr-brand").click();
-        await wait(500);
-        ok("canvas", "the brand opens the root's pane",
-          win.__rvApp.state.selection ===
-            win.__rvApp.state.model.rootId() &&
-            doc.querySelector("#app-main").classList
+        await wait(300);
+        ok("canvas", "the brand is inert",
+          win.__rvApp.state.selection === sel0 &&
+            !doc.querySelector("#app-main").classList
               .contains("detail-open"),
           `sel ${win.__rvApp.state.selection}`);
-        // the brand is ONE hit surface: the circle around the
-        // logo, the space between mark and wordmark, and the
-        // row below the mark — no dead air anywhere
+        // the canvas HUB keeps the one hit surface: its mark's
+        // petal gaps and the air between mark and title are
+        // the root
         {
-          const lg = doc.querySelector(".hdr-logo");
-          const wm = doc.querySelector(".hdr-brand .wordmark");
-          const lr = lg.getBoundingClientRect();
-          const wr = wm.getBoundingClientRect();
           const aa = 11.25 * Math.PI / 180;   // between two petals
-          const pts = [
-            ["petal gap", lr.left +
-              (108 * Math.cos(aa) + 118) / 236 * lr.width,
-             lr.top + (108 * Math.sin(aa) + 118) / 236 * lr.height],
-            ["mark-to-text", (lr.right + wr.left) / 2,
-             (lr.top + lr.bottom) / 2],
-            ["below the mark", (lr.left + lr.right) / 2,
-             lr.bottom + 2]];
-          const dead = pts.filter(([, x, y]) => {
+          const rid = win.__rvApp.state.model.rootId();
+          const hc = doc.querySelector("svg.codex circle.hub-hit");
+          const hcr = hc && hc.getBoundingClientRect();
+          const tx = doc.querySelector(
+            `svg.codex g[data-id="${rid}"] text`);
+          const txr = tx && tx.getBoundingClientRect();
+          const hp = hcr && txr ? [
+            ["hub petal gap",
+             hcr.left + hcr.width / 2 + Math.cos(aa) * hcr.width * .42,
+             hcr.top + hcr.height / 2 + Math.sin(aa) * hcr.height * .42],
+            ["hub mark-to-title", hcr.left + hcr.width / 2,
+             (hcr.bottom + txr.top) / 2]] : [];
+          const hdead = hp.filter(([, x, y]) => {
             const el = doc.elementFromPoint(x, y);
-            return !(el && el.closest && el.closest(".hdr-brand"));
+            const g = el && el.closest && el.closest("[data-id]");
+            return !g || g.getAttribute("data-id") !== rid;
           });
-          // the canvas HUB speaks the same: its mark's petal gaps
-          // and the air between mark and title are the root
-          {
-            const rid = win.__rvApp.state.model.rootId();
-            const hc = doc.querySelector("svg.codex circle.hub-hit");
-            const hcr = hc && hc.getBoundingClientRect();
-            const tx = doc.querySelector(
-              `svg.codex g[data-id="${rid}"] text`);
-            const txr = tx && tx.getBoundingClientRect();
-            const hp = hcr && txr ? [
-              ["hub petal gap",
-               hcr.left + hcr.width / 2 + Math.cos(aa) * hcr.width * .42,
-               hcr.top + hcr.height / 2 + Math.sin(aa) * hcr.height * .42],
-              ["hub mark-to-title", hcr.left + hcr.width / 2,
-               (hcr.bottom + txr.top) / 2]] : [];
-            const hdead = hp.filter(([, x, y]) => {
-              const el = doc.elementFromPoint(x, y);
-              const g = el && el.closest && el.closest("[data-id]");
-              return !g || g.getAttribute("data-id") !== rid;
-            });
-            ok("canvas", "the hub is one continuous hit surface",
-              hp.length === 2 && hdead.length === 0,
-              hdead.map(d => d[0]).join(", ") || "whole stack");
-          }
-          ok("canvas", "the brand is one continuous hit surface",
-            dead.length === 0,
-            dead.map(d => d[0]).join(", ") || "whole row");
-          // and the brand ANSWERS: hovering darkens mark and
-          // wordmark — the rule must be present (a synthetic
-          // pointer never trips :hover, the lit lens checks its
-          // chip the same way)
-          const answers = [...doc.styleSheets].some(ss => {
-            try {
-              return [...ss.cssRules].some(r => r.selectorText &&
-                r.selectorText.includes(".hdr-brand:hover"));
-            } catch (e) { return false; }
-          });
-          ok("canvas", "the brand answers the pointer",
-            answers, "no hover rule");
+          ok("canvas", "the hub is one continuous hit surface",
+            hp.length === 2 && hdead.length === 0,
+            hdead.map(d => d[0]).join(", ") || "whole stack");
         }
         await deselect();
         await wait(400);
@@ -472,6 +443,30 @@
           ok("canvas", "leaving puts the web back to sleep",
             arcs.every(a => opOf(a) === 0),
             `${arcs.filter(a => opOf(a) > 0).length} stuck`);
+        }
+      }
+      // ---- the hover card: a hovered node tells its story —
+      //      the title in the family serif, the summary's start
+      //      as a hint below, parked in the canvas's bottom
+      //      corner, the lit view's paper card's language ----
+      {
+        const g = doc.querySelector(
+          'svg.codex g[data-id]:not(.badge):not([data-id="."])');
+        const cid = g && g.getAttribute("data-id");
+        if (g && win.__rvApp.state.model.get(cid)) {
+          const title = win.__rvApp.state.model.get(cid).title;
+          g.dispatchEvent(new win.PointerEvent("pointerover",
+            { bubbles: true }));
+          await wait(200);
+          const card = doc.querySelector(".lit-card");
+          ok("canvas", "hovering a node shows its card",
+            !!card && card.textContent.includes(title),
+            card ? card.textContent.slice(0, 44) : "no card");
+          svgC.dispatchEvent(new win.PointerEvent("pointerleave",
+            { bubbles: true }));
+          await wait(150);
+          ok("canvas", "leaving lays the card down",
+            !doc.querySelector(".lit-card"), "still up");
         }
       }
       // ---- "open in new tab" speaks the PANE's language: the

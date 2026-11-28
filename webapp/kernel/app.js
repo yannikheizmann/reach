@@ -86,23 +86,15 @@ export class App {
     this._els.header.innerHTML =
       `<span class="hdr-brand">` +
       `<svg class="hdr-logo" viewBox="-118 -118 236 236">` +
-      // the CIRCLE around the mark: its full disc catches hover
-      // and click — fill nothing, hit all (the badge corridor's
-      // language). The pane in the css carries the hit onward
-      // to the wordmark with no gap between
-      `<circle cx="0" cy="0" r="118"` +
-      ` fill="none" pointer-events="all"/>${petals}</svg>` +
+      `${petals}</svg>` +
       `<span class="wordmark">reach</span></span>` +
       // the soft edge: strips below the bar that blur the canvas
       // right underneath it, each a little less and fading a little
       // later — strongest at the edge, melting away (as on resotec)
       `<span class="edge-blur" aria-hidden="true">` +
       `<i></i><i></i><i></i><i></i></span>`;
-    // the brand IS the root: clicking it opens the hub's own
-    // view on the right — the same visit a hub click makes
-    this._els.header.querySelector(".hdr-brand")
-      .addEventListener("click",
-        () => this.select(this.state.model.rootId()));
+    // the brand is the brand — pure display. The root's own
+    // story lives on the canvas hub, not in the top bar
     this._els.main = document.getElementById("app-main");
     // 2. theme
     const theme = reg.resolve("Theme");
@@ -329,13 +321,14 @@ export class App {
       return getComputedStyle(b).display === "flex" &&
         Math.round(sb.height) <= 64 && wb.left > sb.right - 1;
     })()));
-    // the brand IS the root: its click opens the hub's pane —
-    // the same visit a hub click makes
+    // the brand is the brand — pure display: its click opens
+    // nothing (the root's own story lives on the canvas hub)
     {
+      const sel0 = this.state.selection;
       this._els.header.querySelector(".hdr-brand").click();
-      checks.push(t("the brand opens the root",
-        this.state.selection === m.rootId() &&
-          this._els.main.classList.contains("detail-open"),
+      checks.push(t("the brand is inert",
+        this.state.selection === sel0 &&
+          !this._els.main.classList.contains("detail-open"),
         this.state.selection));
     }
     checks.push(t("canvas mounted",
@@ -581,6 +574,29 @@ export class App {
       checks.push(t("rail collapsed by default, handle opens it",
         wasClosed && opened && main.classList.contains("rail-closed"),
         ""));
+    }
+    // the hover card: hovering a node tells its story — the
+    // title in the family serif, the summary's start as a hint
+    // below, parked in the canvas's bottom corner (the lit
+    // view's paper card, same language); leaving lays it down
+    {
+      const g = this._els.canvas.querySelector(
+        'svg g[data-id]:not(.badge):not([data-id="."])');
+      if (g) {
+        const id = g.getAttribute("data-id");
+        const title = (m.get(id) || {}).title;
+        g.dispatchEvent(new PointerEvent("pointerover",
+          { bubbles: true }));
+        const card = document.querySelector(".lit-card");
+        checks.push(t("hovering a node shows its card",
+          !!card && card.textContent.includes(title),
+          card ? card.textContent.slice(0, 44) : "no card"));
+        this._els.canvas.querySelector("svg")
+          .dispatchEvent(new PointerEvent("pointerleave",
+            { bubbles: true }));
+        checks.push(t("leaving lays the card down",
+          !document.querySelector(".lit-card"), "still up"));
+      }
     }
     const pre = document.createElement("pre");
     pre.id = "selftest-result";

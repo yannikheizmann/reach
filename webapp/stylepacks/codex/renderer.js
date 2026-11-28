@@ -686,6 +686,10 @@ export const Renderer = {
   },
 
   fit() {
+    // a (re)fit means the world moved without the pointer: the
+    // hover card lays down — the lit view's card dies with its
+    // re-render the same way
+    this._cardKill();
     // the FIXED framing: built once around the hub + the framed
     // ring's outer edge, plus ghost room beyond it. The camera
     // never moves on its own — the only motion is the selection
@@ -918,6 +922,9 @@ export const Renderer = {
     if (id && PP[id] && PP[id].sat &&
         (m.get(id) || {}).kind === "literature")
       id = PP[id].owner != null ? PP[id].owner : id;
+    // the hover card rides the same resolution the lit language
+    // settled: a badge tells its owner's story, a node its own
+    this._cardShow(id);
     const spine = new Set();
     if (id) {
       spine.add(id);
@@ -977,6 +984,49 @@ export const Renderer = {
     }
   },
 
+  /** The hover card: the hovered node's whole self in a breath —
+   *  the title in the family serif, the summary's start as a
+   *  hint below. The lit view's paper card, the same language:
+   *  it parks at the canvas's bottom corner, never under the
+   *  cursor (it would cover the very things the hover lights),
+   *  never takes the pointer, and a leave or a redraw lays it
+   *  down */
+  _cardKill() {
+    if (this._card) this._card.remove();
+    this._card = null;
+    this._cardId = null;
+  },
+  _cardShow(id) {
+    if (this._cardId === id) return;
+    this._cardKill();
+    const app = this.ctx.app;
+    const n = id && app && app.state.model.get(id);
+    if (!n) return;
+    // the summary's start as a hint: its heading drops (the
+    // title above already names the node), whitespace folds,
+    // a long document ends at an ellipsis — the card is a
+    // breath, the pane keeps the whole story
+    const raw = (n.summaryDoc || n.docText || "")
+      .replace(/^#[^\n]*\n+/, "").replace(/\s+/g, " ").trim();
+    const sum = raw.length > 300 ? raw.slice(0, 300) + " …" : raw;
+    const card = document.createElement("div");
+    card.className = "lit-card";
+    card.innerHTML = `<div class="lit-card-t">${esc(n.title)}</div>` +
+      (sum ? `<div class="lit-card-s">${esc(sum)}</div>` : "");
+    document.body.appendChild(card);
+    this._card = card;
+    this._cardId = id;
+    // the card parks at the canvas's bottom corner, LEFT — the
+    // lit card's margin language mirrored: 14px off the band's
+    // left edge, the bottom keeping the very same margin; its
+    // spot never moves with the node hovered
+    const band = this.el.getBoundingClientRect();
+    const cw = card.offsetWidth, ch = card.offsetHeight;
+    const m = (band.left || 0) + 14;
+    card.style.left = m + "px";
+    card.style.top = Math.max(8, window.innerHeight - ch - m) + "px";
+  },
+
   _bindPointer() {
     // the FIXED view: clicks only. No wheel, no drag, no double
     // click — the camera never moves. A click selects (detail
@@ -1008,6 +1058,13 @@ export const Renderer = {
         if (this._focus) return;
         this._panView(-ev.deltaX, -ev.deltaY);
       }
+      // the camera moved the graph under a still pointer: the
+      // hover — card and lit spine together — re-resolves what
+      // sits beneath it now, laid down on empty graph. The lit
+      // view's language
+      const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+      const hov = hit && hit.closest && hit.closest("[data-id]");
+      this._hover(hov ? hov.getAttribute("data-id") : null);
     }, { passive: false });
     // Safari's trackpad pinch never becomes a wheel with
     // ctrlKey — it speaks its OWN gesture events, each change
@@ -1024,6 +1081,10 @@ export const Renderer = {
       this._pinchAt(ev.clientX - b.left, ev.clientY - b.top,
         ev.scale / (this._gs || ev.scale || 1));
       this._gs = ev.scale;
+      // the pinch moved the graph too: the same re-resolve
+      const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+      const hov = hit && hit.closest && hit.closest("[data-id]");
+      this._hover(hov ? hov.getAttribute("data-id") : null);
     });
     svg.addEventListener("gestureend", () => { this._gs = 1; });
     svg.addEventListener("dblclick", (ev) => {
