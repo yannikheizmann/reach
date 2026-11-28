@@ -288,7 +288,9 @@ export const DetailPanel = {
         this._tabCardKill();
         this._tabCardTimer = setTimeout(() => {
           this._tabCardTimer = null;
-          this._nameCard(t, span.textContent);
+          // a menu speaking under the strip keeps the name
+          // silent — one voice under a mark at a time
+          if (!this._menuEl) this._nameCard(t, span.textContent);
         }, 800);
       });
       t.addEventListener("pointerleave",
@@ -403,6 +405,11 @@ export const DetailPanel = {
 
   _menu(anchor, id) {
     this._menuClose();
+    // the menu supersedes the hover card: the badge's
+    // underside speaks one voice at a time — a pending card
+    // is laid down with any showing one, so the two never
+    // share a position
+    this._tabCardKill();
     const menu = document.createElement("div");
     menu.className = "ctx-menu";
     const item = document.createElement("button");
@@ -487,7 +494,10 @@ export const DetailPanel = {
           const name = (model.get(id) || {}).title || "";
           this._tabCardTimer = setTimeout(() => {
             this._tabCardTimer = null;
-            this._nameCard(b, name, k.kind);
+            // the menu's rise laid this card down; while a
+            // menu speaks under the badge, the card stays
+            // down — they never share a position
+            if (!this._menuEl) this._nameCard(b, name, k.kind);
           }, 800);
         });
         b.addEventListener("pointerleave",

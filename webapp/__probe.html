@@ -754,8 +754,28 @@
                     (mr.top - ar.bottom).toFixed(1) +
                     (inside ? "" : " outside"));
               }
+              {
+                // the menu supersedes the hover card: neither
+                // shares the badge's underside with the other
+                doc.dispatchEvent(new win.MouseEvent("click",
+                  { bubbles: true }));
+                await wait(100);
+                bd2.dispatchEvent(new win.PointerEvent("pointerenter",
+                  { bubbles: true }));
+                await wait(900);
+                const rose = !!doc.querySelector(".lit-tabname");
+                bd2.dispatchEvent(new win.MouseEvent("contextmenu",
+                  { bubbles: true, cancelable: true,
+                    clientX: 300, clientY: 300 }));
+                await wait(150);
+                ok("canvas", "the menu's rise lays the hover card down",
+                  rose && !doc.querySelector(".lit-tabname") &&
+                    !!doc.querySelector(".ctx-menu"),
+                  rose ? "rose, then laid down" : "no card rose");
+              }
+              const mi2 = doc.querySelector(".ctx-menu button");
               const nTabs = doc.querySelectorAll(".tab").length;
-              if (mi) mi.click();
+              if (mi2) mi2.click();
               await wait(500);
               ok("canvas", "the menu opens the page in a new tab",
                 doc.querySelectorAll(".tab").length === nTabs + 1 &&
