@@ -151,7 +151,9 @@ body {
 /* explicit tracks: hidden regions vacate their column, never
    shift the canvas into the wrong track */
 #app-sidebar { grid-column: 1; }
-#app-canvas { grid-column: 2; }
+/* the canvas is its popovers' positioning space — its menu
+   parks inside it, measured against it, zoom-proof */
+#app-canvas { grid-column: 2; position: relative; }
 #app-detail { grid-column: 3; }
 #app-main.detail-open { grid-template-columns: 300px 1fr 50vw; }
 
@@ -383,8 +385,12 @@ body {
 /* the link context menu: right-click → open in new tab */
 /* the context menu floats on its shadow alone — no border,
    the card's language: white, shadow, and nothing else */
+/* every popover rides its own container's space — the pane's
+   or the canvas's — never the window's: window-anchored fixed
+   placement drifts away from its mark under browser zoom and
+   Safari's pinch */
 .ctx-menu {
-  position: fixed; z-index: 200;
+  position: absolute; z-index: 200;
   background: var(--bg-panel, var(--bg));
   border-radius: 9px; padding: 5px; min-width: 170px;
   box-shadow: var(--shadow, 0 8px 30px rgba(0,0,0,.3));
@@ -521,7 +527,10 @@ body {
    not a lens to see through but a thing to read and press,
    so nothing it covers — node, keyword, strand — answers
    hover while the cursor is on it */
-.lit-findwin { max-width: 340px; pointer-events: auto; }
+/* the find window rides the pane's space like the menus and
+   the cards — never the window's */
+.lit-findwin { position: absolute;
+  max-width: 340px; pointer-events: auto; }
 .lit-findwin-h { display: flex; align-items: baseline;
   justify-content: space-between; gap: 14px; }
 .lit-findwin-c { color: var(--fg-dim); white-space: nowrap;

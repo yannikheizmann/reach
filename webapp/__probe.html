@@ -737,6 +737,23 @@
               ok("canvas", "right-click opens the badge's menu",
                 !!mi && mi.textContent === "open in new tab",
                 mi ? mi.textContent : "no menu");
+              {
+                // the menu rides the pane's own space and parks
+                // under its mark — window-anchored placement
+                // is what drifted away under zoom
+                const menu = doc.querySelector(".ctx-menu");
+                const pane = doc.getElementById("app-detail");
+                const mr = menu.getBoundingClientRect();
+                const ar = bd2.getBoundingClientRect();
+                const inside = pane.contains(menu);
+                ok("canvas", "the menu parks under its mark, inside the pane",
+                  inside &&
+                    Math.abs(mr.top - (ar.bottom + 8)) < 2 &&
+                    Math.abs(mr.left - ar.left) < 2,
+                  (mr.left - ar.left).toFixed(1) + "," +
+                    (mr.top - ar.bottom).toFixed(1) +
+                    (inside ? "" : " outside"));
+              }
               const nTabs = doc.querySelectorAll(".tab").length;
               if (mi) mi.click();
               await wait(500);
@@ -1062,6 +1079,22 @@
         ok(bid, "the menu offers an in-app tab",
           !!item && /new tab/i.test(item.textContent || ""),
           item ? item.textContent : "missing");
+        {
+          // the canvas's menu rides the canvas's own space and
+          // parks under the node it speaks for — the window-
+          // anchored placement of old drifted away under zoom
+          const host = doc.getElementById("app-canvas");
+          const mr = menu.getBoundingClientRect();
+          const nr = og.getBoundingClientRect();
+          const hr = host.getBoundingClientRect();
+          ok(bid, "the menu parks under its node, inside the canvas",
+            host.contains(menu) &&
+              Math.abs(mr.top - (nr.bottom + 8)) < 2 &&
+              (Math.abs(mr.left - nr.left) < 2 ||
+                mr.right <= hr.right - 6),
+            (mr.left - nr.left).toFixed(1) + "," +
+              (mr.top - nr.bottom).toFixed(1));
+        }
         doc.dispatchEvent(new win.PointerEvent("pointerdown",
           { bubbles: true }));
         ok(bid, "the menu closes without a click-through",
@@ -2037,12 +2070,19 @@
           const dotR = [...carried][0]
             .querySelector("circle").getBoundingClientRect();
           const fwR = fw.getBoundingClientRect();
-          const expL = dotR.right + 14 + fwR.width
-            > win.innerWidth - 8
-            ? Math.max(8, dotR.left - fwR.width - 14)
-            : dotR.right + 14;
-          const expT = Math.max(8, Math.min(dotR.top - 24,
-            win.innerHeight - fwR.height - 8));
+          // the window rides the pane's space now: dot and
+          // pane measure together, and when neither side of
+          // the dot fits, the pane's right edge — beside the
+          // dot — is the last resort
+          const paneR = doc.getElementById("app-detail")
+            .getBoundingClientRect();
+          let expL = dotR.right + 14;
+          if (expL + fwR.width > paneR.right - 8)
+            expL = Math.max(dotR.left - fwR.width - 14,
+              paneR.right - fwR.width - 8);
+          expL = Math.max(paneR.left + 8, expL);
+          const expT = Math.max(paneR.top + 8, Math.min(dotR.top - 24,
+            paneR.bottom - fwR.height - 8));
           ok(bid, "the window parks beside the dot",
             Math.abs(fwR.left - expL) < 2 &&
               Math.abs(fwR.top - expT) < 2,

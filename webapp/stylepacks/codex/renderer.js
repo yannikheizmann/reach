@@ -1200,7 +1200,7 @@ export const Renderer = {
       ev.preventDefault();
       const el = ev.target.closest && ev.target.closest("[data-id]");
       if (!el) return this._menuClose();
-      this._menu(ev.clientX, ev.clientY, el.getAttribute("data-id"));
+      this._menu(el, el.getAttribute("data-id"));
     });
     svg.addEventListener("auxclick", (ev) => {
       if (ev.button !== 1) return;
@@ -1224,7 +1224,7 @@ export const Renderer = {
     this.ctx.bus.emit("node:newtab", { id });
   },
 
-  _menu(x, y, id) {
+  _menu(anchor, id) {
     this._menuClose();
     const menu = document.createElement("div");
     menu.className = "ctx-menu";
@@ -1235,12 +1235,21 @@ export const Renderer = {
       this._newTab(id);
     });
     menu.appendChild(item);
-    document.body.appendChild(menu);
+    // the canvas's menu rides the canvas's own space, never
+    // the window's: under browser zoom (and Safari's pinch)
+    // window-anchored fixed placement drifts away from the
+    // click entirely. Node and host measure in one space,
+    // and the menu parks under the node's card
+    this.el.appendChild(menu);
+    const ar = anchor.getBoundingClientRect();
+    const pr = this.el.getBoundingClientRect();
     const r = menu.getBoundingClientRect();
     menu.style.left =
-      Math.max(8, Math.min(x, innerWidth - r.width - 8)) + "px";
+      Math.max(8, Math.min(ar.left - pr.left,
+        this.el.clientWidth - r.width - 8)) + "px";
     menu.style.top =
-      Math.max(8, Math.min(y, innerHeight - r.height - 8)) + "px";
+      Math.max(8, Math.min(ar.bottom - pr.top + 8,
+        this.el.clientHeight - r.height - 8)) + "px";
     this._menuEl = menu;
   },
 

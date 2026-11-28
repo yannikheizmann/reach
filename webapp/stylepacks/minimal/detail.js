@@ -102,7 +102,7 @@ export const DetailPanel = {
         ".edge-link, .conn-block, .title-badge");
       if (!link) return;
       ev.preventDefault();
-      this._menu(ev.clientX, ev.clientY, link.dataset.id);
+      this._menu(link, link.dataset.id);
     });
     el.addEventListener("auxclick", (ev) => {
       if (ev.button !== 1) return;
@@ -401,7 +401,7 @@ export const DetailPanel = {
 
   /* ---------------- the context menu ---------------- */
 
-  _menu(x, y, id) {
+  _menu(anchor, id) {
     this._menuClose();
     const menu = document.createElement("div");
     menu.className = "ctx-menu";
@@ -412,12 +412,22 @@ export const DetailPanel = {
       this._open(id, true);
     });
     menu.appendChild(item);
-    document.body.appendChild(menu);
+    // the menu rides the pane's own coordinate space, never
+    // the window's: under browser zoom (and Safari's pinch)
+    // window-anchored fixed placement drifts away from the
+    // click entirely. Anchor and pane measure in one space,
+    // and the menu parks under its mark — the hover cards'
+    // own language
+    this.el.appendChild(menu);
+    const ar = anchor.getBoundingClientRect();
+    const pr = this.el.getBoundingClientRect();
     const r = menu.getBoundingClientRect();
     menu.style.left =
-      Math.max(8, Math.min(x, window.innerWidth - r.width - 8)) + "px";
+      Math.max(8, Math.min(ar.left - pr.left,
+        this.el.clientWidth - r.width - 8)) + "px";
     menu.style.top =
-      Math.max(8, Math.min(y, window.innerHeight - r.height - 8)) + "px";
+      Math.max(8, Math.min(ar.bottom - pr.top + 8,
+        this.el.clientHeight - r.height - 8)) + "px";
     this._menuEl = menu;
   },
 
@@ -2016,11 +2026,18 @@ export const DetailPanel = {
       const cw = fwin.offsetWidth, ch = fwin.offsetHeight;
       const dot = h.g.querySelector("circle")
         .getBoundingClientRect();
-      let left = dot.right + 14;
-      if (left + cw > window.innerWidth - 8)
-        left = dot.left - cw - 14;
-      const top = Math.max(8, Math.min(dot.top - 24,
-        window.innerHeight - ch - 8));
+      // dot and pane measure in one space — the window never
+      // drifts from its dot, whatever the zoom does to the
+      // window's own coordinates
+      const pr = this.el.getBoundingClientRect();
+      let left = dot.right + 14 - pr.left;
+      if (left + cw > this.el.clientWidth - 8)
+        // neither side of the dot may fit: then the pane's
+        // right edge — still beside the dot — beats its left
+        left = Math.max(dot.left - cw - 14 - pr.left,
+          this.el.clientWidth - cw - 8);
+      const top = Math.max(8, Math.min(dot.top - 24 - pr.top,
+        this.el.clientHeight - ch - 8));
       fwin.style.left = Math.max(8, left) + "px";
       fwin.style.top = top + "px";
     };
@@ -2058,9 +2075,10 @@ export const DetailPanel = {
       // paper in a new tab — and the middle click that goes
       // straight there
       fwin.addEventListener("contextmenu", (ev) => {
-        if (!ev.target.closest(".lit-findwin-open")) return;
+        const open = ev.target.closest(".lit-findwin-open");
+        if (!open) return;
         ev.preventDefault();
-        this._menu(ev.clientX, ev.clientY, h.g.dataset.id);
+        this._menu(open, h.g.dataset.id);
       });
       fwin.addEventListener("auxclick", (ev) => {
         if (ev.button !== 1 ||
@@ -2068,7 +2086,10 @@ export const DetailPanel = {
         ev.preventDefault();
         this._open(h.g.dataset.id, true);
       });
-      document.body.appendChild(fwin);
+      // the window rides the pane's space with the menus and
+      // the cards — window-anchored placement drifts under
+      // browser zoom and Safari's pinch
+      this.el.appendChild(fwin);
       winPlace(h);
     };
     const showHit = (fly = true) => {
@@ -2248,12 +2269,16 @@ export const DetailPanel = {
       smenu = document.createElement("div");
       smenu.className = "ctx-menu lit-find-menu";
       menuPaint();
-      document.body.appendChild(smenu);
+      // the scope menu rides the pane's space with every other
+      // popover — window-anchored placement drifts under
+      // browser zoom and Safari's pinch
+      this.el.appendChild(smenu);
       const r = sBtn.getBoundingClientRect();
-      smenu.style.left = Math.max(8, Math.min(r.left,
-        window.innerWidth - smenu.offsetWidth - 8)) + "px";
-      smenu.style.top = Math.min(r.bottom + 6,
-        window.innerHeight - smenu.offsetHeight - 8) + "px";
+      const pr = this.el.getBoundingClientRect();
+      smenu.style.left = Math.max(8, Math.min(r.left - pr.left,
+        this.el.clientWidth - smenu.offsetWidth - 8)) + "px";
+      smenu.style.top = Math.min(r.bottom + 6 - pr.top,
+        this.el.clientHeight - smenu.offsetHeight - 8) + "px";
     };
     sBtn.addEventListener("click", () =>
       smenu ? menuClose() : menuOpen());
