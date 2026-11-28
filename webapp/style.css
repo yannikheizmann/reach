@@ -811,6 +811,11 @@ body {
    indent) instead of dropping the dot to a line of its own */
 .lit-row { flex-wrap: nowrap; }
 .lit-row .edge-link { flex: 1; min-width: 0; }
+/* the literature list speaks hover for itself, as its graph
+   does: the papers rest clean, and only a hover draws the
+   dotted line — the link's promise, made when asked */
+.lit-row .edge-link { text-decoration: none; }
+.lit-row .edge-link:hover { text-decoration: underline dotted; }
 /* the pdf dropdown: the paper in our own reader; the fold head
    carries the way out to the browser */
 .pdf-actions { margin-left: auto; display: flex; gap: 16px; }

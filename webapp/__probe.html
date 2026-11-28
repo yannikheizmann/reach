@@ -729,6 +729,14 @@
             const bd2 = doc.querySelector(
               ".title-badges .title-badge");
             if (bd2) {
+              {
+                // the literature list rests clean: the papers'
+                // link promise is drawn only by a hover
+                const pl = doc.querySelector(".lit-row .edge-link");
+                const dec = pl && getComputedStyle(pl).textDecorationLine;
+                ok("canvas", "a paper in the literature list rests clean",
+                  !!pl && dec === "none", String(dec));
+              }
               bd2.dispatchEvent(new win.MouseEvent("contextmenu",
                 { bubbles: true, cancelable: true,
                   clientX: 300, clientY: 300 }));
