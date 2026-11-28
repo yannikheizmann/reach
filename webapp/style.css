@@ -290,9 +290,15 @@ body.booting #app-detail.open { animation: none; }
    text is set in the reading font, the title in the display one */
 .detail-inner {
   flex: 1; min-height: 0; overflow-y: auto; position: relative;
+  /* the scrollbar's gutter is reserved from the start: a
+     fold opening past the pane's height would otherwise grow
+     the scrollbar into existence and shove the whole content
+     sideways — a small shift that reads as settling. With
+     the gutter stable the scrollbar appears in space that
+     was always its own */
+  scrollbar-gutter: stable;
   /* a scrolling box clips its other axis too, and the pane's
-     content rides flush at that clip line — a mark growing on
-     hover had its left sliver eaten there. A sliver of
+     content rides flush at that clip line — a sliver of
      padding, pulled back with margins: every box keeps its
      place, but the clip line sits 4px left of the content, so
      the marks have room to grow symmetrically */
@@ -685,10 +691,17 @@ body.booting #app-detail.open { animation: none; }
 .detail-fold.open .detail-fold-chv { transform: rotate(90deg); }
 .detail-fold-body {
   display: grid; grid-template-rows: 0fr;
-  transition: grid-template-rows .25s ease;
+  transition: grid-template-rows .15s ease;
 }
 .detail-fold.open .detail-fold-body { grid-template-rows: 1fr; }
-.detail-fold-body > * { overflow: hidden; }
+/* the content never streams through the clip: it dissolves in
+   .12s on close — gone before the shrinking clip eats anything
+   — and fades straight back in on open, the exact mirror, no
+   dead time: click and something happens, both directions
+   settling with the same quick .15s breath */
+.detail-fold-body > * { overflow: hidden;
+  opacity: 0; transition: opacity .12s ease; }
+.detail-fold.open .detail-fold-body > * { opacity: 1; }
 .detail-fold .edge-row { padding: 5px 0 5px 4px; }
 .detail-doc {
   font: 400 clamp(17px, 1.3vw, 26px)/1.6 var(--lmr, Georgia, serif);
