@@ -9,6 +9,7 @@
  */
 import { createPdfView, pdfTextOf } from "./pdfview.js";
 import { md } from "../../kernel/md.js";
+import { fitClamp } from "../../kernel/cardfit.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -23,7 +24,7 @@ const litSearchMem = new Map();
 
 // the folds that stand OPEN on a fresh node: the summary, both
 // connection lists, and the paper's pdf reader
-const OPEN_BY_DEFAULT = new Set(["summary", "literature", "connections", "pdf"]);
+const OPEN_BY_DEFAULT = new Set(["summary", "literature", "citations", "connections", "pdf"]);
 
 export const DetailPanel = {
   meta: { name: "minimal/sheet", kind: "DetailPanel" },
@@ -596,8 +597,11 @@ export const DetailPanel = {
           || entries.map(litRow).join("");
       } else {
         // a research node's literature stays a fold of rows;
-        // a paper (also kind literature) keeps its cited rows
-        html += fold("literature", entries.map(litRow).join(""));
+        // a paper (also kind literature) keeps its cited rows —
+        // its own voice: what it cites, named as citations
+        html += fold(node.kind === "literature"
+          ? "citations" : "literature",
+          entries.map(litRow).join(""));
       }
     }
     if (rest.length)
@@ -1544,15 +1548,17 @@ export const DetailPanel = {
     }
     // the graphs grow — the wheel is the camera: a pinch
     // (ctrl+wheel on the trackpad) zooms around the pointer, a
-    // plain scroll pans. The fit is the floor — the whole graph
-    // is the most zoomed-out there is — and 4x the ceiling; a
-    // double-click returns to the fit. At the fit a plain wheel
-    // keeps scrolling the panel
+    // plain scroll pans. The fit is home — a double-click
+    // returns to it — and the floor sits a breath below: the
+    // reader may zoom out a little past the fit, to see the
+    // graph small; 4x the fit is the ceiling. At the fit a
+    // plain wheel keeps scrolling the panel
     const cam = {};                // the search flies this camera
     {
       const bv = svg.viewBox.baseVal;
       const base = { x: bv.x, y: bv.y, w: bv.width, h: bv.height };
       const cx0 = base.x + base.w / 2, cy0 = base.y + base.h / 2;
+      const kFloor = .8;           // a little past the fit
       const M = 40;                 // the window may hang a bit
       let k = 1, px = 0, py = 0;    // scale, pan of the center
       cam.k = () => k;
@@ -1574,14 +1580,14 @@ export const DetailPanel = {
         const step = () => {
           const t = (performance.now() - t0) / 460;
           if (t >= 1) {
-            k = Math.max(1, Math.min(4, kk));
+            k = Math.max(kFloor, Math.min(4, kk));
             px = x; py = y; apply();
             if (tick) tick();
             if (done) done(); return;
           }
           const e = t < .5 ? 4 * t * t * t :
             1 - Math.pow(-2 * t + 2, 3) / 2;
-          k = k0 + (Math.max(1, Math.min(4, kk)) - k0) * e;
+          k = k0 + (Math.max(kFloor, Math.min(4, kk)) - k0) * e;
           px = px0 + (x - px0) * e;
           py = py0 + (y - py0) * e;
           apply();
@@ -1712,7 +1718,7 @@ export const DetailPanel = {
       const zoomAt = (cx, cy, mult) => {
         const A = new DOMPoint(cx, cy)
           .matrixTransform(svg.getScreenCTM().inverse());
-        const k2 = Math.max(1, Math.min(4, k * mult));
+        const k2 = Math.max(kFloor, Math.min(4, k * mult));
         if (k2 === k) return;
         const r = k / k2;          // the anchor's pull on the center
         px = A.x - cx0 - (A.x - cx0 - px) * r;
@@ -1791,6 +1797,11 @@ export const DetailPanel = {
           ? `<div class="lit-card-s">` +
             `${md(abs, { inline: true })}</div>` : "");
       document.body.appendChild(card);
+      // the clamp's edge is measured, not assumed: the fit
+      // sizes the card's clip to its real fifth line — math
+      // paints below its box, engines stride lines their own
+      // way, and a guessed edge half-cuts the last line
+      fitClamp(card.querySelector(".lit-card-s"));
       // the card parks at the screen's bottom corner, on the
       // side — never under the cursor, where it would cover
       // the very papers the lens lights for this one. Its

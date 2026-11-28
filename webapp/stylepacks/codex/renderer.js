@@ -11,6 +11,7 @@
  * project, any title length.
  */
 import { md } from "../../kernel/md.js";
+import { fitClamp } from "../../kernel/cardfit.js";
 const esc = (s) => String(s).replace(/[&<>"]/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f = (v) => v.toFixed(1);
@@ -1046,6 +1047,10 @@ export const Renderer = {
     card.innerHTML = `<div class="lit-card-t">${esc(n.title)}</div>` +
       (sum ? `<div class="lit-card-s">${md(sum, { inline: true })}</div>` : "");
     document.body.appendChild(card);
+    // the clamp's edge is measured, not assumed: the fit sizes
+    // the card's clip to its real fifth line, so no visible
+    // line ever arrives half-cut
+    fitClamp(card.querySelector(".lit-card-s"));
     this._card = card;
     this._cardId = id;
     // the card parks at the canvas's bottom corner, LEFT, with

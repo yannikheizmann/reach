@@ -595,6 +595,24 @@
             !!s && !!s.querySelector("strong") &&
               !/\*\*[^*]+\*\*/.test(s.textContent),
             s ? "fat, not raw" : "no card");
+          if (s) {
+            // the clamp's measured edge: no line of the breath
+            // is half-cut, none of the hidden lines peeks in
+            const clip = s.getBoundingClientRect();
+            const bx = [];
+            const wk = doc.createTreeWalker(
+              s, win.NodeFilter.SHOW_TEXT);
+            for (let tn; (tn = wk.nextNode()); ) {
+              const rg = doc.createRange();
+              rg.selectNodeContents(tn);
+              for (const r of rg.getClientRects())
+                if (r.width > 0) bx.push(r);
+            }
+            ok("canvas", "the breath cuts between its lines",
+              bx.every(r => r.top >= clip.bottom - 2 ||
+                r.bottom <= clip.bottom + 2),
+              "an ink run straddles the clip");
+          }
           svgC.dispatchEvent(new win.PointerEvent("pointerleave",
             { bubbles: true }));
           await wait(150);
@@ -1426,8 +1444,9 @@
           `${top.w.toFixed(1)} vs ${(fit0.w / 4).toFixed(1)}`);
         for (let i = 0; i < 12; i++)
           wheel({ ctrlKey: true, deltaY: 300, ...at() });
-        ok(bid, "zoom-out floors at the whole graph",
-          same(vbs(), fit0));
+        ok(bid, "zoom-out floors a breath below the fit",
+          Math.abs(vbs().w - fit0.w / .8) < .6,
+          `${vbs().w.toFixed(1)} vs ${(fit0.w / .8).toFixed(1)}`);
         // and a double-click returns to the fit from anywhere
         wheel({ ctrlKey: true, deltaY: -100, ...at() });
         svg.dispatchEvent(new win.MouseEvent("dblclick",
@@ -1677,6 +1696,26 @@
                 cr.height < 340),
               sum ? "5-line clamp, card " +
                 cr.height.toFixed(0) + "px" : "no abstract");
+            // the clamp's edge is measured to its lines: no
+            // visible ink is half-cut, no hidden line peeks in
+            if (sum) {
+              const clip = sum.getBoundingClientRect();
+              const bx = [];
+              const wk = doc.createTreeWalker(
+                sum, win.NodeFilter.SHOW_TEXT);
+              for (let tn; (tn = wk.nextNode()); ) {
+                const rg = doc.createRange();
+                rg.selectNodeContents(tn);
+                for (const r of rg.getClientRects())
+                  if (r.width > 0) bx.push(r);
+              }
+              const straddle = bx.filter(r =>
+                r.top < clip.bottom - 2 &&
+                r.bottom > clip.bottom + 2);
+              ok(bid, "the clamp cuts between lines, never through one",
+                straddle.length === 0,
+                straddle.length + " boxes straddle the edge");
+            }
             // the spot never depends on the paper hovered:
             // its corner — bottom right, the card grows
             // upward from it

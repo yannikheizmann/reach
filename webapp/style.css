@@ -394,7 +394,10 @@ body {
   font: 400 clamp(11px, .86vw, 16px)/1.45 var(--ui, sans-serif);
 }
 /* the abstract as a hint: three lines small and dim, cut
-   clean by the clamp — never a wall of text on the card */
+   clean by the clamp — never a wall of text on the card.
+   The clamp's height is not trusted to the arithmetic: the
+   script measures the real lines and sizes the clip, so the
+   last visible line never arrives half-cut */
 .lit-card-s {
   margin-top: 6px; color: var(--fg-dim, var(--fg-2, var(--fg)));
   font: 400 clamp(10px, .78vw, 14px)/1.5 var(--ui, sans-serif);
