@@ -757,6 +757,29 @@
                 ok("canvas", "the tab's disc and book bake into one image",
                   /%3Ccircle/.test(bg), bg.slice(0, 48) + "…");
               }
+              // a third tab parks a separator between two
+              // resting tabs — the hairline's rest voice must
+              // be the name's own dim, never gone
+              win.__rvApp.select(owner.id);
+              await wait(500);
+              const el = [...doc.querySelectorAll(".edge-link")]
+                .find(a => a.dataset.id &&
+                  !a.dataset.id.endsWith("/_literature"));
+              if (el) {
+                el.dispatchEvent(new win.MouseEvent("auxclick",
+                  { bubbles: true, cancelable: true, button: 1 }));
+                await wait(500);
+                const tbs = [...doc.querySelectorAll(".tab")];
+                if (tbs.length >= 3) {
+                  const sep =
+                    getComputedStyle(tbs[1], "::before");
+                  ok("canvas", "a separator between resting tabs wears the name's dim",
+                    sep.backgroundColor ===
+                      getComputedStyle(tbs[1]).color &&
+                      sep.content === "\"\"",
+                    sep.backgroundColor);
+                }
+              }
             }
           }
           // the selection turned the canvas — glide home and
@@ -2734,6 +2757,12 @@
           t0b.classList.contains("lit") &&
           litBg === "rgba(46, 107, 70, 0.22)",
         litBg);
+      // the strip re-renders on every click — the captured
+      // title is dead; re-query the live one
+      const tt0v = t0b.querySelector(".tab-title");
+      ok(deepBid, "the chosen lit tab's disc speaks at full color",
+        getComputedStyle(tt0v, "::before").opacity === "1",
+        "opacity " + getComputedStyle(tt0v, "::before").opacity);
       dd.querySelectorAll(".tab")[1].click();
       await wait(300);
       const t1b = dd.querySelectorAll(".tab")[1];
@@ -2742,6 +2771,35 @@
         t1b.classList.contains("active") &&
           regBg === "rgb(255, 247, 224)",
         regBg);
+      {
+        // the strip's rest language: a resting tab's disc sits
+        // dim, its name centers between the separators, and
+        // the chosen tab's name has walked left for its x —
+        // while its neighbouring separators leave it standing
+        // alone
+        const t0 = dd.querySelectorAll(".tab")[0];
+        const t0t = t0.querySelector(".tab-title");
+        const dot = getComputedStyle(t0t, "::before");
+        ok(deepBid, "a resting lit tab's disc sits dim",
+          dot.opacity === "0.6",
+          "opacity " + dot.opacity);
+        const t0c = t0.getBoundingClientRect();
+        const tc = t0t.getBoundingClientRect();
+        const off = (tc.left + tc.width / 2) -
+          (t0c.left + t0c.width / 2);
+        ok(deepBid, "a resting tab's name centers between its separators",
+          Math.abs(off) < 1.5, off.toFixed(1) + "px off");
+        const t1t = t1b.querySelector(".tab-title");
+        const t1c = t1b.getBoundingClientRect();
+        const t1r = t1t.getBoundingClientRect();
+        const off1 = (t1r.left + t1r.width / 2) -
+          (t1c.left + t1c.width / 2);
+        ok(deepBid, "the chosen tab's name walks left for its x",
+          off1 < -3, off1.toFixed(1) + "px left");
+        const sep = getComputedStyle(t1b, "::before");
+        ok(deepBid, "the chosen tab's separators leave it standing alone",
+          sep.content === "none", sep.content);
+      }
     }
     }
     done(out);
