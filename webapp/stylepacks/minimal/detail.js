@@ -693,7 +693,7 @@ export const DetailPanel = {
       }
     }
     if (rest.length)
-      html += fold("connections", this._connViz(rest));
+      html += fold("connections", this._connViz(rest, node.id));
     return html;
   },
 
@@ -1326,12 +1326,16 @@ export const DetailPanel = {
   },
 
   /** the connections overview: a dot for the node we are on in
-   *  the MIDDLE — what it leads to on the right, what leads to
-   *  it (parents, other nodes' edges pointing here) on the
-   *  left — a sigmoid strand (the graph's own style) running
-   *  to each connection's node: a rounded rectangle in the
-   *  fill that node wears on the main graph, near edges aligned
-   *  to face the dot. Every width is MEASURED with the real
+   *  the MIDDLE — wearing that node's own graph color — what it
+   *  leads to on the right, what leads to it (parents, other
+   *  nodes' edges pointing here) on the left — a sigmoid strand
+   *  (the graph's own style) running to each connection's node,
+   *  the strand wearing the color of the node it reaches and
+   *  speaking the canvas's edge grammar: structure solid,
+   *  semantic connections dashed like the graph's cross arcs.
+   *  Each connection's node is a rounded rectangle in the fill
+   *  it wears on the main graph, near edges aligned to face
+   *  the dot. Every width is MEASURED with the real
    *  label font, so nothing ever overflows: a name wraps to a
    *  second line, and only when two lines still can't hold it
    *  does it cut off with an ellipsis; nodes stay inside the
@@ -1339,7 +1343,7 @@ export const DetailPanel = {
    *  viewBox is pinned at 620 so the type never shrinks. The
    *  whole node is one button — hover it, click it, anywhere
    *  on it; hover darkens the node's own color, nothing else */
-  _connViz(rest) {
+  _connViz(rest, nid) {
     const { model, famTint } = this.ctx.getState();
     const PADX = 12, GAP = 12;      // side air, row gap
     const RH1 = 30, RH2 = 44, PITCH = 16;   // node heights, line pitch
@@ -1431,7 +1435,7 @@ export const DetailPanel = {
       const inline = lines.length === 1 && cap &&
         twNote(cap) <= room;
       return { id: oid, dir, full, lines, cap: inline ? cap : "",
-        note };
+        note, cross: e.type !== "contains" };
     };
     const right = rest.filter(([, d]) => d === "out").map(mk);
     const left = rest.filter(([, d]) => d === "in").map(mk);
@@ -1450,7 +1454,19 @@ export const DetailPanel = {
         y += hOf(r) + GAP; return ry; });
     };
     const rysL = stack(left), rysR = stack(right);
-    let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"/>`;
+    // the middle dot speaks the viewed node's own color — the
+    // same fill it wears on the main graph (the hub alone stays
+    // ink: on the graph it wears the ink wash)
+    const onode = model.get(nid);
+    const own = nid === model.rootId() ? null
+      : (famTint && famTint.get(nid))
+      || (onode && kindColor(onode.kind));
+    let inner = `<circle class="conn-root" cx="${cx}" cy="${cy}" r="4"` +
+      `${own ? ` style="--own:${own.fill}"` : ""}/>`;
+    // strands ride their own layer UNDER the nodes — a strand
+    // is the connection itself, a pure drawing: it never joins
+    // its node's button (no hover, no click, no pointer at all)
+    const strandLayer = [], blocks = [];
     // side "r": rows sit right of the dot and face left;
     // side "l": rows sit left of it and face right
     const emit = (r, ry, side) => {
@@ -1475,8 +1491,16 @@ export const DetailPanel = {
       const strand = side === "r"
         ? `M ${cx + 6},${cy} C ${mx},${cy} ${mx},${ry} ${x - 6},${ry}`
         : `M ${cx - 6},${cy} C ${mx},${cy} ${mx},${ry} ${x + w + 6},${ry}`;
-      let g = `<path class="conn-strand" d="${strand}"/>`;
-      g += `<rect class="conn-frame"` +
+      // the strand wears the very color its node wears on the
+      // main graph — the canvas's own grammar: the tree's
+      // strands carry the child's family fill, solid, so
+      // crossings overpaint clean; semantic connections — the
+      // canvas's dashed cross arcs — stay dashed here too,
+      // structure stays solid
+      const strandC = fam ? fam.fill : (kc ? kc.fill : null);
+      strandLayer.push(`<path class="conn-strand${r.cross ? " conn-cross" : ""}"` +
+        ` d="${strand}"${strandC ? ` style="--strand:${strandC}"` : ""}/>`);
+      let g = `<rect class="conn-frame"` +
         ` x="${x}" y="${ry - hOf(r) / 2}" width="${w}"` +
         ` height="${hOf(r)}" rx="5" style="${frameStyle}"/>`;
       // every line centers in the node, both ways
@@ -1491,15 +1515,16 @@ export const DetailPanel = {
             : "") +
           `</text>`;
       });
-      inner += `<g class="conn-block" data-id="${r.id}"` +
+      blocks.push(`<g class="conn-block" data-id="${r.id}"` +
         ` style="--hi:${hi}">` +
         // no <title> child: the native grey tooltip is banned
         // app-wide — the row's own caption speaks
-        `${g}</g>`;
+        `${g}</g>`);
     };
     left.forEach((r, i) => emit(r, rysL[i], "l"));
     right.forEach((r, i) => emit(r, rysR[i], "r"));
-    return `<svg class="conn-viz" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
+    const svg = [inner, ...strandLayer, ...blocks].join("");
+    return `<svg class="conn-viz" viewBox="0 0 ${W} ${H}">${svg}</svg>`;
   },
 
   /** re-open the folds this node's view was left with — the
