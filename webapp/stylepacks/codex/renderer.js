@@ -987,10 +987,10 @@ export const Renderer = {
   /** The hover card: the hovered node's whole self in a breath —
    *  the title in the family serif, the summary's start as a
    *  hint below. The lit view's paper card, the same language:
-   *  it parks at the canvas's bottom corner, never under the
-   *  cursor (it would cover the very things the hover lights),
-   *  never takes the pointer, and a leave or a redraw lays it
-   *  down */
+   *  it parks at the canvas's bottom-left corner with the lit
+   *  card's own margins, never under the cursor (it would
+   *  cover the very things the hover lights), never takes the
+   *  pointer, and a leave or a redraw lays it down */
   _cardKill() {
     if (this._card) this._card.remove();
     this._card = null;
@@ -1016,13 +1016,18 @@ export const Renderer = {
     document.body.appendChild(card);
     this._card = card;
     this._cardId = id;
-    // the card parks at the canvas's bottom corner, LEFT — the
-    // lit card's margin language mirrored: 14px off the band's
-    // left edge, the bottom keeping the very same margin; its
-    // spot never moves with the node hovered
-    const band = this.el.getBoundingClientRect();
-    const cw = card.offsetWidth, ch = card.offsetHeight;
-    const m = (band.left || 0) + 14;
+    // the card parks at the canvas's bottom corner, LEFT, with
+    // the SAME margins the lit view's card keeps to its corner:
+    // 14px off the graph's edge, plus the pane's own side inset
+    // beyond it (the lit graph rides that padding), the bottom
+    // keeping the very same margin — the lit card's diagonal
+    // rule, mirrored. The pane's padding is read live, so both
+    // cards follow one design constant
+    const pad = parseFloat(getComputedStyle(
+      document.getElementById("app-detail") || document.body)
+      .paddingLeft) || 26;
+    const m = 14 + pad;
+    const ch = card.offsetHeight;
     card.style.left = m + "px";
     card.style.top = Math.max(8, window.innerHeight - ch - m) + "px";
   },
