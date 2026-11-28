@@ -663,7 +663,17 @@ export const Renderer = {
       petals += `<path d="${PETALS[[0, 1, 2, 1][k % 4]]}"
         transform="rotate(${k * 22.5})"/>`;
     const sc = markR / 118;
+    // the hub is ONE hit surface: a circle around the mark (its
+    // petals are mostly gaps) and a pane from the mark down
+    // through the title — no dead air between logo and text.
+    // Fill nothing, hit all: the badge corridor's language
+    const hw = Math.max(tw / 2, markR) + 4;
     const svg = `<g data-id="${esc(root.id)}" style="cursor:pointer">
+      <circle class="hub-hit" cx="0" cy="${f(markCY)}" r="${f(markR + 4)}"
+        fill="none" pointer-events="all"/>
+      <rect class="hub-hit" x="${f(-hw)}" y="${f(markCY)}"
+        width="${f(2 * hw)}" height="${f(titleCY + th / 2 + 4 - markCY)}"
+        fill="none" pointer-events="all"/>
       <text text-anchor="middle" font-weight="${f(t.label.rootWeight)}"
         font-family="${esc(t.label.rootFont)}"
         font-size="${t.label.rootSize}" fill="${t.hub.text}">${lines.map((l, i) =>

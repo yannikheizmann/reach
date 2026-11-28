@@ -105,7 +105,7 @@
       "provenance", "metadata", "fetched", "completed", "records",
       "example", "analysi", "analysis"]);
 
-    const out = { bundles: {}, fails: [] };
+    const out = { bundles: {}, fails: [], notes: [] };
     const ok = (bundle, name, pass, detail) => {
       if (!pass) out.fails.push(bundle + ": " + name + (detail ? " — " + detail : ""));
     };
@@ -345,6 +345,30 @@
             const el = doc.elementFromPoint(x, y);
             return !(el && el.closest && el.closest(".hdr-brand"));
           });
+          // the canvas HUB speaks the same: its mark's petal gaps
+          // and the air between mark and title are the root
+          {
+            const rid = win.__rvApp.state.model.rootId();
+            const hc = doc.querySelector("svg.codex circle.hub-hit");
+            const hcr = hc && hc.getBoundingClientRect();
+            const tx = doc.querySelector(
+              `svg.codex g[data-id="${rid}"] text`);
+            const txr = tx && tx.getBoundingClientRect();
+            const hp = hcr && txr ? [
+              ["hub petal gap",
+               hcr.left + hcr.width / 2 + Math.cos(aa) * hcr.width * .42,
+               hcr.top + hcr.height / 2 + Math.sin(aa) * hcr.height * .42],
+              ["hub mark-to-title", hcr.left + hcr.width / 2,
+               (hcr.bottom + txr.top) / 2]] : [];
+            const hdead = hp.filter(([, x, y]) => {
+              const el = doc.elementFromPoint(x, y);
+              const g = el && el.closest && el.closest("[data-id]");
+              return !g || g.getAttribute("data-id") !== rid;
+            });
+            ok("canvas", "the hub is one continuous hit surface",
+              hp.length === 2 && hdead.length === 0,
+              hdead.map(d => d[0]).join(", ") || "whole stack");
+          }
           ok("canvas", "the brand is one continuous hit surface",
             dead.length === 0,
             dead.map(d => d[0]).join(", ") || "whole row");
@@ -545,6 +569,13 @@
         new win.MouseEvent("dblclick", { bubbles: true, cancelable: true }));
       await wait(700);
       const ex = EXPECT[bid];
+      // EXPECT speaks the review dataset's bundles; another
+      // dataset simply does not carry them — the lit walk is
+      // the toy's alone, never a cross-dataset error
+      if (!win.__rvApp.state.model.get(bid)) {
+        out.notes.push(bid + ": not in this dataset — lit walk skipped");
+        continue;
+      }
       await openBadge(bid);
       const svg = doc.querySelector("svg.lit-graph");
       if (!svg) {
@@ -2208,6 +2239,12 @@
     // ---- the #n= deep link: the URL a new tab opens boots this
     //      view already on that node — selection, ring, page ----
     const deepBid = "trained-network-phenomenology/_literature";
+    if (!win.__rvApp.state.model.get(deepBid)) {
+      // same dataset rule as the lit walk: the deep-link story
+      // is the toy's; a dataset without the bundle skips it
+      out.notes.push(deepBid +
+        ": not in this dataset — deep-link section skipped");
+    } else {
     app.src = "/index.html?dl=1#n=" + encodeURIComponent(deepBid);
     await new Promise(r => app.addEventListener("load", r, { once: true }));
     await wait(1400);
@@ -2273,6 +2310,7 @@
         t1b.classList.contains("active") &&
           regBg === "rgb(255, 247, 224)",
         regBg);
+    }
     }
     done(out);
   } catch (e) { done({ error: String(e && e.stack || e) }); }
