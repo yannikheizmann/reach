@@ -340,6 +340,18 @@ export class App {
         !document.querySelector("[title]"),
       document.querySelector("[title]") ?
         "a title attribute lives" : "clean"));
+    // Safari's own grey box: it speaks the full text of
+    // ellipsis-truncated elements on hover — every truncated
+    // element must carry the empty block child that gags it
+    // (Chrome never shows the box; Safari always would)
+    checks.push(t("no safari truncation box",
+      [...document.querySelectorAll("*")]
+        .filter(e => getComputedStyle(e).textOverflow === "ellipsis")
+        .every(e => {
+          const a = getComputedStyle(e, "::after");
+          return a.display === "block" && a.content !== "none";
+        }),
+      "an ellipsis element lacks the gag"));
     checks.push(t("startCollapsed applied",
       (m.meta().startCollapsed || [])
         .every(p => this.state.collapsed.has(p)),

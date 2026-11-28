@@ -477,6 +477,22 @@
           !doc.querySelector("[title]"),
         doc.querySelector("[title]") ?
           "a title attribute lives" : "clean");
+      // ---- Safari's own grey box: it speaks the full text of
+      //      ellipsis-truncated elements on hover — the tab is
+      //      the app's only one, and the empty block child gags
+      //      it (Chrome never shows the box; Safari always
+      //      would) ----
+      {
+        const ell = [...doc.querySelectorAll("*")]
+          .filter(e => win.getComputedStyle(e).textOverflow
+            === "ellipsis");
+        ok("canvas", "no safari truncation box",
+          ell.every(e => {
+            const a = win.getComputedStyle(e, "::after");
+            return a.display === "block" && a.content !== "none";
+          }),
+          ell.length + " truncated");
+      }
       // ---- "open in new tab" speaks the PANE's language: the
       //      node menu pushes a fresh tab into the strip —
       //      never a browser tab — and the graph follows its

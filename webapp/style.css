@@ -338,6 +338,13 @@ body {
   background: rgba(46, 107, 70, .22); }
 .tab-title { overflow: hidden; text-overflow: ellipsis;
   white-space: nowrap; min-width: 0; }
+/* Safari reads ellipsis-truncated text aloud as a native hover
+   tooltip — the browser's own grey box, over our silent strip;
+   WebKit shows it for any text-overflow: ellipsis element with
+   no title, and Chrome never does. An empty block child ends
+   it: WebKit won't speak over a box that holds more than the
+   clipped text, and the ellipsis still renders */
+.tab-title::after { content: ""; display: block; }
 .tab-x {
   flex: none; opacity: 0; border: none; background: none;
   color: var(--fg-dim); cursor: pointer; padding: 2px 5px;
