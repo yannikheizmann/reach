@@ -93,16 +93,21 @@ export const DetailPanel = {
       if (!s) { s = new Map(); this._foldState.set(this._shownId, s); }
       s.set(label, open);
     });
-    // right-click a link → its context menu; middle-click → new tab
+    // right-click a link → its context menu; middle-click → new
+    // tab. The title badges speak the same grammar: a
+    // right-click on the green book is a right-click on the
+    // page it opens
     el.addEventListener("contextmenu", (ev) => {
-      const link = ev.target.closest(".edge-link, .conn-block");
+      const link = ev.target.closest(
+        ".edge-link, .conn-block, .title-badge");
       if (!link) return;
       ev.preventDefault();
       this._menu(ev.clientX, ev.clientY, link.dataset.id);
     });
     el.addEventListener("auxclick", (ev) => {
       if (ev.button !== 1) return;
-      const link = ev.target.closest(".edge-link, .conn-block");
+      const link = ev.target.closest(
+        ".edge-link, .conn-block, .title-badge");
       if (!link) return;
       ev.preventDefault();
       this._open(link.dataset.id, true);
@@ -283,91 +288,102 @@ export const DetailPanel = {
         this._tabCardKill();
         this._tabCardTimer = setTimeout(() => {
           this._tabCardTimer = null;
-          const card = document.createElement("div");
-          card.className = "lit-card lit-tabname";
-          card.innerHTML =
-            `<div class="lit-card-t">${esc(span.textContent)}</div>`;
-          // the card rides the pane's own coordinate space, not
-          // the window's: under browser zoom (and Safari's
-          // pinch) fixed elements and element rects drift
-          // apart, and a window-anchored card landed somewhere
-          // else entirely. Both rects measured in one space,
-          // against one anchor — the card can never drift
-          // from its tab
-          card.style.position = "absolute";
-          this.el.appendChild(card);
-          this._tabCard = card;
-          // the card is only as wide as its name NEEDS — never a
-          // fixed slab. Shrink-to-fit alone can't do this: it
-          // measures the UNWRAPPED name, then just caps it at
-          // the max, leaving a full-width card around two short
-          // lines. So: count the lines the max allows, then
-          // binary-search the tightest width that still holds
-          // that count — the card hugs its wrapped text. The
-          // height rides the lines and the padding is
-          // symmetric, so the name sits centered both ways
-          {
-            const ct = card.firstChild;
-            const lcs = getComputedStyle(ct);
-            const lh = parseFloat(lcs.lineHeight) ||
-              1.3 * parseFloat(lcs.fontSize);
-            const ccs = getComputedStyle(card);
-            const cap = parseFloat(ccs.maxWidth) || 300;
-            const padX = parseFloat(ccs.paddingLeft) +
-              parseFloat(ccs.paddingRight);
-            const lines = (w) => {
-              card.style.width = w + "px";
-              return Math.round(
-                ct.getBoundingClientRect().height / lh);
-            };
-            // the widest unbreakable word sets the floor: a
-            // lone compound can overflow any width the search
-            // would settle on, so the card never narrows below
-            // the word it must carry
-            let wordW = 0;
-            {
-              const probe = document.createElement("span");
-              probe.style.cssText =
-                "position:absolute;visibility:hidden;" +
-                "white-space:nowrap";
-              probe.style.fontFamily = lcs.fontFamily;
-              probe.style.fontSize = lcs.fontSize;
-              probe.style.fontWeight = lcs.fontWeight;
-              probe.style.fontStyle = lcs.fontStyle;
-              probe.style.letterSpacing = lcs.letterSpacing;
-              for (const w of ct.textContent.split(/\s+/)) {
-                probe.textContent = w;
-                this.el.appendChild(probe);
-                wordW = Math.max(wordW,
-                  probe.getBoundingClientRect().width);
-              }
-              probe.remove();
-            }
-            const floor = Math.min(wordW + padX, cap);
-            const nMax = lines(cap);
-            if (nMax > 1) {
-              let lo = 0, hi = cap;
-              while (hi - lo > 2) {
-                const mid = (lo + hi) >> 1;
-                if (lines(mid) <= nMax) hi = mid;
-                else lo = mid;
-              }
-              // settle at the tightest width the lines and the
-              // widest word both allow
-              lines(Math.max(hi, floor));
-            } else card.style.width = "";
-          }
-          const hr = this.el.getBoundingClientRect();
-          const r = t.getBoundingClientRect();
-          card.style.left = Math.max(14,
-            Math.min(r.left - hr.left,
-              this.el.clientWidth - card.offsetWidth - 14)) + "px";
-          card.style.top = (r.bottom - hr.top + 10) + "px";
+          this._nameCard(t, span.textContent);
         }, 800);
       });
       t.addEventListener("pointerleave",
         () => this._tabCardKill());
     });
+  },
+
+  /* the hover name-card: the app's own info box — white on
+     its shadow, the name in the family serif, hugging its
+     wrapped text, parked under its anchor, never under the
+     cursor, and it never takes the pointer. The tab strip
+     speaks it for a name the strip cut short; the title
+     badges speak it for the special pages they carry */
+  _nameCard(anchor, text) {
+    this._tabCardKill();
+    const card = document.createElement("div");
+    card.className = "lit-card lit-tabname";
+    card.innerHTML =
+      `<div class="lit-card-t">${esc(text)}</div>`;
+    // the card rides the pane's own coordinate space, not
+    // the window's: under browser zoom (and Safari's
+    // pinch) fixed elements and element rects drift
+    // apart, and a window-anchored card landed somewhere
+    // else entirely. Both rects measured in one space,
+    // against one anchor — the card can never drift
+    // from its anchor
+    card.style.position = "absolute";
+    this.el.appendChild(card);
+    this._tabCard = card;
+    // the card is only as wide as its name NEEDS — never a
+    // fixed slab. Shrink-to-fit alone can't do this: it
+    // measures the UNWRAPPED name, then just caps it at
+    // the max, leaving a full-width card around two short
+    // lines. So: count the lines the max allows, then
+    // binary-search the tightest width that still holds
+    // that count — the card hugs its wrapped text. The
+    // height rides the lines and the padding is
+    // symmetric, so the name sits centered both ways
+    {
+      const ct = card.firstChild;
+      const lcs = getComputedStyle(ct);
+      const lh = parseFloat(lcs.lineHeight) ||
+        1.3 * parseFloat(lcs.fontSize);
+      const ccs = getComputedStyle(card);
+      const cap = parseFloat(ccs.maxWidth) || 300;
+      const padX = parseFloat(ccs.paddingLeft) +
+        parseFloat(ccs.paddingRight);
+      const lines = (w) => {
+        card.style.width = w + "px";
+        return Math.round(
+          ct.getBoundingClientRect().height / lh);
+      };
+      // the widest unbreakable word sets the floor: a
+      // lone compound can overflow any width the search
+      // would settle on, so the card never narrows below
+      // the word it must carry
+      let wordW = 0;
+      {
+        const probe = document.createElement("span");
+        probe.style.cssText =
+          "position:absolute;visibility:hidden;" +
+          "white-space:nowrap";
+        probe.style.fontFamily = lcs.fontFamily;
+        probe.style.fontSize = lcs.fontSize;
+        probe.style.fontWeight = lcs.fontWeight;
+        probe.style.fontStyle = lcs.fontStyle;
+        probe.style.letterSpacing = lcs.letterSpacing;
+        for (const w of ct.textContent.split(/\s+/)) {
+          probe.textContent = w;
+          this.el.appendChild(probe);
+          wordW = Math.max(wordW,
+            probe.getBoundingClientRect().width);
+        }
+        probe.remove();
+      }
+      const floor = Math.min(wordW + padX, cap);
+      const nMax = lines(cap);
+      if (nMax > 1) {
+        let lo = 0, hi = cap;
+        while (hi - lo > 2) {
+          const mid = (lo + hi) >> 1;
+          if (lines(mid) <= nMax) hi = mid;
+          else lo = mid;
+        }
+        // settle at the tightest width the lines and the
+        // widest word both allow
+        lines(Math.max(hi, floor));
+      } else card.style.width = "";
+    }
+    const hr = this.el.getBoundingClientRect();
+    const r = anchor.getBoundingClientRect();
+    card.style.left = Math.max(14,
+      Math.min(r.left - hr.left,
+        this.el.clientWidth - card.offsetWidth - 14)) + "px";
+    card.style.top = (r.bottom - hr.top + 10) + "px";
   },
 
   _tabCardKill() {
@@ -424,6 +440,49 @@ export const DetailPanel = {
     // a literature bundle wears its green — the same dot the
     // canvas badges speak
     title.classList.toggle("t-lit", node.kind === "literature");
+    // the node's special pages ride beneath its title: today
+    // the literature bundle's green book — later every special
+    // page the node owns, side by side, each a door to its page
+    // in this tab. The list folds literature in prose below;
+    // the badge is the way back to the graph
+    {
+      const stale = el.querySelector(".title-badges");
+      if (stale) stale.remove();
+      // a hover card speaking for a badge this page just
+      // retired dies with it — its anchor is gone
+      this._tabCardKill();
+      const badges = document.createElement("span");
+      badges.className = "title-badges";
+      for (const id of (kids || [])) {
+        const k = model.get(id);
+        if (!k || k.kind !== "literature" ||
+            !(model.children(id) || []).length) continue;
+        const b = document.createElement("button");
+        b.className = "title-badge t-lit";
+        b.dataset.id = id;
+        b.setAttribute("aria-label", "literature");
+        b.addEventListener("click", () => {
+          this._tabCardKill();
+          this._open(id, false);
+        });
+        // hovering tells whose page the mark opens — the
+        // special node's own name, after the same breath
+        // the tab card waits; a quick pass stays silent
+        b.addEventListener("pointerenter", () => {
+          this._tabCardKill();
+          const name = (model.get(id) || {}).title || "";
+          this._tabCardTimer = setTimeout(() => {
+            this._tabCardTimer = null;
+            this._nameCard(b, name);
+          }, 800);
+        });
+        b.addEventListener("pointerleave",
+          () => this._tabCardKill());
+        badges.appendChild(b);
+      }
+      if (badges.childElementCount)
+        title.insertAdjacentElement("afterend", badges);
+    }
     const abs = el.querySelector(".detail-summary");
     // the abstract renders its markdown — the pane speaks the
     // same .md language everywhere a reader meets the text
@@ -451,6 +510,11 @@ export const DetailPanel = {
     this._shownId = node.id;
     const el = this.el;
     el.querySelector(".detail-title").classList.remove("t-lit");
+    // a node page's special-page row never rides a paper's tab,
+    // and neither does the hover card that spoke for it
+    const stale = el.querySelector(".title-badges");
+    if (stale) stale.remove();
+    this._tabCardKill();
     el.querySelector(".detail-title").textContent =
       node.paperTitle || node.title;
     const au = el.querySelector(".detail-authors");

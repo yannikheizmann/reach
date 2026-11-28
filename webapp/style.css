@@ -540,6 +540,40 @@ body {
    the glyph's bounds, and the eye follows the mass */
 .detail-title.t-lit::before { transform: translateY(-0.13em); }
 .tab-title.t-lit::before { transform: translateY(-0.065em); }
+/* a node's special pages ride beneath its title, side by
+   side: today the literature bundle's green book — tomorrow
+   every special page the node owns, each a door to its page.
+   A row below the name, not a spot inside it: a wrapped
+   title leaves the row exactly where it was */
+.title-badges {
+  display: flex; gap: .35em;
+  /* the row sits outside the title, so the title's voice
+     doesn't cascade down to it: speak the title's size here
+     (the same clamp .detail-title carries), so the mark
+     below matches the one the bundle's own title wears */
+  font-size: clamp(26px, 2.15vw, 48px);
+  margin: 0 0 12px;
+}
+.title-badge {
+  border: none; background: none; padding: 0;
+  display: inline-flex; align-items: center;
+  height: .78em; font: inherit; cursor: pointer;
+  transition: transform .15s ease;
+  /* the row rides flush on the pane scroller's left clip line
+     (.detail-inner scrolls, and a scrolling box clips its
+     other axis too) — a center-anchored grow would push the
+     disc's left sliver past that line and the pane would eat
+     it. Anchor at the left edge: the grow opens rightward */
+  transform-origin: left center;
+}
+.title-badge:hover { transform: scale(1.12); }
+.title-badge:focus-visible {
+  outline: 2px solid var(--fg); outline-offset: 2px;
+  border-radius: 50%;
+}
+/* the badge's disc needs no optical nudge down here — there is
+   no title line to center it against */
+.title-badge.t-lit::before { margin-right: 0; }
 .detail-summary {
   margin: 0 0 20px;
   font: 400 clamp(17px, 1.3vw, 26px)/1.5 var(--lmr, Georgia, serif);

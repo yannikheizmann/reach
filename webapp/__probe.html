@@ -634,6 +634,98 @@
           await wait(400);
         }
       }
+      // ---- a node owning a literature bundle carries its
+      //      green book beneath its title: the way back to the
+      //      literature page the prose below only lists ----
+      {
+        const mm3 = win.__rvApp.state.model;
+        const owns = (id) =>
+          (mm3.children(id) || []).some(c => {
+            const k = mm3.get(c);
+            return k && k.kind === "literature" &&
+              (mm3.children(c) || []).length > 0;
+          });
+        const owner = mm3.nodes().find(n =>
+          n.kind !== "literature" && owns(n.id));
+        if (owner) {
+          win.__rvApp.select(owner.id);
+          await wait(500);
+          const t2 = doc.querySelector(".detail-title");
+          const bd = doc.querySelector(
+            ".title-badges .title-badge");
+          ok("canvas", "a node owning literature wears the badge",
+            !!bd, bd ? "green book present" : "no badge");
+          if (bd) {
+            // the row rides beneath the title — never inside
+            // it, never lost far below: a plain spot check
+            const tb = t2.getBoundingClientRect();
+            const bb = bd.getBoundingClientRect();
+            const gap = bb.top - tb.bottom;
+            ok("canvas", "the badge rides beneath the title",
+              gap >= -1 && gap < 30,
+              gap.toFixed(1) + "px below");
+            // the mark names its page after the tab card's own
+            // breath: a quick pass stays silent, the card
+            // carries the special node's name, leaving lays it
+            // down
+            const nm = (mm3.get(bd.dataset.id) || {}).title || "";
+            bd.dispatchEvent(new win.PointerEvent("pointerenter",
+              { bubbles: true }));
+            await wait(400);
+            ok("canvas", "a quick pass over the badge stays silent",
+              !doc.querySelector(".lit-tabname"), "no card yet");
+            await wait(600);
+            const nc = doc.querySelector(".lit-tabname");
+            ok("canvas", "the badge names its page",
+              !!nc && nc.textContent.trim() === nm,
+              nc ? '"' + nc.textContent.trim() + '"' : "no card");
+            bd.dispatchEvent(new win.PointerEvent("pointerleave",
+              { bubbles: true }));
+            await wait(150);
+            ok("canvas", "leaving the badge lays the card down",
+              !doc.querySelector(".lit-tabname"), "gone");
+            bd.click();
+            await wait(400);
+            ok("canvas", "the badge opens the literature page",
+              !!doc.querySelector("svg.lit-graph"),
+              doc.querySelector("svg.lit-graph") ?
+                "the lit view" : "no lit graph");
+            // right-click speaks the links' grammar: the menu
+            // that opens the page in a new tab. The click above
+            // retired the badge — bring the page back first
+            win.__rvApp.select(owner.id);
+            await wait(500);
+            const bd2 = doc.querySelector(
+              ".title-badges .title-badge");
+            if (bd2) {
+              bd2.dispatchEvent(new win.MouseEvent("contextmenu",
+                { bubbles: true, cancelable: true,
+                  clientX: 300, clientY: 300 }));
+              await wait(100);
+              const mi = doc.querySelector(".ctx-menu button");
+              ok("canvas", "right-click opens the badge's menu",
+                !!mi && mi.textContent === "open in new tab",
+                mi ? mi.textContent : "no menu");
+              const nTabs = doc.querySelectorAll(".tab").length;
+              if (mi) mi.click();
+              await wait(500);
+              ok("canvas", "the menu opens the page in a new tab",
+                doc.querySelectorAll(".tab").length === nTabs + 1 &&
+                  !!doc.querySelector("svg.lit-graph"),
+                (doc.querySelectorAll(".tab").length - nTabs) +
+                  " new tabs");
+            }
+          }
+          // the selection turned the canvas — glide home and
+          // deselect before the orientation checks (the
+          // selecting blocks' epilogue)
+          svgC.dispatchEvent(new win.MouseEvent("dblclick",
+            { bubbles: true, cancelable: true }));
+          await wait(700);
+          await deselect();
+          await wait(400);
+        }
+      }
       // ---- the native grey tooltip is banned app-wide: the
       //      browser's own hover box never speaks — no svg
       //      <title>, no title attribute, anywhere in the app ----
