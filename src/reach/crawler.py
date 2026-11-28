@@ -38,7 +38,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 #: `__meta__` folders are compile artifacts (like node_modules after
 #: a node compile): the crawler writes each node's structural index
@@ -1391,7 +1391,9 @@ class _NoCacheHandler(SimpleHTTPRequestHandler):
 
 def serve(webdir, port):
     os.chdir(webdir)
-    httpd = HTTPServer(("127.0.0.1", port), _NoCacheHandler)
+    # threaded: one slow /pdf/ fetch (an arXiv download) must never
+    # queue every other request behind it — the browser stays live
+    httpd = ThreadingHTTPServer(("127.0.0.1", port), _NoCacheHandler)
     url = "http://127.0.0.1:%d/index.html" % port
     print("serving %s at %s (Ctrl+C to stop)" % (webdir, url))
     threading.Timer(0.5, lambda: webbrowser.open(url)).start()
