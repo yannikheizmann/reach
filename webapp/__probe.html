@@ -693,12 +693,23 @@
             ok("canvas", "the badge names its page",
               !!nc && nc.textContent.trim() === nm,
               nc ? '"' + nc.textContent.trim() + '"' : "no card");
-            // the card wears the kind's tone — the same green
-            // wash a selected literature tab shines with
+            // the card wears the kind's tone — the tab's green
+            // flattened opaque over the card's own panel color:
+            // greenest channel, not the untinted base, and no
+            // alpha spoke (nothing bleeds through)
             const tone = nc ?
               getComputedStyle(nc).backgroundColor : "";
-            ok("canvas", "the badge's card wears the literature green",
-              /46,\s*107,\s*70/.test(tone), tone || "no card");
+            const ch = (tone.match(/-?[\d.]+/g) || [])
+              .slice(0, 3).map(Number);
+            const k = ch.length === 3 && ch[0] <= 1 ? 255 : 1;
+            const [r, g2, b2] = ch.map(v => v * k);
+            const plain = getComputedStyle(
+              doc.querySelector("#app-detail")).backgroundColor;
+            ok("canvas", "the badge's card wears an opaque literature green",
+              ch.length === 3 && g2 > r && g2 > b2 &&
+                tone !== plain &&
+                !/\/\s*[\d.]/.test(tone) && !/rgba\(/.test(tone),
+              tone || "no card");
             bd.dispatchEvent(new win.PointerEvent("pointerleave",
               { bubbles: true }));
             await wait(150);

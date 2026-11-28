@@ -396,13 +396,15 @@ body {
    The box never outshouts its text */
 .lit-tabname { text-align: center; }
 /* a special page's card wears its kind's tone: the literature
-   card carries the tab strip's green wash — the same
-   rgba(46, 107, 70, .22) a selected literature tab shines
-   with — so the card says what kind of page it names before a
-   word is read. A tab's own card stays white: the strip knows
-   its tabs; the badge's card is the one that must speak */
+   card carries the tab strip's green — the same 22% of
+   #2E6B46 a selected literature tab shines with, but
+   flattened over the card's own panel color: opaque, since the
+   card floats over the page's text and nothing may bleed
+   through. A tab's own card stays white; _nameCard tones by
+   the kind, ready for the special kinds to come */
 .lit-card.tone-literature {
-  background: rgba(46, 107, 70, .22);
+  background:
+    color-mix(in srgb, #2E6B46 22%, var(--bg-panel, var(--bg)));
 }
 .lit-card-a {
   margin-top: 5px; color: var(--fg-2, var(--fg-dim, var(--fg)));
