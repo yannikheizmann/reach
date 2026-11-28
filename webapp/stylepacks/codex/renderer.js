@@ -762,14 +762,15 @@ export const Renderer = {
       // the center of a canvas that is already gone
       const cw = this._settleW();
       return this._setView(
-        { k: kk, x: cw / 2 - kk * rx, y: h / 2 - kk * ry });
+        { k: kk, x: cw / 2 - kk * rx, y: h / 2 - kk * ry },
+        !this._snap);
     }
     if (this._focus) {
       // focus set but the node is not placed yet (a collapsed
       // subtree just expanded): keep the stored zoom, hub center,
       // until the next layout places the node — never clobber _k
       return this._setView(
-        { k: this._k || k, x: w / 2, y: h / 2 });
+        { k: this._k || k, x: w / 2, y: h / 2 }, !this._snap);
     }
     const home = this._atHome();
     this._k = k;
@@ -840,9 +841,14 @@ export const Renderer = {
     finally { if (probe) probe.remove(); }
   },
 
-  focusNode(id) {
+  focusNode(id, opts) {
     this._focus = this._litOwner(id) || null;
+    // snap: land the camera with no glide — the boot's deep
+    // link opens SETTLED (a hash pasted later still glides,
+    // the Go button it is)
+    this._snap = !!(opts && opts.snap);
     this.fit();
+    this._snap = false;
   },
 
   /** is the camera resting at the hub fit it was last given?

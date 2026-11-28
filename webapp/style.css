@@ -225,6 +225,11 @@ body {
 #app-detail.open { display: flex; flex-direction: column;
   animation: rv-panel-in .22s ease; }
 @keyframes rv-panel-in { from { opacity: 0; } }
+/* the boot lands settled: on a refreshed deep link the pane
+   and the grid columns appear in place — no fade, no resize
+   ride; two frames in, the motion language returns */
+body.booting #app-main { transition: none; }
+body.booting #app-detail.open { animation: none; }
 
 /* panels & widgets */
 .panel {

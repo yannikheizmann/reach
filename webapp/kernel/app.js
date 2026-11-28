@@ -170,9 +170,15 @@ export class App {
     this.state.ready = true;
     this._update("boot");
     // the deep link: #n=<id> boots the view open on that node —
-    // and a hash pasted later turns it too, like a Go button
-    this._applyHash();
+    // and a hash pasted later turns it too, like a Go button.
+    // The boot opens SETTLED: the pane and grid never animate
+    // their first appearance, the camera never glides — two
+    // frames in, the motion language returns
+    document.body.classList.add("booting");
+    this._applyHash(true);
     window.addEventListener("hashchange", () => this._applyHash());
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      document.body.classList.remove("booting")));
     const params = new URLSearchParams(location.search);
     if (params.get("selftest")) this._selftest();
     if (params.get("debug")) this._debug();
@@ -841,7 +847,7 @@ export class App {
       document.documentElement.style.setProperty(k, v);
   }
 
-  select(id, { fromRenderer = false } = {}) {
+  select(id, { fromRenderer = false, snap = false } = {}) {
     this.state.selection = id;
     const node = id && this.state.model.get(id);
     if (node) {
@@ -870,19 +876,23 @@ export class App {
     // fit must not recompute the hub zoom on the narrower canvas
     // before the focus owns the camera (it would clobber the
     // stored zoom the pan keeps)
-    if (!fromRenderer) this.renderer.focusNode(id);
+    if (!fromRenderer) this.renderer.focusNode(id, { snap: !!snap });
     this._update("select");
   }
 
   /** #n=<id> — the deep link: turns the view open on that node,
    *  the same select a click performs. New tabs open this URL,
-   *  and it runs at boot so a shared link lands selected */
-  _applyHash() {
+   *  and it runs at boot so a shared link lands selected. At
+   *  boot it passes snap: the refreshed page lands SETTLED —
+   *  camera, pane, grid all in place, nothing riding in; a
+   *  hash pasted LATER (the hashchange, a Go button) keeps
+   *  the ordinary glide */
+  _applyHash(snap) {
     const deep = location.hash.match(/^#n=(.+)$/);
     if (!deep) return;
     const id = decodeURIComponent(deep[1]);
     if (this.state.model.get(id) && id !== this.state.selection)
-      this.select(id);
+      this.select(id, { snap: !!snap });
   }
 
   toggleCollapse(id) {
