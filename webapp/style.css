@@ -283,7 +283,13 @@ body {
    text is set in the reading font, the title in the display one */
 .detail-inner {
   flex: 1; min-height: 0; overflow-y: auto; position: relative;
-  padding: 6px 0 24px;
+  /* a scrolling box clips its other axis too, and the pane's
+     content rides flush at that clip line — a mark growing on
+     hover had its left sliver eaten there. A sliver of
+     padding, pulled back with margins: every box keeps its
+     place, but the clip line sits 4px left of the content, so
+     the marks have room to grow symmetrically */
+  padding: 6px 4px 24px; margin: 0 -4px;
 }
 /* the chrome bar: browser-like navigation — back/forward
    arrows leftmost, the open tabs beside them, close at the end */
@@ -389,6 +395,15 @@ body {
    the height riding the lines inside the symmetric padding.
    The box never outshouts its text */
 .lit-tabname { text-align: center; }
+/* a special page's card wears its kind's tone: the literature
+   card carries the tab strip's green wash — the same
+   rgba(46, 107, 70, .22) a selected literature tab shines
+   with — so the card says what kind of page it names before a
+   word is read. A tab's own card stays white: the strip knows
+   its tabs; the badge's card is the one that must speak */
+.lit-card.tone-literature {
+  background: rgba(46, 107, 70, .22);
+}
 .lit-card-a {
   margin-top: 5px; color: var(--fg-2, var(--fg-dim, var(--fg)));
   font: 400 clamp(11px, .86vw, 16px)/1.45 var(--ui, sans-serif);
@@ -559,12 +574,6 @@ body {
   display: inline-flex; align-items: center;
   height: .78em; font: inherit; cursor: pointer;
   transition: transform .15s ease;
-  /* the row rides flush on the pane scroller's left clip line
-     (.detail-inner scrolls, and a scrolling box clips its
-     other axis too) — a center-anchored grow would push the
-     disc's left sliver past that line and the pane would eat
-     it. Anchor at the left edge: the grow opens rightward */
-  transform-origin: left center;
 }
 .title-badge:hover { transform: scale(1.12); }
 .title-badge:focus-visible {

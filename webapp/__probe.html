@@ -664,6 +664,20 @@
             ok("canvas", "the badge rides beneath the title",
               gap >= -1 && gap < 30,
               gap.toFixed(1) + "px below");
+            // the grow is symmetric and the scroller breathes:
+            // its clip line sits left of the content, so the
+            // growing disc never meets it
+            const inn = doc.querySelector(".detail-inner");
+            const ir = inn.getBoundingClientRect();
+            const room = bd.getBoundingClientRect().left - ir.left;
+            ok("canvas", "the scroller gives its marks room to grow",
+              room >= 3, room.toFixed(1) + "px of breathing room");
+            const org =
+              getComputedStyle(bd).transformOrigin.split(/\s+/)[0];
+            const half = bd.getBoundingClientRect().width / 2;
+            ok("canvas", "the badge grows symmetrically",
+              Math.abs(parseFloat(org) - half) < 1,
+              "origin at " + org);
             // the mark names its page after the tab card's own
             // breath: a quick pass stays silent, the card
             // carries the special node's name, leaving lays it
@@ -679,6 +693,12 @@
             ok("canvas", "the badge names its page",
               !!nc && nc.textContent.trim() === nm,
               nc ? '"' + nc.textContent.trim() + '"' : "no card");
+            // the card wears the kind's tone — the same green
+            // wash a selected literature tab shines with
+            const tone = nc ?
+              getComputedStyle(nc).backgroundColor : "";
+            ok("canvas", "the badge's card wears the literature green",
+              /46,\s*107,\s*70/.test(tone), tone || "no card");
             bd.dispatchEvent(new win.PointerEvent("pointerleave",
               { bubbles: true }));
             await wait(150);

@@ -302,10 +302,14 @@ export const DetailPanel = {
      cursor, and it never takes the pointer. The tab strip
      speaks it for a name the strip cut short; the title
      badges speak it for the special pages they carry */
-  _nameCard(anchor, text) {
+  _nameCard(anchor, text, kind) {
     this._tabCardKill();
     const card = document.createElement("div");
-    card.className = "lit-card lit-tabname";
+    // a special page's card wears its kind's tone — plain
+    // white for a tab's cut-off name, the kind's color for a
+    // badge's page
+    card.className = "lit-card lit-tabname" +
+      (kind ? " tone-" + kind : "");
     card.innerHTML =
       `<div class="lit-card-t">${esc(text)}</div>`;
     // the card rides the pane's own coordinate space, not
@@ -473,7 +477,7 @@ export const DetailPanel = {
           const name = (model.get(id) || {}).title || "";
           this._tabCardTimer = setTimeout(() => {
             this._tabCardTimer = null;
-            this._nameCard(b, name);
+            this._nameCard(b, name, k.kind);
           }, 800);
         });
         b.addEventListener("pointerleave",
