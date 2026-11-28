@@ -306,6 +306,31 @@
           `Δ(${(R.view.x - v0[0]).toFixed(1)},` +
             `${(R.view.y - v0[1]).toFixed(1)})`);
       }
+      // while selected the zoom anchors to the NODE itself, not
+      // the wheel's own point: the reader may pinch in and out
+      // freely and the node stays on its centered mark — a pinch
+      // from the window's far corner must not drag it off
+      {
+        const m0 = ndC();
+        svgC.dispatchEvent(new win.WheelEvent("wheel",
+          { bubbles: true, cancelable: true, ctrlKey: true, deltaY: 1e5,
+            clientX: 30, clientY: 30 }));
+        await wait(200);
+        const m1 = ndC();
+        ok("canvas", "zooming out keeps the node on its mark",
+          Math.hypot(m1[0] - m0[0], m1[1] - m0[1]) < 1.5,
+          `Δ(${(m1[0] - m0[0]).toFixed(2)},` +
+            `${(m1[1] - m0[1]).toFixed(2)})`);
+        svgC.dispatchEvent(new win.WheelEvent("wheel",
+          { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -1e5,
+            clientX: 30, clientY: 30 }));
+        await wait(200);
+        const m2 = ndC();
+        ok("canvas", "zooming back in keeps the node on its mark",
+          Math.hypot(m2[0] - m1[0], m2[1] - m1[1]) < 1.5,
+          `Δ(${(m2[0] - m1[0]).toFixed(2)},` +
+            `${(m2[1] - m1[1]).toFixed(2)})`);
+      }
       // a double click glides home — the selection itself stays
       svgC.dispatchEvent(new win.MouseEvent("dblclick",
         { bubbles: true, cancelable: true }));
@@ -529,6 +554,61 @@
           ok("canvas", "closing the tab puts the strip back",
             doc.querySelectorAll(".tab").length === n0,
             doc.querySelectorAll(".tab").length + " tabs");
+        }
+      }
+      // ---- the tab's own card: a name the strip cut short is
+      //      told whole on hover — the app's card, the title
+      //      in the family serif, ours where the platform's
+      //      grey box once spoke; an uncut name stays silent,
+      //      leaving lays it down ----
+      {
+        win.__rvApp.select(
+          win.__rvApp.state.model.nodes()[3].id);
+        await wait(500);
+        const tab = doc.querySelector(".tab");
+        if (tab) {
+          const span = tab.querySelector(".tab-title");
+          const enter = () => tab.dispatchEvent(
+            new win.PointerEvent("pointerenter",
+              { bubbles: true }));
+          const cut = span.scrollWidth > span.clientWidth;
+          enter();
+          ok("canvas", "the card speaks only for cut names",
+            cut || !doc.querySelector(".lit-card"),
+            cut ? "already cut" : "silent");
+          if (!cut) span.style.width = "10px";
+          enter();
+          ok("canvas", "the card waits its breath",
+            !doc.querySelector(".lit-card"), "spoke at once");
+          await wait(950);
+          const tc = doc.querySelector(".lit-card");
+          ok("canvas", "hovering a cut tab shows its card",
+            !!tc && tc.textContent.includes(span.textContent),
+            tc ? tc.textContent.slice(0, 44) : "no card");
+          if (tc) {
+            const cr = tc.getBoundingClientRect();
+            const tr = tab.getBoundingClientRect();
+            const ccs = getComputedStyle(tc);
+            ok("canvas", "the tab card floats on its shadow alone",
+              ccs.pointerEvents === "none" &&
+                parseFloat(ccs.borderWidth) === 0 &&
+                cr.top >= tr.bottom - 1,
+              `top ${Math.round(cr.top)} under ${Math.round(tr.bottom)}`);
+          }
+          tab.dispatchEvent(new win.PointerEvent("pointerleave",
+            { bubbles: true }));
+          ok("canvas", "leaving the tab lays the card down",
+            !doc.querySelector(".lit-card"), "still up");
+          span.style.width = "";
+          // the selection turned the canvas — the turn is
+          // STICKY; glide home so the world reads the resting
+          // orientation for the hub below (the tab flow's own
+          // epilogue, mirrored)
+          svgC.dispatchEvent(new win.MouseEvent("dblclick",
+            { bubbles: true, cancelable: true }));
+          await wait(700);
+          await deselect();
+          await wait(400);
         }
       }
       // the hub itself never turns: it IS the pivot — selecting

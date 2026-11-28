@@ -353,10 +353,11 @@ body {
 .tab:hover .tab-x, .tab.active .tab-x { opacity: 1; }
 .tab-x:hover { color: var(--fg); }
 /* the link context menu: right-click → open in new tab */
+/* the context menu floats on its shadow alone — no border,
+   the card's language: white, shadow, and nothing else */
 .ctx-menu {
   position: fixed; z-index: 200;
   background: var(--bg-panel, var(--bg));
-  border: 1px solid var(--border);
   border-radius: 9px; padding: 5px; min-width: 170px;
   box-shadow: var(--shadow, 0 8px 30px rgba(0,0,0,.3));
 }
@@ -505,10 +506,23 @@ body {
   width: .78em; height: .78em; border-radius: 50%;
   vertical-align: middle; margin-right: .3em;
   background-color: #2E6B46;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(-1.2 0)'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 58%; background-position: center;
   background-repeat: no-repeat;
 }
+/* the disc's center rides the middle of the text's BODY —
+   cap-top to baseline, descenders don't count: measured
+   against the rendered ink, vertical-align: middle aims at
+   the x-height's half. The pane title's line ("Literature",
+   no descenders) left its disc sagging 4px below the body;
+   the tab's line ("…phenomenology" has descenders) reads
+   against the body too — its disc rises .065em. Both nudges
+   are em, so the centering holds at every size.
+   Inside, the book rides 1.2 viewBox units left of its own
+   box: its mass — the cover's rectangle — centers right of
+   the glyph's bounds, and the eye follows the mass */
+.detail-title.t-lit::before { transform: translateY(-0.13em); }
+.tab-title.t-lit::before { transform: translateY(-0.065em); }
 .detail-summary {
   margin: 0 0 20px;
   font: 400 clamp(17px, 1.3vw, 26px)/1.5 var(--lmr, Georgia, serif);

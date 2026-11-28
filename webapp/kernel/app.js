@@ -293,7 +293,7 @@ export class App {
    *  pipeline end-to-end and reports results into the DOM so a
    *  headless browser (or a human) can verify. Kernel-level only:
    *  no project knowledge, no renderer internals. */
-  _selftest() {
+  async _selftest() {
     const m = this.state.model;
     const t = (name, ok, extra) => ({ name, ok: !!ok,
       extra: extra === undefined ? "" : String(extra) });
@@ -615,6 +615,43 @@ export class App {
             { bubbles: true }));
         checks.push(t("leaving lays the card down",
           !document.querySelector(".lit-card"), "still up"));
+      }
+    }
+    // the tab's own card: a name the strip cut short is told
+    // whole on hover — the app's card, never the platform's
+    // grey box; an uncut name stays silent, leaving lays it
+    // down
+    {
+      if (!this._els.main.classList.contains("detail-open"))
+        this.select(someId);
+      const tab = this._els.detail.querySelector(".tab");
+      if (tab) {
+        const span = tab.querySelector(".tab-title");
+        const enter = () => tab.dispatchEvent(new PointerEvent(
+          "pointerenter", { bubbles: true }));
+        const cut = span.scrollWidth > span.clientWidth;
+        enter();
+        checks.push(t("the card speaks only for cut names",
+          cut || !document.querySelector(".lit-card"),
+          cut ? "already cut" : "silent"));
+        if (!cut) span.style.width = "10px";
+        enter();
+        // the breath: the card never speaks at once — a quick
+        // pass over the tab stays silent, the native boxes'
+        // own patience
+        checks.push(t("the card waits its breath",
+          !document.querySelector(".lit-card"),
+          "spoke at once"));
+        await new Promise(r => setTimeout(r, 950));
+        const tc = document.querySelector(".lit-card");
+        checks.push(t("hovering a cut tab shows its card",
+          !!tc && tc.textContent.includes(span.textContent),
+          tc ? tc.textContent.slice(0, 44) : "no card"));
+        tab.dispatchEvent(new PointerEvent("pointerleave",
+          { bubbles: true }));
+        checks.push(t("leaving the tab lays the card down",
+          !document.querySelector(".lit-card"), "still up"));
+        span.style.width = "";
       }
     }
     const pre = document.createElement("pre");

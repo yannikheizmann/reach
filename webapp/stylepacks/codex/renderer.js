@@ -795,6 +795,19 @@ export const Renderer = {
    *  rot included — the point under the pointer stays under
    *  the pointer. mult > 1 zooms in */
   _pinchAt(sx, sy, mult) {
+    // while a node is selected the zoom anchors to THE NODE,
+    // not the pointer: the view is turned to the selection —
+    // the node centered in the canvas beside the open pane —
+    // and a pointer-anchored pinch would drag the node off its
+    // mark. The pinch rides the node's own screen position, so
+    // it stays exactly where it sits while the world scales
+    // around it. (An unplaced focus falls back to the pointer.)
+    const fp = this._focus && this.layout?.nodes?.[this._focus];
+    if (fp) {
+      const c0 = Math.cos(this.rot || 0), s0 = Math.sin(this.rot || 0);
+      sx = this.view.x + this.view.k * (fp.x * c0 - fp.y * s0);
+      sy = this.view.y + this.view.k * (fp.x * s0 + fp.y * c0);
+    }
     const k0 = this.view.k,
       // the whole-graph fit the floor, 4× the boot fit the
       // ceiling — the reader may roam out to every ring and in
@@ -1047,9 +1060,10 @@ export const Renderer = {
     });
     // the reader's camera — the literature view's language:
     // ctrl+wheel pinches around the pointer (the whole-graph fit
-    // the floor, 4× the fit the ceiling), a plain wheel pans at
-    // any zoom, and a double click glides back to the hub
-    // framing
+    // the floor, 4× the fit the ceiling) — while a node is
+    // selected the pinch rides the node instead, keeping it on
+    // its centered mark — a plain wheel pans at any zoom, and a
+    // double click glides back to the hub framing
     svg.addEventListener("wheel", (ev) => {
       ev.preventDefault();
       const b = this.el.getBoundingClientRect();

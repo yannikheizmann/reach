@@ -234,6 +234,7 @@ export const DetailPanel = {
 
   _renderTabs() {
     const { model } = this.ctx.getState();
+    this._tabCardKill();
     const tb = this.tabs[this.active];
     this._backBtn.disabled = !tb || tb.pos === 0;
     this._fwdBtn.disabled = !tb || tb.pos >= tb.hist.length - 1;
@@ -265,6 +266,55 @@ export const DetailPanel = {
         ev.stopPropagation();
         this._closeTab(+x.dataset.i);
       }));
+    // the tab's own card: when the strip cuts a name short,
+    // hovering its tab tells the whole of it — the app's card,
+    // white on its shadow, the title in the family serif —
+    // ours where the platform's grey box once spoke. It waits
+    // a breath on the tab before speaking (the native boxes'
+    // own patience — a quick pass stays silent), then parks
+    // under the tab, never under the cursor, never takes the
+    // pointer; leaving the tab lays it down
+    this._strip.querySelectorAll(".tab").forEach(t => {
+      const span = t.querySelector(".tab-title");
+      t.addEventListener("pointerenter", () => {
+        if (span.scrollWidth <= span.clientWidth) return;
+        this._tabCardKill();
+        this._tabCardTimer = setTimeout(() => {
+          this._tabCardTimer = null;
+          const card = document.createElement("div");
+          card.className = "lit-card";
+          card.innerHTML =
+            `<div class="lit-card-t">${esc(span.textContent)}</div>`;
+          // the card rides the pane's own coordinate space, not
+          // the window's: under browser zoom (and Safari's
+          // pinch) fixed elements and element rects drift
+          // apart, and a window-anchored card landed somewhere
+          // else entirely. Both rects measured in one space,
+          // against one anchor — the card can never drift
+          // from its tab
+          card.style.position = "absolute";
+          this.el.appendChild(card);
+          this._tabCard = card;
+          const hr = this.el.getBoundingClientRect();
+          const r = t.getBoundingClientRect();
+          card.style.left = Math.max(14,
+            Math.min(r.left - hr.left,
+              this.el.clientWidth - card.offsetWidth - 14)) + "px";
+          card.style.top = (r.bottom - hr.top + 10) + "px";
+        }, 800);
+      });
+      t.addEventListener("pointerleave",
+        () => this._tabCardKill());
+    });
+  },
+
+  _tabCardKill() {
+    if (this._tabCardTimer) {
+      clearTimeout(this._tabCardTimer);
+      this._tabCardTimer = null;
+    }
+    if (this._tabCard) this._tabCard.remove();
+    this._tabCard = null;
   },
 
   /* ---------------- the context menu ---------------- */
