@@ -393,6 +393,14 @@ body {
   margin-top: 5px; color: var(--fg-2, var(--fg-dim, var(--fg)));
   font: 400 clamp(11px, .86vw, 16px)/1.45 var(--ui, sans-serif);
 }
+/* the card's authors speak the page's voice: the literary
+   serif in cursive, exactly as a paper's own page sets them.
+   The find window's scope label borrows the class for its
+   color and size — it keeps the UI voice */
+.lit-card:not(.lit-findwin) > .lit-card-a {
+  font-family: var(--lmr, Georgia, serif);
+  font-style: italic;
+}
 /* the abstract as a hint: three lines small and dim, cut
    clean by the clamp — never a wall of text on the card.
    The clamp's height is not trusted to the arithmetic: the
