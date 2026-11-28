@@ -537,11 +537,21 @@ body {
    that carries it, in front of the owner's name */
 .t-lit::before {
   content: ""; display: inline-block;
-  width: .78em; height: .78em; border-radius: 50%;
+  width: .78em; height: .78em;
   vertical-align: middle; margin-right: .3em;
-  background-color: #2E6B46;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(-1.2 0)'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 58%; background-position: center;
+  /* the disc and its book bake into ONE image: as two layers
+     — a colored disc with a glyph floating over it — the
+     engine rounds each to the device grid on its own, and at
+     the tab's small size the book could snap a half-pixel off
+     its circle, differently at every x the strip lands the
+     tab on (a not-first tab rides a different fraction than a
+     first). One image, one snap: the book holds the circle's
+     center wherever the tab rides. The book rides the same
+     58% of the disc it always drew at — a centered scale wraps
+     the glyph, so baking changed only WHERE the ink lives,
+     never how big it reads */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%232E6B46'/%3E%3Cg transform='translate(12 12) scale(.58) translate(-12 -12)'%3E%3Cg transform='translate(-1.2 0)' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 /* the disc's center rides the middle of the text's BODY —

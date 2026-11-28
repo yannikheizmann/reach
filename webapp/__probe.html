@@ -745,6 +745,18 @@
                   !!doc.querySelector("svg.lit-graph"),
                 (doc.querySelectorAll(".tab").length - nTabs) +
                   " new tabs");
+              // the tab's disc and its book are ONE baked image:
+              // as two layers the engine rounds each to the
+              // device grid on its own, and at the tab's size
+              // the book could snap a half-pixel off its circle,
+              // differently at every x the tab lands on
+              const lt = doc.querySelector(".tab.lit .tab-title");
+              if (lt) {
+                const bg =
+                  getComputedStyle(lt, "::before").backgroundImage;
+                ok("canvas", "the tab's disc and book bake into one image",
+                  /%3Ccircle/.test(bg), bg.slice(0, 48) + "…");
+              }
             }
           }
           // the selection turned the canvas — glide home and
@@ -1149,14 +1161,17 @@
       ok(bid, "bundle title carries the lit icon",
         dtitle.classList.contains("t-lit"));
       {
-        // the disc: a full green circle, sized against the
-        // title's own font, the book drawn white within it
+        // the disc: ONE baked image — the green circle and the
+        // white book ride together, sized against the title's
+        // own font (two layers let the engine snap the book
+        // off its circle at fractional x)
         const cs = getComputedStyle(dtitle, "::before");
         const tfs = parseFloat(getComputedStyle(dtitle).fontSize);
         ok(bid, "the title's green disc carries the white book",
-          cs.borderRadius === "50%" &&
-          cs.backgroundColor === "rgb(46, 107, 70)" &&
+          cs.backgroundImage.includes("%3Ccircle") &&
+          cs.backgroundImage.includes("%232E6B46") &&
           cs.backgroundImage.includes("white") &&
+          cs.backgroundColor === "rgba(0, 0, 0, 0)" &&
           cs.maskImage === "none" &&
           parseFloat(cs.width) > .6 * tfs &&
           Math.abs(parseFloat(cs.width) -
@@ -2691,7 +2706,8 @@
         tabs.length === 2 && !!tt0 &&
           tt0.classList.contains("t-lit") &&
           tt0.textContent === ownerTitle &&
-          dot0.backgroundColor === "rgb(46, 107, 70)" &&
+          dot0.backgroundImage.includes("%3Ccircle") &&
+          dot0.backgroundImage.includes("%232E6B46") &&
           dot0.content === "\"\"",
         tt0 ? tt0.textContent : "no tab");
       const tw1 = tabs[0] && tabs[0].getBoundingClientRect().width;
