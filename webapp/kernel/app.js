@@ -16,7 +16,7 @@
  */
 
 import { kinds } from "../core/kinds.js";
-import { md } from "./md.js";
+import { md, mdText } from "./md.js";
 
 export class EventBus {
   constructor() { this._subs = new Map(); }
@@ -42,6 +42,7 @@ export class App {
       ready: false, model: null, selection: null,
       hidden: new Set(), collapsed: new Set(),
       focusMode: false, focusRoot: null, lastEvent: null,
+      search: null,   // { q, hits, occ } — the live graph search
     };
     this._els = {
       header: document.getElementById("app-header"),
@@ -102,6 +103,12 @@ export class App {
       // later — strongest at the edge, melting away (as on resotec)
       `<span class="edge-blur" aria-hidden="true">` +
       `<i></i><i></i><i></i><i></i></span>`;
+    // the graph search rides the bar's other end: the lit
+    // pages' find dialect — fields, query, count, the hit
+    // walk, an x that ends it — speaking for the main canvas.
+    // Typing lights the hits and greys the world to them;
+    // Enter walks, gliding the camera to each hit in turn
+    this._searchBuild();
     // the brand is the brand — pure display. The root's own
     // story lives on the canvas hub, not in the top bar
     this._els.main = document.getElementById("app-main");
@@ -541,6 +548,344 @@ export class App {
     const probe = m.nodes()[Math.min(5, m.nodes().length - 1)];
     const hits = m.search(probe.title.split(" ")[0], 3);
     checks.push(t("search works", hits.length > 0, hits.length));
+    // the graph search: the bar lights its hits and greys the
+    // world to them — no selection needed, the query is its own
+    // stage — and Enter walks, each hit an ordinary pick
+    {
+      const qEl = this._els.canvas.querySelector(".gfind-q");
+      const word = (m.get(someId).title || "").split(/\s+/)[0];
+      if (qEl && word && word.length > 2) {
+        this.select(null);
+        qEl.value = word;
+        this._searchRun();
+        const s = this.state.search;
+        const mine = this._els.canvas.querySelector(
+          `g[data-id="${CSS.escape(someId)}"]`);
+        checks.push(t("search lights its hits",
+          !!s && s.hits.has(someId) && !!mine &&
+            !mine.classList.contains("dim") &&
+            !!mine.querySelector(".hit-ring"),
+          `${word} → ${s ? s.hits.size : 0} hits, ring on`));
+        // the world greys to the hits — but the hub anchors any
+        // stage (its own paint, never dim), and a hit's
+        // satellites ride their owner's light
+        const lay = this.registry.resolve("Layouter");
+        const ownerOf = (id) => {
+          let cur = id;
+          while (cur && lay.isAttribute(m, cur)) cur = m.parent(cur);
+          return cur;
+        };
+        const off = [...this.visibleIds()].find(id =>
+          id !== m.rootId() && !s.hits.has(id) &&
+          !(lay.isAttribute(m, id) && s.hits.has(ownerOf(id))) &&
+          this._els.canvas
+            .querySelector(`g[data-id="${CSS.escape(id)}"]`));
+        const og = off && this._els.canvas
+          .querySelector(`g[data-id="${CSS.escape(off)}"]`);
+        checks.push(t("search greys the world to them",
+          !!og && og.classList.contains("dim"), off));
+        // the two lit languages: the chain lights its path,
+        // the query lights its landings — a hit's NODE alone,
+        // never the edge into it
+        {
+          const hit = [...s.hits].find(h =>
+            this._els.canvas.querySelector(
+              `path[data-to="${CSS.escape(h)}"]`));
+          if (hit) {
+            const g = this._els.canvas
+              .querySelector(`g[data-id="${CSS.escape(hit)}"]`);
+            const edge = this._els.canvas
+              .querySelector(`path[data-to="${CSS.escape(hit)}"]`);
+            checks.push(t("a hit lights its node, not its edge",
+              g && !g.classList.contains("dim") && edge &&
+                edge.getAttribute("opacity") !== null &&
+                +edge.getAttribute("opacity") < 1,
+              hit));
+          }
+        }
+        this._searchWalk(1);
+        // the walk never picks: the camera glides, the rose
+        // ring moves — the selection stays untouched, the pick
+        // belongs to the window's page navigator alone
+        checks.push(t("the walk visits without picking",
+          this.state.selection === null && !!s.cur &&
+            s.hits.has(s.cur) && (() => {
+              const g = this._els.canvas
+                .querySelector(`g[data-id="${CSS.escape(s.cur)}"]`);
+              return !g ||
+                !!g.querySelector(".hit-ring.cur");
+            })(),
+          s.cur));
+        // the match window belongs to the walked hit alone, the
+        // lit search's law: hovering another hit never raises
+        // it — the pick does, arming it at the camera's landing.
+        // And the hits keep ONE hover voice under a live
+        // search: the card alone — the stage stands exactly as
+        // the query baked it (no spine, no lifted badges, no
+        // surfaced arcs), while the card tells the hit's story
+        {
+          const visHit = [...s.hits].find(h =>
+            this._els.canvas
+              .querySelector(`g[data-id="${CSS.escape(h)}"]`));
+          this.renderer._hover(visHit);
+          const winOnHover = !!this._els.canvas
+            .querySelector(".lit-findwin");
+          // the card parks in the body, at the canvas's corner
+          // — outside the canvas's own DOM
+          const cardOnHover = !!document
+            .querySelector("body > .lit-card:not(.lit-findwin)");
+          const stageStood = [...this._els.canvas
+            .querySelectorAll("g[data-id]")]
+            .every(el => el.classList.contains("badge") ||
+              el.style.opacity === "");
+          this.renderer._hover(null);
+          this._searchWinKill();
+          this.select(visHit);
+          const armed = !!(this._gWinT || this._gWin);
+          checks.push(t("the window rides the pick, not the hover",
+            !winOnHover && armed, visHit));
+          checks.push(t("a hit's hover keeps only its card",
+            cardOnHover && stageStood, visHit));
+          this._searchWinKill();
+        }
+        // the jump: a hit clicked under a live search lands the
+        // walk on it — the index and count move to its place,
+        // the window rises at once, and the selection is left
+        // exactly as it was (the click never picks)
+        {
+          const list = [...s.hits];
+          const rend = list
+            .map(h => ({ h }))
+            .filter(({ h }) => this._els.canvas
+              .querySelector(`g[data-id="${CSS.escape(h)}"]`));
+          if (rend.length) {
+            const target = rend[rend.length - 1].h;
+            // the jump lands on the node's FIRST landing — the
+            // count is the landing's own index in the walk
+            const oi = s.occ.findIndex(o => o.id === target);
+            const selBefore = this.state.selection;
+            this._searchJump(target);
+            checks.push(t("a clicked hit jumps the walk",
+              this.state.selection === selBefore &&
+                s.cur === target &&
+                this._gCnt.textContent ===
+                  (oi + 1) + "/" + s.occ.length &&
+                !!(this._gWinT || this._gWin) &&
+                this.renderer._focus === target,
+              target));
+            this._searchWinKill();
+          }
+        }
+        // the window rides the camera: a pan moves the world,
+        // and the window keeps its station beside its node —
+        // never left standing on a screen the view has left.
+        // (The camera is landed first — a sync context leaves
+        // the walk's glide armed, its view committed but never
+        // painted; measuring from the painted screen would
+        // span the landing itself)
+        {
+          const s3 = this.state.search;
+          const o3 = s3 && s3.occ &&
+            s3.occ.find(x => x.id === s3.cur);
+          this._searchWinShow(o3);
+          const w = this._els.canvas.querySelector(".lit-findwin");
+          const g = this._els.canvas
+            .querySelector(`g[data-id="${CSS.escape(s3.cur)}"]`);
+          const rel = () => {
+            const a = w.getBoundingClientRect(),
+              b = g.getBoundingClientRect();
+            return Math.round(a.left - b.left) + ":" +
+              Math.round(a.top - b.top);
+          };
+          const R = this.renderer, keep = { ...R.view };
+          R._setView(keep, false);        // land where the walk headed
+          const cv = this._els.canvas.getBoundingClientRect();
+          const toward = (cv.left + cv.width / 2) >
+            g.getBoundingClientRect().left ? 60 : -60;
+          const wL0 = w.getBoundingClientRect().left;
+          const before = rel();
+          R._setView({ k: keep.k, x: keep.x + toward,
+            y: keep.y }, false);
+          const after = rel();
+          const dw = w.getBoundingClientRect().left - wL0;
+          R._setView(keep, false);
+          checks.push(t("the window rides the camera",
+            !!w && !!g && before === after &&
+              Math.abs(dw - toward) < 2,
+            before + " → " + after + ", Δ" + Math.round(dw)));
+          // the window lives WITH its node, on the main canvas
+          // alone: scrolled fully off-screen, the card goes
+          // with it — hidden, never stranded clamped at an
+          // edge — and scrolls back with it
+          R._setView({ k: keep.k, x: keep.x - 9000,
+            y: keep.y }, false);
+          const gone = w.style.display === "none";
+          R._setView(keep, false);
+          const back = w.style.display !== "none" &&
+            w.getBoundingClientRect().width > 0;
+          checks.push(t("the window leaves with its node",
+            gone && back, ""));
+          this._searchWinKill();
+        }
+        // the window tells the node's OWN tally — how many
+        // times the query lands in its fields, never the
+        // graph-wide count of hit nodes (the lit findwin's
+        // own number: "how many hits this node carries")
+        {
+          this._searchFields.clear();
+          this._searchFields.add("title");
+          this._searchFields.add("summary");
+          const m = this.state.model;
+          let found = null;
+          for (const n of m.nodes()) {
+            if (n.kind === "literature") continue;
+            const title = (n.paperTitle || n.title || "")
+              .toLowerCase();
+            for (const wd of title.split(/[^a-z-]+/)) {
+              if (wd.length < 4) continue;
+              const c = this._searchTally(n, wd);
+              if (c >= 2) { found = { wd, id: n.id, c }; break; }
+            }
+            if (found) break;
+          }
+          if (found) {
+            this._gqEl.value = found.wd;
+            this._searchRun();
+            const s2 = this.state.search;
+            const o2 = s2 && s2.occ.find(x => x.id === found.id);
+            this._searchWinShow(o2);
+            const tally = this._els.canvas
+              .querySelector(".lit-findwin-c");
+            const want = found.c + " hit" +
+              (found.c === 1 ? "" : "s");
+            checks.push(t("the window tells the node's own tally",
+              !!tally && tally.textContent === want &&
+                s2.hits.has(found.id),
+              tally ? tally.textContent + " (want " + want + ")"
+                : "none"));
+            this._searchWinKill();
+          }
+        }
+        // a pick under a live search connects the pane, but the
+        // canvas stays the query's ONE language: no chain, no
+        // rim, no turn — and the walk after the pick keeps the
+        // stage pure, nothing of the pick lingering on it
+        {
+          const s2 = this.state.search;
+          const hit = s2 && [...s2.hits][0];
+          if (hit) {
+            const anc = [...(m.ancestors(hit) || [])]
+              .find(a => a !== m.rootId() && !s2.hits.has(a));
+            const rot0 = this.renderer.rot;
+            this.select(hit);
+            // the rim is the box rect's stroke — the hit-ring
+            // rect comes first in the group, so skip it
+            const rimOn = (id) => {
+              const g = this._els.canvas
+                .querySelector(`g[data-id="${CSS.escape(id)}"]`);
+              const b = g && g.querySelector("rect:not(.hit-ring)");
+              return !!b && b.getAttribute("stroke") !== null;
+            };
+            // the chain stays dark: an ancestor outside the
+            // findings greys with the world — the pick lights
+            // no "other nodes" (the chain's own members that
+            // happen to be hits light as hits, never as chain)
+            const ancG = anc && this._els.canvas
+              .querySelector(`g[data-id="${CSS.escape(anc)}"]`);
+            const chainQuiet = !anc ||
+              ancG.classList.contains("dim");
+            const pure = this.state.selection === hit &&
+              !rimOn(hit) && chainQuiet &&
+              this.renderer.rot === rot0;
+            // the walk after the pick: the stage stays pure —
+            // the camera follows the hits, the pick paints
+            // nothing that lingers
+            this._searchWalk(1);
+            const walkedPure = this.state.search === s2 &&
+              !rimOn(hit);
+            checks.push(t("a pick under a live search keeps the stage pure",
+              pure && walkedPure, hit));
+            // pane navigation to a node OUTSIDE the findings
+            // ends the search: the reading moved on, and the
+            // usual connection language takes the canvas back —
+            // the rim returns, the view pans to the node
+            const away = m.nodes().find(n =>
+              n.kind !== "literature" && !s2.hits.has(n.id) &&
+              n.id !== m.rootId());
+            if (away) {
+              this.detail._goto(away.id);
+              const ended = this.state.search === null;
+              // the kill empties the bar itself: no killer
+              // leaves the query's ghost over a dead stage
+              const barCleared = this._gqEl.value === "";
+              const usual = this.state.selection === away.id &&
+                this.renderer._focus === away.id &&
+                rimOn(away.id);
+              checks.push(t("pane navigation away ends the search",
+                ended && usual && barCleared, away.id));
+            }
+            // and navigating to a hit keeps the search alive:
+            // the stage stands, the pick paints nothing
+            this._gqEl.value = word;
+            this._searchRun();
+            const s3 = this.state.search;
+            const otherHit = s3 && [...s3.hits]
+              .find(h => h !== this.state.selection);
+            if (s3 && otherHit) {
+              this.detail._goto(otherHit);
+              const stayed = this.state.search === s3 &&
+                this.state.selection === otherHit &&
+                !rimOn(otherHit);
+              checks.push(t("pane navigation to a hit keeps the search",
+                stayed, otherHit));
+              // locate on a hit's tab re-pairs with the JUMP's
+              // own voice: the index moves to the node's FIRST
+              // landing, the count tells it, the rose ring
+              // follows — the search stands
+              this.detail._locate();
+              const s4 = this.state.search;
+              const hi4 = s4 ? s4.occ.findIndex(x => x.id === otherHit)
+                : -1;
+              checks.push(t("locate on a hit's tab takes the jump's voice",
+                !!s4 && s4 === s3 && s4.cur === otherHit &&
+                  this._searchHi === hi4 &&
+                  this.state.selection === otherHit &&
+                  this._gCnt.textContent ===
+                    (hi4 + 1) + "/" + s4.occ.length,
+                otherHit));
+              // the navigator's RIGHT click opens the hit as its
+              // OWN tab — the same context menu the graph's
+              // nodes and the pane's links speak — and the
+              // search stands: a hit destination keeps the stage
+              const o3 = s3.occ.find(x => x.id === otherHit);
+              this._searchWinShow(o3);
+              const tabs0 = this.detail.tabs.length;
+              const nav = this._els.canvas
+                .querySelector(".lit-findwin-open");
+              nav.dispatchEvent(new MouseEvent("contextmenu",
+                { bubbles: true, cancelable: true }));
+              const mi = this._els.canvas
+                .querySelector(".ctx-menu button");
+              const menuUp = !!mi &&
+                mi.textContent === "open in new tab";
+              if (mi) mi.click();
+              checks.push(t("the navigator right-clicks into its own tab",
+                menuUp && this.detail.tabs.length === tabs0 + 1 &&
+                  this.state.selection === otherHit &&
+                  this.state.search === s3,
+                otherHit));
+              this._searchWinKill();
+              // the menu's tab folds back: the flow below
+              // expects the single tab the earlier navigations
+              // left standing
+              this.detail._closeTab(this.detail.active);
+            }
+          }
+        }
+        qEl.value = "";
+        this._searchKill();
+      }
+    }
     // selection greys everything off the lit spine: the chosen
     // node, its path to the root, its subtree to the leaves
     {
@@ -662,32 +1007,227 @@ export class App {
         wasClosed && opened && railWord &&
         main.classList.contains("rail-closed"), location.hash));
     }
-    // the pane's fold is the reader's own, exactly the rail's:
-    // the ✕ closes it and the canvas's pick SURVIVES; the
-    // chevron reopens it with the tab it stood on; a deselect
-    // never touches it, and the last tab's close leaves the
-    // empty state standing
+    // the CONNECTION is the pair's law: a rimmed, camera-owned
+    // node is the node whose page stands in the active tab.
+    // The pane's ✕ closes the pane AND breaks the connection —
+    // the rim is gone, the camera holds its view but goes
+    // free; the chevron reopens on the tab it stood on WITHOUT
+    // re-selecting; the locate button alone re-pairs the two.
+    // A background click deselects but never touches the pane,
+    // and the last tab's close leaves the empty state standing
     {
       const main = this._els.main, d = this._els.detail;
       this.select(someId);
-      const sel0 = this.state.selection;
+      const view0 = { ...this.renderer.view };
       d.querySelector(".detail-close").click();
       const folded = !main.classList.contains("detail-open") &&
         !d.classList.contains("open") &&
-        this.state.selection === sel0;
+        this.state.selection === null;
+      const viewKept = JSON.stringify(view0) ===
+        JSON.stringify(this.renderer.view);
       main.querySelector(".pane-toggle").click();
       const reopened = main.classList.contains("detail-open") &&
         d.classList.contains("open") &&
         !d.classList.contains("pane-empty");
+      // reopening never re-selects: the pair stays split until
+      // the reader asks for it
+      const stayedSplit = this.state.selection === null;
+      const loc = d.querySelector(".detail-locate");
+      const locArmed = !!loc && !loc.disabled;
+      loc.click();
+      const resynced = this.state.selection === someId &&
+        this.renderer._focus === someId;
       this.select(null);
       const kept = main.classList.contains("detail-open") &&
         d.classList.contains("open");
-      checks.push(t("pane: ✕ folds (the pick survives), › reopens",
-        folded && reopened && kept, ""));
+      checks.push(t("pane: ✕ breaks the connection, › reopens, ⌖ re-pairs",
+        folded && viewKept && reopened && stayedSplit &&
+          locArmed && resynced && kept, ""));
       d.querySelector(".tab.active .tab-x").click();
       checks.push(t("the last tab's ✕ leaves the empty state",
         d.classList.contains("pane-empty") &&
-        main.classList.contains("detail-open"), ""));
+        main.classList.contains("detail-open") &&
+        d.querySelector(".detail-locate").disabled, ""));
+    }
+    // the connection at the strip: closing the tab the reader
+    // stands on is the SYSTEM's focus change — the neighbor
+    // takes the strip and its page renders, but the canvas
+    // selects nothing and pans nowhere. A background tab's
+    // close changes no focus at all: the pair survives it
+    {
+      const d = this._els.detail, D = this.detail;
+      this.select(someId);
+      const other = m.nodes().find(n =>
+        n.id !== someId && n.kind !== "literature");
+      this.detail.openTab(other.id);
+      const two = D.tabs.length === 2 && D.active === 1 &&
+        this.state.selection === other.id;
+      // GOING to an older tab is pane-local — the chevron
+      // reopen's law, not the new tab's: the strip stands on
+      // its page, the canvas keeps its own selection and
+      // camera — nothing selects, nothing pans, no highlight
+      // rises on the node behind the tab
+      d.querySelector('.tab[data-i="0"]').click();
+      const switched = D.active === 0 &&
+        D._shownId === someId &&
+        this.state.selection === other.id &&
+        this.renderer._focus === other.id;
+      d.querySelector('.tab[data-i="1"]').click();
+      const backSel = D.active === 1 &&
+        D._shownId === other.id &&
+        this.state.selection === other.id;
+      checks.push(t("going to an older tab never selects",
+        two && switched && backSel, ""));
+      // close the BACKGROUND tab: the pair with the active
+      // page survives untouched
+      d.querySelector('.tab[data-i="0"] .tab-x').click();
+      const survived = this.state.selection === other.id &&
+        D.tabs.length === 1 && D.active === 0;
+      checks.push(t("a background tab's close keeps the pair",
+        two && survived, ""));
+      // re-open the first tab and stand on it, then close the
+      // ACTIVE one: the neighbor takes the strip, the
+      // connection drops, the camera holds and goes free —
+      // and locate re-pairs it
+      this.detail.openTab(someId);
+      const stood = D.active === 1 && this.state.selection === someId;
+      const view1 = { ...this.renderer.view };
+      d.querySelector(".tab.active .tab-x").click();
+      const dropped = this.state.selection === null &&
+        D.tabs.length === 1 && D.active === 0 &&
+        D.tabs[0].hist[D.tabs[0].pos] === other.id &&
+        this.renderer._focus === null;
+      const held = JSON.stringify(view1) ===
+        JSON.stringify(this.renderer.view);
+      const loc = d.querySelector(".detail-locate");
+      loc.click();
+      const paired = this.state.selection === other.id &&
+        this.renderer._focus === other.id;
+      checks.push(t("the active tab's ✕ drops the pair; ⌖ re-pairs",
+        stood && dropped && held && paired, ""));
+      d.querySelector(".tab.active .tab-x").click();
+    }
+    // the locate button greys where the graph has nothing to
+    // say: a paper's page is pane reading, not a graph node
+    {
+      const paper = m.nodes().find(n =>
+        n.kind === "literature" && !((m.children(n.id) || []).length));
+      if (paper) {
+        this.detail.openTab(paper.id);
+        const loc = this._els.detail
+          .querySelector(".detail-locate");
+        const grey = !!loc && loc.disabled;
+        this._els.detail.querySelector(".tab.active .tab-x").click();
+        checks.push(t("locate greys on a paper's page",
+          grey && !this.detail.tabs.length, paper.id));
+      }
+    }
+    // a literature bundle stands FOR its owner: its tab's
+    // locate is ARMED, and it locates the owner — the camera
+    // pans onto the owner's node while the tab keeps the
+    // bundle's own page
+    {
+      const bundle = m.nodes().find(n =>
+        n.kind === "literature" && (m.children(n.id) || []).length);
+      if (bundle) {
+        const own = bundle.id.replace(/\/_literature$/, "");
+        const d = this._els.detail;
+        this.detail.openTab(bundle.id);
+        const loc = d.querySelector(".detail-locate");
+        const armed = !!loc && !loc.disabled;
+        loc.click();
+        const tb = this.detail.tabs[this.detail.active];
+        const located = this.state.selection === bundle.id &&
+          this.renderer._litOwner(this.state.selection) === own &&
+          this.renderer._focus === own &&
+          tb && tb.hist[tb.pos] === bundle.id;
+        d.querySelector(".tab.active .tab-x").click();
+        checks.push(t("a bundle's locate speaks its owner's name",
+          armed && located, bundle.id));
+      }
+    }
+    // the locate button explains itself: hovering arms the
+    // strip's own patience, and the card — the app's box,
+    // never the platform's grey one — says what the ⌖ does,
+    // parked under the button; leaving lays it down
+    {
+      const d = this._els.detail;
+      const loc = d.querySelector(".detail-locate");
+      this.select(someId);
+      const armed = !loc.disabled;
+      loc.dispatchEvent(new PointerEvent("pointerenter"));
+      const patience = !!this.detail._tabCardTimer;
+      this.detail._locCard();
+      const card = d.querySelector(".lit-tabname");
+      const says = !!card &&
+        /focus this tab's node/.test(card.textContent);
+      const under = !!card && card.getBoundingClientRect().top >=
+        loc.getBoundingClientRect().bottom;
+      loc.dispatchEvent(new PointerEvent("pointerleave"));
+      const laid = !d.querySelector(".lit-tabname");
+      checks.push(t("the locate button explains itself",
+        armed && patience && says && under && laid, ""));
+      this.select(null);
+      const tx = d.querySelector(".tab.active .tab-x");
+      if (tx) tx.click();
+    }
+    // a double click is a home AND breaks the connection: the
+    // rim and the turn are one law (a connected node is turned
+    // horizontal) — the home unwinds the one, so it takes the
+    // other; the pane keeps its page, the locate button
+    // re-pairs
+    {
+      this.select(someId);
+      const svg = this._els.canvas.querySelector("svg");
+      svg.dispatchEvent(new MouseEvent("dblclick",
+        { bubbles: true, cancelable: true }));
+      const broke = this.state.selection === null;
+      const level = this.renderer.rot === 0;
+      const paneKept =
+        this._els.main.classList.contains("detail-open");
+      const tabStood = !!this._els.detail
+        .querySelector(".tab.active");
+      checks.push(t("a double click homes and breaks the pair",
+        broke && level && paneKept && tabStood, ""));
+      const tx = this._els.detail
+        .querySelector(".tab.active .tab-x");
+      if (tx) tx.click();
+    }
+    // the pane's connection nodes speak the canvas's hover:
+    // the pointer resting on a block drives the main graph's
+    // own hover — the spine, the greying, the card — exactly
+    // the rail tree's transfer, and leaving lays it down
+    {
+      let host = null;
+      for (const n of m.nodes()) {
+        if (n.kind === "literature") continue;
+        const inc = m.incident(n.id) || [];
+        const far = (e) => e.from === n.id ? e.to : e.from;
+        if (inc.some(e =>
+          (m.get(far(e)) || {}).kind !== "literature"))
+          { host = n; break; }
+      }
+      if (host) {
+        this.select(host.id);
+        const blk = this._els.detail
+          .querySelector(".conn-block");
+        if (blk) {
+          blk.dispatchEvent(new PointerEvent("pointerenter"));
+          const hovOn = this.renderer._hovId === blk.dataset.id;
+          const g = this._els.canvas.querySelector(
+            `g[data-id="${CSS.escape(blk.dataset.id)}"]`);
+          const lit = !!g &&
+            g.style.opacity !== g.dataset.ghost;
+          blk.dispatchEvent(new PointerEvent("pointerleave"));
+          const hovOff = this.renderer._hovId === null;
+          checks.push(t("pane connection hover drives the graph",
+            hovOn && lit && hovOff, blk.dataset.id));
+        }
+        this.select(null);
+        const tx = this._els.detail
+          .querySelector(".tab.active .tab-x");
+        if (tx) tx.click();
+      }
     }
     // the hover card: hovering a node tells its story — the
     // title in the family serif, the summary's start as a hint
@@ -724,6 +1264,26 @@ export class App {
       const hb = md("$$E = m c^2$$");
       checks.push(t("md renders display math",
         hb.includes("katex-display"), hb.slice(0, 40)));
+      // the one voice, both faces: inline mode consumes block
+      // markers — a clamped breath never shows a raw # — and
+      // mdText gives the plain wording every text-surface
+      // (search index, match window) reads
+      const hi = md("# Head\n\n> quote\n\n- item\n\n```js\ncode()\n```\n" +
+        "some **fat** words", { inline: true });
+      const hiPlain = hi.replace(/<[^>]+>/g, "");
+      checks.push(t("inline md consumes block markers",
+        !hiPlain.includes("#") && !hiPlain.includes("`") &&
+          !hiPlain.includes("- item") &&
+          !hiPlain.includes("> quote") &&
+          hi.includes("<strong>fat</strong>") &&
+          hiPlain.includes("Head") && hiPlain.includes("code()"),
+        hiPlain.slice(0, 60)));
+      const tx = mdText("# Backtranslation\n\nTurning monolingual text " +
+        "**synthetic-parallel** — a trick `reused`.");
+      checks.push(t("mdText speaks the rendered words alone",
+        tx === "Backtranslation Turning monolingual text " +
+          "synthetic-parallel — a trick reused.",
+        tx.slice(0, 60)));
       // a regular node whose breath carries a real ** pair —
       // never a literature one (its group is a badge); a stray
       // unmatched ** is honest markup, not a rendering failure
@@ -959,6 +1519,20 @@ export class App {
     // stored zoom the pan keeps)
     if (!fromRenderer) this.renderer.focusNode(id, { snap: !!snap });
     this._update("select");
+    // a hit picked under a live search tells its match too:
+    // the window rises beside it once the camera lands — the
+    // lit search's own click language. Hovering never raises
+    // it; the walk and the pick do. The window keeps showing
+    // the walked landing when the pick lands on its own node,
+    // else the node's first
+    const s = this.state.search;
+    if (id && s && s.hits && s.hits.has(id)) {
+      const o = (s.cur === id && s.occ[this._searchHi] &&
+          s.occ[this._searchHi].id === id)
+        ? s.occ[this._searchHi]
+        : s.occ.find(x => x.id === id);
+      if (o) this._searchWinShow(o, 700);
+    }
   }
 
   /** the left rail's fold — the reader's: the canvas-edge
@@ -979,16 +1553,451 @@ export class App {
   /** the right pane's fold — the reader's, exactly the rail's:
    *  the canvas-edge chevron opens it (on nothing at all — the
    *  empty state), the ✕ in its chrome closes it, and a pick
-   *  opens it too. The fold never unloads anything: the tabs
-   *  keep their history, and the canvas's selection survives
-   *  it untouched. Not the URL's business — tabs die with the
-   *  page anyway, and #n= opens the pane whenever there is
-   *  something to show */
+   *  opens it too. The CONNECTION is the pair's law: a rimmed,
+   *  camera-owned node is the node whose page stands in the
+   *  active tab — so closing the pane ends the connection: the
+   *  rim is gone, the camera KEEPS the view it held but goes
+   *  free (focusNode(null) never moves a laid camera, it only
+   *  hands the pan back). Reopening stands on the tab it left
+   *  without re-selecting — the pane's locate button alone
+   *  re-pairs the two. The fold never unloads anything: the
+   *  tabs keep their history. Not the URL's business — tabs
+   *  die with the page anyway, and #n= opens the pane
+   *  whenever there is something to show */
   paneFold(open) {
     this._els.main.classList.toggle("detail-open", open);
     this.detail.fold(open);
     const t = this._els.main.querySelector(".pane-toggle");
     if (t) t.setAttribute("aria-expanded", String(open));
+    if (!open) this.select(null);
+  }
+
+  /* ---------------- the graph search ---------------- */
+
+  /** the bar at the canvas's crown — the lit find's own
+   *  dialect, speaking for the main canvas. Typing lights the
+   *  hits and greys the world to them (the selection's own
+   *  dim language, a second voice); Enter walks, each hit
+   *  landing as an ordinary pick — the camera's glide, the
+   *  pane's page, the explorer's reveal */
+  _searchBuild() {
+    this._searchFields = new Set(["title", "summary"]);
+    this._searchHi = -1;
+    this._gMenu = null;
+    this._gWinMenu = null;
+    const bar = document.createElement("div");
+    bar.className = "lit-find graph-find";
+    bar.innerHTML =
+      `<button class="pdf-btn lit-find-scope gfind-fields"></button>` +
+      `<span class="lit-find-sp"></span>` +
+      `<input class="lit-find-q gfind-q" placeholder="search the graph"` +
+      ` spellcheck="false" />` +
+      `<span class="lit-find-n gfind-n"></span>` +
+      `<button class="pdf-btn gfind-prev">‹</button>` +
+      `<button class="pdf-btn gfind-next">›</button>` +
+      `<button class="pdf-btn gfind-x">×</button>`;
+    // the bar floats at the canvas's crown — over the graph it
+    // serves, inside the popovers' own space, so the pane and
+    // rail move it with the canvas and never under it
+    this._els.canvas.appendChild(bar);
+    this._gqEl = bar.querySelector(".gfind-q");
+    this._gCnt = bar.querySelector(".gfind-n");
+    this._gFieldsBtn = bar.querySelector(".gfind-fields");
+    this._searchFieldsLabel();
+    let deb = null;
+    this._gqEl.addEventListener("input", () => {
+      clearTimeout(deb);
+      deb = setTimeout(() => this._searchRun(), 250);
+    });
+    this._gqEl.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        this._searchWalk(ev.shiftKey ? -1 : 1);
+      } else if (ev.key === "Escape") {
+        this._searchKill();   // the kill empties the bar itself
+        this._gqEl.blur();
+      }
+    });
+    bar.querySelector(".gfind-prev")
+      .addEventListener("click", () => this._searchWalk(-1));
+    bar.querySelector(".gfind-next")
+      .addEventListener("click", () => this._searchWalk(1));
+    bar.querySelector(".gfind-x").addEventListener("click", () => {
+      this._searchKill();   // the kill empties the bar itself
+      this._gqEl.blur();
+    });
+    this._gFieldsBtn.addEventListener("click", () =>
+      this._searchMenu(this._gFieldsBtn, () => this._searchFieldsPaint()));
+    // the menus' own closers: a press anywhere else, Escape —
+    // the house language. Both menus answer to one press, and
+    // one at a time stands (their openers fold each other)
+    document.addEventListener("pointerdown", (ev) => {
+      if (this._gMenu && !this._gMenu.contains(ev.target) &&
+          !this._gFieldsBtn.contains(ev.target)) {
+        this._gMenu.remove(); this._gMenu = null;
+      }
+      if (this._gWinMenu && !this._gWinMenu.contains(ev.target))
+        this._winMenuClose();
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return;
+      if (this._gMenu) { this._gMenu.remove(); this._gMenu = null; }
+      this._winMenuClose();
+    });
+  }
+
+  /** one menu for both buttons: the house card on its shadow,
+   *  hanging under the bar; a second press on its own button
+   *  lays it down. It stays open while boxes tick — any change
+   *  re-runs the live query */
+  _searchMenu(anchor, build) {
+    this._winMenuClose();   // one menu at a time, the house law
+    if (this._gMenu) {
+      this._gMenu.remove(); this._gMenu = null;
+      if (this._gMenuAnchor === anchor) return;
+    }
+    const menu = document.createElement("div");
+    menu.className = "ctx-menu lit-find-menu";
+    menu.replaceChildren(...build());
+    // the menu hangs under the bar inside the canvas — the
+    // popovers' own space, measured against it
+    this._els.canvas.appendChild(menu);
+    const r = anchor.getBoundingClientRect();
+    const h = this._els.canvas.getBoundingClientRect();
+    menu.style.left = Math.max(8, Math.min(r.left - h.left,
+      this._els.canvas.clientWidth - menu.offsetWidth - 8)) + "px";
+    menu.style.top = (r.bottom - h.top + 6) + "px";
+    this._gMenu = menu;
+    this._gMenuAnchor = anchor;
+  }
+
+  /** a checkbox row — the lit scope menu's own box: filled
+   *  with the tab bar's yellow when on, white under the cursor
+   *  when off */
+  _searchOpt(name, on, tick) {
+    const b = document.createElement("button");
+    b.className = "lit-find-opt";
+    b.innerHTML =
+      `<span class="lit-find-cb${on ? " on" : ""}"></span>${name}`;
+    b.addEventListener("click", tick);
+    return b;
+  }
+
+  /** where the words are sought: the node's title, its summary
+   *  note, or the abstracts of its papers — a word in any of
+   *  them lighting the node itself */
+  _searchFieldsPaint() {
+    const SCOPES = ["title", "summary", "abstract"];
+    const rerun = () => {
+      this._searchFieldsLabel();
+      this._gMenu.replaceChildren(...this._searchFieldsPaint());
+      if (this._gqEl.value.trim()) this._searchRun();
+    };
+    const all = this._searchOpt("all",
+      this._searchFields.size === SCOPES.length, () => {
+        if (this._searchFields.size === SCOPES.length) {
+          this._searchFields.clear();
+          this._searchFields.add("title");   // the last never comes off
+        } else SCOPES.forEach(s => this._searchFields.add(s));
+        rerun();
+      });
+    return [all, ...SCOPES.map(s => this._searchOpt(s,
+      this._searchFields.has(s), () => {
+        if (this._searchFields.has(s)) {
+          if (this._searchFields.size > 1) this._searchFields.delete(s);
+        } else this._searchFields.add(s);
+        rerun();
+      }))];
+  }
+
+  _searchFieldsLabel() {
+    const SCOPES = ["title", "summary", "abstract"];
+    const L = this._searchFields;
+    this._gFieldsBtn.textContent =
+      L.size === SCOPES.length ? "all"
+      : L.size === SCOPES.length - 1
+        ? "all but " + SCOPES.find(s => !L.has(s))
+      : [...L].join("+");
+  }
+
+  _searchCandidate(n) {
+    // papers and the bundles holding them live in the lit
+    // pages — the graph search speaks for the nodes the graph
+    // shows. A paper's abstract still speaks, for its owner
+    return n.kind !== "literature";
+  }
+
+  /** the search reads the RENDERED voice — mdText, the same
+   *  face of the one markdown rendering the whole page speaks.
+   *  One helper for both ears: the match (what lights) and the
+   *  window (what it says) hear the same wording, so the hit
+   *  the reader sees is the hit the query found — and no raw
+   *  marker ever rides the window's breath */
+  _searchTexts(n) {
+    const m = this.state.model;
+    const fld = [];
+    if (this._searchFields.has("title"))
+      fld.push(["Title", mdText(n.paperTitle || n.title || "")]);
+    if (this._searchFields.has("summary"))
+      fld.push(["Summary", mdText(n.docText || n.summary || "")]);
+    if (this._searchFields.has("abstract")) {
+      const lit = (m.children(n.id) || [])
+        .find(c => c.endsWith("/_literature"));
+      if (lit) for (const p of m.children(lit) || []) {
+        const pn = m.get(p);
+        if (pn && pn.abstract)
+          fld.push(["Abstract", mdText(pn.abstract)]);
+      }
+    }
+    return fld;
+  }
+
+  _searchRun() {
+    const m = this.state.model;
+    if (!m) return;
+    const q = this._gqEl.value.trim().toLowerCase();
+    if (!q) return this._searchKill();
+    // the lit search's own grain: a hit is ONE LANDING of the
+    // query — a word in a field — not a node. The walk steps
+    // landings (a node with two carries two steps, its window
+    // showing each), while the rings and the dim speak nodes:
+    // every node carrying a landing lights
+    const hits = new Set();
+    const occ = [];
+    for (const n of m.nodes()) {
+      if (!this._searchCandidate(n)) continue;
+      let carried = 0;
+      for (const [label, text] of this._searchTexts(n)) {
+        const T = (text || "").toLowerCase();
+        let i = T.indexOf(q);
+        while (i >= 0) {
+          occ.push({ id: n.id, label, text, s: i, e: i + q.length });
+          carried++;
+          i = T.indexOf(q, i + q.length);
+        }
+      }
+      if (carried) hits.add(n.id);
+    }
+    this.state.search = { q, hits, occ, cur: null };
+    // the search takes the stage: any live hover is laid down
+    // with it — while a search lives the main graph's hover is
+    // the card alone, and only for the hits
+    this.renderer._hover(null);
+    this._searchHi = -1;
+    this._searchWinKill();
+    this._gCnt.textContent = occ.length
+      ? occ.length + (occ.length === 1 ? " hit" : " hits") : "none";
+    this._update("search");
+  }
+
+  /** Enter steps the walk — the lit walk's own language, at
+   *  the lit's own grain: each step is ONE LANDING of the
+   *  query, so a node carrying the word twice is visited
+   * twice, its window showing each landing. The camera glides
+   * to the landing's node, the rose ring moves with it, and
+   * the walk NEVER picks — the pick belongs to the window's
+   * page navigator alone */
+  _searchWalk(d) {
+    const s = this.state.search;
+    if (!s || !s.occ.length) return;
+    this._searchHi =
+      (this._searchHi + d + s.occ.length) % s.occ.length;
+    this._gCnt.textContent =
+      (this._searchHi + 1) + "/" + s.occ.length;
+    const o = s.occ[this._searchHi];
+    s.cur = o.id;
+    this._searchVisit(o);
+  }
+
+  /** the landing both walkers share: the camera glides to the
+   *  landing's node and the match window rises, showing THIS
+   *  landing, once the camera lands */
+  _searchVisit(o) {
+    this.renderer.focusNode(o.id);
+    this._searchWinShow(o, 700);
+    this._update("search");
+  }
+
+  /** a hit clicked under a live search lands the walk on its
+   *  FIRST landing — the lit search's jump: the index moves
+   *  there, the count tells it, the rose ring moves, and the
+   *  camera glides to it, the window rising at the landing.
+   *  Nothing is picked: a node without a hit selects as
+   *  ever */
+  _searchJump(id) {
+    const s = this.state.search;
+    if (!s || !s.hits || !s.hits.has(id)) return;
+    const hi = s.occ.findIndex(o => o.id === id);
+    if (hi < 0) return;
+    this._searchHi = hi;
+    this._gCnt.textContent =
+      (this._searchHi + 1) + "/" + s.occ.length;
+    s.cur = id;
+    this._searchVisit(s.occ[hi]);
+  }
+
+  _searchKill() {
+    this.state.search = null;
+    this._searchHi = -1;
+    // every death empties the bar too: no killer — the ×,
+    // Escape, an emptied field, the pane's navigation away —
+    // leaves the query's ghost standing over a dead stage
+    if (this._gqEl) this._gqEl.value = "";
+    this._gCnt.textContent = "";
+    this._searchWinKill();
+    this._update("search");
+  }
+
+  /** where the query landed in this node: the first ticked
+   *  field that carries it, with the word's exact spot */
+  /** the node's OWN tally: how many times the query lands in
+   *  its searched fields — the lit findwin's number ("how many
+   *  hits this node carries"), never the graph-wide count of
+   *  hit nodes */
+  _searchTally(n, q) {
+    return this._searchTexts(n).reduce((a, [, t]) => {
+      const T = (t || "").toLowerCase();
+      let i = 0, c = 0;
+      while ((i = T.indexOf(q, i)) >= 0) { c++; i += q.length; }
+      return a + c;
+    }, 0);
+  }
+
+  /** the match window: the lit findwin's own dialect — the
+   *  field the word was found in, the word in its sentence
+   *  wearing the rose — parked BESIDE its node, never under
+   *  the cursor, flipping to the node's left when the canvas's
+   *  right edge leaves no room. It lives with its node on the
+   *  MAIN CANVAS alone: scrolled fully off-screen it goes with
+   *  it — hidden, never stranded at an edge — and never on a
+   *  side panel. A walk lets it rise once the camera has
+   *  landed; a hover raises it at once. Wandering never lays
+   *  it down — the x and Escape end it, a new hit re-aims it
+   *  (the lit findwin's law) */
+  _searchWinShow(o, settle = 0) {
+    this._searchWinKill();
+    const s = this.state.search;
+    const n = s && o && this.state.model.get(o.id);
+    if (!s || !n || !o.text) return;
+    const build = () => {
+      const esc = (tx) => (tx || "").replace(/[&<>"]/g,
+        c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;",
+          '"': "&quot;" }[c]));
+      const win = document.createElement("div");
+      win.className = "lit-card lit-findwin";
+      // the node's own tally — how many landings it carries
+      const mine =
+        s.occ.reduce((a, x) => a + (x.id === o.id ? 1 : 0), 0);
+      win.innerHTML =
+        `<div class="lit-findwin-h">` +
+        `<span class="lit-card-a">in ${esc(o.label)}</span>` +
+        `<span class="lit-findwin-c">${mine} hit` +
+        `${mine === 1 ? "" : "s"}</span></div>` +
+        `<div class="lit-findwin-t">${o.s > 60 ? "… " : ""}` +
+        `${esc(o.text.slice(Math.max(0, o.s - 60), o.s))}` +
+        `<mark>${esc(o.text.slice(o.s, o.e))}</mark>` +
+        `${esc(o.text.slice(o.e, o.e + 90))}` +
+        `${o.e + 90 < o.text.length ? " …" : ""}</div>` +
+        `<span class="lit-findwin-open">page ↗</span>`;
+      this._els.canvas.appendChild(win);
+      // the page navigator speaks the pane's whole tab
+      // language: the left click walks the active tab to the
+      // hit, the right click opens it as its OWN tab — the
+      // same context menu the graph's nodes and the pane's
+      // links already wear
+      const nav = win.querySelector(".lit-findwin-open");
+      nav.addEventListener("click", () => this.select(o.id));
+      nav.addEventListener("contextmenu", (ev) => {
+        ev.preventDefault();
+        this._winMenu(nav, o.id);
+      });
+      this._gWin = win;
+      // the window never drifts from its node: the g is re-read
+      // on every placement — repaints rebuild them all. The
+      // place lives on the app so every camera motion and every
+      // repaint can re-run it: the window rides its node
+      // wherever the reader's camera goes, the lit findwin's
+      // own law
+      const place = () => {
+        if (!this._gWin) return;
+        const g = this._els.canvas
+          .querySelector(`g[data-id="${CSS.escape(o.id)}"]`);
+        if (!g) return this._searchWinKill();
+        const pr = this._els.canvas.getBoundingClientRect();
+        const dot = g.getBoundingClientRect();
+        // the window lives WITH its node, on the main canvas
+        // alone: scrolled fully off-screen, the card goes with
+        // it — hidden, never stranded clamped at the canvas's
+        // edge over a picture the node left — and both come
+        // back together
+        const off = dot.right <= pr.left || dot.left >= pr.right ||
+          dot.bottom <= pr.top || dot.top >= pr.bottom;
+        win.style.display = off ? "none" : "";
+        // the window's menu goes with it: the node leaving the
+        // screen takes the whole card, menu included
+        if (off) return this._winMenuClose();
+        const cw = win.offsetWidth, ch = win.offsetHeight;
+        let left = dot.right + 14 - pr.left;
+        if (left + cw > this._els.canvas.clientWidth - 8)
+          left = Math.max(dot.left - cw - 14 - pr.left,
+            this._els.canvas.clientWidth - cw - 8);
+        const top = Math.max(8, Math.min(dot.top - 24 - pr.top,
+          this._els.canvas.clientHeight - ch - 8));
+        win.style.left = Math.max(8, left) + "px";
+        win.style.top = top + "px";
+      };
+      this._gWinPlace = place;
+      place();
+    };
+    if (settle) this._gWinT = setTimeout(build, settle);
+    else build();
+  }
+
+  _searchWinKill() {
+    clearTimeout(this._gWinT);
+    this._gWinT = null;
+    this._gWinPlace = null;
+    this._winMenuClose();
+    if (this._gWin) { this._gWin.remove(); this._gWin = null; }
+  }
+
+  /** the match window's own context menu: the same face the
+   *  graph's nodes and the pane's links wear — .ctx-menu, one
+   *  item, open in new tab. It rides the canvas's space with
+   *  the window (never the window's own body — zoom and pinch
+   *  drift fixed placement), anchored under the navigator, and
+   *  dies with any press away, Escape, or the window's death */
+  _winMenu(anchor, id) {
+    this._winMenuClose();
+    // one menu at a time, the house language: the fields
+    // menu folds when the navigator's opens
+    if (this._gMenu) { this._gMenu.remove(); this._gMenu = null; }
+    const menu = document.createElement("div");
+    menu.className = "ctx-menu";
+    const item = document.createElement("button");
+    item.textContent = "open in new tab";
+    item.addEventListener("click", () => {
+      this._winMenuClose();
+      this.detail.openTab(id);
+    });
+    menu.appendChild(item);
+    this._els.canvas.appendChild(menu);
+    const ar = anchor.getBoundingClientRect();
+    const pr = this._els.canvas.getBoundingClientRect();
+    const r = menu.getBoundingClientRect();
+    menu.style.left =
+      Math.max(8, Math.min(ar.left - pr.left,
+        this._els.canvas.clientWidth - r.width - 8)) + "px";
+    menu.style.top =
+      Math.max(8, Math.min(ar.bottom - pr.top + 8,
+        this._els.canvas.clientHeight - r.height - 8)) + "px";
+    this._gWinMenu = menu;
+  }
+
+  _winMenuClose() {
+    if (this._gWinMenu) {
+      this._gWinMenu.remove(); this._gWinMenu = null;
+    }
   }
 
   /** the URL mirrors the reader's two panes: #n=<id> the right
@@ -1101,5 +2110,8 @@ export class App {
     this.renderer.update(this.state, { visible });
     for (const w of this.registry.widgets())
       w.update && w.update(this.state, { visible, reason });
+    // a repaint can move the nodes (a fold, a turn's rebuild):
+    // the match window re-reads its node and follows
+    if (this._gWinPlace) this._gWinPlace();
   }
 }

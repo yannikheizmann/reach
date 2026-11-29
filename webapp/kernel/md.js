@@ -45,6 +45,25 @@ function _extract(src) {
   return { text, math };
 }
 
+/** The inline face's block pass: inline mode speaks in clamped
+ *  breaths, where block structure has no meaning — so the
+ *  markers fall away and the words remain. Headings lose
+ *  their #'s, lists their bullets, quotes their >, rules
+ *  their lines; fences and table chrome open to content */
+function _inlinePlain(s) {
+  return s.split(/\n/).map((ln) => {
+    if (/^\s*([-*_])\s*(?:\1\s*){2,}$/.test(ln)) return "";
+    if (/^\s*\|?\s*:?-{2,}[\s:|-]*\|?\s*$/.test(ln)) return "";
+    let t = ln
+      .replace(/^\s*#{1,6}\s+/, "")
+      .replace(/^\s*>\s?/, "")
+      .replace(/^\s*(?:[-*+]|\d+[.)])\s+/, "");
+    if (/^\s*\|/.test(t))
+      t = t.replace(/^\s*\|/, "").replace(/\|\s*$/, "");
+    return t;
+  }).join("\n").replace(/```|~~~/g, "");
+}
+
 /** Render markdown to HTML. opts.inline: only the inline marks
  *  (cards' hints); opts.mode passthrough none — keep it two. */
 export function md(src, opts) {
@@ -53,8 +72,9 @@ export function md(src, opts) {
   const s = String(src);
   if (!window.marked) return inline ? escH(s) : `<p>${escH(s)}</p>`;
   const { text, math } = _extract(s);
-  let html = inline ? window.marked.parseInline(text)
-    : window.marked.parse(text);
+  let body = inline ? _inlinePlain(text) : text;
+  let html = inline ? window.marked.parseInline(body)
+    : window.marked.parse(body);
   if (math.length)
     html = html.replace(/%%M(\d+)%%/g, (m, i) => {
       const mm = math[+i];
@@ -69,4 +89,16 @@ export function md(src, opts) {
       } catch (e) { return escH(mm.tex); }
     });
   return html;
+}
+
+/** The same voice in plain text — for the surfaces that read
+ *  text AS TEXT: search indexes and match windows slice
+ *  sentences a reader reads, not the syntax that shaped them.
+ *  One face of the one rendering: the marks render, then fall
+ *  away, and the words remain */
+export function mdText(src) {
+  if (src == null || src === "") return "";
+  const d = document.createElement("div");
+  d.innerHTML = md(src, { inline: true });
+  return (d.textContent || "").replace(/\s+/g, " ").trim();
 }

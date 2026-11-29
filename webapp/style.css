@@ -444,6 +444,11 @@ body.booting #app-detail.open { animation: none; }
 }
 .nav-btn[disabled] { opacity: .25; cursor: default; }
 .nav-btn:not([disabled]):hover { color: var(--fg); }
+/* the locate button — the connection's re-pair: it selects the
+   page the reader stands on and pans the camera onto it. Its
+   crosshair sits on the glyph's own line, the ‹ › pair's
+   companion; greyed wherever the graph has nothing to say */
+.detail-locate svg { display: block; }
 .tab-strip {
   display: flex; gap: 4px; flex: 1; min-width: 0;
   overflow-x: auto; scrollbar-width: none;
@@ -610,7 +615,7 @@ body.booting #app-detail.open { animation: none; }
   color: var(--fg); border-radius: 6px; padding: 1px 8px;
   font: inherit; }
 .lit-find-q:focus { outline: none;
-  border-color: var(--rose, var(--accent)); }
+  border-color: rgba(42, 0, 0, .45); }
 /* the field rides dead centre of the strip by absolute
    placement — flow centering could never balance the scope
    against the walk cluster — so its margins to the strip's
@@ -624,6 +629,16 @@ body.booting #app-detail.open { animation: none; }
 .lit-find-n { color: var(--fg-dim); min-width: 3.6em;
   text-align: center; flex: none; }
 .lit-find-x { flex: none; }
+/* the search bars' buttons hover in the cross-edge brown —
+   the same dark the sidepane chevrons' hover speaks, with
+   the chevrons' own pairing: the glyph turns the pill's
+   light, never the tab strip's yellow. The scope dropdown
+   keeps its yellow: the menu's own voice, its checkboxes
+   and rows */
+.lit-find .pdf-btn:hover,
+.pdfview-find .pdf-btn:hover {
+  color: var(--bg-panel); background: rgba(42, 0, 0, .45);
+}
 /* the scope menu: the house context menu, sized to the bar —
    on its shadow alone, no border — a checkbox list of the
    paper's bodies, "all" ticks the lot. The checked box fills
@@ -658,6 +673,26 @@ body.booting #app-detail.open { animation: none; }
   stroke: var(--cream, #FFEAA5); stroke-width: 2; }
 .lit-graph .lit-found.cur .lit-ring {
   stroke: var(--rose, #DA8C8C); stroke-width: 3; r: 9.5; }
+/* the graph search: the lit find's strip colour, composited
+   the way the lit page wears it — the reddish tint OVER the
+   white of its pane, one PRACTICALLY SOLID bar. The graph's
+   content slips underneath it and is hidden cleanly, exactly
+   as papers slide behind the lit page's own bar. The canvas
+   is the popovers' space; the bar, its menu and its match
+   window all live inside it, so the pane and rail move them
+   with the canvas and never under it. The strip keeps its
+   fixed width — the spacer holds the dead-centre field clear
+   of the walk cluster, the bundle bar's own geometry */
+.graph-find { position: absolute; top: 12px; left: 50%;
+  transform: translateX(-50%); margin: 0; z-index: 150;
+  background-color: color-mix(in srgb, var(--fg) 14%, var(--bg));
+  width: min(clamp(520px, 46vw, 680px), calc(100% - 24px)); }
+/* the search's own mark: every hit wears the lit find's ring —
+   cream, quiet — and the walked hit wears the rose, thicker.
+   Pointer-blind so the box beneath still takes the hover */
+.hit-ring { fill: none; pointer-events: none;
+  stroke: var(--cream, #FFEAA5); stroke-width: 2; }
+.hit-ring.cur { stroke: var(--rose, #DA8C8C); stroke-width: 3; }
 /* the window beside the walked dot: the field it was found
    in with the paper's own tally at the top right, and the
    word in its own sentence — the word wears the rose of the
@@ -1034,7 +1069,8 @@ body.booting #app-detail.open { animation: none; }
   color: var(--fg); border-radius: 6px; padding: 2px 8px;
   width: clamp(110px, 11vw, 220px);
   font: 400 clamp(11px, .86vw, 17px) var(--ui, sans-serif); }
-.pf-q:focus { outline: none; border-color: var(--rose, var(--accent)); }
+.pf-q:focus { outline: none;
+  border-color: rgba(42, 0, 0, .45); }
 .pf-count { min-width: 3em; text-align: center; color: var(--fg-dim); }
 .pdf-btn { background: none; border: none; color: var(--fg-dim);
   cursor: pointer; padding: 1px 7px; border-radius: 6px;

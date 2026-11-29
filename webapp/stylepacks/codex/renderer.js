@@ -42,6 +42,12 @@ export const Renderer = {
     // the tree rides the very same _hover — the spine, the
     // greying, the card — one hover language on both surfaces
     this._offTree = ctx.bus.on("tree:hover", ({ id }) => this._hover(id));
+    // and the pane's connection nodes speak it as well: a
+    // block hovered in the connections section drives the same
+    // hover — every surface that names a node speaks one
+    // language about it
+    this._offPane =
+      ctx.bus.on("pane:hover", ({ id }) => this._hover(id));
     new ResizeObserver(() => {
       // the pane resizes in flight (the detail panel opening,
       // the rail folding animate the grid). A reader-moved
@@ -281,8 +287,17 @@ export const Renderer = {
     // speak). A satellite rides its owner: lit owner, lit chip.
     // And a literature bundle stands FOR its owner: the canvas
     // reads its selection as the research node's — same spine,
-    // same emphasis ring, same turn, same camera
-    const selN = this._litOwner(state.selection);
+    // same emphasis ring, same turn, same camera.
+    // BUT while a live search owns the stage, the selection's
+    // paint is SILENT — no chain, no rim, no turn, no lifted
+    // badges, no baked arcs: the query is the canvas's ONE
+    // language, and a pick under it connects the pane without
+    // painting a word. The connection speaks again the moment
+    // the search dies. A search with no hits is no stage at
+    // all — there the chain speaks as ever
+    const sStage = state.search && state.search.hits &&
+      state.search.hits.size;
+    const selN = sStage ? null : this._litOwner(state.selection);
     const DIM = .15;
     const lit = new Set();
     // the surfaced CROSS-REFERENCES: their nodes light with the
@@ -302,11 +317,34 @@ export const Renderer = {
         }
       for (const id of lit) xlit.delete(id);   // the spine wins
     }
+    // the lit stage carries TWO languages, and each declares
+    // what it lights. The CHAIN — the selection's spine —
+    // lights node and edge alike: the edge is the chain's own
+    // claim of lineage. The QUERY — a search's hits — lights
+    // its NODES alone: a hit is where a word landed, never a
+    // lineage, so the ring tells it and the edge into it
+    // stays a ghost. Two sets, two dimmers — a language states
+    // its reach instead of borrowing the chain's paint
+    const sHits = (state.search && state.search.hits) || null;
+    const sCur = state.search && state.search.cur;
+    const chain = lit;
+    const query = sHits;
+    const staged = chain.size || (query && query.size);
     const dimOf = (id) => {
-      if (!lit.size) return 1;          // nothing selected: no dim
-      if (lit.has(id)) return 1;
+      if (!staged) return 1;             // no stage at all: no dim
+      if (chain.has(id) || (query && query.has(id))) return 1;
       const p = P[id];
-      if (p && p.sat && p.owner != null && lit.has(p.owner)) return 1;
+      if (p && p.sat && p.owner != null &&
+          (chain.has(p.owner) ||
+            (query && query.has(p.owner)))) return 1;
+      return DIM;
+    };
+    // the edge speaks the CHAIN alone — never the query
+    const edgeOf = (id) => {
+      if (!staged) return 1;
+      if (chain.has(id)) return 1;
+      const p = P[id];
+      if (p && p.sat && p.owner != null && chain.has(p.owner)) return 1;
       return DIM;
     };
     // a node's own strength: the spine OR a surfaced reference —
@@ -571,7 +609,7 @@ export const Renderer = {
           `${f(c1[0])},${f(c1[1])} ${f(p1[0])},${f(p1[1])}"` +
           ` stroke="${tint ? tint.fill : t.link.color}" data-to="${esc(e.to)}"` +
           ` data-full="${fullOf(e.to)}" data-ghost="${ghostOf(e.to)}"` +
-          `${opStr(e.to)}/>`);
+          `${opStr(e.to, edgeOf)}/>`);
       } else {
         const q = 1 - t.link.crossPull;
         // cross arcs SLEEP HIDDEN — the resting picture stays
@@ -655,6 +693,11 @@ export const Renderer = {
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(rdeg)})"${op}>
         ${"" /* no <title> child: the native grey tooltip is
                banned app-wide — the hover card speaks instead */}
+        ${sHits && sHits.has(n.id)
+          ? `<rect class="hit-ring${sCur === n.id ? " cur" : ""}"
+              x="${f(-w / 2 - 5)}" y="${f(-h / 2 - 5)}"
+              width="${f(w + 10)}" height="${f(h + 10)}"
+              rx="${f(rx + 5)}"/>` : ""}
         <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"
           rx="${f(rx)}" fill="${kc.fill}"${sel
           ? ` stroke="${kc.text}" stroke-width="2.6"` : ""}/>
@@ -1037,9 +1080,18 @@ export const Renderer = {
     this.view = v;
     const D2R = 180 / Math.PI;
     const to = { x: v.x, y: v.y, k: v.k, r: this.rot || 0 };
-    const tf = (s) => this.g.setAttribute("transform",
-      `translate(${f(s.x)},${f(s.y)}) scale(${s.k.toFixed(4)})` +
-      ` rotate(${f(s.r * D2R)})`);
+    const tf = (s) => {
+      this.g.setAttribute("transform",
+        `translate(${f(s.x)},${f(s.y)}) scale(${s.k.toFixed(4)})` +
+        ` rotate(${f(s.r * D2R)})`);
+      // every camera paint re-anchors the match window to its
+      // node: the window rides the dot through the glide, the
+      // pinch, and the reader's own pans — never left standing
+      // on a screen the view has moved away from (the lit
+      // findwin's own law)
+      const pl = this.ctx.app && this.ctx.app._gWinPlace;
+      if (pl) pl();
+    };
     // the turn painted per frame: each label flips at the exact
     // screen-vertical it crosses (never a beat early), and the
     // hub's stack counter-rotates in step
@@ -1102,9 +1154,26 @@ export const Renderer = {
    * active selection's spine) sleep underneath, and clearing
    * the hover restores them without a redraw. */
   _hover(id) {
+    const app = this.ctx.app;
+    // while a search lives the stage belongs to it: no spine,
+    // no chain, no arcs, no lifted badges, no tree-row
+    // transfer. ONE hover voice survives, and only for the
+    // hits: the card — so a hit tells its story at a glance
+    // while the query owns the stage. A badge resolves to its
+    // owner before the gate, so a hit's own badge speaks its
+    // owner's card
+    const searchLive = !!(app && app.state.search);
+    if (searchLive) {
+      const S = app.state.search;
+      const m0 = app.state.model;
+      const PP0 = (this.layout && this.layout.nodes) || {};
+      if (id && PP0[id] && PP0[id].sat &&
+          (m0.get(id) || {}).kind === "literature")
+        id = PP0[id].owner != null ? PP0[id].owner : id;
+      id = id && S.hits && S.hits.has(id) ? id : null;
+    }
     if (this._hovId === id) return;
     this._hovId = id;
-    const app = this.ctx.app;
     if (!app) return;
     const m = app.state.model;
     const PP = (this.layout && this.layout.nodes) || {};
@@ -1116,7 +1185,7 @@ export const Renderer = {
     // settled: a badge tells its owner's story, a node its own
     this._cardShow(id);
     const spine = new Set();
-    if (id) {
+    if (id && !searchLive) {
       spine.add(id);
       for (const x of m.subtree(id)) spine.add(x);
       for (const a of m.ancestors(id)) spine.add(a);
@@ -1135,15 +1204,21 @@ export const Renderer = {
     // surface and their far ends stay lit, so a hover reads the
     // node's connections without a click
     const xr = new Set();
-    if (id)
+    if (id && !searchLive)
       for (const el of this.svg.querySelectorAll("path[data-a]")) {
         if (el.dataset.a === id) xr.add(el.dataset.b);
         else if (el.dataset.b === id) xr.add(el.dataset.a);
       }
+    // the search's hits survive any hover too — the query is
+    // the reader's stage, standing beside the pick: the world
+    // greys to a hover but the hits hold their light
+    const sh = app.state.search && app.state.search.hits;
     const P = PP;
     const onSpine = (x) => spine.has(x) || pick.has(x) || xr.has(x) ||
+      (sh && sh.has(x)) ||
       (P[x] && P[x].sat && P[x].owner != null &&
-        (spine.has(P[x].owner) || xr.has(P[x].owner)));
+        (spine.has(P[x].owner) || xr.has(P[x].owner) ||
+          (sh && sh.has(P[x].owner))));
     // a tree edge lights on the spine ALONE: a surfaced
     // cross-reference lights its node, never the path into it —
     // the arc states the reference, not a claimed lineage
@@ -1168,7 +1243,8 @@ export const Renderer = {
       // an arc surfaces when the hovered node is one of its
       // ends; every other arc falls back to its baked state —
       // hidden at rest, or the selection's own
-      const hit = id && (el.dataset.a === id || el.dataset.b === id);
+      const hit = !searchLive && id &&
+        (el.dataset.a === id || el.dataset.b === id);
       el.style.opacity = hit ? el.dataset.full || "" : "";
     }
     // the hovered node's badges grow and rise — and the
@@ -1178,14 +1254,17 @@ export const Renderer = {
       const oid = el.parentNode.getAttribute("data-id");
       el.classList.toggle("lift", oid === selId ||
         el.getAttribute("data-id") === selId ||
-        (!!id && oid === id));
+        (!!id && !searchLive && oid === id));
     }
     // the hover crosses surfaces: the explorer's row takes the
     // same breath — the tree highlights the hovered node's
     // line, exactly as its own :hover would, and drops it when
     // the pointer moves on. The tree only listens; its rows
-    // never echo back, so the transfer cannot loop
-    this.ctx.bus.emit("canvas:hover", { id: id || null });
+    // never echo back, so the transfer cannot loop. A search
+    // keeps its hits' hovers to the card alone — the tree has
+    // no part in the query's stage
+    this.ctx.bus.emit("canvas:hover",
+      { id: searchLive ? null : (id || null) });
   },
 
   /** The hover card: the hovered node's whole self in a breath —
@@ -1293,23 +1372,39 @@ export const Renderer = {
     // panel); the background deselects — but a DOUBLE click is
     // the home command, not two background clicks, so the
     // deselect waits out the double-click window and the
-    // dblclick handler cancels it: the selection (and the pane
-    // riding it) survives a home intact
+    // dblclick handler cancels it. A home is MORE than a
+    // deselect: it unwinds the orientation too — and the
+    // orientation and the rim are one law (a connected node
+    // is turned horizontal), so the home breaks the
+    // CONNECTION with them. The pane survives it — the pair's
+    // split, not the reader's page
     const svg = this.svg, bus = this.ctx.bus;
     svg.addEventListener("click", (ev) => {
       const hit = document.elementFromPoint(ev.clientX, ev.clientY);
       const el = hit && hit.closest && hit.closest("[data-id]");
+      clearTimeout(this._bgT);
+      // while a search lives, a hit is more than a pick:
+      // clicking it lands the walk on it — the index jumps to
+      // its place, the rose ring and the match window move
+      // there at once, the camera holds (the reader is already
+      // looking at it), and nothing is picked. A node without
+      // a hit selects as ever — the lit search's own law
+      const S = this.ctx.app && this.ctx.app.state.search;
+      const cid = el && el.getAttribute("data-id");
+      if (S && S.hits && cid && S.hits.has(cid)) {
+        this._bgT = null;
+        this.ctx.app._searchJump(cid);
+        return;
+      }
       if (!el) {
-        clearTimeout(this._bgT);
         this._bgT = setTimeout(() => {
           this._bgT = null;
           bus.emit("canvas:background-click", {});
         }, 400);
         return;
       }
-      clearTimeout(this._bgT);
       this._bgT = null;
-      bus.emit("node:selected", { id: el.getAttribute("data-id") });
+      bus.emit("node:selected", { id: cid });
     });
     // the reader's camera — the literature view's language:
     // ctrl+wheel pinches around the pointer (the whole-graph fit
@@ -1364,36 +1459,39 @@ export const Renderer = {
     svg.addEventListener("dblclick", (ev) => {
       ev.preventDefault();
       // this gesture's two clicks queued a background deselect —
-      // a home is not a deselect: the timer dies here, and the
-      // selection the home frames is the one that stays
+      // the home speaks its own: the timer dies here, the
+      // home's own deselect says it below
       clearTimeout(this._bgT);
       this._bgT = null;
-      // the WHOLE-graph fit — the selection itself stays put.
-      // This is an explicit home command: the reader's keep-view
-      // must yield (a background click keeps the camera, a
-      // double click homes it) — and home means the orientation
-      // too: the turn unwinds to zero along the shortest way,
-      // riding the same 460ms glide as the framing — ONE
-      // movement of the camera, the graph rotating with it, in
-      // step, never a rotation that finishes first and a
-      // translation that follows. It is the ONE reset of the
-      // orientation; a deselect keeps it (closing a pane must
-      // never spin the picture under the reader)
-      const sel = this._focus;
-      this._focus = null;
+      // the home breaks the CONNECTION: the rim and the turn
+      // are one law, and a home unwinds the turn — so the pair
+      // goes with it. The deselect comes FIRST: its own fit
+      // keeps the reader's view (no _homeNow yet, nothing
+      // moves), the rim is gone, and the pane keeps its page —
+      // the locate button re-pairs when asked
+      this.ctx.app.select(null);
+      // the WHOLE-graph fit. This is an explicit home command:
+      // the reader's keep-view must yield (a background click
+      // keeps the camera, a double click homes it) — and home
+      // means the orientation too: the turn unwinds to zero
+      // along the shortest way, riding the same 460ms glide as
+      // the framing — ONE movement of the camera, the graph
+      // rotating with it, in step, never a rotation that
+      // finishes first and a translation that follows. It is
+      // the ONE reset of the orientation; a deselect keeps it
+      // (closing a pane must never spin the picture under the
+      // reader)
+      //
       // the pane-opening burst behind this dblclick still has a
-      // settle fit pending — and with the selection restored it
-      // would take the FOCUS branch and drag the camera right
-      // off the home it just took (the slide after the home).
-      // The explicit home supersedes it: cancel the pending fit
-      // and stamp the epoch the observer honors
+      // settle fit pending — the explicit home supersedes it:
+      // cancel the pending fit and stamp the epoch the observer
+      // honors
       clearTimeout(this._fitT); this._fitT = null;
       this._homeAt = performance.now();
       this._homeNow = true;
       this.rot = 0;
       this.fit();
       this._homeNow = false;
-      this._focus = sel;
     });
     // the hover spine: pointerover resolves on every element
     // boundary, so moving within one node is a no-op and moving
@@ -1483,6 +1581,7 @@ export const Renderer = {
 
   destroy() {
     this._offTree && this._offTree();
+    this._offPane && this._offPane();
     this.svg && this.svg.remove();
   },
 };

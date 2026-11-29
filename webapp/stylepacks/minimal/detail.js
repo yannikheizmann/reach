@@ -5,7 +5,11 @@
  * history. Clicking a link (or a canvas node) navigates the
  * active tab; right-clicking a link — or middle-clicking it —
  * opens it in a new tab. Papers open as tabs without moving
- * the fixed view; everything else also selects on the canvas.
+ * the fixed view; everything else also selects on the canvas
+ * — except GOING to an older tab: the strip is the pane's own
+ * surface, and standing on an existing page is pane-local —
+ * no select, no pan (the chevron reopen's law, not the new
+ * tab's).
  */
 import { createPdfView, pdfTextOf } from "./pdfview.js";
 import { md } from "../../kernel/md.js";
@@ -43,6 +47,12 @@ export const DetailPanel = {
       `<div class="detail-chrome">
          <button class="nav-btn nav-back">‹</button>
          <button class="nav-btn nav-fwd">›</button>
+         <button class="nav-btn detail-locate" aria-label="show in graph"
+           disabled><svg width="12" height="12" viewBox="0 0 12 12">
+           <circle cx="6" cy="6" r="3.1" fill="none"
+             stroke="currentColor" stroke-width="1.4"/>
+           <path d="M6 0v2.3M6 9.7V12M0 6h2.3M9.7 6H12"
+             stroke="currentColor" stroke-width="1.4"/></svg></button>
          <div class="tab-strip"></div>
          <button class="detail-close">✕</button>
        </div>
@@ -65,9 +75,25 @@ export const DetailPanel = {
       .addEventListener("click", () => ctx.app.paneFold(false));
     this._backBtn = el.querySelector(".nav-back");
     this._fwdBtn = el.querySelector(".nav-fwd");
+    this._locBtn = el.querySelector(".detail-locate");
     this._strip = el.querySelector(".tab-strip");
     this._backBtn.addEventListener("click", () => this._back());
     this._fwdBtn.addEventListener("click", () => this._fwd());
+    this._locBtn.addEventListener("click", () => this._locate());
+    // the button's own card, the strip's own patience: a
+    // breath on it explains what the ⌖ does — the app's box,
+    // never the platform's grey one (banned app-wide) —
+    // parked under the button, and leaving lays it down
+    this._locBtn.addEventListener("pointerenter", () => {
+      this._tabCardKill();
+      this._tabCardTimer = setTimeout(() => {
+        this._tabCardTimer = null;
+        this._locCard();
+      }, 800);
+    });
+    this._locBtn.addEventListener("pointerleave",
+      () => this._tabCardKill());
+    this._locBtn.addEventListener("click", () => this._locate());
     this._sections = el.querySelector(".detail-sections");
     this._fold = el.querySelector(".detail-fold");
     this._foldDoc = this._fold.querySelector(".detail-doc");
@@ -125,6 +151,20 @@ export const DetailPanel = {
     }, true);
   },
 
+  /** the pane's navigation and a live search share one law:
+   *  navigating to a node the query found keeps the search's
+   *  stage — the pane connects, the canvas stays the query's,
+   *  the pick raising the hit's window. Navigating ANYWHERE
+   *  else — a plain node, a paper — ends the search: the
+   *  reading moved on, and the usual connection language takes
+   *  the canvas back, the view panning to the selected node as
+   *  ever */
+  _searchLeave(id) {
+    const app = this.ctx.app;
+    const s = app && app.state.search;
+    if (s && s.hits && !s.hits.has(id)) app._searchKill();
+  },
+
   /** the kernel's entry: a canvas selection navigates the active
    *  tab — a re-show of the node it is already on (back/forward,
    *  tab switch, canvas re-click) only repaints */
@@ -139,12 +179,56 @@ export const DetailPanel = {
    *  pane link's middle-click */
   openTab(id) { this._open(id, true); },
 
+  /** the locate button — the re-pair: the CONNECTION's own
+   *  law says a rimmed, camera-owned node is the node whose
+   *  page stands in the active tab. Background clicks, the
+   *  pane's ✕, a closed active tab — they all split the pair
+   *  and free the camera. This button asks for the page the
+   *  reader is on: it selects the active tab's node, which
+   *  pans the camera onto it and gives it back its rim. It
+   *  rests greyed wherever the graph has nothing to say —
+   *  no tab standing, or a page the main graph does not
+   *  carry (a paper). A literature bundle stands FOR its
+   *  owner: its tab locates the owner's node, and takes the
+   *  jump's voice when the owner carries a live search's
+   *  hit */
+  _locate() {
+    const tb = this.tabs[this.active];
+    if (!tb) return;
+    const { model } = this.ctx.getState();
+    const id = tb.hist[tb.pos];
+    const n = id && model.get(id);
+    const kids = n && model.children(id);
+    // a paper is no graph node — nothing to focus. But a
+    // literature bundle stands FOR its owner: its tab
+    // locates the owner, the canvas reading the bundle's
+    // selection as the owner's own
+    const bundle = n && n.kind === "literature" && kids && kids.length;
+    if (!n || (n.kind === "literature" && !bundle)) return;
+    const own = bundle ? id.replace(/\/_literature$/, "") : id;
+    this._searchLeave(own);   // the leave-law speaks the owner's name
+    this.ctx.select(id);   // the active tab already shows it —
+                           // the select re-shows, no push
+    // a hit under the STANDING search takes the jump's own
+    // voice too: the index moves to this node's first
+    // landing, the rose ring follows it, the count tells it
+    // — the locate re-pairs the connection without ever
+    // displacing the query's stage. The bundle speaks its
+    // owner's name here too
+    const app = this.ctx.app;
+    const s = app && app.state.search;
+    if (s && s.hits && s.hits.has(own)) app._searchJump(own);
+  },
+
   /** the pane's own fold — the reader's, exactly the rail's:
    *  the ✕ in the chrome closes it, the canvas-edge chevron
-   *  opens it, and a canvas pick opens it too. The fold never
-   *  unloads anything: the tabs keep their history, the canvas's
-   *  selection survives it untouched, and a pane opened on
-   *  nothing stands at its empty state */
+   *  opens it, and a canvas pick opens it too. Closing breaks
+   *  the CONNECTION — the app deselects on it (the rim is
+   *  gone, the camera holds its view but goes free) — while
+   *  the fold itself never unloads anything: the tabs keep
+   *  their history, and reopening stands on the tab it left
+   *  without re-selecting (the locate button re-pairs the two).
+   *  A pane opened on nothing stands at its empty state */
   fold(open) {
     if (open) {
       this.el.classList.add("open");
@@ -185,6 +269,10 @@ export const DetailPanel = {
     const { model } = this.ctx.getState();
     const n = model.get(id);
     if (!n) return;
+    // the pane's navigation speaks the search's leave-law first:
+    // a destination the query did not find ends the search
+    // before the pick paints
+    this._searchLeave(id);
     const kids = model.children(id);
     const paper = n.kind === "literature" && !(kids && kids.length);
     // tab bookkeeping first: the select below re-shows the node,
@@ -198,6 +286,9 @@ export const DetailPanel = {
 
   _goto(id) {
     const { model } = this.ctx.getState();
+    // the leave-law rides every history and tab navigation: a
+    // destination the query did not find ends the search
+    this._searchLeave(id);
     this._renderTabs();
     const n = model.get(id);
     if (!n) return;
@@ -228,20 +319,39 @@ export const DetailPanel = {
 
   _switchTab(i) {
     if (i === this.active || !this.tabs[i]) return;
+    // GOING to an older tab is the pane's own act — the
+    // chevron reopen's law, not the new tab's: the strip
+    // stands on its page and the canvas keeps its own —
+    // nothing selects, nothing pans, no highlight rises on
+    // the node behind the tab. Only a NEW tab owns the
+    // connection moment; an older tab's page never re-claims
+    // it (the locate button re-pairs, when the reader asks)
     this.active = i;
     const tb = this.tabs[i];
-    this._goto(tb.hist[tb.pos]);
+    const { model } = this.ctx.getState();
+    const n = model.get(tb.hist[tb.pos]);
+    this._renderTabs();
+    if (n) this._render(n);
   },
 
   _closeTab(i) {
     if (!this.tabs[i]) return;
+    // the CONNECTION's law at the strip: only the reader's own
+    // NAVIGATIONS keep the pair — a link, the history buttons,
+    // a new tab. Closing the tab the reader stands on is
+    // the SYSTEM's focus change: the neighbor takes the strip's
+    // focus and its page renders, but the canvas selects
+    // nothing and pans nowhere — the pair stays split until
+    // the reader asks for it (the locate button). A background
+    // tab's close changes no focus at all
+    const wasActive = i === this.active;
     this.tabs.splice(i, 1);
     if (!this.tabs.length) {
       this.active = -1;
       // the last tab's close is not the pane's: the empty state
-      // stands in — the ✕ alone folds the pane, and the canvas's
-      // pick survives even this
+      // stands in — the ✕ alone folds the pane
       this._renderTabs();
+      if (wasActive) this.ctx.select(null);
       return;
     }
     if (this.active >= this.tabs.length)
@@ -249,7 +359,16 @@ export const DetailPanel = {
     else if (i < this.active)
       this.active--;            // keep the same tab focused
     const tb = this.tabs[this.active];
-    this._goto(tb.hist[tb.pos]);
+    this._renderTabs();
+    if (wasActive) {
+      // the connection drops: the rim is gone, the camera
+      // keeps the view it held and goes free — and the
+      // neighbor's page stands in the pane, unselected
+      this.ctx.select(null);
+      const { model } = this.ctx.getState();
+      const n = model.get(tb.hist[tb.pos]);
+      if (n) this._render(n);
+    }
   },
 
   _renderTabs() {
@@ -291,6 +410,19 @@ export const DetailPanel = {
         ev.stopPropagation();
         this._closeTab(+x.dataset.i);
       }));
+    // the locate button's grey state rides the strip: it can
+    // pan onto the page the reader stands on when that page
+    // is a node the main graph carries. A literature bundle
+    // stands FOR its owner, so its tab locates the owner's
+    // node. No tab standing, or a page the graph truly does
+    // not carry (a paper), leaves it greyed — "not
+    // applicable right now"
+    const ltb = this.tabs[this.active];
+    const lid = ltb && ltb.hist[ltb.pos];
+    const ln = lid && model.get(lid);
+    const lkids = ln && model.children(ln.id);
+    this._locBtn.disabled = !ln ||
+      (ln.kind === "literature" && !(lkids && lkids.length));
     // the tab's own card: when the strip cuts a name short,
     // hovering its tab tells the whole of it — the app's card,
     // white on its shadow, the title in the family serif —
@@ -417,6 +549,30 @@ export const DetailPanel = {
     }
     if (this._tabCard) this._tabCard.remove();
     this._tabCard = null;
+  },
+
+  /** the locate button's own hover card — the name-card's
+   *  companion voice, for a button instead of a name: one
+   *  short line in the app's own box, parked under the
+   *  button, never under the cursor, never taking the
+   *  pointer. It speaks only while the button is armed —
+   *  a disabled control is silent, the platform's own
+   *  language for "not now" */
+  _locCard() {
+    this._tabCardKill();
+    const card = document.createElement("div");
+    card.className = "lit-card lit-tabname";
+    card.innerHTML =
+      `<div class="lit-card-t">focus this tab's node</div>`;
+    card.style.position = "absolute";
+    this.el.appendChild(card);
+    this._tabCard = card;
+    const hr = this.el.getBoundingClientRect();
+    const r = this._locBtn.getBoundingClientRect();
+    card.style.left = Math.max(14,
+      Math.min(r.left - hr.left,
+        this.el.clientWidth - card.offsetWidth - 14)) + "px";
+    card.style.top = (r.bottom - hr.top + 10) + "px";
   },
 
   /* ---------------- the context menu ---------------- */
@@ -1519,16 +1675,17 @@ export const DetailPanel = {
       const isRoot = model.rootId() === r.id;
       const kc = !fam && !isRoot &&
         kindColor((model.get(r.id) || {}).kind);
-      // the hub's color is a faint ink wash — its darker self is
-      // the same wash, stronger
+      // the hub is the app's own chrome: the search bar's
+      // light brownish at rest, the cross-edge dark on hover —
+      // the same brown the sidepane chevrons and the search
+      // bars' buttons speak, never a grey wash
       const hi = fam ? darker(fam.fill)
-        : isRoot
-          ? "color-mix(in srgb, var(--fg) 16%, transparent)"
-          : darker(kc.fill);
+        : isRoot ? "rgba(42, 0, 0, .45)"
+        : darker(kc.fill);
       const frameStyle = fam
         ? `--frame:${fam.fill}`
         : isRoot
-          ? `--frame:color-mix(in srgb, var(--fg) 6%, transparent)`
+          ? `--frame:color-mix(in srgb, var(--fg) 14%, var(--bg))`
           : `--frame:color-mix(in srgb, ${kc.fill} 15%, transparent)`;
       // the strand starts clear of whatever sits mid-fold: the
       // dot (radius 4) gets its 2 units of air, the mark's
@@ -1604,6 +1761,17 @@ export const DetailPanel = {
     // the whole connection node navigates: rect, name, strand
     this._sections.querySelectorAll(".conn-block").forEach(b =>
       b.addEventListener("click", () => this._open(b.dataset.id, false)));
+    // a connection node's hover crosses surfaces, exactly the
+    // rail tree's own transfer: the pointer resting on a block
+    // drives the canvas's hover — the spine, the greying, the
+    // card — and leaving lays it down. The canvas echoes the
+    // hover back to the tree rows, the pair's own language
+    this._sections.querySelectorAll(".conn-block").forEach(b => {
+      b.addEventListener("pointerenter", () =>
+        this.ctx.bus.emit("pane:hover", { id: b.dataset.id }));
+      b.addEventListener("pointerleave", () =>
+        this.ctx.bus.emit("pane:hover", { id: null }));
+    });
     // the lit subgraph's topic spine: hovering a keyword keeps
     // its run — papers, brackets, the citations touching it,
     // its affinity strands — at full strength while the rest
