@@ -13,6 +13,7 @@ import { Orderer } from "../../layouts/order.js";
 import { Theme } from "./theme.js";
 import { Renderer } from "./renderer.js";
 import { Legend } from "./legend.js";
+import { TreeWidget } from "../classic/widgets.js";
 
 export const codexPack = {
   DataSource,
@@ -21,5 +22,7 @@ export const codexPack = {
   Orderer,
   DetailPanel,
   Theme,
-  Widgets: [Legend],
+  // the legend is parked for now — the explorer owns the rail,
+  // filling it and scrolling; it returns with one word
+  Widgets: [TreeWidget, /* Legend */],
 };

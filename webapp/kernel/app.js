@@ -62,6 +62,14 @@ export class App {
 
   async boot() {
     const reg = this.registry;
+    // the whole boot lands without motion. The shell may have
+    // painted already (the font await below yields to the
+    // browser), so every class the boot flips — the rail's
+    // fold, the pane's opening — must land as a settled frame,
+    // never a transition the reader watches settle. Two frames
+    // after the boot, the motion language returns (the rAF
+    // pair at the end)
+    document.body.classList.add("booting");
     document.title = "research-visualization";
     // 1. data
     const source = reg.resolve("DataSource");
@@ -114,6 +122,17 @@ export class App {
     // 4. detail panel — ends in the same soft edge, on its left
     this.detail = reg.resolve("DetailPanel");
     this.detail.mount(this._els.detail, this.ctx);
+    // the pane's empty state — its face when no tab is open:
+    // the reach mark, dimmed, and where a pick lands. The
+    // DetailPanel owns the pane-empty class that shows it; the
+    // mark is the header's own petals, the same one
+    this._els.detail.insertAdjacentHTML("beforeend",
+      `<div class="detail-empty" aria-hidden="true">` +
+      `<svg class="empty-mark" viewBox="-118 -118 236 236">` +
+      `${petals}</svg>` +
+      `<span class="empty-line">nothing open yet</span>` +
+      `<span class="empty-hint">pick a node — its page opens ` +
+      `here</span></div>`);
     this._els.detail.insertAdjacentHTML("beforeend",
       `<span class="edge-blur l" aria-hidden="true">` +
       `<i></i><i></i><i></i><i></i></span>`);
@@ -130,25 +149,52 @@ export class App {
       this._els.sidebar.insertAdjacentHTML("beforeend",
         `<span class="edge-blur v" aria-hidden="true">` +
         `<i></i><i></i><i></i><i></i></span>`);
-      // the rail starts COLLAPSED — nothing lives in it yet but
-      // the legend — and a slim handle at the canvas's left
-      // edge pulls it out and pushes it back
-      this._els.main.classList.add("rail-closed");
+      // the rail starts as the reader left it — the URL keeps
+      // the fold the very way #n= keeps the pane: #rail=1
+      // restores an open rail across refreshes, no flag means
+      // collapsed, the old default. The shell HTML ships the
+      // class pre-set (no flash of an open rail before JS
+      // runs), so this is a TOGGLE with force — it must be
+      // able to take the shipped class AWAY, not only add it,
+      // or the boot camera would frame a closed rail's
+      // geometry and land settled on the wrong home
+      const railOpen =
+        /(?:^|&)rail=1(?:&|$)/.test(location.hash.slice(1));
+      this._els.main.classList.toggle("rail-closed", !railOpen);
+      // the fold speaks ONE language on both sides of the
+      // canvas: a chevron at the canvas's edge OPENS its pane,
+      // an ✕ inside CLOSES it. The chevrons hide once their
+      // pane stands open; nothing on the canvas ever closes a
+      // pane — only its own ✕ does
       const toggle = document.createElement("button");
       toggle.className = "rail-toggle";
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.innerHTML = `<svg width="9" height="9" viewBox="0 0 8 8">` +
+      toggle.setAttribute("aria-expanded", String(railOpen));
+      // the chevrons point INWARD, into the canvas — toward
+      // the pane they will raise
+      toggle.innerHTML = `<svg width="16" height="16" viewBox="0 0 8 8">` +
+        `<path d="M2 1l4 3-4 3" fill="none" stroke="currentColor"` +
+        ` stroke-width="1.4"/></svg>`;
+      toggle.addEventListener("click", () => this.railFold(true));
+      this._els.main.appendChild(toggle);
+      // the rail's ✕ — the same close the right pane's chrome
+      // carries, at the rail's own head
+      const railX = document.createElement("button");
+      railX.className = "rail-close";
+      railX.setAttribute("aria-label", "close the rail");
+      railX.innerHTML = "✕";
+      railX.addEventListener("click", () => this.railFold(false));
+      this._els.sidebar.appendChild(railX);
+      // the right pane's own chevron: shown only while the pane
+      // stands folded, it opens the pane on nothing at all —
+      // the empty state — the same fold the pane's ✕ closes
+      const paneT = document.createElement("button");
+      paneT.className = "pane-toggle";
+      paneT.setAttribute("aria-expanded", "false");
+      paneT.innerHTML = `<svg width="16" height="16" viewBox="0 0 8 8">` +
         `<path d="M6 1L2 4l4 3" fill="none" stroke="currentColor"` +
         ` stroke-width="1.4"/></svg>`;
-      toggle.addEventListener("click", () => {
-        const closed = this._els.main.classList.toggle("rail-closed");
-        toggle.setAttribute("aria-expanded", String(!closed));
-        // the camera is the reader's: the fold never yanks it.
-        // One resting at home tracks the pane on its own (the
-        // resize observer); a moved one stays where it is —
-        // a double click re-fits
-      });
-      this._els.main.appendChild(toggle);
+      paneT.addEventListener("click", () => this.paneFold(true));
+      this._els.main.appendChild(paneT);
     }
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
@@ -171,10 +217,9 @@ export class App {
     this._update("boot");
     // the deep link: #n=<id> boots the view open on that node —
     // and a hash pasted later turns it too, like a Go button.
-    // The boot opens SETTLED: the pane and grid never animate
-    // their first appearance, the camera never glides — two
-    // frames in, the motion language returns
-    document.body.classList.add("booting");
+    // The boot opened SETTLED — booting was armed before any
+    // class flipped — and two frames in, the motion language
+    // returns
     this._applyHash(true);
     window.addEventListener("hashchange", () => this._applyHash());
     requestAnimationFrame(() => requestAnimationFrame(() =>
@@ -391,9 +436,12 @@ export class App {
     checks.push(t("selection recorded",
       this.state.selection === someId, someId));
     // the URL mirrors the selection: #n= deep-links the node —
-    // the link a new tab re-opens on
+    // the link a new tab re-opens on — with the rail's own
+    // word riding along when the reader keeps it open
+    const someHash = "#n=" + encodeURIComponent(someId);
     checks.push(t("selection mirrored in the hash",
-      location.hash === "#n=" + encodeURIComponent(someId),
+      location.hash === someHash ||
+        location.hash === someHash + "&rail=1",
       location.hash));
     // the selection must PAN the fixed view off the hub center:
     // the selected node centered, not the hub (regression guard
@@ -599,17 +647,47 @@ export class App {
         }
       }
     }
-    // the rail starts collapsed; its handle pulls it out and back
+    // the fold speaks ONE language on both sides of the canvas:
+    // the edge chevron OPENS, the pane's own ✕ CLOSES — and
+    // the rail's fold rides the URL (#rail=1)
     {
       const main = this._els.main;
-      const handle = main.querySelector(".rail-toggle");
       const wasClosed = main.classList.contains("rail-closed");
-      handle.click();
+      main.querySelector(".rail-toggle").click();
       const opened = !main.classList.contains("rail-closed");
-      handle.click();
-      checks.push(t("rail collapsed by default, handle opens it",
-        wasClosed && opened && main.classList.contains("rail-closed"),
-        ""));
+      const railWord = /(?:^|&)rail=1(?:&|$)/
+        .test(location.hash.slice(1));
+      main.querySelector(".rail-close").click();
+      checks.push(t("rail: chevron opens, ✕ closes",
+        wasClosed && opened && railWord &&
+        main.classList.contains("rail-closed"), location.hash));
+    }
+    // the pane's fold is the reader's own, exactly the rail's:
+    // the ✕ closes it and the canvas's pick SURVIVES; the
+    // chevron reopens it with the tab it stood on; a deselect
+    // never touches it, and the last tab's close leaves the
+    // empty state standing
+    {
+      const main = this._els.main, d = this._els.detail;
+      this.select(someId);
+      const sel0 = this.state.selection;
+      d.querySelector(".detail-close").click();
+      const folded = !main.classList.contains("detail-open") &&
+        !d.classList.contains("open") &&
+        this.state.selection === sel0;
+      main.querySelector(".pane-toggle").click();
+      const reopened = main.classList.contains("detail-open") &&
+        d.classList.contains("open") &&
+        !d.classList.contains("pane-empty");
+      this.select(null);
+      const kept = main.classList.contains("detail-open") &&
+        d.classList.contains("open");
+      checks.push(t("pane: ✕ folds (the pick survives), › reopens",
+        folded && reopened && kept, ""));
+      d.querySelector(".tab.active .tab-x").click();
+      checks.push(t("the last tab's ✕ leaves the empty state",
+        d.classList.contains("pane-empty") &&
+        main.classList.contains("detail-open"), ""));
     }
     // the hover card: hovering a node tells its story — the
     // title in the family serif, the summary's start as a hint
@@ -677,7 +755,9 @@ export class App {
     // grey box; an uncut name stays silent, leaving lays it
     // down
     {
-      if (!this._els.main.classList.contains("detail-open"))
+      // a tab to speak for: none stands yet, so a pick raises
+      // one — the pane opens with it
+      if (!this._els.detail.querySelector(".tab"))
         this.select(someId);
       const tab = this._els.detail.querySelector(".tab");
       if (tab) {
@@ -859,25 +939,78 @@ export class App {
         this.state.collapsed.delete(id);
       }
       this.detail.show(node);
-    } else {
-      this.detail.hide();
+      // a pick OPENS the pane — and from there the fold is the
+      // reader's own: the chevron and the ✕ own it, and nothing
+      // on the canvas ever closes it
+      this.paneFold(true);
     }
-    this._els.main.classList.toggle("detail-open", !!node);
-    // the URL mirrors the selection — replaceState, not push,
-    // so walking the graph never stacks history; #n= is the
-    // deep link a new tab re-opens on. (file:// refuses
-    // replaceState; the app is served, but stay quiet anyway)
-    try {
-      const h = node ? "#n=" + encodeURIComponent(id) : "";
-      history.replaceState(null, "",
-        location.pathname + location.search + h);
-    } catch (e) { /* not served — the hash stays stale */ }
+    // a deselect (the background's single click — the double
+    // click is a home, not a deselect) is the CANVAS's language
+    // alone: the pane keeps its own fold, its tabs, and the
+    // page it stands on. Its face between tabs is the empty
+    // state, never a disappearance
+    // the URL mirrors the reader's two panes — the selected
+    // node AND the rail's fold — through the one writer, so
+    // the two words never clobber each other
+    this._writeHash();
     // pan BEFORE the redraw: update() refits at its end, and that
     // fit must not recompute the hub zoom on the narrower canvas
     // before the focus owns the camera (it would clobber the
     // stored zoom the pan keeps)
     if (!fromRenderer) this.renderer.focusNode(id, { snap: !!snap });
     this._update("select");
+  }
+
+  /** the left rail's fold — the reader's: the canvas-edge
+   *  chevron opens it, the ✕ at its head closes it, and the
+   *  URL keeps the state across refreshes (#rail=1). The
+   *  camera is never yanked: one resting at home tracks the
+   *  geometry on its own (the resize observer); a moved one
+   *  stays where it is — a double click re-fits */
+  railFold(open) {
+    this._els.main.classList.toggle("rail-closed", !open);
+    const t = this._els.main.querySelector(".rail-toggle");
+    if (t) t.setAttribute("aria-expanded", String(open));
+    // the fold goes to the URL with everything else — the
+    // reader's panes, both of them, survive a refresh
+    this._writeHash();
+  }
+
+  /** the right pane's fold — the reader's, exactly the rail's:
+   *  the canvas-edge chevron opens it (on nothing at all — the
+   *  empty state), the ✕ in its chrome closes it, and a pick
+   *  opens it too. The fold never unloads anything: the tabs
+   *  keep their history, and the canvas's selection survives
+   *  it untouched. Not the URL's business — tabs die with the
+   *  page anyway, and #n= opens the pane whenever there is
+   *  something to show */
+  paneFold(open) {
+    this._els.main.classList.toggle("detail-open", open);
+    this.detail.fold(open);
+    const t = this._els.main.querySelector(".pane-toggle");
+    if (t) t.setAttribute("aria-expanded", String(open));
+  }
+
+  /** the URL mirrors the reader's two panes: #n=<id> the right
+   *  one's node, #rail=1 the left rail's fold. One writer, so
+   *  the words never clobber each other. replaceState, never
+   *  push — walking the graph must not stack history — and the
+   *  whole state re-applies at boot, so a refreshed page lands
+   *  exactly where the reader left it. #n= alone remains the
+   *  old deep link, rail closed. (file:// refuses replaceState;
+   *  the app is served, but stay quiet anyway) */
+  _writeHash() {
+    const parts = [];
+    if (this.state.selection)
+      parts.push("n=" + encodeURIComponent(this.state.selection));
+    if (this._els.main &&
+        !this._els.main.classList.contains("rail-closed"))
+      parts.push("rail=1");
+    const h = parts.length ? "#" + parts.join("&") : "";
+    try {
+      history.replaceState(null, "",
+        location.pathname + location.search + h);
+    } catch (e) { /* not served — the hash stays stale */ }
   }
 
   /** #n=<id> — the deep link: turns the view open on that node,
@@ -888,9 +1021,23 @@ export class App {
    *  hash pasted LATER (the hashchange, a Go button) keeps
    *  the ordinary glide */
   _applyHash(snap) {
-    const deep = location.hash.match(/^#n=(.+)$/);
-    if (!deep) return;
-    const id = decodeURIComponent(deep[1]);
+    // the grammar grew a second word: the parts split on & —
+    // ids ride encodeURIComponent, so a raw & never sits
+    // inside one. The rail aligns first (at boot it was laid
+    // before the first layout; here it serves the hashchange —
+    // a pasted link sets both panes like a Go button), then
+    // the node selects
+    const parts = location.hash.slice(1).split("&");
+    const rail = parts.includes("rail=1");
+    if (this._els.main &&
+        this._els.main.classList.contains("rail-closed") === rail) {
+      this._els.main.classList.toggle("rail-closed", !rail);
+      const t = this._els.main.querySelector(".rail-toggle");
+      if (t) t.setAttribute("aria-expanded", String(rail));
+    }
+    const nPart = parts.find(s => s.startsWith("n="));
+    if (!nPart) return;
+    const id = decodeURIComponent(nPart.slice(2));
     if (this.state.model.get(id) && id !== this.state.selection)
       this.select(id, { snap: !!snap });
   }

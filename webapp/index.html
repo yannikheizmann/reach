@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>research-visualization</title>
-<link rel="stylesheet" href="style.css?v=bbdfe560d7ec">
+<link rel="stylesheet" href="style.css?v=7e43e108490f">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
 </head>
 <body>
@@ -22,6 +22,21 @@
     <section id="app-canvas" class="mount-canvas" tabindex="0"></section>
     <aside id="app-detail" class="mount-detail"></aside>
   </main>
+  <script>
+    /* the shell ships the rail folded — the frame a reader
+       without JavaScript gets, and no open-rail flash for
+       anyone else. But #rail=1 means the reader KEPT it open:
+       correct the class before the first paint, so the shell
+       never renders a fold that then settles open — the boot
+       awaits its fonts, the browser paints this shell in the
+       meantime, and a class flipped only after that would ride
+       the grid's .3s transition. The refreshed page is right
+       from frame one; the app's own boot re-reads the hash and
+       agrees */
+    if (/(?:^|&)rail=1(?:&|$)/.test(location.hash.slice(1)))
+      document.getElementById("app-main").classList
+        .remove("rail-closed");
+  </script>
 
   <!-- vendor (UMD): expose window.cytoscape / window.marked /
        window.pdfjsLib / window.katex -->
@@ -50,17 +65,17 @@
   "./layouts/radial.js": "./layouts/radial.js?v=ec638bbb87",
   "./stylepacks/classic/datasource.js": "./stylepacks/classic/datasource.js?v=63d196b6f0",
   "./stylepacks/classic/detail.js": "./stylepacks/classic/detail.js?v=e11d1c0d70",
-  "./stylepacks/classic/index.js": "./stylepacks/classic/index.js?v=3454296061",
+  "./stylepacks/classic/index.js": "./stylepacks/classic/index.js?v=2724ffc5d8",
   "./stylepacks/classic/renderer.js": "./stylepacks/classic/renderer.js?v=59281702ef",
   "./stylepacks/classic/theme.js": "./stylepacks/classic/theme.js?v=d4ffccc944",
-  "./stylepacks/classic/widgets.js": "./stylepacks/classic/widgets.js?v=9398f641d4",
-  "./stylepacks/codex/index.js": "./stylepacks/codex/index.js?v=8738419f5a",
+  "./stylepacks/classic/widgets.js": "./stylepacks/classic/widgets.js?v=7506ebcc27",
+  "./stylepacks/codex/index.js": "./stylepacks/codex/index.js?v=b83a5dc47e",
   "./stylepacks/codex/legend.js": "./stylepacks/codex/legend.js?v=f531146009",
-  "./stylepacks/codex/profiles.js": "./stylepacks/codex/profiles.js?v=69dbc75abe",
-  "./stylepacks/codex/renderer.js": "./stylepacks/codex/renderer.js?v=dd2deea694",
-  "./stylepacks/codex/theme.js": "./stylepacks/codex/theme.js?v=d01b30f583",
+  "./stylepacks/codex/profiles.js": "./stylepacks/codex/profiles.js?v=f5580d9ab1",
+  "./stylepacks/codex/renderer.js": "./stylepacks/codex/renderer.js?v=329a4deee7",
+  "./stylepacks/codex/theme.js": "./stylepacks/codex/theme.js?v=89ab7e255f",
   "./stylepacks/minimal/datasource.js": "./stylepacks/minimal/datasource.js?v=202c7a607a",
-  "./stylepacks/minimal/detail.js": "./stylepacks/minimal/detail.js?v=f7022b0625",
+  "./stylepacks/minimal/detail.js": "./stylepacks/minimal/detail.js?v=76a85a2286",
   "./stylepacks/minimal/index.js": "./stylepacks/minimal/index.js?v=267d7a3d65",
   "./stylepacks/minimal/pdfview.js": "./stylepacks/minimal/pdfview.js?v=6d7959bd0e",
   "./stylepacks/minimal/renderer.js": "./stylepacks/minimal/renderer.js?v=8861aa83e4",

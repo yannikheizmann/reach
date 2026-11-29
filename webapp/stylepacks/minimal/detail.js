@@ -62,7 +62,7 @@ export const DetailPanel = {
          <div class="detail-sections"></div>
        </div>`;
     el.querySelector(".detail-close")
-      .addEventListener("click", () => ctx.select(null));
+      .addEventListener("click", () => ctx.app.paneFold(false));
     this._backBtn = el.querySelector(".nav-back");
     this._fwdBtn = el.querySelector(".nav-fwd");
     this._strip = el.querySelector(".tab-strip");
@@ -139,16 +139,27 @@ export const DetailPanel = {
    *  pane link's middle-click */
   openTab(id) { this._open(id, true); },
 
-  hide() {
-    this.el.classList.remove("open");
-    // the floats the view raised on the body — the search's
-    // hit window, the hover cards, the scope menu — point into
-    // THIS pane; a closed pane orphans them. The search itself
-    // is not over: its memory (litSearchMem) rises the view
-    // back with its window when the bundle returns
-    for (const el of document.querySelectorAll(
-      ".lit-card, .lit-findwin, .lit-find-menu"))
-      el.remove();
+  /** the pane's own fold — the reader's, exactly the rail's:
+   *  the ✕ in the chrome closes it, the canvas-edge chevron
+   *  opens it, and a canvas pick opens it too. The fold never
+   *  unloads anything: the tabs keep their history, the canvas's
+   *  selection survives it untouched, and a pane opened on
+   *  nothing stands at its empty state */
+  fold(open) {
+    if (open) {
+      this.el.classList.add("open");
+      this._renderTabs();   // the strip decides the empty state
+    } else {
+      this.el.classList.remove("open");
+      // the floats the view raised on the body — the search's
+      // hit window, the hover cards, the scope menu — point into
+      // THIS pane; a closed pane orphans them. The search itself
+      // is not over: its memory (litSearchMem) rises the view
+      // back with its window when the bundle returns
+      for (const el of document.querySelectorAll(
+        ".lit-card, .lit-findwin, .lit-find-menu"))
+        el.remove();
+    }
   },
 
   /* ---------------- tab + history model ---------------- */
@@ -227,8 +238,10 @@ export const DetailPanel = {
     this.tabs.splice(i, 1);
     if (!this.tabs.length) {
       this.active = -1;
-      this._renderTabs();        // leave a clean strip behind
-      this.ctx.select(null);    // closing the last tab closes the panel
+      // the last tab's close is not the pane's: the empty state
+      // stands in — the ✕ alone folds the pane, and the canvas's
+      // pick survives even this
+      this._renderTabs();
       return;
     }
     if (this.active >= this.tabs.length)
@@ -242,6 +255,11 @@ export const DetailPanel = {
   _renderTabs() {
     const { model } = this.ctx.getState();
     this._tabCardKill();
+    // the pane's empty state follows the strip alone: a pane
+    // standing open with no tab shows its empty face — the
+    // fresh one a chevron raises, and the one left after the
+    // last tab closes
+    this.el.classList.toggle("pane-empty", !this.tabs.length);
     const tb = this.tabs[this.active];
     this._backBtn.disabled = !tb || tb.pos === 0;
     this._fwdBtn.disabled = !tb || tb.pos >= tb.hist.length - 1;
@@ -743,9 +761,12 @@ export const DetailPanel = {
     const css = getComputedStyle(document.documentElement);
     const mctx = document.createElement("canvas").getContext("2d");
     const ui = css.getPropertyValue("--ui") || "sans-serif";
-    // the paper labels speak in the node-name font — their
-    // measures must speak it too
-    const fatFont = css.getPropertyValue("--fat") || "Georgia, serif";
+    // the paper labels speak in the node-name font — the
+    // shared token — and their measures must speak it too
+    const nodeFace =
+      css.getPropertyValue("--node-face") || "Georgia, serif";
+    const nodeW =
+      parseInt(css.getPropertyValue("--node-weight")) || 700;
     const yearOf = (p) => {
       const y = model.get(p).year;
       if (y) return +y;
@@ -962,7 +983,7 @@ export const DetailPanel = {
     }
     // ---- the run: groups as inline section headers, their
     // papers in year order behind them, singletons trailing ----
-    mctx.font = `400 ${LIT_FS}px ${fatFont}`;
+    mctx.font = `${nodeW} ${LIT_FS}px ${nodeFace}`;
     // each paper's label: the opening of its title, cut to fit
     const TITLE_W = 136;
     const wordsOf = new Map();       // paper -> its full scrubbed
@@ -972,7 +993,7 @@ export const DetailPanel = {
       // — the slot sized from this string must be the string
       // that renders (an ambient font here once cut a label one
       // word earlier than the slot it was measured for)
-      mctx.font = `400 ${LIT_FS}px ${fatFont}`;
+      mctx.font = `${nodeW} ${LIT_FS}px ${nodeFace}`;
       const n = model.get(p);
       const ws = scrub(n.paperTitle || n.title)
         .replace(/\$|\\[a-zA-Z]+|[{}_%]/g, " ").trim()
@@ -1155,7 +1176,7 @@ export const DetailPanel = {
       // the hover rides the whole thing: the name's line box,
       // not just its glyph ink, and the corridor down to the
       // dot — one hoverable paper, dot and name together
-      mctx.font = `400 ${LIT_FS}px ${fatFont}`;
+      mctx.font = `${nodeW} ${LIT_FS}px ${nodeFace}`;
       const w = mctx.measureText(text).width;
       const y0 = bottom ? -(off + 6) : -12.5;
       const y1 = bottom ? 4.5 : off + 7;
@@ -1252,10 +1273,14 @@ export const DetailPanel = {
     if (owner && model.get(owner)) {
       const { famTint } = this.ctx.getState();
       const fam = famTint && famTint.get(owner);
-      // measure in the font the name will wear — the node-name
-      // serif, the connections' spec, or the wrap lies
-      const fat = css.getPropertyValue("--fat") || "Georgia, serif";
-      mctx.font = `400 13px ${fat}`;
+      // measure in the font the name will wear — the shared
+      // node-name token, the same voice the chip's CSS speaks,
+      // or the wrap lies
+      const fat = css.getPropertyValue("--node-face")
+        || "Georgia, serif";
+      const fatW = parseInt(css.getPropertyValue("--node-weight"))
+        || 700;
+      mctx.font = `${fatW} 13px ${fat}`;
       const mw = (s) => mctx.measureText(s).width;
       // the chip stays COMPACT: a long name wraps to short
       // lines instead of one long bar across the middle — the
@@ -1354,9 +1379,13 @@ export const DetailPanel = {
     // measure with the real fonts, so the fits are true
     const css = getComputedStyle(document.documentElement);
     const mctx = document.createElement("canvas").getContext("2d");
-    const fontOf = (v, size) =>
-      `400 ${size}px ${css.getPropertyValue(v) || "Georgia, serif"}`;
-    const tw = (s) => (mctx.font = fontOf("--fat", 13),
+    const fontOf = (v, size, w = 400) =>
+      `${w} ${size}px ${css.getPropertyValue(v) || "Georgia, serif"}`;
+    // the node-name voice: THE shared token — the same face
+    // and weight every node rectangle speaks, canvas included
+    const nodeW =
+      parseInt(css.getPropertyValue("--node-weight")) || 700;
+    const tw = (s) => (mctx.font = fontOf("--node-face", 13, nodeW),
       mctx.measureText(s).width);
     const twNote = (s) => (mctx.font = fontOf("--ui", 9.5),
       mctx.measureText(s).width);
@@ -1391,34 +1420,15 @@ export const DetailPanel = {
         rest = rest.slice(0, -1);
       return [l1, rest + "…"];
     };
-    // the hover twin: the node's own pastel, DARKENED — same
-    // hue, same saturation, less light. Nothing else changes
-    // on hover: no outline, the name keeps its ink
-    const darker = (hex) => {
-      const [r, g, b] = [1, 3, 5].map(i =>
-        parseInt(hex.slice(i, i + 2), 16) / 255);
-      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
-      let h = 0, s = 0, l = (mx + mn) / 2;
-      if (d) {
-        s = d / (1 - Math.abs(2 * l - 1));
-        h = mx === r ? (g - b) / d + (g < b ? 6 : 0)
-          : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-        h /= 6;
-      }
-      l = Math.max(.5, l - .18);
-      const a = s * Math.min(l, 1 - l);
-      const ch = (nn) => {
-        const k = (nn + h * 12) % 12;
-        return Math.round(255 * (l - a
-          * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
-      };
-      return "#" + [ch(0), ch(8), ch(4)]
-        .map(v => v.toString(16).padStart(2, "0")).join("");
-    };
     // nodes that ride no family hue (papers and other chips)
     // carry their kind color on the graph — take it from there
-    const kindColor = this.ctx.app.registry.resolve("Theme")
-      .tokens().kindColor;
+    const theme = this.ctx.app.registry.resolve("Theme").tokens();
+    const kindColor = theme.kindColor;
+    // the hover twin: the node's own pastel, DARKENED — the
+    // Theme's emphasis voice, the same darker() the canvas's
+    // selection rim speaks, so emphasis means one thing
+    // everywhere
+    const darker = theme.darker;
     // what we lead to goes right; what leads to us goes left
     const mk = ([e, dir]) => {
       const oid = dir === "out" ? e.to : e.from;
@@ -1701,8 +1711,10 @@ export const DetailPanel = {
     // plain scroll pans. The fit is home — a double-click
     // returns to it — and the floor sits a breath below: the
     // reader may zoom out a little past the fit, to see the
-    // graph small; 4x the fit is the ceiling. At the fit a
-    // plain wheel keeps scrolling the panel
+    // graph small; 4x the fit is the ceiling. The wheel never
+    // scrolls the panel from over the graph: a plain wheel pans
+    // at every zoom, and at the fit it rides the base's margin
+    // of air — the graph slides inside its slack, no further
     const cam = {};                // the search flies this camera
     {
       const bv = svg.viewBox.baseVal;
@@ -1752,7 +1764,9 @@ export const DetailPanel = {
       // of their title — never past the slot, so neighbours
       // can never collide. At the fit the original cut returns
       const lFat = getComputedStyle(document.documentElement)
-        .getPropertyValue("--fat") || "Georgia, serif";
+        .getPropertyValue("--node-face") || "Georgia, serif";
+      const lW = parseInt(getComputedStyle(document.documentElement)
+        .getPropertyValue("--node-weight")) || 700;
       const lmc = document.createElement("canvas").getContext("2d");
       const labels = [...svg.querySelectorAll("g.lit-g")].flatMap(g => {
         const t = g.querySelector("text");
@@ -1791,7 +1805,7 @@ export const DetailPanel = {
         // keeps its ellipsis
         const rows = k < 1.6 ? 1 : k < 2.6 ? 2 : 3;
         const lh = fs * 1.35;
-        lmc.font = `400 ${fs.toFixed(2)}px ${lFat}`;
+        lmc.font = `${lW} ${fs.toFixed(2)}px ${lFat}`;
         for (const l of labels) {
           const out = [];
           let s = "", capped = false;
@@ -1849,8 +1863,7 @@ export const DetailPanel = {
       };
       const apply = () => {
         const w = base.w / k, h = base.h / k;
-        const lim = (half, whole) =>
-          k > 1 ? whole / 2 - half + M : 0;
+        const lim = (half, whole) => whole / 2 - half + M;
         const mx = lim(w / 2, base.w), my = lim(h / 2, base.h);
         px = Math.max(Math.min(px, mx), -mx);
         py = Math.max(Math.min(py, my), -my);
@@ -1865,7 +1878,38 @@ export const DetailPanel = {
       // the pinch, shared by the wheel ticks and Safari's
       // gesture stream: the anchor's pull on the center keeps
       // the point under the pointer under the pointer
+      // the dblclick home speaks the canvas's own glide
+      // language — the same 460ms ease the graph's home
+      // rides — one continuous movement to the fit, never an
+      // instant cut. Reader input (a wheel tick, a pinch)
+      // cancels the flight and owns the camera again
+      const flight = { gen: 0 };
+      const killFlight = () => { flight.gen++; };
+      const glideHome = () => {
+        flight.gen++;
+        const gen = flight.gen;
+        const from = { k, px, py };
+        const t0 = performance.now(), DUR = 460;
+        const drive = (cb) => { let fired = false;
+          const run = () => { if (fired || gen !== flight.gen) return;
+            fired = true; cb(); };
+          requestAnimationFrame(run);
+          setTimeout(run, 32);   // headless has no frames
+        };
+        const step = () => {
+          const u = Math.min(1, (performance.now() - t0) / DUR);
+          const e = u < .5 ? 4 * u * u * u
+            : 1 - Math.pow(-2 * u + 2, 3) / 2;
+          k = from.k + (1 - from.k) * e;
+          px = from.px * (1 - e);
+          py = from.py * (1 - e);
+          apply();
+          if (u < 1) drive(step);
+        };
+        drive(step);
+      };
       const zoomAt = (cx, cy, mult) => {
+        killFlight();
         const A = new DOMPoint(cx, cy)
           .matrixTransform(svg.getScreenCTM().inverse());
         const k2 = Math.max(kFloor, Math.min(4, k * mult));
@@ -1880,8 +1924,16 @@ export const DetailPanel = {
         if (ev.ctrlKey) {
           ev.preventDefault();
           zoomAt(ev.clientX, ev.clientY, Math.exp(-ev.deltaY * .01));
-        } else if (k > 1) {
+        } else {
+          // a plain wheel pans at ANY zoom — the canvas's one
+          // camera language — and never falls through to the
+          // panel: a scroll there would carry the search bar
+          // away over the graph, and the reader scrolls the
+          // graph, never the page it lives in. At the fit the
+          // pan rides the base's own margin of air, so the
+          // graph slides inside its slack
           ev.preventDefault();
+          killFlight();
           const s = (base.w / k) / svg.getBoundingClientRect().width;
           px += ev.deltaX * s;
           py += ev.deltaY * s;
@@ -1901,7 +1953,7 @@ export const DetailPanel = {
         gs = ev.scale;
       });
       svg.addEventListener("dblclick", () => {
-        k = 1; px = py = 0; apply();
+        glideHome();
       });
     }
     // the hover card: the paper's whole self, told plainly —

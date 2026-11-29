@@ -1599,8 +1599,8 @@
       }
 
       // ---- the graph's camera: a pinch (ctrl+wheel) zooms
-      //      around the pointer, a plain wheel pans once
-      //      zoomed, the fit is the floor and 4x the ceiling,
+      //      around the pointer, a plain wheel pans at any
+      //      zoom, the fit is the floor and 4x the ceiling,
       //      a double-click re-fits ----
       {
         const vbs = () => {
@@ -1618,10 +1618,24 @@
         const at = () => ({ clientX: rct.left + rct.width / 2,
           clientY: rct.top + rct.height / 2 });
         const fit0 = vbs();
-        // at the fit a plain wheel scrolls the panel, not the graph
-        const notEaten = wheel({ deltaX: 40, deltaY: 60, ...at() });
-        ok(bid, "at the fit a plain wheel scrolls the panel",
-          notEaten && same(vbs(), fit0));
+        // at the fit a plain wheel pans the graph itself, never
+        // the panel — a scroll falling through would carry the
+        // search bar away over the graph. The pan rides the
+        // base's margin of air: the window may hang M=40 past
+        // the content's edge, and no further
+        const pane = doc.querySelector(".detail-inner");
+        const sc0 = pane ? pane.scrollTop : 0;
+        const eaten = !wheel({ deltaX: 40, deltaY: 60, ...at() });
+        const nudged = vbs();
+        const sFit = fit0.w / rct.width;
+        const cl = (v) => Math.max(-40, Math.min(40, v));
+        ok(bid, "at the fit a plain wheel pans, never the panel",
+          eaten && pane.scrollTop === sc0 &&
+          Math.abs(nudged.x - (fit0.x + cl(40 * sFit))) < 1.5 &&
+          Math.abs(nudged.y - (fit0.y + cl(60 * sFit))) < 1.5,
+          `Δ(${(nudged.x - fit0.x).toFixed(1)},` +
+          `${(nudged.y - fit0.y).toFixed(1)})` +
+          ` scrollTop ${pane ? pane.scrollTop : "?"}`);
         // a pinch zooms in around the pointer — the center holds
         wheel({ ctrlKey: true, deltaY: -30, ...at() });
         const z1 = vbs();

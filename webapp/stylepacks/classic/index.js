@@ -10,7 +10,7 @@ import { DataSource } from "./datasource.js";
 import { Theme } from "./theme.js";
 import { Renderer } from "./renderer.js";
 import { DetailPanel } from "./detail.js";
-import { SearchWidget, TypeFilterWidget, FocusWidget,
+import { SearchWidget, TreeWidget, TypeFilterWidget, FocusWidget,
          GoalWidget, LegendWidget } from "./widgets.js";
 
 export const classicPack = {
@@ -18,6 +18,6 @@ export const classicPack = {
   Renderer,
   DetailPanel,
   Theme,
-  Widgets: [SearchWidget, TypeFilterWidget, FocusWidget,
+  Widgets: [SearchWidget, TreeWidget, TypeFilterWidget, FocusWidget,
             GoalWidget, LegendWidget],
 };

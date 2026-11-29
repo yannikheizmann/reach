@@ -56,7 +56,7 @@ export const KINDS = {
 
   /** Renders the content of the currently selected node.
    *  Required: mount(el, ctx); show(node); hide(). */
-  DetailPanel: ["mount", "show", "hide"],
+  DetailPanel: ["mount", "show", "fold"],
 
   /** A token set consumed by renderers/panels/widgets. Pure data.
    *  Required: tokens -> {bg, fg, accent, node:{typeColor},

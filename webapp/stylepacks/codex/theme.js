@@ -12,12 +12,49 @@ export const Theme = {
   meta: { name: "codex/" + PROFILE.name, kind: "Theme" },
 
   tokens() {
+    // the node-name voice comes from the ONE shared token —
+    // the same --node-face every pane-side node rectangle
+    // speaks, so canvas and pane can never drift apart. The
+    // hub alone keeps the reach face
+    const cs = getComputedStyle(document.documentElement);
+    const nodeFace = cs.getPropertyValue("--node-face").trim()
+      || "'Latin Modern Roman', Georgia, serif";
+    const nodeWeight =
+      parseInt(cs.getPropertyValue("--node-weight").trim()) || 700;
     return {
       name: "codex-" + PROFILE.name,
       vars: PROFILE.vars,
       // color lookup for a node box, by kind
       kindColor: (kind) =>
         PROFILE.kind[kind] || PROFILE.kind.default,
+      // the darker twin of any fill — same hue, same
+      // saturation, less light, floored at .5 so pale fills
+      // never collapse to mud. THE emphasis voice: the pane's
+      // hover fills and the canvas's selection rim both speak
+      // it, so a node means the same thing everywhere
+      darker: (hex) => {
+        const [r, g, b] = [1, 3, 5].map(i =>
+          parseInt(hex.slice(i, i + 2), 16) / 255);
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b),
+          d = mx - mn;
+        let h = 0, s = 0, l = (mx + mn) / 2;
+        if (d) {
+          s = d / (1 - Math.abs(2 * l - 1));
+          h = mx === r ? (g - b) / d + (g < b ? 6 : 0)
+            : mx === g ? (b - r) / d + 2
+            : (r - g) / d + 4;
+          h /= 6;
+        }
+        l = Math.max(.5, l - .18);
+        const a = s * Math.min(l, 1 - l);
+        const ch = (nn) => {
+          const k = (nn + h * 12) % 12;
+          return Math.round(255 * (l - a
+            * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+        };
+        return "#" + [ch(0), ch(8), ch(4)]
+          .map(v => v.toString(16).padStart(2, "0")).join("");
+      },
       // the full visual of a node: fill/text from kind (+ origin),
       // shape from kind, border + motion from status (bundles take
       // the most telling status of their contents)
@@ -140,13 +177,11 @@ export const Theme = {
         maxChars: 30,     // cap on chars per wrapped line = box length
         gap: 12,          // air between boxes along the ring
         rootSize: 30, rootWidth: 360,
-        // one canvas voice: the standard LaTeX face (Latin
-        // Modern Roman — the maintained Computer Modern) for
-        // every node name, ring 1 included; the hub alone
-        // speaks the reach face
+        // one canvas voice: the node names speak --node-face,
+        // the shared token; the hub alone speaks the reach face
         rootFont: "Abril Fatface", rootWeight: 400,
-        branchFont: "Latin Modern Roman", branchWeight: 700,
-        deepFont: "Latin Modern Roman", deepWeight: 700,
+        branchFont: nodeFace, branchWeight: nodeWeight,
+        deepFont: nodeFace, deepWeight: nodeWeight,
       },
       node: { typeColor: () => "#2A0000", typeColors: {},
         sizeByDepth: () => null },

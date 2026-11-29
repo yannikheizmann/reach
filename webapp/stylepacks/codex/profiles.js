@@ -36,6 +36,14 @@ export const reachWeb = {
             "Roboto, 'Helvetica Neue', Arial, sans-serif",
     "--fat": "'Abril Fatface', 'Bodoni 72', Georgia, serif",
     "--lmr": "'Latin Modern Roman', 'Bodoni 72', Georgia, serif",
+    // THE node-name voice: every rectangle that IS a node —
+    // the canvas rings, the connections fold, the literature
+    // graph with its center chip and its cards — speaks this
+    // face at this weight. One token, one change; every
+    // surface follows, and the canvas can never drift from
+    // the pane
+    "--node-face": "'Latin Modern Roman', 'Bodoni 72', Georgia, serif",
+    "--node-weight": "700",
     "--mono": "'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace",
   },
   hub: {                        // the root: a bare stack — no disc.

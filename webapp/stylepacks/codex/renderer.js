@@ -38,18 +38,56 @@ export const Renderer = {
     this.svg = el.querySelector("svg.codex");
     this.g = this.svg.firstElementChild;
     this._bindPointer();
+    // the explorer's hover speaks here too: a row hovered in
+    // the tree rides the very same _hover — the spine, the
+    // greying, the card — one hover language on both surfaces
+    this._offTree = ctx.bus.on("tree:hover", ({ id }) => this._hover(id));
     new ResizeObserver(() => {
       // the pane resizes in flight (the detail panel opening,
       // the rail folding animate the grid). A reader-moved
       // camera is left exactly where the reader put it; one
-      // resting at home — or owned by a selection — tracks the
-      // pane, but never frame by frame: retargeting a tween
-      // mid-flight reads as the picture bouncing around. The
-      // fit waits for the geometry to settle, then glides once
-      // in its own 460ms language
+      // resting at home — or owned by a selection — tracks
+      // the pane. Two languages, by what owns the motion:
+      //
+      // a GLIDE in flight (a fresh selection's ride, a home
+      // command) already targets the settled frame — let it
+      // land, never retarget it mid-flight; the burst's tail
+      // waits for the geometry to rest, then fits once (a
+      // no-op when the glide framed the settled canvas).
+      //
+      // nothing in flight: ride the live geometry DIRECTLY —
+      // every event lands the fit on the frame the resize
+      // just laid down, no tween at all. A tween here would
+      // run its own 460ms curve BESIDE the grid's .3s and the
+      // two would fight: the hub's screen path overshoots,
+      // then bounces back. Lockstep with the grid's own
+      // animation is the one smooth language — and the frame
+      // the last event lands is the settled one
       if (!this._laid || !(this._focus || this._atHome())) return;
-      clearTimeout(this._fitT);
-      this._fitT = setTimeout(() => this.fit(), 180);
+      if (this._gliding()) {
+        clearTimeout(this._fitT);
+        const tick = () => {
+          this._fitT = null;
+          // a fresh home command owns its window: a fit now
+          // would drag the camera off the home it just took —
+          // wait the window out, then fit (a no-op at home)
+          if (this._homeAt &&
+              performance.now() - this._homeAt < 800) {
+            this._fitT = setTimeout(tick,
+              820 - (performance.now() - this._homeAt));
+            return;
+          }
+          if (this._gliding()) {   // still riding: land first
+            this._fitT = setTimeout(tick, 120);
+            return;
+          }
+          this.fit();
+        };
+        this._fitT = setTimeout(tick, 300);
+        return;
+      }
+      this._track = true;
+      try { this.fit(); } finally { this._track = false; }
     }).observe(el);
   },
 
@@ -619,7 +657,7 @@ export const Renderer = {
                banned app-wide — the hover card speaks instead */}
         <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"
           rx="${f(rx)}" fill="${kc.fill}"${sel
-          ? ` stroke="var(--fg)" stroke-width="2.6"` : ""}/>
+          ? ` stroke="${kc.text}" stroke-width="2.6"` : ""}/>
         <text text-anchor="middle" fill="${kc.text}"
           font-weight="${f(p.depth === 1 ? t.label.branchWeight
             : t.label.deepWeight)}"
@@ -739,7 +777,10 @@ export const Renderer = {
     // selection, and that framing must land in place too, or
     // the boot still spins into place. Each fit consumes one
     const snap = this._snap > 0;
-    if (snap) this._snap--;
+    // tracking fits never consume the boot's snap tokens —
+    // they are the resize's own lockstep landing, not one of
+    // the two armed boot fits
+    if (snap && !this._track) this._snap--;
     const t = this.t, fx = t.fixed || {};
     const fl = Math.max(1, fx.fitLayer || 1);
     const slack = ((t.radial && t.radial.ringGap) || 200)
@@ -748,12 +789,9 @@ export const Renderer = {
       + slack;
     this._fitR = fitR;
     const k = Math.min(w, h) / (2 * fitR);
-    // the free camera's zoom-out floor: the WHOLE drawn graph —
-    // every ring the layout placed — fits the window, plus air.
-    // The boot framing (the fixed view's fit, the dblclick home)
-    // stays what it is; the reader just zooms out past it
-    this._kMin = Math.min(w, h) /
-      (2 * ((this.extent || fitR * 3) + 40));
+    // the free camera's zoom-out floor lives in _floor() —
+    // computed LIVE at the wheel tick, from the canvas that is
+    // actually on screen. See there
     const p = this._focus && this.layout?.nodes?.[this._focus];
     if (p) {
       // a reader's deeper camera is KEPT — a selection centers,
@@ -780,15 +818,21 @@ export const Renderer = {
         { k: this._k || k, x: w / 2, y: h / 2 }, !snap);
     }
     const home = this._atHome();
-    this._k = k;
-    this._home = { k, x: w / 2, y: h / 2 };
+    // the home lands where the geometry will REST — the same
+    // settled canvas the selection's own fit targets — so a
+    // home commanded mid-pane-animation is one glide to the
+    // true frame, never a land and a correcting slide after
+    const hw = this._settleW();
+    const kh = Math.min(hw, h) / (2 * fitR);
+    this._k = kh;
+    this._home = { k: kh, x: hw / 2, y: h / 2 };
     // the reader's camera is never recentered: a background
     // click (the deselect) keeps zoom, pan, AND turn exactly
     // where they are. The boot, a resize while at home, and the
     // explicit dblclick home (which unwinds the turn to zero)
     // still frame the hub fit
     if (!this._laid || home || this._homeNow)
-      this._setView({ k, x: w / 2, y: h / 2 });
+      this._setView({ k: kh, x: hw / 2, y: h / 2 });
     else
       this._setView({ k: this.view.k, x: this.view.x,
         y: this.view.y });
@@ -830,6 +874,9 @@ export const Renderer = {
    *  width whenever the grid refuses to speak */
   _settleW() {
     const live = this.el.getBoundingClientRect().width;
+    // tracking rides the LIVE frame — every event lands on the
+    // geometry the resize just laid down
+    if (this._track) return live;
     const main = document.getElementById("app-main");
     if (!main || !main.parentNode) return live;
     let probe = null;
@@ -846,6 +893,18 @@ export const Renderer = {
       return isFinite(w) && w > 0 ? w : live;
     } catch (e) { return live; }
     finally { if (probe) probe.remove(); }
+  },
+
+  /** true while a glide is still painting — the committed view
+   *  and the painted one differ. The resize tracker must never
+   *  fight a live tween: that glide already owns the motion */
+  _gliding() {
+    const pv = this._pv, v = this.view;
+    if (!pv || !v) return false;
+    return Math.abs(pv.x - v.x) > .5 ||
+      Math.abs(pv.y - v.y) > .5 ||
+      Math.abs(pv.k - v.k) > .01 ||
+      Math.abs((pv.r || 0) - (this.rot || 0)) > .01;
   },
 
   focusNode(id, opts) {
@@ -889,12 +948,21 @@ export const Renderer = {
       sx = this.view.x + this.view.k * (fp.x * c0 - fp.y * s0);
       sy = this.view.y + this.view.k * (fp.x * s0 + fp.y * c0);
     }
-    const k0 = this.view.k,
-      // the whole-graph fit the floor, 4× the boot fit the
-      // ceiling — the reader may roam out to every ring and in
-      // to the boot framing's own magnification
-      k2 = Math.max(this._kMin || this._k,
-        Math.min(this._k * 4, k0 * mult));
+    const k0 = this.view.k;
+    // the whole-graph fit the floor, 4× the boot fit the
+    // ceiling — the reader may roam out to every ring and in
+    // to the boot framing's own magnification. The floor is
+    // the LIVE canvas's own (_floor): one remembered from
+    // another geometry — a floor cached beside an open pane —
+    // would either stop the reader short of fitting the graph
+    // into the pane-open window, or let them zoom out past the
+    // max once the pane closes. And the floor never zooms IN:
+    // a reader already deeper than it (the pane-open fit,
+    // pane since closed) keeps their camera exactly — only a
+    // further zoom-OUT is stopped, at the fresh-page max
+    const floor = this._floor();
+    let k2 = Math.min(this._k * 4, k0 * mult);
+    if (mult < 1 && k2 < floor) k2 = Math.min(k0, floor);
     if (Math.abs(k2 - k0) < 1e-9) return;
     // reaching the whole-graph floor simply stops the zoom there
     // — no recentering beat: zooming out is not a home command,
@@ -908,6 +976,25 @@ export const Renderer = {
     const { x, y } = this._clampXY(
       sx - k2 * (c * gx - s * gy), sy - k2 * (s * gx + c * gy), k2);
     this._setView({ k: k2, x, y }, false);
+  },
+
+  /** the free camera's zoom-out floor: the WHOLE drawn graph —
+   *  every ring the layout placed — fits the window that is
+   *  actually on screen, plus air. Computed LIVE, at the wheel
+   *  tick: the canvas beside an open pane is narrower, and
+   *  fitting the whole graph into THAT window means zooming a
+   *  beat deeper — legitimate, exactly as a fresh page's floor
+   *  is legitimate with the pane closed. A floor remembered
+   *  from another geometry is the bug: cached while the pane
+   *  stood open it would let a reader zoom out past the
+   *  fresh-page max after the pane closes; cached wide it
+   *  would stop them short of fitting the graph beside the
+   *  pane. The floor is read, never remembered */
+  _floor() {
+    const { width: w, height: h } =
+      this.el.getBoundingClientRect();
+    return Math.min(w, h) /
+      (2 * ((this.extent || this._fitR * 3) + 40));
   },
 
   /** the pan bound, ONE language for every free-camera move: the
@@ -937,6 +1024,10 @@ export const Renderer = {
   },
 
   _setView(v, glide = true) {
+    // resize tracking lands instantly: the camera rides the
+    // live geometry frame by frame, in lockstep with the
+    // grid's own animation — never a tween beside it
+    if (this._track) glide = false;
     // the framing eases over instead of cutting: a selection
     // (and the turn it takes) GLIDES — the graph reads as one
     // continuous place. this.view keeps the committed framing
@@ -1089,6 +1180,12 @@ export const Renderer = {
         el.getAttribute("data-id") === selId ||
         (!!id && oid === id));
     }
+    // the hover crosses surfaces: the explorer's row takes the
+    // same breath — the tree highlights the hovered node's
+    // line, exactly as its own :hover would, and drops it when
+    // the pointer moves on. The tree only listens; its rows
+    // never echo back, so the transfer cannot loop
+    this.ctx.bus.emit("canvas:hover", { id: id || null });
   },
 
   /** The hover card: the hovered node's whole self in a breath —
@@ -1109,22 +1206,48 @@ export const Renderer = {
     const app = this.ctx.app;
     const n = id && app && app.state.model.get(id);
     if (!n) return;
-    // the summary's start as a hint: its headings drop (the
-    // title above already names the node — a leading RUN of
-    // them, not just the first), whitespace folds, a long
-    // document ends at an ellipsis — the card is a breath, the
-    // pane keeps the whole story
-    const raw = (n.summaryDoc || n.docText || "")
-      .replace(/^(?:#[^\n]*\n+)+/, "").replace(/\s+/g, " ").trim();
-    const sum = raw.length > 300 ? raw.slice(0, 300) + " …" : raw;
     const card = document.createElement("div");
     card.className = "lit-card";
-    // the hint renders its markdown — fat, italic, code, the
-    // math — the same language the pane speaks; a `**` never
-    // reaches a reader's eyes. Inline only: a clamped breath
-    // carries no blocks, and display math settles to inline
-    card.innerHTML = `<div class="lit-card-t">${esc(n.title)}</div>` +
-      (sum ? `<div class="lit-card-s">${md(sum, { inline: true })}</div>` : "");
+    // a paper — a row inside a literature bundle — tells the
+    // story the lit graph's own hover card tells: the paper's
+    // full name in the family serif, who wrote it and where,
+    // the abstract clamped to a hint. The lit view's exact
+    // build, so hovering the row on the left and the dot on
+    // the literature page speak one card
+    if (n.kind === "literature" && /\/_literature\//.test(id)) {
+      const who = [];
+      if (n.authors && n.authors.length)
+        who.push(n.authors.join(", "));
+      const venue =
+        [n.venue, n.year].filter(Boolean).join(", ");
+      if (venue) who.push(venue);
+      const abs = (n.abstract || "").replace(/\s+/g, " ")
+        .trim();
+      card.innerHTML =
+        `<div class="lit-card-t">` +
+        `${esc(n.paperTitle || n.title)}</div>` +
+        (who.length
+          ? `<div class="lit-card-a">` +
+            `${esc(who.join(" — "))}</div>` : "") +
+        (abs
+          ? `<div class="lit-card-s">` +
+            `${md(abs, { inline: true })}</div>` : "");
+    } else {
+      // the summary's start as a hint: its headings drop (the
+      // title above already names the node — a leading RUN of
+      // them, not just the first), whitespace folds, a long
+      // document ends at an ellipsis — the card is a breath,
+      // the pane keeps the whole story
+      const raw = (n.summaryDoc || n.docText || "")
+        .replace(/^(?:#[^\n]*\n+)+/, "").replace(/\s+/g, " ").trim();
+      const sum = raw.length > 300 ? raw.slice(0, 300) + " …" : raw;
+      // the hint renders its markdown — fat, italic, code, the
+      // math — the same language the pane speaks; a `**` never
+      // reaches a reader's eyes. Inline only: a clamped breath
+      // carries no blocks, and display math settles to inline
+      card.innerHTML = `<div class="lit-card-t">${esc(n.title)}</div>` +
+        (sum ? `<div class="lit-card-s">${md(sum, { inline: true })}</div>` : "");
+    }
     document.body.appendChild(card);
     // the clamp's edge is measured, not assumed: the fit sizes
     // the card's clip to its real fifth line, so no visible
@@ -1132,31 +1255,60 @@ export const Renderer = {
     fitClamp(card.querySelector(".lit-card-s"));
     this._card = card;
     this._cardId = id;
-    // the card parks at the canvas's bottom corner, LEFT, with
-    // the SAME margins the lit view's card keeps to its corner:
-    // 14px off the graph's edge, plus the pane's own side inset
-    // beyond it (the lit graph rides that padding), the bottom
-    // keeping the very same margin — the lit card's diagonal
-    // rule, mirrored. The pane's padding is read live, so both
+    // the card parks at the canvas's bottom corner, LEFT —
+    // outside the rail, on the graph's own ground — with the
+    // VERY margins the lit view's card keeps to its corner:
+    // 14px off the graph's edge, plus the pane's own side
+    // inset beyond it (the lit graph rides that padding), the
+    // bottom keeping the very same margin — the lit card's
+    // diagonal rule, mirrored. The canvas's edge is read live,
+    // so the card clears the rail and follows the pane opening
+    // and folding; the pane's padding is read live, so both
     // cards follow one design constant
     const pad = parseFloat(getComputedStyle(
       document.getElementById("app-detail") || document.body)
       .paddingLeft) || 26;
     const m = 14 + pad;
+    const cv = document.getElementById("app-canvas");
+    const left = (cv ? cv.getBoundingClientRect().left : 0) + m;
     const ch = card.offsetHeight;
-    card.style.left = m + "px";
+    card.style.left = left + "px";
     card.style.top = Math.max(8, window.innerHeight - ch - m) + "px";
+  },
+
+  /** A camera move's re-resolution: the wheel moved the graph
+   *  under a still pointer, and the move's redraw laid the
+   *  card down — the re-resolve must raise it again EVEN when
+   *  the node beneath the pointer never changed, where
+   *  _hover's own early return would leave the story dead */
+  _rehover(id) {
+    if (id != null && id === this._hovId && !this._card)
+      this._hover(null);
+    this._hover(id);
   },
 
   _bindPointer() {
     // the FIXED view: clicks only. No wheel, no drag, no double
     // click — the camera never moves. A click selects (detail
-    // panel), the background deselects.
+    // panel); the background deselects — but a DOUBLE click is
+    // the home command, not two background clicks, so the
+    // deselect waits out the double-click window and the
+    // dblclick handler cancels it: the selection (and the pane
+    // riding it) survives a home intact
     const svg = this.svg, bus = this.ctx.bus;
     svg.addEventListener("click", (ev) => {
       const hit = document.elementFromPoint(ev.clientX, ev.clientY);
       const el = hit && hit.closest && hit.closest("[data-id]");
-      if (!el) return bus.emit("canvas:background-click", {});
+      if (!el) {
+        clearTimeout(this._bgT);
+        this._bgT = setTimeout(() => {
+          this._bgT = null;
+          bus.emit("canvas:background-click", {});
+        }, 400);
+        return;
+      }
+      clearTimeout(this._bgT);
+      this._bgT = null;
       bus.emit("node:selected", { id: el.getAttribute("data-id") });
     });
     // the reader's camera — the literature view's language:
@@ -1186,7 +1338,7 @@ export const Renderer = {
       // view's language
       const hit = document.elementFromPoint(ev.clientX, ev.clientY);
       const hov = hit && hit.closest && hit.closest("[data-id]");
-      this._hover(hov ? hov.getAttribute("data-id") : null);
+      this._rehover(hov ? hov.getAttribute("data-id") : null);
     }, { passive: false });
     // Safari's trackpad pinch never becomes a wheel with
     // ctrlKey — it speaks its OWN gesture events, each change
@@ -1206,21 +1358,37 @@ export const Renderer = {
       // the pinch moved the graph too: the same re-resolve
       const hit = document.elementFromPoint(ev.clientX, ev.clientY);
       const hov = hit && hit.closest && hit.closest("[data-id]");
-      this._hover(hov ? hov.getAttribute("data-id") : null);
+      this._rehover(hov ? hov.getAttribute("data-id") : null);
     });
     svg.addEventListener("gestureend", () => { this._gs = 1; });
     svg.addEventListener("dblclick", (ev) => {
       ev.preventDefault();
+      // this gesture's two clicks queued a background deselect —
+      // a home is not a deselect: the timer dies here, and the
+      // selection the home frames is the one that stays
+      clearTimeout(this._bgT);
+      this._bgT = null;
       // the WHOLE-graph fit — the selection itself stays put.
       // This is an explicit home command: the reader's keep-view
       // must yield (a background click keeps the camera, a
       // double click homes it) — and home means the orientation
       // too: the turn unwinds to zero along the shortest way,
-      // riding the same 460ms glide. It is the ONE reset of the
+      // riding the same 460ms glide as the framing — ONE
+      // movement of the camera, the graph rotating with it, in
+      // step, never a rotation that finishes first and a
+      // translation that follows. It is the ONE reset of the
       // orientation; a deselect keeps it (closing a pane must
       // never spin the picture under the reader)
       const sel = this._focus;
       this._focus = null;
+      // the pane-opening burst behind this dblclick still has a
+      // settle fit pending — and with the selection restored it
+      // would take the FOCUS branch and drag the camera right
+      // off the home it just took (the slide after the home).
+      // The explicit home supersedes it: cancel the pending fit
+      // and stamp the epoch the observer honors
+      clearTimeout(this._fitT); this._fitT = null;
+      this._homeAt = performance.now();
       this._homeNow = true;
       this.rot = 0;
       this.fit();
@@ -1314,6 +1482,7 @@ export const Renderer = {
   },
 
   destroy() {
+    this._offTree && this._offTree();
     this.svg && this.svg.remove();
   },
 };
