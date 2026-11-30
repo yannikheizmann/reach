@@ -26,7 +26,7 @@
 <p align="center">
   <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><img src="docs/assets/demo/trailer.webp" width="900" alt="reach trailer: the webapp in a browser window showing the example project on deep learning: the whole graph, a topic's page, its literature graph and a paper, search, a branch opened as its own graph, and the MCP tools for agents."></a>
   <br>
-  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><b>▶ Watch in 4K</b></a>
+  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><b>▶ Watch in 4K</b></a> · <a href="https://yannikheizmann.github.io/reach/demo/"><b>Try the live demo</b></a>
 </p>
 
 ## Features
@@ -107,6 +107,10 @@ The graph opens at `http://127.0.0.1:8734`. Replace
 `examples/deep-learning` with the path to your own project. Without
 `--serve`, reach writes the webapp only; `webapp/index.html` then
 opens directly from disk.
+
+To look around before installing, open the
+[live demo](https://yannikheizmann.github.io/reach/demo/), which runs
+the same example in the browser.
 
 ## For agents
 
