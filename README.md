@@ -13,6 +13,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-DA8C8C?style=flat-square&labelColor=2A0000"></a>
   <a href="https://yannikheizmann.github.io/reach/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-DA8C8C?style=flat-square&labelColor=2A0000"></a>
+  <a href="https://yannikheizmann.github.io/reach/demo/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-DA8C8C?style=flat-square&labelColor=2A0000"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-DA8C8C?style=flat-square&labelColor=2A0000">
 </p>
 
