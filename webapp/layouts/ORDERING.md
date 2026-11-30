@@ -1,4 +1,4 @@
-# Branch ordering — HACS
+# Branch ordering: HACS
 
 **Hierarchical Anchored Circular Seriation**: how reach decides which
 branches sit next to which, at every level of the radial tree.
