@@ -24,8 +24,29 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo/demo.gif" width="900" alt="The reach webapp showing the example project on deep learning: selecting Architectures, then Transformers, then Attention opens each topic's page with its summary and formula; a search for diffusion finds three results.">
+  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><img src="docs/assets/demo/teaser.webp" width="900" alt="The reach webapp in a browser window, showing the example project on deep learning: the whole graph, then a topic's page opening beside it."></a>
+  <br>
+  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><b>▶ Watch the full trailer</b></a> · 1:16 · 1080p
 </p>
+
+## Features
+
+- **A whole field at a glance.** Topics within topics, laid out as
+  rings around one question, each family in its own color.
+- **Every topic explained.** Select a node and its page opens beside
+  the graph: the summary, the papers, the connections.
+- **Plain Markdown.** One folder and one short `.meta` file per topic.
+  Summaries render Markdown and LaTeX math.
+- **Literature built in.** BibTeX in. Authors, abstracts and PDFs,
+  one click away.
+- **Connections across branches.** Declared relations such as
+  `informs` or `reuses` are drawn as arcs.
+- **Search everything.** Titles, summaries and paper abstracts at
+  once.
+- **Built for agents.** An MCP server lets AI agents write, check and
+  query the same graph.
+- **Local and dependency-free.** Python standard library only; the
+  webapp runs offline.
 
 ## Why
 

@@ -42,7 +42,7 @@ crawler re-stamps the import-map hashes on every compile.
 | `webapp/` | the viewer (codex + classic stylepacks) |
 | `docs/` | the guides, served by GitHub Pages |
 | `examples/deep-learning/` | the example project; `webapp/data` ships compiled from it |
-| `docs/assets/demo/` | screenshots and the demo video, captured from the webapp running the example |
+| `docs/assets/demo/` | screenshots, the trailer and its README teaser, captured from the webapp running the example; `tools/trailer/` records them |
 | `FORMAT.md` | the protocol spec |
 | `projects/` | example projects (gitignored, local) |
 

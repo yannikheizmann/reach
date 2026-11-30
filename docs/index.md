@@ -9,7 +9,7 @@ graph of a topic: its subtopics, its literature, and the relations
 between them. People read the graph in a browser; AI agents query it
 through MCP tools.
 
-<video src="assets/demo/demo.mp4" poster="assets/demo/graph.png" autoplay loop muted playsinline controls aria-label="The reach webapp showing the example project on deep learning: selecting topics opens their pages, and a search finds matching nodes."></video>
+![The reach webapp showing the example project on deep learning.](assets/demo/graph.png)
 
 The example shown is [`examples/deep-learning`](https://github.com/yannikheizmann/reach/tree/main/examples/deep-learning)
 in the repository.
