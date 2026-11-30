@@ -847,7 +847,19 @@ export const DetailPanel = {
     const note = document.createElement("span");
     note.className = "pdf-none-note";
     note.textContent = "— no pdf available";
-    fold.querySelector(".detail-fold-head").appendChild(note);
+    const head = fold.querySelector(".detail-fold-head");
+    head.appendChild(note);
+    // the pdf can't be read here, but the paper still has a home:
+    // its page at the publisher, or its DOI
+    if (node.link) {
+      const acts = document.createElement("span");
+      acts.className = "pdf-actions";
+      acts.innerHTML =
+        `<span class="pdf-act" data-act="page">paper page ↗</span>`;
+      head.appendChild(acts);
+      acts.querySelector(".pdf-act").addEventListener("click", () =>
+        window.open(node.link, "_blank", "noopener"));
+    }
   },
 
   /** the previous render's reader is gone with its dom —
@@ -1846,8 +1858,11 @@ export const DetailPanel = {
     // speaks, with its timing
     const svg = this._sections.querySelector("svg.lit-graph");
     if (!svg) return;
+    // a graph without keyword groups (a single paper, or papers
+    // that share no topic) still gets everything below: the
+    // hover cards, the camera, the bundle search. Only the
+    // keyword lens has nothing to light
     const kws = [...svg.querySelectorAll("g.lit-kwg")];
-    if (!kws.length) return;
     const papers = [...svg.querySelectorAll("g.lit-g")];
     const arcs = [...svg.querySelectorAll("path.lit-arc")];
     const cites = [...svg.querySelectorAll("path.lit-cite")];

@@ -373,6 +373,11 @@ export class App {
     const t = (name, ok, extra) => ({ name, ok: !!ok,
       extra: extra === undefined ? "" : String(extra) });
     const checks = [];
+    // a check that cannot apply to this graph (no branch to
+    // open, no literature, …) is skipped, not failed: the suite
+    // tests the app's behavior on whatever graph it is given
+    const skipped = [];
+    const skip = (name, why) => skipped.push({ name, why });
     const vis0 = this.visibleIds();
     const isAttr = (id) =>
       this.registry.resolve("Layouter").isAttribute(m, id);
@@ -436,8 +441,17 @@ export class App {
         m.subtree(c).every(id => vis0.has(id)
           ? (m.parent(id) === c && isAttr(id) && !isAttr(c))
           : true))));;
-    const someId = m.nodes()[Math.floor(
-      m.nodes().length / 2)].id;
+    // the probe node is chosen by what the checks need, never by
+    // its place in the data: a topic (papers and bundles are not
+    // canvas nodes), not the root, drawn right now, with a
+    // searchable first word. The middle of those keeps the pick
+    // deterministic on any graph
+    const probeable = [...this.visibleIds()].map(id => m.get(id))
+      .filter(n => n && n.kind !== "literature" && n.id !== m.rootId() &&
+        !this.registry.resolve("Layouter").isAttribute(m, n.id) &&
+        ((n.title || "").split(/\s+/)[0] || "").length > 2);
+    const someId = (probeable[Math.floor(probeable.length / 2)] ||
+      m.nodes()[Math.floor(m.nodes().length / 2)]).id;
     this.select(someId);
     const docEl = this._els.detail.querySelector(".detail-doc");
     const secsEl = this._els.detail.querySelector(".detail-sections");
@@ -551,7 +565,7 @@ export class App {
         this.toggleCollapse(c); // restore fold for tidiness
       }
     }
-    const probe = m.nodes()[Math.min(5, m.nodes().length - 1)];
+    const probe = m.nodes().find(n => (n.title || "").trim()) || m.get(someId);
     const hits = m.search(probe.title.split(" ")[0], 3);
     checks.push(t("search works", hits.length > 0, hits.length));
     // the graph search: the bar lights its hits and greys the
@@ -706,19 +720,34 @@ export class App {
           const R = this.renderer, keep = { ...R.view };
           R._setView(keep, false);        // land where the walk headed
           const cv = this._els.canvas.getBoundingClientRect();
-          const toward = (cv.left + cv.width / 2) >
-            g.getBoundingClientRect().left ? 60 : -60;
-          const wL0 = w.getBoundingClientRect().left;
-          const before = rel();
-          R._setView({ k: keep.k, x: keep.x + toward,
-            y: keep.y }, false);
-          const after = rel();
-          const dw = w.getBoundingClientRect().left - wL0;
+          // the window rides its node only where it has room beside
+          // it; at the canvas's edge it parks. Place the node near
+          // the left edge, where its window fits to its right even
+          // after the pan, so the check measures the riding and not
+          // the edge, on any graph and any node. A canvas too narrow
+          // for a node and its window has nothing to measure
+          const gb = g.getBoundingClientRect(), toward = 60;
+          const room = 20 + toward + gb.width + 14 + w.offsetWidth + 8;
+          if (room > cv.width) {
+            skip("the window rides the camera",
+              "the canvas is too narrow for a node and its window");
+          } else {
+            const home = { k: keep.k,
+              x: keep.x + (cv.left + 20) - gb.left,
+              y: keep.y + (cv.top + cv.height / 2) - (gb.top + gb.height / 2) };
+            R._setView(home, false);
+            const wL0 = w.getBoundingClientRect().left;
+            const before = rel();
+            R._setView({ k: home.k, x: home.x + toward,
+              y: home.y }, false);
+            const after = rel();
+            const dw = w.getBoundingClientRect().left - wL0;
+            checks.push(t("the window rides the camera",
+              !!w && !!g && before === after &&
+                Math.abs(dw - toward) < 2,
+              before + " → " + after + ", Δ" + Math.round(dw)));
+          }
           R._setView(keep, false);
-          checks.push(t("the window rides the camera",
-            !!w && !!g && before === after &&
-              Math.abs(dw - toward) < 2,
-            before + " → " + after + ", Δ" + Math.round(dw)));
           // the window lives WITH its node, on the main canvas
           // alone: scrolled fully off-screen, the card goes
           // with it — hidden, never stranded clamped at an
@@ -1136,7 +1165,7 @@ export class App {
       const bundle = m.nodes().find(n =>
         n.kind === "literature" && (m.children(n.id) || []).length);
       if (bundle) {
-        const own = bundle.id.replace(/\/_literature$/, "");
+        const own = m.parent(bundle.id);
         const d = this._els.detail;
         this.detail.openTab(bundle.id);
         const loc = d.querySelector(".detail-locate");
@@ -1801,8 +1830,7 @@ export class App {
             leaf));
         }
       } else {
-        checks.push(t("graph tabs: a world exists to open",
-          false, "no candidate node"));
+        skip("graph tabs", "no node in this graph has a branch to open");
       }
       // the tree's literature voice: the ENTRY — the bundle —
       // alone keeps the baked green disc with its book; a
@@ -1871,6 +1899,7 @@ export class App {
     pre.textContent = JSON.stringify({
       passed: checks.length - failed.length,
       total: checks.length,
+      skipped,
       checks,
     }, null, 1);
     document.body.appendChild(pre);
@@ -2402,10 +2431,14 @@ export class App {
         // screen takes the whole card, menu included
         if (off) return this._winMenuClose();
         const cw = win.offsetWidth, ch = win.offsetHeight;
+        // beside the node on its right; where that runs past the
+        // canvas, on its left; only where neither side has room,
+        // parked at the canvas's right edge
         let left = dot.right + 14 - pr.left;
-        if (left + cw > this._els.canvas.clientWidth - 8)
-          left = Math.max(dot.left - cw - 14 - pr.left,
-            this._els.canvas.clientWidth - cw - 8);
+        if (left + cw > this._els.canvas.clientWidth - 8) {
+          const flip = dot.left - cw - 14 - pr.left;
+          left = flip >= 8 ? flip : this._els.canvas.clientWidth - cw - 8;
+        }
         const top = Math.max(8, Math.min(dot.top - 24 - pr.top,
           this._els.canvas.clientHeight - ch - 8));
         win.style.left = Math.max(8, left) + "px";

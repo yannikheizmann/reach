@@ -1126,8 +1126,12 @@ body.booting #app-detail.open { animation: none; }
 /* the dropdown waits greyed until the server confirms the pdf
    is servable; unobtainable papers keep it greyed with the
    'no pdf available' note */
-.pdf-wait .detail-fold-head, .pdf-none .detail-fold-head {
-  opacity: .45; pointer-events: none; }
+.pdf-wait .detail-fold-head { opacity: .45; pointer-events: none; }
+/* an unobtainable paper's head greys too, but its way out to
+   the paper's own page stays live */
+.pdf-none .detail-fold-head { pointer-events: none; }
+.pdf-none .detail-fold-head > :not(.pdf-actions) { opacity: .45; }
+.pdf-none .pdf-actions { pointer-events: auto; }
 .pdf-none-note { text-transform: none; letter-spacing: normal;
   font-weight: 400; color: var(--fg-dim); margin-left: 10px; }
 .pdf-act { text-transform: none; letter-spacing: normal;

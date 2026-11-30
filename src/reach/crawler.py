@@ -710,6 +710,8 @@ class Graph:
                 links = []
                 if f.get("url"):
                     links.append("[paper page](%s)" % f["url"])
+                elif f.get("doi"):
+                    links.append("[paper page](https://doi.org/%s)" % f["doi"])
                 if aid:
                     links.append("[pdf](https://arxiv.org/pdf/%s)" % aid)
                 if ab:
@@ -768,6 +770,9 @@ class Graph:
                 # the arXiv id itself: where no reach server runs
                 # (a static host), the panel reads the pdf there
                 "arxiv": aid or None,
+                # the paper's own page: its url, else its DOI
+                "link": f.get("url") or (("https://doi.org/" + f["doi"])
+                                         if f.get("doi") else None),
             }
             self.edges.append({"from": crel, "to": nid,
                                "type": "contains", "note": "",
