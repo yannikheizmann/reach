@@ -1,6 +1,14 @@
-# reach
+<p align="center">
+  <img src="docs/assets/reach-chip.svg" alt="reach" width="300">
+</p>
 
-**Stop re-searching — reach for knowledge.**
+<p align="center"><b>Stop re-searching — reach for knowledge.</b></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-DA8C8C?style=flat-square&labelColor=2A0000"></a>
+  <a href="https://yannikheizmann.github.io/reach/"><img alt="guides" src="https://img.shields.io/badge/guides-online-DA8C8C?style=flat-square&labelColor=2A0000"></a>
+  <img alt="python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-DA8C8C?style=flat-square&labelColor=2A0000">
+</p>
 
 ## The mission
 

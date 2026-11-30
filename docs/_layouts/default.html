@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/reach.css' | relative_url }}">
+</head>
+<body>
+  <header class="bar">
+    <a class="chip" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/reach-mark.svg' | relative_url }}" alt=""><span class="wordmark">reach</span>
+    </a>
+    <nav class="pills" aria-label="Guides">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Guides</a>
+      <a href="{{ '/authoring.html' | relative_url }}"{% if page.url == '/authoring.html' %} aria-current="page"{% endif %}>Authoring</a>
+      <a href="{{ '/webapp.html' | relative_url }}"{% if page.url == '/webapp.html' %} aria-current="page"{% endif %}>Reading the graph</a>
+      <a href="https://github.com/yannikheizmann/reach/blob/main/FORMAT.md">Format</a>
+      <a href="https://github.com/yannikheizmann/reach">GitHub</a>
+    </nav>
+  </header>
+  <main class="page">
+{{ content }}
+  </main>
+  <footer class="foot">
+    <img src="{{ '/assets/reach-mark.svg' | relative_url }}" alt="">
+    <span>reach · <a href="https://github.com/yannikheizmann/reach/blob/main/LICENSE">MIT</a></span>
+  </footer>
+</body>
+</html>
