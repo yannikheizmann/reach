@@ -182,6 +182,26 @@ uv run python tools/ids.py <project>  # id drift / dormant audit
 
 MCP tools (prefer when tool access exists):
 
+Orientation and retrieval — walk the compiled graph instead of
+grepping the tree; every answer prints the paths and titles the
+other tools accept:
+
+- `reach_search` — find nodes by title, id, or body content;
+  the entry point for every traversal.
+- `reach_node` — one node's whole page: its document, children,
+  relations, files. For papers: note or abstract + authors/
+  venue/year.
+- `reach_tree` — a node's subtree as an indented outline,
+  depth-bounded.
+- `reach_neighbors` — every declared and cites edge touching a
+  node, both directions, with notes.
+
+Use them before writing: search what exists, read the
+neighborhood you are about to place a node in, and never
+duplicate a node that already lives one branch over.
+
+Conformance:
+
 - `reach_check` — the same compile plus the readability lint:
   titles, abstracts, slugs, prose hygiene, BibTeX
   completeness.
@@ -190,6 +210,7 @@ MCP tools (prefer when tool access exists):
 - `reach_graph_overview` — families, node census, declared
   cross-edges, dangling edges, literature footprint.
 
-Then inspect the rendered webapp: truncated titles, empty
-hover panes, dangling strands, and incomplete literature
-bundles are all visible in the rendering.
+Then inspect the rendered webapp (see docs/webapp.md for every
+interaction): truncated titles, empty hover panes, dangling
+strands, and incomplete literature bundles are all visible in
+the rendering.

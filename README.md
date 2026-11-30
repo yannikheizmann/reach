@@ -18,12 +18,25 @@ the project format          the framework
                           (kernel + swappable style packs)
 ```
 
+## Documentation
+
+- **[Writing a project](docs/authoring.md)** — the human guide:
+  how to structure a topic into folders, write the `.meta` files,
+  keep the literature, declare the cross-references, and read the
+  compile's warnings. The same protocol as agent instructions
+  lives in the `reach-author` skill.
+- **[Reading the graph](docs/webapp.md)** — the webapp guide:
+  what every part of the picture means, where to click, how
+  search, worlds, the pane and the deep links work.
+- **`FORMAT.md`** — the concise specification of the project
+  format, for reference.
+
 ## What it does
 
 - The project has **one entry folder** — `_reach/` — looked up by
   its `.meta` file, which says what the root node says: the broad
   question or research goal. `GOAL.md` beside it is the project
-  charter (★ in the app), not a node.
+  charter — context for authors and agents, not a node.
 - **A folder is a node by its `.meta` alone** — no `.meta`, no
   node, and the subtree under it stays out of the graph until
   curated.
@@ -81,13 +94,23 @@ uv run reach-mcp --list-tools   # the overview of every tool
 uv run reach-mcp                # serve MCP on stdio
 ```
 
-Registered tools: `reach_check` (the real compile plus the
-soft-rule lint — display titles, node abstracts, slug hygiene,
-prose-vs-structure, BibTeX completeness), `reach_literature_pdfs`
-(per entry: pdf attached / fetchable from the bib entry / manual
-drop needed), `reach_graph_overview` (families, node census, declared
-cross-edges, dangling edges), and `reach_tools_overview`
-(the registry, answerable live). Adding a tool = one module in
+**Conformance** (keep a project compiling clean):
+`reach_check` (the real compile plus the soft-rule lint — display
+titles, node abstracts, slug hygiene, prose-vs-structure, BibTeX
+completeness), `reach_literature_pdfs` (per entry: pdf attached /
+fetchable from the bib entry / manual drop needed),
+`reach_graph_overview` (families, node census, declared
+cross-edges, dangling edges).
+
+**Traversal** (walk the graph, retrieve knowledge — the agent's
+side of the webapp; answers carry the resolved graph: stable ids,
+typed edges, fetched abstracts):
+`reach_search` (find nodes by title, id, or body, with context
+excerpts), `reach_node` (one node's whole page — its document,
+children, relations, files), `reach_tree` (a bounded subtree as an
+indented outline), `reach_neighbors` (every relation touching a
+node, both directions). Plus `reach_tools_overview` — the
+registry, answerable live. Adding a tool = one module in
 `src/reach/mcp/tools/` with `@register` plus one import —
 `tools/list` and the overviews pick it up automatically.
 

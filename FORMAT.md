@@ -11,6 +11,10 @@ is not a problem — it is the reason we draw a graph: the tree gives
 each node **one home**, and typed **cross-edges** express the
 overlaps.
 
+The long-form authoring walkthrough lives in `docs/authoring.md`
+(humans) and the `reach-author` skill (agents); the webapp's
+reading guide in `docs/webapp.md`.
+
 ## The project layout
 
 ```
