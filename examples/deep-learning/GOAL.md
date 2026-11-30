@@ -1,4 +1,4 @@
-# Deep learning — an example reach project
+# Deep learning: an example reach project
 
 A compact map of deep learning: its foundations, the main
 architectures, how networks are trained, generative models, and deep

@@ -2,7 +2,7 @@
   <img src="docs/assets/reach-chip.svg" alt="reach" width="300">
 </p>
 
-<p align="center"><b>Stop re-searching — reach for knowledge.</b></p>
+<p align="center"><b>Stop re-searching. Reach for knowledge.</b></p>
 
 <p align="center">
   reach compiles a folder tree of Markdown files into an interactive graph of a topic:<br>
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><img src="docs/assets/demo/trailer.webp" width="900" alt="reach trailer: the webapp in a browser window showing the example project on deep learning — the whole graph, a topic's page, its literature graph and a paper, search, a branch opened as its own graph, and the MCP tools for agents."></a>
+  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><img src="docs/assets/demo/trailer.webp" width="900" alt="reach trailer: the webapp in a browser window showing the example project on deep learning: the whole graph, a topic's page, its literature graph and a paper, search, a branch opened as its own graph, and the MCP tools for agents."></a>
   <br>
   <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><b>▶ Watch in 4K</b></a>
 </p>
@@ -51,18 +51,17 @@
 ## Why
 
 AI lets research fields grow exponentially. What has not kept up
-is a person's ability to understand them thoroughly: the
-knowledge accumulates as long text — the form machines read
-easily, and humans read poorly. A student entering a field today
-faces more papers, notes, and threads of work than anyone can
-read; the days go to *re-searching* — running the same queries
-again, skimming the same lists again, tedium while the field
-moves on.
+is a person's ability to understand them thoroughly. The knowledge
+accumulates as long text, a form machines read easily and humans
+read poorly. A student entering a field today faces more papers,
+notes and threads of work than anyone can read, and the days go to
+*re-searching*: running the same queries again and skimming the same
+lists again while the field moves on.
 
 Research should be *reaching*: grasping the knowledge once, and
-keeping it in view. Every research field is topics within topics —
-each subtopic a complete branch again, the same shape all the way
-down. Written down once as plain Markdown folders, by you or by an
+keeping it in view. Every research field is topics within topics,
+and each subtopic is a complete branch again, with the same shape
+all the way down. Written down once as plain Markdown folders, by you or by an
 agent summarizing the field, reach compiles that tree into a graph
 a person can take in at a glance.
 
