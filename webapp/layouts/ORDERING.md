@@ -6,9 +6,6 @@ branches sit next to which, at every level of the radial tree.
 - Code: `layouts/order.js` (the `Orderer` slot, kernel contract in
   `kernel/contracts.js`)
 - Benchmark: `layouts/bench/ordering-bench.mjs`
-- Background research (four survey reports, agent-written, with
-  references; unverified items are marked inside):
-  `layouts/ordering-research/01..04-*.md`
 
 ---
 
@@ -62,7 +59,7 @@ the order of `L`'s children. Reordering anywhere else moves both
 endpoints together, or moves them only within their own sectors.
 Therefore a pairwise objective attributed by LCA **decomposes exactly
 into independent per-node problems**, one per sibling set: the global
-optimum is the combination of the per-node optima (report 04).
+optimum is the combination of the per-node optima.
 
 Fact 2 is what makes HACS tractable and deterministic. Only one thing
 couples the levels: links from inside a subtree to nodes *outside* its
@@ -82,8 +79,7 @@ the sibling pair at its LCA:
     W_X[c_u][c_v] += ω(τ(e))      where X = lca(u, v)
 
 Default type weights (proximity strength; citation is the weakest
-co-location signal in science mapping, Boyack & Klavans 2010, report
-03):
+co-location signal in science mapping, Boyack & Klavans 2010):
 
 | type | ω |
 |---|---|
@@ -120,8 +116,8 @@ endpoint, HACS records an **anchor**
 
 and adds `λ·ω·d_circ(center(c), θ_x)` to the cost. Anchors also decide
 subtree **orientation** (flip) implicitly, because the reversed order
-is just another permutation the solver can choose (report 01 §3,
-report 02 §4). Default `λ = 0.5`.
+is just another permutation the solver can choose. Default
+`λ = 0.5`.
 
 ### 3.4 Text prior, shrunk where links are plentiful
 
@@ -136,7 +132,7 @@ says nothing about order. Only the positive part is kept, scaled to
     T_ij = max(0, cos_ij − μ) / max_{i≠j}(cos_ij − μ)
 
 The prior is blended in with a **shrinkage weight that falls as link
-evidence grows** (report 03 §6):
+evidence grows**:
 
     A = R + κ · T,      κ = κ₀ · n₀ / (n₀ + m)      (κ₀ = 0.25, n₀ = 8)
 
@@ -179,8 +175,7 @@ When the orders are built left to right, a child `c` appended after
 the already-placed set `S` is straddled exactly by the pairs between
 `S` and the not-yet-placed rest `V∖(S∪{c})`. With
 `out(S) = Σ_{a∈S, b∉S} A_ab` and `g(S, c) = Σ_{a∈S} A_ac`, this gives
-the Held–Karp-style recurrence (Held & Karp 1962; report 02 §8,
-report 04 §2):
+the Held–Karp-style recurrence (Held & Karp 1962):
 
     f(∅) = 0
     f(S ∪ {c}) = min over c ∉ S of
@@ -205,7 +200,7 @@ works), whose signal is mostly text.
    Fiedler vector `v₂` (Fiedler 1973; spectral seriation, Atkins,
    Boman & Hendrickson 1998). For a full circle, order by the angle
    `atan2(v₃, v₂)` of the 2-D Laplacian embedding (circular seriation;
-   Recanati et al. 2018, per report 02).
+   Recanati et al. 2018).
 2. **Local search.** Use the true cost `C`, Or-opt moves (move one child
    to another position) and 2-opt segment reversals, accepting only
    strict improvements. Start from both the input order and the
@@ -245,7 +240,7 @@ repeat (≤ 3 passes, stop when nothing changes):
   Layouter draws, never their order, so a branch that is visible
   before an unfold is in the same place relative to its siblings after
   it. This is the strongest available form of mental-map preservation:
-  zero reordering by construction (report 01 §7, report 04 §6).
+  zero reordering by construction.
 
 ## 6. Complexity and runtime
 
@@ -364,23 +359,23 @@ in the style pack. The Layouter only consumes `state.order`.
   discontinuous and plateau-heavy, so it is used as an evaluation
   metric. Angular length is the optimized proxy (Gansner & Koren 2006
   make the same choice for circular layouts).
-- **Diffusion densification** (Katz, personalized PageRank,
-  report 03 §4) to give the sparse top levels more signal. It is
+- **Diffusion densification** (Katz, personalized PageRank) to give
+  the sparse top levels more signal. It is
   promising, but the held-out protocol of §7.2 should judge it as it
   judged text; text embeddings likewise.
-- **Fractional counting** (report 03 §3), so one heavily linked node
+- **Fractional counting**, so one heavily linked node
   cannot manufacture affinity between big branches. Not needed at the
   current scale.
 - **Simulated annealing / genetic search.** Rejected: non-deterministic
-  and not auditable (report 04 §5).
+  and not auditable.
 - **Stability under data changes.** When the tree itself changes, a
   Kendall-distance penalty toward the previous order can be added to
-  the DP without losing exactness (report 04 §6).
+  the DP without losing exactness.
 - **Rendering consequences** (renderer, not orderer): route the few
   cross-family edges along the outside of the rim instead of through
   the center (Gansner & Koren 2006), and bundle cross-edges along the
   tree (Holten 2006). A good order is exactly what makes the bundles
-  hug the rim (report 01 §6).
+  hug the rim.
 
 ## References
 
@@ -418,8 +413,7 @@ in the style pack. The Layouter only consumes `state.order`.
 - Misue, K., Eades, P., Lai, W., Sugiyama, K. (1995). Layout adjustment
   and the mental map. *J. Visual Languages and Computing* 6(2).
 - Recanati, A., Kerdreux, T., d'Aspremont, A. (2018). Reconstructing
-  latent orderings by spectral clustering. arXiv:1807.07122 (as cited
-  in report 02).
+  latent orderings by spectral clustering. arXiv:1807.07122.
 - Salton, G., Buckley, C. (1988). Term-weighting approaches in
   automatic text retrieval. *Information Processing & Management*
   24(5).
