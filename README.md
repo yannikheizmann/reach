@@ -1,6 +1,31 @@
 # reach
 
-**Stop re-searching — reach for the results in front of you.**
+**Stop re-searching — reach for knowledge.**
+
+## The mission
+
+AI lets research fields grow exponentially. What has not kept up
+is a person's ability to understand them thoroughly: the
+knowledge accumulates as long text — the form machines read
+easily, and humans read poorly. A student entering a field today
+faces more papers, notes, and threads of work than anyone can
+read; the days go to *re-searching* — running the same queries
+again, skimming the same lists again, tedium while the field
+moves on.
+
+That is backwards. Research should be *reaching*: grasping the
+knowledge once, and keeping it in view.
+
+reach gives knowledge the structure that makes that possible.
+Every research field is topics within topics — each subtopic a
+complete branch again, the same shape all the way down. Written
+down once as plain markdown folders — by you, or by an agent
+summarizing the field — reach compiles the tree into the form
+humans actually parse: a graph of the field, its topics, its
+literature, and the overlaps between them. Navigable at a glance,
+honest to what is known, alive as it grows.
+
+## What reach is
 
 `reach` turns a folder-structured research project into an
 interactive, locally-run graph you can traverse and question —

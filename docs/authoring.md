@@ -11,8 +11,13 @@ plain markdown — a folder per topic, a small `.meta` file per
 folder saying what the topic is — and reach compiles the tree into
 an interactive graph: rings of subfields, the papers behind them,
 and the cross-references that make the topic a web and not a tree.
-Nothing is hardcoded about your field: the format is the same for
-splines, for Roman history, for whatever you are structuring.
+The structure is self-similar — every subtopic is a complete
+branch again, the same shape all the way down — because that is
+what a research field is, and the structure is the part of a field
+a human can hold when the field itself grows faster than anyone
+can read it. Nothing is hardcoded about your field: the format is
+the same for splines, for Roman history, for whatever you are
+structuring.
 
 The loop is one line:
 
