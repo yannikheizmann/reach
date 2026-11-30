@@ -147,6 +147,12 @@ export const TreeWidget = {
     const ord = state.order;
     const isAttr = (this.ctx.app.registry._slots["Layouter"] || {})
       .isAttribute;
+    // the ACTIVE world's hub row wears the CENTER NODE's own
+    // tree voice — the very dot the goal's row wears at home:
+    // the hub IS this graph's root, never the strand color it
+    // wore inside another graph
+    const hubId = this.ctx.app.hubId();
+    const rootKind = (m.get(m.rootId()) || {}).kind;
     const rows = [];
     const walk = (id, d) => {
       const n = m.get(id);
@@ -156,8 +162,15 @@ export const TreeWidget = {
       const kids = !isAttr ? branch :
         [...own.filter(k => isAttr(m, k)),
          ...branch.filter(k => !isAttr(m, k))];
-      const kc = (ft && ft.get(id)) || t.kindColor(n.kind);
+      const kc = (ft && ft.get(id)) ||
+        t.kindColor(id === hubId ? rootKind : n.kind);
       const lit = n.kind === "literature";
+      // the tree's literature voice: the ENTRY — the bundle
+      // itself — keeps the baked green disc with its book; a
+      // PAPER within it carries the plain green dot instead,
+      // the very size of every other node's dot — the book
+      // marks the entry alone
+      const litEntry = lit && kids.length > 0;
       rows.push(
         `<div class="tree-row${sel === id ? " sel" : ""}` +
           `${this._hovId === id ? " hov" : ""}` +
@@ -166,15 +179,18 @@ export const TreeWidget = {
         (kids.length ?
           `<button class="tree-tw${this.open.has(id) ? " open" : ""}"` +
             ` tabindex="-1">&#9656;</button>` : "") +
-        (lit ? "" :
+        (litEntry ? "" :
           `<span class="tree-dot"` +
             ` style="background:${kc.fill}"></span>`) +
-        `<span class="tree-name${lit ? " t-lit" : ""}">` +
+        `<span class="tree-name${litEntry ? " t-lit" : ""}">` +
           `${esc(n.title)}</span>` +
         `</div>`);
       if (this.open.has(id)) for (const k of kids) walk(k, d + 1);
     };
-    walk(m.rootId(), 0);
+    // the tree speaks the ACTIVE world's outline: at home the
+    // whole corpus, in a world the hub's own subtree — the map
+    // never wanders past the view the reader stands in
+    walk(this.ctx.app.hubId() || m.rootId(), 0);
     const st = this.el.scrollTop;
     this.el.innerHTML = rows.join("");
     this.el.scrollTop = st;
@@ -356,6 +372,19 @@ export const TreeWidget = {
       this.ctx.bus.emit("node:newtab", { id: row.dataset.id });
     });
     menu.appendChild(item);
+    // the row's WORLD, the same voice every "open in new tab"
+    // menu speaks — the node opens as its own graph, a new tab
+    // in the strip above the tree it stands in. Leaves and the
+    // literature never carry one
+    if (this.ctx.app.graphable(row.dataset.id)) {
+      const gitem = document.createElement("button");
+      gitem.textContent = "open graph";
+      gitem.addEventListener("click", () => {
+        this._menuClose();
+        this.ctx.bus.emit("node:graph", { id: row.dataset.id });
+      });
+      menu.appendChild(gitem);
+    }
     this.host.appendChild(menu);
     const ar = row.getBoundingClientRect();
     const pr = this.host.getBoundingClientRect();
@@ -529,5 +558,58 @@ export const LegendWidget = {
     el.appendChild(p);
   },
   update() {},
+  destroy() {},
+};
+
+/** the open graphs — the rail's own strip, standing ABOVE the
+ *  tree. The home tab (the goal's whole graph) stands first and
+ *  never closes; every "open graph" pushes a WORLD — the node
+ *  and everything beneath it — its hub's name on the row, the
+ *  literature section's own dot enumerating it. One world is
+ *  active at a time: its row wears the same "you are here"
+ *  wash as the picked tree row. The others close by the pane's
+ *  own strip law — the neighbor takes the focus */
+export const GraphTabsWidget = {
+  meta: { name: "classic/graph-tabs", kind: "Widget" },
+
+  mount(el, ctx) {
+    this.ctx = ctx;
+    el.insertAdjacentHTML("beforeend",
+      `<div class="panel graphs-panel">
+         <h3>graphs</h3>
+         <div class="graph-tabs"></div>
+       </div>`);
+    this.box = el.querySelector(".graph-tabs");
+  },
+
+  update(state) {
+    const m = state.model;
+    if (!m || !state.graphs || !this.box) return;
+    this.box.innerHTML = state.graphs.map((g, i) => {
+      const n = m.get(g.root || m.rootId());
+      const title = n ? (n.title || n.id) : "·";
+      const active = i === state.graph;
+      // the literature section's own enumeration — one dot,
+      // one voice, for every world the rail lists
+      return `<div class="graph-tab${active ? " sel" : ""}"` +
+        ` data-i="${i}">` +
+        `<span class="lit-dot">•</span>` +
+        `<span class="graph-tab-name">${esc(title)}</span>` +
+        (i > 0 ? `<button class="tab-x graph-tab-x"` +
+          ` data-i="${i}" aria-label="close graph">✕</button>` : ``) +
+        `</div>`;
+    }).join("");
+    for (const t of this.box.querySelectorAll(".graph-tab"))
+      t.addEventListener("click", (ev) => {
+        if (ev.target.closest(".graph-tab-x")) return;
+        this.ctx.app.graphSwitch(+t.dataset.i);
+      });
+    for (const x of this.box.querySelectorAll(".graph-tab-x"))
+      x.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        this.ctx.app.graphClose(+x.dataset.i);
+      });
+  },
+
   destroy() {},
 };

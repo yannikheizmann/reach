@@ -16,10 +16,13 @@
     (kernel/contracts.js), selected in config.js. This page hard
     -codes nothing about any specific research project.
   -->
-  <header id="app-header" class="mount-header"></header>
   <main id="app-main" class="rail-closed">
     <aside id="app-sidebar" class="mount-sidebar"></aside>
-    <section id="app-canvas" class="mount-canvas" tabindex="0"></section>
+    <section id="app-canvas" class="mount-canvas" tabindex="0">
+      <!-- the brand floats over the canvas's corner — no bar:
+           a milk-glass chip, the mark at full strength -->
+      <header id="app-header" class="mount-header"></header>
+    </section>
     <aside id="app-detail" class="mount-detail"></aside>
   </main>
   <script>

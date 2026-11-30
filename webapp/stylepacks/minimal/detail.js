@@ -246,6 +246,37 @@ export const DetailPanel = {
     }
   },
 
+  /* ---------------- worlds: a session per graph tab --------
+   * The pane is a browser, and every world carries its own:
+   * its strip, its histories, its own pair with the canvas.
+   * Standing in another world swaps the whole reader; coming
+   * back restores it exactly as it stood. A world never
+   * visited arrives standing on its hub's own page — the
+   * connection's own moment, the world already read at its
+   * center. The app owns the sessions (they ride the graph
+   * entries); the pane only applies one when it lands */
+  sessionApply(entry) {
+    const saved = entry && entry.pane;
+    if (saved) {
+      this.tabs = saved.tabs;
+      this.active = saved.active;
+    } else if (entry && entry.root) {
+      // a fresh world: one tab, one page — the hub's own
+      this.tabs = [{ hist: [entry.root], pos: 0 }];
+      this.active = 0;
+    } else {
+      // the home, never yet left: the boot's own empty pane
+      this.tabs = [];
+      this.active = -1;
+    }
+    this._shownId = null;
+    this._renderTabs();
+    const { model } = this.ctx.getState();
+    const tb = this.tabs[this.active];
+    const n = tb && model.get(tb.hist[tb.pos]);
+    if (n) this._render(n);
+  },
+
   /* ---------------- tab + history model ---------------- */
 
   /** record a visit: the active tab navigates (its forward
@@ -269,6 +300,9 @@ export const DetailPanel = {
     const { model } = this.ctx.getState();
     const n = model.get(id);
     if (!n) return;
+    // the world's door: the pane of a closed graph never steps
+    // outside it — the link was never there
+    if (!this.ctx.app.inWorld(id)) return;
     // the pane's navigation speaks the search's leave-law first:
     // a destination the query did not find ends the search
     // before the pick paints
@@ -286,6 +320,9 @@ export const DetailPanel = {
 
   _goto(id) {
     const { model } = this.ctx.getState();
+    // the world's door — history and tab switches are in-world
+    // by construction, but the door holds for every voice
+    if (!this.ctx.app.inWorld(id)) return;
     // the leave-law rides every history and tab navigation: a
     // destination the query did not find ends the search
     this._searchLeave(id);
@@ -421,8 +458,13 @@ export const DetailPanel = {
     const lid = ltb && ltb.hist[ltb.pos];
     const ln = lid && model.get(lid);
     const lkids = ln && model.children(ln.id);
+    // ...and the page's node must live INSIDE the active world:
+    // a graph tab shows one subtree, and the focus button can
+    // only pan onto what the view carries
+    const inView = lid && this.ctx.app.visibleIds().has(lid);
     this._locBtn.disabled = !ln ||
-      (ln.kind === "literature" && !(lkids && lkids.length));
+      (ln.kind === "literature" && !(lkids && lkids.length)) ||
+      !inView;
     // the tab's own card: when the strip cuts a name short,
     // hovering its tab tells the whole of it — the app's card,
     // white on its shadow, the title in the family serif —
@@ -593,6 +635,18 @@ export const DetailPanel = {
       this._open(id, true);
     });
     menu.appendChild(item);
+    // the link's WORLD, the same voice every "open in new tab"
+    // menu speaks — offered only where a world exists: leaves
+    // and the literature never carry one
+    if (this.ctx.app.graphable(id)) {
+      const gitem = document.createElement("button");
+      gitem.textContent = "open graph";
+      gitem.addEventListener("click", () => {
+        this._menuClose();
+        this.ctx.app.graphOpen(id);
+      });
+      menu.appendChild(gitem);
+    }
     // the menu rides the pane's own coordinate space, never
     // the window's: under browser zoom (and Safari's pinch)
     // window-anchored fixed placement drifts away from the
@@ -813,6 +867,11 @@ export const DetailPanel = {
    *  own entry */
   _connections(node, excludeParent) {
     const { model } = this.ctx.getState();
+    // the world's door: a world is a closed graph, and every
+    // edge to a node outside it is FORGOTTEN — never a row,
+    // never a link, never a page. The hub's own parent falls
+    // here too: in its world a node has no above
+    const inW = (id) => this.ctx.app.inWorld(id);
     const outs = model.incident(node.id).filter(e => e.from === node.id);
     const ins = model.incident(node.id).filter(e => e.to === node.id);
     const lit = [], rest = [];
@@ -825,6 +884,7 @@ export const DetailPanel = {
       // a bundle's parent is its core — drawn in the middle
       // of its literature, clickable — not a connection either
       if ((excludeParent || bundle) && oid === node.parent) continue;
+      if (!inW(oid)) continue;   // outside the world: forgotten
       const other = model.get(oid);
       (other && other.kind === "literature" ? lit : rest).push([e, dir]);
     }
@@ -1427,8 +1487,15 @@ export const DetailPanel = {
     let core = "";
     const owner = model.parent(node.id);
     if (owner && model.get(owner)) {
-      const { famTint } = this.ctx.getState();
+      const { famTint, viewRoot } = this.ctx.getState();
       const fam = famTint && famTint.get(owner);
+      // the CENTER's own chip — the goal's bundle at home, the
+      // hub's in every opened world — speaks the very voice
+      // its row wears in every connections section of any of
+      // its children: the ink-mixed fill, the ink name, the
+      // ink's dark hover. One voice, every surface — never a
+      // strand fill, never the grey a strandless node falls to
+      const isHub = owner === (viewRoot || model.rootId());
       // measure in the font the name will wear — the shared
       // node-name token, the same voice the chip's CSS speaks,
       // or the wrap lies
@@ -1483,7 +1550,9 @@ export const DetailPanel = {
       const base = -(top + bot) / 2;
       const dy = lines.map((_, i) => (i - mid) * lh + base);
       core = `<g class="lit-core edge-link" data-id="${esc(owner)}"` +
-        ` style="--core-fill:${fam ? fam.fill : "#555"}">` +
+        ` style="--core-fill:${fam ? fam.fill :
+          isHub ? "color-mix(in srgb, var(--fg) 14%, var(--bg))"
+            : "#555"}${isHub ? ";--core-hi:rgba(42, 0, 0, .45)" : ""}">` +
         `<rect class="lit-coreb" x="${(-w / 2).toFixed(1)}"` +
         ` y="${-h / 2}" width="${w.toFixed(1)}" height="${h}"` +
         ` rx="8"/>` +
@@ -1525,7 +1594,7 @@ export const DetailPanel = {
    *  whole node is one button — hover it, click it, anywhere
    *  on it; hover darkens the node's own color, nothing else */
   _connViz(rest, nid) {
-    const { model, famTint } = this.ctx.getState();
+    const { model, famTint, viewRoot } = this.ctx.getState();
     const PADX = 12, GAP = 12;      // side air, row gap
     const RH1 = 30, RH2 = 44, PITCH = 16;   // node heights, line pitch
     const W = 620, SIDE = 48, EDGE = 16;     // viewBox, strand run, margin
@@ -1609,6 +1678,11 @@ export const DetailPanel = {
     const wOf = (r) => Math.max(...r.lines.map(tw)) +
       (r.cap ? twNote(r.cap) + 6 : 0) + 2 * PADX;
     const hOf = (r) => r.lines.length === 1 ? RH1 : RH2;
+    // the middle dot's identity, decided before the geometry
+    // needs it: the VIEW's root wears the reach mark — the
+    // goal at home, a world's hub in its world
+    const onode = model.get(nid);
+    const isRootNid = nid === (viewRoot || model.rootId());
     // the ROOT's connections run one way — everything it
     // reaches, nothing reaching back — so at mid-fold its mark
     // would strand in a blank left half. The drawn assembly
@@ -1616,7 +1690,7 @@ export const DetailPanel = {
     // Every other node keeps the dot mid-fold — its parent
     // always rides the left, the in/out symmetry is the picture
     let cx = W / 2;
-    if (nid === model.rootId() && !left.length && right.length)
+    if (isRootNid && !left.length && right.length)
       cx = (W + MARKR - SIDE - Math.max(...right.map(wOf))) / 2;
     const stackH = (items) => items.reduce((s, r) => s + hOf(r), 0) +
       Math.max(0, items.length - 1) * GAP;
@@ -1629,13 +1703,6 @@ export const DetailPanel = {
         y += hOf(r) + GAP; return ry; });
     };
     const rysL = stack(left), rysR = stack(right);
-    // the middle dot speaks the viewed node's own color — the
-    // same fill it wears on the main graph. The ROOT alone
-    // wears the reach mark instead: the same node is the hub
-    // on the graph, and the hub's story is the mark itself
-    // (still ink — the root carries no family hue anywhere)
-    const onode = model.get(nid);
-    const isRootNid = nid === model.rootId();
     const own = isRootNid ? null
       : (famTint && famTint.get(nid))
       || (onode && kindColor(onode.kind));
@@ -1672,7 +1739,12 @@ export const DetailPanel = {
       const x = side === "r" ? cx + SIDE : cx - SIDE - w;
       const mx = side === "r" ? (cx + x) / 2 : (cx + x + w) / 2;
       const fam = famTint && famTint.get(r.id);
-      const isRoot = model.rootId() === r.id;
+      // the CENTER's own row: the goal at home, and the hub of
+      // the ACTIVE world in every opened graph — one and the
+      // same voice everywhere, the ink the sidepane chevrons
+      // and the search bars speak, never a family fill, never
+      // a research kind color
+      const isRoot = r.id === (viewRoot || model.rootId());
       const kc = !fam && !isRoot &&
         kindColor((model.get(r.id) || {}).kind);
       // the hub is the app's own chrome: the search bar's

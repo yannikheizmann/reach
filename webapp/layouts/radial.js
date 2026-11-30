@@ -49,7 +49,10 @@ export const Layouter = {
 
   compute(model, state, { visible, options, sizes, gap } = {}) {
     const o = Object.assign({}, DEFAULTS, options);
-    const root = model.rootId();
+    // the view roots from the ACTIVE world's hub — the home's
+    // own hub is the goal; a graph tab's hub is its opened
+    // node, its children fanning as the first ring
+    const root = (state && state.viewRoot) || model.rootId();
     const order = state && state.order;   // from the Orderer slot
     const kids = (id) => ((order && order.get(id)) || model.children(id))
       .map(c => (typeof c === "string" ? c : c.id))
@@ -333,6 +336,48 @@ export const Layouter = {
       return n.a;
     };
     place(root, 0, -1);
+
+    // a WORLD's first fan reads like a sentence on one line: a
+    // lone strand points EAST — and two strands read LEFT AND
+    // RIGHT, the reading line's two ends. The home's own fan
+    // keeps its law (the goal's strands distribute by the
+    // survey as ever); deeper single-child chains keep their
+    // zigzag — this is only the view's one ring, the whole fan
+    // read at a glance
+    if (state && state.viewRoot) {
+      const cs = kids(root).filter(c => !isA(c));
+      if (cs.length >= 1 && cs.length <= 2 &&
+          cs.every(c => out[c] && out[c].a != null)) {
+        // the whole fan turns as one rigid thing: the FIRST
+        // strand lands east, and a second — seated a
+        // complementary sector away — comes with it onto the
+        // west
+        const off = Math.PI / 2 - o.startAngle - out[cs[0]].a;
+        for (const n of Object.values(out))
+          if (!n.sat && n.a != null) n.a += off;
+        if (cs.length === 2) {
+          // sector weights differ, so the second strand can
+          // land a hair off west: its OWN branch takes the one
+          // small turn that seats it on the reading line's
+          // other end — exactly
+          const want = 3 * Math.PI / 2 - o.startAngle;
+          let d = want - out[cs[1]].a;
+          while (d > Math.PI) d -= 2 * Math.PI;
+          while (d < -Math.PI) d += 2 * Math.PI;
+          if (d) {
+            out[cs[1]].a += d;
+            const walk = id => {
+              for (const k of kids(id) || [])
+                if (out[k] && !out[k].sat) {
+                  out[k].a += d;
+                  walk(k);
+                }
+            };
+            walk(cs[1]);
+          }
+        }
+      }
+    }
 
     // pass 2: radii (fixed pitch, sublevels where staggered),
     // absolute angles

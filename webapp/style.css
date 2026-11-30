@@ -20,20 +20,38 @@ body {
   overflow: hidden;
 }
 
-/* top bar — the brand alone: reach mark + wordmark, leftmost */
+/* the brand floats over the main view's top-left corner — no
+   bar. The reach mark + wordmark sit on a milk-glass chip:
+   the canvas blurs through a translucent panel behind them,
+   while the mark and the name speak at full strength. Pure
+   display — the chip never takes a pointer, the canvas keeps
+   every click beneath it */
 #app-header {
-  height: 64px;
-  display: flex;
-  align-items: center;
-  padding: 0 26px;
-  background: var(--bg-panel);
-  position: relative;
+  position: absolute;
+  top: 18px; left: 22px;
   z-index: 3;
+  display: flex; align-items: center;
+  padding: 10px 18px 12px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg-panel) 55%, transparent);
+  backdrop-filter: blur(14px) saturate(1.35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
   box-shadow: var(--shadow);
+  pointer-events: none;
+  /* the rail's opening slides the canvas right beneath the
+     chip; the chip rides the OTHER way — one .3s glide, the
+     same ease the grid itself animates with, ending over the
+     rail's own upper-left corner. Pure display: the glass
+     passes every click through to the strip underneath */
+  transition: left .3s ease;
 }
+/* the chip's left when the rail stands open: back over the
+   rail's corner — the rail's 340px column, less the chip's
+   own 22px inset, as one negative offset against the canvas */
+#app-main:not(.rail-closed) #app-header { left: -318px; }
 .hdr-brand { display: flex; align-items: center; gap: 14px; }
 /* the brand is pure display: no pointer, no hover — the root's
-   own story lives on the canvas hub, not in the top bar */
+   own story lives on the canvas hub, not on the chip */
 .hdr-logo { width: 32px; height: 32px; fill: var(--fg); }
 #app-header .wordmark {
   font-family: var(--fat); font-size: 30px; line-height: 1;
@@ -72,12 +90,6 @@ body {
 .edge-blur i:nth-child(4) { --fade: 100%;
   backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); }
 
-#app-header .wordmark {
-  font-family: var(--fat); font-size: 30px; line-height: 1;
-  letter-spacing: -0.012em; text-transform: lowercase;
-  padding-bottom: 4px; color: var(--fg);
-}
-
 /* state motion: active nodes blink like the website's run badge */
 @keyframes rv-blink { 50% { opacity: .15; } }
 @keyframes rv-stroke-blink { 50% { stroke-opacity: .15; } }
@@ -105,7 +117,7 @@ body {
 
 #app-main {
   display: grid;
-  height: calc(100% - 64px);
+  height: 100%;
   grid-template-columns: 340px 1fr 0px;
   grid-template-rows: 100%;
   transition: grid-template-columns .3s ease;
@@ -169,7 +181,11 @@ body {
    carries, at the rail's own head — dim, dark on hover */
 .rail-close {
   position: absolute; z-index: 3;
-  top: 82px; right: 12px;
+  /* the rail's own head — the top band the brand chip floats
+     in at the rail's upper-left; the ✕ answers from the
+     upper-right, one row with the logo, however far down the
+     strip and tree sections are pushed beneath them */
+  top: 24px; right: 12px;
   background: none; border: none; color: var(--fg-dim);
   font-size: clamp(15px, 1.1vw, 22px); cursor: pointer;
   padding: 6px; border-radius: 8px; line-height: 1;
@@ -191,17 +207,22 @@ body {
 #app-sidebar {
   position: relative;
   z-index: 2;
-  margin-top: -64px;      /* run up behind the bar — the bar's
-                            shadow and blur ramp fall onto this
-                            pane, and its own right shadow runs
-                            the full height */
-  padding: 82px 18px 18px;
+  /* no bar to run up behind anymore — the rail owns its full
+     height from the window's very top, the same ground the
+     canvas stands on */
+  padding: 18px;
   transition: padding .3s ease;   /* folds away with the rail */
   background: var(--bg-panel);
   box-shadow: var(--shadow-side, var(--shadow));
   overflow: visible;
   display: flex; flex-direction: column; gap: 10px;
 }
+/* the rail's content clears the brand chip that floats over
+   its upper-left while the rail stands open: the strip and the
+   tree begin BELOW the chip's glass (bottom 74 + gap 14),
+   pushed down accordingly — one .3s padding ride, the same
+   ease the grid itself folds with */
+#app-main:not(.rail-closed) #app-sidebar { padding-top: 88px; }
 #app-canvas {
   position: relative;
   background: var(--bg);
@@ -305,6 +326,43 @@ body.booting #app-detail.open { animation: none; }
 .tree {
   flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin;
 }
+/* the open graphs — the rail's strip of worlds, standing above
+   the tree. One world active at a time: its row wears the same
+   "you are here" wash as the picked tree row; the ✕ speaks the
+   pane tab's own language (dark until its row is hovered or
+   active). The home row never carries one. The names speak the
+   hub's own display face — every world's row names its center
+   node — and the dots are the literature section's own
+   enumeration */
+.graphs-panel {
+  background: none; border: 0; border-radius: 0;
+  padding: 10px 8px 0; flex: none;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.graphs-panel h3 { color: var(--rose, var(--fg)); }
+.graph-tabs { display: flex; flex-direction: column; gap: 2px; }
+.graph-tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px 8px; border-radius: 6px; cursor: pointer;
+  background-color: transparent;
+}
+.graph-tab:hover { background-color:
+  color-mix(in srgb, var(--fg) 5%, transparent); }
+.graph-tab.sel { background-color: var(--bg-inset); }
+.graph-tab-name {
+  flex: 1; min-width: 0; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+  /* the center node's own face — the hub title's font, at the
+     rail's row size */
+  font-family: "Abril Fatface", var(--node-face, Georgia, serif);
+  font-weight: 400; font-size: 13.5px; line-height: 1.5;
+}
+/* the world's name carries the tabs' own gag: the empty block
+   after the clipped text keeps Safari's grey truncation box
+   silent here too */
+.graph-tab-name::after { content: ""; display: block; }
+.graph-tab:hover .graph-tab-x,
+.graph-tab.sel .graph-tab-x { opacity: 1; }
 .tree-row {
   display: flex; align-items: center; gap: 6px;
   position: relative; padding: 2px 6px 2px 0;
@@ -371,9 +429,11 @@ body.booting #app-detail.open { animation: none; }
    clipped text — Safari's grey truncation box never speaks
    here either */
 .tree-name::after { content: ""; display: block; }
-/* a literature row carries no family dot — the green disc
+/* the Literature ENTRY carries no family dot — the green disc
    with the book, the tabs' own baked mark, sits in front of
-   the name, centered on the text's body (the tab's nudge) */
+   the name, centered on the text's body (the tab's nudge); a
+   PAPER within it carries the plain green dot like every other
+   node — the book marks the entry alone */
 .tree-name.t-lit::before { transform: translateY(-0.065em); }
 /* and a selected literature row shines the strip's green —
    not the tab bar's yellow: the explorer and the tab strip
@@ -682,11 +742,39 @@ body.booting #app-detail.open { animation: none; }
    window all live inside it, so the pane and rail move them
    with the canvas and never under it. The strip keeps its
    fixed width — the spacer holds the dead-centre field clear
-   of the walk cluster, the bundle bar's own geometry */
+   of the walk cluster, the bundle bar's own geometry. The
+   width reads the CANVAS's own box (the % of the absolutely
+   positioned bar), never the window's vw — and the rail's
+   state picks the headroom: the chip over the canvas's
+   corner (rail closed) keeps its clear ground; the chip
+   glided over the rail (rail open) frees the whole canvas */
 .graph-find { position: absolute; top: 12px; left: 50%;
   transform: translateX(-50%); margin: 0; z-index: 150;
   background-color: color-mix(in srgb, var(--fg) 14%, var(--bg));
-  width: min(clamp(520px, 46vw, 680px), calc(100% - 24px)); }
+  width: min(clamp(520px, 46%, 680px), calc(100% - 24px));
+  container-type: inline-size; }
+/* the rail closed: the brand chip stands over the canvas's
+   top-left — the centered bar never crosses its right edge
+   (chip 156 + inset 22 + gap 14 = 192, doubled for the
+   centered geometry) */
+#app-main.rail-closed .graph-find {
+  width: min(clamp(520px, 46%, 680px), calc(100% - 384px)); }
+/* the input rides the BAR's own box too — the window's vw
+   would keep it fat on a squeezed canvas and bury the walk
+   cluster under its own middle */
+.graph-find .lit-find-q {
+  width: clamp(110px, 38%, 200px); }
+/* a squeezed bar (both panes standing, or the pane alone on a
+   narrow canvas): the scope button yields — its label clips to
+   an ellipsis (the ▾ stays), so the centered input keeps its
+   clear ground and the walk cluster stands free of it. The
+   bar's OWN width decides, never the panes' state — the lit
+   page's own find bar never matches this container */
+@container (max-width: 470px) {
+  .lit-find-scope { width: auto; max-width: 4.5em; min-width: 0;
+    flex: none; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; }
+}
 /* the search's own mark: every hit wears the lit find's ring —
    cream, quiet — and the walked hit wears the rose, thicker.
    Pointer-blind so the box beneath still takes the hover */
@@ -1016,7 +1104,7 @@ body.booting #app-detail.open { animation: none; }
   fill: var(--core-fill, #555);
   transition: fill .15s ease; }
 .lit-graph .lit-core:hover .lit-coreb {
-  fill: color-mix(in srgb, var(--core-fill, #555) 82%, #000); }
+  fill: var(--core-hi, color-mix(in srgb, var(--core-fill, #555) 82%, #000)); }
 .lit-graph .lit-core-t {
   /* the owner's name speaks in the font node names always
      speak — the shared token, the same voice as the graph */

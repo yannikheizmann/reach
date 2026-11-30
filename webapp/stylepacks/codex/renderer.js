@@ -168,13 +168,17 @@ export const Renderer = {
 
   update(state, { visible }) {
     const m = state.model, t = this.t;
+    // the ACTIVE world's hub — the home's own is the goal; a
+    // graph tab's hub is its opened node, wearing the reach
+    // mark above its own title
+    const hubId = state.viewRoot || m.rootId();
     // pre-measure every visible box: the layout must budget ring
     // room for each node AND its attribute satellites, so it needs
     // real sizes before placing anything (same metrics as pass 1)
     const sizes = new Map();
     {
-      const depth = new Map([[m.rootId(), 0]]);
-      const stack = [m.rootId()];
+      const depth = new Map([[hubId, 0]]);
+      const stack = [hubId];
       while (stack.length) {
         const cur = stack.pop();
         for (const c of m.children(cur))
@@ -183,7 +187,7 @@ export const Renderer = {
       const lay = this.ctx.app.registry.resolve("Layouter");
       for (const id of visible) {
         const n = m.get(id);
-        if (!n || id === m.rootId()) continue;
+        if (!n || id === hubId) continue;
         if (lay.isAttribute(m, id)) {
           sizes.set(id, this._chip(m, id));
           continue;
@@ -227,7 +231,12 @@ export const Renderer = {
     // stays true for chips).
     const famTint = new Map();
     {
-      const root = m.rootId();
+      // the strands are the VIEW's first ring: at home the
+      // goal's children, in a world the hub's — every world
+      // distributes its own children over the whole color
+      // interval again, and its hub wears the common ink (the
+      // center node's own face), never a strand color
+      const root = hubId;
       const fams = (state.order && state.order.get(root))
         || m.children(root);
       const famText = t.familyText;
@@ -276,6 +285,12 @@ export const Renderer = {
         }
         if (d === 1 && famTint.has(cur)) famTint.set(id, famTint.get(cur));
       }
+      // the hub itself carries NO strand here: it is this
+      // graph's root, not a member of any family. Every
+      // surface gives the root its own voice — the canvas's
+      // bare ink stack, the pane's ink-mixed rows, the tree's
+      // root-colored dot — never the research kind blue, never
+      // the strand it wore inside another graph
     }
     // the panel reads it to draw every connection in the very
     // color its node wears here — one source of truth
@@ -309,7 +324,11 @@ export const Renderer = {
       lit.add(selN);
       for (const id of m.subtree(selN)) lit.add(id);
       for (const a of m.ancestors(selN)) lit.add(a);
+      // the chain runs to the VIEW's root as much as the
+      // model's — the hub anchors any stage, its own paint,
+      // never dim, in every world alike
       lit.add(m.rootId());
+      lit.add(hubId);
       for (const e of m.edges())
         if (e.type !== "contains") {
           if (e.from === selN) xlit.add(e.to);
@@ -378,7 +397,7 @@ export const Renderer = {
     this.extentAt = {};
 
     // ---- the hub first: its radius feeds the fit and the trunks ----
-    const hub = this._hub(m, P, selN);
+    const hub = this._hub(m, P, selN, hubId);
     this.hubR = hub.r;
     const cross = [], tree = [], boxes = [];
     this.extent = hub.r + t.label.gap;
@@ -748,12 +767,14 @@ export const Renderer = {
     this._laid = true;
   },
 
-  /** The root hub: a bare stack — the reach mark centered ABOVE
-   *  the goal title, no disc around either. The hub "radius" is
-   *  the stack's extent plus the small gap the edges keep from
-   *  the text; trunks leave exactly there. */
-  _hub(m, P, sel) {
-    const t = this.t, root = m.get(m.rootId());
+  /** The view's hub: a bare stack — the reach mark centered
+   *  ABOVE the hub node's title (the goal's at home, the
+   *  opened node's in every other world), no disc around
+   *  either. The hub "radius" is the stack's extent plus the
+   *  small gap the edges keep from the text; trunks leave
+   *  exactly there. */
+  _hub(m, P, sel, hubId) {
+    const t = this.t, root = m.get(hubId || m.rootId());
     const lh = t.label.rootSize * 1.25;
     const lines = this.wrap(root.title, t.label.rootWidth,
       t.label.rootSize, t.label.rootWeight, t.label.rootFont);
@@ -1108,7 +1129,17 @@ export const Renderer = {
     };
     cancelAnimationFrame(this._tw);
     const from = this._pv || to;
-    if (!glide) { this._pv = to; tf(to); return; }
+    if (!glide) {
+      // an instant land is FINAL: any glide still in flight
+      // dies here. The rAF is canceled above; the generation
+      // bump retires its timer fallback too — or the
+      // straggler would keep painting and drag the camera off
+      // the frame that just landed (a graph switch restoring
+      // a world's saved camera, then visibly "settling" onto
+      // the fit's target instead of standing on it)
+      this._twGen = (this._twGen || 0) + 1;
+      this._pv = to; tf(to); return;
+    }
     let dr = to.r - from.r;
     while (dr > Math.PI) dr -= 2 * Math.PI;
     while (dr < -Math.PI) dr += 2 * Math.PI;
@@ -1190,6 +1221,9 @@ export const Renderer = {
       for (const x of m.subtree(id)) spine.add(x);
       for (const a of m.ancestors(id)) spine.add(a);
       spine.add(m.rootId());
+      // the spine anchors on the world's own hub as much as the
+      // model's — the hub keeps its paint in every world
+      spine.add(app.hubId());
     }
     // the pick survives any hover — the node ALONE, never its
     // chain: hovering another chain greys the world to it, and
@@ -1546,6 +1580,19 @@ export const Renderer = {
       this._newTab(id);
     });
     menu.appendChild(item);
+    // the node's WORLD — every node is a potential hub: the
+    // same menu everywhere, one more voice. Leaves and the
+    // literature never carry one — the item only speaks where
+    // a world exists
+    if (this.ctx.app.graphable(id)) {
+      const gitem = document.createElement("button");
+      gitem.textContent = "open graph";
+      gitem.addEventListener("click", () => {
+        this._menuClose();
+        this.ctx.bus.emit("node:graph", { id });
+      });
+      menu.appendChild(gitem);
+    }
     // the canvas's menu rides the canvas's own space, never
     // the window's: under browser zoom (and Safari's pinch)
     // window-anchored fixed placement drifts away from the

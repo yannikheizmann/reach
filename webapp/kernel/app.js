@@ -43,6 +43,15 @@ export class App {
       hidden: new Set(), collapsed: new Set(),
       focusMode: false, focusRoot: null, lastEvent: null,
       search: null,   // { q, hits, occ } — the live graph search
+      // the open GRAPH TABS: the worlds the canvas can stand
+      // in. Tab 0 is the home — the goal's whole graph, never
+      // closed; every "open graph" pushes a world (the node
+      // and all beneath it). viewRoot is the ACTIVE world's
+      // hub (null = the home); world is the hub's subtree as
+      // a Set — the world's membership, the closed door every
+      // surface reads
+      graphs: [{ root: null }], graph: 0, viewRoot: null,
+      world: null,
     };
     this._els = {
       header: document.getElementById("app-header"),
@@ -81,9 +90,10 @@ export class App {
     this.state.collapsed = new Set(
       this.state.model.meta().startCollapsed || []);
     document.title = this.state.model.meta().title || "research graph";
-    // shell identity: the brand alone for now — the reach mark +
-    // wordmark, leftmost. Project identity, views and run state
-    // return later as real UI elements.
+    // shell identity: the brand floats over the canvas's
+    // corner — the reach mark + wordmark on a milk-glass chip,
+    // no bar around them. Menus and view state may join it
+    // there later; for now it is pure display
     const MARK = [
       "M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z",
       "M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z",
@@ -97,12 +107,7 @@ export class App {
       `<span class="hdr-brand">` +
       `<svg class="hdr-logo" viewBox="-118 -118 236 236">` +
       `${petals}</svg>` +
-      `<span class="wordmark">reach</span></span>` +
-      // the soft edge: strips below the bar that blur the canvas
-      // right underneath it, each a little less and fading a little
-      // later — strongest at the edge, melting away (as on resotec)
-      `<span class="edge-blur" aria-hidden="true">` +
-      `<i></i><i></i><i></i><i></i></span>`;
+      `<span class="wordmark">reach</span></span>`;
     // the graph search rides the bar's other end: the lit
     // pages' find dialect — fields, query, count, the hit
     // walk, an x that ends it — speaking for the main canvas.
@@ -213,6 +218,7 @@ export class App {
     this.bus.on("node:selected", ({ id }) => this.select(id));
     this.bus.on("node:newtab",
       ({ id }) => this.detail.openTab(id));
+    this.bus.on("node:graph", ({ id }) => this.graphOpen(id));
     this.bus.on("node:open", ({ id }) => {
       this.select(id);
       this.state.focusMode && this.setFocus(id);
@@ -379,7 +385,7 @@ export class App {
     checks.push(t("header shows brand",
       this._els.header.textContent.includes("reach")));
     // regression guard: the brand must be a row — a sized logo and
-    // the wordmark to its right, all inside the bar. (A 425b4a3
+    // the wordmark to its right, on the floating chip. (A 425b4a3
     // patch once deleted these rules; nothing caught it.)
     checks.push(t("header brand in a row", (() => {
       const b = this._els.header.querySelector(".hdr-brand");
@@ -400,7 +406,7 @@ export class App {
         this.state.selection));
     }
     checks.push(t("canvas mounted",
-      !!(this._els.canvas.querySelector("svg, canvas"))));
+      !!(this.renderer.g && this.renderer.g.ownerSVGElement)));
     // the native grey tooltip is banned app-wide: the browser's
     // own hover box never speaks — where a hint helps, the app
     // tells it its own way (the node card, the badge lift)
@@ -1171,6 +1177,22 @@ export class App {
       const tx = d.querySelector(".tab.active .tab-x");
       if (tx) tx.click();
     }
+    // the scope button explains itself: the FULL wording of a
+    // label the squeezed canvas clips to an ellipsis, plus the
+    // choice it opens — the app's own card, never the
+    // platform's grey tooltip
+    {
+      const fb = this._gFieldsBtn;
+      fb.dispatchEvent(new PointerEvent("pointerenter"));
+      const sc = document.querySelector(".lit-card .lit-card-t");
+      const says = sc && sc.textContent === fb.textContent;
+      const under = sc && fb.getBoundingClientRect().bottom <=
+        sc.getBoundingClientRect().top;
+      fb.dispatchEvent(new PointerEvent("pointerleave"));
+      const gone = !document.querySelector(".lit-card");
+      checks.push(t("the scope button explains itself",
+        !!(says && under && gone), ""));
+    }
     // a double click is a home AND breaks the connection: the
     // rim and the turn are one law (a connected node is turned
     // horizontal) — the home unwinds the one, so it takes the
@@ -1178,7 +1200,10 @@ export class App {
     // re-pairs
     {
       this.select(someId);
-      const svg = this._els.canvas.querySelector("svg");
+      // the GRAPH svg, never the brand chip's own mark: the
+      // header floats inside the canvas now, and its logo is
+      // an svg too — the first "svg" is no longer the graph
+      const svg = this.renderer.g.ownerSVGElement;
       svg.dispatchEvent(new MouseEvent("dblclick",
         { bubbles: true, cancelable: true }));
       const broke = this.state.selection === null;
@@ -1245,7 +1270,7 @@ export class App {
         checks.push(t("hovering a node shows its card",
           !!card && card.textContent.includes(title),
           card ? card.textContent.slice(0, 44) : "no card"));
-        this._els.canvas.querySelector("svg")
+        this.renderer.g.ownerSVGElement
           .dispatchEvent(new PointerEvent("pointerleave",
             { bubbles: true }));
         checks.push(t("leaving lays the card down",
@@ -1304,7 +1329,7 @@ export class App {
             !!card && !!card.querySelector("strong") &&
               !/\*\*[^*]+\*\*/.test(card.textContent),
             card ? card.textContent.slice(0, 44) : "no card"));
-          this._els.canvas.querySelector("svg")
+          this.renderer.g.ownerSVGElement
             .dispatchEvent(new PointerEvent("pointerleave",
               { bubbles: true }));
         }
@@ -1428,7 +1453,7 @@ export class App {
             ghosted && (!wits.length || grey.length === wits.length),
           `sel ${selG.style.opacity}/${selG.dataset.full}, ` +
             `chain grey ${grey.length}/${wits.length}`));
-        this._els.canvas.querySelector("svg")
+        this.renderer.g.ownerSVGElement
           .dispatchEvent(new PointerEvent("pointerleave",
             { bubbles: true }));
         // the cleared pointer hands the stage back to the bake:
@@ -1441,6 +1466,404 @@ export class App {
             g.style.opacity === (g.dataset.full || "")).length}` +
             `/${wits.length}`));
       }
+    }
+    // ---- the graph tabs: every node is a potential hub ----
+    {
+      const sel0 = this.state.selection;
+      // a world to open: any research node with children,
+      // standing visible on the canvas
+      const cand = [...vis0].find(id =>
+        id !== m.rootId() && !isAttr(id) &&
+        (m.children(id) || []).some(c => !isAttr(c)) &&
+        this._els.canvas
+          .querySelector(`g[data-id="${CSS.escape(id)}"]`));
+      if (cand) {
+        // turn the home first, so the world's fresh orientation
+        // is proven against a carried-over turn — each world
+        // owns its orientation, and the lone branch below must
+        // read perfectly horizontal whatever the home was left in
+        const turner = [...vis0].find(id =>
+          id !== cand && !isAttr(id) &&
+          this._els.canvas
+            .querySelector(`g[data-id="${CSS.escape(id)}"]`));
+        if (turner) this.select(turner);
+        // the home's reader as it stands when the world opens —
+        // the turner's own pair included
+        const homeSel = this.state.selection;
+        const homeShown = this.detail._shownId;
+        const rotBefore = this.renderer.rot;
+        // the center node's own tree voice, captured at home
+        const rootDot = document.querySelector(
+          `.tree-row[data-id="${CSS.escape(m.rootId())}"] .tree-dot`);
+        const rootBg = rootDot && rootDot.style.background;
+        this.graphOpen(cand);
+        const world = new Set([cand, ...m.subtree(cand)]);
+        // a fresh world arrives standing on its hub's own page
+        // — the new tab's own connection moment — and at its
+        // own zero, no turn carried over from the view before
+        const ltb0 = this.detail.tabs[this.detail.active];
+        checks.push(t("a fresh world arrives on its hub's page",
+          ltb0 && ltb0.hist[ltb0.pos] === cand &&
+            this.state.selection === cand,
+          this.state.selection));
+        checks.push(t("a fresh world stands at its own zero",
+          this.renderer.rot === 0,
+          `was ${rotBefore.toFixed(3)}, now ` +
+            `${this.renderer.rot.toFixed(3)}`));
+        checks.push(t("open graph stands in its world",
+          this.state.viewRoot === cand && this.state.graph === 1 &&
+            this.visibleIds().has(cand) &&
+            !this.visibleIds().has(m.rootId()),
+          cand));
+        // the hub wears the mark over the world's own name
+        const hubG = this._els.canvas
+          .querySelector(`g[data-id="${CSS.escape(cand)}"]`);
+        checks.push(t("the world's hub wears its name",
+          !!hubG && hubG.textContent
+            .includes((m.get(cand).title || "").slice(0, 12)),
+          hubG ? "hub stack" : "missing"));
+        // the world paints only its own: every painted node and
+        // every arc lives inside the subtree — the outside
+        // (nodes and connections both) falls silent
+        const gs = [...this._els.canvas
+          .querySelectorAll("g[data-id]")];
+        const arcs = [...this._els.canvas
+          .querySelectorAll("path[data-a]")];
+        checks.push(t("the world paints only its own",
+          gs.length > 1 &&
+            gs.every(g => world.has(g.getAttribute("data-id"))) &&
+            arcs.every(p => world.has(p.dataset.a) &&
+              world.has(p.dataset.b)),
+          `${gs.length} nodes, ${arcs.length} arcs`));
+        // the world's own strands: its first ring spreads the
+        // whole color interval again — the children stop
+        // wearing the one strand they all descended from
+        {
+          const fills = m.children(cand)
+            .filter(c => !isAttr(c))
+            .map(c => (this.state.famTint.get(c) || {}).fill);
+          checks.push(t("the world's children spread the interval",
+            fills.length < 2 ||
+              (fills.every(Boolean) && new Set(fills).size >= 2),
+            `${new Set(fills).size}/${fills.length}`));
+          // and the hub wears the center node's own ink, never a
+          // strand color — the same face the goal's hub speaks
+          const hubText = this._els.canvas.querySelector(
+            `g[data-id="${CSS.escape(cand)}"] text`);
+          checks.push(t("the world's hub wears the common ink",
+            !!hubText &&
+              hubText.getAttribute("fill") ===
+                this.renderer.t.hub.text,
+            hubText && hubText.getAttribute("fill")));
+        }
+        // the tree speaks the ACTIVE world's outline: its rows
+        // never wander past the view the reader stands in
+        {
+          const trows = [...document.querySelectorAll(".tree-row")]
+            .map(r => r.dataset.id);
+          checks.push(t("the tree shows the world's outline",
+            trows.includes(cand) &&
+              trows.every(id => world.has(id)),
+            trows.length));
+          // the hub's row wears the CENTER NODE's own color —
+          // the new root of a completely separate graph, never
+          // the strand color it wore inside another graph
+          const hubDot = document.querySelector(
+            `.tree-row[data-id="${CSS.escape(cand)}"] .tree-dot`);
+          checks.push(t("the hub's row wears the center's color",
+            !!hubDot && !!rootBg &&
+              hubDot.style.background === rootBg,
+            hubDot && hubDot.style.background));
+        }
+        // the world is a CLOSED graph: every connection row and
+        // every link the pane speaks lives inside it — the
+        // hub's own parent above all, forgotten like any other
+        // outside edge
+        {
+          const pids = [...document.querySelectorAll(
+            "#app-detail .edge-link, #app-detail .conn-block")]
+            .map(el => el.dataset.id).filter(Boolean);
+          const outside = pids.filter(id => !world.has(id));
+          checks.push(t("the pane forgets the world's outside",
+            outside.length === 0 &&
+              !pids.includes(m.parent(cand)),
+            outside.length ? outside[0]
+              : `${pids.length} links, all in-world`));
+          // and the door holds: navigating out does nothing —
+          // no tab, no history, no page
+          const hist0 = JSON.stringify(this.detail.tabs);
+          this.detail._open(m.rootId(), true);
+          this.detail._goto(m.parent(cand));
+          checks.push(t("the pane's door holds",
+            this.detail._shownId === cand &&
+              JSON.stringify(this.detail.tabs) === hist0,
+            this.detail._shownId));
+        }
+        // the strip: home first and never closed, the world
+        // beside it, the world's row active
+        const rows = [...document.querySelectorAll(".graph-tab")];
+        checks.push(t("the strip holds home and world",
+          rows.length === 2 &&
+            rows[0].querySelector(".graph-tab-x") === null &&
+            !!rows[1].querySelector(".graph-tab-x") &&
+            rows[1].classList.contains("sel"),
+          rows.length));
+        // a world opened on ONE child points it east — the
+        // reading direction, the lone strand a sentence
+        {
+          const one = [...vis0].find(id =>
+            id !== m.rootId() && !isAttr(id) &&
+            (m.children(id) || [])
+              .filter(c => !isAttr(c)).length === 1);
+          if (one) {
+            this.graphOpen(one);
+            const kid = m.children(one)
+              .find(c => !isAttr(c));
+            const P = this.renderer.layout.nodes[kid];
+            checks.push(t("a lone branch points east",
+              P && P.x > 100 && Math.abs(P.y) < 1 &&
+                this.renderer.rot === 0,
+              P && `x ${P.x.toFixed(0)} y ${P.y.toFixed(0)}` +
+                `, rot ${this.renderer.rot.toFixed(3)}`));
+            this.graphClose(this.state.graph);
+          }
+        }
+        // the search speaks its world alone
+        const q = ((m.get(cand).title || "")
+          .split(/\s+/)[0] || "").toLowerCase();
+        if (q.length > 2) {
+          this._gqEl.value = q;
+          this._searchRun();
+          const hits = this.state.search && this.state.search.hits;
+          checks.push(t("the search speaks its world alone",
+            !hits || [...hits].every(h => world.has(h)),
+            hits ? hits.size : 0));
+          this._searchKill();
+        }
+        // every world keeps its own reader: pick inside the
+        // world — a DIRECT child, so its page draws the hub's
+        // own row — stand back on the home (its own pair
+        // returns), then come back — the world's pair, its
+        // page, and its camera all stand exactly as left
+        const inside = [...world]
+          .find(id => m.parent(id) === cand && !isAttr(id) &&
+            this._els.canvas
+              .querySelector(`g[data-id="${CSS.escape(id)}"]`));
+        if (inside) {
+          this.select(inside);
+          // the child's page draws the HUB's row (in-world, it
+          // stays) — and its strand speaks the CENTER NODE's
+          // own color there too, never the research kind blue
+          // it wore inside another graph
+          {
+            const strands = [...document.querySelectorAll(
+              "#app-detail .conn-strand")]
+              .map(el => el.style.getPropertyValue("--strand"));
+            const tk = this.registry.resolve("Theme").tokens();
+            const blue = tk.kindColor("direction").fill;
+            const hubRow = document.querySelector(
+              `#app-detail .conn-block[data-id="${CSS.escape(cand)}"]`);
+            const frame = hubRow &&
+              hubRow.querySelector(".conn-frame");
+            // the hub's row speaks the CENTER's own pane voice,
+            // the very one the goal's row speaks at home: the
+            // ink-mixed frame, the ink's dark hover — and never
+            // a strand fill, never the research kind blue
+            checks.push(t("the pane's hub row wears the root's voice",
+              !!frame &&
+                /var\(--fg\) 14%, var\(--bg\)/
+                  .test(frame.getAttribute("style") || "") &&
+                hubRow.style.getPropertyValue("--hi") ===
+                  "rgba(42, 0, 0, .45)" &&
+                !strands.includes(blue),
+              frame && frame.getAttribute("style")));
+          }
+          const cam = { ...this.renderer.view };
+          const rot = this.renderer.rot;
+          this.graphSwitch(0);
+          checks.push(t("the home keeps its own reader",
+            this.state.selection === homeSel &&
+              this.detail._shownId === homeShown,
+            `${this.state.selection} / ${this.detail._shownId}`));
+          this.graphSwitch(1);
+          const ltb1 = this.detail.tabs[this.detail.active];
+          const cv = this.renderer.view;
+          checks.push(t("the world restores its reader exactly",
+            this.state.selection === inside &&
+              ltb1 && ltb1.hist[ltb1.pos] === inside &&
+              Math.abs(cv.k - cam.k) < 1e-9 &&
+              Math.abs(cv.x - cam.x) < 1e-9 &&
+              Math.abs(cv.y - cam.y) < 1e-9 &&
+              this.renderer.rot === rot,
+            `${this.state.selection} k ${cv.k}`));
+          // the camera lands INSTANTLY on the world's saved
+          // frame: no glide settles after the switch — the
+          // PAINTED transform is the committed view the very
+          // moment the tab lands (a straggler tween would
+          // show here: the paint drifting off the view)
+          {
+            const tr = this.renderer.g.getAttribute("transform") || "";
+            const pk = parseFloat((tr.match(/scale\(([-\d.]+)/) ||
+              [])[1]);
+            checks.push(t("the switch lands the camera instantly",
+              isFinite(pk) && Math.abs(pk - cv.k) < 1e-3,
+              `${pk} vs ${cv.k}`));
+          }
+          this.graphClose(1);
+          checks.push(t("closing the world lands on home",
+            this.state.graphs.length === 1 &&
+              this.state.viewRoot === null &&
+              this.state.graph === 0 &&
+              this.state.selection === homeSel,
+            this.state.selection));
+          // a hub carrying its own literature bundle: the lit
+          // graph's center chip — the bundle stands FOR its
+          // owner, and the owner is this world's CENTER —
+          // speaks the center's own voice, the ink itself,
+          // solid, its name in the paper cream. Never the grey
+          // a strandless node falls to
+          const litHub = [...vis0].find(id =>
+            id !== m.rootId() && !isAttr(id) &&
+            (m.children(id) || []).some(c => !isAttr(c)) &&
+            (m.children(id) || []).some(c =>
+              isAttr(c) && (m.get(c) || {}).kind === "literature"));
+          if (litHub) {
+            this.graphOpen(litHub);
+            const lb = (m.children(litHub) || [])
+              .find(c => isAttr(c) &&
+                (m.get(c) || {}).kind === "literature");
+            this.select(lb);
+            const core = document.querySelector("#app-detail .lit-core");
+            const cs = core && core.style;
+            checks.push(t("the hub's lit chip wears its conn-row voice",
+              !!cs &&
+                cs.getPropertyValue("--core-fill") ===
+                  "color-mix(in srgb, var(--fg) 14%, var(--bg))" &&
+                cs.getPropertyValue("--core-hi") === "rgba(42, 0, 0, .45)",
+              cs && cs.getPropertyValue("--core-fill")));
+            const coreT = document.querySelector("#app-detail .lit-core-t");
+            checks.push(t("the hub's lit chip's name speaks the ink",
+              !!coreT && coreT.getAttribute("fill") === "var(--fg)",
+              coreT && coreT.getAttribute("fill")));
+            this.graphClose(1);
+          }
+          // a world with TWO first strands reads on one line:
+          // left and right, the reading line's two ends —
+          // never up and down
+          const twoHub = [...vis0].find(id =>
+            id !== m.rootId() && !isAttr(id) &&
+            (m.children(id) || [])
+              .filter(c => !isAttr(c)).length === 2);
+          if (twoHub) {
+            this.graphOpen(twoHub);
+            const pos = id => {
+              const g = this._els.canvas.querySelector(
+                `g[data-id="${CSS.escape(id)}"]`);
+              const mm = g && g.getAttribute("transform")
+                .match(/translate\(([-\d.]+),([-\d.]+)\)/);
+              return mm && { x: +mm[1], y: +mm[2] };
+            };
+            const cs = (m.children(twoHub) || [])
+              .filter(c => !isAttr(c));
+            const P = cs.map(pos);
+            checks.push(t("two strands read left and right",
+              P.length === 2 && P.every(p =>
+                p && Math.abs(p.y) < 1e-6) &&
+                P[0].x * P[1].x < 0,
+              JSON.stringify(P)));
+            this.graphClose(1);
+          }
+        } else this.graphClose(1);
+        // the goal itself has no world to open — it IS the home
+        this.graphOpen(m.rootId());
+        checks.push(t("the goal is the home, never a world",
+          this.state.graphs.length === 1));
+        // special nodes never open: the literature — bundle or
+        // paper — is a badge, not a hub
+        const bundle = [...vis0]
+          .find(id => isAttr(id) && (m.children(id) || []).length);
+        if (bundle) {
+          this.graphOpen(bundle);
+          checks.push(t("special nodes never open",
+            this.state.viewRoot === null &&
+              this.state.graphs.length === 1,
+            bundle));
+        }
+        // and a leaf carries no world: nothing research hangs
+        // beneath it
+        const leaf = [...vis0].find(id => !isAttr(id) &&
+          !(m.children(id) || []).some(c => !isAttr(c)));
+        if (leaf) {
+          this.graphOpen(leaf);
+          checks.push(t("leaves never open",
+            this.state.viewRoot === null &&
+              this.state.graphs.length === 1,
+            leaf));
+        }
+      } else {
+        checks.push(t("graph tabs: a world exists to open",
+          false, "no candidate node"));
+      }
+      // the tree's literature voice: the ENTRY — the bundle —
+      // alone keeps the baked green disc with its book; a
+      // PAPER within it carries the plain green dot, the very
+      // size of every other node's dot — the book marks the
+      // entry alone
+      {
+        let bundle = null;
+        const scan = id => {
+          const n = m.get(id);
+          if (n && n.kind === "literature" &&
+              (m.children(id) || []).length) {
+            bundle = bundle || id;
+            return;
+          }
+          for (const k of m.children(id) || []) scan(k);
+        };
+        scan(m.rootId());
+        if (bundle) {
+          // reveal the entry: every fold on the path down —
+          // the root's own first — turns open (never toggling
+          // one already open closed), and the papers appear
+          // beneath the entry
+          const chain = [];
+          for (let cur = bundle; cur; cur = m.parent(cur))
+            chain.unshift(cur);
+          for (const id of chain) {
+            const twb = document.querySelector(
+              `.tree-row[data-id="${CSS.escape(id)}"] .tree-tw`);
+            if (twb && !twb.classList.contains("open")) twb.click();
+          }
+          const entry = document.querySelector(
+            `.tree-row[data-id="${CSS.escape(bundle)}"]`);
+          const paper = (m.children(bundle) || [])[0];
+          const prow = document.querySelector(
+            `.tree-row[data-id="${CSS.escape(paper)}"]`);
+          const green = this.registry.resolve("Theme").tokens()
+            .kindColor("literature").fill;
+          const norm = document.createElement("span");
+          norm.style.background = green;
+          const pdot = prow && prow.querySelector(".tree-dot");
+          const rdot = document.querySelector(
+            ".tree-row:not(.lit) .tree-dot");
+          checks.push(t("the lit entry alone keeps the book",
+            !!entry && !entry.querySelector(".tree-dot") &&
+              !!entry.querySelector(".tree-name.t-lit"),
+            bundle));
+          checks.push(t("a paper wears the plain green dot",
+            !!prow && !!pdot &&
+              pdot.style.background === norm.style.background &&
+              !prow.querySelector(".tree-name.t-lit"),
+            pdot && pdot.style.background));
+          checks.push(t("the paper's dot matches the others' size",
+            !!pdot && !!rdot &&
+              getComputedStyle(pdot).width ===
+                getComputedStyle(rdot).width,
+            pdot && getComputedStyle(pdot).width));
+        }
+      }
+      if (sel0 && sel0 !== this.state.selection &&
+        m.get(sel0)) this.select(sel0);
     }
     const pre = document.createElement("pre");
     pre.id = "selftest-result";
@@ -1626,8 +2049,20 @@ export class App {
       this._searchKill();   // the kill empties the bar itself
       this._gqEl.blur();
     });
-    this._gFieldsBtn.addEventListener("click", () =>
-      this._searchMenu(this._gFieldsBtn, () => this._searchFieldsPaint()));
+    this._gFieldsBtn.addEventListener("click", () => {
+      this._scopeCardKill();   // the menu replaces the card
+      this._searchMenu(this._gFieldsBtn,
+        () => this._searchFieldsPaint());
+    });
+    // the clipped label's own voice: on a squeezed canvas the
+    // scope button's label yields to an ellipsis — hovering
+    // raises the app's own card with the FULL wording, parked
+    // under the button, the same language the locate button's
+    // card speaks (the native grey tooltip is banned app-wide)
+    this._gFieldsBtn.addEventListener("pointerenter",
+      () => this._scopeCard());
+    this._gFieldsBtn.addEventListener("pointerleave",
+      () => this._scopeCardKill());
     // the menus' own closers: a press anywhere else, Escape —
     // the house language. Both menus answer to one press, and
     // one at a time stands (their openers fold each other)
@@ -1720,6 +2155,33 @@ export class App {
       : [...L].join("+");
   }
 
+  /** the scope button's hover card: the FULL wording of a
+   *  label the squeezed canvas may clip to an ellipsis, plus
+   *  the choice the button opens. The app's own card language
+   *  — never the platform's grey tooltip — parked under the
+   *  button like the locate button's own */
+  _scopeCard() {
+    this._scopeCardKill();
+    const card = document.createElement("div");
+    card.className = "lit-card";
+    card.innerHTML =
+      `<div class="lit-card-t">${this._gFieldsBtn.textContent}</div>` +
+      `<div class="lit-card-s">click to choose the fields the ` +
+      `search reads</div>`;
+    document.body.appendChild(card);
+    const r = this._gFieldsBtn.getBoundingClientRect();
+    card.style.left = r.left + "px";
+    card.style.top = (r.bottom + 10) + "px";
+    this._scopeCardEl = card;
+  }
+
+  _scopeCardKill() {
+    if (this._scopeCardEl) {
+      this._scopeCardEl.remove();
+      this._scopeCardEl = null;
+    }
+  }
+
   _searchCandidate(n) {
     // papers and the bundles holding them live in the lit
     // pages — the graph search speaks for the nodes the graph
@@ -1764,8 +2226,11 @@ export class App {
     // every node carrying a landing lights
     const hits = new Set();
     const occ = [];
+    // the search speaks for the nodes the graph shows — the
+    // ACTIVE world alone: a world's stage is its own
+    const vis = this.visibleIds();
     for (const n of m.nodes()) {
-      if (!this._searchCandidate(n)) continue;
+      if (!vis.has(n.id) || !this._searchCandidate(n)) continue;
       let carried = 0;
       for (const [label, text] of this._searchTexts(n)) {
         const T = (text || "").toLowerCase();
@@ -1981,6 +2446,17 @@ export class App {
       this.detail.openTab(id);
     });
     menu.appendChild(item);
+    // the hit's WORLD, the same voice every "open in new tab"
+    // menu speaks — leaves never carry one
+    if (this.graphable(id)) {
+      const gitem = document.createElement("button");
+      gitem.textContent = "open graph";
+      gitem.addEventListener("click", () => {
+        this._winMenuClose();
+        this.graphOpen(id);
+      });
+      menu.appendChild(gitem);
+    }
     this._els.canvas.appendChild(menu);
     const ar = anchor.getBoundingClientRect();
     const pr = this._els.canvas.getBoundingClientRect();
@@ -2012,6 +2488,10 @@ export class App {
     const parts = [];
     if (this.state.selection)
       parts.push("n=" + encodeURIComponent(this.state.selection));
+    // the active WORLD rides along: g=<hub id> — a shared link
+    // opens the view the reader stood in. Absent = the home
+    if (this.state.viewRoot)
+      parts.push("g=" + encodeURIComponent(this.state.viewRoot));
     if (this._els.main &&
         !this._els.main.classList.contains("rail-closed"))
       parts.push("rail=1");
@@ -2044,6 +2524,16 @@ export class App {
       const t = this._els.main.querySelector(".rail-toggle");
       if (t) t.setAttribute("aria-expanded", String(rail));
     }
+    // the world first — the view must exist before anything
+    // selects inside it. A hash with no g= is the home: a
+    // pasted home link stands the reader back on the whole
+    // graph
+    const gPart = parts.find(s => s.startsWith("g="));
+    if (gPart) {
+      const gid = decodeURIComponent(gPart.slice(2));
+      if (this.state.model.get(gid))
+        this.graphOpen(gid);   // already-open worlds only focus
+    } else if (this.state.viewRoot) this.graphSwitch(0);
     const nPart = parts.find(s => s.startsWith("n="));
     if (!nPart) return;
     const id = decodeURIComponent(nPart.slice(2));
@@ -2096,12 +2586,160 @@ export class App {
     }
     let ids = m.nodes().map(n => n.id).filter(
       id => !dead.has(id) && !s.hidden.has(id));
+    // a graph tab holds ONE world: the hub's whole subtree.
+    // The home tab (viewRoot null) is the whole graph — every
+    // world opens as the same radial picture, its hub at the
+    // center, the outside gone quiet
+    if (s.viewRoot) {
+      const keep = new Set([s.viewRoot, ...m.subtree(s.viewRoot)]);
+      ids = ids.filter(id => keep.has(id));
+    }
     if (s.focusMode && s.focusRoot) {
       const keep = new Set([s.focusRoot,
         ...m.neighborhood(s.focusRoot, 1)]);
       ids = ids.filter(id => keep.has(id));
     }
     return new Set(ids);
+  }
+
+  /** the hub the ACTIVE world roots from — the home's own hub
+   *  is the goal; every other world's hub is its opened node */
+  hubId() {
+    return this.state.viewRoot || (this.state.model &&
+      this.state.model.rootId());
+  }
+
+  /** recompute the world's membership set — called wherever
+   *  viewRoot lands */
+  _worldSet() {
+    const s = this.state, m = s.model;
+    s.world = s.viewRoot && m
+      ? new Set([s.viewRoot, ...m.subtree(s.viewRoot)]) : null;
+  }
+
+  /** does this node live INSIDE the active world? A world is a
+   *  CLOSED graph: everything outside it is forgotten — the
+   *  canvas never paints it, the tree never lists it, the
+   *  pane never reaches it, its edges never render. At home
+   *  the whole corpus is the world */
+  inWorld(id) {
+    const s = this.state, m = s.model;
+    if (!m || !m.get(id)) return false;
+    return !s.world || s.world.has(id);
+  }
+
+  /** does this node carry a WORLD to open? Leaves carry none —
+   *  nothing research hangs beneath them (a lone literature
+   *  bundle is a badge, not a branch) — and special nodes
+   *  (the literature: bundles and papers) are never hubs.
+   *  The goal itself is the home, never a world */
+  graphable(id) {
+    const m = this.state.model;
+    const n = id && m && m.get(id);
+    if (!n || n.kind === "literature") return false;
+    if (id === m.rootId()) return false;
+    const lay = this.registry.resolve("Layouter");
+    return (m.children(id) || [])
+      .some(c => !lay.isAttribute(m, c));
+  }
+
+  /** every node is a potential hub: "open graph" opens the
+   *  node's WORLD — itself and everything beneath it — as its
+   *  own graph tab, the node wearing the reach mark at the
+   *  center. Leaves and literature never open; a world
+   *  already open is FOCUSED, never duplicated — the strip's
+   *  own dedupe */
+  graphOpen(id) {
+    const m = this.state.model;
+    if (!this.graphable(id)) return;
+    let i = this.state.graphs.findIndex(g => g.root === id);
+    if (i < 0) {
+      this.state.graphs.push({ root: id });
+      i = this.state.graphs.length - 1;
+    }
+    this.graphSwitch(i);
+  }
+
+  /** stand in another world: the whole reader swaps with it.
+   *  Each world carries its own browser — its pane's strip and
+   *  histories, its own pair with the canvas, its own camera —
+   *  so leaving saves the reader exactly as it stood and coming
+   *  back restores it. A live search dies with the view it
+   *  searched: the stage speaks for its own world alone */
+  graphSwitch(i) {
+    const s = this.state;
+    if (i === s.graph || !s.graphs[i]) return;
+    // the world being left keeps the reader as it stands: its
+    // pane's session, its pair, its camera — and its own TURN,
+    // the orientation its picture was left in
+    const from = s.graphs[s.graph];
+    from.pane = { tabs: this.detail.tabs, active: this.detail.active };
+    from.sel = s.selection;
+    from.cam = { ...this.renderer.view };
+    from.rot = this.renderer.rot;
+    s.graph = i;
+    s.viewRoot = s.graphs[i].root;
+    this._worldSet();
+    if (s.search) this._searchKill();
+    this._graphApply();
+  }
+
+  /** the ACTIVE world's reader lands: its pane's session, its
+   *  pair, its camera. A world never visited arrives standing
+   *  on its hub's own page, the hub picked, the pane open —
+   *  the new tab's own connection moment. A world visited
+   *  before restores exactly as it stood */
+  _graphApply() {
+    const s = this.state;
+    const to = s.graphs[s.graph];
+    const saved = to && to.pane;
+    s.selection = saved ? (to.sel ?? null) : (to && to.root) || null;
+    // each world owns its orientation: a fresh world stands at
+    // its own zero — the layout already orients it (a lone
+    // branch reads east) — and a visited world lands back in
+    // the very turn it was left in, so its saved camera speaks
+    // the same frame. (A pair's own turn recomputes itself
+    // below, to the same angle by construction)
+    this.renderer.rot = saved && to.rot ? to.rot : 0;
+    // the pair owns the camera again — later tracking fits
+    // re-center on it
+    this.renderer._focus = s.selection &&
+      this.renderer._litOwner(s.selection) || null;
+    if (s.selection) this.paneFold(true);
+    this._update("graph");
+    // the reader lands AFTER the repaint: the pane's pages
+    // paint in this world's own colors, and famTint is the
+    // renderer's — recomputed by the update above. A session
+    // applied before it would paint the OLD world's strands
+    // and stand stale until the next pick
+    this.detail.sessionApply(to);
+    // the camera lands where the world left it; a fresh world
+    // keeps the hub's fresh fit the update just gave it
+    if (saved && to.cam) this.renderer._setView(to.cam, false);
+    this._writeHash();
+  }
+
+  /** a world closes by the pane's own strip law: the neighbor
+   *  takes the focus — and with it the neighbor's reader. The
+   *  home never closes — the whole graph is the ground the
+   *  worlds stand on. A closing world's session dies with it;
+   *  a background close touches no reader at all */
+  graphClose(i) {
+    const s = this.state;
+    if (i <= 0 || !s.graphs[i]) return;
+    const wasActive = i === s.graph;
+    s.graphs.splice(i, 1);
+    if (wasActive) s.graph = Math.min(i, s.graphs.length - 1);
+    else if (i < s.graph) s.graph--;
+    s.viewRoot = s.graphs[s.graph].root;
+    this._worldSet();
+    if (wasActive) {
+      if (s.search) this._searchKill();
+      this._graphApply();
+    } else {
+      this._update("graph");
+      this._writeHash();
+    }
   }
 
   _update(reason) {
