@@ -5,3 +5,4 @@ node_modules/
 projects/
 debug/
 webapp/data/.pdf-cache/
+ROADMAP.md        # the working roadmap stays local, out of the release
