@@ -791,13 +791,29 @@ export const DetailPanel = {
       `</div></div>`;
   },
 
+  /** where a paper's pdf can be read: reach's own server route
+   *  first (local files, cached arXiv copies); where that route
+   *  does not exist, as on a static host, arXiv itself, which
+   *  lets browsers fetch its pdfs from any site. Resolved once
+   *  per paper; null when neither has it */
+  _pdfSource(node) {
+    this._pdfSrc = this._pdfSrc || new Map();
+    if (this._pdfSrc.has(node.id)) return this._pdfSrc.get(node.id);
+    const local = "pdf/" + encodeURIComponent(node.id);
+    const remote = node.arxiv
+      ? "https://arxiv.org/pdf/" + encodeURIComponent(node.arxiv) : null;
+    const src = fetch(local, { method: "HEAD" })
+      .then(r => (r.ok ? local : remote), () => remote);
+    this._pdfSrc.set(node.id, src);
+    return src;
+  },
+
   _probePdf(node) {
-    const url = "/pdf/" + encodeURIComponent(node.id);
-    fetch(url, { method: "HEAD" })
-      .then(r => {
+    this._pdfSource(node)
+      .then(url => {
         const fold = this._sections.querySelector(".pdf-wait");
         if (!fold || this._shownId !== node.id) return;
-        if (!r.ok)
+        if (!url)
           return this._pdfUnavailable(node);
         fold.classList.remove("pdf-wait");
         const head = fold.querySelector(".detail-fold-head");
@@ -941,7 +957,7 @@ export const DetailPanel = {
       const n = model.get(p);
       return n && (n.paperTitle || n.pdf);
     });
-    if (papers.length < 2) return "";
+    if (!papers.length) return "";
     const inside = new Set(papers);
     // the bundle's cross-citations (each edge lives at both
     // endpoints' incident lists — keep one copy)
@@ -2489,8 +2505,10 @@ export const DetailPanel = {
             if (wantsPdf)
               cnt.textContent = "reading " + (++pdfDone) +
                 "/" + papers.length + "…";
-            const r = await pdfTextOf(
-              "/pdf/" + encodeURIComponent(g.dataset.id));
+            const src = n && await this._pdfSource(n);
+            if (t !== stok) return;
+            if (!src) continue;
+            const r = await pdfTextOf(src);
             if (t !== stok) return;
             srcs.push({ g, label: "PDF",
               texts: r.pages.map(p => p.replace(/\s+/g, " ")) });

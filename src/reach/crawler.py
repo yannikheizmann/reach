@@ -765,6 +765,9 @@ class Graph:
                 # /pdf/<node id>
                 "pdf": (e["key"] + ".pdf") if pdf_local
                 else ("arxiv" if aid else None),
+                # the arXiv id itself: where no reach server runs
+                # (a static host), the panel reads the pdf there
+                "arxiv": aid or None,
             }
             self.edges.append({"from": crel, "to": nid,
                                "type": "contains", "note": "",

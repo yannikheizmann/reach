@@ -43,7 +43,7 @@ export async function pdfTextOf(u) {
 
 export function createPdfView(el) {
   const lib = window.pdfjsLib;
-  lib.GlobalWorkerOptions.workerSrc = "/vendor/pdf.worker.min.js";
+  lib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
 
   el.classList.add("pdfview");
   el.innerHTML =
