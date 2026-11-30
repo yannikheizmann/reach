@@ -1,10 +1,28 @@
 [project]
 name = "reach"
 version = "0.1.0"
-description = "Stop re-searching — a folder-structured research programme, as a traversable graph"
+description = "Stop re-searching — folders of markdown, compiled into a traversable knowledge graph for humans and AI agents"
 readme = "README.md"
 requires-python = ">=3.9"
+license = "MIT"
+authors = [
+    { name = "Yannik Heizmann", email = "github@yannikheizmann.com" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Text Processing :: Markup",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yannikheizmann/reach"
+Documentation = "https://yannikheizmann.github.io/reach/"
+Issues = "https://github.com/yannikheizmann/reach/issues"
 
 [project.scripts]
 reach = "reach.cli:main"
