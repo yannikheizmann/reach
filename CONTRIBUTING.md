@@ -9,7 +9,7 @@ and for the AI agents that work in it (MCP tools).
 - **`FORMAT.md` is the authority** on the project protocol. If a
   change touches the format (`.meta` fields, `.edges`, `GRAPH.json`,
   folder law), `FORMAT.md` changes with it — and the docs
-  (`docs/authoring.md`, the SKILL, `website/protocol.html`) follow,
+  (`docs/authoring.md`, the SKILL, the protocol page in [reach-website](https://github.com/yannikheizmann/reach-website)) follow,
   because they are the same protocol in different voices.
 - **The crawl warnings are the conformance gate.** A structural
   change is done when `uv run reach <project>` reports no warnings
