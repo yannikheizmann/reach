@@ -2,12 +2,12 @@
 
 A research project is a **folder tree**. The framework turns it into
 an interactive graph: **folders are nodes**, the tree gives the
-skeleton, and small **index files** add everything a plain tree
-cannot express — stable handles, visibility, and cross-links
-between nodes that live in different branches.
+skeleton, and small **index files** add what a plain tree cannot
+express: stable handles, visibility, and cross-links between nodes
+that live in different branches.
 
 Research content routinely belongs to several fields at once. That
-is not a problem — it is the reason we draw a graph: the tree gives
+is not a problem; it is the reason we draw a graph. The tree gives
 each node **one home**, and typed **cross-edges** express the
 overlaps.
 
@@ -19,16 +19,16 @@ reading guide in `docs/webapp.md`.
 
 ```
 <project>/
-  GOAL.md      OPTIONAL. The project charter — the binding goal
+  GOAL.md      OPTIONAL. The project charter: the binding goal
                document, history, operating rules. Project-level
                context; shown via ★ in the webapp; NOT a node.
   GRAPH.json   OPTIONAL. Project-level index: metadata and typed
                edges. Paths are relative to the entry folder
                ("." = the entry folder itself).
-  _reach/      THE ENTRY FOLDER — the single folder the graph lives
+  _reach/      THE ENTRY FOLDER: the single folder the graph lives
                in (looked up as reach/). Everything beside it
                (git, meta, tools, logs) is project context.
-    .meta    REQUIRED. The root node's description file —
+    .meta    REQUIRED. The root node's description file, with the
                same file name as every node: what the ROOT says (a
                broad question / research goal) is its description.
                First `# heading` = title; whole file = content.
@@ -36,7 +36,7 @@ reading guide in `docs/webapp.md`.
                field the topic falls under (each with its own
                .meta: title + description).
       ...      Then topic structure, nested arbitrarily deep:
-               subfields and their subtopics — grouped by what
+               subfields and their subtopics, grouped by what
                they investigate, not by what kind of document
                they are.
 ```
@@ -54,32 +54,31 @@ branch, connected by typed cross-edges.
 ## Nodes
 
 - **The folder law: a folder is a node by its `.meta` alone.** No
-  `.meta`, no node — and the crawler does not descend into it: a
+  `.meta`, no node, and the crawler does not descend into it: a
   `.meta`-less folder's whole subtree stays out of the graph until
-  the chain is curated. (Reserved folders are the one exception:
-  `_literature/` stands by convention, not by `.meta` — it is an
+  the chain is curated. (Reserved folders are the one exception.
+  `_literature/` stands by convention, not by `.meta`: it is an
   attribute of its parent, registered from the parent's own
   content.) A node's id is its path from the entry folder. A folder
   containing subfolders is a *direction*; a leaf folder is an
-  *atomic unit*. Depth is meaning, not kind — branches may be
+  *atomic unit*. Depth is meaning, not kind, so branches may be
   unequally deep.
-- **`.meta`** (in any node folder) — the node's whole voice:
-  - **front matter** — machine metadata, and exactly two keys:
-    `id` (the node's **stable, project-unique handle** — does not
-    change when folders are renamed) and `hide` (optional,
-    default false — `hide: true` suppresses the tree edge to it).
-    Any other key warns at crawl: everything else belongs in the
-    body.
-  - **the body** — markdown, the whole story. The **first `#`
-    line is the display title** — always, no override exists
-    (folder names are slugs, not names); a node whose document
-    carries none is broken and the crawl says so loudly. The
-    text after it **is the summary**: one sentence, a paragraph,
-    or a full document with headings and links — whatever the
-    topic needs. The webapp shows this file as the node's
-    content.
-- **`node.json`** (optional, machine metadata — the same two
-  keys as front matter, as JSON):
+- **`.meta`** (in any node folder) holds everything the node says:
+  - **front matter**: machine metadata, with exactly two keys.
+    `id` is the node's **stable, project-unique handle**; it does
+    not change when folders are renamed. `hide` is optional and
+    defaults to false; `hide: true` suppresses the tree edge to the
+    node. Any other key warns at crawl: everything else belongs in
+    the body.
+  - **the body**: markdown, the whole story. The **first `#` line
+    is the display title**, always; no override exists (folder
+    names are slugs, not names). A node whose document carries
+    none is broken, and the crawl says so loudly. The text after
+    it **is the summary**: one sentence, a paragraph, or a full
+    document with headings and links, whatever the topic needs.
+    The webapp shows this file as the node's content.
+- **`node.json`** (optional machine metadata, with the same two
+  keys as the front matter, as JSON):
   ```json
   { "doc": "record.md", "hide": false }
   ```
@@ -89,14 +88,14 @@ branch, connected by typed cross-edges.
   entry keyed by a *file* path makes that file a node of its own
   (for flat record collections); its parent is the containing
   folder. The whole file text is its content.
-- Every file of every folder stays listed on its node — nothing is
-  dropped by metadata.
+- Every file of every folder stays listed on its node. Metadata
+  never drops a file.
 
 ## Node kinds
 
 Every node carries a registered structural `kind` (`root`,
-`direction`, `literature`, …). Kinds are registered once —
-concrete `Node` subclasses in the crawler (`@register`), and a
+`direction`, `literature`, …). Kinds are registered once: as
+concrete `Node` subclasses in the crawler (`@register`), and in a
 presentation registry in the webapp (`core/kinds.js`). Coloring,
 filtering and alternate views read the kind registry instead of
 hard-coding per project.
@@ -106,24 +105,26 @@ hard-coding per project.
 A folder whose name begins with `_` is **framework-named**, not a
 topic direction. Each reserved name has one registered meaning:
 
-- **`_literature/`** — the background literature for its containing
-  node, **BibTeX-first**: `references.bib` is the database (one
-  standard entry per work); each entry automatically becomes a
-  **literature node** (title = entry title). An optional sibling
-  `<key>.md` holds your notes (becomes the node's content; first
-  paragraph = the node's descriptor), an optional `<key>.pdf` rides
-  along in the file list — otherwise the PDF is retrieved from the
-  entry's `url` (arXiv pdf links derived automatically). Without a
-  note, the public **abstract is crawled** (arXiv API, cached in
-  `.cache/`). Each entry may carry `references = {key, …}` — keys
-  of other works it builds on; the crawler draws `cites` edges
-  between works that are both present — keys resolve project-wide,
-  so papers can cite across topics. Adding a paper to the graph
-  = adding an entry.
+- **`_literature/`** holds the background literature for its
+  containing node, **BibTeX-first**: `references.bib` is the
+  database (one standard entry per work), and each entry
+  automatically becomes a **literature node** (title = entry
+  title). An optional sibling `<key>.md` holds your notes (it
+  becomes the node's content; its first paragraph is the node's
+  descriptor). An optional `<key>.pdf` rides along in the file
+  list; otherwise the PDF is retrieved from the entry's `url`
+  (arXiv pdf links are derived automatically). Without a note, the
+  public **abstract is crawled** (arXiv API, cached in `.cache/`).
+  Each entry may carry `references = {key, …}`, the keys of other
+  works it builds on. The crawler draws `cites` edges between works
+  that are both present, and keys resolve project-wide, so papers
+  can cite across topics. Adding a paper to the graph means adding
+  an entry.
 
 ## Edges
 
-- **`contains`** — automatic: parent → child, one per tree relation.
+- **`contains`** is automatic: parent → child, one per tree
+  relation.
 - **`.meta` front matter** (optional machine metadata): a node may
   declare machine metadata at the top of its `.meta`:
   ```markdown
@@ -133,27 +134,28 @@ topic direction. Each reserved name has one registered meaning:
   # Coarse gluing invariants
   …prose…
   ```
-  `id` is the node's **stable, project-unique handle** — it does
-  not change when folders are renamed. Merge order: convention <
+  `id` is the node's **stable, project-unique handle**; it does not
+  change when folders are renamed. Merge order: convention <
   `node.json` < `.meta` front matter < `GRAPH.json`.
-- **`.edges`** (optional, inside any node folder): the node's
-  declared relations — a JSON list of
+- **`.edges`** (optional, inside any node folder) holds the node's
+  declared relations as a JSON list of
   `{"to": "<target>", "type": "...", "note": "..."}`.
-  This is how dependencies on other families / nodes are expressed
-  (no symbolic links): each entry becomes a typed graph edge.
-  Target addressing: **`"@id"`** — stable reference (recommended;
-  survives renames; may be written before the target exists — the
-  edge stays dormant, warned, until the target declares that id) —
-  or an entry-relative path as a quick local reference.
-- **`GRAPH.json` `edges`** — same shape, plus `from`. This is where
-  family overlaps live.
-- Edge endpoints must exist (folder or declared file-node); the
+  This is how dependencies on other families or nodes are expressed
+  (there are no symbolic links): each entry becomes a typed graph
+  edge. Targets are addressed by **`"@id"`**, the stable reference
+  (recommended: it survives renames, and it may be written before
+  the target exists, in which case the edge stays dormant and warns
+  until the target declares that id), or by an entry-relative path
+  as a quick local reference.
+- **`GRAPH.json` `edges`** use the same shape, plus `from`. This is
+  where family overlaps live.
+- Edge endpoints must exist (a folder or a declared file-node); the
   crawler reports dangling edges instead of guessing.
-- **`cites`** — automatic: the bib `references` fields of
-  `_literature` entries (work → work, keys resolving project-wide).
-  Prose never makes edges — a referenced related work must be
-  materialized in `_literature/` (containment binds it to its
-  node); declared relations beyond that go through `.edges`
+- **`cites`** is automatic: it comes from the bib `references`
+  fields of `_literature` entries (work → work, keys resolving
+  project-wide). Prose never makes edges. A referenced related work
+  must be materialized in `_literature/` (containment binds it to
+  its node); declared relations beyond that go through `.edges`
   (works are addressable by their `@bibkey` uid).
 
 ### Suggested edge vocabulary
@@ -162,35 +164,34 @@ topic direction. Each reserved name has one registered meaning:
 `supersedes` · `reuses` · `limits` · `follows` · `same-family` ·
 `also-in`
 
-Types are free strings — the crawler passes any word through —
-but a fixed list keeps the graph's semantics consistent. Every
-edge lives in its **source's** `.edges` and reads
+Types are free strings, and the crawler passes any word through,
+but a fixed list keeps the graph's semantics consistent. Every edge
+lives in its **source's** `.edges` and reads
 **source → type → target**:
 
-- `informs` — the target shaped the source; knowledge flow.
+- `informs`: the target shaped the source; knowledge flow.
   *seq2seq-alignment → attention*: attention was born from it.
-- `supersedes` — the target replaced the source.
+- `supersedes`: the target replaced the source.
   *transformers → recurrent-networks*.
-- `reuses` — the source borrows the target's technique.
-- `follows` — the source directly extends the target; lineage,
+- `reuses`: the source borrows the target's technique.
+- `follows`: the source directly extends the target; lineage,
   gentler than `supersedes`.
-- `answers` — the target answers the question this node poses.
-- `asks` — the source raises the question the target addresses.
-- `amends` — the target corrects or improves the source.
-- `contradicts` — the target's findings conflict with the
-  source's.
-- `limits` — the source bounds the target's applicability:
-  this is where it stops working.
-- `same-family` — kinship: the two belong to one lineage.
-- `also-in` — the ONE inversion: reads *target is also in
-  source*. The edge lives in the additional parent's `.edges`:
-  the parent that wants the child declares it, and the child's
-  folder never needs to know (see below).
+- `answers`: the target answers the question this node poses.
+- `asks`: the source raises the question the target addresses.
+- `amends`: the target corrects or improves the source.
+- `contradicts`: the target's findings conflict with the source's.
+- `limits`: the source bounds the target's applicability, marking
+  where it stops working.
+- `same-family`: kinship; the two belong to one lineage.
+- `also-in`: the ONE inversion, read as *target is also in
+  source*. The edge lives in the additional parent's `.edges`: the
+  parent that wants the child declares it, and the child's folder
+  never needs to know (see below).
 
 ### A node with several homes
 
 A topic that belongs under several parents keeps ONE home in the
-folder tree — its main parent — and declares the additional
+folder tree, under its main parent, and declares the additional
 memberships from each other parent's `.edges`:
 
 ```json
@@ -198,7 +199,7 @@ memberships from each other parent's `.edges`:
   "note": "a core NLP architecture, not just an architecture"}]
 ```
 
-The webapp draws these as the faint dashed links (the node itself
+The webapp draws these as faint dashed links (the node itself
 appears once, under its main parent), the pane lists them among the
 node's connections, and
 
@@ -207,19 +208,19 @@ uv run reach <project> --tree
 ```
 
 prints the whole graph as a tree with every declared membership
-merged in — the node shows up under each additional parent as
-`name*`, meaning *contents live elsewhere, but it belongs here
+merged in. The node shows up under each additional parent as
+`name*`, meaning *its contents live elsewhere, but it belongs here
 too*. Use the tree view when deciding where a new node's home
 should be.
 
 ### Prose carries domain; structure carries process
 
 The working texts (`.meta` bodies) speak **only the domain's
-language** — what the topic is, what is known, and what it means.
+language**: what the topic is, what is known, and what it means.
 Everything procedural (file locations, handles, visibility) lives
 in the structure: reserved folders, node kinds, `.edges`, and the
-front matter (`id`, `hide`). Prose never talks protocol — the
-convention already knows.
+front matter (`id`, `hide`). Prose never talks protocol, because
+the convention already knows.
 
 ## GRAPH.json (project root)
 
@@ -242,10 +243,10 @@ convention already knows.
 }
 ```
 
-`meta.startCollapsed` — entry-relative folder paths whose subtrees
-the webapp starts folded (double-click, or any navigation into
-them, expands). Optional; use it when a branch holds so many leaf
-nodes that the opening view would be noisy.
+`meta.startCollapsed` lists entry-relative folder paths whose
+subtrees the webapp starts folded (a double-click, or any navigation
+into them, expands them). It is optional; use it when a branch holds
+so many leaf nodes that the opening view would be noisy.
 
 ## Crawler output
 
@@ -258,10 +259,10 @@ entry-relative paths; "." is the root node.
 ## Design rules
 
 1. The tree gives each node ONE home; overlaps are cross-edges.
-2. Index files are strictly additive — they refine, never replace
-   content; every file stays reachable on its node.
+2. Index files are strictly additive: they refine, never replace
+   content, and every file stays reachable on its node.
 3. The crawler reports dangling edges instead of guessing.
 4. A project with only an entry folder carrying `.meta` still
    renders (one node).
-5. A folder without `.meta` is not part of the graph — empty or
-   not; it appears when its chain is curated.
+5. A folder without `.meta` is not part of the graph, whether empty
+   or not; it appears when its chain is curated.
