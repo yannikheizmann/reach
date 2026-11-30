@@ -14,20 +14,23 @@ and for the AI agents that work in it (MCP tools).
 - **The crawl warnings are the conformance gate.** A structural
   change is done when `uv run reach <project>` reports no warnings
   (or `reach_check` says clean), not when the code runs.
-- Don't break the toy corpus: `projects/toy-crossrefs` exists to be
-  the minimal example — changes to the crawler must keep it
-  compiling silent and its webapp rendering correct.
+- Changes to the crawler must keep existing projects compiling
+  without new warnings, and their webapp rendering correctly.
 
 ## dev setup
 
 ```sh
-uv sync                     # or: uv run reach ... (uv manages it)
-uv run reach projects/toy-crossrefs --tree
-uv run reach projects/toy-crossrefs -o /tmp/reach-demo --serve 8735
+uv sync
+uv run reach path/to/project --tree
+cp -r webapp /tmp/reach-demo
+uv run reach path/to/project -o /tmp/reach-demo --serve 8735
 ```
 
-No build step for the webapp — plain JS modules served from
-`webapp/`. The crawler re-stamps import-map hashes on every compile.
+`--tree` prints the compiled graph as an outline. The last two
+commands compile into a scratch copy of the webapp and serve it, so
+the repository's own `webapp/data` stays untouched. The webapp
+has no build step: plain JS modules served from `webapp/`. The
+crawler re-stamps the import-map hashes on every compile.
 
 ## where things live
 
@@ -38,8 +41,15 @@ No build step for the webapp — plain JS modules served from
 | `src/reach/mcp/` | the 8 MCP tools (`check`, `traverse`, …) |
 | `webapp/` | the viewer (codex + classic stylepacks) |
 | `docs/` | the guides, served by GitHub Pages |
+| `docs/diagrams/` | diagram sources (HTML + SVG, drawn to the [diagram-design](https://github.com/cathrynlavery/diagram-design) rules); rendered PNGs in `docs/assets/diagrams/` |
 | `FORMAT.md` | the protocol spec |
 | `projects/` | example projects (gitignored, local) |
+
+The webapp is a small kernel plus modules: `webapp/kernel/contracts.js`
+defines the interfaces (`DataSource`, `Renderer`, `Layouter`,
+`DetailPanel`, `Theme`, `Widget`), and `webapp/config.js` selects
+the implementations. Open `webapp/index.html?selftest=1` to run its
+end-to-end checks; the report lands in `#selftest-result`.
 
 ## pull requests
 

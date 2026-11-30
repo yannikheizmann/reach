@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From folders to graph</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #FFFFFF; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 800px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="diagram-container">
+    <svg viewBox="0 0 800 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="project-to-graph-title project-to-graph-desc">
+      <title id="project-to-graph-title">From folders to graph</title>
+      <desc id="project-to-graph-desc">A project folder tree beside the graph it compiles into: the entry folder becomes the root, each folder with a .meta file becomes a topic node one ring further out, BibTeX entries become literature nodes, and an .edges file adds a relation across branches.</desc>
+      <defs>
+        <marker id="ptg-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6F5252"/></marker>
+        <marker id="ptg-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A85454"/></marker>
+        <marker id="ptg-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1F3B63"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+      <!-- panel headings -->
+      <text x="24" y="28" fill="#6F5252" font-size="9" font-family="'DM Mono', ui-monospace, monospace" letter-spacing="0.14em">THE FOLDERS</text>
+      <text x="408" y="28" fill="#6F5252" font-size="9" font-family="'DM Mono', ui-monospace, monospace" letter-spacing="0.14em">THE GRAPH</text>
+      <line x1="368" y1="20" x2="368" y2="316" stroke="rgba(42,0,0,0.12)" stroke-width="0.8"/>
+
+      <!-- left: the folder tree -->
+      <g font-family="'DM Mono', ui-monospace, monospace" font-size="12" fill="#2A0000">
+        <path d="M24,63 h4.5 l1.5,2 h6 v7 h-12 z" fill="none" stroke="#6F5252" stroke-width="1"/>
+        <text x="44" y="72">my-topic/</text>
+
+        <rect x="46" y="89" width="9" height="11" rx="1" fill="none" stroke="#A39090" stroke-width="1"/>
+        <text x="64" y="100" fill="#6F5252">GOAL.md</text>
+        <text x="132" y="100" fill="#6F5252" font-size="10">charter · not drawn</text>
+
+        <path d="M44,119 h4.5 l1.5,2 h6 v7 h-12 z" fill="none" stroke="#6F5252" stroke-width="1"/>
+        <text x="64" y="128">_reach/</text>
+
+        <rect x="66" y="145" width="9" height="11" rx="1" fill="none" stroke="#6F5252" stroke-width="1"/>
+        <text x="84" y="156">.meta</text>
+
+        <path d="M64,175 h4.5 l1.5,2 h6 v7 h-12 z" fill="none" stroke="#6F5252" stroke-width="1"/>
+        <text x="84" y="184">transformers/</text>
+
+        <path d="M84,203 h4.5 l1.5,2 h6 v7 h-12 z" fill="none" stroke="#6F5252" stroke-width="1"/>
+        <text x="104" y="212">_literature/</text>
+
+        <path d="M84,231 h4.5 l1.5,2 h6 v7 h-12 z" fill="none" stroke="#6F5252" stroke-width="1"/>
+        <text x="104" y="240">attention/</text>
+
+        <rect x="106" y="257" width="9" height="11" rx="1" fill="none" stroke="#6F5252" stroke-width="1"/>
+        <text x="124" y="268">.edges</text>
+
+        <path d="M64,287 h4.5 l1.5,2 h6 v7 h-12 z" fill="none" stroke="#6F5252" stroke-width="1"/>
+        <text x="84" y="296">optimization/</text>
+      </g>
+      <text x="24" y="328" fill="#6F5252" font-size="10" font-family="'DM Mono', ui-monospace, monospace">every node folder also holds its own .meta</text>
+
+      <!-- right: arrows first -->
+      <path d="M504,168 H516 Q524,168 524,160 V120 Q524,112 532,112 H536" fill="none" stroke="#6F5252" stroke-width="1.2" marker-end="url(#ptg-arrow)"/>
+      <path d="M504,184 H516 Q524,184 524,192 V260 Q524,268 532,268 H536" fill="none" stroke="#6F5252" stroke-width="1.2" marker-end="url(#ptg-arrow)"/>
+      <line x1="640" y1="104" x2="664" y2="104" stroke="#6F5252" stroke-width="1.2" marker-end="url(#ptg-arrow)"/>
+      <path d="M640,120 H644 Q652,120 652,128 V148 Q652,156 660,156 H666" fill="none" stroke="#6F5252" stroke-width="1.2" marker-end="url(#ptg-arrow)"/>
+      <path d="M760,104 H772 Q780,104 780,112 V260 Q780,268 772,268 H642" fill="none" stroke="#A85454" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#ptg-arrow-accent)"/>
+      <rect x="720" y="196" width="52" height="12" rx="2" fill="#FFFFFF"/>
+      <text x="746" y="205" fill="#A85454" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INFORMS</text>
+
+      <!-- ring labels -->
+      <text x="456" y="64" fill="#6F5252" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">ROOT</text>
+      <text x="588" y="64" fill="#6F5252" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">RING 1</text>
+      <text x="712" y="64" fill="#6F5252" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">RING 2</text>
+
+      <!-- nodes -->
+      <rect x="408" y="148" width="96" height="56" rx="6" fill="#FFFFFF"/>
+      <rect x="408" y="148" width="96" height="56" rx="6" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/>
+      <text x="456" y="174" fill="#2A0000" font-size="13" font-weight="600" font-family="Archivo, system-ui, sans-serif" text-anchor="middle">My topic</text>
+      <text x="456" y="190" fill="#6F5252" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">the question</text>
+
+      <rect x="536" y="92" width="104" height="40" rx="6" fill="#A9C4E5" stroke="rgba(31,59,99,0.45)" stroke-width="1"/>
+      <text x="588" y="116" fill="#1F3B63" font-size="12" font-weight="600" font-family="Archivo, system-ui, sans-serif" text-anchor="middle">Transformers</text>
+
+      <rect x="664" y="84" width="96" height="40" rx="6" fill="#A9C4E5" stroke="rgba(31,59,99,0.45)" stroke-width="1"/>
+      <text x="712" y="108" fill="#1F3B63" font-size="12" font-weight="600" font-family="Archivo, system-ui, sans-serif" text-anchor="middle">Attention</text>
+
+      <rect x="536" y="248" width="104" height="40" rx="6" fill="#A9C4E5" stroke="rgba(31,59,99,0.45)" stroke-width="1"/>
+      <text x="588" y="272" fill="#1F3B63" font-size="12" font-weight="600" font-family="Archivo, system-ui, sans-serif" text-anchor="middle">Optimization</text>
+
+      <circle cx="678" cy="156" r="10" fill="#2E6B46"/>
+      <circle cx="704" cy="156" r="10" fill="#2E6B46"/>
+
+      <!-- matching markers, drawn last -->
+      <g font-family="'DM Mono', ui-monospace, monospace" font-size="9" text-anchor="middle" fill="#2A0000">
+        <circle cx="340" cy="152" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="340" y="155">1</text>
+        <circle cx="340" cy="180" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="340" y="183">2</text>
+        <circle cx="340" cy="208" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="340" y="211">3</text>
+        <circle cx="340" cy="236" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="340" y="239">4</text>
+        <circle cx="340" cy="264" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="340" y="267">5</text>
+        <circle cx="340" cy="292" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="340" y="295">6</text>
+
+        <circle cx="416" cy="136" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="416" y="139">1</text>
+        <circle cx="544" cy="80" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="544" y="83">2</text>
+        <circle cx="732" cy="156" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="732" y="159">3</text>
+        <circle cx="672" cy="72" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="672" y="75">4</text>
+        <circle cx="708" cy="202" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="708" y="205">5</text>
+        <circle cx="544" cy="236" r="8" fill="#FFFFFF" stroke="#2A0000" stroke-width="1"/><text x="544" y="239">6</text>
+      </g>
+
+      <!-- legend strip -->
+      <line x1="408" y1="312" x2="776" y2="312" stroke="rgba(42,0,0,0.10)" stroke-width="0.8"/>
+      <rect x="408" y="322" width="16" height="10" rx="3" fill="#A9C4E5" stroke="rgba(31,59,99,0.45)" stroke-width="1"/>
+      <text x="430" y="331" fill="#6F5252" font-size="10" font-family="'DM Mono', ui-monospace, monospace">topic</text>
+      <circle cx="488" cy="327" r="5" fill="#2E6B46"/>
+      <text x="498" y="331" fill="#6F5252" font-size="10" font-family="'DM Mono', ui-monospace, monospace">literature</text>
+      <line x1="584" y1="327" x2="608" y2="327" stroke="#A85454" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <text x="616" y="331" fill="#6F5252" font-size="10" font-family="'DM Mono', ui-monospace, monospace">declared relation</text>
+    </svg>
+  </div>
+</body>
+</html>
