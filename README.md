@@ -24,9 +24,9 @@
 </p>
 
 <p align="center">
-  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><img src="docs/assets/demo/teaser.webp" width="900" alt="The reach webapp in a browser window, showing the example project on deep learning: the whole graph, then a topic's page opening beside it."></a>
+  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><img src="docs/assets/demo/trailer.webp" width="900" alt="reach trailer: the webapp in a browser window showing the example project on deep learning — the whole graph, a topic's page, its literature graph and a paper, search, a branch opened as its own graph, and the MCP tools for agents."></a>
   <br>
-  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><b>▶ Watch the full trailer</b></a> · 1:16 · 1080p
+  <a href="https://yannikheizmann.github.io/reach/assets/demo/trailer.mp4"><b>▶ Watch in 4K</b></a>
 </p>
 
 ## Features
@@ -80,12 +80,6 @@ id: attention
 
 Attention computes a weighted average of values, with weights given by how well each key matches a query: $\mathrm{Attention}(Q,K,V) = \mathrm{softmax}(QK^\top/\sqrt{d})\,V$. It was introduced to let a translation model look back at the relevant source words instead of compressing the sentence into one vector.
 ```
-
-And this is how the webapp shows it:
-
-<p align="center">
-  <img src="docs/assets/demo/node-page.png" width="900" alt="The Attention topic selected in the reach webapp: the graph turns the node to the left and the pane shows its title, summary with the typeset formula, papers and relations.">
-</p>
 
 - **Topics.** The first `#` line of a `.meta` is the topic's title;
   the text below is its summary, in Markdown with math.

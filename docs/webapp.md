@@ -14,7 +14,7 @@ from disk.
 
 ## The canvas
 
-![The reach webapp showing the whole example project: the root at the center and the families around it.](assets/demo/graph.png)
+<video src="assets/demo/clips/canvas.mp4" poster="assets/demo/clips/canvas.png" autoplay loop muted playsinline aria-label="Hovering nodes shows their cards; clicking Training selects it and opens its page; a double-click returns home; the wheel zooms and dragging pans."></video>
 
 The root sits at the center: the reach mark above the project's
 question. The project fans out from it.
@@ -44,6 +44,8 @@ hovered.
 
 ## Search
 
+<video src="assets/demo/clips/search.mp4" poster="assets/demo/clips/search.png" autoplay loop muted playsinline aria-label="Typing attention highlights the matches; Enter walks from one match to the next; the scope button lists the searched fields."></video>
+
 The search field highlights matches as you type and dims everything
 else. The counter shows the number of matches.
 
@@ -57,7 +59,7 @@ else. The counter shows the number of matches.
 
 The toggle at the left edge opens the rail. It has two parts:
 
-![The rail open on the left, listing every topic as an outline.](assets/demo/tree.png)
+<video src="assets/demo/clips/rail.mp4" poster="assets/demo/clips/rail.png" autoplay loop muted playsinline aria-label="The rail opens; right-clicking Generative Models and choosing open graph shows that branch as its own graph in a new tab; the first tab returns to the whole project."></video>
 
 - **Graph tabs.** The first tab shows the whole project. "Open
   graph" on a node with children, from its context menu or the tree,
@@ -73,7 +75,7 @@ back and forward buttons, a locate button (⌖) that selects and
 centers the current node on the canvas, and a close button. The pane
 stays open until you close it.
 
-![A topic's page in the pane.](assets/demo/node-page.png)
+<video src="assets/demo/clips/pane.mp4" poster="assets/demo/clips/pane.png" autoplay loop muted playsinline aria-label="On Transformers' page, clicking the Vision Transformers connection opens it; back and forward move through the history; locate centers the node."></video>
 
 - **A topic's page** shows its kind and depth, its summary rendered
   as Markdown, and its relations in both directions. Click a
@@ -82,7 +84,7 @@ stays open until you close it.
 - **A paper's page** shows the title, authors and abstract from the
   BibTeX entry (or your note, if there is one), and a PDF viewer.
 
-![A paper's page in the pane.](assets/demo/paper-page.png)
+<video src="assets/demo/clips/literature.mp4" poster="assets/demo/clips/literature.png" autoplay loop muted playsinline aria-label="A literature graph; clicking a paper opens its page with authors, abstract and PDF."></video>
 - **Sections** such as relations and PDF remember whether they are
   open, per node.
 - **Context menus** on search results and relations offer *open in

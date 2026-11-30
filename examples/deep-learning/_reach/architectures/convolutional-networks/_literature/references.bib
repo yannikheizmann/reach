@@ -1,12 +1,13 @@
 @article{lecun-1998-gradient,
-  title   = {Gradient-based learning applied to document recognition},
-  author  = {LeCun, Yann and Bottou, Léon and Bengio, Yoshua and Haffner, Patrick},
-  journal = {Proceedings of the IEEE},
-  volume  = {86},
-  number  = {11},
-  pages   = {2278--2324},
-  year    = {1998},
-  doi     = {10.1109/5.726791}
+  title    = {Gradient-based learning applied to document recognition},
+  author   = {LeCun, Yann and Bottou, Léon and Bengio, Yoshua and Haffner, Patrick},
+  journal  = {Proceedings of the IEEE},
+  volume   = {86},
+  number   = {11},
+  pages    = {2278--2324},
+  year     = {1998},
+  doi      = {10.1109/5.726791},
+  keywords = {handwriting recognition}
 }
 
 @inproceedings{krizhevsky-2012-imagenet,
@@ -15,5 +16,49 @@
   booktitle = {Advances in Neural Information Processing Systems},
   volume    = {25},
   year      = {2012},
+  keywords  = {image classification},
   url       = {https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html}
+}
+
+@inproceedings{simonyan-2015-vgg,
+  title      = {Very Deep Convolutional Networks for Large-Scale Image Recognition},
+  author     = {Simonyan, Karen and Zisserman, Andrew},
+  booktitle  = {International Conference on Learning Representations},
+  year       = {2015},
+  url        = {https://arxiv.org/abs/1409.1556},
+  keywords   = {image classification, network depth},
+  references = {krizhevsky-2012-imagenet}
+}
+
+@inproceedings{szegedy-2015-googlenet,
+  title      = {Going Deeper with Convolutions},
+  author     = {Szegedy, Christian and Liu, Wei and Jia, Yangqing and Sermanet, Pierre and Reed, Scott and Anguelov, Dragomir and Erhan, Dumitru and Vanhoucke, Vincent and Rabinovich, Andrew},
+  booktitle  = {IEEE Conference on Computer Vision and Pattern Recognition},
+  pages      = {1--9},
+  year       = {2015},
+  url        = {https://arxiv.org/abs/1409.4842},
+  keywords   = {image classification, network depth},
+  references = {krizhevsky-2012-imagenet}
+}
+
+@inproceedings{long-2015-fcn,
+  title      = {Fully Convolutional Networks for Semantic Segmentation},
+  author     = {Long, Jonathan and Shelhamer, Evan and Darrell, Trevor},
+  booktitle  = {IEEE Conference on Computer Vision and Pattern Recognition},
+  pages      = {3431--3440},
+  year       = {2015},
+  url        = {https://arxiv.org/abs/1411.4038},
+  keywords   = {semantic segmentation},
+  references = {krizhevsky-2012-imagenet, simonyan-2015-vgg, szegedy-2015-googlenet}
+}
+
+@inproceedings{ronneberger-2015-unet,
+  title      = {U-Net: Convolutional Networks for Biomedical Image Segmentation},
+  author     = {Ronneberger, Olaf and Fischer, Philipp and Brox, Thomas},
+  booktitle  = {Medical Image Computing and Computer-Assisted Intervention (MICCAI)},
+  pages      = {234--241},
+  year       = {2015},
+  url        = {https://arxiv.org/abs/1505.04597},
+  keywords   = {semantic segmentation, biomedical imaging},
+  references = {long-2015-fcn}
 }

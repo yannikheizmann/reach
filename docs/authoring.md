@@ -25,7 +25,7 @@ outline instead, add `--tree`.
 
 ## Project structure
 
-![The rail of the reach webapp listing the example project's topics as an outline, next to the graph.](assets/demo/tree.png)
+<video src="assets/demo/clips/structure.mp4" poster="assets/demo/clips/structure.png" autoplay loop muted playsinline aria-label="The rail lists the example project as an outline; expanding Architectures and Transformers and selecting Attention."></video>
 
 The rail on the left lists the topics of the example project,
 [`examples/deep-learning`](https://github.com/yannikheizmann/reach/tree/main/examples/deep-learning),
@@ -58,7 +58,7 @@ Attention computes a weighted average of values, with weights given by how well 
 
 The webapp shows it like this:
 
-![The Attention topic selected in the reach webapp, with its title, summary and typeset formula in the pane.](assets/demo/node-page.png)
+<video src="assets/demo/clips/meta.mp4" poster="assets/demo/clips/meta.png" autoplay loop muted playsinline aria-label="Selecting Architectures, Transformers and Attention; the pane shows Attention's title and its summary with the typeset formula."></video>
 
 - The front matter holds exactly two keys: `id`, the node's stable
   and project-unique handle, and the optional `hide: true`. Any
@@ -111,10 +111,12 @@ becomes a paper node.
 Place surveys that define a family at the family level, and specific
 papers at the topic they belong to.
 
-A paper's page in the webapp shows the entry's title, authors and
-abstract, and the PDF when one is available:
+A topic's literature opens as a graph of its papers, grouped by
+topic, with citations drawn between them. A paper's page shows the
+entry's title, authors and abstract, and the PDF when one is
+available:
 
-![The page of the paper Attention Is All You Need in the reach webapp, with authors, abstract and PDF viewer.](assets/demo/paper-page.png)
+<video src="assets/demo/clips/literature.mp4" poster="assets/demo/clips/literature.png" autoplay loop muted playsinline aria-label="Convolutional Networks' literature graph: papers grouped by topic with citations between them; clicking U-Net opens its page with authors, abstract and PDF."></video>
 
 ## Relations
 
@@ -131,6 +133,10 @@ branches are declared in an `.edges` file in the node's folder:
   produces a warning until it appears. A relative path also works.
 - A relation is stored in its source's `.edges` and reads
   *source → type → target*.
+
+Selecting a node shows its relations as arcs:
+
+<video src="assets/demo/clips/relations.mp4" poster="assets/demo/clips/relations.png" autoplay loop muted playsinline aria-label="Selecting Convolutional Networks shows arcs to the topics that declare relations to it, such as Deep Q-Networks."></video>
 
 | Type | Meaning |
 |---|---|
