@@ -93,12 +93,14 @@ def _relations(g, nid):
 
 
 def _branch(g, nid):
-    """The path from the root — where the node sits."""
-    chain, cur = [], nid
+    """The path from the root to the node's PARENT — where the
+    node sits. The node's own title stays out: it already spoke
+    at the head of the answer."""
+    chain, cur = [], g.nodes[nid]["parent"]
     while cur and cur in g.nodes:
         chain.append(g.nodes[cur]["title"])
         cur = g.nodes[cur]["parent"]
-    return " → ".join(reversed(chain))
+    return " → ".join(reversed(chain)) or "(the root)"
 
 
 def _paper_line(n):
@@ -126,7 +128,7 @@ def _paper_line(n):
      ("limit", "number", "maximum results (default 12)", False)])
 def reach_search(project, query, limit=12):
     root = _shared.resolve(project)
-    g, lines = _shared.crawl(root)
+    g, _ = _shared.crawl(root)
     q = (query or "").strip().lower()
     if not q:
         raise ValueError("empty query")
@@ -166,10 +168,6 @@ def reach_search(project, query, limit=12):
             out.append("  …%s…" % ctx)
     out.append("")
     out.append("read one with reach_node (target = path or title).")
-    if lines:
-        out.append("")
-        out.append("(the crawl warned:)")
-        out.extend("  " + l for l in lines[:5])
     return "\n".join(out)
 
 
@@ -202,8 +200,14 @@ def reach_node(project, target):
     if pl:
         out.append("paper: %s" % pl)
     out.append("")
-    out.append(n.get("docText") or "(no document — the folder "
-                                 "carries only files)")
+    body = n.get("docText") or "(no document — the folder " \
+                              "carries only files)"
+    head = (n["title"] or "").strip()
+    if head and body.startswith("#"):
+        first, _, rest = body.partition("\n")
+        if first[1:].strip() == head:
+            body = rest.lstrip("\n")   # the title already spoke
+    out.append(body)
 
     kids = _children(g, nid)
     if kids:
