@@ -4,9 +4,10 @@
 
 `reach` turns a folder-structured research project into an
 interactive, locally-run graph you can traverse and question —
-**without hardcoding anything about the project**. The folder tree
-*is* the research structure; a research agent can write it as it
-works, and the viewer makes the whole programme reviewable.
+**without hardcoding anything about the project**. You (or an
+agent writing for you) summarize a topic in `.md` files; reach
+turns the accumulating folder tree into the overview — the
+structure and its literature, visualized.
 
 ```
 the project format          the framework
@@ -19,14 +20,17 @@ the project format          the framework
 
 ## What it does
 
-- The project has **one entry folder** — `reach/` — looked up by
+- The project has **one entry folder** — `_reach/` — looked up by
   its `.meta` file, which says what the root node says: the broad
   question or research goal. `GOAL.md` beside it is the project
   charter (★ in the app), not a node.
+- **A folder is a node by its `.meta` alone** — no `.meta`, no
+  node, and the subtree under it stays out of the graph until
+  curated.
 - The **first fan-out** is one folder per big research field
-  (family); inside, research structure, nested arbitrarily deep —
-  a *sub-research field is the same kind of node again* (recursion):
-  `.meta`, its own `_literature/`, its own subfields.
+  (family); inside, topic structure, nested arbitrarily deep —
+  a *subfield is the same kind of node again* (recursion):
+  `.meta`, its own `_literature/`, its own subtopics.
 - **`.meta`** (one file per node): front matter with the stable,
   project-unique `id` + machine metadata; below it the display
   title (first heading) and description (markdown). Folder names
@@ -88,8 +92,8 @@ the live frontier, dangling edges), and `reach_tools_overview`
 
 Agents authoring a reach project follow the skill at
 `.opencode/skill/reach-author/SKILL.md` (the operative form of
-`FORMAT.md` + `SPEC-NOTES.md`, including the conventions the
-compiler cannot check).
+`FORMAT.md`, including the conventions the compiler cannot
+check).
 
 ## The webapp architecture (interfaces first)
 
@@ -137,7 +141,8 @@ webapp/
   core/model.js       # the enforced structure + query API
   stylepacks/classic/ # the shipped implementation (one style)
   vendor/             # cytoscape.min.js, marked.min.js (MIT)
-projects/NN/          # example: a real research programme (in format)
+projects/            # your projects live here (gitignored); a
+                     # project is a folder tree with .meta files
 tools/                # node-id maintenance (tools/ids.py)
 ```
 

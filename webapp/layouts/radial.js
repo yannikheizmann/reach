@@ -20,7 +20,7 @@
  *                its width along the ring. "auto": only when the ring
  *                would otherwise force the graph to grow
  *   satKinds     node kinds that are attributes of a research node
- *                (literature, experiment, claim): folded, they sit
+ *                (literature): folded, they sit
  *                orthogonal beside it; unfolded, they join the fan
  *   satGap       px placeholder along the ring (renderer measures)
  *   satDrop      px placeholder radial shift (renderer measures)
@@ -29,7 +29,7 @@ export const DEFAULTS = {
   leafAlign: "rim", leafSpacing: 6, innerRadius: 280, ringGap: 110,
   ringRoom: 46, branchGap: 7.5,
   startAngle: 0, satGap: 70, satDrop: 0,
-  satKinds: ["literature", "experiment", "claim", "code"],
+  satKinds: ["literature"],
   stagger: "auto",   // "auto" | true | false — see below
   chipRows: 4, chipGap: 4,   // attribute chip grid beside a node
 };
@@ -58,7 +58,7 @@ export const Layouter = {
       .map(c => (typeof c === "string" ? c : c.id))
       .filter(c => !visible || visible.has(c));
 
-    // attributes (literature, experiment, claim…) never join the
+    // attributes (literature…) never join the
     // research fan: a research node's DIRECT attributes become chips
     // beside it. An attribute BUNDLES its contents (the literature
     // node holds the papers) — they are not drawn as separate chips

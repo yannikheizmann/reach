@@ -1,4 +1,4 @@
-# The `research-visualization` project format (v2)
+# The `reach` project format (v3)
 
 A research project is a **folder tree**. The framework turns it into
 an interactive graph: **folders are nodes**, the tree gives the
@@ -29,39 +29,42 @@ overlaps.
                broad question / research goal) is its description.
                First `# heading` = title; whole file = content.
     <family>/  THE FIRST FAN-OUT: one folder per big research
-               field the work falls under (each with its own
+               field the topic falls under (each with its own
                .meta: title + description).
-      ...      Then research structure, nested arbitrarily deep:
-               subdirections → hypotheses → tests, experiments,
-               results — grouped by what they investigate, not by
-               what kind of document they are.
+      ...      Then topic structure, nested arbitrarily deep:
+               subfields and their subtopics — grouped by what
+               they investigate, not by what kind of document
+               they are.
 ```
 
 The entry folder is looked up as `_reach/` (else: the unique child
 folder carrying a `.meta`).
 
-**Organize by research structure, not by document kind.** A
-hypothesis folder holds its record, its test/audit units, and its
-experiments together. A folder "hypotheses" holding all hypotheses
-plus a folder "experiments" holding all experiments (a document-kind
-layout) hides exactly the structure the graph is meant to show.
-Material shared across families (corpora, standard instruments)
-belongs in its own branch, connected by typed cross-edges.
+**Organize by topic structure, not by document kind.** A topic
+folder holds everything about it together. A folder "summaries"
+holding all summaries plus a folder "notes" holding all notes
+(a document-kind layout) hides exactly the structure the graph is
+meant to show. Material shared across families belongs in its own
+branch, connected by typed cross-edges.
 
 ## Nodes
 
-- Every **subfolder** of the entry folder is a node; its path from
-  the entry folder is its id. A folder containing subfolders is a
-  *direction*; a leaf folder is an *atomic unit*. Depth is meaning,
-  not kind — branches may be unequally deep.
+- **The folder law: a folder is a node by its `.meta` alone.** No
+  `.meta`, no node — and the crawler does not descend into it: a
+  `.meta`-less folder's whole subtree stays out of the graph until
+  the chain is curated. (Reserved folders are the one exception:
+  `_literature/` stands by convention, not by `.meta` — it is an
+  attribute of its parent, registered from the parent's own
+  content.) A node's id is its path from the entry folder. A folder
+  containing subfolders is a *direction*; a leaf folder is an
+  *atomic unit*. Depth is meaning, not kind — branches may be
+  unequally deep.
 - **`.meta`** (in any node folder) — the node's description file:
   **front matter** (machine: `id`/`title`/`status`/`source`/`hide`)
   followed by the body — a **short high-level abstract** whose
   **first heading is the display title** (folder names are slugs,
-  not names); markdown, links allowed. For experiments the body is
-  exactly two paragraphs: what was **tested**, then the
-  **results** in short. The webapp shows this file as the node's
-  content.
+  not names); markdown, links allowed. The webapp shows this file
+  as the node's content.
 - **`node.json`** (optional, machine metadata):
   ```json
   {
@@ -94,7 +97,7 @@ hard-coding per project.
 ## Reserved folders
 
 A folder whose name begins with `_` is **framework-named**, not a
-research direction. Each reserved name has one registered meaning:
+topic direction. Each reserved name has one registered meaning:
 
 - **`_literature/`** — the background literature for its containing
   node, **BibTeX-first**: `references.bib` is the database (one
@@ -110,46 +113,17 @@ research direction. Each reserved name has one registered meaning:
   between works that are both present — keys resolve project-wide,
   so papers can cite across topics. Adding a paper to the graph
   = adding an entry.
-- **`_claims/`** — the formalized outcomes of the containing
-  node's research: **one subfolder = one claim node** (kind
-  `claim`). Its `.meta` body IS the claim statement (frozen at
-  registration); front matter carries `id`/`title`/`status`/
-  `summary`/`source` — **no type** (a claim is the wrap-up of a
-  finished leaf; hypotheses and ideas are research nodes —
-  atomic leaves that run their own experiments; verified leaves
-  wrap into claims). A claim's **parts**: findings (the
-  empirics), the formalization, the proof (`proof.md`), and its
-  limitations; machine verifications (Lean sources in `_code/`)
-  ride along as artifacts, machine corroboration in `_output/`.
-  The claim's `.edges` declare its evidence (`tested-by` → the
-  experiments that support it). **Open questions belong to
-  research nodes, never to claims.**
-- **`_experiments/`** — the agent's OWN progress for its containing
-  node: the layer where new work happens. **One subfolder = one
-  experiment node** (kind `experiment`) with a canonical layout —
-  `.meta` (identity + short result statement), `GOAL.md` (frozen
-  goal formulation), `CONTEXT.md` (what is known going in),
-  `LOG.md` (dated log of tests/results), `_code/` (executables),
-  `_output/` (the output DATA — any format, several files when
-  big; a single `OUTPUT.md` when output is one small text; the
-  interpretation lives in the .md layer, not in the data); unused
-  slots don't exist; extra files ride along. All slots attach to
-  the node's data and are presented by the viewer; relations of
-  the containing node go in the node's own `.edges`, not here.
-  An experiment folder containing its own `_experiments/` is a
-  **group**: shared `_code/` at group level, its sub-experiments
-  are the instantiations.
 
 ## Edges
 
 - **`contains`** — automatic: parent → child, one per tree relation.
-- **`.meta` front matter** (optional, for agent-written structure):
-  a node may declare machine metadata at the top of its `.meta`:
+- **`.meta` front matter** (optional machine metadata): a node may
+  declare machine metadata at the top of its `.meta`:
   ```markdown
   ---
   id: coarse-gluing-invariants
-  type: direction
-  status: registered-unfired
+  title: Coarse gluing invariants
+  status: scouting
   ---
   # Coarse gluing invariants
   …prose…
@@ -179,9 +153,9 @@ research direction. Each reserved name has one registered meaning:
 
 ### Suggested edge vocabulary
 
-`records` · `tested-by` · `informs` · `answers` · `asks` · `amends` ·
-`contradicts` · `supersedes` · `reuses` · `limits` · `follows` ·
-`same-family` · `also-in`
+`informs` · `answers` · `asks` · `amends` · `contradicts` ·
+`supersedes` · `reuses` · `limits` · `follows` · `same-family` ·
+`also-in`
 
 Types are free strings — the crawler passes any word through —
 but a fixed list keeps the graph's semantics consistent. Every
@@ -198,16 +172,11 @@ edge lives in its **source's** `.edges` and reads
 - `answers` — the target answers the question this node poses.
 - `asks` — the source raises the question the target addresses.
 - `amends` — the target corrects or improves the source.
-- `contradicts` — the target's finding conflicts with the
-  source's claim.
+- `contradicts` — the target's findings conflict with the
+  source's.
 - `limits` — the source bounds the target's applicability:
   this is where it stops working.
-- `records` — an artifact (record file, experiment output)
-  documents the target.
-- `tested-by` — the target provides the experiment or evidence
-  testing this claim.
-- `same-family` — kinship without a claim: the two belong to
-  one lineage.
+- `same-family` — kinship: the two belong to one lineage.
 - `also-in` — the ONE inversion: reads *target is also in
   source*. The edge lives in the additional parent's `.edges`:
   the parent that wants the child declares it, and the child's
@@ -246,20 +215,19 @@ should be.
 
 ### Prose carries domain; structure carries process
 
-The working texts (`.meta` abstracts, `.summary`, experiment
-descriptions) speak **only the domain's language** — what was
-asked, found, and what it means. Everything procedural (file
-locations, experiment IDs, provenance, ledger labels) lives in the
-structure: reserved folders, node kinds, statuses, `.edges`, and
-front-matter machine keys (`source:`). Prose never says "see
-`.summary`" or "run in `_experiments/`" — the convention already
-knows.
+The working texts (`.meta` abstracts, `.summary`) speak **only the
+domain's language** — what the topic is, what was asked and found,
+and what it means. Everything procedural (file locations,
+provenance, labels) lives in the structure: reserved folders, node
+kinds, `.edges`, and front-matter machine keys (`source:`). Prose
+never says "see `.summary`" — the convention already knows.
 
 ### Statuses (a defined set — not free text)
 
-`status` is the **agent's live workflow state on the node** — how
-an ongoing programme is observed. It is one of these; all nuance
-lives in the description prose. Unknown statuses warn at crawl.
+`status` is a node's **workflow state** — how ongoing work on the
+node is observed, for projects that track one. It is one of these;
+all nuance lives in the description prose. Unknown statuses warn
+at crawl.
 
 | status | meaning |
 |---|---|
@@ -278,24 +246,11 @@ lives in the description prose. Unknown statuses warn at crawl.
 
 `origin` says where the research comes from:
 
-- **`established`** — a pre-existing research field the agent works
-  within (the family `algebraic-topology`, sheaf theory);
-- **`novel`** — a line of research the agent itself opened, backed
-  by its scan/novelty evidence (e.g. the subfield
-  `coarse-gluing-invariants`).
+- **`established`** — a pre-existing research field the work
+  sits within;
+- **`novel`** — a line of research the project itself opened.
 
-Novelty is stored (it stays for the node's whole life). The
-**frontier** is derived, never stored: agent-created directions
-that are leaves and have a live status — `model.frontierNodes()`.
-
-**The working rule:** the agent never makes progress *inside* an
-established node — its own work, however incremental on a
-pre-existing question, is always a **new `novel` sub-node** nested
-under the established context (with the prior works in its
-`_literature` and the build-on relations in `.edges`). Claim
-statuses (`registered`/`in-flight`/`landed`/`closed`) therefore
-only ever appear on `novel` nodes; established nodes carry only
-the live context states (`scouting`/`probing`/`dormant`).
+Anything else warns at crawl.
 
 ## GRAPH.json (project root)
 
@@ -337,6 +292,7 @@ entry-relative paths; "." is the root node.
 2. Index files are strictly additive — they refine, never replace
    content; every file stays reachable on its node.
 3. The crawler reports dangling edges instead of guessing.
-4. A project with only `research/.meta` still renders (one node).
-5. An EMPTY folder (nothing but `.gitkeep` inside) is scaffold, not
-   a node — it appears in the graph when content fills it.
+4. A project with only an entry folder carrying `.meta` still
+   renders (one node).
+5. A folder without `.meta` is not part of the graph — empty or
+   not; it appears when its chain is curated.

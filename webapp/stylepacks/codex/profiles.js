@@ -78,16 +78,12 @@ export const reachWeb = {
   kind: {
     direction:          { fill: "#A9C4E5", text: "#1F3B63", label: "research" },
     "direction:novel":  { fill: "#F5B3A5", text: "#7A1A0A", label: "research · novel" },
-    experiment:         { fill: "#6F5252", text: "#FFF7E0", label: "experiments" },
-    claim:              { fill: "#E9B93A", text: "#2A0000", label: "claim" },
     literature:         { fill: "#2E6B46", text: "#FFF7E0", label: "literature" },
-    code:               { fill: "#4E5A78", text: "#FFF7E0", label: "code" },
     default:            { fill: "#A39090", text: "#2A0000", label: "other" },
   },
-  // SHAPE = kind: rect (soft corners), square (sharp), pill, circle
+  // SHAPE = kind: rect (soft corners), circle
   shape: {
-    direction: "rect", experiment: "square", claim: "pill",
-    literature: "circle", code: "square", default: "rect",
+    direction: "rect", literature: "circle", default: "rect",
   },
   // BORDER + MOTION = status: where a node stands in its life
   status: {
@@ -99,7 +95,7 @@ export const reachWeb = {
     "closed":     { dash: "",     width: 2.4, label: "closed" },
     default:      { dash: "",     width: 0,   label: "no status" },
   },
-  // bundles (an _experiments folder…) take the status of their
+  // bundles (a _literature folder…) take the status of their
   // contents, the most telling one winning
   statusRank: ["in-flight", "probing", "registered", "parked",
                "landed", "closed"],

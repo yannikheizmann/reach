@@ -2574,8 +2574,8 @@ export class App {
     // ids hidden by collapsed ancestors — with one exception: the
     // ATTRIBUTES of a folded research node stay in view, sitting
     // beside it as satellites while its fan is folded. Attribute
-    // nodes themselves keep their contents folded (their papers,
-    // experiments… open on explicit unfold, not by attachment)
+    // nodes themselves keep their contents folded (their papers
+    // open on explicit unfold, not by attachment)
     const isAttr = (id) =>
       this.registry.resolve("Layouter").isAttribute(m, id);
     const dead = new Set();

@@ -14,11 +14,13 @@ The project structure this parses (the "NN" format):
         <family>/    the first fan-out: the big research fields
           ...       subdirections / hypotheses / units, arbitrary depth
 
-Every folder under the entry folder is a node; the tree is the
-skeleton; index files (.meta, .edges, node.json, GRAPH.json) add
-metadata and typed cross-edges. Folders may belong to several
-families conceptually — that is expressed with cross-edges, which
-is the point of drawing a graph.
+A folder under the entry folder is a node by its .meta alone —
+no .meta, no node, and the walker does not descend into it: the
+subtree stays out of the graph until the chain is curated. The
+tree is the skeleton; index files (.meta, .edges, node.json,
+GRAPH.json) add metadata and typed cross-edges. Folders may
+belong to several families conceptually — that is expressed
+with cross-edges, which is the point of drawing a graph.
 
 Usage:
   uv run reach <project-root> [-o <webapp-dir>] [--serve [PORT]]
@@ -155,34 +157,6 @@ class DirectionNode(Node):
     display = "Direction"
 
 
-@register
-class ExperimentNode(Node):
-    """The agent's own experiments for the folder containing the
-    reserved `_experiments` folder. Each SUBFOLDER inside becomes
-    one experiment node; its .meta front matter carries id/status/
-    summary, its description text is the node's content."""
-    kind = "experiment"
-    display = "Experiment"
-    folder_names = ("_experiments",)
-
-
-@register
-class ClaimNode(Node):
-    """The formalized outcomes of a research node's experiments —
-    the bubble: novel claims packed from run results. Each
-    subfolder of the reserved `_claims` folder is one claim node;
-    its .meta front matter carries id/type/status/summary, its
-    body IS the claim statement. `type` (the work-level field)
-    lives here: hypothesis | finding | open-question | limitation.
-    Proofs and machine verifications (Lean etc.) are the claim's
-    attached artifacts (proof.md, _code/, _output/)."""
-    kind = "claim"
-    display = "Claim"
-    folder_names = ("_claims",)
-    type_names = ("hypothesis", "finding", "open-question",
-                  "limitation")
-
-
 #: the well-defined status set (FORMAT.md); a node's status must be
 #: one of these — all nuance lives in the description prose
 STATUSES = {
@@ -215,27 +189,14 @@ CLAIM_STATUSES = {"registered", "in-flight", "landed", "closed"}
 
 
 def check_claim(node_id, origin, status):
-    """D14: claim statuses belong to the agent's own (novel) lines —
-    an established node never carries them."""
+    """The run-statuses subset (registered/in-flight/landed/
+    closed) belongs to the project's own lines — an established
+    node never carries one (FORMAT.md § statuses)."""
     if origin == "established" and status in CLAIM_STATUSES:
         print("  warning: %s: established nodes take only live "
-              "context states — %r is a claim status; open a novel "
-              "sub-node for the agent's own line"
+              "context states — %r is a run status; open a novel "
+              "sub-node for the project's own line"
               % (node_id, status))
-
-
-@register
-class CodeNode(Node):
-    """The executable artifacts of the folder containing the reserved
-    `_code` folder — scripts, notebooks, run logs. Each FILE inside
-    is one code record (title = its filename, body = the file).
-    Inside experiment and claim folders `_code/` remains an artifact
-    folder (files ride along with the owning node, nothing is
-    drawn); as a direct child of a research node it is an attribute
-    bundle, like _literature/_experiments/_claims."""
-    kind = "code"
-    display = "Code"
-    folder_names = ("_code",)
 
 
 def kind_for_folder(name):
@@ -612,21 +573,19 @@ class Graph:
             and not e.startswith(".")]
         files = [e for e in entries if os.path.isfile(
             os.path.join(folder, e))]
-        # scaffold rule: a folder with no real content (nothing but
-        # .gitkeep — Finder's .DS_Store is noise, never content) is
-        # not a node yet — it becomes one when filled
-        def is_scaffold(name):
-            p = os.path.join(folder, name)
-            if not os.path.isdir(p) or name in self.ignore:
-                return False
-            kids = os.listdir(p)
-            return not any(k for k in kids
-                           if os.path.isdir(os.path.join(p, k))) \
-                and set(kids) <= {".gitkeep", ".DS_Store"}
-        dirs = [e for e in dirs if not is_scaffold(e)]
+        # THE FOLDER LAW: a folder is a node by its .meta alone —
+        # no .meta, no node, and the walker does not descend into
+        # it: the whole subtree stays out of the graph until the
+        # chain is curated. The reserved record folders (today
+        # _literature) alone stand by convention, not by .meta —
+        # they are attributes of their parent, registered from
+        # the parent's own content
         for name in dirs:
             crel = "%s/%s" % (rel, name) if rel != "." else name
             cpath = os.path.join(folder, name)
+            if not kind_for_folder(name).folder_names and \
+                    not os.path.isfile(os.path.join(cpath, ".meta")):
+                continue
             cfiles = [f for f in sorted(os.listdir(cpath))
                       if f != ".meta"
                       and os.path.isfile(os.path.join(cpath, f))]
@@ -672,12 +631,6 @@ class Graph:
             RK = record_kind_for_folder(name)
             if K is LiteratureNode:
                 self._register_literature(crel, cpath, depth + 1)
-            elif K is ExperimentNode:
-                self._register_experiments(crel, cpath, depth + 1)
-            elif K is ClaimNode:
-                self._register_claims(crel, cpath, depth + 1)
-            elif K is CodeNode:
-                self._register_code(crel, cpath, depth + 1)
             elif RK:
                 for rf in cfiles:
                     if not rf.endswith(RK.record_ext) or rf == ".meta":
@@ -698,8 +651,7 @@ class Graph:
                     self.edges.append({"from": crel, "to": relf,
                                        "type": "contains", "note": "",
                                        "origin": "tree"})
-            if K in (LiteratureNode, ExperimentNode, ClaimNode,
-                     CodeNode):
+            if K is LiteratureNode:
                 continue        # children already registered internally
             self._walk(cpath, crel, depth + 1)
 
@@ -901,187 +853,6 @@ class Graph:
                                "type": "contains", "note": "",
                                "origin": "tree"})
 
-    def _register_code(self, crel, cpath, depth):
-        """Reserved `_code` folder: one FILE = one code record —
-        scripts, notebooks, logs, raw outputs (title = filename,
-        body = the file). No front matter, no recursion: the
-        folder's listing is its content."""
-        for rf in sorted(os.listdir(cpath)):
-            p = os.path.join(cpath, rf)
-            if not os.path.isfile(p) or rf in self.ignore:
-                continue
-            relf = crel + "/" + rf
-            self.nodes[relf] = {
-                "id": relf, "parent": crel, "depth": depth,
-                "path": relf, "kind": CodeNode.kind,
-                "uid": None, "origin": None, "type": CodeNode.kind,
-                "title": rf,
-                "status": None, "summary": None, "source": None,
-                "doc": None, "docText": read_text(p), "files": [],
-                "isFile": True,
-            }
-            self.edges.append({"from": crel, "to": relf,
-                               "type": "contains", "note": "",
-                               "origin": "tree"})
-
-    def _register_experiments(self, crel, cpath, depth):
-        """Reserved `_experiments` folder: one SUBFOLDER = one
-        experiment node — the layer where the agent's own progress
-        lives. The subfolder's canonical layout speaks for itself:
-        `.meta` (identity + short what-was-found abstract), GOAL.md
-        (the frozen goal formulation, pre-registered), CONTEXT.md
-        (what is known going in), LOG.md (the dated log of
-        tests/results), `_code/` (executables), `_output/` (run
-        artifacts). All are attached to the node's data and file
-        list; nothing points at them in prose.
-
-        Recursion: an experiment folder that itself contains
-        `_experiments/` is a GROUP — shared `_code/` at the group
-        level, and its sub-experiments are the instantiations."""
-        self._register_experiment_children(crel, cpath, depth)
-
-    def _register_experiment_children(self, crel, cpath, depth):
-        for sf in sorted(os.listdir(cpath)):
-            p = os.path.join(cpath, sf)
-            if not os.path.isdir(p) or sf in self.ignore \
-                    or sf.startswith("."):
-                continue
-            nid = "%s/%s" % (crel, sf)
-            if os.path.isfile(os.path.join(p, ".meta")):
-                fm, content = parse_front_matter(
-                    read_text(os.path.join(p, ".meta")))
-            else:
-                fm, content = {}, ""
-            files = [fn for fn in sorted(os.listdir(p))
-                     if not fn.startswith(".")
-                     and os.path.isfile(os.path.join(p, fn))]
-
-            def reserved(name):
-                q = os.path.join(p, name)
-                return read_text(q) if os.path.isfile(q) else None
-
-            goal_doc, context_doc, log_doc, summary_doc = (
-                reserved(".goal"), reserved(".context"),
-                reserved(".log"), reserved(".summary"))
-            status = fm.get("status")
-            check_status(nid, status)
-            if fm.get("origin"):
-                print("  warning: %s: origin is a research-node axis — "
-                      "experiments are inherently the agent's own work; "
-                      "the origin key is unused here" % nid)
-            # the schema dotfiles are required — missing ones warn,
-            # status-aware (.log comes with the run, .summary with
-            # the landing)
-            missing = [name for name in (".meta", ".goal", ".context")
-                       if not os.path.isfile(os.path.join(p, name))]
-            if status not in (None, "registered", "scouting") \
-                    and not os.path.isfile(os.path.join(p, ".log")):
-                missing.append(".log")
-            if status == "landed" \
-                    and not os.path.isfile(os.path.join(p, ".summary")):
-                missing.append(".summary")
-            if missing:
-                print("  warning: %s: missing schema file(s): %s"
-                      % (nid, ", ".join(missing)))
-            self.nodes[nid] = {
-                "id": nid, "parent": crel, "depth": depth,
-                "path": nid, "kind": ExperimentNode.kind,
-                "uid": fm.get("id"), "origin": fm.get("origin"),
-                "type": fm.get("type"),
-                "title": fm.get("title") or first_heading(content)
-                or display_title_from_slug(sf),
-                "status": status, "summary": fm.get("summary"),
-                "source": fm.get("source"),
-                "doc": ".meta" if content else None,
-                "docText": content,
-                "goalDoc": goal_doc, "contextDoc": context_doc,
-                "logDoc": log_doc, "summaryDoc": summary_doc,
-                "files": files, "isFile": False,
-            }
-            if fm.get("id"):
-                if fm["id"] in self._uid:
-                    print("  warning: duplicate node id %r (%s) — the "
-                          "first occurrence wins"
-                          % (fm["id"], self._uid[fm["id"]]))
-                else:
-                    self._uid[fm["id"]] = nid
-            self.edges.append({"from": crel, "to": nid,
-                               "type": "contains", "note": "",
-                               "origin": "tree"})
-            # recursion: a nested _experiments/ makes this
-            # experiment a GROUP (shared _code/ at group level;
-            # the children are its instantiations)
-            sub = os.path.join(p, "_experiments")
-            if os.path.isdir(sub):
-                self._register_experiment_children(nid, sub,
-                                                   depth + 1)
-            ej = load_json(os.path.join(p, ".edges"))
-            if isinstance(ej, list):
-                for e in ej:
-                    if isinstance(e, dict) and "to" in e:
-                        self._pending_edges.append((nid, e))
-
-    def _register_claims(self, crel, cpath, depth):
-        """Reserved `_claims` folder: one SUBFOLDER = one claim
-        node. The body of its .meta IS the claim statement (frozen
-        at registration); `type` selects the work-level class
-        (hypothesis/finding/open-question/limitation); proofs and
-        machine verifications (Lean etc.) ride along as artifacts
-        (proof.md, _code/, _output/)."""
-        for sf in sorted(os.listdir(cpath)):
-            p = os.path.join(cpath, sf)
-            if not os.path.isdir(p) or sf in self.ignore \
-                    or sf.startswith("."):
-                continue
-            nid = "%s/%s" % (crel, sf)
-            if os.path.isfile(os.path.join(p, ".meta")):
-                fm, content = parse_front_matter(
-                    read_text(os.path.join(p, ".meta")))
-            else:
-                fm, content = {}, ""
-            files = [fn for fn in sorted(os.listdir(p))
-                     if fn != ".meta"
-                     and os.path.isfile(os.path.join(p, fn))]
-            ctype = fm.get("type")
-            if ctype:
-                print("  warning: %s: claims have no type — a claim is "
-                      "the wrap-up of a finished leaf; hypotheses/ideas "
-                      "are research nodes; findings/formalizations/"
-                      "proofs/limitations are the claim's parts"
-                      % nid)
-            status = fm.get("status")
-            check_status(nid, status)
-            if fm.get("origin"):
-                print("  warning: %s: origin unused on claims — a "
-                      "claim is by definition the agent's own" % nid)
-            self.nodes[nid] = {
-                "id": nid, "parent": crel, "depth": depth,
-                "path": nid, "kind": ClaimNode.kind,
-                "uid": fm.get("id"), "origin": None,
-                "type": None,
-                "title": fm.get("title") or first_heading(content)
-                or display_title_from_slug(sf),
-                "status": status, "summary": fm.get("summary"),
-                "source": fm.get("source"),
-                "doc": ".meta" if content else None,
-                "docText": content, "files": files, "isFile": False,
-            }
-            if fm.get("id"):
-                if fm["id"] in self._uid:
-                    print("  warning: duplicate node id %r (%s) — the "
-                          "first occurrence wins"
-                          % (fm["id"], self._uid[fm["id"]]))
-                else:
-                    self._uid[fm["id"]] = nid
-            self.edges.append({"from": crel, "to": nid,
-                               "type": "contains", "note": "",
-                               "origin": "tree"})
-            ej = load_json(os.path.join(p, ".edges"))
-            if isinstance(ej, list):
-                for e in ej:
-                    if isinstance(e, dict) and "to" in e:
-                        self._pending_edges.append((nid, e))
-
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:
             return
@@ -1109,8 +880,8 @@ class Graph:
     # -- compile artifacts (__meta__) -------------------------------
     def _sat_kinds(self):
         """Attribute kinds: everything registered that is neither a
-        research direction nor the root (literature, experiment,
-        claim...) — the same notion the webapp's satKinds carries."""
+        research direction nor the root (literature...) — the same
+        notion the webapp's satKinds carries."""
         return {K.kind for K in NODE_KINDS
                 if K is not RootNode and K is not DirectionNode}
 
@@ -1123,8 +894,7 @@ class Graph:
         index. Fingerprints are Merkle-style (`fp`: the node's
         compiled content, `treeFp`: content + children's treeFps),
         so two compiles can be diffed cheaply and unchanged subtrees
-        identified — the basis for incremental recompiles and later
-        live updates while the agent works."""
+        identified — the basis for incremental recompiles."""
         stamp = time.strftime("%Y-%m-%dT%H:%M:%S")
         sats = self._sat_kinds()
         # ordered children (contains edges, in crawl order)
@@ -1291,8 +1061,7 @@ class Graph:
             ref = os.path.join(base, n.get("path") or ".")
             if n.get("isFile"):
                 ref = os.path.dirname(ref) or base
-            for k in ("docText", "summaryDoc", "goalDoc",
-                      "contextDoc", "logDoc", "abstract",
+            for k in ("docText", "summaryDoc", "abstract",
                       "summary"):
                 if isinstance(n.get(k), str):
                     n[k] = embed(n[k], ref)

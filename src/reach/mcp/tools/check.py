@@ -14,11 +14,10 @@ from ... import crawler
 from ..registry import register
 from . import _shared
 
-# what counts as structure-language in prose (D16): the names
+# what counts as structure-language in prose: the names
 # the convention already knows, so saying them is noise
 _PROSE_STRUCT = re.compile(
-    r"(_literature/|_experiments/|_claims/|\.summary|\.edges|"
-    r"GOAL\.md|CONTEXT\.md|LOG\.md|OUTPUT\.md|_output/|_code/)")
+    r"(_literature/|\.summary|\.edges|GOAL\.md)")
 _HEXISH = re.compile(r"^[0-9a-f]{6,}$")
 # every node kind that is presented as a research topic (a
 # titled box on the ring): the title and the abstract matter
@@ -112,11 +111,8 @@ def _lint(root, g, findings, research=False):
                 say("suggestion", "front-matter `summary` on a "
                     "research node — the summary is the text "
                     "underneath; the key is not read")
-        if kind == "claim" and fm.get("type"):
-            say("warning", "a claim carries no `type` — it is the "
-                "wrap-up of a finished leaf")
 
-        # -- prose hygiene (D16): structure carries process
+        # -- prose hygiene: structure carries process
         for doc_name, doc_text in (
                 (".meta", body),
                 (".summary", crawler.read_text(

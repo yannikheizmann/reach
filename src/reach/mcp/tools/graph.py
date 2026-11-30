@@ -33,14 +33,13 @@ def reach_graph_overview(project):
     for n in g.nodes.values():
         by_kind[n.get("kind") or "?"] = \
             by_kind.get(n.get("kind") or "?", 0) + 1
-        if n.get("kind") in ("root", "direction", "experiment",
-                             "claim"):
+        if n.get("kind") in ("root", "direction"):
             by_status[n.get("status") or "(none)"] = \
                 by_status.get(n.get("status") or "(none)", 0) + 1
 
     families = [n for n in g.nodes.values()
                 if n.get("parent") == "." and n.get("kind") in
-                ("direction", "experiment", "claim")]
+                ("direction",)]
 
     # the frontier, as the webapp derives it: novel, unlanded
     # leaves — where the open work of the programme sits
@@ -51,7 +50,7 @@ def reach_graph_overview(project):
     for n in g.nodes.values():
         if n.get("origin") != "novel" or n.get("status") not in _LIVE:
             continue
-        if n.get("kind") not in ("direction", "experiment"):
+        if n.get("kind") not in ("direction",):
             continue
         if any(c.get("kind") == "direction" for c in children(n["id"])):
             continue
