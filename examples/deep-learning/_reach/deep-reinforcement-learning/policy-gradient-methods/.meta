@@ -1,0 +1,6 @@
+---
+id: policy-gradient-methods
+---
+# Policy Gradient Methods
+
+Policy gradient methods adjust the policy's parameters directly in the direction that increases expected reward. Proximal policy optimization limits how far each update can move the policy, which makes training stable and simple.

@@ -1,0 +1,6 @@
+---
+id: regularization
+---
+# Regularization
+
+Techniques that improve how a trained network generalizes to unseen data, by constraining or perturbing it during training.

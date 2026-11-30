@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/diagrams/how-reach-works.png" width="800" alt="A person or an agent writes a project as folders of Markdown; reach compiles it into a graph that people read in the webapp and agents query through MCP tools.">
+  <img src="docs/assets/demo/demo.gif" width="900" alt="The reach webapp showing the example project on deep learning: selecting Architectures, then Transformers, then Attention opens each topic's page with its summary and formula; a search for diffusion finds three results.">
 </p>
 
 ## Why
@@ -48,18 +48,30 @@ a person can take in at a glance.
 ## How it works
 
 A project is a folder tree. Each folder that holds a `.meta` file
-is a node; its subfolders are its subtopics, one ring further out.
+is a topic; its subfolders are its subtopics, one ring further out.
+This is `attention/.meta` from the example project:
+
+```markdown
+---
+id: attention
+---
+# Attention
+
+Attention computes a weighted average of values, with weights given by how well each key matches a query: $\mathrm{Attention}(Q,K,V) = \mathrm{softmax}(QK^\top/\sqrt{d})\,V$. It was introduced to let a translation model look back at the relevant source words instead of compressing the sentence into one vector.
+```
+
+And this is how the webapp shows it:
 
 <p align="center">
-  <img src="docs/assets/diagrams/project-to-graph.png" width="800" alt="A project folder tree beside the graph it compiles into: the entry folder becomes the root, each folder with a .meta file becomes a topic node one ring further out, BibTeX entries become literature nodes, and an .edges file adds a relation across branches.">
+  <img src="docs/assets/demo/node-page.png" width="900" alt="The Attention topic selected in the reach webapp: the graph turns the node to the left and the pane shows its title, summary with the typeset formula, papers and relations.">
 </p>
 
-- **Topics.** A folder becomes a node through its `.meta` file. The
-  first `#` line is the node's title; the text below is its summary.
+- **Topics.** The first `#` line of a `.meta` is the topic's title;
+  the text below is its summary, in Markdown with math.
 - **Literature.** Entries in `_literature/references.bib` become
   paper nodes. reach attaches local PDFs and fetches public
   abstracts.
-- **Relations.** An `.edges` file declares links to nodes in other
+- **Relations.** An `.edges` file declares links to topics in other
   branches, such as `informs` or `reuses`.
 
 The [authoring guide](https://yannikheizmann.github.io/reach/authoring.html)
@@ -68,17 +80,19 @@ covers the full format.
 ## Quickstart
 
 reach needs Python 3.9+ and [uv](https://docs.astral.sh/uv/). It
-has no other dependencies.
+has no other dependencies. The repository includes an example
+project on deep learning in [`examples/deep-learning`](examples/deep-learning).
 
 ```sh
 git clone https://github.com/yannikheizmann/reach.git
 cd reach
-uv run reach path/to/project -o webapp --serve
+uv run reach examples/deep-learning -o webapp --serve
 ```
 
-The graph opens at `http://127.0.0.1:8734`. Without `--serve`,
-reach writes the webapp only; `webapp/index.html` then opens
-directly from disk.
+The graph opens at `http://127.0.0.1:8734`. Replace
+`examples/deep-learning` with the path to your own project. Without
+`--serve`, reach writes the webapp only; `webapp/index.html` then
+opens directly from disk.
 
 ## For agents
 

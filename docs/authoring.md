@@ -25,7 +25,11 @@ outline instead, add `--tree`.
 
 ## Project structure
 
-![A project folder tree beside the graph it compiles into: the entry folder becomes the root, each folder with a .meta file becomes a topic node one ring further out, BibTeX entries become literature nodes, and an .edges file adds a relation across branches.](assets/diagrams/project-to-graph.png)
+![The rail of the reach webapp listing the example project's topics as an outline, next to the graph.](assets/demo/tree.png)
+
+The rail on the left lists the topics of the example project,
+[`examples/deep-learning`](https://github.com/yannikheizmann/reach/tree/main/examples/deep-learning),
+in the same nesting as its folders.
 
 - `_reach/` is the entry folder. Its `.meta` describes the root
   node: the broad question of the project. Everything the graph
@@ -41,7 +45,20 @@ outline instead, add `--tree`.
 
 ## The .meta file
 
-![A .meta file has three parts: front matter holding the stable id, the first heading line which is the node's title, and the text after it which is the node's summary.](assets/diagrams/meta-file.png)
+This is `attention/.meta` from the example project:
+
+```markdown
+---
+id: attention
+---
+# Attention
+
+Attention computes a weighted average of values, with weights given by how well each key matches a query: $\mathrm{Attention}(Q,K,V) = \mathrm{softmax}(QK^\top/\sqrt{d})\,V$. It was introduced to let a translation model look back at the relevant source words instead of compressing the sentence into one vector.
+```
+
+The webapp shows it like this:
+
+![The Attention topic selected in the reach webapp, with its title, summary and typeset formula in the pane.](assets/demo/node-page.png)
 
 - The front matter holds exactly two keys: `id`, the node's stable
   and project-unique handle, and the optional `hide: true`. Any
@@ -93,6 +110,11 @@ becomes a paper node.
 
 Place surveys that define a family at the family level, and specific
 papers at the topic they belong to.
+
+A paper's page in the webapp shows the entry's title, authors and
+abstract, and the PDF when one is available:
+
+![The page of the paper Attention Is All You Need in the reach webapp, with authors, abstract and PDF viewer.](assets/demo/paper-page.png)
 
 ## Relations
 

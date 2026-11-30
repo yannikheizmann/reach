@@ -1,0 +1,6 @@
+---
+id: deep-learning
+---
+# Deep Learning
+
+Deep learning trains neural networks with many layers to learn representations directly from data. Each layer transforms the output of the one before, so the network builds features step by step, from edges to shapes to objects, from characters to words to meaning. The parameters are fit by gradient descent on a loss, with gradients computed by backpropagation.

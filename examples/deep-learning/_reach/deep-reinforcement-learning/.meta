@@ -1,0 +1,6 @@
+---
+id: deep-reinforcement-learning
+---
+# Deep Reinforcement Learning
+
+Reinforcement learning trains an agent to act so as to maximize reward over time. Deep reinforcement learning uses neural networks to represent the agent's value estimates or its policy.

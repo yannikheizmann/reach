@@ -1,0 +1,6 @@
+---
+id: diffusion-models
+---
+# Diffusion Models
+
+Diffusion models learn to reverse a process that gradually adds noise to data. A network is trained to predict the added noise; sampling starts from pure noise and removes it step by step.

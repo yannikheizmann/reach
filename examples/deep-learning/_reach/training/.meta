@@ -1,0 +1,6 @@
+---
+id: training
+---
+# Training
+
+Training fits a network's parameters by minimizing a loss on data. The optimizer decides how each step moves the parameters; regularization keeps the network from memorizing the training set.

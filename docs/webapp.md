@@ -14,6 +14,8 @@ from disk.
 
 ## The canvas
 
+![The reach webapp showing the whole example project: the root at the center and the families around it.](assets/demo/graph.png)
+
 The root sits at the center: the reach mark above the project's
 question. The project fans out from it.
 
@@ -55,6 +57,8 @@ else. The counter shows the number of matches.
 
 The toggle at the left edge opens the rail. It has two parts:
 
+![The rail open on the left, listing every topic as an outline.](assets/demo/tree.png)
+
 - **Graph tabs.** The first tab shows the whole project. "Open
   graph" on a node with children, from its context menu or the tree,
   opens a tab that shows only that node's subtree, with the node at
@@ -69,12 +73,16 @@ back and forward buttons, a locate button (⌖) that selects and
 centers the current node on the canvas, and a close button. The pane
 stays open until you close it.
 
+![A topic's page in the pane.](assets/demo/node-page.png)
+
 - **A topic's page** shows its kind and depth, its summary rendered
   as Markdown, and its relations in both directions. Click a
   relation to go to that node. The node's files are listed at the
   end.
 - **A paper's page** shows the title, authors and abstract from the
   BibTeX entry (or your note, if there is one), and a PDF viewer.
+
+![A paper's page in the pane.](assets/demo/paper-page.png)
 - **Sections** such as relations and PDF remember whether they are
   open, per node.
 - **Context menus** on search results and relations offer *open in

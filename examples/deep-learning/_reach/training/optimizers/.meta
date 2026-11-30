@@ -1,0 +1,6 @@
+---
+id: optimizers
+---
+# Optimizers
+
+Methods that turn gradients into parameter updates. They differ in how they use the history of past gradients to choose the direction and size of each step.

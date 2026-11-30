@@ -1,0 +1,6 @@
+---
+id: residual-networks
+---
+# Residual Networks
+
+Residual networks add the input of a block to its output, $y = F(x) + x$, so each block learns a correction to the identity. The shortcut keeps gradients flowing through very deep stacks and made networks with more than a hundred layers trainable.

@@ -1,0 +1,6 @@
+---
+id: architectures
+---
+# Architectures
+
+How layers are wired together. Each architecture builds an assumption about the data into its structure: locality for images, order for sequences, pairwise interactions for sets and graphs.

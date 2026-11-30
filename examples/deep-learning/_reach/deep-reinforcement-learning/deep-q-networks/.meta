@@ -1,0 +1,6 @@
+---
+id: deep-q-networks
+---
+# Deep Q-Networks
+
+A deep Q-network estimates the expected future reward of each action from raw observations. Experience replay and a slowly updated target network stabilize training; with them, one network learned to play many Atari games from pixels.

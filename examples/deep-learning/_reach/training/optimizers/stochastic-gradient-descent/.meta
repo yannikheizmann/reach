@@ -1,0 +1,6 @@
+---
+id: stochastic-gradient-descent
+---
+# Stochastic Gradient Descent
+
+Stochastic gradient descent updates the parameters with the gradient of the loss on a small random batch: $\theta \leftarrow \theta - \eta \nabla_\theta \mathcal{L}$. The noise of the batch estimate is cheap to compute and helps the optimizer escape poor regions of the loss surface.

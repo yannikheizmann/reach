@@ -1,0 +1,7 @@
+[
+ {
+  "to": "@recurrent-networks",
+  "type": "informs",
+  "note": "attention was introduced to relieve the fixed-size bottleneck of recurrent encoder-decoders"
+ }
+]

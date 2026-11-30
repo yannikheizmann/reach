@@ -1,0 +1,6 @@
+---
+id: transformers
+---
+# Transformers
+
+Transformers replace recurrence with self-attention: every position reads from every other position in one step. Stacks of attention and feed-forward layers, trained in parallel over whole sequences, became the standard architecture for language and increasingly for vision.

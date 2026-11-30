@@ -1,0 +1,6 @@
+---
+id: backpropagation
+---
+# Backpropagation
+
+Backpropagation computes the gradient of the loss with respect to every parameter by applying the chain rule from the output layer back to the input. One backward pass costs about as much as one forward pass, which is what makes training networks with millions of parameters feasible.

@@ -1,0 +1,7 @@
+[
+ {
+  "to": "@convolutional-networks",
+  "type": "informs",
+  "note": "vision transformers are measured against convolutional networks and trade their built-in locality for data"
+ }
+]

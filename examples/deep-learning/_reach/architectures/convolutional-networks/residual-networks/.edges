@@ -1,0 +1,7 @@
+[
+ {
+  "to": "@batch-normalization",
+  "type": "reuses",
+  "note": "every residual block normalizes its activations with batch normalization"
+ }
+]

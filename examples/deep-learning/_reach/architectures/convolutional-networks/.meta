@@ -1,0 +1,6 @@
+---
+id: convolutional-networks
+---
+# Convolutional Networks
+
+Convolutional networks slide small learned filters across an image, so the same feature detector is applied at every position. Weight sharing and local connectivity make them efficient and translation-equivariant; pooling and depth build up from local edges to whole objects.

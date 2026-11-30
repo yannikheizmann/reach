@@ -1,0 +1,6 @@
+---
+id: foundations
+---
+# Foundations
+
+The building blocks every deep network shares: artificial neurons arranged in layers, nonlinear activation functions, and backpropagation, which computes how each parameter affects the loss.

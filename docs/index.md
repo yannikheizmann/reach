@@ -9,7 +9,10 @@ graph of a topic: its subtopics, its literature, and the relations
 between them. People read the graph in a browser; AI agents query it
 through MCP tools.
 
-![A person or an agent writes a project as folders of Markdown; reach compiles it into a graph that people read in the webapp and agents query through MCP tools.](assets/diagrams/how-reach-works.png)
+<video src="assets/demo/demo.mp4" poster="assets/demo/graph.png" autoplay loop muted playsinline controls aria-label="The reach webapp showing the example project on deep learning: selecting topics opens their pages, and a search finds matching nodes."></video>
+
+The example shown is [`examples/deep-learning`](https://github.com/yannikheizmann/reach/tree/main/examples/deep-learning)
+in the repository.
 
 ## Guides
 

@@ -1,0 +1,6 @@
+---
+id: adam
+---
+# Adam
+
+Adam keeps running averages of each parameter's gradient and squared gradient and scales every step by them, so each parameter gets its own effective learning rate. It works well with little tuning and is the default optimizer for many models.

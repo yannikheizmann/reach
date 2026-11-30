@@ -1,0 +1,6 @@
+---
+id: batch-normalization
+---
+# Batch Normalization
+
+Batch normalization standardizes each layer's activations over the current batch and then applies a learned scale and shift. It stabilizes training, allows larger learning rates, and has a mild regularizing effect.

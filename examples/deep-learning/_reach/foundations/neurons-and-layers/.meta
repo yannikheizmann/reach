@@ -1,0 +1,6 @@
+---
+id: neurons-and-layers
+---
+# Neurons and Layers
+
+An artificial neuron computes a weighted sum of its inputs plus a bias and passes it through an activation function: $a = \sigma(w^\top x + b)$. A layer applies many neurons to the same input, $a = \sigma(Wx + b)$, and a network stacks layers so that each one reads the previous one's output.

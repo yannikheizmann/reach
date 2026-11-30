@@ -1,0 +1,7 @@
+[
+ {
+  "to": "@stochastic-gradient-descent",
+  "type": "follows",
+  "note": "Adam extends stochastic gradient descent with adaptive per-parameter step sizes"
+ }
+]

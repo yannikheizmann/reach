@@ -1,0 +1,6 @@
+---
+id: vision-transformers
+---
+# Vision Transformers
+
+Vision transformers cut an image into fixed-size patches, embed each patch as a token, and apply a standard transformer. With enough training data they match or exceed convolutional networks on image classification.

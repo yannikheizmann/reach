@@ -1,0 +1,6 @@
+---
+id: graph-neural-networks
+---
+# Graph Neural Networks
+
+Graph neural networks learn on graphs by passing messages along edges: each node updates its representation from its neighbors'. Graph convolutional networks average over neighbors; graph attention networks learn how much each neighbor counts.

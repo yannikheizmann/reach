@@ -1,0 +1,7 @@
+[
+ {
+  "to": "@convolutional-networks",
+  "type": "reuses",
+  "note": "the Q-network reads game frames with a convolutional network"
+ }
+]

@@ -1,0 +1,6 @@
+---
+id: variational-autoencoders
+---
+# Variational Autoencoders
+
+A variational autoencoder encodes each input into a distribution over latent variables and decodes samples from it back into data. It is trained by maximizing a lower bound on the data likelihood, made differentiable by the reparameterization trick.

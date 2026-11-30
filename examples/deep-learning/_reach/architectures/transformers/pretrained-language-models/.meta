@@ -1,0 +1,6 @@
+---
+id: pretrained-language-models
+---
+# Pretrained Language Models
+
+Transformers pretrained on large text corpora, then adapted to tasks. BERT learns by filling in masked words; GPT-style models learn by predicting the next word, and at sufficient scale can perform new tasks from a few examples given in the prompt.

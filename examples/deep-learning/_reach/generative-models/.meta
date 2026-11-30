@@ -1,0 +1,6 @@
+---
+id: generative-models
+---
+# Generative Models
+
+Models that learn the distribution of the data and can draw new samples from it: images, audio, text. They differ in how they represent the distribution and how they are trained.

@@ -1,0 +1,7 @@
+[
+ {
+  "to": "@variational-autoencoders",
+  "type": "informs",
+  "note": "diffusion models are trained with the same kind of variational bound"
+ }
+]

@@ -1,0 +1,6 @@
+---
+id: activation-functions
+---
+# Activation Functions
+
+The nonlinearity applied after each layer. Without it a stack of layers collapses into one linear map. Sigmoid and tanh dominated early networks; the rectified linear unit, $\mathrm{ReLU}(z) = \max(0, z)$, made deep networks much easier to train because its gradient does not vanish for positive inputs.

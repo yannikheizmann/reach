@@ -1,0 +1,6 @@
+---
+id: dropout
+---
+# Dropout
+
+Dropout sets a random fraction of activations to zero at each training step. No unit can rely on any particular other unit, which reduces overfitting; at test time all units are kept and scaled.

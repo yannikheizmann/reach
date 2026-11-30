@@ -8,3 +8,6 @@ webapp/data/.pdf-cache/
 # the working files stay local, out of the release
 ROADMAP.md
 ADVERTISING.md
+
+# compile artifacts the crawler writes next to each node
+__meta__/

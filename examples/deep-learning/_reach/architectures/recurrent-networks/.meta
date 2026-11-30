@@ -1,0 +1,6 @@
+---
+id: recurrent-networks
+---
+# Recurrent Networks
+
+Recurrent networks process a sequence one step at a time and carry a hidden state forward: $h_t = f(h_{t-1}, x_t)$. Long short-term memory adds gates that decide what to keep and what to forget, which lets the state carry information across long distances.

@@ -1,0 +1,6 @@
+---
+id: generative-adversarial-networks
+---
+# Generative Adversarial Networks
+
+A generator turns random noise into samples while a discriminator tries to tell them from real data. Training them against each other drives the generator toward the data distribution.

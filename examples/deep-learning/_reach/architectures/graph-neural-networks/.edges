@@ -1,0 +1,7 @@
+[
+ {
+  "to": "@convolutional-networks",
+  "type": "informs",
+  "note": "graph convolution generalizes the convolution of images to irregular neighborhoods"
+ }
+]
