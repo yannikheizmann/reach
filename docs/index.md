@@ -13,8 +13,7 @@ through MCP tools.
 
 The example shown is [`examples/deep-learning`](https://github.com/yannikheizmann/reach/tree/main/examples/deep-learning)
 in the repository. It also runs as a [live demo](demo/) in the
-browser; the only feature missing there is the built-in PDF reader,
-which needs reach's local server.
+browser.
 
 ## Guides
 
