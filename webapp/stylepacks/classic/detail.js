@@ -46,18 +46,13 @@ export const DetailPanel = {
       badges.appendChild(b);
       return b;
     };
-    badge(node.type || "node",
-      tokens.node.typeColor(node.type), "type");
-    if (node.status) {
-      const st = tokens.status.match(node.status);
-      badge(node.status, st ? st.color : null, "status");
-    }
+    badge(node.kind || "node", null, "type");
     const depth = node.isFile ? "file node" :
       `depth ${node.depth}`;
     badge(depth, null, "meta");
 
     el.querySelector(".detail-summary").textContent =
-      node.summary || "";
+      node.docText || "";
 
     // sections: content, edges, files
     let html = "";

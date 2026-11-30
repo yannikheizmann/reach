@@ -32,9 +32,10 @@ the project format          the framework
   a *subfield is the same kind of node again* (recursion):
   `.meta`, its own `_literature/`, its own subtopics.
 - **`.meta`** (one file per node): front matter with the stable,
-  project-unique `id` + machine metadata; below it the display
-  title (first heading) and description (markdown). Folder names
-  are slugs, not names.
+  project-unique `id` (plus optional `hide`) — nothing else;
+  below it the body, where the first `#` line is the display
+  title and the text after it is the summary. Folder names are
+  slugs, not names.
 - **`.edges`** (optional, per node): declared relations to other
   nodes — `"@stable-id"` or a local path. No symbolic links; moves
   are free, renames are caught by `tools/ids.py watch`.
@@ -84,8 +85,8 @@ Registered tools: `reach_check` (the real compile plus the
 soft-rule lint — display titles, node abstracts, slug hygiene,
 prose-vs-structure, BibTeX completeness), `reach_literature_pdfs`
 (per entry: pdf attached / fetchable from the bib entry / manual
-drop needed), `reach_graph_overview` (families, status census,
-the live frontier, dangling edges), and `reach_tools_overview`
+drop needed), `reach_graph_overview` (families, node census, declared
+cross-edges, dangling edges), and `reach_tools_overview`
 (the registry, answerable live). Adding a tool = one module in
 `src/reach/mcp/tools/` with `@register` plus one import —
 `tools/list` and the overviews pick it up automatically.
@@ -111,7 +112,7 @@ The visualization layer is a **plugin system**, not an app:
   the graph through this interface only.
 - `stylepacks/classic/` — **one** style pack implementing every
   contract: cytoscape canvas renderer, dark theme, markdown
-  detail panel, search/type-filter/goal/legend widgets.
+  detail panel, search/goal/legend widgets.
 
 Restyling the app = implementing the contracts differently and
 selecting them in `webapp/config.js` (one line per interface).

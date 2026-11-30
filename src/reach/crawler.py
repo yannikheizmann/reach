@@ -157,48 +157,6 @@ class DirectionNode(Node):
     display = "Direction"
 
 
-#: the well-defined status set (FORMAT.md); a node's status must be
-#: one of these — all nuance lives in the description prose
-STATUSES = {
-    "scouting",     # being scoped; no registered claims yet
-    "probing",      # probes in flight
-    "registered",   # preregistration frozen; awaiting a run
-    "in-flight",    # a run is executing right now
-    "landed",       # results landed and adjudicated
-    "closed",       # finished — negative or positive, content frozen
-    "parked",       # deliberately not pursued; findings preserved
-    "superseded",   # replaced by another node
-    "user-gated",   # waiting on the user's decision
-    "dormant",      # alive on mandate but no active work
-}
-
-
-def check_origin(node_id, origin):
-    if origin and origin not in ("established", "novel"):
-        print("  warning: %s: origin %r is not 'established' or "
-              "'novel'" % (node_id, origin))
-
-
-def check_status(node_id, status):
-    if status and status not in STATUSES:
-        print("  warning: %s: status %r is not in the defined set "
-              "(FORMAT.md § statuses)" % (node_id, status))
-
-
-CLAIM_STATUSES = {"registered", "in-flight", "landed", "closed"}
-
-
-def check_claim(node_id, origin, status):
-    """The run-statuses subset (registered/in-flight/landed/
-    closed) belongs to the project's own lines — an established
-    node never carries one (FORMAT.md § statuses)."""
-    if origin == "established" and status in CLAIM_STATUSES:
-        print("  warning: %s: established nodes take only live "
-              "context states — %r is a run status; open a novel "
-              "sub-node for the project's own line"
-              % (node_id, status))
-
-
 def kind_for_folder(name):
     for K in NODE_KINDS:
         if K.folder_names and K.owns_folder(name):
@@ -439,37 +397,28 @@ class Graph:
 
     # -- metadata merge (convention < node.json < GRAPH.json) -------
     def meta_for(self, rel, folder, files):
-        m = {"type": None, "title": None, "status": None,
-             "summary": None, "doc": None, "hide": False}
+        """The .meta front matter is `id` and `hide` — nothing
+        else. The body below it is the node's whole voice: the
+        first `#` line is the title, the text under it is the
+        summary, and anything a .md may carry is welcome there."""
+        m = {"doc": None, "hide": False}
         nj = load_json(os.path.join(folder, "node.json"))
         if isinstance(nj, dict):
             m.update({k: nj[k] for k in m if k in nj})
-        # .meta front matter (machine metadata; the description
-        # below it is the node's content)
         fm, _ = parse_front_matter(
             read_text(os.path.join(folder, ".meta")))
-        for k in ("title", "type", "status", "summary", "source"):
-            if fm.get(k):
-                m[k] = fm[k]
-        if fm.get("type") == "direction":
-            # research nodes carry their kind by convention; a
-            # redundant type is a legacy artefact — drop it
-            m["type"] = None
+        stray = sorted(k for k in fm if k not in ("id", "hide"))
+        if stray:
+            print("  warning: %s: .meta front matter carries %s — "
+                  "front matter is `id` and `hide` only; everything "
+                  "else belongs in the body below"
+                  % (rel, ", ".join(stray)))
         m["uid"] = fm.get("id") or None
-        m["origin"] = fm.get("origin") or None
-        check_origin(rel, m["origin"])
-        check_status(rel, fm.get("status"))
-        check_claim(rel, m["origin"], fm.get("status"))
         if str(fm.get("hide", "")).lower() == "true":
             m["hide"] = True
         gm = self.meta.get("nodes", {}).get(rel)
         if isinstance(gm, dict):
             m.update({k: gm[k] for k in m if k in gm})
-        # conventions
-        if not m["title"]:
-            info = read_text(os.path.join(folder, ".meta"), 4000)
-            m["title"] = first_heading(info) \
-                or display_title_from_slug(os.path.basename(rel))
         if not m["doc"]:
             names = sorted(files)
             if os.path.isfile(os.path.join(folder, ".meta")):
@@ -501,30 +450,33 @@ class Graph:
                 self.declared_files[rel] = m if isinstance(m, dict) else {}
 
         # the root node: the entry folder's .meta (same file name
-        # as every other node's description file)
-        rmeta = self.meta.get("nodes", {}).get(".", {}) or {}
+        # as every other node's description file). The law holds
+        # for the root like for every node: front matter is
+        # `id` (+ `hide`), the first # line is the title, the
+        # body is the summary
         rfm, root_text = parse_front_matter(
             read_text(os.path.join(self.base, ".meta")))
         if rfm.get("id"):
             self._uid[rfm["id"]] = "."
+        stray = sorted(k for k in rfm if k not in ("id", "hide"))
+        if stray:
+            print("  warning: .: .meta front matter carries %s — "
+                  "front matter is `id` and `hide` only; everything "
+                  "else belongs in the body below"
+                  % ", ".join(stray))
         root_files = [f for f in sorted(os.listdir(self.base))
                       if f != ".meta"
                       and os.path.isfile(os.path.join(self.base, f))]
-        self.summary_doc = None
-        sp = os.path.join(self.base, ".summary")
-        if os.path.isfile(sp):
-            self.summary_doc = read_text(sp)
+        rtitle = first_heading(root_text)
+        if not rtitle:
+            print("  warning: .: no display title — the first "
+                  "# line of .meta is the node's title; write one")
+            rtitle = display_title_from_slug(self.entry)
         self.nodes["."] = {
             "id": ".", "parent": None, "depth": 0, "path": ".",
             "kind": RootNode.kind, "uid": rfm.get("id"),
-            "origin": rfm.get("origin"),
-            "type": rmeta.get("type", "goal"),
-            "title": rmeta.get("title") or first_heading(root_text)
-            or mi.get("title") or self.entry,
-            "status": rfm.get("status") or rmeta.get("status"),
-            "summary": rmeta.get("summary"),
+            "title": rtitle,
             "doc": ".meta", "docText": root_text,
-            "summaryDoc": self.summary_doc,
             "files": root_files, "isFile": False,
         }
         self._walk(self.base, ".", 1)
@@ -591,25 +543,28 @@ class Graph:
                       and os.path.isfile(os.path.join(cpath, f))]
             K = kind_for_folder(name)          # registered node kind
             m = self.meta_for(crel, cpath, cfiles)
-            if not m["title"]:
-                m["title"] = display_title_from_slug(name)
-            summary_doc = read_text(os.path.join(cpath, ".summary")) \
-                if os.path.isfile(os.path.join(cpath, ".summary")) \
-                else None
             doc_text = parse_front_matter(
                 read_text(os.path.join(cpath, ".meta")))[1] \
                 if m["doc"] == ".meta" \
                 else (read_text(os.path.join(cpath, m["doc"])) if m["doc"]
                       else "")
+            # the title is ALWAYS the first # line of the body —
+            # no override exists. A node whose document carries
+            # none is broken: the crawl says so, loudly, and the
+            # slug holds the node's place until the heading is
+            # written
+            title = first_heading(doc_text)
+            if not title:
+                if K is DirectionNode:
+                    print("  warning: %s: no display title — the first "
+                          "# line of .meta is the node's title; "
+                          "write one" % crel)
+                title = display_title_from_slug(name)
             self.nodes[crel] = {
                 "id": crel, "parent": rel, "depth": depth,
                 "path": crel, "kind": K.kind, "uid": m.get("uid"),
-                "origin": m.get("origin"), "type": m["type"],
-                "title": m["title"],
-                "status": m["status"], "summary": m["summary"],
-                "source": m.get("source"),
+                "title": title,
                 "doc": m["doc"], "docText": doc_text,
-                "summaryDoc": summary_doc,
                 "files": cfiles, "isFile": False,
             }
             if m.get("uid"):
@@ -642,10 +597,9 @@ class Graph:
                     self.nodes[relf] = {
                         "id": relf, "parent": crel, "depth": depth + 1,
                         "path": relf, "kind": RK.kind,
-                        "type": RK.kind,
                         "title": first_heading(rtext)
                         or display_title_from_slug(rf.rsplit(".", 1)[0]),
-                        "status": None, "summary": None, "doc": None,
+                        "doc": None,
                         "docText": rtext, "files": [], "isFile": True,
                     }
                     self.edges.append({"from": crel, "to": relf,
@@ -673,9 +627,8 @@ class Graph:
                     or os.path.basename(relf)
                 self.nodes[relf] = {
                     "id": relf, "parent": rel, "depth": depth,
-                    "path": relf, "type": fm.get("type"),
-                    "title": title, "status": fm.get("status"),
-                    "summary": fm.get("summary"), "doc": None,
+                    "path": relf, "uid": fm.get("id"),
+                    "title": title, "doc": None,
                     "docText": text, "files": [], "isFile": True,
                 }
                 if not fm.get("hide"):
@@ -786,10 +739,8 @@ class Graph:
             self.nodes[nid] = {
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": LiteratureNode.kind,
-                "type": LiteratureNode.kind,
                 "uid": e["key"],
                 "title": title,
-                "status": None, "summary": summary,
                 "doc": None, "docText": content, "files": files,
                 "isFile": True,
                 # the paper's own record — what the detail panel
@@ -841,10 +792,9 @@ class Graph:
             self.nodes[relf] = {
                 "id": relf, "parent": crel, "depth": depth,
                 "path": relf, "kind": LiteratureNode.kind,
-                "type": LiteratureNode.kind,
                 "title": first_heading(rtext)
                 or display_title_from_slug(rf[:-3]),
-                "status": None, "summary": None, "doc": None,
+                "doc": None,
                 "docText": rtext, "files": [], "isFile": True,
                 "abstract": str(rfm.get("abstract") or "").strip()
                 or re.sub(r"^#[^\n]*\n+", "", rbody).strip() or None,
@@ -930,9 +880,9 @@ class Graph:
             n = self.nodes[nid]
             ch = kids[nid]
             return {
-                "id": nid, "kind": n.get("kind"), "type": n.get("type"),
-                "title": n.get("title"), "status": n.get("status"),
-                "origin": n.get("origin"), "uid": n.get("uid"),
+                "id": nid, "kind": n.get("kind"),
+                "title": n.get("title"),
+                "uid": n.get("uid"),
                 "layer": n["depth"], "posInLayer": layerPos[nid],
                 "parent": n["parent"],
                 "children": ch,
@@ -1061,8 +1011,7 @@ class Graph:
             ref = os.path.join(base, n.get("path") or ".")
             if n.get("isFile"):
                 ref = os.path.dirname(ref) or base
-            for k in ("docText", "summaryDoc", "abstract",
-                      "summary"):
+            for k in ("docText", "abstract"):
                 if isinstance(n.get(k), str):
                     n[k] = embed(n[k], ref)
         meta = data.get("meta", {})

@@ -60,15 +60,6 @@ export const DetailPanel = {
          <h2 class="detail-title"></h2>
          <p class="detail-authors" hidden></p>
          <div class="detail-summary"></div>
-         <div class="detail-fold" hidden>
-           <button class="detail-fold-head" aria-expanded="false">
-             <svg class="detail-fold-chv" width="9" height="9"
-               viewBox="0 0 8 8"><path d="M2 1l4 3-4 3" fill="none"
-               stroke="currentColor" stroke-width="1.4"/></svg>
-             <span>summary</span>
-           </button>
-           <div class="detail-fold-body"><div class="detail-doc"></div></div>
-         </div>
          <div class="detail-sections"></div>
        </div>`;
     el.querySelector(".detail-close")
@@ -95,13 +86,11 @@ export const DetailPanel = {
       () => this._tabCardKill());
     this._locBtn.addEventListener("click", () => this._locate());
     this._sections = el.querySelector(".detail-sections");
-    this._fold = el.querySelector(".detail-fold");
-    this._foldDoc = this._fold.querySelector(".detail-doc");
     this._inner = el.querySelector(".detail-inner");
-    // one delegated listener drives every fold — the summary one
-    // mounted here and any rendered later (literature,
-    // connections, the pdf); every fold remembers the visitor's
-    // last say per node, so returning to a node restores it
+    // one delegated listener drives every fold rendered into
+    // the sections (literature, connections, the pdf); every
+    // fold remembers the visitor's last say per node, so
+    // returning to a node restores it
     el.addEventListener("click", (ev) => {
       if (ev.target.closest(".pdf-act")) return;   // wired apart
       const h = ev.target.closest(".detail-fold-head");
@@ -113,7 +102,7 @@ export const DetailPanel = {
       if (this._foldView && fold.contains(this._foldView.el))
         this._foldView.show(open);
       if (!this._shownId ||
-          (!this._sections.contains(fold) && fold !== this._fold)) return;
+          !this._sections.contains(fold)) return;
       const label = h.querySelector("span").textContent;
       let s = this._foldState.get(this._shownId);
       if (!s) { s = new Map(); this._foldState.set(this._shownId, s); }
@@ -741,14 +730,6 @@ export const DetailPanel = {
     abs.innerHTML = md(this._abstract(node));
     abs.hidden = !abs.textContent;
     el.querySelector(".detail-authors").hidden = true;
-    // the .summary text sits in one collapsible section — the
-    // open/closed state persists while browsing from node to node
-    if (node.summaryDoc) {
-      this._fold.hidden = false;
-      this._foldDoc.innerHTML = md(node.summaryDoc);
-    } else {
-      this._fold.hidden = true;
-    }
     this._sections.innerHTML = this._connections(node, false);
     this._restoreFolds();
     this._bindLinks();
@@ -782,7 +763,6 @@ export const DetailPanel = {
     // the math — the same language as every other surface
     abs.innerHTML = md(node.abstract);
     abs.hidden = !abs.textContent;
-    this._fold.hidden = true;
     let html = this._pdfFold(node);    // every paper page carries it
     html += this._connections(node, true);
     this._sections.innerHTML = html;
@@ -1810,7 +1790,6 @@ export const DetailPanel = {
     // every fold of the shown node: the visitor's last say when
     // there is one, else the default — they all stand open
     const folds = [...this._sections.querySelectorAll(".detail-fold")];
-    if (this._fold && !this._fold.hidden) folds.push(this._fold);
     folds.forEach(f => {
       const label = f.querySelector(".detail-fold-head span").textContent;
       const open = s && s.has(label) ? s.get(label)

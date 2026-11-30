@@ -47,12 +47,10 @@ export const SearchWidget = {
     const m = ctx.getState().model;
     if (!m) return;
     const hits = m.search(q, 12);
-    this.results.innerHTML = hits.map(n => {
-      const s = n.status ? ` — ${n.status}` : "";
-      return `<div class="hit" data-id="${n.id}">
+    this.results.innerHTML = hits.map(n =>
+      `<div class="hit" data-id="${n.id}">
         <span class="hit-title">${n.title}</span>
-        <span class="hit-sub">${n.type || ""}${s}</span></div>`;
-    }).join("");
+        <span class="hit-sub">${n.id}</span></div>`).join("");
     this.results.querySelectorAll(".hit").forEach(h =>
       h.addEventListener("click", () => ctx.select(h.dataset.id)));
   },
@@ -411,74 +409,6 @@ export const TreeWidget = {
   },
 };
 
-export const TypeFilterWidget = {
-  meta: { name: "classic/type-filter", kind: "Widget" },
-
-  mount(el, ctx) {
-    this.ctx = ctx;
-    this.off = new Set();
-    el.insertAdjacentHTML("beforeend",
-      `<div class="panel">
-        <h3>node types</h3>
-        <div id="rv-types"></div>
-        <h3>edge types</h3>
-        <div id="rv-edgetypes"></div>
-      </div>`);
-    this.typesEl = el.querySelector("#rv-types");
-    this.edgesEl = el.querySelector("#rv-edgetypes");
-  },
-
-  update(state) {
-    const m = state.model;
-    if (!m || this._builtFor === m) { /* keep live toggles */ }
-    if (!m || this._built) { this._buildOnce(m); return; }
-  },
-
-  _buildOnce(m) {
-    if (!m || this._built) return;
-    this._built = true;
-    const tokens =
-      this.ctx.app.registry.resolve("Theme").tokens();
-    const nodeCnt = {}, edgeCnt = {};
-    for (const n of m.nodes())
-      if (n.type) nodeCnt[n.type] = (nodeCnt[n.type] || 0) + 1;
-    for (const e of m.edges())
-      if (e.type !== "contains")
-        edgeCnt[e.type] = (edgeCnt[e.type] || 0) + 1;
-    const mk = (container, entries, counts, kind) => {
-      container.innerHTML = entries.map(([id, label, color]) =>
-        `<label class="filter-chip ${kind}">
-           <span class="dot" style="background:${color}"></span>
-           <input type="checkbox" checked data-id="${id}">
-           <span>${label}</span>
-           <span class="count">${counts[id] || 0}</span>
-         </label>`).join("");
-      container.querySelectorAll("input").forEach(cb =>
-        cb.addEventListener("change", () => {
-          if (cb.checked) this.off.delete(cb.dataset.id);
-          else this.off.add(cb.dataset.id);
-          this._apply();
-        }));
-    };
-    mk(this.typesEl,
-      m.types.map(t => [t, t, tokens.node.typeColor(t)]),
-      nodeCnt, "node");
-    mk(this.edgesEl,
-      m.edgeTypes.filter(t => t !== "contains")
-        .map(t => [t, t, tokens.edge.typeColor(t)]),
-      edgeCnt, "edge");
-  },
-
-  _apply() {
-    const m = this.ctx.getState().model;
-    const hidden = m.nodes().filter(n =>
-      this.off.has(n.type)).map(n => n.id);
-    this.ctx.setFilter(hidden, "type-filter");
-  },
-
-  destroy() {},
-};
-
 export const FocusWidget = {
   meta: { name: "classic/focus-toggle", kind: "Widget" },
 
@@ -550,9 +480,6 @@ export const LegendWidget = {
       <div class="legend-row"><span class="dot"
         style="background:#8b949e"></span>folders are nodes;
         dotted = hierarchy</div>
-      <div class="legend-row">node border = status stem<br>
-        (green landed / red X-fired / amber in-flight /
-        purple held)</div>
       <div class="legend-row">double-click a node →
         collapse / expand its subtree</div>`;
     el.appendChild(p);

@@ -1,10 +1,10 @@
-# The `reach` project format (v3)
+# The `reach` project format (v4)
 
 A research project is a **folder tree**. The framework turns it into
 an interactive graph: **folders are nodes**, the tree gives the
 skeleton, and small **index files** add everything a plain tree
-cannot express — types, statuses, plain-language summaries, and
-cross-links between nodes that live in different branches.
+cannot express — stable handles, visibility, and cross-links
+between nodes that live in different branches.
 
 Research content routinely belongs to several fields at once. That
 is not a problem — it is the reason we draw a graph: the tree gives
@@ -59,25 +59,28 @@ branch, connected by typed cross-edges.
   containing subfolders is a *direction*; a leaf folder is an
   *atomic unit*. Depth is meaning, not kind — branches may be
   unequally deep.
-- **`.meta`** (in any node folder) — the node's description file:
-  **front matter** (machine: `id`/`title`/`status`/`source`/`hide`)
-  followed by the body — a **short high-level abstract** whose
-  **first heading is the display title** (folder names are slugs,
-  not names); markdown, links allowed. The webapp shows this file
-  as the node's content.
-- **`node.json`** (optional, machine metadata):
+- **`.meta`** (in any node folder) — the node's whole voice:
+  - **front matter** — machine metadata, and exactly two keys:
+    `id` (the node's **stable, project-unique handle** — does not
+    change when folders are renamed) and `hide` (optional,
+    default false — `hide: true` suppresses the tree edge to it).
+    Any other key warns at crawl: everything else belongs in the
+    body.
+  - **the body** — markdown, the whole story. The **first `#`
+    line is the display title** — always, no override exists
+    (folder names are slugs, not names); a node whose document
+    carries none is broken and the crawl says so loudly. The
+    text after it **is the summary**: one sentence, a paragraph,
+    or a full document with headings and links — whatever the
+    topic needs. The webapp shows this file as the node's
+    content.
+- **`node.json`** (optional, machine metadata — the same two
+  keys as front matter, as JSON):
   ```json
-  {
-    "type": "hypothesis",
-    "title": "Exact input-symmetry discovery",
-    "status": "landed: X fired by the letter, diagnosed benign",
-    "summary": "One plain-language sentence.",
-    "doc": "record.md"
-  }
+  { "doc": "record.md", "hide": false }
   ```
   `doc` overrides which file is inlined as the node's content
-  (default: `.meta`, else the first `.md`). `hide: true`
-  suppresses the tree edge to it.
+  (default: `.meta`, else the first `.md`).
 - **Declared file-nodes** (optional): in `GRAPH.json`, a `nodes`
   entry keyed by a *file* path makes that file a node of its own
   (for flat record collections); its parent is the containing
@@ -122,8 +125,6 @@ topic direction. Each reserved name has one registered meaning:
   ```markdown
   ---
   id: coarse-gluing-invariants
-  title: Coarse gluing invariants
-  status: scouting
   ---
   # Coarse gluing invariants
   …prose…
@@ -207,50 +208,14 @@ merged in — the node shows up under each additional parent as
 too*. Use the tree view when deciding where a new node's home
 should be.
 
-### Suggested node types
-
-`family` · `direction` · `hypothesis` · `test` · `experiment` ·
-`proven` · `idea` · `open-question` · `limitation` · `note` ·
-`record` · `tool` · `finding`
-
 ### Prose carries domain; structure carries process
 
-The working texts (`.meta` abstracts, `.summary`) speak **only the
-domain's language** — what the topic is, what was asked and found,
-and what it means. Everything procedural (file locations,
-provenance, labels) lives in the structure: reserved folders, node
-kinds, `.edges`, and front-matter machine keys (`source:`). Prose
-never says "see `.summary`" — the convention already knows.
-
-### Statuses (a defined set — not free text)
-
-`status` is a node's **workflow state** — how ongoing work on the
-node is observed, for projects that track one. It is one of these;
-all nuance lives in the description prose. Unknown statuses warn
-at crawl.
-
-| status | meaning |
-|---|---|
-| `scouting` | being scoped; no registered claims yet |
-| `probing` | probes in flight |
-| `registered` | preregistration frozen; awaiting a run |
-| `in-flight` | a run is executing right now |
-| `landed` | results landed and adjudicated |
-| `closed` | finished — negative or positive; content frozen |
-| `parked` | deliberately not pursued; findings preserved |
-| `superseded` | replaced by another node |
-| `user-gated` | waiting on the user's decision |
-| `dormant` | alive on mandate but no active work |
-
-### Node origin (a defined two-element set)
-
-`origin` says where the research comes from:
-
-- **`established`** — a pre-existing research field the work
-  sits within;
-- **`novel`** — a line of research the project itself opened.
-
-Anything else warns at crawl.
+The working texts (`.meta` bodies) speak **only the domain's
+language** — what the topic is, what is known, and what it means.
+Everything procedural (file locations, handles, visibility) lives
+in the structure: reserved folders, node kinds, `.edges`, and the
+front matter (`id`, `hide`). Prose never talks protocol — the
+convention already knows.
 
 ## GRAPH.json (project root)
 
@@ -263,12 +228,12 @@ Anything else warns at crawl.
     "startCollapsed": ["a-family/a-heavy-branch"]
   },
   "nodes": {
-    "computational-geometry/some-hypothesis": { "type": "hypothesis" },
-    "records/H040.md": { "type": "record", "title": "H040 — …" }
+    "computational-geometry/some-hypothesis": { "doc": "notes.md" },
+    "records/H040.md": {}
   },
   "edges": [
     {"from": "records/H040.md", "to": "computational-geometry/some-hypothesis",
-     "type": "records", "note": ""}
+     "type": "informs", "note": ""}
   ]
 }
 ```

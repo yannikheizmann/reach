@@ -17,7 +17,7 @@ from . import _shared
 # what counts as structure-language in prose: the names
 # the convention already knows, so saying them is noise
 _PROSE_STRUCT = re.compile(
-    r"(_literature/|\.summary|\.edges|GOAL\.md)")
+    r"(_literature/|\.edges|GOAL\.md)")
 _HEXISH = re.compile(r"^[0-9a-f]{6,}$")
 # every node kind that is presented as a research topic (a
 # titled box on the ring): the title and the abstract matter
@@ -46,7 +46,7 @@ def _meta_of(folder):
     return fm, title, body
 
 
-def _lint(root, g, findings, research=False):
+def _lint(root, g, findings):
     if not g.base:
         return
     for dirpath, dirnames, filenames in os.walk(g.base):
@@ -96,27 +96,9 @@ def _lint(root, g, findings, research=False):
                     "for what they investigate, not for counters"
                     % slug)
 
-        # -- workflow discipline: only relevant when the project
-        #    tracks ongoing RESEARCH (reach_check research=true);
-        #    a pure field representation may omit status/origin
-        if research and kind == "direction":
-            if not fm.get("status"):
-                say("suggestion", "no status — the live workflow "
-                    "state makes the programme observable")
-            if not fm.get("origin") and rel != ".":
-                say("suggestion", "no origin — established "
-                    "(pre-existing field) or novel (the agent's "
-                    "own line)?")
-        if kind == "direction" and fm.get("summary"):
-                say("suggestion", "front-matter `summary` on a "
-                    "research node — the summary is the text "
-                    "underneath; the key is not read")
-
         # -- prose hygiene: structure carries process
         for doc_name, doc_text in (
-                (".meta", body),
-                (".summary", crawler.read_text(
-                    os.path.join(dirpath, ".summary")) or "")):
+                (".meta", body),):
             hit = _PROSE_STRUCT.search(doc_text or "")
             if hit:
                 say("suggestion",
@@ -153,22 +135,17 @@ def _lint(root, g, findings, research=False):
     node), node abstracts (what shows on hover), slug hygiene,
     prose-vs-structure hygiene, and BibTeX completeness.
     Returns a verdict: clean, or a list of findings to fix. Run
-    this after every structural change until it reports clean.
-    status/origin discipline is audited only with research=true
-    (a project presenting a complete field may omit them).""",
+    this after every structural change until it reports clean.""",
     [("project", "string", "path to the project root (the folder "
       "containing _reach/, GOAL.md)", True),
      ("fetch", "boolean", "also fetch missing public abstracts "
       "like the real compile does (network; default false — "
-      "answer from the cache)", False),
-     ("research", "boolean", "additionally audit status/origin "
-      "discipline — only meaningful when the project tracks "
-      "ongoing research (default false)", False)])
-def reach_check(project, fetch=False, research=False):
+      "answer from the cache)", False)])
+def reach_check(project, fetch=False):
     root = _shared.resolve(project)
     g, lines = _shared.crawl(root, fetch=bool(fetch))
     findings = []
-    _lint(root, g, findings, research=bool(research))
+    _lint(root, g, findings)
 
     warn = [l for l in lines if l.startswith("warning")]
     out = ["# reach check — %s" % os.path.basename(root), ""]

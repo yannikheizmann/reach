@@ -133,7 +133,7 @@ export const Renderer = {
       : { w: t.chip.len, h: t.chip.thick };
   },
 
-  /** legend: one row per kind and per status actually in view */
+  /** legend: one row per kind actually in view */
   _legend(inView) {
     const t = this.t, P = t.profile;
     const sw = (body) =>
@@ -157,7 +157,6 @@ export const Renderer = {
       const round = ns.shape === "circle";
       return `<li>${sw(shape(ns, round ? 13 : 24, 13))}${esc(ns.kc.label)}</li>`;
     });
-    // statuses no longer have a visual channel (the border was it);
     // the legend shows kinds only
     return `<section><h4>Kind</h4><ul>${kinds.join("")}</ul></section>`;
   },
@@ -378,22 +377,18 @@ export const Renderer = {
     };
     // no depth fade: the camera is the reader's, every ring is
     // theirs to roam, so all of them wear full strength. The
-    // hover spine keeps its live dim — a node's ghost value
-    // carries only its own status fade (a parked one stays
-    // faded in any spine)
+    // hover spine keeps its live dim
     const opStr = (id, dimF = dimOf) => {
       const d = dimF(id);
-      const o = ((t.nodeStyle(m, id).ss.fade ?? 1) || 1) * d;
-      return o < 1 ? ` opacity="${+o.toFixed(3)}"` : "";
+      return d < 1 ? ` opacity="${+d.toFixed(3)}"` : "";
     };
     // the hover spine works LIVE, without a redraw: every drawn
     // element carries both of its possible strengths — the
     // full lit-spine one and the off-spine ghost — so a pointer
     // pass can flip them while the baked (selection) opacities
     // sleep underneath, untouched, and clear back to them
-    const ssFade = (id) => (t.nodeStyle(m, id).ss.fade ?? 1) || 1;
-    const fullOf = (id) => +ssFade(id).toFixed(3);
-    const ghostOf = (id) => +(ssFade(id) * DIM).toFixed(3);
+    const fullOf = (id) => 1;
+    const ghostOf = (id) => +DIM.toFixed(3);
     this.extentAt = {};
 
     // ---- the hub first: its radius feeds the fit and the trunks ----
@@ -647,18 +642,17 @@ export const Renderer = {
     }
 
     // ---- pass 3: draw the boxes at the ends of their paths ----
-    // fill = kind (+ origin), shape = kind, border + motion = status
-    const inView = { kind: new Map(), status: new Map() };
+    // fill = kind, shape = kind
+    const inView = { kind: new Map() };
     const theta = (this.rot || 0) * 180 / Math.PI;   // the turn, degrees
     const labs = [];   // label writer's source: base angle + spot of
     //                    every box, so the turn's flip can be
     //                    replayed per frame while the graph glides
     for (const pd of dims.values()) {
       const { n, p, lines, w, h, deg, sel, size } = pd;
-      const ns = t.nodeStyle(m, n.id), ss = ns.ss;
+      const ns = t.nodeStyle(m, n.id);
       const kc = famTint.get(n.id) || ns.kc;
       inView.kind.set(kc.label, ns);
-      if (ns.status) inView.status.set(ns.status, ns);
       // the graph has TURNED for the selection — a node whose
       // label would go past the vertical on screen flips around:
       // the box is symmetric, so it keeps its exact footprint
@@ -679,7 +673,6 @@ export const Renderer = {
       const badges = (pd.badges || []).map(s => {
         const ns2 = t.nodeStyle(m, s.id);
         inView.kind.set(ns2.kc.label, ns2);
-        if (ns2.status) inView.status.set(ns2.status, ns2);
         // the lift survives selection: the selected node's badges
         // (or the selected badge itself) stay presented as long
         // as the selection lasts — baked, not a hover fling
@@ -1351,7 +1344,7 @@ export const Renderer = {
       // them, not just the first), whitespace folds, a long
       // document ends at an ellipsis — the card is a breath,
       // the pane keeps the whole story
-      const raw = (n.summaryDoc || n.docText || "")
+      const raw = (n.docText || "")
         .replace(/^(?:#[^\n]*\n+)+/, "").replace(/\s+/g, " ").trim();
       const sum = raw.length > 300 ? raw.slice(0, 300) + " …" : raw;
       // the hint renders its markdown — fat, italic, code, the

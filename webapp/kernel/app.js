@@ -1312,7 +1312,7 @@ export class App {
       // a regular node whose breath carries a real ** pair —
       // never a literature one (its group is a badge); a stray
       // unmatched ** is honest markup, not a rendering failure
-      const breath = (n) => ((n.summaryDoc || n.docText ||
+      const breath = (n) => ((n.docText ||
         n.abstract || "")
         .replace(/^(?:#[^\n]*\n+)+/, "").replace(/\s+/g, " "))
         .slice(0, 300);
@@ -2201,7 +2201,7 @@ export class App {
     if (this._searchFields.has("title"))
       fld.push(["Title", mdText(n.paperTitle || n.title || "")]);
     if (this._searchFields.has("summary"))
-      fld.push(["Summary", mdText(n.docText || n.summary || "")]);
+      fld.push(["Summary", mdText(n.docText || "")]);
     if (this._searchFields.has("abstract")) {
       const lit = (m.children(n.id) || [])
         .find(c => c.endsWith("/_literature"));
@@ -2561,7 +2561,7 @@ export class App {
     this._update("focusmode");
   }
 
-  /** called by widgets: set of node ids to HIDE (e.g. type filters) */
+  /** called by widgets: set of node ids to HIDE (e.g. filters) */
   setFilter(hiddenIds, reason = "filter") {
     this.state.hidden = new Set(hiddenIds);
     this._update(reason);

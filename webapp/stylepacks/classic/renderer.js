@@ -138,13 +138,12 @@ export const Renderer = {
     const els = { nodes: [], edges: [] };
     for (const n of m.nodes()) {
       const size = t.node.sizeByDepth(n.depth || 0);
-      const status = t.status.match(n.status);
       els.nodes.push({
         data: {
           id: n.id, label: n.title, title: n.title,
-          size, color: t.node.typeColor(n.type),
-          border: status ? status.color : "#30363d",
-          kind: n.type || "", status: n.status || "",
+          size, color: t.node.typeColor(),
+          border: "#30363d",
+          kind: n.kind || "",
         } });
     }
     for (const e of m.edges()) {

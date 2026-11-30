@@ -27,7 +27,7 @@ export const reachWeb = {
     "--accent-2": "#6F5252",
     "--cream": "#FFEAA5",
     "--rose": "#DA8C8C",        // the reach accent (website --rose)
-    "--signal": "#E5482D",      // novel / added / active
+    "--signal": "#E5482D",      // the signal red (brand accent)
     "--shadow": "0 6px 20px rgba(42, 0, 0, .12)",
     "--shadow-side": "6px 0 24px rgba(42, 0, 0, .10)",
     "--shadow-side-l": "-6px 0 24px rgba(42, 0, 0, .10)",
@@ -74,10 +74,9 @@ export const reachWeb = {
   },
 
   // ---- the visual grammar: every channel carries one meaning ----
-  // FILL = kind (and origin): what a node is
+  // FILL = kind: what a node is
   kind: {
     direction:          { fill: "#A9C4E5", text: "#1F3B63", label: "research" },
-    "direction:novel":  { fill: "#F5B3A5", text: "#7A1A0A", label: "research · novel" },
     literature:         { fill: "#2E6B46", text: "#FFF7E0", label: "literature" },
     default:            { fill: "#A39090", text: "#2A0000", label: "other" },
   },
@@ -85,21 +84,6 @@ export const reachWeb = {
   shape: {
     direction: "rect", literature: "circle", default: "rect",
   },
-  // BORDER + MOTION = status: where a node stands in its life
-  status: {
-    "registered": { dash: "5 3",  width: 1.6, label: "registered · planned" },
-    "in-flight":  { dash: "",     width: 2.2, active: true, label: "in flight" },
-    "probing":    { dash: "",     width: 2.2, active: true, label: "probing" },
-    "landed":     { dash: "",     width: 1.1, label: "landed" },
-    "parked":     { dash: "1.5 3", width: 1.6, fade: 0.55, label: "parked" },
-    "closed":     { dash: "",     width: 2.4, label: "closed" },
-    default:      { dash: "",     width: 0,   label: "no status" },
-  },
-  // bundles (a _literature folder…) take the status of their
-  // contents, the most telling one winning
-  statusRank: ["in-flight", "probing", "registered", "parked",
-               "landed", "closed"],
-  active: "#E5482D",            // stroke color of active nodes
   link: {
     color: "rgba(42, 0, 0, 0.28)",      // tree connectors
     crossColor: "rgba(42, 0, 0, 0.32)",

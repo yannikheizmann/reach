@@ -18,13 +18,8 @@ const NODE_FIELDS = {
   id: "string", title: "string", depth: "number",
 };
 const OPTIONAL_FIELDS = {
-  parent: ["string", "null"], type: ["string", "null"],
+  parent: ["string", "null"],
   kind: ["string", "null"], uid: ["string", "null"],
-  origin: ["string", "null"],
-  summaryDoc: ["string", "null"], source: ["string", "null"],
-  goalDoc: ["string", "null"], contextDoc: ["string", "null"],
-  logDoc: ["string", "null"],
-  status: ["string", "null"], summary: ["string", "null"],
   docText: ["string", "null"], files: "array", isFile: "boolean",
   doc: ["string", "null"], path: "string",
 };
@@ -84,10 +79,6 @@ export class GraphModel {
     this._adj = new Map(); // id -> {out: [], in: []}
     for (const e of this.data.edges) this._addEdge(e);
     // derived sets
-    this.types = [...new Set(
-      this.nodes().map(n => n.type).filter(Boolean))].sort();
-    this.statuses = [...new Set(
-      this.nodes().map(n => n.status).filter(Boolean))].sort();
     this.edgeTypes = [...new Set(
       this.data.edges.map(e => e.type))].sort();
   }
@@ -158,8 +149,8 @@ export class GraphModel {
     return [...seen];
   }
 
-  /** simple case-insensitive substring search over title, summary,
-   *  status, type, id; returns ranked node list */
+  /** simple case-insensitive substring search over title and
+   *  id; returns ranked node list */
   search(q, limit = 30) {
     q = (q || "").trim().toLowerCase();
     if (!q) return [];
@@ -169,9 +160,6 @@ export class GraphModel {
       if (t.startsWith(q)) return 80;
       if (t.includes(q)) return 60;
       if ((n.id || "").toLowerCase().includes(q)) return 40;
-      if ((n.summary || "").toLowerCase().includes(q)) return 30;
-      if ((n.status || "").toLowerCase().includes(q)) return 20;
-      if ((n.type || "").toLowerCase().includes(q)) return 10;
       return -1;
     };
     return this.nodes()
@@ -182,27 +170,4 @@ export class GraphModel {
       .map(([, n]) => n);
   }
 
-  /** types of nodes in a set (for legends that reflect reality) */
-  typesIn(ids) {
-    return [...new Set(
-      ids.map(i => this.get(i)).filter(Boolean)
-        .map(n => n.type).filter(Boolean))].sort();
-  }
-
-  /** The FRONTIER — derived, never stored (today's frontier is
-   *  tomorrow's landed): agent-created lines of work (origin
-   *  novel) that are (a) research directions, (b) leaves — no
-   *  subfield children — and (c) currently pursued (live status).
-   *  Landed/closed novel nodes stay novelty nodes but leave the
-   *  frontier. */
-  frontierNodes() {
-    const LIVE = new Set(["scouting", "probing", "registered",
-                          "in-flight"]);
-    return this.nodes().filter(n =>
-      n.origin === "novel"
-      && (n.kind === "direction" || n.kind === "experiment")
-      && LIVE.has(n.status)
-      && !this.nodes().some(c => c.parent === n.id
-                             && c.kind === "direction"));
-  }
 }

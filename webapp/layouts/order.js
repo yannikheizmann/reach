@@ -50,7 +50,6 @@ function subtreeVectors(model, o) {
     const tf = new Map();
     const add = (s, w) => { for (const t of tokens(s)) tf.set(t, (tf.get(t) || 0) + w); };
     add(n.title, 3);
-    add(n.summary, 1);
     add(String(n.docText || "").slice(0, o.textChars), 1);
     own.set(n.id, tf);
     for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);

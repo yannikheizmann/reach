@@ -55,23 +55,15 @@ export const Theme = {
         return "#" + [ch(0), ch(8), ch(4)]
           .map(v => v.toString(16).padStart(2, "0")).join("");
       },
-      // the full visual of a node: fill/text from kind (+ origin),
+      // the full visual of a node: fill/text from kind,
       // shape from kind, border + motion from status (bundles take
       // the most telling status of their contents)
       nodeStyle(model, id) {
         const n = model.get(id);
-        const kc = (n.origin === "novel" && PROFILE.kind[n.kind + ":novel"])
-          || PROFILE.kind[n.kind] || PROFILE.kind.default;
-        let st = n.status;
-        if (!st && model.hasChildren(id)) {
-          const seen = new Set(model.subtree(id)
-            .map(c => (model.get(c) || {}).status).filter(Boolean));
-          st = PROFILE.statusRank.find(x => seen.has(x)) || null;
-        }
-        const ss = PROFILE.status[st] || PROFILE.status.default;
-        return { kc, status: st || null, ss,
+        const kc = PROFILE.kind[n.kind] || PROFILE.kind.default;
+        return { kc,
           shape: PROFILE.shape[n.kind] || PROFILE.shape.default,
-          stroke: ss.active ? PROFILE.active : kc.text };
+          stroke: kc.text };
       },
       profile: PROFILE,
       // the title color on a family fill: a darker hue of that
@@ -121,8 +113,6 @@ export const Theme = {
         return "#" + [ch(0), ch(8), ch(4)]
           .map(v => v.toString(16).padStart(2, "0")).join("");
       },
-      activeStatuses: Object.keys(PROFILE.status)
-        .filter(k => PROFILE.status[k].active),
       hub: PROFILE.hub,
       chip: {                  // attribute satellites: small colored
         len: 20, thick: 9,     // chips, no text — the kind is read
