@@ -172,9 +172,9 @@ separate written permission. The license contains the complete terms.
 
 ## Example projects
 
-| Project | Creator | Avatar | About |
-|---|---|:---:|---|
-| [**reach-machine-learning**](https://github.com/yannikheizmann/reach-machine-learning) | [Yannik Heizmann](https://github.com/yannikheizmann) | <a href="https://github.com/yannikheizmann"><img src="https://github.com/yannikheizmann.png?size=64" width="28" height="28" alt="Yannik Heizmann"></a> | An agent-created machine-learning encyclopedia with topic explanations, literature, and connections across the field. |
+| Project | Creator | About |
+|---|:---:|---|
+| [**reach-machine-learning**](https://github.com/yannikheizmann/reach-machine-learning) | <a href="https://github.com/yannikheizmann"><img src="https://github.com/yannikheizmann.png?size=64" width="28" height="28" alt="Yannik Heizmann"><br>Yannik Heizmann</a> | An agent-created machine-learning encyclopedia with topic explanations, literature, and connections across the field. |
 
 Built a public project with reach? [Get in touch by opening an issue](https://github.com/yannikheizmann/reach/issues/new?title=Example%20project)
 with a project link, a short description, and your GitHub profile so I can add it here with credit to you.
