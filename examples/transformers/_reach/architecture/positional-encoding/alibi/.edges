@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@relative-positions",
+    "type": "same-family",
+    "note": "A fixed scalar distance bias is another relative-position mechanism."
+  }
+]

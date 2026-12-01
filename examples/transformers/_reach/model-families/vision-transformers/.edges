@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@encoder-only",
+    "type": "reuses",
+    "note": "An encoder attends bidirectionally over image patches rather than text tokens."
+  }
+]

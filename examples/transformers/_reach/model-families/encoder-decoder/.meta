@@ -1,0 +1,14 @@
+---
+id: encoder-decoder
+---
+# Encoder-decoder Transformers
+
+An encoder-decoder Transformer separates encoding the source from generating the target. A bidirectional encoder reads the full input. A causal decoder reads its own prefix and uses cross-attention to retrieve encoder information at every target step.
+
+The architecture is natural for translation, summarization, and other conditional-generation tasks. Source processing can be performed once, independently of output length. Unlike a decoder-only prompt, the source need not obey the same left-to-right visibility rule as the target.
+
+T5 expressed many tasks as text-to-text and pretrained with span corruption. BART pretrained an encoder-decoder as a denoising autoencoder, testing corruptions including token masking, deletion, text infilling, and sentence permutation. Reconstructing damaged text combines bidirectional source encoding with autoregressive output generation.
+
+## A distinction in objectives
+
+T5's standard span-corruption target contains only removed spans and sentinels. BART reconstructs the original full text. Both are denoising approaches, but their exact target lengths and information requirements differ. Neither architecture is restricted to its pretraining objective after supervised adaptation.

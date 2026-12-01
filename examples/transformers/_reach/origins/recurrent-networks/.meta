@@ -1,0 +1,12 @@
+---
+id: recurrent-networks
+---
+# Recurrent networks
+
+A recurrent neural network updates a hidden state as it reads a sequence: $h_t=f(W_hh_{t-1}+W_xx_t+b)$. The same parameters are reused at every position. This gives variable-length sequences a natural representation, but computing $h_t$ requires $h_{t-1}$, limiting parallelism during training.
+
+## Long dependencies
+
+Backpropagation through time repeatedly multiplies state-transition Jacobians. Their products can shrink or grow rapidly, producing vanishing or exploding gradients. Bengio, Simard, and Frasconi analyzed why this makes learning long-term dependencies difficult. Long short-term memory introduced gated memory cells with an additive state path to reduce that difficulty; it does not remove sequential execution.
+
+An RNN connects distant positions through many recurrent transitions. Self-attention instead allows a direct read from one position to another. That shorter path trades the recurrent state's compactness for a potentially large attention computation. Recurrence is not inherently obsolete: compact streaming state can still be valuable when storage or latency matters.

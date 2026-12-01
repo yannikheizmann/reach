@@ -1,0 +1,16 @@
+---
+id: relative-positions
+---
+# Relative positions
+
+Relative position methods describe the relationship between two positions rather than attaching only an absolute index to each token. Shaw, Uszkoreit, and Vaswani add learned representations of clipped relative distances to attention keys and values.
+
+$$e_{ij}=\frac{q_i^\top(k_j+a^K_{ij})}{\sqrt{d_k}},\qquad a^K_{ij}=w^K_{\operatorname{clip}(j-i,-k,k)}.$$
+
+The same distance representation can be reused wherever a token pair occurs, making translation of a pattern along the sequence more natural. Distances beyond the clipping radius share a representation, limiting the number of learned relative parameters.
+
+## A family of mechanisms
+
+Relative position is a principle, not one formula. Learned distance vectors, rotary transformations of queries and keys, and additive distance biases expose pairwise displacement differently. Their costs and extrapolation behavior differ too.
+
+Clipping makes the representation defined for longer sequences, but distant positions become indistinguishable by their clipped distance alone. Longer-context evaluation is still required; an unbounded input domain is not proof of reliable length generalization.

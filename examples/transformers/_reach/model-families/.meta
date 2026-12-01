@@ -1,0 +1,16 @@
+---
+id: model-families
+---
+# Model families
+
+Transformer families differ primarily in information flow and training. An encoder produces bidirectional contextual representations. A causal decoder produces a distribution over the next token. An encoder-decoder conditions a generated sequence on a separately encoded source.
+
+| Family | Attention pattern | Typical strength | Representative models |
+| --- | --- | --- | --- |
+| Encoder-only | Bidirectional self-attention | Representations and extraction | BERT, RoBERTa |
+| Decoder-only | Causal self-attention | Prompted continuation and generation | GPT, LLaMA |
+| Encoder-decoder | Bidirectional source, causal target, cross-attention | Conditional generation | T5, BART |
+
+These are useful defaults, not strict task boundaries. A decoder can classify, an encoder can support retrieval, and an encoder-decoder can answer questions. Training data, scale, objective, and evaluation matter alongside architecture.
+
+Vision Transformers show that token sequences need not be text. Mixture-of-experts models change how feed-forward capacity is allocated and can be combined with more than one encoder-decoder choice; they are not a fourth visibility pattern.

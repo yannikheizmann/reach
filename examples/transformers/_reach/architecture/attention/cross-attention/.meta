@@ -1,0 +1,16 @@
+---
+id: cross-attention
+---
+# Cross-attention
+
+Cross-attention reads one sequence using queries from another. In an encoder-decoder Transformer, decoder states $Y$ generate queries, while encoder outputs $X$ generate keys and values.
+
+$$Q=YW^Q,\qquad K=XW^K,\qquad V=XW^V.$$
+
+The resulting matrix has one row per target position and one column per source position, so source and target lengths need not match. Each target position retrieves source information relevant to its current decoding state. The encoder can read the whole source bidirectionally; only the decoder's self-attention must be causal for left-to-right generation.
+
+## What stays fixed during decoding
+
+For a fixed source, encoder outputs and their projected keys and values can be computed once and reused across target steps. Decoder queries change as output grows. This differs from the decoder self-attention cache, which grows with newly generated tokens.
+
+Cross-attention is the closest Transformer counterpart of recurrent translation alignment. Its defining property is the separation of query source from key-value source, not that either sequence must be text.

@@ -1,0 +1,16 @@
+---
+id: alibi
+---
+# ALiBi
+
+Attention with Linear Biases, or ALiBi, adds a fixed distance penalty to attention logits instead of adding positional embeddings to token vectors. In causal attention, head $h$ uses a positive slope $m_h$:
+
+$$e^{(h)}_{ij}=\frac{q_i^\top k_j}{\sqrt{d_k}}-m_h(i-j),\qquad j\leq i.$$
+
+Heads receive different slopes. Steeper penalties favor nearby tokens; gentler slopes permit longer-range reads. Content scores can still overcome the bias, so this is a preference rather than a hard window.
+
+![Four causal ALiBi penalty matrices with increasingly gentle head slopes](alibi.svg)
+
+*Exact bias values for heads 1, 3, 5, and 8 of an eight-head schedule, using a shared color scale. White cells above the diagonal are masked future positions, not zero-penalty reads.*
+
+Press, Smith, and Lewis demonstrated useful train-short, test-long behavior on language modeling, including training at length 1,024 and evaluating at 2,048. The distance formula is defined at arbitrary length; its empirical success remains tied to the tested tasks, models, and length ranges. It is not a guarantee of unlimited context.

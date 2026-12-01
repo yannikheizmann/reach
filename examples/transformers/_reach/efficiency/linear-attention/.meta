@@ -1,0 +1,16 @@
+---
+id: linear-attention
+---
+# Linear attention
+
+Kernelized linear attention replaces or approximates softmax similarity with a feature inner product, $\operatorname{sim}(q,k)=\phi(q)^\top\phi(k)$. Associativity then avoids building every pairwise score:
+
+$$o_i=\frac{\phi(q_i)^\top\left(\sum_j\phi(k_j)v_j^\top\right)}{\phi(q_i)^\top\left(\sum_j\phi(k_j)\right)}.$$
+
+For fixed feature width and value dimension, the sums can be accumulated in time linear in sequence length. In the causal version, prefix summaries update incrementally, giving the computation a recurrent-state interpretation.
+
+Katharopoulos and colleagues used a positive feature map to define a linear attention alternative. Performer developed random-feature approximations to softmax attention. These are related strategies, not identical claims of exact equivalence to ordinary softmax attention.
+
+## What changed?
+
+The feature map or finite-rank approximation changes expressivity, approximation error, and numerical behavior. State size depends on feature and value dimensions even when constant in context length. A favorable complexity bound must be weighed against quality at the target task and the feature width required to achieve it.

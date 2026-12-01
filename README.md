@@ -70,7 +70,7 @@ a person can take in at a glance.
 
 A project is a folder tree. Each folder that holds a `.meta` file
 is a topic; its subfolders are its subtopics, one ring further out.
-This is `attention/.meta` from the example project:
+This is `attention/.meta` from the Deep Learning example:
 
 ```markdown
 ---
@@ -95,23 +95,26 @@ covers the full format.
 ## Quickstart
 
 reach needs Python 3.9+ and [uv](https://docs.astral.sh/uv/). It
-has no other dependencies. The repository includes an example
-project on deep learning in [`examples/deep-learning`](examples/deep-learning).
+has no other dependencies. Start with the Transformer example in
+[`examples/transformers`](examples/transformers).
 
 ```sh
 git clone https://github.com/yannikheizmann/reach.git
 cd reach
-uv run reach examples/deep-learning -o webapp --serve
+uv run reach examples/transformers -o webapp --serve
 ```
 
 The graph opens at `http://127.0.0.1:8734`. Replace
-`examples/deep-learning` with the path to your own project. Without
+`examples/transformers` with the path to your own project. Without
 `--serve`, reach writes the webapp only; `webapp/index.html` then
 opens directly from disk.
 
 To look around before installing, open the
 [live demo](https://yannikheizmann.github.io/reach/demo/), which runs
 the same example in the browser.
+
+The [Deep Learning example](examples/deep-learning) is also included.
+It is the project shown in the trailer and documentation recordings.
 
 ## For agents
 

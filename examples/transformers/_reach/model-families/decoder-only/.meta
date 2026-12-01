@@ -1,0 +1,14 @@
+---
+id: decoder-only
+---
+# Decoder-only models
+
+A decoder-only language model stacks causal self-attention blocks and predicts the next token. Unlike the original translation decoder, it has no encoder-decoder cross-attention. A prompt and its continuation occupy one sequence, separated by formatting or special tokens rather than distinct networks.
+
+GPT established generative pretraining followed by task adaptation. GPT-2 emphasized task behavior from text continuation; GPT-3 studied zero-, one-, and few-shot prompting without parameter updates at evaluation time. LLaMA combined established architectural and training choices, including rotary positions, RMSNorm, and gated feed-forward layers, with substantial token budgets.
+
+## In-context is not fine-tuning
+
+Few-shot examples in a prompt change activations and conditional predictions while leaving weights fixed. Fine-tuning changes parameters across training steps. Both can improve task performance, but have different costs, persistence, and failure modes.
+
+LLaMA-13B's reported performance relative to GPT-3 175B on many benchmarks illustrates why parameter count alone is a poor proxy for quality. Data exposure, evaluation choices, and training recipe matter. It does not establish superiority on every task or under every prompting setup.

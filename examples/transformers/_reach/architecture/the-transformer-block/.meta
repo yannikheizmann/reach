@@ -1,0 +1,18 @@
+---
+id: the-transformer-block
+---
+# The Transformer block
+
+A block alternates communication between tokens with computation within each token. Self-attention mixes positions; the feed-forward network changes each position's features. Residual paths preserve the outer model dimension so blocks can be stacked.
+
+In a common pre-normalized decoder block, suppressing dropout,
+
+$$U=X+\operatorname{MHA}(\operatorname{LN}(X)),\qquad Y=U+\operatorname{FFN}(\operatorname{LN}(U)).$$
+
+![Pre-normalized block with attention, feed-forward computation, and two residual additions](block.svg)
+
+*A schematic of the equations, not a trained activation trace. A decoder's attention is causally masked. An encoder-decoder decoder also inserts a cross-attention sublayer, which is not shown here.*
+
+The original Transformer instead applied layer normalization after each residual addition. Modern pre-norm stacks usually include a final normalization after the last block. These orderings share components but have different optimization behavior.
+
+Depth repeatedly refines contextual representations: early layers need not settle a token's meaning permanently. The residual stream carries accumulated updates forward, while attention and feed-forward sublayers read from and write into that shared representation.

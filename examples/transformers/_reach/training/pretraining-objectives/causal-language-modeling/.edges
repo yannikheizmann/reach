@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@causal-masking",
+    "type": "reuses",
+    "note": "The mask prevents the next-token predictor from seeing its target."
+  }
+]

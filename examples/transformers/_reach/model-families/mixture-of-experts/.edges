@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@feed-forward-network",
+    "type": "reuses",
+    "note": "Each selected expert is a position-wise feed-forward network."
+  }
+]

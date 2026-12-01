@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@attention-for-alignment",
+    "type": "follows",
+    "note": "Decoder queries retrieve different encoder states for each output position."
+  }
+]

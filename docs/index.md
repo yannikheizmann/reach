@@ -11,9 +11,11 @@ through MCP tools.
 
 ![The reach webapp showing the example project on deep learning.](assets/demo/graph.png)
 
-The example shown is [`examples/deep-learning`](https://github.com/yannikheizmann/reach/tree/main/examples/deep-learning)
-in the repository. It also runs as a [live demo](demo/) in the
-browser.
+The screenshot, trailer, and documentation recordings use
+[`examples/deep-learning`](https://github.com/yannikheizmann/reach/tree/main/examples/deep-learning).
+The [live demo](demo/) runs the more detailed
+[`examples/transformers`](https://github.com/yannikheizmann/reach/tree/main/examples/transformers)
+project. Both examples are included in the repository.
 
 ## Guides
 

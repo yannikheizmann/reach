@@ -1,0 +1,18 @@
+---
+id: scaled-dot-product-attention
+---
+# Scaled dot-product attention
+
+For $Q\in\mathbb{R}^{n_q\times d_k}$, $K\in\mathbb{R}^{n_k\times d_k}$, and $V\in\mathbb{R}^{n_k\times d_v}$, attention returns one value mixture per query.
+
+$$A=\operatorname{softmax}_{\mathrm{row}}\left(QK^\top/\sqrt{d_k}+M\right),\qquad O=AV.$$
+
+The score matrix has shape $n_q\times n_k$; the output has shape $n_q\times d_v$. In self-attention, all three projections originate from the same sequence, although the learned projection matrices differ.
+
+## Why the square root?
+
+If query and key coordinates are independent with zero mean and unit variance, their dot product has variance $d_k$. Dividing by $\sqrt{d_k}$ keeps score variance near one under those assumptions, reducing softmax saturation as dimension grows. Learned activations need not satisfy the assumptions exactly; this is an initialization-scale argument, not a universal guarantee.
+
+![Largest softmax weight versus key dimension, for scaled and unscaled random dot products](scaling.svg)
+
+*Computed illustration: 32 independent Gaussian keys per query and 2,000 trials per dimension. Without scaling, larger dimensions increasingly produce concentrated reads. These are synthetic inputs, not measurements from a trained model.*

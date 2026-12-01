@@ -1,0 +1,12 @@
+---
+id: tokens-and-embeddings
+---
+# Tokens and embeddings
+
+Language models operate on token IDs, not words directly. Subword tokenizers trade vocabulary size against sequence length: frequent pieces receive dedicated symbols, while rarer strings split into smaller parts. Byte-pair encoding repeatedly merges frequent adjacent symbols. SentencePiece learns a tokenizer from raw text and supports both BPE and unigram approaches; it is not a synonym for BPE.
+
+## From symbols to vectors
+
+An embedding table $E\in\mathbb{R}^{|\mathcal V|\times d}$ maps token $t_i$ to row $E_{t_i}$. An output projection maps a final hidden vector back to vocabulary logits. Weight tying shares the input embedding matrix with that output projection, reducing parameters and coupling how tokens are read and predicted.
+
+Tokenization affects cost and evaluation. A language or notation that splits into more pieces consumes more context and attention work. Per-token losses are not directly comparable across tokenizers. Embeddings alone also carry no sequence order: order must enter through positions, masks, or another structural signal.

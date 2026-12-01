@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@sequence-to-sequence",
+    "type": "follows",
+    "note": "A decoder retrieves source states instead of relying on one fixed vector."
+  }
+]

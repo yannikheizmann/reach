@@ -1,0 +1,12 @@
+---
+id: attention
+---
+# Attention
+
+Attention is a content-addressed read. A query asks what information is useful, keys describe candidate locations, and values supply the information returned. Softmax turns compatibility scores into nonnegative weights that sum to one over visible keys.
+
+The weights are input-dependent. Unlike a fixed convolution, the read pattern can connect any visible pair of positions and can change for every example. Unlike a recurrent update, all queries in a training sequence can be evaluated together.
+
+Four distinctions are useful. **Scaled dot-product attention** specifies the score and read operation. **Multi-head attention** runs several learned projections in parallel. **Causal masking** restricts visibility. **Cross-attention** takes queries from one sequence and keys and values from another. A Transformer combines these choices; no single choice describes the whole architecture.
+
+Attention weights are only one intermediate quantity. Values, output projections, residual paths, and later layers determine how a high weight affects a final prediction. A visible alignment is not automatically a causal explanation.

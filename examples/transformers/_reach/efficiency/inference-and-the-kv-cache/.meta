@@ -1,0 +1,18 @@
+---
+id: inference-and-the-kv-cache
+---
+# Inference and the KV cache
+
+During causal generation, earlier tokens' keys and values remain valid when a new token is appended. A key-value cache stores them so the next decoding step projects only the new token rather than recomputing the whole prefix. The new query still reads the growing cache.
+
+With $L$ layers, $h_{kv}$ key-value heads, head dimension $d_h$, context $n$, and $b$ bytes per stored number, cache size per sequence is approximately
+
+$$B_{\mathrm{KV}}=2Lh_{kv}d_hnb.$$
+
+![KV cache size for multi-head, grouped-query, and multi-query attention](kvcache.svg)
+
+*Analytic storage at 32 layers, head dimension 128, and 16-bit keys and values. At 4,096 tokens, 32 KV heads need 2 GiB per sequence, before weights, activations, allocator overhead, or batching.*
+
+Multi-query attention shares one key-value head across query heads. Grouped-query attention uses several groups as a quality-efficiency compromise. PagedAttention manages cache blocks to reduce allocation waste and enable sharing. Speculative decoding targets another bottleneck: a cheaper model proposes tokens and a target model verifies them in parallel, with an acceptance scheme that preserves the target distribution under the algorithm's assumptions.
+
+These techniques are complementary, but caching does not make generation constant-cost: each ordinary decoding step still reads attention information from an increasing prefix.

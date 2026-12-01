@@ -1,0 +1,14 @@
+---
+id: flash-attention
+---
+# FlashAttention
+
+FlashAttention computes dense softmax attention without storing its full score and probability matrices in slow GPU high-bandwidth memory. It tiles queries, keys, and values into fast on-chip memory and uses an online softmax to combine partial results with the correct normalization.
+
+For logits $z_j$, an online algorithm tracks a running maximum $m$, a rescaled sum $\ell=\sum_j\exp(z_j-m)$, and a similarly rescaled weighted-value accumulator. When the maximum changes, earlier accumulators are adjusted before merging the next tile. This preserves the full softmax result up to floating-point differences.
+
+## Exact attention, better data movement
+
+The algorithm reduces intermediate storage and memory traffic, not the quadratic number of dense query-key interactions. Its backward pass recomputes selected quantities instead of retaining the entire attention matrix. FlashAttention-2 improves work partitioning and parallelism to use GPU resources more effectively.
+
+Runtime improvements depend on hardware, sequence length, head dimension, precision, and surrounding kernels. The conceptual distinction is exactness: unlike sparse or approximate linear attention, this optimization need not change the attention function.

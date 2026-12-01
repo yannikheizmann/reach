@@ -1,0 +1,14 @@
+---
+id: masked-language-modeling
+---
+# Masked language modeling
+
+Masked language modeling trains a network to recover selected token identities from surrounding context. Unlike causal prediction, a masked position can use information both before and after it. BERT selects 15% of WordPiece positions; among those, 80% become a mask symbol, 10% a random token, and 10% remain unchanged. The loss is computed only on selected positions.
+
+## Why not mask every selected token?
+
+Random and unchanged cases reduce dependence on a special symbol absent from ordinary downstream inputs. BERT also used a next-sentence prediction objective. That second objective is not a defining requirement of masked modeling, and later recipes removed it.
+
+The resulting encoder is well suited to producing contextual representations for classification, extraction, and retrieval adaptation. It does not directly define the same left-to-right sequence probability as a causal model. Predicting all masked positions independently in one pass also differs from modeling their full joint conditional distribution.
+
+Bidirectional context is an information-flow choice with practical benefits, not a statement that the model has a universally richer understanding of language.

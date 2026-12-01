@@ -1,0 +1,18 @@
+---
+id: preference-learning
+---
+# Preference learning and RLHF
+
+Reinforcement learning from human feedback replaces a hand-written reward with a model learned from judgments. In the InstructGPT pipeline, supervised demonstrations first adapted a language model. Annotators then ranked candidate responses, a reward model learned those preferences, and reinforcement learning optimized the policy with a penalty for moving too far from a reference policy.
+
+A common pairwise reward-model loss is
+
+$$\mathcal L_r=-\mathbb E\log\sigma\big(r_\phi(x,y_w)-r_\phi(x,y_l)\big),$$
+
+where $y_w$ is preferred over $y_l$ for prompt $x$. Christiano and colleagues developed preference-based reward learning for deep reinforcement learning before its prominent use in language-model post-training.
+
+## What improved, and what did not follow
+
+Ouyang and colleagues reported that labelers preferred outputs of a 1.3-billion-parameter InstructGPT model over those of the 175-billion-parameter base GPT-3 on their evaluation distribution. This is evidence about preference under that process, not superiority on every capability.
+
+Reward misspecification, annotator disagreement, and reward exploitation remain central limitations. Preference optimization is not synonymous with complete alignment.

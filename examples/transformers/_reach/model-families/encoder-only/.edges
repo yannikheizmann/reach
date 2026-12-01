@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@masked-language-modeling",
+    "type": "reuses",
+    "note": "Bidirectional pretraining predicts selected hidden tokens."
+  }
+]

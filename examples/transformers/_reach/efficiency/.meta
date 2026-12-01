@@ -1,0 +1,14 @@
+---
+id: efficiency
+---
+# Efficiency
+
+Efficient Transformers address several bottlenecks. Long sequences make pairwise attention arithmetic quadratic. Naive implementations also store large intermediate matrices. Autoregressive serving adds a growing key-value cache and repeatedly moves model and cache data through memory.
+
+These are not the same problem. Sparse attention changes which token pairs interact. Linear attention changes the kernel or approximation so products can be regrouped. FlashAttention computes the same dense softmax attention while reducing slow-memory traffic and intermediate storage. Key-value sharing and cache management target decoding rather than the original full-sequence training computation.
+
+## Compare the right quantities
+
+Asymptotic complexity does not determine wall-clock speed alone. Sequence length, model width, GPU architecture, batch size, numerical precision, and kernel quality matter. An approximate linear-time method can lose to an optimized quadratic kernel at practical lengths.
+
+Useful comparisons report predictive quality, runtime, memory, and hardware together. Lower activation memory does not imply fewer model parameters, and fewer active parameters do not guarantee lower serving latency.

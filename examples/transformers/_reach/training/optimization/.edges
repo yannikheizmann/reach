@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@normalization",
+    "type": "reuses",
+    "note": "Normalization placement affects gradient behavior and practical warmup requirements."
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@causal-language-modeling",
+    "type": "reuses",
+    "note": "The model defines a sequence distribution through next-token prediction."
+  }
+]

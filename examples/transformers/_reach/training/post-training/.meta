@@ -1,0 +1,14 @@
+---
+id: post-training
+---
+# Post-training
+
+Pretraining learns a broad predictive model. Post-training changes how that model responds in selected settings. Supervised instruction tuning teaches desired input-output behavior; preference optimization uses judgments between alternative responses; parameter-efficient adaptation reduces how much of the model must be updated or stored per task.
+
+These methods operate on different axes. Instruction tuning describes training examples. Reinforcement learning from human feedback describes a feedback and optimization pipeline. LoRA describes a parameterization of weight updates. One adaptation process can combine instruction data with LoRA, or use instruction tuning before preference optimization.
+
+## What the feedback establishes
+
+Human preference is a measurement process with an annotator population, instructions, candidate outputs, and a prompt distribution. Improving that metric can be useful without demonstrating general reliability, factuality, or agreement with every user's values. Models may exploit imperfections in a learned reward signal.
+
+The focus here is the historical instruction-tuning, RLHF, and low-rank adaptation recipes. It does not cover every later preference loss, safety intervention, or evaluation framework.

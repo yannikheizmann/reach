@@ -1,0 +1,12 @@
+[
+  {
+    "to": "@causal-language-modeling",
+    "type": "reuses",
+    "note": "The circuit exploits earlier token associations to improve next-token predictions."
+  },
+  {
+    "to": "@residual-connections",
+    "type": "reuses",
+    "note": "Head composition passes features through the residual stream."
+  }
+]

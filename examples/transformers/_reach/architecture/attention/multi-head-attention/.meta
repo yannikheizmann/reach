@@ -1,0 +1,14 @@
+---
+id: multi-head-attention
+---
+# Multi-head attention
+
+Multi-head attention learns several ways to compare and combine positions. Each head has separate query, key, and value projections; their results are concatenated and projected back to model width.
+
+$$H_i=\operatorname{Attention}(XW_i^Q,XW_i^K,XW_i^V),\qquad \operatorname{MHA}(X)=[H_1;\ldots;H_h]W^O.$$
+
+The semicolon denotes concatenation along features, not sequence positions. Typically each head has width $d/h$, so concatenation restores total width $d$. Multiple heads can learn different relations simultaneously, such as local context and long-distance dependencies.
+
+## Capacity is not a head label
+
+Heads are not assigned semantic roles in advance, and some may be redundant. Even a recognizable attention pattern does not identify everything the head computes: value and output projections matter too. At fixed model width, increasing head count does not simply multiply the leading arithmetic by $h$, because each head becomes narrower. Materializing all attention matrices still requires $hn^2$ weights per layer. Sharing key-value heads during inference changes that memory trade-off without removing query heads.

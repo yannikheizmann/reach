@@ -1,0 +1,14 @@
+---
+id: the-quadratic-cost
+---
+# The quadratic cost
+
+For sequence length $n$ and width $d$, dense attention forms $n^2$ pairwise scores and combines values, using $O(n^2d)$ arithmetic. A naive implementation materializes $O(hn^2)$ weights across $h$ heads per layer. Projection and feed-forward work instead scale as $O(nd^2)$.
+
+Using two FLOPs per multiply-add, standard multi-head attention, and a two-matrix feed-forward hidden width $4d$, the attention matrix products cost about $4n^2d$ FLOPs and the other dense matrix products about $24nd^2$ per block.
+
+![Fraction of block matrix-multiplication FLOPs spent on attention as context length increases](cost.svg)
+
+*Analytic estimate at $d=4096$, omitting softmax, normalization, biases, and elementwise operations. Attention passes half of this forward-pass cost at $n=6d=24,576$. Gated feed-forward widths or shared key-value projections change the constants.*
+
+At 32,768 tokens, one full 16-bit score matrix is 2 GiB per head. Causal masking removes roughly half the meaningful pairs but not the quadratic asymptotic growth. FlashAttention avoids storing that matrix in GPU high-bandwidth memory; it does not eliminate quadratic dense-attention arithmetic.

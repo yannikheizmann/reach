@@ -1,0 +1,16 @@
+---
+id: mixture-of-experts
+---
+# Mixture of experts
+
+A sparse mixture-of-experts layer replaces one feed-forward network with several expert networks and a learned router. Each token activates only a small subset of experts, allowing total parameter count to grow faster than per-token arithmetic.
+
+$$y(x)=\sum_{e\in\operatorname{TopK}(g(x))}p_e(x)\,\operatorname{FFN}_e(x).$$
+
+The exact routing weights and normalization depend on implementation. Shazeer and colleagues demonstrated sparsely gated experts at large scale; Switch Transformer simplified routing to one expert per token and studied scaling the approach in Transformer models.
+
+## Sparse computation is not free capacity
+
+Load-balancing objectives discourage routing all tokens to a few experts. Finite expert capacity may require dropping or rerouting overflow tokens. Distributed systems must exchange token activations across devices, introducing communication costs not visible in active-parameter counts.
+
+MoE changes how feed-forward capacity is allocated, not whether attention is causal or bidirectional. A model can have many more total parameters than a dense counterpart while using similar active computation, but memory capacity, bandwidth, and serving complexity can still increase substantially.

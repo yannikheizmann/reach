@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@attention-for-alignment",
+    "type": "follows",
+    "note": "Transformer attention builds on content-based reading in neural translation."
+  }
+]

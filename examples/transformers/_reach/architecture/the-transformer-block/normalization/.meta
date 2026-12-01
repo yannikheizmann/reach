@@ -1,0 +1,20 @@
+---
+id: normalization
+---
+# Layer normalization and RMSNorm
+
+Layer normalization rescales each token's feature vector using statistics across its features, not across examples in a batch:
+
+$$\operatorname{LN}(x)=\gamma\odot\frac{x-\mu(x)}{\sqrt{\sigma^2(x)+\epsilon}}+\beta.$$
+
+Learned $\gamma$ and $\beta$ restore per-feature scale and offset. Unlike batch normalization, the operation does not need running batch statistics and behaves naturally on variable-length sequences.
+
+## Before or after the residual addition?
+
+The original post-norm arrangement is $\operatorname{LN}(x+F(x))$. Pre-norm instead uses $x+F(\operatorname{LN}(x))$, leaving the residual path unnormalized inside each sublayer. Xiong and colleagues analyzed initialization-time gradient behavior and explained why pre-norm can reduce dependence on careful warmup. This does not make warmup unnecessary in every setup.
+
+RMSNorm drops mean subtraction and typically the additive shift:
+
+$$\operatorname{RMSNorm}(x)=\gamma\odot\frac{x}{\sqrt{d^{-1}\sum_i x_i^2+\epsilon}}.$$
+
+It preserves rescaling while simplifying computation. LayerNorm and RMSNorm are not mathematically interchangeable: invariance to shifting every feature by the same constant differs.

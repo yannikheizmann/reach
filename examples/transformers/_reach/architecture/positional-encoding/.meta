@@ -1,0 +1,18 @@
+---
+id: positional-encoding
+---
+# Positional encoding
+
+Unmasked self-attention without positional signals is permutation-equivariant: reordering inputs reorders outputs in the same way. It does not independently recover the original order. Position-dependent embeddings, relative attention terms, or a structural mask must break that symmetry.
+
+The original Transformer added a sinusoidal vector to each token embedding:
+
+$$\operatorname{PE}(p,2i)=\sin\!\left(p/10000^{2i/d}\right),\qquad \operatorname{PE}(p,2i+1)=\cos\!\left(p/10000^{2i/d}\right).$$
+
+![Sinusoidal positional encoding for 100 positions and 128 dimensions](sinusoidal.svg)
+
+*Exact evaluation of the original formula. Low-index dimensions oscillate quickly, while high-index dimensions vary slowly.*
+
+Each sine-cosine pair rotates by a fixed angle for a fixed position offset, making relative shifts accessible to learned projections. The original paper also tested learned absolute embeddings with similar translation results.
+
+**Defining a position is not learning to use it.** Sinusoids can be evaluated beyond the training length, but this alone does not guarantee accurate extrapolation. Relative representations, RoPE, and ALiBi change where positional information enters attention, with different inductive biases and long-context limitations.

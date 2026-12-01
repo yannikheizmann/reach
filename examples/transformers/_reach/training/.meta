@@ -1,0 +1,12 @@
+---
+id: training
+---
+# Training
+
+The architecture specifies allowed computation; the training objective specifies the prediction problem. The same attention and feed-forward components can learn bidirectional representations, next-token generation, or conditional reconstruction depending on masks and losses.
+
+Pretraining fits many parameters on broad data. Optimization schedules determine how those parameters move, and scaling studies examine how loss changes with data, model size, and compute. Post-training adapts behavior through instruction examples, preference judgments, or task-specific updates.
+
+These stages should not be conflated. A next-token objective does not directly encode truthfulness. Instruction tuning is supervised learning, not necessarily reinforcement learning. Parameter-efficient fine-tuning changes which weights are updated, not the underlying task definition.
+
+Evaluation must match the claim: held-out loss measures predictive fit, task benchmarks measure selected capabilities, and preference studies measure judgments under a particular annotation process. Improvements on one do not automatically establish improvements on all three.

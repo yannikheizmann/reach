@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@mixture-of-experts",
+    "type": "also-in",
+    "note": "Conditional computation is another axis of Transformer efficiency."
+  }
+]

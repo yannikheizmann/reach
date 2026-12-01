@@ -1,0 +1,14 @@
+---
+id: attention-as-explanation
+---
+# Is attention an explanation?
+
+Attention maps are easy to inspect: a row shows which value positions contribute to one head's weighted sum. Clark and colleagues found BERT heads with recognizable patterns, including positional, separator-focused, and syntactic behavior.
+
+Jain and Wallace argued that attention weights can correlate weakly with other importance measures and that substantially different weights can sometimes produce similar predictions. Wiegreffe and Pinter responded that the explanatory claim and evaluation protocol must be specified more carefully; attention may still be useful evidence under appropriately defined tests.
+
+## A high weight is not a complete causal account
+
+The read is $\sum_j\alpha_{ij}v_j$, so contribution depends on values as well as weights. Output projections, residual paths, other heads, and later layers further transform the result. A large weight on one token can accompany a small final effect, and information about that token may arrive through other paths.
+
+A careful analysis asks what behavior is being explained, compares alternative attributions, and uses interventions where possible. The defensible conclusion is neither that every attention plot explains a prediction nor that attention patterns are always meaningless.

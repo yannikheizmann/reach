@@ -1,0 +1,10 @@
+---
+id: origins
+---
+# Origins
+
+Attention did not begin with Transformers. Neural translation first encoded sentences with recurrent networks, then learned to align a decoder's next output with selected source positions. The Transformer retained that content-based reading operation and removed the recurrent backbone.
+
+Three problems explain the progression. Recurrence creates a sequential dependency between hidden states. A fixed-vector encoder also compresses every source detail into one representation. Attention relaxes the compression bottleneck by letting the decoder revisit all encoder states, but recurrent attention models still compute those states sequentially.
+
+The key distinction is **attention versus recurrence**, not simply old models versus new ones. Recurrent models can use attention, and an attention layer need not be a Transformer. The 2017 contribution combined attention, position-wise feed-forward layers, positional information, residual connections, and normalization into a practical recurrence-free sequence transducer.

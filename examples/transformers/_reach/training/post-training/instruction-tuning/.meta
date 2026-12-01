@@ -1,0 +1,14 @@
+---
+id: instruction-tuning
+---
+# Instruction tuning
+
+Instruction tuning is supervised fine-tuning on tasks expressed through natural-language instructions. A model learns to map requests to desired responses rather than only continue arbitrary text. Training mixtures may include classification, question answering, translation, reasoning, and other tasks in a common prompt-response format.
+
+Wei and colleagues' FLAN study fine-tuned a 137-billion-parameter model on over 60 NLP datasets and evaluated transfer to held-out task types. It showed that sufficiently large instruction-tuned models can outperform an untuned, larger language model on many zero-shot evaluations in that setup.
+
+## Task diversity matters
+
+The claim is not merely that supervised examples improve tasks they directly demonstrate. The interesting question is whether varied instruction formats and task families improve interpretation of new instructions. Held-out task types, prompt variants, and data-contamination checks are important.
+
+Instruction tuning remains likelihood-based supervised learning unless another objective is added. It does not by itself require a reward model, reinforcement learning, or human rankings. Nor does instruction following establish that the requested answer is true or safe.

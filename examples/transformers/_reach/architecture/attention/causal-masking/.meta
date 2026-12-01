@@ -1,0 +1,18 @@
+---
+id: causal-masking
+---
+# Causal masking
+
+A causal mask makes the representation at position $i$ depend only on positions $j\leq i$. Before softmax, forbidden logits receive negative infinity, which makes their attention weights zero.
+
+$$M_{ij}=\begin{cases}0&j\leq i,\\-\infty&j>i.\end{cases}$$
+
+![Unmasked attention beside the same logits with future positions masked](mask.svg)
+
+*A synthetic eight-token example. Rows are queries, columns are keys, and darker cells have more weight. Every row sums to one after masking and renormalization.*
+
+## Parallel training, sequential generation
+
+During training, all target tokens are available, so a model can evaluate every position in parallel. The mask prevents each position from reading its future answer. The usual next-token loss pairs the representation of a prefix ending at token $t_i$ with target $t_{i+1}$; shifting inputs and targets is essential to avoid leakage.
+
+During ordinary autoregressive generation, future tokens are unknown. The model samples one next token, appends it, and repeats. Parallel training therefore does not imply parallel generation. Padding masks and causal masks solve different problems and may need to be combined.

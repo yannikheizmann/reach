@@ -1,0 +1,16 @@
+---
+id: vision-transformers
+---
+# Vision Transformers
+
+A Vision Transformer, or ViT, divides an image into patches, flattens each patch, projects it to the model dimension, and applies an encoder-style Transformer to the resulting sequence. Position embeddings preserve patch location. A classification token or pooled representation provides an image-level prediction.
+
+![An analytic color field divided into image patches and its patch sequence](patches.svg)
+
+*Synthetic $224\times224$ RGB image, split into $16\times16$ patches. There are $14^2=196$ patch tokens, each with $16\cdot16\cdot3=768$ raw values before projection. A classification token adds one more sequence position.*
+
+## The role of data
+
+Compared with convolutional networks, the basic ViT has weaker built-in assumptions about locality and translation. Dosovitskiy and colleagues found that large-scale pretraining made this trade-off effective: with enough data, a relatively generic patch Transformer performed strongly on image recognition.
+
+DeiT showed that training and distillation recipes can make image Transformers competitive without the same external pretraining scale. Its distillation token learns from a teacher through attention, with convolutional teachers proving useful. The broader lesson is not that inductive bias disappears, but that architecture, data, augmentation, and training interact.

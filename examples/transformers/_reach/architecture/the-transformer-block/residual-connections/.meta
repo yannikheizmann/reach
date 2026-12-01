@@ -1,0 +1,16 @@
+---
+id: residual-connections
+---
+# Residual connections
+
+A residual sublayer returns $y=x+F(x)$ rather than replacing $x$ by $F(x)$. When input and output widths agree, the identity path carries information without requiring the learned branch to reproduce it.
+
+$$\frac{\partial y}{\partial x}=I+\frac{\partial F}{\partial x}.$$
+
+The identity term gives gradients a direct route, which helped make deep convolutional residual networks trainable and became a standard ingredient in Transformers. It does not ensure every gradient remains well-conditioned: normalization order, initialization, and the sizes of accumulated updates still matter.
+
+## The residual stream
+
+In an idealized pre-norm stack, attention and feed-forward sublayers add successive updates into one sequence of width-$d$ vectors. This motivates viewing the stream as a shared communication channel between components. An attention head can read features written by earlier layers and write a new feature for later layers.
+
+That additive view is useful for interpretability but not proof that components act independently. Later normalization and nonlinear computations couple the accumulated features, so removing one contribution can alter subsequent computation substantially.

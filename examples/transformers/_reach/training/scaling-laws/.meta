@@ -1,0 +1,18 @@
+---
+id: scaling-laws
+---
+# Scaling laws
+
+Language-model loss often varies smoothly with model size, data, and training compute over measured ranges. Kaplan and colleagues established influential empirical power-law relationships. Hoffmann and colleagues revisited compute allocation and found that many large models had been trained on too few tokens for their parameter count.
+
+One fitted model separates parameter and data limitations:
+
+$$L(N,D)=E+\frac{A}{N^\alpha}+\frac{B}{D^\beta},\qquad C\approx6ND.$$
+
+Here $N$ is the parameter count and $D$ the number of training tokens. The FLOP approximation applies to a conventional dense training setup and omits context-dependent attention overheads and other details.
+
+![Predicted loss against parameter count at fixed compute budgets, with fitted minima marked](isoflop.svg)
+
+*Computed from Hoffmann et al.'s parametric fit: $E=1.69$, $A=406.4$, $B=410.7$, $\alpha=0.34$, $\beta=0.28$, with $N,D$ in raw counts. These are fitted predictions, not new training runs or a reproduction of the paper's raw curves.*
+
+Chinchilla used 70 billion parameters and 1.4 trillion tokens, outperforming the larger Gopher at a similar training budget. Roughly 20 tokens per parameter is a historical reference point, not a universal optimum. Data quality, repeated data, architecture, deployment cost, and the chosen scaling fit can change the preferred allocation. Smooth extrapolation does not guarantee specific emergent capabilities.

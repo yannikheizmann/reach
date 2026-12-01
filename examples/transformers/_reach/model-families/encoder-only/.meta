@@ -1,0 +1,14 @@
+---
+id: encoder-only
+---
+# Encoder-only models
+
+An encoder-only Transformer lets each token attend to all unmasked input positions. The result is a contextual vector for every token, with both left and right context available. A task head can use these vectors for sequence classification, token labeling, span extraction, or learned retrieval representations.
+
+BERT paired this architecture with masked language modeling and next-sentence prediction, then fine-tuned the whole network for downstream tasks. RoBERTa retained the core architecture while changing the training recipe: more data and training, larger batches, dynamic masking, and removal of next-sentence prediction.
+
+## What the comparison teaches
+
+RoBERTa showed that an apparently architectural improvement can reflect training choices, and that BERT's original recipe left performance available. Architecture comparisons should control training data and compute rather than treating a model name as one isolated intervention.
+
+Bidirectional encoders are natural when the whole input is available before prediction. They are not directly left-to-right generators: turning their token predictions into an efficient generative process requires an additional construction rather than simply dropping a causal mask at inference.

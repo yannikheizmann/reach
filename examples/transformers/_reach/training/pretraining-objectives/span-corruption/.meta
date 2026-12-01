@@ -1,0 +1,14 @@
+---
+id: span-corruption
+---
+# Span corruption
+
+Span corruption removes contiguous pieces of text and trains a model to reconstruct them. T5 replaces each missing span with a distinct sentinel token. The decoder outputs removed spans, separated by their sentinels, rather than copying every visible source token.
+
+For example, corrupting `The quick brown fox jumps over the lazy dog` might produce source `The <s0> fox jumps over <s1> dog` and target `<s0> quick brown <s1> the lazy <s2>`. The final sentinel marks the end of the missing-span list.
+
+## Denoising as conditional generation
+
+An encoder reads the corrupted source bidirectionally. A causal decoder generates the reconstruction while cross-attending to the encoder. T5 explored corruption rates and span lengths, adopting a recipe with 15% corrupted tokens and average span length three.
+
+Grouping removed tokens into spans shortens the target relative to reconstructing the entire input. The decoder still learns sequential generation, while the encoder learns representations of incomplete text. This combination fits a text-to-text approach in which many downstream tasks use the same conditional-generation interface.

@@ -1,0 +1,18 @@
+---
+id: feed-forward-network
+---
+# Feed-forward networks
+
+A position-wise feed-forward network applies the same nonlinear map independently at every token:
+
+$$\operatorname{FFN}(x)=W_2\phi(W_1x+b_1)+b_2.$$
+
+The hidden width is often several times model width. With the original $d_{\mathrm{ff}}=4d$, the two matrices contribute roughly $8d^2$ parameters per block, compared with about $4d^2$ in standard attention projections. Token-to-token communication happens in attention, not in this sublayer.
+
+![ReLU, GELU, and SiLU activation functions](activations.svg)
+
+*Exact scalar functions. GELU is $z\Phi(z)$; SiLU is $z\sigma(z)$. SiLU is the nonlinear gate inside SwiGLU, not the complete SwiGLU computation.*
+
+Gated variants multiply two projected branches. Suppressing biases, SwiGLU uses $W_2[\operatorname{SiLU}(W_gx)\odot W_ux]$. Because this introduces a third matrix, fair comparisons adjust hidden width to keep parameter count and compute comparable.
+
+Geva and colleagues studied feed-forward layers as key-value memories: input directions detect patterns, and output directions contribute associated vocabulary tendencies. This is an empirical and algebraic lens, not a claim that every neuron stores one cleanly isolated fact.

@@ -1,0 +1,12 @@
+---
+id: interpretability
+---
+# Interpretability
+
+A Transformer exposes attention matrices, residual vectors, and intermediate feature activations, but visibility is not yet explanation. An observed pattern may correlate with behavior without causing it, and a readable token-to-token map leaves much of the value transformation and later computation hidden.
+
+Three levels of evidence should be distinguished. **Description** identifies recurring patterns. **Prediction** shows that a feature or component tracks an outcome. **Intervention** changes a component and tests whether behavior changes in a controlled way. Strong mechanistic accounts connect all three while checking alternative explanations.
+
+Attention-as-explanation debates illustrate the gap between a plausible visualization and faithful attribution. Induction heads provide a more concrete circuit hypothesis for a restricted form of copying from context. Neither exhausts what a Transformer can compute, and neither makes arbitrary outputs fully understood.
+
+Claims should remain scoped to the models, datasets, and interventions studied. Mechanisms discovered in small language models are valuable hypotheses for larger ones, not automatic proofs about every scale.

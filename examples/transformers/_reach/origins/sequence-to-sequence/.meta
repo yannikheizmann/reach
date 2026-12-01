@@ -1,0 +1,14 @@
+---
+id: sequence-to-sequence
+---
+# Sequence-to-sequence learning
+
+Sequence-to-sequence learning maps a variable-length input to a variable-length output, as in translation. An encoder reads the source; a decoder predicts target tokens conditioned on an encoded representation and previously generated outputs.
+
+$$p(y\mid x)=\prod_{t=1}^{T}p(y_t\mid y_{<t},c(x)).$$
+
+Early recurrent encoder-decoder systems summarized the source in a fixed-dimensional vector $c(x)$. Cho and colleagues introduced an RNN encoder-decoder for phrase representations, while Sutskever, Vinyals, and Le demonstrated strong end-to-end sentence translation with multilayer LSTMs. Reversing the source sequence improved their particular optimization setup.
+
+## The bottleneck
+
+A single vector must preserve all information needed by every decoding step, even for long sentences. Attention changes $c(x)$ into a step-dependent context $c_t(x)$, allowing the decoder to retrieve different source details as it writes. Transformers keep the conditional generation problem and encoder-decoder split, but replace recurrent state updates with attention-based blocks.

@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@multi-head-attention",
+    "type": "reuses",
+    "note": "Sharing and caching key-value projections reduce autoregressive decoding costs."
+  }
+]

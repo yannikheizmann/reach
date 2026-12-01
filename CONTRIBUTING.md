@@ -21,9 +21,9 @@ and for the AI agents that work in it (MCP tools).
 
 ```sh
 uv sync
-uv run reach examples/deep-learning --tree
+uv run reach examples/transformers --tree
 cp -r webapp /tmp/reach-demo
-uv run reach examples/deep-learning -o /tmp/reach-demo --serve 8735
+uv run reach examples/transformers -o /tmp/reach-demo --serve 8735
 ```
 
 `--tree` prints the compiled graph as an outline. The last two
@@ -41,8 +41,9 @@ crawler re-stamps the import-map hashes on every compile.
 | `src/reach/mcp/` | the 8 MCP tools (`check`, `traverse`, …) |
 | `webapp/` | the viewer (codex + classic stylepacks) |
 | `docs/` | the guides, served by GitHub Pages |
-| `examples/deep-learning/` | the example project; `webapp/data` ships compiled from it |
-| `docs/assets/demo/` | the trailer, the documentation clips and screenshots, captured from the webapp running the example |
+| `examples/transformers/` | the default example; `webapp/data` and the live demo are compiled from it |
+| `examples/deep-learning/` | the example used in the trailer and documentation recordings |
+| `docs/assets/demo/` | the trailer, documentation clips and screenshots, captured from the webapp running the Deep Learning example |
 | `FORMAT.md` | the protocol spec |
 | `projects/` | example projects (gitignored, local) |
 

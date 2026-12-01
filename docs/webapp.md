@@ -12,6 +12,10 @@ This serves the graph at `http://127.0.0.1:8734`. The data is
 embedded in the page, so `webapp/index.html` also opens directly
 from disk.
 
+The recordings below use the Deep Learning example. The
+[live demo](demo/) uses the Transformer example; both are included
+in the repository.
+
 ## The canvas
 
 <video src="assets/demo/clips/canvas.mp4" poster="assets/demo/clips/canvas.png" autoplay loop muted playsinline aria-label="Hovering nodes shows their cards; clicking Training selects it and opens its page; a double-click returns home; the wheel zooms and dragging pans."></video>

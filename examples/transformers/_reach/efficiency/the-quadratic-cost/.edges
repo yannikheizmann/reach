@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@scaled-dot-product-attention",
+    "type": "limits",
+    "note": "Long sequences make pairwise score computation and naive storage expensive."
+  }
+]

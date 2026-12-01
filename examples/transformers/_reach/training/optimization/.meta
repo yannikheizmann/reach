@@ -1,0 +1,18 @@
+---
+id: optimization
+---
+# Optimization
+
+Transformers are commonly trained with Adam or AdamW, which use estimates of first and second gradient moments to adapt parameter updates. AdamW separates weight decay from the adaptive gradient step, avoiding equivalence assumptions that hold for ordinary SGD but fail for adaptive optimizers.
+
+## Warmup and decay
+
+The original Transformer increased the learning rate linearly for 4,000 steps, then decayed it as the inverse square root of the step:
+
+$$\eta(s)=d^{-1/2}\min\left(s^{-1/2},\;s\,s_{\mathrm{warm}}^{-3/2}\right).$$
+
+![Original inverse-square-root schedule compared with an illustrative cosine schedule](schedules.svg)
+
+*Exact original schedule at $d=512$, alongside an illustrative alternative with 2,000-step warmup and cosine decay to 10% of its peak over 100,000 steps. Matching peaks does not imply matching training quality.*
+
+Modern recipes often use warmup followed by cosine decay. Gradient clipping, mixed-precision numerics, batch size, normalization order, and initialization also affect stability. No schedule is universally optimal: total token budget, model scale, and data distribution are part of the setup. A smooth training-loss curve is evidence of optimization progress, not sufficient evidence of generalization.

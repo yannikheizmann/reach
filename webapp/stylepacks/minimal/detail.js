@@ -727,7 +727,7 @@ export const DetailPanel = {
     const abs = el.querySelector(".detail-summary");
     // the abstract renders its markdown — the pane speaks the
     // same .md language everywhere a reader meets the text
-    abs.innerHTML = md(this._abstract(node));
+    abs.innerHTML = md(this._documentBody(node));
     abs.hidden = !abs.textContent;
     el.querySelector(".detail-authors").hidden = true;
     this._sections.innerHTML = this._connections(node, false);
@@ -2708,13 +2708,11 @@ export const DetailPanel = {
     }
   },
 
-  /** the node's abstract: the opening text of its .meta body —
-   *  the leading heading (it duplicates the title) and anything
-   *  from the first section heading on are stripped away */
-  _abstract(node) {
-    const body = (node.docText || "")
-      .replace(/^#[^\n]*\n+/, "");
-    const cut = body.search(/^#{2,}/m);
-    return (cut > 0 ? body.slice(0, cut) : body).trim();
+  /** The detail pane reads the whole node document. Only the
+   *  leading title is redundant; section headings and everything
+   *  after them remain part of the authored content. */
+  _documentBody(node) {
+    return (node.docText || "")
+      .replace(/^#[^\n]*\n+/, "").trim();
   },
 };

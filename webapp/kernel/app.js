@@ -1318,6 +1318,22 @@ export class App {
       const hb = md("$$E = m c^2$$");
       checks.push(t("md renders display math",
         hb.includes("katex-display"), hb.slice(0, 40)));
+      const sectionBody = this.detail._documentBody({
+        docText: "# Document title\n\nOpening.\n\n## Section\n\nFinal paragraph."
+      });
+      checks.push(t("detail preserves the document after subheadings",
+        !sectionBody.startsWith("# Document title") &&
+          sectionBody.includes("## Section") &&
+          sectionBody.endsWith("Final paragraph."), sectionBody));
+      const sectionNode = m.nodes().find(n =>
+        n.kind !== "literature" && /^##\s+\S/m.test(n.docText || ""));
+      if (sectionNode) {
+        this.detail.openTab(sectionNode.id);
+        checks.push(t("detail renders authored section headings",
+          !!this._els.detail.querySelector(".detail-summary h2"),
+          sectionNode.id));
+      } else skip("detail renders authored section headings",
+        "no regular node has Markdown sections");
       // the one voice, both faces: inline mode consumes block
       // markers — a clamped breath never shows a raw # — and
       // mdText gives the plain wording every text-surface

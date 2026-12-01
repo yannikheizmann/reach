@@ -1,0 +1,14 @@
+---
+id: induction-heads
+---
+# Induction heads
+
+An induction pattern completes a repeated association such as `[A][B] ... [A]` with `[B]`. A canonical two-head account uses an earlier head to copy information about the previous token into a position's representation. A later head can match the current token against those stored previous-token features and retrieve the token that followed an earlier occurrence.
+
+## From pattern to circuit hypothesis
+
+Elhage and colleagues developed a framework for analyzing attention-head composition and residual-stream computation. Olsson and colleagues connected induction-head formation with a sharp improvement in an operational measure of in-context learning during training, using small models and supporting interventions.
+
+The concrete mechanism is more informative than observing that a head attends backward: it proposes what keys represent, how queries match them, and what values contribute. Ablations and controlled examples test those links.
+
+The scope matters. Copying a repeated bigram-like pattern is not a complete theory of instruction following, reasoning, or all few-shot learning. Larger models can implement additional and distributed mechanisms. Induction heads offer one experimentally tractable building block, not a universal explanation of in-context learning.

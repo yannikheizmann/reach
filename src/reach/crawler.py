@@ -651,12 +651,26 @@ class Graph:
         note's prose is never an abstract."""
         bib = parse_bibtex(read_text(os.path.join(cpath,
                                                   "references.bib")))
+        notes = {e["key"]: read_text(os.path.join(
+            cpath, e["key"] + ".md")) for e in bib}
+
+        def note_abstract(text):
+            if not text:
+                return ""
+            fm, body = parse_front_matter(text)
+            return str(fm.get("abstract") or "").strip() \
+                or re.sub(r"^#[^\n]*\n+", "", body).strip()
+
         # warm the whole bundle's abstract cache in a couple of
-        # batched requests before the per-entry loop
+        # batched requests before the per-entry loop. A readable
+        # authored note already supplies the content, so fetching
+        # an unused public abstract only adds latency and throttling.
         wanted = []
         for e in bib:
             aid = arxiv_id_from(e["fields"].get("url") or "")
-            if aid:
+            placeholder = PLACEHOLDER.search(clean_bibtex(
+                e["fields"].get("title") or ""))
+            if aid and (placeholder or not note_abstract(notes[e["key"]])):
                 wanted.append((aid, os.path.join(
                     cpath, ".cache", e["key"] + ".txt")))
         if not self.offline:
@@ -664,8 +678,7 @@ class Graph:
         for e in bib:
             f = e["fields"]
             nid = crel + "/" + e["key"]
-            note = os.path.join(cpath, e["key"] + ".md")
-            note_text = read_text(note) if os.path.isfile(note) else ""
+            note_text = notes[e["key"]]
             files = [fn for fn in (e["key"] + ".md", e["key"] + ".pdf")
                      if os.path.isfile(os.path.join(cpath, fn))]
             aid = arxiv_id_from(f.get("url") or "")
@@ -687,11 +700,7 @@ class Graph:
             # `abstract:` front matter line when the agent wrote
             # one, else the note's body — replaces the fetched
             # abstract; without a note, the fetched one stands
-            abstract = ""
-            if note_text:
-                nfm, nbody = parse_front_matter(note_text)
-                abstract = str(nfm.get("abstract") or "").strip() \
-                    or re.sub(r"^#[^\n]*\n+", "", nbody).strip()
+            abstract = note_abstract(note_text)
             if not abstract and ab:
                 _, _, abstract = ab.partition("\n\n")
                 abstract = abstract.strip()

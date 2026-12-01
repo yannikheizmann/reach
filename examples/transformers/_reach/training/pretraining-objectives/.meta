@@ -1,0 +1,16 @@
+---
+id: pretraining-objectives
+---
+# Pretraining objectives
+
+Self-supervised objectives construct targets from the data itself. Three influential choices hide different information: causal language modeling hides the future, masked language modeling hides selected tokens while retaining both-sided context, and span corruption removes chunks that a decoder must reconstruct.
+
+| Objective | Visible context | Predicted target | Common architecture |
+| --- | --- | --- | --- |
+| Causal LM | Earlier tokens | Next token at each position | Decoder-only |
+| Masked LM | Unmasked tokens on both sides | Selected token identities | Encoder-only |
+| Span corruption | A source with spans removed | Missing spans in order | Encoder-decoder |
+
+These pairings are common designs, not logical necessities. Masks and loss definitions can be combined in other ways. The important question is what information is available when a prediction is made.
+
+Loss values across these objectives are not directly comparable: targets, visible context, and the number of scored tokens differ. Even within causal modeling, tokenizer and dataset changes can invalidate a simple perplexity comparison.

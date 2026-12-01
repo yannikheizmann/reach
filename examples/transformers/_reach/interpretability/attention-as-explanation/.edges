@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@multi-head-attention",
+    "type": "limits",
+    "note": "A head's attention weights omit value transformations and downstream computation."
+  }
+]

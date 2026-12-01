@@ -35,7 +35,7 @@ jobs:
           mkdir -p site
           cp -r _site/. site/
           rsync -a --exclude '*.md' --exclude 'layouts/bench' --exclude '__probe.html' --exclude 'data/.pdf-cache' webapp/ site/demo/
-          uv run reach examples/deep-learning -o site/demo
+          uv run reach examples/transformers -o site/demo
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,16 @@
+---
+id: causal-language-modeling
+---
+# Causal language modeling
+
+A causal language model factors the probability of a sequence into next-token conditionals:
+
+$$p_\theta(x_{1:T})=\prod_{t=1}^{T}p_\theta(x_t\mid x_{<t}),\qquad \mathcal L=-\frac1T\sum_{t=1}^{T}\log p_\theta(x_t\mid x_{<t}).$$
+
+During teacher-forced training, the true prefix is available at every position. A causal attention mask prevents future-token leakage while all prediction positions are processed in parallel. During generation, predicted tokens replace the unknown future one step at a time.
+
+The exponential of average negative log-likelihood is perplexity when natural logarithms are used. It measures prediction uncertainty on the specified tokenization and evaluation corpus, not factual accuracy or helpfulness directly.
+
+## From prediction to tasks
+
+Radford and colleagues showed how generative pretraining followed by supervised adaptation improves language understanding. Later decoder-only models demonstrated prompting and few-shot task specification within the context. The training objective remains next-token prediction even when the learned behavior resembles answering questions, writing code, or completing demonstrations.

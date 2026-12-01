@@ -1,0 +1,16 @@
+---
+id: low-rank-adaptation
+---
+# Low-rank adaptation
+
+LoRA freezes a pretrained matrix $W_0\in\mathbb R^{d_{\mathrm{out}}\times d_{\mathrm{in}}}$ and learns a factorized update:
+
+$$W=W_0+\frac{\alpha}{r}BA,\qquad A\in\mathbb R^{r\times d_{\mathrm{in}}},\quad B\in\mathbb R^{d_{\mathrm{out}}\times r}.$$
+
+For small $r$, the adapter has $r(d_{\mathrm{in}}+d_{\mathrm{out}})$ trainable parameters instead of $d_{\mathrm{in}}d_{\mathrm{out}}$. Tasks can share one frozen base and store different adapters. The update can be merged into the base matrix for deployment, avoiding an additional inference branch.
+
+Hu and colleagues reported competitive adaptation quality with far fewer trainable parameters, including a roughly 10,000-fold reduction and threefold GPU-memory reduction in their GPT-3 175B comparison. Those ratios depend on which matrices are adapted and on the training setup.
+
+## What is being assumed?
+
+LoRA assumes a useful task update can be represented in a low-rank subspace, not that the pretrained matrix itself is low-rank. It saves optimizer state and gradients for frozen weights, but base weights and much activation memory remain. Rank, placement, data, and task complexity affect the result.

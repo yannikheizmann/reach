@@ -1,0 +1,12 @@
+[
+  {
+    "to": "@cross-attention",
+    "type": "reuses",
+    "note": "Each target position reads the separately encoded source."
+  },
+  {
+    "to": "@span-corruption",
+    "type": "reuses",
+    "note": "T5 uses a denoising objective tailored to conditional generation."
+  }
+]

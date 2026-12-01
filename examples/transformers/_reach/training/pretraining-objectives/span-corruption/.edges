@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@cross-attention",
+    "type": "reuses",
+    "note": "The reconstruction decoder reads representations of the corrupted source."
+  }
+]

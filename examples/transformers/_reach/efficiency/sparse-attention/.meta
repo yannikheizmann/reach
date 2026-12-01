@@ -1,0 +1,14 @@
+---
+id: sparse-attention
+---
+# Sparse attention
+
+Sparse attention restricts which positions may interact. A sliding window gives each query a local neighborhood. Strided, global, or other selected links provide routes for longer-range information. If each of $n$ tokens reads $w$ positions, pairwise work is approximately $O(nwd)$ rather than $O(n^2d)$.
+
+Sparse Transformers combined structured factorized patterns. Longformer used sliding-window attention with selected global tokens; the global pattern could match a downstream task, such as making a question visible to a long document.
+
+## Connectivity becomes an architectural choice
+
+Removing edges changes computation and inductive bias. Distant tokens may need several layers to exchange information if no direct edge joins them. Global tokens shorten that path, but a number of global tokens that grows with sequence length can change the claimed complexity.
+
+The asymptotic advantage only becomes a practical speedup with suitable sparse kernels and a useful attention pattern. A dense implementation with a mostly masked score matrix still pays for computing and storing that matrix unless the kernel exploits sparsity.

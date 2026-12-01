@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@scaled-dot-product-attention",
+    "type": "reuses",
+    "note": "Tiling and online normalization preserve the dense softmax attention function."
+  }
+]

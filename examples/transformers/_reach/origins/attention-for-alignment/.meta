@@ -1,0 +1,12 @@
+---
+id: attention-for-alignment
+---
+# Attention for alignment
+
+Neural translation attention gives each decoder step a soft alignment over encoder states. Instead of receiving one fixed source vector, the decoder forms a new context for each output position.
+
+$$e_{tj}=a(s_{t-1},h_j),\qquad \alpha_{tj}=\frac{\exp(e_{tj})}{\sum_k\exp(e_{tk})},\qquad c_t=\sum_j\alpha_{tj}h_j.$$
+
+Here $s_{t-1}$ is the decoder state, $h_j$ a source representation, and $a$ a learned compatibility function. Bahdanau, Cho, and Bengio used additive scoring; Luong, Pham, and Manning compared alternatives including dot-product forms and local attention.
+
+This addresses the fixed-vector bottleneck and often produces interpretable source-target alignments. It does not by itself remove recurrence, since the encoder and decoder may still be RNNs. Transformer cross-attention keeps the source-target reading pattern. Self-attention applies the query-key-value idea within a single sequence, allowing attention to construct the representations rather than only retrieve recurrent ones.

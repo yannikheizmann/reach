@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@relative-positions",
+    "type": "same-family",
+    "note": "Both expose relative displacement inside attention scores."
+  }
+]

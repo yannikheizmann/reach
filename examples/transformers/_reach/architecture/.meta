@@ -1,0 +1,12 @@
+---
+id: architecture
+---
+# Architecture
+
+A Transformer composes a small set of operations. Tokenization makes a discrete sequence, embeddings turn its symbols into vectors, and positional information distinguishes arrangements of the same symbols. Attention exchanges information between positions. A feed-forward network then processes each position independently. Residual additions and normalization stabilize repeated composition.
+
+## Shapes before names
+
+With $n$ positions and model width $d$, a block receives $X\in\mathbb{R}^{n\times d}$ and returns another array of the same shape. Attention uses projected dimensions internally; feed-forward layers typically expand to a wider hidden dimension before projecting back to $d$. Preserving the outer shape makes residual addition and stacking straightforward.
+
+An encoder uses unrestricted self-attention. An autoregressive decoder masks future positions. An encoder-decoder architecture adds cross-attention from target states to source states. These are changes in information flow, not three unrelated mechanisms. The original model used post-normalization and sinusoidal positions; modern implementations often use pre-normalization, rotary positions, and gated feed-forward layers instead.

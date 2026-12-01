@@ -1,0 +1,20 @@
+---
+id: transformers
+---
+# Transformers
+
+Transformers turn sequences into contextual representations using attention: each position reads a weighted combination of other positions. Their central advantage over recurrent networks is that training can process all positions in parallel, while information can cross a sequence in a single attention operation. The original 2017 architecture paired an encoder with a decoder for translation. Later work separated those halves, changed their training objectives, and extended the same building blocks to images and large language models.
+
+## The central computation
+
+Token representations produce queries $Q$, keys $K$, and values $V$. A block mixes information across positions with attention, then transforms each position separately with a feed-forward network. Residual connections and normalization make many such blocks trainable.
+
+$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.$$
+
+The mask $M$ determines which positions may communicate. Positional information makes order visible; the training loss determines what the network learns to predict.
+
+## Scope and reading route
+
+This account covers the core architecture, its origins, the three principal model families, training, computational bottlenecks, and what attention patterns do and do not explain. Coverage runs from recurrent translation through representative work published by 2023. It is not a catalogue of current models or a survey of every long-context, multimodal, or alignment method. Familiarity with vectors, matrix multiplication, gradients, and probability is assumed.
+
+Start with origins, work through the architecture, then compare training and model families. Efficiency and interpretability examine two different questions: how to run the computation, and how to understand the behavior it produces.
