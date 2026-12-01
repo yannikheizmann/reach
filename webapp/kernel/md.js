@@ -19,6 +19,26 @@
 const escH = (s) => String(s).replace(/[&<>"]/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+// The same expressions recur across summaries, hover cards and search.
+// KaTeX is deterministic for these fixed options; retain a bounded LRU
+// of its exact HTML, independently for inline and display math.
+const mathHTML = new Map();
+let mathRenderer = null;
+function renderMath(tex, displayMode) {
+  const render = window.katex.renderToString;
+  if (mathRenderer !== render) { mathHTML.clear(); mathRenderer = render; }
+  const key = JSON.stringify([tex, displayMode]);
+  if (mathHTML.has(key)) {
+    const html = mathHTML.get(key);
+    mathHTML.delete(key); mathHTML.set(key, html);
+    return html;
+  }
+  const html = render.call(window.katex, tex, { displayMode, throwOnError: false });
+  mathHTML.set(key, html);
+  if (mathHTML.size > 512) mathHTML.delete(mathHTML.keys().next().value);
+  return html;
+}
+
 /** Pull the math and the code out of the source: fenced code
  *  and code spans first (a `$` inside backticks is money, not
  *  math), then the math delimiters on what remains. Code comes
@@ -80,12 +100,10 @@ export function md(src, opts) {
       const mm = math[+i];
       if (!window.katex) return escH(mm.tex);
       try {
-        return window.katex.renderToString(mm.tex, {
+        return renderMath(mm.tex,
           // a card's breath never carries a block: display
           // math settles to inline under the inline mode
-          displayMode: mm.display && !inline,
-          throwOnError: false,
-        });
+          mm.display && !inline);
       } catch (e) { return escH(mm.tex); }
     });
   return html;

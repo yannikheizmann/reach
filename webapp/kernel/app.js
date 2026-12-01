@@ -17,6 +17,7 @@
 
 import { kinds } from "../core/kinds.js";
 import { md, mdText } from "./md.js";
+import { Loading } from "./loading.js";
 
 export class EventBus {
   constructor() { this._subs = new Map(); }
@@ -81,14 +82,17 @@ export class App {
     // pair at the end)
     document.body.classList.add("booting");
     document.title = "research-visualization";
+    Loading.stage("Loading project…", 0);
     // 1. data
     const source = reg.resolve("DataSource");
     const data = await source.load();
     const { GraphModel } = await import("../core/model.js");
     this.state.model = new GraphModel(data);
+    Loading.stage("Arranging branches…", 1);
     // folders the project asks to start folded (calmer first view)
     this.state.collapsed = new Set(
       this.state.model.meta().startCollapsed || []);
+    this._warmSearch();
     document.title = this.state.model.meta().title || "research graph";
     // shell identity: the brand floats over the canvas's
     // corner — the reach mark + wordmark on a milk-glass chip,
@@ -122,13 +126,16 @@ export class App {
     this._applyTheme(theme);
     // 2b. branch order (optional slot): which siblings sit together
     const orderer = reg._slots["Orderer"];
-    this.state.order = orderer
-      ? orderer.order(this.state.model, theme.tokens().order || {})
-      : null;
+    const order = orderer
+      ? (orderer.orderAsync || orderer.order).call(orderer,
+          this.state.model, theme.tokens().order || {}) : null;
     // 3. renderer — after every declared font face has loaded, so
     // text is measured with the real metrics (no-overflow rule)
-    await Promise.all([...document.fonts].map(f => f.load()))
+    const fonts = Promise.all([...document.fonts].map(f => f.load()))
       .catch(() => {});
+    [this.state.order] = await Promise.all([order, fonts]);
+    Loading.stage("Preparing the view…", 2);
+    await Loading.paint();
     this.renderer = reg.resolve("Renderer");
     this.renderer.mount(this._els.canvas, this.ctx);
     // 4. detail panel — ends in the same soft edge, on its left
@@ -210,7 +217,8 @@ export class App {
     }
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
-    if (layouter && this.renderer.supportsLayout &&
+    if (layouter && !this.renderer.managesLayout &&
+        this.renderer.supportsLayout &&
         !this.renderer.supportsLayout())
       this.renderer.applyPositions(
         layouter.compute(this.state.model, this.state));
@@ -226,7 +234,8 @@ export class App {
     this.bus.on("node:toggle-collapse", ({ id }) =>
       this.toggleCollapse(id));
     this.bus.on("canvas:background-click", () => this.select(null));
-    this.state.ready = true;
+    Loading.stage("Drawing graph…", 3);
+    await Loading.paint();
     this._update("boot");
     // the deep link: #n=<id> boots the view open on that node —
     // and a hash pasted later turns it too, like a Go button.
@@ -234,9 +243,12 @@ export class App {
     // class flipped — and two frames in, the motion language
     // returns
     this._applyHash(true);
+    Loading.stage("Finishing…", 4);
     window.addEventListener("hashchange", () => this._applyHash());
     requestAnimationFrame(() => requestAnimationFrame(() =>
       document.body.classList.remove("booting")));
+    this.state.ready = true;
+    await Loading.ready();
     const params = new URLSearchParams(location.search);
     if (params.get("selftest")) this._selftest();
     if (params.get("debug")) this._debug();
@@ -602,8 +614,10 @@ export class App {
             .querySelector(`g[data-id="${CSS.escape(id)}"]`));
         const og = off && this._els.canvas
           .querySelector(`g[data-id="${CSS.escape(off)}"]`);
-        checks.push(t("search greys the world to them",
-          !!og && og.classList.contains("dim"), off));
+        if (og) checks.push(t("search greys the world to them",
+          og.classList.contains("dim"), off));
+        else skip("search greys the world to them",
+          "the probe query matches every drawn non-hub node");
         // the two lit languages: the chain lights its path,
         // the query lights its landings — a hit's NODE alone,
         // never the edge into it
@@ -632,7 +646,9 @@ export class App {
             s.hits.has(s.cur) && (() => {
               const g = this._els.canvas
                 .querySelector(`g[data-id="${CSS.escape(s.cur)}"]`);
-              return !g ||
+              // The hub is a bare mark/title, never a boxed node
+              // with a hit ring (the same rule on every project).
+              return !g || s.cur === this.hubId() ||
                 !!g.querySelector(".hit-ring.cur");
             })(),
           s.cur));
@@ -989,7 +1005,7 @@ export class App {
             if (xe) { pid = xe.from; this.select(pid); }
           }
           const xp = [...this._els.canvas
-            .querySelectorAll("path[data-a]")];
+            .querySelectorAll("[data-a][data-b]")];
           const opOf = (p) => +getComputedStyle(p).opacity;
           const mine = xp.filter(p => p.dataset.a === pid ||
             p.dataset.b === pid);
@@ -1573,7 +1589,7 @@ export class App {
         const gs = [...this._els.canvas
           .querySelectorAll("g[data-id]")];
         const arcs = [...this._els.canvas
-          .querySelectorAll("path[data-a]")];
+          .querySelectorAll("[data-a][data-b]")];
         checks.push(t("the world paints only its own",
           gs.length > 1 &&
             gs.every(g => world.has(g.getAttribute("data-id"))) &&
@@ -2244,19 +2260,86 @@ export class App {
     const m = this.state.model;
     const fld = [];
     if (this._searchFields.has("title"))
-      fld.push(["Title", mdText(n.paperTitle || n.title || "")]);
+      fld.push(["Title", this._searchText(n, "title",
+        n.paperTitle || n.title || "")]);
     if (this._searchFields.has("summary"))
-      fld.push(["Summary", mdText(n.docText || "")]);
+      fld.push(["Summary", this._searchText(n, "summary", n.docText || "")]);
     if (this._searchFields.has("abstract")) {
       const lit = (m.children(n.id) || [])
         .find(c => c.endsWith("/_literature"));
       if (lit) for (const p of m.children(lit) || []) {
         const pn = m.get(p);
         if (pn && pn.abstract)
-          fld.push(["Abstract", mdText(pn.abstract)]);
+          fld.push(["Abstract", this._searchText(pn, "abstract", pn.abstract)]);
       }
     }
     return fld;
+  }
+
+  /** Search and its match windows read identical rendered text. Parsing
+   * the same markdown/KaTeX again on EVERY keystroke adds seconds on a
+   * large corpus. Cache per node/field, checking the source and renderer
+   * identities so edited content or newly available vendors cannot stale
+   * the result. Weak keys let a replaced model be collected. */
+  _searchText(node, field, source) {
+    if (!this._searchTextCache || this._searchMarked !== window.marked ||
+        this._searchKatex !== window.katex) {
+      this._searchTextCache = new WeakMap();
+      this._searchMarked = window.marked;
+      this._searchKatex = window.katex;
+    }
+    let fields = this._searchTextCache.get(node);
+    if (!fields) this._searchTextCache.set(node, fields = new Map());
+    let value = fields.get(field);
+    if (!value || value.source !== source) {
+      value = { source, text: mdText(source) };
+      fields.set(field, value);
+    }
+    return value.text;
+  }
+
+  /** Prepare the exact same search text during idle time, one field at
+   * a time. Never delay boot or input, and never publish partial search
+   * results. Visible nodes go first; hidden branches warm in the back. */
+  _warmSearch() {
+    const model = this.state.model, visible = this.visibleIds();
+    const nodes = model.nodes().filter(n => this._searchCandidate(n));
+    const app = this;
+    function* fields() {
+      for (const inView of [true, false]) for (const n of nodes) {
+        if (visible.has(n.id) !== inView) continue;
+        yield [n, "title", n.paperTitle || n.title || ""];
+        yield [n, "summary", n.docText || ""];
+      }
+      // Abstracts are opt-in; prepare the default fields for the
+      // entire corpus before spending idle time on that extra scope.
+      for (const n of nodes) {
+        const lit = model.children(n.id).find(c => c.endsWith("/_literature"));
+        if (lit) for (const id of model.children(lit)) {
+          const pn = model.get(id);
+          if (pn?.abstract) yield [pn, "abstract", pn.abstract];
+        }
+      }
+    }
+    const pending = fields();
+    const schedule = window.requestIdleCallback
+      ? callback => requestIdleCallback(callback)
+      : callback => setTimeout(() => callback({ timeRemaining: () => 4 }), 32);
+    const tick = deadline => {
+      if (app.state.model !== model) return;
+      // Idle callbacks/timer fallbacks can still land between trackpad
+      // events. Give camera input and its glide priority over indexing.
+      const busy = (app.renderer?._busyUntil || 0) - performance.now();
+      if (busy > 0) { setTimeout(() => schedule(tick), busy + 16); return; }
+      const end = performance.now() + Math.min(6, deadline.timeRemaining());
+      while (performance.now() < end) {
+        const next = pending.next();
+        if (next.done) return;
+        app._searchText(...next.value);
+      }
+      schedule(tick);
+    };
+    schedule(tick);
   }
 
   _searchRun() {

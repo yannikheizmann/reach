@@ -315,18 +315,21 @@ export function computeOrder(model, opts = {}) {
   // 4. top-down passes
   const order = new Map(model.nodes().map(n => [n.id, model.children(n.id).slice()]));
   const cache = new Map();
+  let angles = null;
+  const placeAngles = (id, slot) => {
+    const first = slot;
+    angles.first.set(id, first);
+    const cs = order.get(id);
+    if (!cs.length) slot++;
+    else for (const c of cs) slot = placeAngles(c, slot);
+    angles.th.set(id, (first + width.get(id) / 2) * DELTA);
+    return slot;
+  };
   const angleState = () => {      // sector starts + centers, current order
-    const first = new Map(), th = new Map();
-    let slot = 0;
-    const walk = (id) => {
-      first.set(id, slot);
-      const cs = order.get(id);
-      if (!cs.length) slot++;
-      else for (const c of cs) walk(c);
-      th.set(id, (first.get(id) + width.get(id) / 2) * DELTA);
-    };
-    walk(root);
-    return { first, th };
+    if (angles) return angles;
+    angles = { first: new Map(), th: new Map() };
+    placeAngles(root, 0);
+    return angles;
   };
 
   for (let pass = 0; pass < o.passes; pass++) {
@@ -367,6 +370,10 @@ export function computeOrder(model, opts = {}) {
       if (cost(perm) < cost([...Array(k).keys()]) - 1e-12 &&
           next.some((c, i) => c !== cs[i])) {
         order.set(X, next); changed = true;
+        // A sibling permutation only moves THIS subtree. Its total
+        // leaf width and starting slot stay fixed, so every outside
+        // angle is unchanged. Reuse the exact integer-slot arithmetic.
+        if (angles) placeAngles(X, angles.first.get(X));
       }
     }
     if (!changed) break;
@@ -377,6 +384,40 @@ export function computeOrder(model, opts = {}) {
 export const Orderer = {
   meta: { name: "hacs", kind: "Orderer" },
   order(model, options) { return computeOrder(model, options); },
+
+  /** Same solver, off the UI thread. Only the fields it reads cross
+   * the boundary; the model and all document content stay on the page.
+   * Use the import map's versioned URLs (workers have no import maps).
+   * Older browsers, file:// and restrictive CSPs keep the sync path. */
+  async orderAsync(model, options = {}) {
+    let worker;
+    try {
+      if (typeof Worker === "undefined" || location.protocol === "file:" ||
+          !import.meta.resolve) return computeOrder(model, options);
+      worker = new Worker(import.meta.resolve("./order-worker.js"), { type: "module" });
+      const chars = { ...DEFAULTS, ...options }.textChars;
+      const graph = {
+        meta: { title: model.meta().title, root: model.rootId() },
+        nodes: model.nodes().map(n => ({ id: n.id, parent: n.parent,
+          depth: n.depth, title: n.title,
+          docText: chars === undefined || chars < 0 ? String(n.docText || "")
+            : String(n.docText || "").slice(0, chars) })),
+        edges: model.edges().map(e => ({ from: e.from, to: e.to, type: e.type })),
+      };
+      return await new Promise((resolve, reject) => {
+        worker.onmessage = ({ data }) => data.error
+          ? reject(new Error(data.error)) : resolve(data.order);
+        worker.onerror = (event) => { event.preventDefault(); reject(new Error(event.message)); };
+        worker.onmessageerror = () => reject(new Error("Unreadable ordering result"));
+        worker.postMessage({ graph, options, orderURL: import.meta.url,
+          modelURL: import.meta.resolve("../core/model.js") });
+      });
+    } catch (_) {
+      return computeOrder(model, options);
+    } finally {
+      worker?.terminate();
+    }
+  },
 };
 
 /** variants for layouts/bench/ordering-bench.mjs (ablations) */

@@ -35,6 +35,8 @@ export const KINDS = {
    *  Optional:
    *    supportsLayout() -> string|false — name of native layout, if any
    *    runLayout(name?, opts?)         — (re)compute layout
+   *    managesLayout: true            — update() owns measured placement;
+   *                                     skip the kernel's unmeasured boot pass
    *  Emitted events (ctx.bus): "node:selected", "node:open",
    *  "node:toggle-collapse", "canvas:background-click". */
   Renderer: ["mount", "update", "focusNode", "destroy"],
@@ -51,7 +53,9 @@ export const KINDS = {
    *  next to which), independent of geometry and renderer. Computed
    *  once at boot on the full tree, so folding never reshuffles.
    *  Required: order(model, options) -> Map<id, childIds[]>
-   *  (options come from the Theme's tokens().order). */
+   *  (options come from the Theme's tokens().order).
+   *  Optional: orderAsync(model, options) -> Promise<Map>, the same
+   *  result computed without blocking the UI thread. */
   Orderer: ["order"],
 
   /** Renders the content of the currently selected node.

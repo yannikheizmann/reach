@@ -12,10 +12,18 @@
  */
 import { md } from "../../kernel/md.js";
 import { fitClamp } from "../../kernel/cardfit.js";
+import { quadraticLength, quadraticSlice, quadraticViewport } from "./curves.js";
 const esc = (s) => String(s).replace(/[&<>"]/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f = (v) => v.toFixed(1);
 const pol = (a, r) => [r * Math.sin(a), -r * Math.cos(a)];
+const attr = (el, key, value) => {
+  if (value == null) {
+    if (el.hasAttribute(key)) el.removeAttribute(key);
+  } else if (el.getAttribute(key) !== String(value)) {
+    el.setAttribute(key, value);
+  }
+};
 
 export const Renderer = {
   meta: { name: "codex/svg", kind: "Renderer" },
@@ -100,8 +108,15 @@ export const Renderer = {
   /** measured width of `text` at `size` px (weight + family as
    *  drawn — the no-overflow rule needs the real metrics) */
   mw(text, size, weight = "", family) {
-    this._mctx.font = `${weight ? weight + " " : ""}${size}px ${family || this.font}`;
-    return this._mctx.measureText(text).width;
+    const font = `${weight ? weight + " " : ""}${size}px ${family || this.font}`;
+    this._widths ||= new Map();
+    let widths = this._widths.get(font);
+    if (!widths) this._widths.set(font, widths = new Map());
+    if (!widths.has(text)) {
+      this._mctx.font = font;
+      widths.set(text, this._mctx.measureText(text).width);
+    }
+    return widths.get(text);
   },
 
   /** greedy wrap by MEASURED width; overlong words are split.
@@ -162,20 +177,27 @@ export const Renderer = {
   },
 
   supportsLayout() { return false; },   // positions: Layouter slot
+  managesLayout: true,                 // update measures before placing
   applyPositions() {},
-  runLayout() { this._key = null; },
+  runLayout() { this._geometry = null; this._widths = null; },
 
   update(state, { visible }) {
     const m = state.model, t = this.t;
+    this._frame = this.el.getBoundingClientRect();
     // the ACTIVE world's hub — the home's own is the goal; a
     // graph tab's hub is its opened node, wearing the reach
     // mark above its own title
     const hubId = state.viewRoot || m.rootId();
+    const previous = this._geometry;
+    const reuse = previous && previous.model === m && previous.theme === t &&
+      previous.order === state.order && previous.hub === hubId &&
+      previous.visible.size === visible.size &&
+      [...visible].every(id => previous.visible.has(id));
     // pre-measure every visible box: the layout must budget ring
     // room for each node AND its attribute satellites, so it needs
     // real sizes before placing anything (same metrics as pass 1)
-    const sizes = new Map();
-    {
+    if (!reuse) {
+      const sizes = new Map();
       const depth = new Map([[hubId, 0]]);
       const stack = [hubId];
       while (stack.length) {
@@ -205,9 +227,9 @@ export const Renderer = {
         sizes.set(id, { w: lw + 2 * t.box.padX,
           h: lines.length * size * t.box.lineGap + 2 * t.box.padY });
       }
+      this.layout = this.ctx.app.registry.resolve("Layouter")
+        .compute(m, state, { visible, options: t.radial, sizes, gap: t.label.gap });
     }
-    this.layout = this.ctx.app.registry.resolve("Layouter")
-      .compute(m, state, { visible, options: t.radial, sizes, gap: t.label.gap });
     const P = this.layout.nodes;
     // strand tint: every research node carries its FAMILY's hue,
     // from the defined interval — pink -> lavender -> periwinkle
@@ -228,8 +250,8 @@ export const Renderer = {
     // nearer (see below). Deeper nodes inherit their family's
     // tint; attributes keep their kind colors (fill = kind
     // stays true for chips).
-    const famTint = new Map();
-    {
+    const famTint = reuse ? previous.famTint : new Map();
+    if (!reuse) {
       // the strands are the VIEW's first ring: at home the
       // goal's children, in a world the hub's — every world
       // distributes its own children over the whole color
@@ -328,11 +350,10 @@ export const Renderer = {
       // never dim, in every world alike
       lit.add(m.rootId());
       lit.add(hubId);
-      for (const e of m.edges())
-        if (e.type !== "contains") {
-          if (e.from === selN) xlit.add(e.to);
-          else if (e.to === selN) xlit.add(e.from);
-        }
+      for (const e of m.incident(selN, { tree: false })) {
+        if (e.from === selN) xlit.add(e.to);
+        else if (e.to === selN) xlit.add(e.from);
+      }
       for (const id of lit) xlit.delete(id);   // the spine wins
     }
     // the lit stage carries TWO languages, and each declares
@@ -389,6 +410,10 @@ export const Renderer = {
     // sleep underneath, untouched, and clear back to them
     const fullOf = (id) => 1;
     const ghostOf = (id) => +DIM.toFixed(3);
+    if (reuse) {
+      this._paintStage({ selN, sHits, sCur, dimNodeOf, edgeOf, dimOf });
+      return;
+    }
     this.extentAt = {};
 
     // ---- the hub first: its radius feeds the fit and the trunks ----
@@ -633,11 +658,11 @@ export const Renderer = {
         // for the hover in _hover. Never a ghost: an arc is
         // either shown or simply not there
         const inSel = selN && (e.from === selN || e.to === selN);
-        cross.push(`<path d="M${f(a.x)},${f(a.y)}Q` +
+        cross.push(`<g data-a="${esc(e.from)}" data-b="${esc(e.to)}"` +
+          ` data-full="1" data-ghost="0"${inSel ? "" : ` opacity="0"`}>` +
+          `<path d="M${f(a.x)},${f(a.y)}Q` +
           `${f((a.x + b.x) / 2 * q)},${f((a.y + b.y) / 2 * q)} ` +
-          `${f(b.x)},${f(b.y)}" data-a="${esc(e.from)}" data-b="${esc(e.to)}"` +
-          ` data-full="1" data-ghost="0"${inSel
-            ? "" : ` opacity="0"`}/>`);
+          `${f(b.x)},${f(b.y)}"/></g>`);
       }
     }
 
@@ -728,13 +753,17 @@ export const Renderer = {
       .find(w => w.meta && w.meta.name === "codex-legend");
     leg?.setContent(this._legend(inView));
 
+    // Resolve the camera while the old/empty SVG is still in place.
+    // Reading the container after inserting a large unculled drawing
+    // makes WebKit lay out the entire offscreen corpus before first paint.
+    this.fit();
     this.g.innerHTML =
-      `<g fill="none" stroke="${t.link.crossColor}"
+      `<g fill="none" pointer-events="none" stroke="${t.link.crossColor}"
         stroke-width="${t.link.crossWidth}"
         stroke-dasharray="${t.link.crossDash}"
         stroke-linecap="round"
         opacity="${t.link.crossOpacity}">${cross.join("")}</g>
-       <g fill="none" stroke-width="${t.link.width}"
+       <g fill="none" pointer-events="none" stroke-width="${t.link.width}"
         opacity="${t.link.opacity}">${tree.join("")}</g>
        <g style="cursor:pointer">${boxes.join("")}</g>
        <g data-hub transform="rotate(${f(-(this.rot || 0) * 180 / Math.PI)})">${hub.svg}</g>`;
@@ -747,17 +776,217 @@ export const Renderer = {
       for (const el of this.g.querySelectorAll("g[data-id]"))
         byId.set(el.getAttribute("data-id"), el);
       this._labs = labs.map(L => ({ ...L, el: byId.get(L.id) }));
+      this._labelsR = null;
       this._hubG = this.g.querySelector("[data-hub]");
+      this._nodeEls = [...byId].map(([id, el]) => ({
+        id, el, badge: el.classList.contains("badge"),
+        box: dims.has(id) ? el.querySelector(":scope > rect:not(.hit-ring)") : null,
+        ring: dims.has(id) ? el.querySelector(":scope > .hit-ring") : null,
+        dims: dims.get(id),
+      }));
+      this._treeEls = [...this.g.querySelectorAll("path[data-to]")];
+      this._crossEls = [...this.g.querySelectorAll("g[data-a]")];
+      this._badgeEls = this._nodeEls.filter(n => n.badge);
+      this._cullNodes = this._nodeEls.filter(n => n.dims).map(n => {
+        const d = n.dims;
+        const radius = Math.max(Math.hypot(d.w, d.h) / 2, d.h / 2 + 65) + 8;
+        return { el: n.el, bounds: [d.p.x - radius, d.p.y - radius,
+          d.p.x + radius, d.p.y + radius] };
+      });
+      this._cullNodes.push({ el: this._hubG,
+        bounds: [-this.hubR, -this.hubR, this.hubR, this.hubR] });
+      const boundsOf = el => {
+        const path = el.hasAttribute("data-a") ? el.firstElementChild : el;
+        const numbers = path.getAttribute("d").match(/-?\d+(?:\.\d+)?/g).map(Number);
+        if (el.hasAttribute("data-a")) el._curve = numbers;
+        const xs = [], ys = [];
+        for (let i = 0; i < numbers.length; i += 2) {
+          xs.push(numbers[i]); ys.push(numbers[i + 1]);
+        }
+        // A Bezier curve stays within its control-point hull.
+        return [Math.min(...xs) - 4, Math.min(...ys) - 4,
+          Math.max(...xs) + 4, Math.max(...ys) + 4];
+      };
+      this._cullPaths = [...this._treeEls, ...this._crossEls]
+        .map(el => ({ el, cross: el.hasAttribute("data-a"), bounds: boundsOf(el) }));
+      this._cullEnabled = this._cullNodes.length > 300;
     }
 
+    this._geometry = { model: m, theme: t, order: state.order,
+      hub: hubId, visible: new Set(visible), famTint };
     this._visN = Object.keys(P).length;
     this._key = [...visible].sort().join("|");
     this._hovId = null;   // the overlay's elements died with the
     //                        redraw; the next pointerover re-lights
     this._selId = selN || null;   // the hover pass
     //        must never unlift the selection's presented badges
-    this.fit();
+    this._cull(this._pv || { ...this.view, r: this.rot || 0 });
     this._laid = true;
+  },
+
+  /** Rendering only: retain the complete model, layout and SVG, but do
+   * not ask the browser to rasterize/hit-test things outside the window.
+   * The generous margin includes badges, strokes and approaching nodes.
+   * Camera paints update this synchronously, before the next frame. */
+  _cull(view) {
+    if (!this._cullEnabled || !this._frame) return;
+    const c = Math.cos(view.r || 0), s = Math.sin(view.r || 0);
+    const ac = Math.abs(c), as = Math.abs(s), k = view.k;
+    const { width, height } = this._frame;
+    const margin = 160, now = performance.now();
+    const outside = b => {
+      const x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2;
+      const hx = (b[2] - b[0]) / 2, hy = (b[3] - b[1]) / 2;
+      const sx = view.x + k * (c * x - s * y);
+      const sy = view.y + k * (s * x + c * y);
+      const dx = k * (ac * hx + as * hy), dy = k * (as * hx + ac * hy);
+      return sx + dx < -margin || sy + dy < -margin ||
+        sx - dx > width + margin || sy - dy > height + margin;
+    };
+    const show = (el, hidden) => {
+      const display = hidden ? "none" : "";
+      if (el.style.display !== display) el.style.display = display;
+    };
+    for (const n of this._cullNodes) show(n.el, outside(n.bounds));
+    for (const p of this._cullPaths) {
+      const asleep = p.cross && !+p.el.style.opacity &&
+        p.el.getAttribute("opacity") === "0" && !(p.el._fadeUntil > now);
+      let hidden = asleep || outside(p.bounds);
+      if (p.cross && !hidden) hidden = !this._clipCross(p.el, view, width, height,
+        Math.max(8, this.t.link.crossWidth * k + 2));
+      show(p.el, hidden);
+    }
+  },
+
+  /** Draw only the on-window pieces of a dashed reference. WebKit
+   * otherwise tessellates the whole long curve on every pinch frame,
+   * even when its giant middle section lies entirely offscreen. Dash
+   * offsets use the original curve's arc length, so clipping never
+   * restarts or slides the visible pattern. Opacity lives on the group:
+   * both pieces retain the same existing hover/selection transition. */
+  _clipCross(el, view, width, height, margin) {
+    const curve = el._curve;
+    const intervals = quadraticViewport(curve, view, width, height, margin);
+    if (!intervals.length) return false;
+    const dash = String(this.t.link.crossDash || "").split(/[ ,]+/).map(Number);
+    const period = dash.reduce((sum, n) => sum + n, 0) * (dash.length % 2 ? 2 : 1);
+    const precise = n => +n.toFixed(6);
+    intervals.forEach(([lo, hi], i) => {
+      let path = el.children[i];
+      if (!path) {
+        path = document.createElementNS(this.svg.namespaceURI, "path");
+        el.appendChild(path);
+      }
+      if (path.style.display) path.style.display = "";
+      if (path._lo === lo && path._hi === hi) return;
+      const p = quadraticSlice(curve, lo, hi).map(precise);
+      attr(path, "d", `M${p[0]},${p[1]}Q${p[2]},${p[3]} ${p[4]},${p[5]}`);
+      attr(path, "stroke-dashoffset", lo && period
+        ? precise(quadraticLength(curve, lo) % period) : null);
+      path._lo = lo; path._hi = hi;
+    });
+    for (let i = intervals.length; i < el.children.length; i++)
+      el.children[i].style.display = "none";
+    return true;
+  },
+
+  /** Paint-only update. Geometry, labels, badge anchors and paths are
+   * unchanged by a selection or query. Keep their elements alive and
+   * change the same attributes the full builder would have emitted. */
+  _paintStage({ selN, sHits, sCur, dimNodeOf, edgeOf, dimOf }) {
+    const P = this.layout.nodes;
+    const sp = selN && P[selN];
+    if (sp && sp.a != null && sp.depth !== 0) {
+      let r = Math.PI / 2 - sp.a;
+      while (r <= -Math.PI) r += 2 * Math.PI;
+      while (r > Math.PI) r -= 2 * Math.PI;
+      this.rot = r;
+    }
+    for (const item of this._nodeEls) {
+      const { id, el, badge, box, dims: d } = item;
+      // A redraw used to discard the hover overlay. Drop it here too,
+      // restoring the baked selection/query state without DOM churn.
+      if (el.style.opacity) el.style.opacity = "";
+      if (!d && !badge) continue;       // the hub has no baked dimmer
+      const opacity = dimNodeOf(id);
+      if (d || badge) el.classList.toggle("dim", opacity < 1);
+      if (!badge) {
+        attr(el, "opacity", opacity < 1 ? opacity : null);
+      } else {
+        el.classList.toggle("lift", el.parentNode.getAttribute("data-id") === selN || id === selN);
+      }
+      if (!box) continue;
+      if (id === selN) {
+        const kc = this._geometry.famTint.get(id) || this.t.nodeStyle(this._geometry.model, id).kc;
+        attr(box, "stroke", kc.text);
+        attr(box, "stroke-width", "2.6");
+      } else {
+        attr(box, "stroke", null);
+        attr(box, "stroke-width", null);
+      }
+      let ring = item.ring;
+      if (sHits && sHits.has(id)) {
+        if (!ring) {
+          ring = document.createElementNS(this.svg.namespaceURI, "rect");
+          const ns = this.t.nodeStyle(this._geometry.model, id);
+          const rx = ns.shape === "square" ? 0
+            : ns.shape === "rect" ? this.t.box.radius : d.h / 2;
+          for (const [key, value] of Object.entries({
+            x: f(-d.w / 2 - 5), y: f(-d.h / 2 - 5),
+            width: f(d.w + 10), height: f(d.h + 10), rx: f(rx + 5),
+          })) ring.setAttribute(key, value);
+          el.insertBefore(ring, box);
+          item.ring = ring;
+        }
+        attr(ring, "class", `hit-ring${sCur === id ? " cur" : ""}`);
+      } else if (ring) { ring.remove(); item.ring = null; }
+    }
+    for (const el of this._treeEls) {
+      if (el.style.opacity) el.style.opacity = "";
+      // Attribute-grid links use the node dimmer; research links
+      // use the chain alone, exactly like the full builder.
+      const id = el.dataset.to;
+      const opacity = P[id].sat ? dimOf(id) : edgeOf(id);
+      attr(el, "opacity", opacity < 1 ? opacity : null);
+    }
+    for (const el of this._crossEls) {
+      el._fadeUntil = 0;
+      if (el.style.opacity) el.style.opacity = "";
+      if (selN && (el.dataset.a === selN || el.dataset.b === selN))
+        attr(el, "opacity", null);
+      else attr(el, "opacity", "0");
+    }
+    this._hovId = null;
+    this._selId = selN || null;
+    // Replaced SVG elements used to land their baked opacities and
+    // badge lifts immediately; only hover transitions animate. Keeping
+    // elements must not accidentally animate a selection/search change.
+    for (const animation of this.svg.getAnimations({ subtree: true }))
+      if ("transitionProperty" in animation) animation.finish();
+    this._setLabels(this.rot || 0);
+    this.fit();
+  },
+
+  _setLabels(r) {
+    if (this._labelsR === r) return;
+    this._labelsR = r;
+    const th = r * 180 / Math.PI;
+    for (const L of this._labs || []) {
+      let rd = L.deg;
+      for (let a = L.deg + th; a > 90; a -= 180) rd -= 180;
+      for (let a = L.deg + th; a <= -90; a += 180) rd += 180;
+      // Most labels never cross the vertical during a turn. Panning
+      // and zooming change none at all: avoid thousands of identical
+      // SVG attribute writes on every animation frame.
+      if (L.rd !== rd) {
+        L.el?.setAttribute("transform",
+          `translate(${f(L.x)},${f(L.y)}) rotate(${f(rd)})`);
+        L.rd = rd;
+      }
+    }
+    const tf = `rotate(${f(-th)})`;
+    if (this._hubG?.getAttribute("transform") !== tf)
+      this._hubG?.setAttribute("transform", tf);
   },
 
   /** The view's hub: a bare stack — the reach mark centered
@@ -827,6 +1056,7 @@ export const Renderer = {
     // node sits centered in the canvas that remains beside the
     // open detail panel.
     const { width: w, height: h } = this.el.getBoundingClientRect();
+    this._frame = { width: w, height: h };
     if (!w || !h) return;
     // the boot's snap is armed for TWO fits: focusNode's own
     // (the node centered) and the select redraw's refit — by
@@ -1085,6 +1315,7 @@ export const Renderer = {
     // live geometry frame by frame, in lockstep with the
     // grid's own animation — never a tween beside it
     if (this._track) glide = false;
+    this._busyUntil = performance.now() + (glide ? 500 : 160);
     // the framing eases over instead of cutting: a selection
     // (and the turn it takes) GLIDES — the graph reads as one
     // continuous place. this.view keeps the committed framing
@@ -1095,6 +1326,7 @@ export const Renderer = {
     const D2R = 180 / Math.PI;
     const to = { x: v.x, y: v.y, k: v.k, r: this.rot || 0 };
     const tf = (s) => {
+      this._cull(s);
       this.g.setAttribute("transform",
         `translate(${f(s.x)},${f(s.y)}) scale(${s.k.toFixed(4)})` +
         ` rotate(${f(s.r * D2R)})`);
@@ -1109,17 +1341,7 @@ export const Renderer = {
     // the turn painted per frame: each label flips at the exact
     // screen-vertical it crosses (never a beat early), and the
     // hub's stack counter-rotates in step
-    const setLabels = (r) => {
-      const th = r * D2R;
-      for (const L of this._labs || []) {
-        let rd = L.deg;
-        for (let a = L.deg + th; a > 90; a -= 180) rd -= 180;
-        for (let a = L.deg + th; a <= -90; a += 180) rd += 180;
-        L.el?.setAttribute("transform",
-          `translate(${f(L.x)},${f(L.y)}) rotate(${f(rd)})`);
-      }
-      this._hubG?.setAttribute("transform", `rotate(${f(-th)})`);
-    };
+    const setLabels = (r) => this._setLabels(r);
     cancelAnimationFrame(this._tw);
     const from = this._pv || to;
     if (!glide) {
@@ -1232,7 +1454,7 @@ export const Renderer = {
     // node's connections without a click
     const xr = new Set();
     if (id && !searchLive)
-      for (const el of this.svg.querySelectorAll("path[data-a]")) {
+      for (const el of this._crossEls || []) {
         if (el.dataset.a === id) xr.add(el.dataset.b);
         else if (el.dataset.b === id) xr.add(el.dataset.a);
       }
@@ -1251,33 +1473,50 @@ export const Renderer = {
     // the arc states the reference, not a claimed lineage
     const onTree = (x) => spine.has(x) ||
       (P[x] && P[x].sat && P[x].owner != null && spine.has(P[x].owner));
-    for (const el of this.svg.querySelectorAll("g[data-id]")) {
+    for (const { el, id: nodeId, badge } of this._nodeEls || []) {
       // badges ride inside their owner's group — its opacity
       // already covers them (their own would double-dim)
-      if (el.classList.contains("badge")) continue;
-      if (!spine.size) { el.style.opacity = ""; continue; }
-      el.style.opacity =
-        onSpine(el.getAttribute("data-id")) ? el.dataset.full || ""
-        : el.dataset.ghost || "";
+      if (badge) continue;
+      const opacity = !spine.size ? ""
+        : onSpine(nodeId) ? el.dataset.full || "" : el.dataset.ghost || "";
+      if (el.style.opacity !== opacity) el.style.opacity = opacity;
     }
-    for (const el of this.svg.querySelectorAll("path[data-to]")) {
-      if (!spine.size) { el.style.opacity = ""; continue; }
-      el.style.opacity =
-        onTree(el.dataset.to) ? el.dataset.full || ""
-        : el.dataset.ghost || "";
+    for (const el of this._treeEls || []) {
+      const opacity = !spine.size ? ""
+        : onTree(el.dataset.to) ? el.dataset.full || "" : el.dataset.ghost || "";
+      if (el.style.opacity !== opacity) el.style.opacity = opacity;
     }
-    for (const el of this.svg.querySelectorAll("path[data-a]")) {
+    let reveal = null;
+    if (this._cullEnabled) for (const el of this._crossEls || []) {
+      if (!searchLive && id && (el.dataset.a === id || el.dataset.b === id) &&
+          el.style.display === "none") {
+        el.style.display = "";
+        reveal = el;
+      }
+    }
+    // Newly surfaced arcs start at their baked opacity, preserving the
+    // existing hover fade rather than snapping in after display:none.
+    if (reveal) getComputedStyle(reveal).opacity;
+    for (const el of this._crossEls || []) {
       // an arc surfaces when the hovered node is one of its
       // ends; every other arc falls back to its baked state —
       // hidden at rest, or the selection's own
       const hit = !searchLive && id &&
         (el.dataset.a === id || el.dataset.b === id);
-      el.style.opacity = hit ? el.dataset.full || "" : "";
+      const opacity = hit ? el.dataset.full || "" : "";
+      if (el.style.opacity !== opacity) {
+        el._fadeUntil = performance.now() + 480;
+        el.style.opacity = opacity;
+      }
     }
+    this._cull(this._pv || { ...this.view, r: this.rot || 0 });
+    clearTimeout(this._cullT);
+    this._cullT = setTimeout(() =>
+      this._cull(this._pv || { ...this.view, r: this.rot || 0 }), 500);
     // the hovered node's badges grow and rise — and the
     // SELECTION's stay presented: the baked lift survives any
     // hover flutter (its owner, or the badge itself, selected)
-    for (const el of this.svg.querySelectorAll("g.badge")) {
+    for (const { el } of this._badgeEls || []) {
       const oid = el.parentNode.getAttribute("data-id");
       el.classList.toggle("lift", oid === selId ||
         el.getAttribute("data-id") === selId ||

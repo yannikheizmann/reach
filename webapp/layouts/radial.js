@@ -54,16 +54,27 @@ export const Layouter = {
     // node, its children fanning as the first ring
     const root = (state && state.viewRoot) || model.rootId();
     const order = state && state.order;   // from the Orderer slot
-    const kids = (id) => ((order && order.get(id)) || model.children(id))
-      .map(c => (typeof c === "string" ? c : c.id))
-      .filter(c => !visible || visible.has(c));
+    // These inventories are invariant throughout the scale fixpoint.
+    // Cache within THIS compute only: folds, worlds and sizes may change
+    // on the next call, but surveying a ring must not rescan the tree.
+    const kidCache = new Map(), attrCache = new Map();
+    const kids = (id) => {
+      if (!kidCache.has(id)) kidCache.set(id,
+        ((order && order.get(id)) || model.children(id))
+          .map(c => (typeof c === "string" ? c : c.id))
+          .filter(c => !visible || visible.has(c)));
+      return kidCache.get(id);
+    };
 
     // attributes (literature…) never join the
     // research fan: a research node's DIRECT attributes become chips
     // beside it. An attribute BUNDLES its contents (the literature
     // node holds the papers) — they are not drawn as separate chips
     const isA = (id) => o.satKinds.includes((model.get(id) || {}).kind);
-    const attrsOf = (id) => kids(id).filter(isA);
+    const attrsOf = (id) => {
+      if (!attrCache.has(id)) attrCache.set(id, kids(id).filter(isA));
+      return attrCache.get(id);
+    };
 
     // measured sizes (from the renderer): the ring budgets room for
     // each node's own box AND its chip grid
@@ -129,10 +140,22 @@ export const Layouter = {
       const w = S(id) ? S(id).w : 160;
       radialAll.set(d, Math.max(radialAll.get(d) || 0, w));
     }
-    const runMaxAt = (d) => { const rs = ringRunsAt(d);
-      return rs.length ? Math.max(...rs.map(runPxOf)) : 0; };
-    const radialMaxAt = (d) => { const rs = ringRunsAt(d);
-      return rs.length ? Math.max(...rs.map(id => S(id) ? S(id).w : 160)) : 0; };
+    const runMaxCache = new Map(), radialMaxCache = new Map();
+    const runMaxAt = (d) => {
+      if (!runMaxCache.has(d)) {
+        const rs = ringRunsAt(d);
+        runMaxCache.set(d, rs.length ? Math.max(...rs.map(runPxOf)) : 0);
+      }
+      return runMaxCache.get(d);
+    };
+    const radialMaxAt = (d) => {
+      if (!radialMaxCache.has(d)) {
+        const rs = ringRunsAt(d);
+        radialMaxCache.set(d, rs.length
+          ? Math.max(...rs.map(id => S(id) ? S(id).w : 160)) : 0);
+      }
+      return radialMaxCache.get(d);
+    };
     const leaves = Object.keys(depthOf)
       .filter(id => depthOf[id] > 0 && isLeafN(id));
     const leafRun = new Map(leaves.map(id => [id, runPxOf(id)]));
