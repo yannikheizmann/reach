@@ -5,6 +5,9 @@ node_modules/
 projects/
 debug/
 webapp/data/.pdf-cache/
+# fetched literature metadata and local download probes
+**/_literature/.cache/
+/arxiv_test.xml
 # the working files stay local, out of the release
 ROADMAP.md
 ADVERTISING.md
