@@ -1,7 +1,7 @@
 [project]
 name = "reach"
 version = "0.1.0"
-description = "Stop re-searching — folders of markdown, compiled into a traversable knowledge graph for humans and AI agents"
+description = "Break down topics into interactive knowledge graphs. Explore ideas, subtopics, and literature, or ask an AI agent questions about them."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "LicenseRef-Reach-Noncommercial-Sharing-Internal-Use-1.0"

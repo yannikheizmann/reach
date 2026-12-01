@@ -5,9 +5,8 @@
 <p align="center"><b>Stop re-searching. Reach for knowledge.</b></p>
 
 <p align="center">
-  reach compiles a folder tree of Markdown files into an interactive graph of a topic:<br>
-  its subtopics, its literature, and the relations between them. People read it in the browser;<br>
-  AI agents query it through MCP.
+  Break down topics into interactive knowledge graphs.<br>
+  Explore ideas, subtopics, and literature, or ask an AI agent questions about them.
 </p>
 
 <p align="center">
