@@ -169,3 +169,12 @@ Personal use, internal business use, modification, and free noncommercial
 sharing of projects and viewers are permitted. Selling projects, charging
 for graph access, and commercial external products or services require
 separate written permission. The license contains the complete terms.
+
+## Example projects
+
+- [**reach-machine-learning**](https://github.com/yannikheizmann/reach-machine-learning):
+  an agent-created machine-learning encyclopedia with topic explanations,
+  literature, and connections across the field.
+
+Built a public project with reach? [Get in touch by opening an issue](https://github.com/yannikheizmann/reach/issues/new?title=Example%20project)
+with a link and a short description so I can add it here.
