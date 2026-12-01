@@ -3,6 +3,7 @@
 // Run: node --test tests/test_webapp_performance.mjs
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { GraphModel } from '../webapp/core/model.js';
 import { computeOrder, Orderer } from '../webapp/layouts/order.js';
@@ -10,8 +11,57 @@ import { Layouter } from '../webapp/layouts/radial.js';
 import { Renderer } from '../webapp/stylepacks/codex/renderer.js';
 import { App } from '../webapp/kernel/app.js';
 import { md } from '../webapp/kernel/md.js';
+import { Theme } from '../webapp/stylepacks/codex/theme.js';
 import { quadraticPoint, quadraticSlice, quadraticLength, quadraticViewport }
   from '../webapp/stylepacks/codex/curves.js';
+
+const require = createRequire(import.meta.url);
+
+function colorTokens() {
+  const oldDocument = globalThis.document, oldComputed = globalThis.getComputedStyle;
+  globalThis.document = { documentElement: {} };
+  globalThis.getComputedStyle = () => ({ getPropertyValue: () => '' });
+  try { return Theme.tokens(); }
+  finally {
+    if (oldDocument === undefined) delete globalThis.document;
+    else globalThis.document = oldDocument;
+    if (oldComputed === undefined) delete globalThis.getComputedStyle;
+    else globalThis.getComputedStyle = oldComputed;
+  }
+}
+
+test('strand colors stay unique for small graphs and folded palettes', () => {
+  const t = colorTokens();
+  for (let n = 1; n <= 128; n++) {
+    const colors = t.familySamples(n).map(s => s.fill);
+    assert.equal(new Set(colors).size, n, `${n} families repeat a color`);
+  }
+  const samples = t.familySamples(7);
+  const lightness = hex => {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    return (Math.max(...c) + Math.min(...c)) / 2;
+  };
+  for (const [a, b] of [[1, 4], [2, 5]]) {
+    const base = t.familyColor(samples[a].u);
+    assert.equal(base, t.familyColor(samples[b].u));
+    assert.ok(lightness(samples[a].fill) > lightness(base));
+    assert.ok(lightness(samples[b].fill) < lightness(base));
+  }
+});
+
+test('color fix keeps unique small-set anchors and the existing large-graph colors', () => {
+  const t = colorTokens();
+  assert.deepEqual(t.familySamples(4).map(s => s.fill),
+    [0, 1 / 3, 1, 2 / 3].map(u => t.familyColor(u)));
+  for (const n of [8, 13, 32]) {
+    const expected = Array.from({ length: n }, (_, r) => {
+      const th = (r + .5) / n, span = n / (n - 2);
+      return t.familyColor(Math.max(0, Math.min(1,
+        .5 + ((1 - Math.abs(1 - 2 * th)) - .5) * span)), th);
+    });
+    assert.deepEqual(t.familySamples(n).map(s => s.fill), expected);
+  }
+});
 
 function fixture(fan, depth) {
   const nodes = [], edges = [], research = [];
@@ -181,6 +231,43 @@ test('equation caching preserves exact HTML and separates display modes', () => 
   }
 });
 
+test('approximation tildes do not strike out scientific prose; explicit strike still works', () => {
+  const previousWindow = globalThis.window;
+  globalThis.window = { marked: require('../webapp/vendor/marked.min.js') };
+  try {
+    const text = '**R-CNN**: get ~2000 candidate regions per image, warp each to 224×224, classify each with a fine-tuned AlexNet, then refine boxes with class-specific linear regressors. It was slow (~50 s/image).';
+    for (const options of [undefined, { inline: true }]) {
+      const html = md(text, options);
+      assert.ok(!html.includes('<del>'));
+      assert.ok(html.includes('~2000 candidate regions'));
+      assert.ok(html.includes('~50 s/image'));
+      assert.ok(html.includes('<strong>R-CNN</strong>'));
+      assert.ok(md('~~obsolete~~ but ~20 and ~50 are approximate', options).includes('<del>obsolete</del>'));
+    }
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});
+
+test('tilde fix preserves URLs, code, math and GFM tables', () => {
+  const previousWindow = globalThis.window;
+  globalThis.window = {
+    marked: require('../webapp/vendor/marked.min.js'),
+    katex: { renderToString(tex) { return `<math>${tex}</math>`; } },
+  };
+  try {
+    const html = md('https://example.com/~user/path\n\n`~2000 ~50 $cost$` and $a~b$.');
+    assert.ok(html.includes('href="https://example.com/~user/path"'));
+    assert.ok(html.includes('<code>~2000 ~50 $cost$</code>'));
+    assert.ok(html.includes('<math>a~b</math>'));
+    assert.ok(md('| A | B |\n| --- | --- |\n| ~20 | ~50 |').includes('<table>'));
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});
+
 test('viewport clipping retains both tips of an offscreen quadratic loop', () => {
   const curve = [100, 100, -20000, -15000, 200, 120];
   const intervals = quadraticViewport(curve, { x: 0, y: 0, k: 1 }, 400, 300, 8);
@@ -225,5 +312,63 @@ test('camera-space quadratic clipping never omits a visible sample', () => {
       if (sx >= 0 && sx <= 400 && sy >= 0 && sy <= 300)
         assert.ok(intervals.some(([lo, hi]) => t >= lo - 1e-10 && t <= hi + 1e-10));
     }
+  }
+});
+
+test('placement and drawing share the actual truncated label, including ellipsis width', () => {
+  const renderer = Object.create(Renderer);
+  renderer.font = 'serif';
+  renderer.t = { box: { maxLines: 2 } };
+  renderer._mctx = { font: '', measureText(text) { return { width: text.length * 5 }; } };
+  const lines = renderer._labelLines('aaaaa bbbbb ccccc ddddd', 50, 12, 400, 'serif');
+  assert.deepEqual(lines, ['aaaaa', 'bbbbb…']);
+  assert.equal(Math.max(...lines.map(l => renderer.mw(l, 12, 400, 'serif'))), 30);
+});
+
+test('compact dense depth bands retain the first radius and clear all measured boxes', () => {
+  const model = fixture(5, 4), order = computeOrder(model);
+  const visible = new Set(model.nodes().map(n => n.id));
+  const sizes = new Map(model.nodes().map(n => [n.id, { w: 180, h: 60 }]));
+  const args = { visible, sizes, gap: 12,
+    options: { leafAlign: 'depth', innerRadius: 580, ringGap: 260, stagger: 'auto' } };
+  const old = Layouter.compute(model, { order }, args);
+  const next = Layouter.compute(model, { order }, { ...args, options: { ...args.options, compact: true } });
+  assert.ok(next.diag.compact);
+  assert.ok(next.radius < old.radius);
+  assert.equal(next.overlaps, 0);
+  assert.equal(Object.keys(next.nodes).length, Object.keys(old.nodes).length);
+  for (const [id, n] of Object.entries(next.nodes)) {
+    if (n.depth === 1 && !n.sat) assert.equal(n.r, old.nodes[id].r);
+    assert.ok(Number.isFinite(n.x) && Number.isFinite(n.y));
+  }
+  for (const band of next.diag.compact.bands) {
+    if (band.depth === 1) continue;
+    const radii = new Set(Object.values(next.nodes).filter(n => !n.sat && n.depth === band.depth).map(n => n.r));
+    for (const radius of radii) {
+      const ns = Object.values(next.nodes).filter(n => !n.sat && n.depth === band.depth && n.r === radius)
+        .sort((a, b) => a.a - b.a);
+      if (ns.length < 2) continue;
+      for (let i = 0; i < ns.length; i++) {
+        const a = ns[i], b = ns[(i + 1) % ns.length];
+        const delta = (b.a - a.a + 2 * Math.PI) % (2 * Math.PI);
+        const need = Math.atan((30 + 6) / (a.r - 90)) +
+          Math.atan((30 + (b.grid?.px || 0) + 6) / (b.r - 90));
+        assert.ok(delta >= need - 1e-8);
+      }
+    }
+  }
+  const bands = next.diag.compact.bands;
+  for (let i = 1; i < bands.length; i++)
+    assert.ok(Math.abs(bands[i].r - bands[i - 1].r - next.diag.compact.pitch) < 1e-8);
+  assert.ok(bands.some(b => b.lanes > 2));
+  assert.ok(bands.at(-1).lanes >= 2);
+  const signed = a => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  for (const [id, n] of Object.entries(next.nodes)) {
+    if (n.sat || !n.depth) continue;
+    const cs = order.get(id).filter(c => next.nodes[c] && !next.nodes[c].sat);
+    if (!cs.length) continue;
+    const left = signed(next.nodes[cs[0]].a - n.a);
+    const right = signed(next.nodes[cs.at(-1)].a - n.a);
+    assert.ok(Math.abs(left + right) < 1e-8, id + ' is not centered on its fan');
   }
 });
