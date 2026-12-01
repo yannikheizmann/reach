@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://yannikheizmann.com/reach/">Website</a> ·
   <a href="https://yannikheizmann.github.io/reach/">Documentation</a> ·
   <a href="https://yannikheizmann.github.io/reach/authoring.html">Authoring guide</a> ·
   <a href="https://yannikheizmann.github.io/reach/webapp.html">Reading the graph</a> ·

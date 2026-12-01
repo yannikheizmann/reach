@@ -21,6 +21,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/yannikheizmann/reach"
+Website = "https://yannikheizmann.com/reach/"
 Documentation = "https://yannikheizmann.github.io/reach/"
 Issues = "https://github.com/yannikheizmann/reach/issues"
 
