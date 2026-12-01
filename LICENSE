@@ -1,21 +1,282 @@
-MIT License
+reach Noncommercial Sharing and Internal Use License
+Version 1.0, December 1, 2026
 
-Copyright (c) 2026 Yannik Heizmann
+SPDX-License-Identifier: LicenseRef-Reach-Noncommercial-Sharing-Internal-Use-1.0
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Copyright (c) 2026 Yannik Heizmann.
+All rights reserved except as expressly granted below.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This is a source-available license, not an open-source license. It permits
+personal use, internal business use, modification, and noncommercial sharing.
+Commercial external distribution and commercial external services require
+separate permission. The operative terms follow.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. DEFINITIONS AND SCOPE
+
+"Owner" means Yannik Heizmann.
+
+"Software" means the reach source code, executable code, original interface
+assets, original documentation, and other original materials expressly made
+available under this license, including modifications and substantial
+portions of those materials. It does not include User Content or materials
+expressly identified as subject to a different license.
+
+"You" means the individual or legal entity exercising rights under this
+license. If you act for an organization, you must have authority to accept
+these terms on its behalf; otherwise, the permissions extend only to you
+personally. Separately incorporated affiliates are separate recipients.
+
+"User Content" means notes, documents, research, bibliographic records,
+datasets, images, and other content supplied or created by users, excluding
+any Software incorporated into that content. User Content does not become
+Software merely because reach reads, organizes, transforms, or displays it.
+
+"Project" means a topic or research project structured for use with reach,
+including its topic structure, relations, configuration, and User Content.
+
+"Compiled Graph" means an interactive graph or viewer produced using the
+Software, including any Software and project data embedded in that output.
+
+"Share" means to provide a copy or access to another person or organization,
+including by download, publication, delivery, or hosting. A publicly hosted
+viewer is shared even if its visitors do not receive the source project.
+
+"Commercial External Use" means any of the following:
+
+  a. Selling, licensing for a fee, renting, or charging for copies of, or
+     access to, the Software, a Project, or a Compiled Graph.
+
+  b. Including any of them in a paid product, subscription, membership,
+     course, dataset, client deliverable, or service. Describing the reach
+     component as free does not create an exception when obtaining or
+     using it depends on purchasing or receiving the paid offering.
+
+  c. Providing the Software's functionality to third parties as a paid or
+     commercially monetized hosted application, API, managed service,
+     graph platform, or similar offering.
+
+  d. Receiving compensation specifically for creating, supplying, or
+     operating a Project or Compiled Graph for an external recipient,
+     including a commissioned graph or paid access for a sponsor or client.
+
+A person's employment, an organization's for-profit status, general research
+funding, or payment of ordinary infrastructure costs does not by itself
+constitute Commercial External Use. Nor do incidental advertisements placed
+by an unrelated hosting platform, or genuinely voluntary donations that are
+not required for access and do not purchase features, priority access,
+exclusive content, or other consideration relating to the offering.
+
+Fees for general training, installation, maintenance, or technical support
+are permitted if they do not purchase, conceal, or condition the supply of
+or access to a Project, Compiled Graph, or commercial external application.
+
+2. ACCEPTANCE AND LICENSE GRANT
+
+To the extent you need permission from a copyright holder to exercise the
+rights below, exercising them signifies acceptance of this license.
+
+Subject to these terms, each copyright holder who makes their material
+available under this license grants you a worldwide, non-exclusive,
+royalty-free license, lasting for the applicable copyright term unless
+terminated under Section 9, to:
+
+  a. Access, download, execute, study, reproduce, and modify the Software.
+
+  b. Use the Software for personal activities, research, education, and
+     internal organizational activities, including internal business use
+     and commercial decision-making within your organization.
+
+  c. Create, compile, display, and modify Projects and Compiled Graphs for
+     those purposes.
+
+  d. Share the Software, Projects, and Compiled Graphs noncommercially,
+     including free public downloads, free public viewers, and direct
+     sharing of a topic project with another user, subject to Section 4.
+
+You may authorize employees and contractors to exercise these rights solely
+on your behalf for your permitted internal activities, provided they are
+informed of these terms and comply with them. Paying personnel for internal
+work does not turn that internal work into Commercial External Use. This
+does not authorize supplying paid graph deliverables to external clients.
+
+3. COMMERCIAL RESTRICTIONS
+
+Without separate written permission from the Owner, you may not:
+
+  a. Make Commercial External Use of the Software, including modified
+     versions or Software incorporated into another application.
+
+  b. Use the Software to create, prepare, compile, validate, or operate a
+     Project or Compiled Graph for Commercial External Use, or otherwise
+     use the Software in connection with that Commercial External Use.
+
+  c. Exercise these rights on behalf of another person to enable conduct
+     that would be prohibited if that person performed it directly.
+
+These are conditions on the permissions granted to use and share the
+Software. They do not assign ownership of User Content or assert that the
+Owner holds copyright in all Projects, outputs, facts, or ideas.
+
+Changing a product's name, interface, packaging, file format, or branding
+does not remove these restrictions where it still contains or uses the
+Software or a substantial portion of it. These terms do not restrict an
+independently developed implementation that does not use or copy protected
+material from the Software.
+
+4. NONCOMMERCIAL SHARING CONDITIONS
+
+When you share the Software, or a Compiled Graph containing the Software:
+
+  a. Retain applicable copyright, attribution, and license notices.
+
+  b. Supply this complete license with the distribution, or provide a
+     conspicuous link to its complete text accessible to recipients.
+
+  c. Identify material changes you made to the Software, without implying
+     that the Owner made, endorsed, or supports those changes.
+
+  d. Make your modifications to the Software available to recipients under
+     this same license. You retain copyright in those modifications; this
+     requirement does not transfer ownership or require publication of
+     private modifications that you do not share.
+
+  e. Do not impose terms that remove the permissions this license grants
+     recipients in the Software, or grant permissions you do not hold.
+
+Each recipient receives a license directly from the applicable copyright
+holders under these terms, not an unrestricted sublicense from you.
+
+You may share a Project separately from the viewer, including its Markdown,
+relations, and other project files. You must have the necessary rights in
+its User Content and respect any terms applying to that content. If you
+include Software, these sharing conditions apply to that Software too.
+
+These permissions do not require you to publish private Projects, private
+data, internal deployments, or private modifications. Access controls used
+solely for privacy, collaboration, or security are allowed; charging for
+access remains subject to Section 3.
+
+5. USER CONTENT AND OTHER OUTPUTS
+
+You and other applicable rights holders retain ownership of User Content.
+No license to the Owner in your private User Content is required merely
+because you use the Software.
+
+This license does not purport to relicense third-party papers, abstracts,
+datasets, fonts, libraries, or other third-party materials. Their respective
+licenses and applicable legal permissions govern those materials.
+
+You may independently use, publish, and commercialize your underlying
+notes, research findings, articles, datasets, and other User Content in
+forms that do not contain the Software and are not supplied as a reach
+Project, Compiled Graph, or reach-based service. Ordinary static screenshots
+and rendered images of your own permitted graphs may be included in your
+articles, presentations, and reports, including commercial publications,
+provided they are not used to supply or disguise a prohibited interactive
+graph product or service. Necessary rights in depicted third-party content
+remain your responsibility.
+
+The permission in this section does not override Section 3 for commercial
+distribution of reach Projects, compiled interactive viewers, or hosted
+reach functionality. Conversely, Section 3 does not claim ownership of your
+underlying content or restrict its independent use merely because you once
+viewed or edited it using reach.
+
+6. OWNER'S RIGHTS, COMMERCIAL PERMISSIONS, AND CONTRIBUTIONS
+
+The Owner reserves the right to distribute and commercialize materials they
+own, and to offer separate licenses or written exceptions. This license
+does not limit those rights. Separate permission from the Owner does not
+replace any third-party permission also required for particular materials.
+
+You retain ownership of your contributions. If you intentionally submit
+original code or other original material to the Owner for inclusion in
+reach, unless separately agreed in writing, you:
+
+  a. Make that contribution available under this license; and
+
+  b. Grant the Owner a perpetual, worldwide, non-exclusive, royalty-free,
+     irrevocable copyright license to reproduce, modify, incorporate,
+     publish, distribute, sublicense, and commercialize that contribution,
+     including under different license terms.
+
+You must have authority to grant those rights, and must identify any
+third-party materials or limitations when submitting a contribution.
+This contribution grant does not transfer copyright ownership. It does not
+apply merely because you use reach, keep a private modification, share a
+Project with another user, or file an issue without submitting material
+for incorporation into reach. Material clearly marked as not submitted
+for inclusion is not covered by this contribution grant.
+
+7. RESERVED RIGHTS AND EXISTING PERMISSIONS
+
+No trademark rights are granted, except the limited ability to identify
+reach accurately and reproduce required notices. Do not suggest endorsement
+or official status for your modified version. No patent license is granted
+by this document.
+
+Nothing here removes statutory rights, applicable exceptions or limitations
+to copyright, or rights separately granted under applicable repository-
+hosting platform terms. This license imposes no restriction beyond rights
+that the applicable copyright holder may lawfully control or conditions
+that may lawfully be agreed for use of the Software.
+
+This license does not revoke, narrow, or replace permissions already granted
+for particular copies under MIT or another license. Those permissions
+continue according to their terms. This license governs only materials
+provided under it; it does not retroactively relicense third-party work.
+
+8. NO WARRANTY AND LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+"AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, TITLE, AND NONINFRINGEMENT. NO COPYRIGHT HOLDER OR CONTRIBUTOR
+PROMISES ACCURACY, AVAILABILITY, SECURITY, SUPPORT, OR SUITABILITY FOR ANY
+PARTICULAR USE.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NO COPYRIGHT HOLDER OR
+CONTRIBUTOR SHALL BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+ARISING FROM THE SOFTWARE OR ITS USE OR INABILITY TO BE USED, WHETHER IN
+CONTRACT, TORT, OR OTHERWISE, INCLUDING LOSS OF DATA, PROFITS, OR BUSINESS,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH LOSS.
+
+THESE EXCLUSIONS DO NOT APPLY TO LIABILITY THAT CANNOT LAWFULLY BE EXCLUDED
+OR LIMITED, OR TO NON-WAIVABLE STATUTORY RIGHTS.
+
+9. TERMINATION AND REINSTATEMENT
+
+Your permissions terminate automatically upon breach of this license.
+You must then stop exercising rights under it, stop prohibited hosting or
+distribution, and delete Software copies under your control, except copies
+retained solely as required by law or in inaccessible routine backups that
+are not restored for use. You need not delete your independently owned
+User Content.
+
+For a first breach, your permissions are automatically reinstated if you
+fully cure it within 30 days after discovering it or receiving notice,
+whichever occurs first. Otherwise, reinstatement requires written
+permission from the relevant copyright holder. Reinstatement does not
+waive liability for an earlier breach.
+
+Termination of your permissions does not terminate permissions of recipients
+who received material lawfully and remain in compliance. Ownership,
+reserved rights, the contribution grant, disclaimers, liability limits,
+and provisions necessary to interpret and enforce this license survive
+termination.
+
+10. GENERAL TERMS
+
+This license and any applicable separate written permissions state the
+permissions granted for the covered materials. Failure to enforce a term
+is not a waiver. If a term is unenforceable, it shall be limited to the
+minimum extent necessary, with the remaining terms continuing where lawful;
+this does not expand the permitted uses or create a commercial license.
+
+No later published license version automatically changes the terms for
+copies you received under this version. No choice of law or exclusive
+court is imposed by this document; applicable law determines those matters.
+
+Commercial permission requests may be directed to the Owner using the
+contact details in the reach repository's project metadata or the Owner's
+GitHub profile: https://github.com/yannikheizmann

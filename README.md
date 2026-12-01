@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-DA8C8C?style=flat-square&labelColor=2A0000"></a>
+  <a href="LICENSE"><img alt="License: source-available" src="https://img.shields.io/badge/license-source--available-DA8C8C?style=flat-square&labelColor=2A0000"></a>
   <a href="https://yannikheizmann.github.io/reach/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-DA8C8C?style=flat-square&labelColor=2A0000"></a>
   <a href="https://yannikheizmann.github.io/reach/demo/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-DA8C8C?style=flat-square&labelColor=2A0000"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-DA8C8C?style=flat-square&labelColor=2A0000">
@@ -162,4 +162,9 @@ verified.
 
 ## License
 
-reach is released under the [MIT License](LICENSE).
+reach is source-available under the
+[reach Noncommercial Sharing and Internal Use License](LICENSE).
+Personal use, internal business use, modification, and free noncommercial
+sharing of projects and viewers are permitted. Selling projects, charging
+for graph access, and commercial external products or services require
+separate written permission. The license contains the complete terms.

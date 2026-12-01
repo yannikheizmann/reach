@@ -66,5 +66,12 @@ end-to-end checks; the report lands in `#selftest-result`.
 
 ## license
 
-MIT, see `LICENSE`. By contributing you agree your contributions
-are licensed under it.
+See [LICENSE](LICENSE), the reach Noncommercial Sharing and Internal Use
+License. This is a source-available license, not an open-source license.
+
+Contributions intentionally submitted for inclusion are subject to
+Section 6. You retain copyright, and grant the owner permission to use,
+sublicense, and commercialize the contribution under different terms.
+Submit only material you have authority to license, and identify any
+third-party material or restrictions. Private projects and modifications
+are not contributions merely because they were created with reach.
