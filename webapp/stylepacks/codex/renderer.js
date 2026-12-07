@@ -1626,6 +1626,13 @@ export const Renderer = {
     // split, not the reader's page
     const svg = this.svg, bus = this.ctx.bus;
     svg.addEventListener("click", (ev) => {
+      // a touch that moved was a camera drag: its trailing
+      // synthetic click never picks (the drag clears its own
+      // guard within half a second, so a mouse click on a
+      // touch-capable machine speaks as ever)
+      if (this._touchMoved &&
+          performance.now() - (this._touchMovedAt || 0) < 500)
+        return;
       const hit = document.elementFromPoint(ev.clientX, ev.clientY);
       const el = hit && hit.closest && hit.closest("[data-id]");
       clearTimeout(this._bgT);
@@ -1704,45 +1711,17 @@ export const Renderer = {
     svg.addEventListener("gestureend", () => { this._gs = 1; });
     svg.addEventListener("dblclick", (ev) => {
       ev.preventDefault();
-      // this gesture's two clicks queued a background deselect —
-      // the home speaks its own: the timer dies here, the
-      // home's own deselect says it below
-      clearTimeout(this._bgT);
-      this._bgT = null;
-      // the home breaks the CONNECTION: the rim and the turn
-      // are one law, and a home unwinds the turn — so the pair
-      // goes with it. The deselect comes FIRST: its own fit
-      // keeps the reader's view (no _homeNow yet, nothing
-      // moves), the rim is gone, and the pane keeps its page —
-      // the locate button re-pairs when asked
-      this.ctx.app.select(null);
-      // the WHOLE-graph fit. This is an explicit home command:
-      // the reader's keep-view must yield (a background click
-      // keeps the camera, a double click homes it) — and home
-      // means the orientation too: the turn unwinds to zero
-      // along the shortest way, riding the same 460ms glide as
-      // the framing — ONE movement of the camera, the graph
-      // rotating with it, in step, never a rotation that
-      // finishes first and a translation that follows. It is
-      // the ONE reset of the orientation; a deselect keeps it
-      // (closing a pane must never spin the picture under the
-      // reader)
-      //
-      // the pane-opening burst behind this dblclick still has a
-      // settle fit pending — the explicit home supersedes it:
-      // cancel the pending fit and stamp the epoch the observer
-      // honors
-      clearTimeout(this._fitT); this._fitT = null;
-      this._homeAt = performance.now();
-      this._homeNow = true;
-      this.rot = 0;
-      this.fit();
-      this._homeNow = false;
+      this._homeGesture();
     });
     // the hover spine: pointerover resolves on every element
     // boundary, so moving within one node is a no-op and moving
     // to an edge or the background clears
     svg.addEventListener("pointerover", (ev) => {
+      // a finger has no hover: a touch's pointerover would
+      // raise a card that never leaves. Taps speak through the
+      // click alone; a stylus keeps the cards, a mouse and a
+      // trackpad keep the whole spine
+      if (ev.pointerType === "touch") return;
       const el = ev.target && ev.target.closest &&
         ev.target.closest("[data-id]");
       this._hover(el ? el.getAttribute("data-id") : null);
@@ -1771,6 +1750,143 @@ export const Renderer = {
     document.addEventListener("keydown", (ev) => {
       if (this._menuEl && ev.key === "Escape") this._menuClose();
     });
+    this._bindTouch();
+  },
+
+  /** the touch camera: a phone or a tablet has no wheel, so
+   *  the finger IS the wheel — one finger pans (the plain
+   *  wheel's own drag, clamped the same), two fingers pinch
+   *  through _pinchAt with the midpoint's own walk, and a
+   *  double-tap is the home command, the double click's own
+   *  words. Touch events never fire under a mouse or a
+   *  trackpad, so the desktop camera keeps its exact law.
+   *  One divergence, deliberate and touch-only: the pan
+   *  stays free while a node is selected — on a phone the
+   *  finger is the only pan there is, and a pick must never
+   *  freeze the camera (zoom keeps _pinchAt's own law, riding
+   *  the selected node as ever) */
+  _bindTouch() {
+    const svg = this.svg;
+    const pos = (t) => ({ x: t.clientX, y: t.clientY });
+    let start = null,   // one finger's last mark
+        pinch = null,   // two fingers' { d, x, y }
+        moved = false,
+        tap = { t: 0, x: 0, y: 0 };
+    const settle = (ev) => {
+      if (ev.touches.length === 2) return;
+      if (ev.touches.length === 1) {
+        // a pinch lost a finger: the remaining one pans on
+        pinch = null;
+        start = pos(ev.touches[0]);
+        moved = true;
+        return;
+      }
+      const wasPinch = !!pinch;
+      pinch = null;
+      const wasTap = !moved && !!start && !wasPinch;
+      start = null;
+      if (moved) {
+        // the drag's trailing synthetic click must never pick
+        this._touchMoved = true;
+        this._touchMovedAt = performance.now();
+      }
+      if (!wasTap) return;
+      const p = pos(ev.changedTouches[0]);
+      const now = performance.now();
+      if (now - tap.t < 350 &&
+          Math.hypot(p.x - tap.x, p.y - tap.y) < 44) {
+        // the home: the double click's own action. The second
+        // tap's synthetic click is silenced — the first one
+        // already spoke, and the home says the rest (the very
+        // order the desktop dblclick lands in)
+        ev.preventDefault();
+        tap = { t: 0, x: 0, y: 0 };
+        this._homeGesture();
+      } else {
+        tap = { t: now, x: p.x, y: p.y };
+      }
+    };
+    svg.addEventListener("touchstart", (ev) => {
+      this._touchMoved = false;
+      if (ev.touches.length === 1) {
+        start = pos(ev.touches[0]);
+        moved = false;
+        pinch = null;
+      } else if (ev.touches.length >= 2) {
+        const [a, b] = [pos(ev.touches[0]), pos(ev.touches[1])];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y),
+          x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        start = null;
+      }
+    }, { passive: true });
+    svg.addEventListener("touchmove", (ev) => {
+      if (!start && !pinch) return;
+      ev.preventDefault();
+      if (pinch && ev.touches.length >= 2) {
+        const [a, b] = [pos(ev.touches[0]), pos(ev.touches[1])];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const r = this.el.getBoundingClientRect();
+        if (d > 0 && pinch.d > 0)
+          this._pinchAt(mx - r.left, my - r.top, d / pinch.d);
+        // the whole hand pans with the midpoint's own walk
+        this._panView(-(mx - pinch.x), -(my - pinch.y));
+        pinch = { d, x: mx, y: my };
+        moved = true;
+      } else if (start && ev.touches.length === 1) {
+        const p = pos(ev.touches[0]);
+        const dx = p.x - start.x, dy = p.y - start.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+        this._panView(-dx, -dy);
+        start = p;
+      }
+    }, { passive: false });
+    svg.addEventListener("touchend", settle);
+    svg.addEventListener("touchcancel", () => {
+      start = null; pinch = null;
+    });
+  },
+
+  /** the home command: the whole-graph fit, the one reset of
+   *  the orientation, the connection broken. The double
+   *  click's own action, shared word for word with the touch
+   *  double-tap (a tap that cannot double speaks its single
+   *  click as ever) */
+  _homeGesture() {
+    // this gesture's two clicks queued a background deselect —
+    // the home speaks its own: the timer dies here, the
+    // home's own deselect says it below
+    clearTimeout(this._bgT);
+    this._bgT = null;
+    // the home breaks the CONNECTION: the rim and the turn
+    // are one law, and a home unwinds the turn — so the pair
+    // goes with it. The deselect comes FIRST: its own fit
+    // keeps the reader's view (no _homeNow yet, nothing
+    // moves), the rim is gone, and the pane keeps its page —
+    // the locate button re-pairs when asked
+    this.ctx.app.select(null);
+    // the WHOLE-graph fit. This is an explicit home command:
+    // the reader's keep-view must yield (a background click
+    // keeps the camera, a double click homes it) — and home
+    // means the orientation too: the turn unwinds to zero
+    // along the shortest way, riding the same 460ms glide as
+    // the framing — ONE movement of the camera, the graph
+    // rotating with it, in step, never a rotation that
+    // finishes first and a translation that follows. It is
+    // the ONE reset of the orientation; a deselect keeps it
+    // (closing a pane must never spin the picture under the
+    // reader)
+    //
+    // the pane-opening burst behind this dblclick still has a
+    // settle fit pending — the explicit home supersedes it:
+    // cancel the pending fit and stamp the epoch the observer
+    // honors
+    clearTimeout(this._fitT); this._fitT = null;
+    this._homeAt = performance.now();
+    this._homeNow = true;
+    this.rot = 0;
+    this.fit();
+    this._homeNow = false;
   },
 
   /** the node as a new IN-APP tab: the pane's strip, the same
