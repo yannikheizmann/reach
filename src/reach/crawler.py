@@ -1064,6 +1064,11 @@ class Graph:
         if os.path.exists(ipath):
             with open(ipath, encoding="utf-8") as f:
                 html = f.read()
+            # search engines index the built page, and the template's
+            # head is generic — stamp the project's own title and a
+            # one-line description into it so a result reads like the
+            # project, not like "reach"
+            html = self._stamp_seo(html)
             html = re.sub(r'data/graph-data\.js(\?v=\w*)?',
                           "data/graph-data.js?v=" + stamp, html)
             html = self._version_modules(outdir, html)
@@ -1080,6 +1085,61 @@ class Graph:
             with open(ipath, "w", encoding="utf-8") as f:
                 f.write(html)
         return jpath
+
+    @staticmethod
+    def _escape_attr(text):
+        return (text.replace("&", "&amp;").replace("<", "&lt;")
+                    .replace(">", "&gt;").replace('"', "&quot;"))
+
+    @staticmethod
+    def _first_paragraph(doc_text):
+        """The first plain-text paragraph of a .meta body, as a
+        one-line description for the search engines. Heading lines
+        are skipped; the paragraph ends at the next heading, blank
+        line, or list/table row."""
+        lines = []
+        for line in (doc_text or "").splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith(("#", "-", "*", ">",
+                                                    "|")) \
+                    or re.match(r"^\d+[.)] ", stripped):
+                if lines:
+                    break
+                continue
+            lines.append(stripped)
+        text = " ".join(lines)
+        text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)  # links
+        text = re.sub(r"[*_`]", "", text)                     # emphasis
+        return re.sub(r"\s+", " ", text).strip()
+
+    def _stamp_seo(self, html):
+        title = self.nodes["."].get("title")
+        if title:
+            html = re.sub(r"<title>.*?</title>",
+                          "<title>%s</title>"
+                          % self._escape_attr(title),
+                          html, count=1, flags=re.S)
+        description = self._first_paragraph(
+            self.nodes["."].get("docText"))
+        if description:
+            if len(description) > 300:
+                description = \
+                    description[:297].rsplit(" ", 1)[0] + "…"
+            escaped = self._escape_attr(description)
+            if re.search(r'<meta name="description"', html):
+                html = re.sub(r'<meta name="description"[^>]*>',
+                              '<meta name="description" '
+                              'content="%s">' % escaped,
+                              html, count=1)
+            else:
+                html = html.replace(
+                    '<meta name="viewport" '
+                    'content="width=device-width, initial-scale=1">',
+                    '<meta name="viewport" '
+                    'content="width=device-width, initial-scale=1">\n'
+                    '<meta name="description" content="%s">' % escaped,
+                    1)
+        return html
 
     @staticmethod
     def _version_modules(outdir, html):
