@@ -215,6 +215,12 @@ export class App {
       paneT.addEventListener("click", () => this.paneFold(true));
       this._els.main.appendChild(paneT);
     }
+    // the pane's small-screen face — a bottom sheet — carries
+    // its own touch-only dismiss: the drag from its grab
+    // handle. Bound unconditionally: a mouse and a trackpad
+    // never fire these, and the sheet never exists above the
+    // small-screen width
+    this._bindSheetDrag();
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
     if (layouter && !this.renderer.managesLayout &&
@@ -2041,6 +2047,56 @@ export class App {
     const t = this._els.main.querySelector(".pane-toggle");
     if (t) t.setAttribute("aria-expanded", String(open));
     if (!open) this.select(null);
+  }
+
+  /** the reading pane's small-screen face is a bottom sheet,
+   *  and its top band is a grab handle: a finger pulls the
+   *  sheet down with itself, and past ~80px the sheet lets
+   *  go — the pane's own ✕ click, the same close the chrome
+   *  carries. Touch only, and only while the pane is actually
+   *  a sheet (position: fixed, the small-screen shell's own
+   *  mark): on the desktop pane none of this ever fires, and
+   *  a mouse on a wide touch-screen never starts a touch.
+   *  Below the handle the pane scrolls its own text — the
+   *  drag never eats that */
+  _bindSheetDrag() {
+    const pane = this._els.detail;
+    let sy = null, dy = 0;
+    const end = () => {
+      if (sy === null) return;
+      sy = null;
+      pane.style.transition = "";
+      if (dy > 80) {
+        // the let-go: clear the drag and click the pane's own
+        // ✕ in the same breath, so the close's slide starts
+        // from exactly where the finger left the sheet
+        pane.style.transform = "";
+        const x = pane.querySelector(".detail-close");
+        if (x) x.click();
+      } else {
+        pane.style.transform = "";
+      }
+      dy = 0;
+    };
+    pane.addEventListener("touchstart", (ev) => {
+      if (ev.touches.length !== 1) return;
+      if (getComputedStyle(pane).position !== "fixed") return;
+      const t = ev.touches[0];
+      const r = pane.getBoundingClientRect();
+      // the handle zone: the sheet's top band — the grab bar
+      // and its air, the chrome's own head start
+      if (t.clientY > r.top + 24) return;
+      sy = t.clientY; dy = 0;
+      pane.style.transition = "none";
+    }, { passive: true });
+    pane.addEventListener("touchmove", (ev) => {
+      if (sy === null) return;
+      ev.preventDefault();
+      dy = Math.max(0, ev.touches[0].clientY - sy);
+      pane.style.transform = `translateY(${dy}px)`;
+    }, { passive: false });
+    pane.addEventListener("touchend", end);
+    pane.addEventListener("touchcancel", end);
   }
 
   /* ---------------- the graph search ---------------- */

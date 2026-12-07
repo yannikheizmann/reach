@@ -265,6 +265,11 @@ body {
   background: var(--bg);
   outline: none;
 }
+/* the canvas owns its touch: the camera's one-finger pan and
+   two-finger pinch speak, never the browser's own scrolling or
+   page zoom. A mouse and a trackpad never see this rule —
+   nothing changes for them */
+#app-canvas svg { touch-action: none; }
 /* the hover spine moves with the same breath as the selection
    glide — the same 460ms in-out cubic — so hover and click
    speak one timing language; the baked opacities cut on
@@ -812,6 +817,18 @@ body.booting #app-detail.open { animation: none; }
     flex: none; overflow: hidden; text-overflow: ellipsis;
     white-space: nowrap; }
 }
+/* the clipped label speaks Safari's truncation box like any
+   other — but only in the small-screen shell, below 900px:
+   there the ▾ moves ahead of the label, and the empty block
+   child that gags the grey box takes the ::after. Above
+   900px the squeezed bar keeps its released face EXACTLY —
+   the ▾ after the clipped label, the desktop's own mark */
+@media (max-width: 900px) {
+  @container (max-width: 470px) {
+    .lit-find-scope::before { content: "▾"; margin-right: 5px; }
+    .lit-find-scope::after { content: ""; display: block; }
+  }
+}
 /* the search's own mark: every hit wears the lit find's ring —
    cream, quiet — and the walked hit wears the rose, thicker.
    Pointer-blind so the box beneath still takes the hover */
@@ -1273,4 +1290,76 @@ body.booting #app-detail.open { animation: none; }
   margin: 20px; padding: 16px; border-radius: 10px;
   border: 1px solid #f85149; color: #f85149;
   font-family: var(--ui, sans-serif); font-size: 12px;
+}
+
+/* ---------- the small-screen shell ----------
+   Below 900px the panes stop taking grid columns and become
+   overlays, so the canvas keeps the whole screen: the rail
+   covers it fully when it stands open, and the reading pane
+   rises from the bottom as a sheet — the graph stays visible
+   above it. Every rule here lives inside this one
+   max-width block: above 900px none of it exists, and the
+   desktop grid resolves to exactly the values it always
+   had. No device detection anywhere — the width alone
+   decides, the same language the breakpoints on the website
+   speak. */
+@media (max-width: 900px) {
+  #app-main, #app-main.rail-closed, #app-main.detail-open,
+  #app-main.rail-closed.detail-open, #app-main.no-sidebar,
+  #app-main.no-sidebar.detail-open {
+    grid-template-columns: 0px 1fr 0px;
+  }
+  /* the rail: a full-screen overlay above the canvas, hidden
+     while the rail stands folded and sliding in from the left
+     when it opens — the same entrance language the sheet
+     speaks from below. Its ✕ keeps its place at the head,
+     the tree scrolls its column */
+  #app-sidebar {
+    position: fixed; inset: 0; z-index: 6;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform .3s ease, visibility 0s linear .3s;
+  }
+  #app-main:not(.rail-closed) #app-sidebar {
+    visibility: visible; transform: none;
+    transition: transform .3s ease;
+  }
+  /* the reading pane: a bottom sheet. It rises from the
+     screen's foot to ~72% of it — the graph keeps the strip
+     above — and its top band is a grab handle (the kernel
+     binds the touch drag that dismisses it). dvh where the
+     browser knows it, vh for the rest */
+  #app-detail {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+    height: min(72vh, 640px);
+    height: min(72dvh, 640px);
+    margin-top: 0;
+    padding: 16px 18px 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 40px rgba(42, 0, 0, .18);
+    display: flex; flex-direction: column;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform .28s ease, visibility 0s linear .28s;
+  }
+  #app-detail.open {
+    transform: none; visibility: visible;
+    transition: transform .28s ease;
+  }
+  #app-detail.open::before {
+    content: ""; position: absolute; top: 6px; left: 50%;
+    width: 44px; height: 4px; border-radius: 2px;
+    translate: -50% 0; background: var(--fg-dim); opacity: .5;
+  }
+  /* the search bar: below the brand chip, spanning the
+     canvas minus its own gutters — the chip keeps its clear
+     ground the way the rail-open desktop bar keeps its */
+  .graph-find { top: 84px; }
+  #app-main.rail-closed .graph-find {
+    width: min(clamp(520px, 46%, 680px), calc(100% - 24px));
+  }
+  /* the canvas-edge chevrons grow for a finger */
+  .rail-toggle, .pane-toggle {
+    width: 26px; height: 84px; margin: 8px;
+  }
 }
