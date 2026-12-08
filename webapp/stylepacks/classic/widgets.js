@@ -232,8 +232,9 @@ export const TreeWidget = {
         // a paper's voice is the literature card — the one the
         // lit graph raises for the same dot — so the rail's
         // own name card stays silent for it: one voice under a
-        // mark at a time
-        if (/\/_literature\//.test(r.dataset.id)) return;
+        // mark at a time. The root's papers ride "_literature/…"
+        // — no leading slash — and keep the same silence
+        if (/(^|\/)_literature\//.test(r.dataset.id)) return;
         const span = r.querySelector(".tree-name");
         if (span && span.scrollWidth > span.clientWidth) {
           this._cardKill();

@@ -96,8 +96,9 @@ export class App {
     document.title = this.state.model.meta().title || "research graph";
     // shell identity: the brand floats over the canvas's
     // corner — the reach mark + wordmark on a milk-glass chip,
-    // no bar around them. Menus and view state may join it
-    // there later; for now it is pure display
+    // no bar around them. The chip is the site's front door:
+    // a tap opens the reach website in its own tab, keeping
+    // the reader's place in the graph
     const MARK = [
       "M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z",
       "M0 0L21.8 1.42C27.85 1.81 37.35 3.34 43.96 6.49A7.19 7.19 0 0 0 47.06 7.19C49.82 7.19 51.52 4.46 51.52 0C51.52 -4.46 49.82 -7.19 47.06 -7.19A7.19 7.19 0 0 0 43.96 -6.49C37.35 -3.34 27.85 -1.81 21.8 -1.42Z",
@@ -108,18 +109,20 @@ export class App {
       petals += `<path d="${MARK[[0, 1, 2, 1][k % 4]]}"
         transform="rotate(${k * 22.5})"/>`;
     this._els.header.innerHTML =
-      `<span class="hdr-brand">` +
+      `<a class="hdr-brand" href="https://yannikheizmann.com/reach"` +
+      ` target="_blank" rel="noopener">` +
       `<svg class="hdr-logo" viewBox="-118 -118 236 236">` +
       `${petals}</svg>` +
-      `<span class="wordmark">reach</span></span>`;
+      `<span class="wordmark">reach</span></a>`;
     // the graph search rides the bar's other end: the lit
     // pages' find dialect — fields, query, count, the hit
     // walk, an x that ends it — speaking for the main canvas.
     // Typing lights the hits and greys the world to them;
     // Enter walks, gliding the camera to each hit in turn
     this._searchBuild();
-    // the brand is the brand — pure display. The root's own
-    // story lives on the canvas hub, not in the top bar
+    // the brand is the site's front door: it opens the reach
+    // website, it never speaks for the graph — the root's own
+    // story still lives on the canvas hub
     this._els.main = document.getElementById("app-main");
     // 2. theme
     const theme = reg.resolve("Theme");
@@ -221,6 +224,20 @@ export class App {
     // never fire these, and the sheet never exists above the
     // small-screen width
     this._bindSheetDrag();
+    // the search's own door: in the small-screen shell the bar
+    // waits behind a glass at the canvas's crown — the desktop
+    // bar is always there, so CSS hides the button above the
+    // small-screen width and the click below it speaks
+    const findT = document.createElement("button");
+    findT.className = "find-toggle";
+    findT.setAttribute("aria-expanded", "false");
+    findT.setAttribute("aria-label", "search the graph");
+    findT.innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18">` +
+      `<circle cx="7.5" cy="7.5" r="5.2" fill="none" stroke="currentColor"` +
+      ` stroke-width="1.7"/><path d="M11.5 11.5l4.2 4.2" stroke="currentColor"` +
+      ` stroke-width="1.7" stroke-linecap="round"/></svg>`;
+    findT.addEventListener("click", () => this._findToggle());
+    this._els.main.appendChild(findT);
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
     if (layouter && !this.renderer.managesLayout &&
@@ -405,15 +422,22 @@ export class App {
       return getComputedStyle(b).display === "flex" &&
         Math.round(sb.height) <= 64 && wb.left > sb.right - 1;
     })()));
-    // the brand is the brand — pure display: its click opens
-    // nothing (the root's own story lives on the canvas hub)
+    // the brand is the site's front door: it opens the reach
+    // website in its own tab. Verified by its contract alone —
+    // a click would navigate the test away. The door must also
+    // truly take the tap: the chip around it passes every
+    // pointer through, the brand itself must not
     {
-      const sel0 = this.state.selection;
-      this._els.header.querySelector(".hdr-brand").click();
-      checks.push(t("the brand is inert",
-        this.state.selection === sel0 &&
-          !this._els.main.classList.contains("detail-open"),
-        this.state.selection));
+      const b = this._els.header.querySelector(".hdr-brand");
+      checks.push(t("the brand opens the reach site",
+        b?.tagName === "A" &&
+          b.getAttribute("href") ===
+            "https://yannikheizmann.com/reach" &&
+          b.getAttribute("target") === "_blank" &&
+          b.getAttribute("rel") === "noopener" &&
+          getComputedStyle(b).pointerEvents === "auto" &&
+          getComputedStyle(b).cursor === "pointer",
+        b?.getAttribute("href")));
     }
     checks.push(t("canvas mounted",
       !!(this.renderer.g && this.renderer.g.ownerSVGElement)));
@@ -532,6 +556,22 @@ export class App {
             strip.querySelectorAll(".tab").length + " tabs"));
         }
       }
+    }
+    // regression guard: the root's own reading list — the one
+    // bundle whose id is "_literature", with no slash — once
+    // slipped through the bundle rule's own pattern: its tab
+    // wore neither the green nor its owner's name. It must
+    // shine like every other bundle, named for the whole
+    // project
+    if (m.get("_literature")) {
+      this.select("_literature");
+      const tab0 = this._els.detail.querySelector(".tab.active");
+      checks.push(t("the root's literature tab shines green",
+        !!tab0 && tab0.classList.contains("lit") &&
+          (tab0.querySelector(".tab-title") || {})
+            .textContent === m.get(this.hubId()).title,
+        tab0 ? tab0.className : "no tab"));
+      if (tab0) tab0.querySelector(".tab-x").click();
     }
     // folds stand OPEN by default and remember a manual say:
     // close this one, navigate away and back — it must have
@@ -2101,6 +2141,34 @@ export class App {
 
   /* ---------------- the graph search ---------------- */
 
+  /** the small-screen search door: the glass at the canvas's
+   *  crown. Opening hands the keyboard to the query in the
+   *  same touch; the glass speaks the collapse once the bar
+   *  stands open. Closing kills the search — a closed bar
+   *  keeps no live dimming, the world returns to full light */
+  _findToggle() {
+    this._findFold(
+      !this._els.main.classList.contains("find-open"));
+  }
+
+  _findFold(open) {
+    const m = this._els.main;
+    if (!open) this._searchKill();
+    m.classList.toggle("find-open", open);
+    const t = m.querySelector(".find-toggle");
+    if (t) {
+      t.setAttribute("aria-expanded", String(open));
+      t.innerHTML = open ? "✕" :
+        `<svg width="18" height="18" viewBox="0 0 18 18">` +
+        `<circle cx="7.5" cy="7.5" r="5.2" fill="none" stroke="currentColor"` +
+        ` stroke-width="1.7"/><path d="M11.5 11.5l4.2 4.2" stroke="currentColor"` +
+        ` stroke-width="1.7" stroke-linecap="round"/></svg>`;
+    }
+    // the focus rides the same touch that opened the door: the
+    // keyboard rises with the bar
+    if (open) this._gqEl.focus();
+  }
+
   /** the bar at the canvas's crown — the lit find's own
    *  dialect, speaking for the main canvas. Typing lights the
    *  hits and greys the world to them (the selection's own
@@ -2150,6 +2218,9 @@ export class App {
     bar.querySelector(".gfind-next")
       .addEventListener("click", () => this._searchWalk(1));
     bar.querySelector(".gfind-x").addEventListener("click", () => {
+      // the × clears the query and nothing else — the bar's
+      // window is the crown glass's own say alone (the corner
+      // glass that turns to ✕ while the bar stands open)
       this._searchKill();   // the kill empties the bar itself
       this._gqEl.blur();
     });
@@ -2308,8 +2379,10 @@ export class App {
     if (this._searchFields.has("summary"))
       fld.push(["Summary", this._searchText(n, "summary", n.docText || "")]);
     if (this._searchFields.has("abstract")) {
+      // the root's own bundle is "_literature" — no slash —
+      // and its papers are searched like any other's
       const lit = (m.children(n.id) || [])
-        .find(c => c.endsWith("/_literature"));
+        .find(c => c === "_literature" || c.endsWith("/_literature"));
       if (lit) for (const p of m.children(lit) || []) {
         const pn = m.get(p);
         if (pn && pn.abstract)
@@ -2357,7 +2430,8 @@ export class App {
       // Abstracts are opt-in; prepare the default fields for the
       // entire corpus before spending idle time on that extra scope.
       for (const n of nodes) {
-        const lit = model.children(n.id).find(c => c.endsWith("/_literature"));
+        const lit = model.children(n.id).find(c =>
+          c === "_literature" || c.endsWith("/_literature"));
         if (lit) for (const id of model.children(lit)) {
           const pn = model.get(id);
           if (pn?.abstract) yield [pn, "abstract", pn.abstract];
@@ -2581,7 +2655,19 @@ export class App {
           const flip = dot.left - cw - 14 - pr.left;
           left = flip >= 8 ? flip : this._els.canvas.clientWidth - cw - 8;
         }
-        const top = Math.max(8, Math.min(dot.top - 24 - pr.top,
+        // the card never rides into the crown: below the
+        // small-screen width the open find bar owns the band it
+        // sits in, and the logo's row the band above it — the
+        // card parks beneath the bar, never over it. (A hidden
+        // bar — folded, or yielded to the rail — keeps the
+        // canvas's own 8px floor)
+        let floor = 8;
+        if (matchMedia("(max-width: 900px)").matches) {
+          const fb = this._gqEl && this._gqEl.closest(".graph-find");
+          if (fb && getComputedStyle(fb).visibility === "visible")
+            floor = fb.getBoundingClientRect().bottom - pr.top + 8;
+        }
+        const top = Math.max(floor, Math.min(dot.top - 24 - pr.top,
           this._els.canvas.clientHeight - ch - 8));
         win.style.left = Math.max(8, left) + "px";
         win.style.top = top + "px";

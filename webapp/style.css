@@ -60,9 +60,10 @@ body {
 /* the brand floats over the main view's top-left corner — no
    bar. The reach mark + wordmark sit on a milk-glass chip:
    the canvas blurs through a translucent panel behind them,
-   while the mark and the name speak at full strength. Pure
-   display — the chip never takes a pointer, the canvas keeps
-   every click beneath it */
+   while the mark and the name speak at full strength. The
+   chip's own ground stays pure display — it never takes a
+   pointer, the canvas keeps every click beneath it; the
+   brand alone is the site's front door and takes the tap */
 #app-header {
   position: absolute;
   top: 18px; left: 22px;
@@ -86,9 +87,17 @@ body {
    rail's corner — the rail's 340px column, less the chip's
    own 22px inset, as one negative offset against the canvas */
 #app-main:not(.rail-closed) #app-header { left: -318px; }
-.hdr-brand { display: flex; align-items: center; gap: 14px; }
-/* the brand is pure display: no pointer, no hover — the root's
-   own story lives on the canvas hub, not on the chip */
+.hdr-brand { display: flex; align-items: center; gap: 14px;
+  /* the site's front door: the one pointer the corner takes.
+     The anchor's own dress is stripped to the chip's — the
+     mark and wordmark keep their exact released face */
+  pointer-events: auto; cursor: pointer;
+  color: inherit; text-decoration: none; }
+.hdr-brand:focus-visible {
+  outline: 2px solid var(--fg); outline-offset: 4px;
+  border-radius: 16px; }
+/* the brand is the door, not a sign of more: no hover voice —
+   the root's own story lives on the canvas hub */
 .hdr-logo { width: 32px; height: 32px; fill: var(--fg); }
 #app-header .wordmark {
   font-family: var(--fat); font-size: 30px; line-height: 1;
@@ -179,6 +188,10 @@ body {
    pane they raise, and hide once their pane stands open,
    leaving the ✕ as the only way out. The card language:
    white on its shadow, no edge */
+/* the search's door glass: the small-screen shell's own
+   control — the desktop bar is always there, so the glass
+   never shows above the small-screen width */
+.find-toggle { display: none; }
 .rail-toggle, .pane-toggle {
   position: absolute; z-index: 3;
   top: 50%;
@@ -1324,11 +1337,40 @@ body.booting #app-detail.open { animation: none; }
     visibility: visible; transform: none;
     transition: transform .3s ease;
   }
+  /* the brand chip holds its ground over the rail: on a
+     full-screen overlay the desktop's slide over the rail
+     column has nowhere to go, so the chip keeps its place and
+     stands ABOVE the overlay — the logo stays while the rail
+     is open. The glass chip passes every touch through, so
+     nothing beneath it is lost to it */
+  #app-header { z-index: 7; }
+  #app-main:not(.rail-closed) #app-header { left: 16px; }
+  /* the chip, proportionally smaller: on a small screen the
+     wordmark yields its ground to the graph. The chip scales
+     with the viewport's width — half its desktop voice — and
+     keeps only its clear place at the crown. Above 900px the
+     chip is exactly itself */
+  #app-header {
+    top: 14px; left: 16px;
+    height: clamp(34px, 9vw, 46px);
+    padding: 0 12px 0 10px;
+    border-radius: 12px;
+  }
+  .hdr-brand { gap: 8px; height: 100%; }
+  #app-header .hdr-logo {
+    width: clamp(18px, 5vw, 24px);
+    height: clamp(18px, 5vw, 24px);
+  }
+  #app-header .wordmark {
+    font-size: clamp(16px, 4.6vw, 22px);
+    padding-bottom: 2px;
+  }
   /* the reading pane: a bottom sheet. It rises from the
      screen's foot to ~72% of it — the graph keeps the strip
-     above — and its top band is a grab handle (the kernel
-     binds the touch drag that dismisses it). dvh where the
-     browser knows it, vh for the rest */
+     above — and its top band is a grab zone (the kernel binds
+     the touch drag that dismisses it; the band speaks no
+     visual, the drag itself is the affordance). dvh where
+     the browser knows it, vh for the rest */
   #app-detail {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
     height: min(72vh, 640px);
@@ -1336,7 +1378,6 @@ body.booting #app-detail.open { animation: none; }
     margin-top: 0;
     padding: 16px 18px 0;
     border-radius: 16px 16px 0 0;
-    box-shadow: 0 -12px 40px rgba(42, 0, 0, .18);
     display: flex; flex-direction: column;
     transform: translateY(100%);
     visibility: hidden;
@@ -1346,18 +1387,119 @@ body.booting #app-detail.open { animation: none; }
     transform: none; visibility: visible;
     transition: transform .28s ease;
   }
-  #app-detail.open::before {
-    content: ""; position: absolute; top: 6px; left: 50%;
-    width: 44px; height: 4px; border-radius: 2px;
-    translate: -50% 0; background: var(--fg-dim); opacity: .5;
+  /* the page's title never scrolls away in the sheet: it pins
+     to the reading area's top and wears the pane's own
+     ground, so however tall a page grows on a small screen
+     (lines wrap tighter, the sheet is short), its name stays
+     under the reader's eye. The desktop pane never scrolls
+     its titles away either — its pages fit their geometry;
+     the sheet pins what the desktop fits */
+  .detail-title {
+    position: sticky; top: -6px; z-index: 1;
+    background: var(--bg-panel);
+    margin: 0 0 10px; padding: 6px 0 10px;
   }
-  /* the search bar: below the brand chip, spanning the
-     canvas minus its own gutters — the chip keeps its clear
-     ground the way the rail-open desktop bar keeps its */
-  .graph-find { top: 84px; }
+  /* the reading voice, one step down: the phone's column is
+     half the width the released sizes were cut for — title
+     and body each drop a step, the design's own rhythm kept
+     (the em-sized headings, author lines and rows ride the
+     body's step by themselves). Above 900px the released
+     sizes speak, exactly */
+  .detail-title, .title-badges { font-size: 20px; }
+  .detail-summary, .detail-doc { font-size: 14px; }
+  .detail-doc h1, .detail-doc h2, .detail-doc h3 { font-size: 16px; }
+  /* the literature page's own search bar rides with its
+     title: pinned in the band just beneath the title's own,
+     it never scrolls away either, whatever the page's
+     length. Its face keeps the released translucent chrome —
+     backed with the pane's own ground, so the page passing
+     beneath it never reads through */
+  #app-detail .lit-find {
+    position: sticky; top: 44px; z-index: 1;
+    /* the released chrome, composed against the pane's own
+       ground as ONE opaque color — the exact arithmetic the
+       translucent face painted over the pane's white, so the
+       bar keeps its face byte-for-byte while the page passing
+       beneath it never reads through. (A layered translucent
+       face would need a backing; CSS colors may back only the
+       last layer — the composed single color is the honest
+       form of the same face) */
+    background-color: color-mix(in srgb,
+      var(--fg) 14%, var(--bg-panel));
+  }
+  /* ...and the band CLOSES: the margin between the pinned
+     title and the pinned bar would stay transparent and let
+     the spine peek out above the bar — the one thing the
+     desktop never allows (there the bar travels with the
+     page, so the graph can never rise above it). The bar
+     carries its own white shoulder — the pane's ground
+     reaching up through the margin, two pixels into the
+     title's band so no hairline ever shows — making the
+     white one continuous run from the title's top to the
+     bar's lower end. At rest the shoulder sits in the empty
+     margin, white over white: invisible */
+  #app-detail .lit-find::before {
+    content: ""; position: absolute;
+    left: 0; right: 0; top: -14px; height: 14px;
+    background: var(--bg-panel);
+  }
+  /* the search: a glass at the canvas's crown opens the bar,
+     the glass speaks the collapse (✕) once the bar stands
+     open. The bar keeps its released face EXACTLY — centered
+     crown, input pill, scope, count, walk cluster, its own
+     squeeze and all — placed in the clear row beneath the
+     logo chip: never over it, never beside it cramped into
+     a corner-scale fragment of itself. The same bar the
+     desktop speaks, only gated behind the glass */
+  .find-toggle {
+    position: absolute; right: 12px; z-index: 4;
+    /* the glass rides the chip's own row — centered against
+       the chip's fluid height, whatever the viewport's width */
+    top: calc(14px + (clamp(34px, 9vw, 46px) - 40px) / 2);
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; padding: 0;
+    border: none; border-radius: 12px; cursor: pointer;
+    background: color-mix(in srgb, var(--fg) 14%, var(--bg));
+    color: var(--fg-dim);
+    font: 400 17px/1 var(--font, sans-serif);
+  }
+  .find-toggle:hover { color: var(--fg); }
+  .graph-find {
+    /* the bar's row is measured off the chip's own height: it
+       opens in the clear band beneath the chip, the same 10px
+       gap the crown speaks at every width */
+    top: calc(24px + clamp(34px, 9vw, 46px));
+    visibility: hidden; opacity: 0; translate: 0 -6px;
+    transition: opacity .18s ease, translate .18s ease,
+      visibility 0s linear .18s;
+  }
+  /* the desktop's rail-closed squeeze (the bar clearing the
+     chip over a 340px rail column) has no meaning on a
+     full-screen canvas: the bar keeps its full ground */
   #app-main.rail-closed .graph-find {
     width: min(clamp(520px, 46%, 680px), calc(100% - 24px));
   }
+  #app-main.find-open .graph-find {
+    visibility: visible; opacity: 1; translate: 0 0;
+    transition: opacity .18s ease, translate .18s ease;
+  }
+  /* the bar yields to the rail: while the overlay owns the
+     screen the bar never floats above it */
+  #app-main:not(.rail-closed) .graph-find { visibility: hidden; }
+  /* the bar's phone dialect: the narrow ground cannot carry
+     the released bar's words, and the centered input's pill
+     owns the middle — nothing may ride behind it. The scope
+     keeps only its ▾ (its menu still speaks the full
+     wording), the count stands down — the pill lights the
+     hits and ‹ › walks them — and the bar's voice steps down
+     from the desktop's 16 to a phone's 13 */
+  .lit-find { font-size: 13px; }
+  .lit-find-scope { font-size: 0; width: auto; max-width: none;
+    min-width: 0; overflow: visible; text-overflow: clip; }
+  .lit-find-scope::before { content: "▾"; margin-right: 0;
+    font-size: 12px; }
+  .lit-find-scope::after { content: none; }
+  .lit-find-n { display: none; }
   /* the canvas-edge chevrons grow for a finger */
   .rail-toggle, .pane-toggle {
     width: 26px; height: 84px; margin: 8px;

@@ -194,7 +194,11 @@ export const DetailPanel = {
     // selection as the owner's own
     const bundle = n && n.kind === "literature" && kids && kids.length;
     if (!n || (n.kind === "literature" && !bundle)) return;
-    const own = bundle ? id.replace(/\/_literature$/, "") : id;
+    // the root's own bundle pairs to the root itself — its id
+    // is "_literature" with no slash to strip
+    const own = bundle ?
+      (id === "_literature" ? "." : id.replace(/\/_literature$/, ""))
+      : id;
     this._searchLeave(own);   // the leave-law speaks the owner's name
     this.ctx.select(id);   // the active tab already shows it —
                            // the select re-shows, no push
@@ -415,10 +419,14 @@ export const DetailPanel = {
       // a literature bundle is its owner's reading list — every
       // one of them is called "Literature", so the tab names
       // the research it belongs to, the green disc marking what
-      // kind of view it is
-      if (n && n.id.endsWith("/_literature")) {
-        const owner =
-          model.get(n.id.replace(/\/_literature$/, ""));
+      // kind of view it is. The root's own bundle is the one
+      // node whose id is "_literature" — no slash — and it
+      // follows the same law, named for the whole project
+      const bundle = n && (n.id === "_literature" ||
+        n.id.endsWith("/_literature"));
+      if (bundle) {
+        const owner = model.get(n.id === "_literature" ? "." :
+          n.id.replace(/\/_literature$/, ""));
         if (owner) { title = owner.title; lit = true; }
       }
       return `<div class="tab${i === this.active ? " active" : ""}${lit ? " lit" : ""}"` +

@@ -1073,8 +1073,24 @@ export const Renderer = {
       // rests to the node's mark — never a two-leg trip through
       // the center of a canvas that is already gone
       const cw = this._settleW();
+      // and the height of that canvas: below the small-screen
+      // width the reading pane is a bottom sheet — it takes no
+      // grid column, so the width is the whole screen, but
+      // only the strip above the sheet stays clear. The node
+      // centers THERE: the same right the pane's column gives
+      // on the desktop, spoken from below — the selection
+      // lands in the clear band above the pane, never hidden
+      // behind it. The sheet's height reads off its own
+      // resolved style: its rise is a transform, so the height
+      // is the settled truth even while the sheet climbs
+      let ch = h;
+      const sheet = document.getElementById("app-detail");
+      if (sheet && matchMedia("(max-width: 900px)").matches) {
+        const sh = parseFloat(getComputedStyle(sheet).height);
+        if (isFinite(sh) && sh > 0 && sh < h) ch = h - sh;
+      }
       return this._setView(
-        { k: kk, x: cw / 2 - kk * rx, y: h / 2 - kk * ry },
+        { k: kk, x: cw / 2 - kk * rx, y: ch / 2 - kk * ry },
         !snap);
     }
     if (this._focus) {
@@ -1538,8 +1554,10 @@ export const Renderer = {
     // full name in the family serif, who wrote it and where,
     // the abstract clamped to a hint. The lit view's exact
     // build, so hovering the row on the left and the dot on
-    // the literature page speak one card
-    if (n.kind === "literature" && /\/_literature\//.test(id)) {
+    // the literature page speak one card. The root's own
+    // papers ride ids with no leading slash — "_literature/…"
+    // — and speak it like any other bundle's
+    if (n.kind === "literature" && /(^|\/)_literature\//.test(id)) {
       const who = [];
       if (n.authors && n.authors.length)
         who.push(n.authors.join(", "));
@@ -1754,17 +1772,19 @@ export const Renderer = {
   },
 
   /** the touch camera: a phone or a tablet has no wheel, so
-   *  the finger IS the wheel — one finger pans (the plain
-   *  wheel's own drag, clamped the same), two fingers pinch
+   *  the finger IS the camera — one finger pans with the
+   *  world following the finger (the wheel's own inverse: the
+   *  way every map on a phone behaves), two fingers pinch
    *  through _pinchAt with the midpoint's own walk, and a
    *  double-tap is the home command, the double click's own
    *  words. Touch events never fire under a mouse or a
    *  trackpad, so the desktop camera keeps its exact law.
-   *  One divergence, deliberate and touch-only: the pan
-   *  stays free while a node is selected — on a phone the
-   *  finger is the only pan there is, and a pick must never
-   *  freeze the camera (zoom keeps _pinchAt's own law, riding
-   *  the selected node as ever) */
+   *  The pan speaks the wheel's own anchoring too: while a
+   *  node is selected the world is moored to it — roaming
+   *  away would unmoor the pick, on the phone as on the
+   *  desktop — so a drag moves nothing while a selection
+   *  stands (zoom keeps _pinchAt's own law, riding the
+   *  selected node as ever) */
   _bindTouch() {
     const svg = this.svg;
     const pos = (t) => ({ x: t.clientX, y: t.clientY });
@@ -1829,15 +1849,27 @@ export const Renderer = {
         const r = this.el.getBoundingClientRect();
         if (d > 0 && pinch.d > 0)
           this._pinchAt(mx - r.left, my - r.top, d / pinch.d);
-        // the whole hand pans with the midpoint's own walk
-        this._panView(-(mx - pinch.x), -(my - pinch.y));
+        // the whole hand's pinch speaks _pinchAt, and its
+        // midpoint's own walk pans — the world follows the
+        // hand here too, the same law as the one-finger pan
+        // (anchored while a selection stands)
+        if (!this._focus)
+          this._panView(mx - pinch.x, my - pinch.y);
         pinch = { d, x: mx, y: my };
         moved = true;
       } else if (start && ev.touches.length === 1) {
         const p = pos(ev.touches[0]);
         const dx = p.x - start.x, dy = p.y - start.y;
         if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
-        this._panView(-dx, -dy);
+        // the world follows the finger: pulling left moves the
+        // view to the right, the way every map on a phone
+        // behaves. The wheel keeps its own tick direction; the
+        // finger speaks the inverse. And the wheel's own
+        // anchoring holds: while a selection stands the world
+        // is moored to it — the drag still swallows the click
+        // (moved), but the camera does not roam
+        if (!this._focus)
+          this._panView(dx, dy);
         start = p;
       }
     }, { passive: false });
