@@ -4,6 +4,7 @@
  * independent Widget module implementing the kernel contract.
  */
 import { md } from "../../kernel/md.js";
+import { kinds } from "../../core/kinds.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -130,6 +131,12 @@ export const TreeWidget = {
     // keeps it closed through every repaint, and the next pick
     // opens its own line again
     const sel = state.selection;
+    // a live crown search owns the whole stage, the rail's map
+    // included: a row without a hit greys to a ghost and
+    // answers no click while the query lives — the way into a
+    // node is its hit alone, the canvas's own law
+    const sQ = state.search;
+    const sHits = sQ && sQ.hits;
     if (sel && m.get(sel) && sel !== this._revealedSel)
       for (const a of m.ancestors(sel) || []) this.open.add(a);
     this._revealedSel = sel;
@@ -162,25 +169,28 @@ export const TreeWidget = {
          ...branch.filter(k => !isAttr(m, k))];
       const kc = (ft && ft.get(id)) ||
         t.kindColor(id === hubId ? rootKind : n.kind);
-      const lit = n.kind === "literature";
-      // the tree's literature voice: the ENTRY — the bundle
-      // itself — keeps the baked green disc with its book; a
-      // PAPER within it carries the plain green dot instead,
-      // the very size of every other node's dot — the book
-      // marks the entry alone
-      const litEntry = lit && kids.length > 0;
+      // the tree's special-bundle voice: the ENTRY — the bundle
+      // itself — keeps the baked disc with its kind's glyph; a
+      // RECORD within it carries the plain kind dot instead,
+      // the very size of every other node's dot — the disc
+      // marks the entry alone. The registry says which kinds
+      // own bundles; the tone says which colors shine
+      const sm = kinds.get(n.kind);
+      const spec = !!(sm && sm.bundle);
+      const entry = spec && kids.length > 0;
       rows.push(
         `<div class="tree-row${sel === id ? " sel" : ""}` +
           `${this._hovId === id ? " hov" : ""}` +
-          `${lit ? " lit" : ""}${kids.length ? "" : " leaf"}"` +
+          `${sHits && !sHits.has(id) ? " dim" : ""}` +
+          `${spec ? " " + sm.tone : ""}${kids.length ? "" : " leaf"}"` +
           ` data-id="${esc(id)}" style="--d:${d}">` +
         (kids.length ?
           `<button class="tree-tw${this.open.has(id) ? " open" : ""}"` +
             ` tabindex="-1">&#9656;</button>` : "") +
-        (litEntry ? "" :
+        (entry ? "" :
           `<span class="tree-dot"` +
             ` style="background:${kc.fill}"></span>`) +
-        `<span class="tree-name${litEntry ? " t-lit" : ""}">` +
+        `<span class="tree-name${entry ? " t-" + sm.tone : ""}">` +
           `${esc(n.title)}</span>` +
         `</div>`);
       if (this.open.has(id)) for (const k of kids) walk(k, d + 1);
@@ -218,7 +228,14 @@ export const TreeWidget = {
         this.update(this._state);
       }));
     this.el.querySelectorAll(".tree-row").forEach(r =>
-      r.addEventListener("click", () => this.ctx.select(r.dataset.id)));
+      r.addEventListener("click", () => {
+        // a row without a hit under the live query answers
+        // nothing — the pick belongs to the hits alone; the
+        // search dead, every door stands open as ever
+        const s = this._state.search;
+        if (s && s.hits && !s.hits.has(r.dataset.id)) return;
+        this.ctx.select(r.dataset.id);
+      }));
     // a row's hover crosses surfaces too: the pointer resting
     // on a line drives the canvas's own hover — the spine, the
     // greying, the card — and leaving lays it down. The canvas
@@ -229,12 +246,16 @@ export const TreeWidget = {
     this.el.querySelectorAll(".tree-row").forEach(r => {
       r.addEventListener("pointerenter", () => {
         this.ctx.bus.emit("tree:hover", { id: r.dataset.id });
-        // a paper's voice is the literature card — the one the
-        // lit graph raises for the same dot — so the rail's
-        // own name card stays silent for it: one voice under a
-        // mark at a time. The root's papers ride "_literature/…"
-        // — no leading slash — and keep the same silence
-        if (/(^|\/)_literature\//.test(r.dataset.id)) return;
+        // a record's voice is the record card — the canvas's
+        // own for the same id — so the rail's own name card
+        // stays silent for it: one voice under a mark at a
+        // time. The registry decides who the records are:
+        // any node of a bundle-owning kind that is not a
+        // bundle itself
+        const rn = m.get(r.dataset.id);
+        const rm = rn && kinds.get(rn.kind);
+        if (rm && rm.bundle && !kinds.bundleOf(r.dataset.id))
+          return;
         const span = r.querySelector(".tree-name");
         if (span && span.scrollWidth > span.clientWidth) {
           this._cardKill();

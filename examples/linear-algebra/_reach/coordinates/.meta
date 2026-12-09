@@ -1,0 +1,12 @@
+---
+id: coordinates
+---
+# Coordinates
+
+Coordinates are a language, not the space. The same vector gets different numbers under different bases, and the same transformation gets different matrices. Nothing in the geometry changed; the description did.
+
+Changing basis is itself a linear transformation on descriptions, and its matrix translates between the two languages. This is where the abstract notation of similarity, $B = P^{-1}AP$, stops being a trick for exams and becomes a sentence: describe the transformation in the other language, act, translate back.
+
+## Watch
+
+Chapter 13 walks the translation both ways and shows the change-of-basis matrix build itself from the basis vectors alone.

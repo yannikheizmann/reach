@@ -18,6 +18,7 @@
 import { kinds } from "../core/kinds.js";
 import { md, mdText } from "./md.js";
 import { Loading } from "./loading.js";
+import { scopeWording, scopeMount, scopeCard } from "./findbar.js";
 
 export class EventBus {
   constructor() { this._subs = new Map(); }
@@ -137,6 +138,46 @@ export class App {
     const fonts = Promise.all([...document.fonts].map(f => f.load()))
       .catch(() => {});
     [this.state.order] = await Promise.all([order, fonts]);
+    // the tree's indent guides pass through the caret's own
+    // MIDDLE — and where that middle sits moves with the font
+    // the platform draws the caret in (the tree inherits the
+    // body face, --font; Arial, SF, Liberation each center the
+    // glyph differently in its box) — so the app measures the
+    // real glyph once, here, at 10x for subpixel truth, and
+    // speaks the spot to CSS as --caret-mid; the guides'
+    // gradient stops center their hairline on it. The caret's
+    // column: the glyph box centers in the 14px span, 1px in
+    // from the row's edge (.tree-tw's own left), the anchor at
+    // the ink's own horizontal middle
+    {
+      const cs = getComputedStyle(document.documentElement);
+      const cv = document.createElement("canvas");
+      const g = cv.getContext("2d", { willReadFrequently: true });
+      g.font = "400 90px " +
+        ((cs.getPropertyValue("--font") || "").trim() ||
+          "sans-serif");
+      g.fillText("\u25B8", 0, 72);
+      const adv = g.measureText("\u25B8").width / 10;
+      const d = g.getImageData(0, 0, 200, 100).data;
+      let lo = 200, hi = -1;
+      for (let x = 0; x < 200; x++)
+        for (let y = 0; y < 100; y++)
+          if (d[(y * 200 + x) * 4 + 3]) {
+            if (x < lo) lo = x;
+            if (x > hi) hi = x;
+          }
+      // the ink's middle at the caret's own 9px scale — then
+      // SNAPPED to a whole pixel: the stops center their 1px
+      // hairline on it, and a fractional center paints TWO
+      // half-strength columns wherever the device grid lands
+      // between pixels (that read as two faint guide lines per
+      // level). A whole-pixel band draws one line, crisply, at
+      // every zoom and on every engine
+      const mid = hi < 0 ? 8 : (lo + hi + 1) / 20;
+      const snapped = Math.round(1 + (14 - adv) / 2 + mid - .5) + .5;
+      document.documentElement.style.setProperty("--caret-mid",
+        snapped + "px");
+    }
     Loading.stage("Preparing the view…", 2);
     await Loading.paint();
     this.renderer = reg.resolve("Renderer");
@@ -224,10 +265,11 @@ export class App {
     // never fire these, and the sheet never exists above the
     // small-screen width
     this._bindSheetDrag();
-    // the search's own door: in the small-screen shell the bar
-    // waits behind a glass at the canvas's crown — the desktop
-    // bar is always there, so CSS hides the button above the
-    // small-screen width and the click below it speaks
+    // the search's own door: the glass at the canvas's crown —
+    // at EVERY width, never only the small screen. The bar
+    // waits closed behind it; the click opens it and hands the
+    // keyboard to the query in the same touch, and the glass
+    // speaks the collapse once the bar stands open
     const findT = document.createElement("button");
     findT.className = "find-toggle";
     findT.setAttribute("aria-expanded", "false");
@@ -237,7 +279,29 @@ export class App {
       ` stroke-width="1.7"/><path d="M11.5 11.5l4.2 4.2" stroke="currentColor"` +
       ` stroke-width="1.7" stroke-linecap="round"/></svg>`;
     findT.addEventListener("click", () => this._findToggle());
-    this._els.main.appendChild(findT);
+    this._els.canvas.appendChild(findT);
+    this._findT = findT;
+    // the locus button beneath the glass: the same command a
+    // double click on the background speaks — the camera goes
+    // home to the middle, the whole project in one frame
+    const homeT = document.createElement("button");
+    homeT.className = "home-toggle";
+    homeT.setAttribute("aria-label", "go to the middle");
+    homeT.innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18">` +
+      `<path d="M1 5V1h4M13 1h4v4M17 13v4h-4M5 17H1v-4" fill="none"` +
+      ` stroke="currentColor" stroke-width="1.7"` +
+      ` stroke-linecap="round"/><circle cx="9" cy="9" r="2"` +
+      ` fill="currentColor"/></svg>`;
+    homeT.addEventListener("click", () => this.renderer._homeGesture());
+    this._els.canvas.appendChild(homeT);
+    this._homeT = homeT;
+    // both doors speak their names on hover — the app's own
+    // card, never the platform's grey tooltip
+    this._hintBind(findT, "search the graph",
+      "click, or \u2318F / Ctrl+F");
+    this._hintBind(homeT, "go to the middle",
+      "the whole project in one frame, the same as a " +
+      "double click on the background");
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
     if (layouter && !this.renderer.managesLayout &&
@@ -629,8 +693,9 @@ export class App {
         checks.push(t("search lights its hits",
           !!s && s.hits.has(someId) && !!mine &&
             !mine.classList.contains("dim") &&
-            !!mine.querySelector(".hit-ring"),
-          `${word} → ${s ? s.hits.size : 0} hits, ring on`));
+            !mine.querySelector("rect.hit-box"),
+          `${word} → ${s ? s.hits.size : 0} hits,` +
+            ` lit by ink alone — no mark but the walk's rose box`));
         // the world greys to the hits — but the hub anchors any
         // stage (its own paint, never dim), and a hit's
         // satellites ride their owner's light
@@ -672,17 +737,20 @@ export class App {
         }
         this._searchWalk(1);
         // the walk never picks: the camera glides, the rose
-        // ring moves — the selection stays untouched, the pick
+        // box moves — the selection stays untouched, the pick
         // belongs to the window's page navigator alone
         checks.push(t("the walk visits without picking",
           this.state.selection === null && !!s.cur &&
             s.hits.has(s.cur) && (() => {
               const g = this._els.canvas
                 .querySelector(`g[data-id="${CSS.escape(s.cur)}"]`);
-              // The hub is a bare mark/title, never a boxed node
-              // with a hit ring (the same rule on every project).
+              // The hub is a bare mark/title, never a boxed
+              // node (the same rule on every project); a boxed
+              // walked hit recolors its own box the rose, its
+              // title the ink
               return !g || s.cur === this.hubId() ||
-                !!g.querySelector(".hit-ring.cur");
+                (!!g.querySelector("rect.hit-box") &&
+                  !!g.querySelector("text.hit-ink"));
             })(),
           s.cur));
         // the match window belongs to the walked hit alone, the
@@ -862,12 +930,13 @@ export class App {
               .find(a => a !== m.rootId() && !s2.hits.has(a));
             const rot0 = this.renderer.rot;
             this.select(hit);
-            // the rim is the box rect's stroke — the hit-ring
-            // rect comes first in the group, so skip it
+            // the rim is the box rect's own stroke — the
+            // rect that is the node's box, a direct child of
+            // its group (the badge rects ride nested g's)
             const rimOn = (id) => {
               const g = this._els.canvas
                 .querySelector(`g[data-id="${CSS.escape(id)}"]`);
-              const b = g && g.querySelector("rect:not(.hit-ring)");
+              const b = g && g.querySelector(":scope > rect");
               return !!b && b.getAttribute("stroke") !== null;
             };
             // the chain stays dark: an ancestor outside the
@@ -892,9 +961,15 @@ export class App {
             // pane navigation to a node OUTSIDE the findings
             // ends the search: the reading moved on, and the
             // usual connection language takes the canvas back —
-            // the rim returns, the view pans to the node
+            // the rim returns, the view pans to the node. The
+            // away-pick must be a node the canvas carries: an
+            // attribute node — a special bundle, a record —
+            // lives only in the pane, and its page never
+            // re-pairs the canvas (the registry's own law)
+            const awayAttr =
+              this.registry.resolve("Layouter").isAttribute;
             const away = m.nodes().find(n =>
-              n.kind !== "literature" && !s2.hits.has(n.id) &&
+              !awayAttr(m, n.id) && !s2.hits.has(n.id) &&
               n.id !== m.rootId());
             if (away) {
               this.detail._goto(away.id);
@@ -973,14 +1048,17 @@ export class App {
     // selection greys everything off the lit spine: the chosen
     // node, its path to the root, its subtree to the leaves
     {
+      // the pick is a node the canvas carries — an attribute
+      // node (a special bundle) rides its owner as a chip, and
+      // the pane-only records never draw here at all
+      const isAttr = this.registry.resolve("Layouter").isAttribute;
       const pick = [...this.visibleIds()].find(id =>
         id !== m.rootId() && (m.children(id) || []).length &&
-        m.get(id).kind !== "literature");
+        !isAttr(m, id));
       if (pick) {
         this.select(pick);
         const want = new Set([pick, m.rootId(),
           ...m.subtree(pick), ...m.ancestors(pick)]);
-        const isAttr = this.registry.resolve("Layouter").isAttribute;
         for (const a of m.ancestors(pick))
           for (const c of m.children(a) || [])
             if (isAttr(m, c)) want.add(c);   // satellites ride lit owners
@@ -993,6 +1071,15 @@ export class App {
             if (e.from === pick) { want.add(e.to); crossOf.add(e); }
             else if (e.to === pick) { want.add(e.from); crossOf.add(e); }
           }
+        // a surfaced reference's satellites ride it lit — the
+        // same law the ancestors enjoy above (chips ride lit
+        // owners, dimOf's owner rule), so a cross-referenced
+        // sibling's bundles tell with it
+        for (const e of crossOf) {
+          const oid = e.from === pick ? e.to : e.from;
+          for (const c of m.children(oid) || [])
+            if (isAttr(m, c)) want.add(c);
+        }
         const gs = [...this._els.canvas.querySelectorAll("g[data-id]")];
         const litIds = gs.filter(g => !g.classList.contains("dim"))
           .map(g => g.getAttribute("data-id"));
@@ -1255,15 +1342,18 @@ export class App {
       const tx = d.querySelector(".tab.active .tab-x");
       if (tx) tx.click();
     }
-    // the scope button explains itself: the FULL wording of a
-    // label the squeezed canvas clips to an ellipsis, plus the
-    // choice it opens — the app's own card, never the
-    // platform's grey tooltip
+    // the scope button explains itself: the pill keeps only
+    // its marker — the card alone says the fields the search
+    // reads, reading the same store the component's setter
+    // wrote, plus the choice it opens — the app's own card,
+    // never the platform's grey tooltip
     {
       const fb = this._gFieldsBtn;
       fb.dispatchEvent(new PointerEvent("pointerenter"));
       const sc = document.querySelector(".lit-card .lit-card-t");
-      const says = sc && sc.textContent === fb.textContent;
+      // the card speaks the selection the marker carries
+      const says = sc && !!fb._scopeWords &&
+        sc.textContent === fb._scopeWords;
       const under = sc && fb.getBoundingClientRect().bottom <=
         sc.getBoundingClientRect().top;
       fb.dispatchEvent(new PointerEvent("pointerleave"));
@@ -2141,10 +2231,10 @@ export class App {
 
   /* ---------------- the graph search ---------------- */
 
-  /** the small-screen search door: the glass at the canvas's
-   *  crown. Opening hands the keyboard to the query in the
-   *  same touch; the glass speaks the collapse once the bar
-   *  stands open. Closing kills the search — a closed bar
+  /** the search door: the glass at the canvas's crown, at
+   *  every width. Opening hands the keyboard to the query in
+   *  the same touch; the glass speaks the collapse once the
+   *  bar stands open. Closing kills the search — a closed bar
    *  keeps no live dimming, the world returns to full light */
   _findToggle() {
     this._findFold(
@@ -2155,10 +2245,16 @@ export class App {
     const m = this._els.main;
     if (!open) this._searchKill();
     m.classList.toggle("find-open", open);
-    const t = m.querySelector(".find-toggle");
+    const t = this._findT;
     if (t) {
       t.setAttribute("aria-expanded", String(open));
-      t.innerHTML = open ? "✕" :
+      // the collapse speaks as an icon too — the same box the
+      // glass's own glyph rides, so the phone's proportion law
+      // sizes it with the chip at every width
+      t.innerHTML = open ?
+        `<svg width="18" height="18" viewBox="0 0 18 18">` +
+        `<path d="M4 4l10 10M14 4L4 14" stroke="currentColor"` +
+        ` stroke-width="1.7" stroke-linecap="round"/></svg>` :
         `<svg width="18" height="18" viewBox="0 0 18 18">` +
         `<circle cx="7.5" cy="7.5" r="5.2" fill="none" stroke="currentColor"` +
         ` stroke-width="1.7"/><path d="M11.5 11.5l4.2 4.2" stroke="currentColor"` +
@@ -2182,9 +2278,15 @@ export class App {
     this._gWinMenu = null;
     const bar = document.createElement("div");
     bar.className = "lit-find graph-find";
+    // the bar's own interior, the same law every search bar in
+    // the app speaks: the ▾ pill (compact, fixed — the card
+    // alone says what it opens), the field flexing to fill the
+    // ground, then the walk's tally riding LEFT of its arrows
+    // — 2/20 ‹ › — sized by its own text alone, and the x
+    // that ends it all. The margins flanking every piece are
+    // the bar's one fixed gap; only the field gives and takes
     bar.innerHTML =
       `<button class="pdf-btn lit-find-scope gfind-fields"></button>` +
-      `<span class="lit-find-sp"></span>` +
       `<input class="lit-find-q gfind-q" placeholder="search the graph"` +
       ` spellcheck="false" />` +
       `<span class="lit-find-n gfind-n"></span>` +
@@ -2198,7 +2300,14 @@ export class App {
     this._gqEl = bar.querySelector(".gfind-q");
     this._gCnt = bar.querySelector(".gfind-n");
     this._gFieldsBtn = bar.querySelector(".gfind-fields");
+    // the ONE scope voice, shared with the pane's own bar: the
+    // label span, the ▾ after it, and the card that says the
+    // full wording — built and bound by the shared component,
+    // never a second hand per bar
+    this._gScopeSet = scopeMount(this._gFieldsBtn, "");
     this._searchFieldsLabel();
+    this._gCardKill = scopeCard(this._gFieldsBtn,
+      this._els.canvas, () => !!this._gMenu);
     let deb = null;
     this._gqEl.addEventListener("input", () => {
       clearTimeout(deb);
@@ -2225,19 +2334,10 @@ export class App {
       this._gqEl.blur();
     });
     this._gFieldsBtn.addEventListener("click", () => {
-      this._scopeCardKill();   // the menu replaces the card
+      this._gCardKill();   // the menu replaces the card
       this._searchMenu(this._gFieldsBtn,
         () => this._searchFieldsPaint());
     });
-    // the clipped label's own voice: on a squeezed canvas the
-    // scope button's label yields to an ellipsis — hovering
-    // raises the app's own card with the FULL wording, parked
-    // under the button, the same language the locate button's
-    // card speaks (the native grey tooltip is banned app-wide)
-    this._gFieldsBtn.addEventListener("pointerenter",
-      () => this._scopeCard());
-    this._gFieldsBtn.addEventListener("pointerleave",
-      () => this._scopeCardKill());
     // the menus' own closers: a press anywhere else, Escape —
     // the house language. Both menus answer to one press, and
     // one at a time stands (their openers fold each other)
@@ -2250,9 +2350,24 @@ export class App {
         this._winMenuClose();
     });
     document.addEventListener("keydown", (ev) => {
+      // the reader's own find chord: the search answers to it —
+      // the page that stands open owns the call, so a bundle
+      // page's own bar rises when the pane shows one, else the
+      // graph's. The browser's find never races ours for the
+      // chord
+      if ((ev.metaKey || ev.ctrlKey) &&
+          (ev.key === "f" || ev.key === "F")) {
+        ev.preventDefault();
+        const d = this.detail;
+        if (d && d.litFindFocus) d.litFindFocus();
+        else this._findFold(true);
+        return;
+      }
       if (ev.key !== "Escape") return;
       if (this._gMenu) { this._gMenu.remove(); this._gMenu = null; }
       this._winMenuClose();
+      this._gCardKill();
+      this._hintKill();
     });
   }
 
@@ -2322,46 +2437,63 @@ export class App {
 
   _searchFieldsLabel() {
     const SCOPES = ["title", "summary", "abstract"];
-    const L = this._searchFields;
-    this._gFieldsBtn.textContent =
-      L.size === SCOPES.length ? "all"
-      : L.size === SCOPES.length - 1
-        ? "all but " + SCOPES.find(s => !L.has(s))
-      : [...L].join("+");
+    // the shared wording — the same voice the pane's own bar
+    // speaks, set through the one component's setter
+    this._gScopeSet(scopeWording(this._searchFields, SCOPES));
   }
 
-  /** the scope button's hover card: the FULL wording of a
-   *  label the squeezed canvas may clip to an ellipsis, plus
-   *  the choice the button opens. The app's own card language
-   *  — never the platform's grey tooltip — parked under the
-   *  button like the locate button's own */
-  _scopeCard() {
-    this._scopeCardKill();
-    const card = document.createElement("div");
-    card.className = "lit-card";
-    card.innerHTML =
-      `<div class="lit-card-t">${this._gFieldsBtn.textContent}</div>` +
-      `<div class="lit-card-s">click to choose the fields the ` +
-      `search reads</div>`;
-    document.body.appendChild(card);
-    const r = this._gFieldsBtn.getBoundingClientRect();
-    card.style.left = r.left + "px";
-    card.style.top = (r.bottom + 10) + "px";
-    this._scopeCardEl = card;
+  /** a bare button's hover card: the app's own card parked
+   *  under the button, the same language the scope button's
+   *  card speaks (the native grey tooltip is banned app-wide).
+   *  The title may be a function — read at every enter, so a
+   *  card whose wording changes (the scope's selection) always
+   *  speaks its current state. A finger has no hover — only a
+   *  mouse, a trackpad or a stylus raises it — and any key
+   *  press lays it down */
+  _hintBind(el, title, sub) {
+    el.addEventListener("pointerenter", (ev) => {
+      if (ev.pointerType === "touch") return;
+      this._hintKill();
+      const t = typeof title === "function" ? title() : title;
+      const card = document.createElement("div");
+      card.className = "lit-card";
+      card.innerHTML =
+        `<div class="lit-card-t">${t}</div>` +
+        `<div class="lit-card-s">${sub}</div>`;
+      // the card lives in the MAIN view alone: however many
+      // panes stand open, it never rides over them. A canvas
+      // too narrow for its words wraps them inside the view
+      // instead of out of it
+      const cv = this._els.canvas.getBoundingClientRect();
+      card.style.maxWidth = "min(300px, " + Math.max(60, cv.width - 8) + "px)";
+      document.body.appendChild(card);
+      // the card's RIGHT edge hugs the button's own right edge:
+      // the two buttons share one column, and a short card
+      // hugs the icon it explains — never the neighbor's
+      // alignment, never a gap to its own glyph — while the
+      // clamp keeps even a wide card inside the main view
+      const r = el.getBoundingClientRect();
+      card.style.left =
+        Math.max(cv.left + 4, r.right - card.offsetWidth) + "px";
+      card.style.top = (r.bottom + 10) + "px";
+      this._hintEl = card;
+    });
+    el.addEventListener("pointerleave", () => this._hintKill());
   }
 
-  _scopeCardKill() {
-    if (this._scopeCardEl) {
-      this._scopeCardEl.remove();
-      this._scopeCardEl = null;
+  _hintKill() {
+    if (this._hintEl) {
+      this._hintEl.remove();
+      this._hintEl = null;
     }
   }
 
   _searchCandidate(n) {
-    // papers and the bundles holding them live in the lit
+    // a special bundle and its records live in the pane's own
     // pages — the graph search speaks for the nodes the graph
-    // shows. A paper's abstract still speaks, for its owner
-    return n.kind !== "literature";
+    // shows. A record's deep text still speaks, for its owner
+    const k = kinds.get(n.kind);
+    return !(k && k.bundle);
   }
 
   /** the search reads the RENDERED voice — mdText, the same
@@ -2379,14 +2511,26 @@ export class App {
     if (this._searchFields.has("summary"))
       fld.push(["Summary", this._searchText(n, "summary", n.docText || "")]);
     if (this._searchFields.has("abstract")) {
-      // the root's own bundle is "_literature" — no slash —
-      // and its papers are searched like any other's
-      const lit = (m.children(n.id) || [])
-        .find(c => c === "_literature" || c.endsWith("/_literature"));
-      if (lit) for (const p of m.children(lit) || []) {
-        const pn = m.get(p);
-        if (pn && pn.abstract)
-          fld.push(["Abstract", this._searchText(pn, "abstract", pn.abstract)]);
+      // every special bundle's records speak through their
+      // owner: a paper's abstract, a video's note body — the
+      // curated deep text of whatever the bundle holds. The
+      // root's own bundle is the bare suffix, no slash — the
+      // law is asked once, in the registry's bundleOf
+      for (const c of m.children(n.id) || []) {
+        const cn = m.get(c);
+        const cm = cn && kinds.get(cn.kind);
+        if (!cm || !cm.bundle || !kinds.bundleOf(c)) continue;
+        for (const r of m.children(c) || []) {
+          const rn = m.get(r);
+          if (!rn) continue;
+          let deep = rn.abstract || "";
+          if (!deep && rn.kind === "video")
+            deep = (rn.docText || "")
+              .replace(/^(?:#[^\n]*\n+)+/, "");
+          if (deep)
+            fld.push(["Abstract",
+              this._searchText(rn, "abstract", deep)]);
+        }
       }
     }
     return fld;
@@ -2430,11 +2574,19 @@ export class App {
       // Abstracts are opt-in; prepare the default fields for the
       // entire corpus before spending idle time on that extra scope.
       for (const n of nodes) {
-        const lit = model.children(n.id).find(c =>
-          c === "_literature" || c.endsWith("/_literature"));
-        if (lit) for (const id of model.children(lit)) {
-          const pn = model.get(id);
-          if (pn?.abstract) yield [pn, "abstract", pn.abstract];
+        for (const c of model.children(n.id) || []) {
+          const cn = model.get(c);
+          const cm = cn && kinds.get(cn.kind);
+          if (!cm || !cm.bundle || !kinds.bundleOf(c)) continue;
+          for (const id of model.children(c) || []) {
+            const rn = model.get(id);
+            if (!rn) continue;
+            let deep = rn.abstract || "";
+            if (!deep && rn.kind === "video")
+              deep = (rn.docText || "")
+                .replace(/^(?:#[^\n]*\n+)+/, "");
+            if (deep) yield [rn, "abstract", deep];
+          }
         }
       }
     }

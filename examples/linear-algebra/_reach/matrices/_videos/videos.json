@@ -1,0 +1,30 @@
+[
+  {
+    "key": "sanderson-2016-transformations",
+    "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+    "url": "https://www.youtube.com/watch?v=kYB8IZa5AuE",
+    "speaker": "Grant Sanderson",
+    "year": 2016
+  },
+  {
+    "key": "sanderson-2016-composition",
+    "title": "Matrix multiplication as composition | Chapter 4, Essence of linear algebra",
+    "url": "https://www.youtube.com/watch?v=XkY2DOUCWMU",
+    "speaker": "Grant Sanderson",
+    "year": 2016
+  },
+  {
+    "key": "sanderson-2016-three-d",
+    "title": "Three-dimensional linear transformations | Chapter 5, Essence of linear algebra",
+    "url": "https://www.youtube.com/watch?v=rHLEWRxRGiM",
+    "speaker": "Grant Sanderson",
+    "year": 2016
+  },
+  {
+    "key": "strang-2011-multiplication",
+    "title": "3. Multiplication and Inverse Matrices",
+    "url": "https://www.youtube.com/watch?v=FX4C-JpTFgY",
+    "speaker": "Gilbert Strang",
+    "year": 2011
+  }
+]

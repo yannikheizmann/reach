@@ -20,7 +20,7 @@
  *                its width along the ring. "auto": only when the ring
  *                would otherwise force the graph to grow
  *   satKinds     node kinds that are attributes of a research node
- *                (literature): folded, they sit
+ *                (literature, video): folded, they sit
  *                orthogonal beside it; unfolded, they join the fan
  *   satGap       px placeholder along the ring (renderer measures)
  *   satDrop      px placeholder radial shift (renderer measures)
@@ -28,12 +28,16 @@
  *                the first ring fixed and measured boxes separated
  */
 import { compactDepthBands } from "./compact.js";
+import { kinds } from "../core/kinds.js";
 
 export const DEFAULTS = {
   leafAlign: "rim", leafSpacing: 6, innerRadius: 280, ringGap: 110,
   ringRoom: 46, branchGap: 7.5,
   startAngle: 0, satGap: 70, satDrop: 0,
-  satKinds: ["literature"],
+  // the attribute kinds: every bundle kind the registry
+  // declares — a special node is its topic's attribute the
+  // moment it registers, never a hand-list to remember
+  satKinds: kinds.bundles().map(k => k.name),
   stagger: "auto",   // "auto" | true | false — see below
   chipRows: 4, chipGap: 4,   // attribute chip grid beside a node
   compact: false,          // independently pack inflated depth bands

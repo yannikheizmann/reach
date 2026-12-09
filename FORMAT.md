@@ -57,9 +57,9 @@ branch, connected by typed cross-edges.
   `.meta`, no node, and the crawler does not descend into it: a
   `.meta`-less folder's whole subtree stays out of the graph until
   the chain is curated. (Reserved folders are the one exception.
-  `_literature/` stands by convention, not by `.meta`: it is an
-  attribute of its parent, registered from the parent's own
-  content.) A node's id is its path from the entry folder. A folder
+  `_literature/` and `_videos/` stand by convention, not by
+  `.meta`: each is an attribute of its parent, registered from the
+  parent's own content.) A node's id is its path from the entry folder. A folder
   containing subfolders is a *direction*; a leaf folder is an
   *atomic unit*. Depth is meaning, not kind, so branches may be
   unequally deep.
@@ -94,9 +94,9 @@ branch, connected by typed cross-edges.
 ## Node kinds
 
 Every node carries a registered structural `kind` (`root`,
-`direction`, `literature`, …). Kinds are registered once: as
-concrete `Node` subclasses in the crawler (`@register`), and in a
-presentation registry in the webapp (`core/kinds.js`). Coloring,
+`direction`, `literature`, `video`, …). Kinds are registered once:
+as concrete `Node` subclasses in the crawler (`@register`), and in
+a presentation registry in the webapp (`core/kinds.js`). Coloring,
 filtering and alternate views read the kind registry instead of
 hard-coding per project.
 
@@ -120,6 +120,23 @@ topic direction. Each reserved name has one registered meaning:
   that are both present, and keys resolve project-wide, so papers
   can cite across topics. Adding a paper to the graph means adding
   an entry.
+- **`_videos/`** holds curated videos for its containing node:
+  `videos.json` is the database (a JSON list, one object per
+  recording), and each entry automatically becomes a **video
+  node**. Entry fields: `key` (the recording's project-wide id,
+  required), and the optional `title`, `url` (the source; YouTube
+  and Vimeo play embedded in the pane, any other `url` links
+  out), `speaker`, `year`, `duration`. An optional sibling
+  `<key>.md` holds the note (its body is the video's summary; its
+  first heading is dropped). An optional local `<key>.mp4`,
+  `<key>.webm` or `<key>.m4v` is copied into the build and plays
+  in the built-in player. For a YouTube entry, whatever the
+  curator leaves out is filled from the video's public card
+  (fetched once, cached in `.cache/`): an absent `speaker`
+  becomes the channel's name, an absent `title` the video's own,
+  and without a note the video's description becomes the summary.
+  An explicit field always wins over the crawled one. Adding a
+  video to the graph means adding an entry.
 
 ## Edges
 

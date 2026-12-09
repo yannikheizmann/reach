@@ -1,0 +1,12 @@
+---
+id: systems
+---
+# Systems
+
+A system of linear equations asks a geometric question in algebraic dress: which vector, acted on by this matrix, lands on this target? The row picture searches crossing hyperplanes. The column picture builds the target out of the columns. They meet at the same answer.
+
+Elimination is the workhorse: trade the system for an equivalent one, solved from the bottom up. It fails exactly where the geometry is degenerate, when a column drops out of the reach of combinations, and those failures are as informative as the successes. The words that name them, column space and null space, arrive with the watchlist below.
+
+## Watch
+
+Strang's second lecture performs elimination on the page. Chapter 7 of the series gives the same procedure its geometric meaning, and names the spaces involved.

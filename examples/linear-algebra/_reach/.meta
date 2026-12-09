@@ -1,0 +1,14 @@
+---
+id: linear-algebra
+---
+# Linear Algebra, Watched
+
+Linear algebra is the study of vectors and the linear maps that act on them. This project learns it the way most people actually do: by watching, and then by reading the papers the watching points at. Each topic carries a small curated set of recorded lectures, and each video page holds the one paragraph worth remembering after the screen goes dark. Where the subject has papers worth meeting, the topic carries them beside the recordings.
+
+The two lecturers complement each other. Grant Sanderson builds visual intuition first: every concept arrives as a moving picture of space. Gilbert Strang starts from equations and works toward the same pictures from the other side. Watch a chapter of Essence of Linear Algebra for the feeling, then the matching MIT 18.06 lecture for the rigor.
+
+## The route
+
+Start at vectors, the topic everything rests on. Matrices turn vectors into motion. Systems asks what the equations say. Determinants measure the one number a transformation cannot hide. Coordinates change the language without changing the space. Eigenthings is where the whole subject pays off, and four dimensions is where the picture stops being a picture and you need the algebra to see. History holds the origin papers: the museum wing, deliberately without videos — the founders left only the writing.
+
+A topic's curated recordings live under its videos tab, marked by the clapperboard; its curated papers under the literature tab, marked by the book. Either is optional per topic: notation carries neither, history carries only the papers.

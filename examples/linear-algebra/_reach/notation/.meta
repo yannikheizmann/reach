@@ -1,0 +1,10 @@
+---
+id: notation
+---
+# Notation
+
+The subject's symbols are few and worth settling early. Vectors are lowercase bold, $\mathbf{v}$, or arrows when they live in a picture. Matrices are uppercase, $A$, and their entries are indexed row first, column second: $a_{ij}$ is row $i$, column $j$. The $T$ in $A^\top$ flips rows with columns, and $I$ is the matrix that does nothing.
+
+Subscripts carry structure. $v_i$ is the $i$th coordinate of one vector, while $\mathbf{a}_i$ with a bold letter and subscript usually names the $i$th vector of a family. When you meet $\langle \mathbf{u}, \mathbf{v} \rangle$ or $\mathbf{u}^\top \mathbf{v}$, both spell the dot product, and neither is division: the subject never divides by a vector, it multiplies by an inverse when one exists.
+
+This topic deliberately carries no videos: a watchlist is optional for every node, and a plain reading page is a good page too.

@@ -27,8 +27,9 @@ question. The project fans out from it.
   range from pink through lavender and periwinkle to teal.
 - **Rings.** Each ring outward is one level more specific.
 - **Nodes.** Rectangles are topics, filled with their strand's
-  color. Circles are papers. A topic with literature shows one small
-  chip per paper; click a chip to open the paper.
+  color. Circles are papers and videos. A topic with literature
+  shows one small green chip above it, a dark red one for videos;
+  click a chip to open that collection.
 - **Folded branches.** A `+` after a title marks a folded subtree.
   Folds come from `startCollapsed` in the project's `GRAPH.json`.
   Navigating into a folded branch expands it.
@@ -39,8 +40,9 @@ The path from the root to the node stays highlighted.
 **Click** a node to select it. The graph rotates the selection to
 the left, shows its relations as dashed arcs, and opens its page in
 the pane. Click the background to deselect; the pane keeps its page.
-**Double-click** anywhere to deselect and fit the whole graph. Use
-the wheel or a pinch to zoom, and drag to pan.
+**Double-click** anywhere to deselect and fit the whole graph; the
+crosshair button beneath the search glass speaks the same command.
+Use the wheel or a pinch to zoom, and drag to pan.
 
 **Relations** declared in `.edges` (`informs`, `supersedes`, and the
 others) appear as dashed arcs when either end is selected or
@@ -49,6 +51,13 @@ hovered.
 ## Search
 
 <video src="assets/demo/clips/search.mp4" poster="assets/demo/clips/search.png" autoplay loop muted playsinline aria-label="Typing attention highlights the matches; Enter walks from one match to the next; the scope button lists the searched fields."></video>
+
+The search lives behind a magnifier glass at the canvas's crown,
+at every width the same door. Clicking the glass opens the bar and
+hands it the keyboard in the same touch; the glass then speaks the
+collapse, and closing ends the search. The bar waits closed until
+asked, so the crown stays bare. The keyboard chord Command-F (or
+Ctrl-F) opens the search too, wherever you are reading.
 
 The search field highlights matches as you type and dims everything
 else. The counter shows the number of matches.
@@ -77,7 +86,12 @@ The toggle at the left edge opens the rail. It has two parts:
 The pane on the right opens when a node is selected. Its header has
 back and forward buttons, a locate button (⌖) that selects and
 centers the current node on the canvas, and a close button. The pane
-stays open until you close it.
+stays open until you close it. A page's title never scrolls away: it
+pins to the pane's top wearing the pane's own ground. On a bundle
+page a magnifier glass beside the close button opens that page's own
+search bar, which waits folded behind it at every width; open, the
+bar keeps its place beneath the title and the graph slides
+underneath it.
 
 <video src="assets/demo/clips/pane.mp4" poster="assets/demo/clips/pane.png" autoplay loop muted playsinline aria-label="On Transformers' page, clicking the Vision Transformers connection opens it; back and forward move through the history; locate centers the node."></video>
 
@@ -87,6 +101,20 @@ stays open until you close it.
   end.
 - **A paper's page** shows the title, authors and abstract from the
   BibTeX entry (or your note, if there is one), and a PDF viewer.
+- **A videos page** opens on the same graph a literature page
+  does: one implementation, not a sibling. The shelf's
+  recordings ride the rings as dots in the video kind's own
+  red, grouped by what they share, exactly the way papers
+  group: the speaker is the claimed keyword (recordings from
+  the same channel hang under its bracket), and title terms
+  score in. A hand-added recording with no speaker and no
+  shared term simply rides ungrouped; nothing is invented. The
+  camera, the collapsing labels, the hover cards, the search
+  bar over the graph are the literature graph's own. Each dot
+  opens a video's page: the player (a platform embed for a
+  link, reach's own frame for a local file), the speaker, and
+  the note. A shelf with no recordings falls back to the
+  watchlist rows.
 
 <video src="assets/demo/clips/literature.mp4" poster="assets/demo/clips/literature.png" autoplay loop muted playsinline aria-label="A literature graph; clicking a paper opens its page with authors, abstract and PDF."></video>
 - **Sections** such as relations and PDF remember whether they are

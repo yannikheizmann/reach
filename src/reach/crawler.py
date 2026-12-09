@@ -33,6 +33,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import ssl
 import sys
 import threading
@@ -147,6 +148,19 @@ class LiteratureNode(Node):
     kind = "literature"
     display = "Literature"
     folder_names = ("_literature",)
+    record_ext = (".md",)
+
+
+@register
+class VideoNode(Node):
+    """Curated videos for the folder that contains the reserved
+    `_videos` folder. `videos.json` is the database — one node
+    per entry; a sibling <key>.md note becomes the node's
+    summary; a local <key>.mp4/.webm attachment rides along and
+    the built-in player plays it."""
+    kind = "video"
+    display = "Videos"
+    folder_names = ("_videos",)
     record_ext = (".md",)
 
 
@@ -373,6 +387,82 @@ def fetch_arxiv_many(pairs, timeout=30):
                 f.write((title + "\n\n" + abstract).strip())
 
 
+def fetch_youtube_meta(url, cache_dir, key, want=(), timeout=20):
+    """A YouTube recording's public self, for a curated entry
+    that names no speaker, no title, or carries no note: the
+    oEmbed card names the channel that published it (and the
+    real video title), and the watch page carries its
+    description. Every answer is cached under the bundle's
+    .cache/<key>.json so repeated crawls stay offline — but a
+    PARTIAL answer (YouTube throttles some networks) never
+    fossilizes: the cache only satisfies a build whose gaps it
+    truly fills, and a still-wanted gap asks again. On any
+    failure the entry simply keeps what the curator wrote —
+    the same law the arXiv abstract rides."""
+    vid = None
+    m = re.search(r"(?:youtube\.com/watch\?[^#]*v=|youtu\.be/)"
+                  r"([A-Za-z0-9_-]{6,})", url or "", re.I)
+    if m:
+        vid = m.group(1)
+    if not vid:
+        return {}
+    os.makedirs(cache_dir, exist_ok=True)
+    cf = os.path.join(cache_dir, key + ".json")
+    want = [w for w in want if w]
+    if os.path.isfile(cf):
+        try:
+            cached = json.loads(read_text(cf) or "{}")
+        except Exception:
+            cached = {}
+        if all(cached.get(w) for w in want):
+            return cached
+    else:
+        cached = {}
+    meta = dict(cached)
+    # the oEmbed card: the channel and the real title, no key
+    try:
+        j = json.loads(_http_get(
+            "https://www.youtube.com/oembed?url="
+            + urllib.parse.quote(url, safe="")
+            + "&format=json", timeout))
+        if j.get("author_name"):
+            meta["channel"] = str(j["author_name"]).strip()
+        if j.get("title"):
+            meta["title"] = str(j["title"]).strip()
+    except Exception as e:
+        print("  note: no YouTube card for %s (%s) — the entry "
+              "keeps what the curator wrote" % (key, e))
+    # the description rides the watch page; YouTube throttles
+    # datacenter addresses, and a build from such a network
+    # simply goes without it
+    if "description" in want or not want:
+        try:
+            req = urllib.request.Request(
+                "https://www.youtube.com/watch?v=" + vid,
+                headers={"User-Agent": ARXIV_UA,
+                         "Accept-Language": "en-US,en;q=0.9",
+                         "Cookie": "CONSENT=YES+cb.20210328-17-p0.en"
+                                   "+FX+419"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                html = r.read().decode("utf-8", "replace")
+            dm = re.search(r'"shortDescription":"((?:[^"\\]|\\.)*)"',
+                           html)
+            if dm:
+                meta["description"] = json.loads(
+                    '"' + dm.group(1) + '"')
+        except Exception as e:
+            if "description" not in meta:
+                print("  note: no YouTube description for %s (%s) — "
+                      "the summary stays what the curator wrote"
+                      % (key, e))
+    try:
+        with open(cf, "w", encoding="utf-8") as f:
+            json.dump(meta, f)
+    except Exception:
+        pass
+    return meta
+
+
 class Graph:
     def __init__(self, root, offline=False):
         self.root = os.path.abspath(root)
@@ -391,6 +481,7 @@ class Graph:
         self.goal_text = ""
         self._lit_index = {}     # bib key -> node id (project-wide)
         self._pdfs = {}          # node id -> {local, arxiv} sources
+        self._videos = {}        # node id -> local video file source
         self._lit_refs = []      # (node id, [referenced keys])
         self._uid = {}           # declared stable id -> node id
         self._pending_edges = [] # (rel, edge) — resolved after the walk
@@ -586,6 +677,8 @@ class Graph:
             RK = record_kind_for_folder(name)
             if K is LiteratureNode:
                 self._register_literature(crel, cpath, depth + 1)
+            elif K is VideoNode:
+                self._register_videos(crel, cpath, depth + 1)
             elif RK:
                 for rf in cfiles:
                     if not rf.endswith(RK.record_ext) or rf == ".meta":
@@ -605,7 +698,7 @@ class Graph:
                     self.edges.append({"from": crel, "to": relf,
                                        "type": "contains", "note": "",
                                        "origin": "tree"})
-            if K is LiteratureNode:
+            if K in (LiteratureNode, VideoNode):
                 continue        # children already registered internally
             self._walk(cpath, crel, depth + 1)
 
@@ -817,6 +910,91 @@ class Graph:
                 or re.sub(r"^#[^\n]*\n+", "", rbody).strip() or None,
             }
             self.edges.append({"from": crel, "to": relf,
+                               "type": "contains", "note": "",
+                               "origin": "tree"})
+
+    def _register_videos(self, crel, cpath, depth):
+        """Curated videos: `videos.json` is the database — the
+        same law as references.bib, one node per entry
+        {key, title, url, speaker, year}; every field but the
+        key is optional. A sibling <key>.md note becomes the
+        node's own summary; a local <key>.mp4/.webm attachment
+        rides along and the built-in player plays it. Platform
+        links (YouTube, Vimeo) stay links: the panel embeds
+        them there, nothing is ever downloaded. For a YouTube
+        entry the PUBLIC card is fetched once and cached: an
+        absent speaker falls back to the channel's name, an
+        absent title to the video's own, and with no note the
+        video's description becomes the summary."""
+        data = load_json(os.path.join(cpath, "videos.json"))
+        if not isinstance(data, list):
+            print("  warning: %s has no videos.json — videos not "
+                  "registered" % crel)
+            return
+        for e in data:
+            if not (isinstance(e, dict) and e.get("key")):
+                print("  warning: videos entry without a key in %s — "
+                      "skipped" % crel)
+                continue
+            key = str(e["key"])
+            nid = crel + "/" + key
+            note_path = os.path.join(cpath, key + ".md")
+            note = read_text(note_path) \
+                if os.path.isfile(note_path) else None
+            local = next((key + ext for ext in (".mp4", ".webm", ".m4v")
+                          if os.path.isfile(
+                              os.path.join(cpath, key + ext))), None)
+            if local:
+                self._videos[nid] = os.path.join(cpath, local)
+            url = str(e.get("url") or "").strip() or None
+            platform = None
+            if url:
+                if re.match(r"https?://(www\.|m\.)?(youtube\.com"
+                            r"|youtu\.be)/", url):
+                    platform = "YouTube"
+                elif re.match(r"https?://(www\.)?vimeo\.com/", url):
+                    platform = "Vimeo"
+            # a YouTube entry's public self — fetched only when
+            # the curator left a gap for it to fill, and never
+            # when the build runs offline
+            ymeta = {}
+            if platform == "YouTube" and not self.offline and (
+                    not (e.get("speaker") or "").strip()
+                    or not (e.get("title") or "").strip()
+                    or not note):
+                ymeta = fetch_youtube_meta(
+                    url, os.path.join(cpath, ".cache"), key,
+                    want=[(not (e.get("speaker") or "").strip()
+                           and "channel"),
+                          (not (e.get("title") or "").strip()
+                           and "title"),
+                          (not note and "description")])
+            title = str(e.get("title") or "").strip() \
+                or (first_heading(note) if note else "") \
+                or ymeta.get("title") or key
+            self.nodes[nid] = {
+                "id": nid, "parent": crel, "depth": depth,
+                "path": nid, "kind": VideoNode.kind, "uid": key,
+                "title": title,
+                "doc": None, "docText": note or ""
+                          or (ymeta.get("description") or ""),
+                "files": ([key + ".md"] if note else [])
+                          + ([local] if local else []),
+                "isFile": True,
+                # the video's own record — what the detail panel
+                # shows when the video opens
+                "videoTitle": title,
+                "speaker": str(e.get("speaker") or "").strip()
+                    or ymeta.get("channel") or None,
+                "year": e.get("year") or None,
+                "duration": e.get("duration") or None,
+                "url": url,
+                "platform": platform,
+                # a playable local file: the build copies it to
+                # data/videos/ and this becomes its served path
+                "videoFile": local,
+            }
+            self.edges.append({"from": crel, "to": nid,
                                "type": "contains", "note": "",
                                "origin": "tree"})
 
@@ -1038,6 +1216,23 @@ class Graph:
 
     def write(self, outdir):
         os.makedirs(os.path.join(outdir, "data"), exist_ok=True)
+        # local videos ride into the build: the built-in player
+        # reads them from data/videos/, the one place reach's own
+        # server and a static host both serve. Node ids carry
+        # slashes (folder paths), file names cannot — the id folds
+        # into the name with the one separator no id part uses.
+        # This runs BEFORE the payload snapshot: the served path is
+        # part of the graph data
+        if self._videos:
+            vdir = os.path.join(outdir, "data", "videos")
+            os.makedirs(vdir, exist_ok=True)
+            for nid, src in self._videos.items():
+                fname = nid.replace("/", "--") \
+                    + os.path.splitext(src)[1]
+                shutil.copy2(src, os.path.join(vdir, fname))
+                self.nodes[nid]["videoFile"] = "data/videos/" + fname
+            print("wrote %s (%d videos)"
+                  % (vdir, len(self._videos)))
         data = self._inline_images(self.data())
         ipath = os.path.join(outdir, "index.html")
         jpath = os.path.join(outdir, "data", "graph.json")

@@ -5,6 +5,7 @@
  * structure (box metrics, fan geometry, connector swing, labels).
  */
 import { reachWeb } from "./profiles.js";
+import { kinds } from "../../core/kinds.js";
 
 const PROFILE = reachWeb;        // <- swap the color profile here
 
@@ -182,7 +183,12 @@ export const Theme = {
       // passed to the Layouter (see layouts/radial.js for the keys)
       radial: { leafAlign: "depth", leafSpacing: 6, innerRadius: 580,
         ringGap: 260, branchGap: 7.5, stagger: "auto", startAngle: 0,
-        compact: true, badgeKinds: ["literature"] },
+        // the kinds that ride their owner as a badge dot: every
+        // bundle kind the registry declares, never a hand-list —
+        // a new special kind takes its crown dot the moment it
+        // registers, and the wheel sort places it beside its
+        // color kin on every surface at once
+        compact: true, badgeKinds: kinds.bundles().map(k => k.name) },
       // the boot framing: what the page opens on and what a
       // double click glides back to — the hub plus the first
       // ring. fitLayer: the deepest ring the frame is built

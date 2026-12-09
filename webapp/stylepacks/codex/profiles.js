@@ -74,15 +74,19 @@ export const reachWeb = {
   },
 
   // ---- the visual grammar: every channel carries one meaning ----
-  // FILL = kind: what a node is
+  // FILL = kind: what a node is. The video kind speaks the same
+  // mark grammar as literature: one dark muted hue — the disc
+  // its glyph draws white on, and its plain circles everywhere
   kind: {
     direction:          { fill: "#A9C4E5", text: "#1F3B63", label: "research" },
     literature:         { fill: "#2E6B46", text: "#FFF7E0", label: "literature" },
+    video:              { fill: "#7B2E33", text: "#FFF7E0", label: "videos" },
     default:            { fill: "#A39090", text: "#2A0000", label: "other" },
   },
   // SHAPE = kind: rect (soft corners), circle
   shape: {
-    direction: "rect", literature: "circle", default: "rect",
+    direction: "rect", literature: "circle", video: "circle",
+    default: "rect",
   },
   link: {
     color: "rgba(42, 0, 0, 0.28)",      // tree connectors

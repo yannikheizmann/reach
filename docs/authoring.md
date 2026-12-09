@@ -118,6 +118,44 @@ available:
 
 <video src="assets/demo/clips/literature.mp4" poster="assets/demo/clips/literature.png" autoplay loop muted playsinline aria-label="Convolutional Networks' literature graph: papers grouped by topic with citations between them; clicking U-Net opens its page with authors, abstract and PDF."></video>
 
+## Videos
+
+A node folder may contain a `_videos/` folder. Its `videos.json`
+holds one entry per recording, and each entry becomes a video node.
+
+```json
+[
+  {
+    "key": "sanderson-2016-vectors",
+    "title": "Vectors | Chapter 1, Essence of linear algebra",
+    "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs",
+    "speaker": "Grant Sanderson",
+    "year": 2016
+  }
+]
+```
+
+- Use a descriptive key. The key is the video's id across the
+  project.
+- `url` is the source. YouTube and Vimeo links play inside the
+  pane through the platform's own player; any other `url` shows as
+  a link to the source.
+- `<key>.mp4`, `<key>.webm` or `<key>.m4v` attaches a local video.
+  reach copies it into the build, and the built-in player plays it,
+  offline where the build is offline.
+- `<key>.md` is an optional note. Its body becomes the video's
+  summary; its first `#` line only names the file and is dropped.
+- `speaker`, `year` and `duration` are optional display fields.
+- Follow the source's license. Keep the attribution in the note, as
+  [`examples/linear-algebra`](https://github.com/yannikheizmann/reach/tree/main/examples/linear-algebra)
+  does for its local film.
+
+Place a curation with the topic it teaches, as you would place
+literature; a topic may carry both `_literature/` and `_videos/`.
+A topic's videos open as its watchlist, and each row leads to the
+video's own page with the player, the speaker and the note. Videos
+are optional per topic, exactly as literature is.
+
 ## Relations
 
 Each node has one place in the tree. Relations to nodes in other

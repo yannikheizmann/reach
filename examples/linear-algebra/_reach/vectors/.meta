@@ -1,0 +1,12 @@
+---
+id: vectors
+---
+# Vectors
+
+A vector is the atom of the subject: a thing that adds with its own kind and scales with numbers. Everything else in linear algebra is built by asking what operations respect those two rules.
+
+Two habits of thought pay off immediately. Think of a vector as a motion, not a point: it carries wherever it starts. And read a list of coordinates as instructions along the basis: so many steps of each basis vector, added up. The span of a few vectors is everywhere their combinations can carry you; the basis is the smallest set of directions that reaches everywhere.
+
+## Watch
+
+The topic's watchlist builds the intuition. Chapter 2 of the series shows how combinations of basis vectors cover a plane. Chapter 9 returns to the dot product and reveals it as a transformation in disguise.

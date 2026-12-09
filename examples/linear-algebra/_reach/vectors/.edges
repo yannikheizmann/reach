@@ -1,0 +1,7 @@
+[
+  {
+    "to": "@matrices",
+    "type": "follows",
+    "note": "Basis vectors are the columns a matrix will send somewhere else."
+  }
+]

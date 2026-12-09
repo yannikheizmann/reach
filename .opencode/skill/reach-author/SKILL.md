@@ -34,6 +34,7 @@ public spec (the authority on the protocol).
     <family>/    one folder per major field of the topic
       .meta      every node folder carries one (see below)
       _literature/  works relevant at this node's level
+      _videos/      curated recordings for this node
       <subfield>/   recursion: the same node kind again,
                      nested arbitrarily deep
 ```
@@ -131,6 +132,28 @@ per work, and each entry automatically becomes a literature node.
   drawn only between works both present.
 - Every work mentioned in prose is materialized as an entry;
   prose does not create edges.
+
+## `_videos/`: the videos bundle
+
+`videos.json` is the canonical database: a JSON list, one object
+per recording, and each entry automatically becomes a video node.
+
+- Curate what the node teaches: the recordings a reader should
+  watch at this level, in watch order.
+- Entry fields: `key` (the recording's permanent, project-wide
+  id, meaningful like `sanderson-2016-vectors`), `title`, `url`
+  (the source; YouTube and Vimeo links play embedded in the
+  pane, any other `url` shows as a link out), and the optional
+  display fields `speaker`, `year`, `duration`.
+- `<key>.md` is an optional note: its body is the video's
+  summary, and its first heading is dropped (the entry's
+  `title` already names the recording).
+- `<key>.mp4`, `<key>.webm` or `<key>.m4v` is an optional local
+  attachment; it is copied into the build and plays in the
+  built-in player. Follow the source's license and keep the
+  attribution in the note.
+- A topic may carry `_videos/` and `_literature/` side by side;
+  each opens as its own page. Videos are optional per topic.
 
 ## `.edges`: declared relations
 

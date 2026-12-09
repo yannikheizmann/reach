@@ -11,7 +11,11 @@
 @font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-bold.otf") format("opentype"); font-weight: 700; font-display: block; }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; }
+/* a tap speaks through the button's own :hover/:active voice,
+   never the platform's grey tap highlight — a dark film over
+   the pressed control that reads as a stray effect on touch */
+html, body { height: 100%; margin: 0;
+  -webkit-tap-highlight-color: transparent; }
 
 body {
   font-family: var(--font, system-ui, sans-serif);
@@ -188,10 +192,33 @@ body {
    pane they raise, and hide once their pane stands open,
    leaving the ✕ as the only way out. The card language:
    white on its shadow, no edge */
-/* the search's door glass: the small-screen shell's own
-   control — the desktop bar is always there, so the glass
-   never shows above the small-screen width */
-.find-toggle { display: none; }
+/* the search's door glass and its companion the locus button:
+   THE door for the graph's search at every width, and the home
+   beneath it. Both are bare icons — no ground, no frame, the
+   ✕'s own dialect: the dim grey at rest, darkening a beat on
+   hover, nothing else. Both keep the chip's own margins to the
+   crown (the chip's top, the chip's side) and the glass's box
+   spans the chip's own 54px row, so the icon rides dead center
+   of the chip's band; the locus stands a breath beneath it.
+   The small screen's chip rides its own smaller row; the media
+   block moves both with it, icon and all */
+.find-toggle, .home-toggle {
+  position: absolute; right: 22px; z-index: 4;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; width: 44px;
+  border: none; background: none; cursor: pointer;
+  color: var(--fg-dim);
+}
+.find-toggle:hover, .home-toggle:hover { color: var(--fg); }
+.find-toggle { top: 18px; height: 54px; }
+.home-toggle { top: calc(18px + 54px + 4px); height: 44px; }
+.find-toggle:focus-visible, .home-toggle:focus-visible {
+  outline: 2px solid var(--fg); outline-offset: 2px;
+  border-radius: 8px; }
+/* the glyphs keep the chip's own proportion — the logo's
+   third — at every width: CSS sizes the icon, never the
+   markup, so the glass never outgrows the chip on a phone */
+.find-toggle svg, .home-toggle svg { width: 18px; height: 18px; }
 .rail-toggle, .pane-toggle {
   position: absolute; z-index: 3;
   top: 50%;
@@ -237,7 +264,7 @@ body {
      strip and tree sections are pushed beneath them */
   top: 24px; right: 12px;
   background: none; border: none; color: var(--fg-dim);
-  font-size: clamp(15px, 1.1vw, 22px); cursor: pointer;
+  font-size: 16px; cursor: pointer;
   padding: 6px; border-radius: 8px; line-height: 1;
 }
 .rail-close:hover { color: var(--fg); }
@@ -260,19 +287,21 @@ body {
   /* no bar to run up behind anymore — the rail owns its full
      height from the window's very top, the same ground the
      canvas stands on */
-  padding: 18px;
-  transition: padding .3s ease;   /* folds away with the rail */
+  /* the rail's content clears the brand chip that floats over
+     its upper-left while the rail stands open (the chip's
+     bottom 74 + gap 14) — a FIXED resting place, held in the
+     closed state too: the rail's one motion is the horizontal
+     slide of the grid itself, in from the left and out to it,
+     and nothing inside ever settles up or down along the
+     way. Only the side paddings ride, folding the strip flat
+     into the slide's own language */
+  padding: 88px 18px 18px;
+  transition: padding-left .3s ease, padding-right .3s ease;
   background: var(--bg-panel);
   box-shadow: var(--shadow-side, var(--shadow));
   overflow: visible;
   display: flex; flex-direction: column; gap: 10px;
 }
-/* the rail's content clears the brand chip that floats over
-   its upper-left while the rail stands open: the strip and the
-   tree begin BELOW the chip's glass (bottom 74 + gap 14),
-   pushed down accordingly — one .3s padding ride, the same
-   ease the grid itself folds with */
-#app-main:not(.rail-closed) #app-sidebar { padding-top: 88px; }
 #app-canvas {
   position: relative;
   background: var(--bg);
@@ -294,28 +323,85 @@ body {
    node (or the dot) lifts and grows it. The circle sits at its
    group's origin, so scaling about the fill-box center scales
    it about its own center */
+/* a node with more than one special kind wears a dot each —
+   sorted by the color wheel — and the row takes its stance in
+   two states: at rest the dots stack slightly overlapping,
+   coins on a crown; presented they part to sit beside each
+   other on ONE shared halo strip, every dot keeping the same
+   up-lift and the same growth. The parting rides custom
+   properties through CSS, never a transform attribute (the
+   label flip's badge filter keys on the badge g carrying
+   none) — and the badge's own transition below must own the
+   move: the generic g[data-id] rule above would otherwise
+   swallow the transform and the dots would TELEPORT apart,
+   never glide */
+#app-canvas svg g.badge {
+  /* the dot's parted spot is baked as its cx attribute — pure
+     SVG geometry, the same user space the strip speaks — and
+     this transform carries only the DELTA down to the resting
+     coin (zero while the row presents). A CSS-px parting drifted
+     against the user-space strip whenever the page zoom changed
+     the CSS-to-user scale, so the presented row is now pure
+     geometry: no zoom can move a dot off its strip */
+  transform: translateX(var(--bx, 0px));
+  /* transform AND opacity: the row's parting animates, and the
+     dimming keeps its fade — the generic g[data-id] rule above
+     would otherwise own this transition and the parting would
+     snap, not glide */
+  transition: transform .46s cubic-bezier(.65, 0, .35, 1),
+    opacity .46s cubic-bezier(.65, 0, .35, 1); }
+#app-canvas svg g.badge.lift {
+  transform: translateX(var(--bxa, var(--bx, 0px))); }
 #app-canvas .badge-dot {
-  transform: translateY(-12px);
+  /* the LIFTED dot is baked geometry in the markup, centered in
+     its strip by construction and rasterized on the same path as
+     the strip: a CSS transform on the dot itself snapped at
+     device scales (1.25x and up) and visibly parted the ink
+     from the strip. So the CSS carries only the journey DOWN to
+     rest — the identity at the lift's end IS the baked truth —
+     and the same breath of a transition glides it as ever */
+  transform: translate(0, 28px) scale(calc(1 / 2.15));
   transform-box: fill-box; transform-origin: center;
   transition: transform .46s cubic-bezier(.65, 0, .35, 1); }
-#app-canvas g.badge.lift .badge-dot {
-  /* the lift must clear the node's edge by a real margin: the
-     halo's half is 9.5 x 2.15 = 20.4, so -40 leaves ~19.6 units
-     of air between the bar's bottom and the node's crown */
-  transform: translateY(-40px) scale(2.15); }
+#app-canvas g.badge.lift .badge-dot { transform: none; }
 #app-canvas .badge-stem {
   /* the corridor between the crown and the halo: hit even
      though it paints nothing — hover must never fall into
      dead air between the node and its lifted badge */
   fill: none; pointer-events: all; }
-/* the bar around the lifted dot — soft chrome, the strip the
-   dot sits on; invisible at rest, breathing in with the lift */
+/* the bar around a LONE lifted dot — soft chrome, the strip it
+   sits on; invisible at rest, breathing in with the lift. A
+   pair wears no bars: ONE shared strip hangs in the owner's
+   group and lights with the row (below) */
 #app-canvas .badge-bar {
   opacity: 0; pointer-events: all;
   fill: rgba(42, 0, 0, .07); stroke: rgba(42, 0, 0, .18);
   stroke-width: .5;
   transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
 #app-canvas g.badge.lift .badge-bar { opacity: 1; }
+/* the ONE halo a presented row shares: a single soft-chrome
+   strip behind the whole pair, the pill the dots sit on
+   together — and the WHOLE strip is a hover trigger for the
+   topic node it crowns: the pill carries its owner's own hit
+   (the owner group's data-id), so the card that rises is the
+   topic's, the dots' hover resolving to their owner the same
+   way. A dot's CLICK keeps its own voice — the dot's g carries
+   the special bundle's id, and the click spine reads it
+   untouched. The strip takes the pointer only while it
+   stands presented: an invisible pill claims no crown */
+#app-canvas .badge-halo { pointer-events: none; }
+#app-canvas .badge-halo rect {
+  opacity: 0; pointer-events: none;
+  fill: rgba(42, 0, 0, .07); stroke: rgba(42, 0, 0, .18);
+  stroke-width: .5;
+  transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
+#app-canvas g.halo-on .badge-halo rect { opacity: 1; pointer-events: all; }
+/* the row's stems wake together: at rest a sibling's wide
+   corridor would swallow the dot's aim, and the corridor's own
+   hover work is done by the lift — the whole crown corridor
+   comes alive when the row presents itself */
+#app-canvas g.badge[data-pair] .badge-stem { pointer-events: none; }
+#app-canvas g.badge[data-pair].lift .badge-stem { pointer-events: all; }
 #app-detail {
   position: relative;
   z-index: 2;
@@ -424,15 +510,28 @@ body.booting #app-detail.open { animation: none; }
   padding-left: calc(var(--d) * 14px + 18px);
   border-radius: 6px; cursor: pointer;
   /* the indent guides: one hairline per ancestor level, each
-     under its caret column, ending where this row's content
-     begins — a repeating gradient sized to the row's own
-     depth paints them all at once. They speak the caret's
-     own dim voice at rest — never the fainter border grey */
+     THROUGH ITS CARET'S MIDDLE — the disclosure triangle rides
+     the line its children hang from, and the line passes
+     straight under the glyph's own center. That center sits
+     where the ▸ glyph's own ink puts it, and it moves with the
+     font the platform draws the caret in (Arial, SF, Liberation
+     each center the glyph differently) — so the app measures
+     the real glyph at boot, 10x for subpixel truth, and speaks
+     the spot as --caret-mid; the gradient stops center their
+     1px on it. They speak the caret's own dim voice at rest —
+     never the fainter border grey */
   background-image: repeating-linear-gradient(to right,
-    transparent 0 6px, var(--fg-dim) 6px 7px, transparent 7px 14px);
+    transparent 0 calc(var(--caret-mid, 8px) - .5px),
+    var(--fg-dim) calc(var(--caret-mid, 8px) - .5px)
+      calc(var(--caret-mid, 8px) + .5px),
+    transparent calc(var(--caret-mid, 8px) + .5px) 14px);
   background-size: calc(var(--d) * 14px) 100%;
   background-repeat: no-repeat;
 }
+/* a live crown search owns the map too: a row without a hit
+   greys to a ghost — the query's own dim, the same language
+   the canvas speaks — and answers no click while it lives */
+.tree-row.dim { opacity: .45; }
 /* the line UNDER the picked node: the rail column its children
    hang from goes fully dark — the branch you are in reads as
    one connected line, from the node down. The rows beneath a
@@ -443,23 +542,28 @@ body.booting #app-detail.open { animation: none; }
 .tree-row.lead {
   background-image:
     linear-gradient(to right,
-      transparent 0 calc(var(--lead) * 14px + 6px),
-      var(--fg) calc(var(--lead) * 14px + 6px)
-        calc(var(--lead) * 14px + 7px),
-      transparent calc(var(--lead) * 14px + 7px)),
+      transparent 0 calc(var(--lead) * 14px + var(--caret-mid, 8px) - .5px),
+      var(--fg) calc(var(--lead) * 14px + var(--caret-mid, 8px) - .5px)
+        calc(var(--lead) * 14px + var(--caret-mid, 8px) + .5px),
+      transparent calc(var(--lead) * 14px + var(--caret-mid, 8px) + .5px)),
     repeating-linear-gradient(to right,
-      transparent 0 6px, var(--fg-dim) 6px 7px, transparent 7px 14px);
+      transparent 0 calc(var(--caret-mid, 8px) - .5px),
+      var(--fg-dim) calc(var(--caret-mid, 8px) - .5px)
+        calc(var(--caret-mid, 8px) + .5px),
+      transparent calc(var(--caret-mid, 8px) + .5px) 14px);
   background-size: 100% 100%, calc(var(--d) * 14px) 100%;
   background-repeat: no-repeat, no-repeat;
 }
 .tree-row:hover, .tree-row.hov { background-color:
   color-mix(in srgb, var(--fg) 5%, transparent); }
 .tree-row.sel { background-color: var(--bg-inset); }
-/* a leaf reserves no caret column: no fold will ever open
-   there, so its dot and name step into the space a parent's
-   disclosure arrow would have taken */
-.tree-row.leaf {
-  padding-left: calc(var(--d) * 14px + 6px); }
+/* a leaf KEEPS the caret column: no fold will ever open
+   there, but its dot and name stand exactly where a sibling
+   parent's stand — the column reads as blank air, and every
+   row of one depth shares one left edge, whatever opens
+   below it. The base padding above is the whole law; the
+   leaf class stays in the markup to say what a row is,
+   never where it sits */
 .tree-tw {
   position: absolute; left: calc(var(--d) * 14px + 1px);
   width: 14px; top: 0; bottom: 0; padding: 0;
@@ -546,10 +650,15 @@ body.booting #app-detail.open { animation: none; }
   padding: 6px 4px 24px; margin: 0 -4px;
 }
 /* the chrome bar: browser-like navigation — back/forward
-   arrows leftmost, the open tabs beside them, close at the end */
+   arrows leftmost, the open tabs beside them, close at the
+   end — with a hairline beneath: the tab bar is the page's
+   own chrome and the line hands the content below its own
+   ground, the way the bar's own edge speaks on the canvas */
 .detail-chrome {
   display: flex; align-items: center; gap: 2px; flex: none;
-  margin: 0 -6px 10px;
+  margin: 0 -6px 10px; padding: 0 0 6px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--fg) 18%, transparent);
 }
 .nav-btn {
   background: none; border: none; color: var(--fg-dim);
@@ -605,6 +714,11 @@ body.booting #app-detail.open { animation: none; }
    glance */
 .tab.active.lit {
   background: rgba(46, 107, 70, .22); }
+/* a selected videos tab shines its dark red, the same
+   wash the literature tab keeps — both shine their kind's
+   own dark hue */
+.tab.active.vid {
+  background: rgba(123, 46, 51, .22); }
 .tab-title { overflow: hidden; text-overflow: ellipsis;
   white-space: nowrap; min-width: 0;
   /* the x's room is always reserved, so the tab never changes
@@ -723,26 +837,152 @@ body.booting #app-detail.open { animation: none; }
   padding: 6px 8px; margin: 0 0 14px;
   border-radius: 9px; position: relative;
   background: color-mix(in srgb, var(--fg) 14%, transparent); }
-.lit-find-q { position: absolute; left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(130px, 12vw, 200px);
+/* the pane's own bar, open, rides the phone's pinned-band law
+   at EVERY width: it never scrolls away either — pinned in
+   the band just beneath the title's own, the page's graph
+   sliding underneath it, hidden cleanly by the pane's own
+   ground. Its face keeps the released translucent chrome,
+   composed against the pane's ground as ONE opaque color —
+   the exact arithmetic the translucent face painted over the
+   pane's white, so the bar keeps its face byte-for-byte
+   while the page passing beneath it never reads through.
+   (A layered translucent face would need a backing; CSS
+   colors may back only the last layer — the composed single
+   color is the honest form of the same face) */
+#app-detail .lit-find {
+  position: sticky; z-index: 1;
+  /* the band sits just beneath the title's own: the title's
+     line height plus its paddings and margin, measured off
+     the same fixed size the title's font rides. The phone keeps
+     its own hand-tuned 44px below */
+  top: calc(27px * 1.12 + 20px);
+  background-color: color-mix(in srgb,
+    var(--fg) 14%, var(--bg-panel));
+}
+/* ...and the band CLOSES: the margin between the pinned
+   title and the pinned bar would stay transparent and let
+   the spine peek out above the bar. The bar carries its own
+   white shoulder — the pane's ground reaching up through
+   the margin, two pixels into the title's band so no
+   hairline ever shows — making the white one continuous run
+   from the title's top to the bar's lower end. At rest the
+   shoulder sits in the empty margin, white over white:
+   invisible */
+#app-detail .lit-find::before {
+  content: ""; position: absolute;
+  left: 0; right: 0; top: -14px; height: 14px;
+  background: var(--bg-panel);
+}
+/* the page's search door: the bar waits folded behind the
+   glass in the pane's chrome — the same mechanism the canvas
+   crown speaks. Folded it holds no ground at all; open it
+   keeps its own law exactly, pinned band and all */
+#app-detail .lit-find.off { display: none; }
+/* the pane's own glass: a bare icon in the chrome's own
+   dialect — the locate button's row, the ✕'s dim grey
+   darkening on hover */
+.lit-find-glass svg { display: block; }
+/* the special pages' view doors: the search glass and, at its
+   right, the graph/list switch — one row HANGING at the head's
+   right edge, side by side on the title's own line, the
+   crown's own row language. The row rides dead on the title's
+   line — the title's padding, half its fixed 27px × 1.12 line
+   box, less the row's own half (the nav-btn's 24px) — the very
+   line the opened bar takes; between the two buttons the
+   crown's own law between its glass and its home button (4px
+   between the 18px-icon boxes) steps down for these 12px
+   icons: 4 × 12/18 ≈ 3px. The row rides OUT of the head's
+   flow, hung from its right edge, so the head keeps the
+   title's own height. The row's own box never eats the page's
+   ground: only its buttons answer the pointer */
+.detail-doors { position: absolute; right: 0;
+  top: calc(6px + 27px * 1.12 / 2 - 12px);
+  display: flex; flex-direction: row;
+  align-items: center; gap: 3px; flex: none;
+  /* the row hangs OVER the title's own ground — the title
+     box spans the head's full width now that the row rides
+     out of the flow — and the title, a FLEX ITEM, still
+     carries the base .detail-title's z-index: 1 (the sticky
+     band's own rank, which the head-scoped override below
+     never resets): flex items honor z-index even static, so
+     the title would paint and hit-test ABOVE a z-auto row
+     and swallow every real click on the glass. The row
+     takes the bar's own rank — the two are one row of chrome
+     — so whatever the flow beneath it claims, the doors
+     answer the pointer */
+  z-index: 3;
+  pointer-events: none; }
+.detail-doors > * { pointer-events: auto; }
+.detail-view-toggle svg { display: block; }
+/* the opened bar rides the HEAD itself: the title's right, the
+   doors' left — never over the switch beside the glass — on
+   the title's own line, and hugging its own width so the
+   bundle's title keeps its room. Its right edge keeps the bar's
+   own uniform gap to the doors' row (the same 6px the bar's
+   interior speaks) short of the row's whole width: two
+   32px buttons and their 3px breath */
+#app-detail .detail-head .lit-find {
+  position: absolute; left: auto; right: 73px;
+  top: calc(6px + 27px * 1.12 / 2); translate: 0 -50%;
+  width: min(320px, max(210px, 52%)); z-index: 3;
+  margin: 0; }
+#app-detail .detail-head .lit-find::before { content: none; }
+.lit-find-q {
+  /* the field rides the bar's own flow and flexes to fill
+     whatever ground its width leaves — so its margins to the
+     components flanking it are the bar's one gap at both
+     sides, at every width, whatever stands left or right of
+     it, and only the field itself grows and shrinks with the
+     bar. Its flex BASIS is zero and never the form control's
+     own intrinsic slab: the field starts from nothing and
+     grows to exactly the ground the bar's width leaves — the
+     same width basis:content would resolve to wherever a bar
+     carries it, said without promising ground the bar may not
+     have (a bar that is itself a flex item, the phone's band,
+     guards its own shrink separately below). The old
+     dead-centre absolute pill belonged to a bar whose flanks
+     moved with the scope's words; the words are gone from the
+     bar and the pill with them */
+  position: static; flex: 1 1 0; min-width: 0; width: auto;
   background: var(--bg); border: 1px solid transparent;
   color: var(--fg); border-radius: 6px; padding: 1px 8px;
   font: inherit; }
 .lit-find-q:focus { outline: none;
   border-color: rgba(42, 0, 0, .45); }
-/* the field rides dead centre of the strip by absolute
-   placement — flow centering could never balance the scope
-   against the walk cluster — so its margins to the strip's
-   ends are the same whatever boxes are ticked; the scope
-   keeps its fixed width ("all but pdf" instead of long
-   chains) and the spacer keeps the walk cluster right */
-.lit-find-sp { flex: 1; }
-.lit-find-scope { text-transform: lowercase;
-  width: 10.5em; flex: none; }
-.lit-find-scope::after { content: " ▾"; }
-.lit-find-n { color: var(--fg-dim); min-width: 3.6em;
-  text-align: center; flex: none; }
+/* the ONE scope button every bar carries (the canvas crown's
+   and the pane's own alike): the ▾ ALONE, never a label — what
+   is selected is said by the pill's hover card and its menu,
+   so the pill keeps one fixed compact box at every width and
+   the field's margins to it never move. The box keeps the
+   bar's text height — the hover highlight reads the same
+   height as the ✕ that clears the query, never the glyph's
+   own sliver — and the whole button speaks the BAR's own
+   voice: the input's size and family, never the pdf button's
+   vw clamp that grows fat on a wide screen (the .lit-find
+   prefix out-weighs that shorthand) */
+.lit-find .lit-find-scope {
+  display: inline-flex; align-items: center;
+  min-height: 1.19em;
+  width: auto; flex: none;
+  font: inherit; font-weight: 500; }
+.lit-find-c { flex: none; display: inline-flex;
+  align-items: center; }
+/* the ▾ is DRAWN, not a font glyph: glyph triangles vary with
+   the platform's font — flatter here, longer there — and the
+   drawn mark is the same on every one. The long, steep shape
+   reads as the dropdown's arrow at every size the bar rides */
+.lit-find-c::before { content: ""; display: block;
+  width: 7px; height: 5.5px; background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%); }
+/* the walk's tally rides LEFT of its arrows — 2/20 ‹ › —
+   sized by its own text alone, never a floor holding room
+   for a count it is not showing: the field is the one
+   component that gives and takes, so a longer count shrinks
+   the field and its margins to every neighbour stay the
+   bar's one fixed gap. Tabular figures keep the digits from
+   jogging while the digit count holds */
+.lit-find-n { color: var(--fg-dim); white-space: nowrap;
+  flex: none; font-variant-numeric: tabular-nums; }
 .lit-find-x { flex: none; }
 /* the search bars' buttons hover in the cross-edge brown —
    the same dark the sidepane chevrons' hover speaks, with
@@ -765,7 +1005,7 @@ body.booting #app-detail.open { animation: none; }
   background: #fff; }
 .lit-find-menu button { display: flex; align-items: center;
   gap: 9px; width: 100%;
-  font: 400 clamp(12px, .95vw, 18px) var(--ui, sans-serif);
+  font: 400 14px var(--ui, sans-serif);
   padding: 5px 10px; }
 .lit-find-cb { width: 12px; height: 12px; border-radius: 3px;
   border: 1px solid var(--fg-dim); flex: none;
@@ -778,16 +1018,20 @@ body.booting #app-detail.open { animation: none; }
   inset: 0; background: var(--fg-dim);
   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.6 6 5.1 8.4 9.4 3.6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
   mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.6 6 5.1 8.4 9.4 3.6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat; }
-/* the found papers wear a halo — a white barrier parts the
-   ring from the green dot — in the reader's own colours: the
-   finds cream, the walked hit rose, as the pdf search paints
-   its matches */
+/* the found papers wear no ring of their own — the query
+   ghosts everything without a hit, and a carrier's full ink
+   IS the mark — the walked hit alone wears the rose ring,
+   on the white barrier that parts it from the green dot */
 .lit-graph .lit-found { pointer-events: none; }
 .lit-graph .lit-found .lit-gap { fill: #fff; }
-.lit-graph .lit-found .lit-ring { fill: none;
-  stroke: var(--cream, #FFEAA5); stroke-width: 2; }
+.lit-graph .lit-found .lit-ring { fill: none; stroke: none; }
 .lit-graph .lit-found.cur .lit-ring {
   stroke: var(--rose, #DA8C8C); stroke-width: 3; r: 9.5; }
+/* the rows' find mark is the ghosting alone — a carrier
+   keeps its full ink while the rest fades, no cream ring —
+   the walked hit alone wears the rose shadow on its dot */
+.lit-row.cur .row-dot, .video-row.cur .row-dot {
+  box-shadow: 0 0 0 3px var(--rose, #DA8C8C); }
 /* the graph search: the lit find's strip colour, composited
    the way the lit page wears it — the reddish tint OVER the
    white of its pane, one PRACTICALLY SOLID bar. The graph's
@@ -803,51 +1047,70 @@ body.booting #app-detail.open { animation: none; }
    state picks the headroom: the chip over the canvas's
    corner (rail closed) keeps its clear ground; the chip
    glided over the rail (rail open) frees the whole canvas */
-.graph-find { position: absolute; top: 12px; left: 50%;
-  transform: translateX(-50%); margin: 0; z-index: 150;
+.graph-find { position: absolute;
+  /* the bar parks DIRECTLY BESIDE the button that opens it:
+     the glass stands at the crown's right edge (its own 22px
+     margin, its own 44px width) and the bar's right edge
+     keeps the crown's own 4px breath to it, so the open bar
+     and the ✕ that closes it stand as one crown row — the
+     bar reaching left into the canvas's clear top, never
+     floating loose over its middle. Vertically the bar rides
+     the glass's own midline: the button spans the chip's band
+     from 18px down (54 tall), its center the 45px line — and
+     the bar centers its whole box on that line by translate,
+     never by a height baked into the top: the bar's own
+     height changes with its voice (a big screen's taller
+     row), and a centered box stays centered whatever it
+     grows to */
+  top: 45px; right: 70px;
+  transform: translateY(-50%); margin: 0; z-index: 150;
   background-color: color-mix(in srgb, var(--fg) 14%, var(--bg));
-  width: min(clamp(520px, 46%, 680px), calc(100% - 24px));
-  container-type: inline-size; }
+  /* the bar's width keeps the canvas's own box (the % of the
+     absolutely positioned bar), never the window's vw: the
+     clamp's full voice wherever the canvas has room, capped
+     at the glass column's left (70 + 8) — and, when the rail
+     stands closed and the brand chip overlays the canvas's
+     top-left, capped past the chip's own ground (70 for the
+     glass column + the chip's 156 + its 22 inset + a 14
+     breath) so the two never meet */
+  width: min(clamp(520px, 46%, 680px), calc(100% - 78px));
+  /* the bar waits behind the glass at EVERY width: closed it
+     holds no ground, the desktop's crown as bare as the
+     phone's; opening breathes it in, the same ease the small
+     screen has always spoken */
+  visibility: hidden; opacity: 0; translate: 0 -6px;
+  transition: opacity .18s ease, translate .18s ease,
+    visibility 0s linear .18s; }
+#app-main.find-open .graph-find {
+  visibility: visible; opacity: 1; translate: 0 0;
+  transition: opacity .18s ease, translate .18s ease; }
 /* the rail closed: the brand chip stands over the canvas's
-   top-left — the centered bar never crosses its right edge
-   (chip 156 + inset 22 + gap 14 = 192, doubled for the
-   centered geometry) */
+   top-left — the bar, parked at the crown's right, never
+   crosses its right edge (chip 156 + inset 22 + gap 14 = 192,
+   plus the bar's own 70px anchor and a 14px breath = 276) */
 #app-main.rail-closed .graph-find {
-  width: min(clamp(520px, 46%, 680px), calc(100% - 384px)); }
-/* the input rides the BAR's own box too — the window's vw
-   would keep it fat on a squeezed canvas and bury the walk
-   cluster under its own middle */
-.graph-find .lit-find-q {
-  width: clamp(110px, 38%, 200px); }
-/* a squeezed bar (both panes standing, or the pane alone on a
-   narrow canvas): the scope button yields — its label clips to
-   an ellipsis (the ▾ stays), so the centered input keeps its
-   clear ground and the walk cluster stands free of it. The
-   bar's OWN width decides, never the panes' state — the lit
-   page's own find bar never matches this container */
-@container (max-width: 470px) {
-  .lit-find-scope { width: auto; max-width: 4.5em; min-width: 0;
-    flex: none; overflow: hidden; text-overflow: ellipsis;
-    white-space: nowrap; }
-}
-/* the clipped label speaks Safari's truncation box like any
-   other — but only in the small-screen shell, below 900px:
-   there the ▾ moves ahead of the label, and the empty block
-   child that gags the grey box takes the ::after. Above
-   900px the squeezed bar keeps its released face EXACTLY —
-   the ▾ after the clipped label, the desktop's own mark */
-@media (max-width: 900px) {
-  @container (max-width: 470px) {
-    .lit-find-scope::before { content: "▾"; margin-right: 5px; }
-    .lit-find-scope::after { content: ""; display: block; }
-  }
-}
-/* the search's own mark: every hit wears the lit find's ring —
-   cream, quiet — and the walked hit wears the rose, thicker.
-   Pointer-blind so the box beneath still takes the hover */
-.hit-ring { fill: none; pointer-events: none;
-  stroke: var(--cream, #FFEAA5); stroke-width: 2; }
-.hit-ring.cur { stroke: var(--rose, #DA8C8C); stroke-width: 3; }
+  width: min(clamp(520px, 46%, 680px), calc(100% - 276px)); }
+/* the bar's ONE interior law, at every squeeze a pane can
+   make: the margins WITHIN a section never move — the walk
+   cluster keeps ‹ its tally › whatever ground the canvas
+   leaves, open panels and all — and the only dynamic margins
+   the bar speaks are the uniform gaps BETWEEN its sections,
+   where the field alone flexes to give and take. The pill is
+   compact and the field's flex basis is zero, so the whole
+   cluster fits down to the narrowest canvas there is; the
+   old stand-down of the tally under squeeze (born when a
+   released label and a centered input demanded the ground)
+   died with them */
+/* the search's one mark: a hit wears no ring — the query
+   greys the world and a hit keeps its full ink, the
+   non-transparency IS the mark — and the walked hit alone
+   RECOLORS its own box: the rose the find window's word
+   wears, its title the ink that reads on it, the mark's own
+   pairing. The classes carry no geometry, so the box keeps
+   every hover and click it ever had; the pane graphs' round
+   seats keep their ring — the rose reads different there */
+rect.hit-box { fill: var(--rose, #DA8C8C); }
+text.hit-ink { fill: var(--fg, #2A0000); }
 /* the window beside the walked dot: the field it was found
    in with the paper's own tally at the top right, and the
    word in its own sentence — the word wears the rose of the
@@ -864,23 +1127,23 @@ body.booting #app-detail.open { animation: none; }
   justify-content: space-between; gap: 14px; }
 .lit-findwin-c { color: var(--fg-dim); white-space: nowrap;
   flex: none;
-  font: 400 clamp(10px, .78vw, 14px) var(--ui, sans-serif); }
+  font: 400 11.5px var(--ui, sans-serif); }
 /* the way in rides the window's foot — the same quiet
    dotted-underline link the reader's 'browser ↗' speaks */
 .lit-findwin-open { display: inline-block; margin-top: 6px;
   color: var(--fg-dim); cursor: pointer;
   text-decoration: underline dotted;
-  font: 400 clamp(10px, .78vw, 14px) var(--ui, sans-serif); }
+  font: 400 11.5px var(--ui, sans-serif); }
 .lit-findwin-open:hover { color: var(--fg); }
 .lit-findwin-t { margin-top: 2px;
-  font: 400 clamp(12px, .92vw, 18px)/1.5
+  font: 400 13.5px/1.5
     var(--ui, sans-serif); color: var(--fg); }
 .lit-findwin mark { background: var(--rose, #DA8C8C);
   color: inherit; border-radius: 2px; padding: 0 1px; }
 
 .detail-close {
   background: none; border: none; color: var(--fg-dim);
-  font-size: clamp(15px, 1.1vw, 22px); cursor: pointer; padding: 6px;
+  font-size: 16px; cursor: pointer; padding: 6px;
   border-radius: 8px; flex: none; margin-left: 2px;
 }
 .detail-close:hover { color: var(--fg); }
@@ -898,21 +1161,52 @@ body.booting #app-detail.open { animation: none; }
   text-align: center; pointer-events: none;
 }
 .empty-mark {
-  width: clamp(44px, 4.4vw, 88px); height: clamp(44px, 4.4vw, 88px);
+  width: 65px; height: 65px;
   fill: var(--fg); opacity: .26;
 }
 .empty-line {
-  font: 400 clamp(15px, 1.2vw, 22px)/1.4 var(--ui, sans-serif);
+  font: 400 17.5px/1.4 var(--ui, sans-serif);
   color: var(--fg-dim);
 }
 .empty-hint {
-  font: 400 clamp(11px, .85vw, 14px)/1.5 var(--ui, sans-serif);
+  font: 400 12.5px/1.5 var(--ui, sans-serif);
   color: var(--fg-dim); opacity: .6;
 }
 .detail-title {
-  margin: 0 0 10px;
-  font: 400 clamp(26px, 2.15vw, 48px)/1.12 var(--fat, var(--font));
+  /* the page's name never scrolls away — the phone's pinned
+     band, the same law at every width: the title sticks to the
+     pane's reading edge wearing the pane's own ground, so the
+     page passes beneath it and never reads through. The
+     sticky top is the title's own top padding, so the band
+     rides flush with the clip line */
+  position: sticky; top: -6px; z-index: 1;
+  background: var(--bg-panel);
+  margin: 0 0 10px; padding: 6px 0 10px;
+  font: 400 27px/1.12 var(--fat, var(--font));
   letter-spacing: .01em; color: var(--fg);
+}
+/* the title's own row: the sticky band above is the ROW's, so
+   the special pages' search glass rides the title's right end,
+   on the title's own line as the crown glass rides the logo
+   chip's — and the whole band, glass and all, never scrolls
+   away. The title keeps its voice inside; the row keeps the
+   pin, the ground and the paddings byte for byte */
+.detail-head {
+  position: sticky; top: -6px; z-index: 1;
+  background: var(--bg-panel);
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 10px; padding: 6px 0 10px;
+}
+.detail-head .detail-title {
+  position: static; background: none;
+  margin: 0; padding: 0; flex: 1; min-width: 0;
+  /* the sticky band's z-rank belongs to the HEAD alone
+     here: the title rides static inside it, but as a flex
+     item it would still honor the base rule's z-index: 1
+     and paint above the head's own hanging chrome (the
+     doors, the bar) — the band's rank comes off with its
+     position */
+  z-index: auto;
 }
 /* a literature bundle's title carries its green — a green
    disc riding centered in the title line, the book drawn
@@ -970,7 +1264,7 @@ body.booting #app-detail.open { animation: none; }
      doesn't cascade down to it: speak the title's size here
      (the same clamp .detail-title carries), so the mark
      below matches the one the bundle's own title wears */
-  font-size: clamp(26px, 2.15vw, 48px);
+  font-size: 27px;
   margin: 0 0 12px;
 }
 .title-badge {
@@ -987,9 +1281,78 @@ body.booting #app-detail.open { animation: none; }
 /* the badge's disc needs no optical nudge down here — there is
    no title line to center it against */
 .title-badge.t-lit::before { margin-right: 0; }
+/* the dark red disc with the white clapperboard: the mark of a
+   videos view — the slate that opens a take. It rides the same
+   grammar as the book's green disc: a dark muted field, the
+   glyph drawn white within it, one baked image snapping the
+   two together at every size the mark rides at, and the plain
+   circles — tree dots, canvas circles, the tab's shine —
+   take the same dark hue alone. The red is dark and muted
+   like the green beside it, with a whisper of violet; the
+   clap bar stands open from the body, the stripes cut
+   across it */
+.t-vid::before {
+  content: ""; display: inline-block;
+  width: .78em; height: .78em;
+  vertical-align: middle; margin-right: .3em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%237B2E33'/%3E%3Cg transform='translate(12 12) scale(.58) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='3' width='15' height='6' rx='1.1'/%3E%3Cpath d='M9.3 3.5l1.4 4.8M13.9 3.5l1.4 4.8'/%3E%3Crect x='4.5' y='12' width='15' height='8.6' rx='1.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+/* the same optical nudges the green disc carries: the disc's
+   center rides the middle of the text's body at each of its
+   homes, and a tab's disc recedes until its tab is chosen */
+.detail-title.t-vid::before { transform: translateY(-0.13em); }
+.tab-title.t-vid::before {
+  transform: translateY(-0.065em);
+  opacity: .6;
+}
+.tab:hover .tab-title.t-vid::before,
+.tab.active .tab-title.t-vid::before { opacity: 1; }
+.title-badge.t-vid::before { margin-right: 0; }
+.tree-name.t-vid::before { transform: translateY(-0.065em); }
+/* a selected videos row shines its dark red, exactly as
+   the literature row shines its green — the kind's own dark
+   hue, at a wash */
+.tree-row.vid.sel { background-color: rgba(123, 46, 51, .20); }
+/* a videos badge's hover card wears its kind's tone — the
+   red at the same wash the literature card keeps */
+.lit-card.tone-video {
+  background:
+    color-mix(in srgb, #7B2E33 22%, var(--bg-panel, var(--bg)));
+}
+/* the built-in player: the film fills the pane's width at the
+   screen's own aspect — a plain frame like the pdf's, the
+   controls the browser's or the platform's own, nothing
+   between the reader and the recording */
+.video-frame { margin: 0 0 20px; }
+.video-el { display: block; width: 100%; aspect-ratio: 16 / 9;
+  border: 0; border-radius: 10px;
+  background: color-mix(in srgb, var(--fg) 14%, #000); }
+.video-none { text-align: center; }
+.video-src { font: 500 13px var(--ui, sans-serif);
+  color: var(--accent); }
+/* a videos bundle's watchlist: the curated recordings as rows,
+   each carrying the kind's dot and its speaker — the same row
+   language the literature fold speaks, one law for every
+   special kind: the mark, the name, the resting page clean
+   (underline only on hover, the link's promise made when
+   asked) */
+.video-list { display: flex; flex-direction: column;
+  margin: 0 0 20px; }
+.video-row { display: flex; gap: 7px; align-items: baseline;
+  font-size: 16px; padding: 5px 0;
+  color: var(--accent); cursor: pointer; }
+.video-row.edge-link { text-decoration: none; }
+.video-row:hover .video-row-name {
+  text-decoration: underline dotted; }
+.video-row-name { flex: 1; min-width: 0; }
+.video-row-who { flex: none;
+  font: 400 11px var(--ui, sans-serif);
+  color: var(--fg-dim); }
 .detail-summary {
   margin: 0 0 20px;
-  font: 400 clamp(17px, 1.3vw, 26px)/1.5 var(--lmr, Georgia, serif);
+  font: 400 16px/1.5 var(--lmr, Georgia, serif);
   color: var(--fg-2);
 }
 .detail-summary p { margin: 0 0 14px; }
@@ -1014,7 +1377,7 @@ body.booting #app-detail.open { animation: none; }
   background: var(--bg-inset); padding: 2px 5px; border-radius: 5px; }
 .detail-summary pre { background: var(--bg-inset); padding: 10px 12px;
   border-radius: 8px; overflow-x: auto; font-family: var(--mono);
-  font-size: clamp(13px, 1vw, 20px); }
+  font-size: 13px; }
 /* KaTeX settles into the text: inline math rides the line at
    the text's own size, a display block centers under it */
 .detail-summary .katex, .detail-doc .katex { font-size: 1.04em; }
@@ -1026,7 +1389,7 @@ body.booting #app-detail.open { animation: none; }
   display: flex; align-items: center; gap: 8px;
   width: 100%; border: none; background: none; cursor: pointer;
   padding: 9px 0; margin: 0;
-  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif);
+  font: 500 11px var(--ui, sans-serif);
   letter-spacing: .12em;
   text-transform: uppercase; color: var(--rose, var(--fg));
 }
@@ -1047,22 +1410,22 @@ body.booting #app-detail.open { animation: none; }
 .detail-fold.open .detail-fold-body > * { opacity: 1; }
 .detail-fold .edge-row { padding: 5px 0 5px 4px; }
 .detail-doc {
-  font: 400 clamp(17px, 1.3vw, 26px)/1.6 var(--lmr, Georgia, serif);
+  font: 400 16px/1.6 var(--lmr, Georgia, serif);
   color: var(--fg);
 }
 .detail-doc h1, .detail-doc h2, .detail-doc h3 {
-  font: 400 clamp(19px, 1.45vw, 32px)/1.3 var(--lmr, Georgia, serif);
+  font: 400 17px/1.3 var(--lmr, Georgia, serif);
   margin: 20px 0 8px; color: var(--fg);
 }
 .detail-doc pre {
   background: var(--bg-inset); padding: 10px 12px; border-radius: 8px;
-  overflow-x: auto; font-size: clamp(13px, 1vw, 20px);
+  overflow-x: auto; font-size: 13px;
   font-family: var(--mono);
 }
 .detail-doc code { font-family: var(--mono);
-  font-size: clamp(13px, 1vw, 20px); }
+  font-size: 13px; }
 .detail-doc table { border-collapse: collapse;
-  font-size: clamp(14px, 1.1vw, 22px); }
+  font-size: 13px; }
 .detail-doc th, .detail-doc td {
   border: 1px solid var(--border); padding: 5px 9px; }
 /* one rhythm for every fold: the same margin above the first
@@ -1070,7 +1433,7 @@ body.booting #app-detail.open { animation: none; }
 .detail-sections { margin-top: 12px; }
 .detail-sections .detail-fold + .detail-fold { margin-top: 12px; }
 .detail-sections h3 {
-  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); letter-spacing: .12em;
+  font: 500 11px var(--ui, sans-serif); letter-spacing: .12em;
   text-transform: uppercase; color: var(--rose, var(--fg));
   margin: 18px 0 8px;
 }
@@ -1102,7 +1465,7 @@ body.booting #app-detail.open { animation: none; }
 .conn-viz g:hover .conn-frame { fill: var(--hi, var(--frame)); }
 .conn-viz .conn-note { fill-opacity: .55;
   font: 400 9.5px var(--ui, sans-serif); }
-.edge-row { font-size: clamp(14px, 1.1vw, 22px); padding: 5px 0;
+.edge-row { font-size: 16px; padding: 5px 0;
   display: flex;
   gap: 7px; align-items: baseline; flex-wrap: wrap; }
 .edge-link { color: var(--accent); cursor: pointer;
@@ -1111,17 +1474,28 @@ body.booting #app-detail.open { animation: none; }
    abstract; back returns to the selected node */
 .detail-authors {
   margin: 0 0 14px;
-  font: 400 clamp(14px, 1.05vw, 21px)/1.5 var(--lmr, Georgia, serif);
+  font: 400 13px/1.5 var(--lmr, Georgia, serif);
   font-style: italic; color: var(--fg-dim);
 }
 .detail-back {
-  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif);
+  font: 500 11px var(--ui, sans-serif);
   letter-spacing: .12em; text-transform: uppercase;
   color: var(--fg-dim); cursor: pointer;
   padding: 4px 0; margin: 0 0 12px; width: fit-content;
 }
 .detail-back:hover { color: var(--rose, var(--fg)); }
-.lit-dot { color: var(--rose, var(--accent)); flex: none; }
+/* the special sections' one listing mark: a plain dot in the
+   kind's own ink — the same color the crown badges and the
+   bundle graphs speak. No glyph rides inside: the sections
+   differ by color alone, one shape for every kind. An empty
+   box aligns by its bottom edge in a baseline row, so the dot
+   rides the name's first line like the old text bullet did */
+.row-dot { width: 7px; height: 7px; border-radius: 50%;
+  flex: none; }
+/* the dot's color comes INLINE from the registry's kind ink —
+   never a t-lit/t-vid tone class: those classes paint the baked
+   icon disc as ::before on ANY element, and a row would wear
+   the plain dot AND the disc (two marks, one with an icon) */
 /* the literature subgraph: a bundle's papers orbit the research
    node they belong to; the most-cited (the general research)
    sit at the core, citations run dashed — statements, the same
@@ -1131,7 +1505,10 @@ body.booting #app-detail.open { animation: none; }
    svg — the chips and dots speak hover for themselves */
 .lit-graph .edge-link { text-decoration: none; }
 .lit-graph .lit-g { cursor: pointer; }
-.lit-graph .lit-g circle { fill: #2E6B46; }
+/* the dots speak the bundle kind's own ink — the registry
+   color the kind wears everywhere, set on the svg as --gink:
+   literature's green, a videos bundle's red */
+.lit-graph .lit-g circle { fill: var(--gink, #2E6B46); }
 /* the paper's hover rides its whole self: dot, name, and the
    corridor between — one region, no dead gap */
 .lit-graph .lit-hit { fill: none; pointer-events: all; }
@@ -1142,8 +1519,9 @@ body.booting #app-detail.open { animation: none; }
   /* the label's size rides the camera: it counter-scales with
      the zoom so its screen size holds while its title reveals */
   font-size: var(--litz, 11.5px); }
-.lit-graph .lit-kwm { fill: rgba(46, 107, 70, .22); }
-.lit-graph .lit-kw { fill: #2E6B46;
+.lit-graph .lit-kwm { fill:
+  color-mix(in srgb, var(--gink, #2E6B46) 22%, transparent); }
+.lit-graph .lit-kw { fill: var(--gink, #2E6B46);
   font: 600 11px var(--ui, sans-serif); pointer-events: all; }
 /* the topic spine fades with the same breath as every other
    motion — one timing language; on a redraw the new elements
@@ -1155,10 +1533,10 @@ body.booting #app-detail.open { animation: none; }
    are the remembered state, not a search happening anew */
 .lit-graph.lit-instant g, .lit-graph.lit-instant path {
   transition: none; }
-.lit-graph .lit-arc { fill: none; stroke: #2E6B46;
+.lit-graph .lit-arc { fill: none; stroke: var(--gink, #2E6B46);
   stroke-opacity: .45; stroke-width: 1.5;
   stroke-linecap: round; }
-.lit-graph .lit-aff { fill: none; stroke: #2E6B46;
+.lit-graph .lit-aff { fill: none; stroke: var(--gink, #2E6B46);
   stroke-opacity: .55; stroke-width: 1.2;
   stroke-dasharray: 1 4; stroke-linecap: round; }
 .lit-graph .lit-cite { fill: none; stroke: rgba(42, 0, 0, .28);
@@ -1218,7 +1596,7 @@ body.booting #app-detail.open { animation: none; }
 .pdfview-bar { display: flex; align-items: center; gap: 18px;
   padding: 5px 10px; flex: none;
   box-shadow: 0 3px 10px rgba(42, 0, 0, .12);
-  font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif); }
+  font: 500 12.5px var(--ui, sans-serif); }
 .pdfview-zoom, .pdfview-find { display: flex;
   align-items: center; gap: 2px; }
 .pdfview-find { margin-left: auto; gap: 4px; }
@@ -1226,14 +1604,14 @@ body.booting #app-detail.open { animation: none; }
   color: var(--fg-dim); }
 .pf-q { background: var(--bg); border: 1px solid transparent;
   color: var(--fg); border-radius: 6px; padding: 2px 8px;
-  width: clamp(110px, 11vw, 220px);
-  font: 400 clamp(11px, .86vw, 17px) var(--ui, sans-serif); }
+  width: 160px;
+  font: 400 12.5px var(--ui, sans-serif); }
 .pf-q:focus { outline: none;
   border-color: rgba(42, 0, 0, .45); }
 .pf-count { min-width: 3em; text-align: center; color: var(--fg-dim); }
 .pdf-btn { background: none; border: none; color: var(--fg-dim);
   cursor: pointer; padding: 1px 7px; border-radius: 6px;
-  font: 500 clamp(12px, .95vw, 18px) var(--ui, sans-serif); }
+  font: 500 14px var(--ui, sans-serif); }
 .pdf-btn:hover { color: var(--fg); background: var(--bg-inset); }
 .pdfview-pages { flex: 1; min-height: 0; overflow-y: auto;
   display: flex; flex-direction: column;
@@ -1273,10 +1651,10 @@ body.booting #app-detail.open { animation: none; }
     color-mix(in srgb, var(--rose, #DA8C8C) 90%, transparent); }
   100% { box-shadow: 0 0 0 8px
     color-mix(in srgb, var(--rose, #DA8C8C) 0%, transparent); } }
-.edge-type { font: 500 clamp(11px, .86vw, 17px) var(--ui, sans-serif);
+.edge-type { font: 500 12.5px var(--ui, sans-serif);
   border: 1px solid var(--border);
   border-radius: 999px; padding: 1px 8px; color: var(--fg-dim); }
-.edge-note { color: var(--fg-dim); font-size: clamp(12px, .95vw, 18px); }
+.edge-note { color: var(--fg-dim); font-size: 12px; }
 
 /* tooltips, modals, errors */
 .rv-tooltip {
@@ -1366,15 +1744,16 @@ body.booting #app-detail.open { animation: none; }
     padding-bottom: 2px;
   }
   /* the reading pane: a bottom sheet. It rises from the
-     screen's foot to ~72% of it — the graph keeps the strip
-     above — and its top band is a grab zone (the kernel binds
+     screen's foot to ~68% of it — a breath lower than the
+     old 72, so the graph's clear strip keeps a little more
+     sky — and its top band is a grab zone (the kernel binds
      the touch drag that dismisses it; the band speaks no
      visual, the drag itself is the affordance). dvh where
      the browser knows it, vh for the rest */
   #app-detail {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
-    height: min(72vh, 640px);
-    height: min(72dvh, 640px);
+    height: min(68vh, 640px);
+    height: min(68dvh, 640px);
     margin-top: 0;
     padding: 16px 18px 0;
     border-radius: 16px 16px 0 0;
@@ -1394,84 +1773,83 @@ body.booting #app-detail.open { animation: none; }
      under the reader's eye. The desktop pane never scrolls
      its titles away either — its pages fit their geometry;
      the sheet pins what the desktop fits */
-  .detail-title {
-    position: sticky; top: -6px; z-index: 1;
-    background: var(--bg-panel);
-    margin: 0 0 10px; padding: 6px 0 10px;
-  }
   /* the reading voice, one step down: the phone's column is
      half the width the released sizes were cut for — title
      and body each drop a step, the design's own rhythm kept
      (the em-sized headings, author lines and rows ride the
      body's step by themselves). Above 900px the released
      sizes speak, exactly */
-  .detail-title, .title-badges { font-size: 20px; }
-  .detail-summary, .detail-doc { font-size: 14px; }
-  .detail-doc h1, .detail-doc h2, .detail-doc h3 { font-size: 16px; }
-  /* the literature page's own search bar rides with its
-     title: pinned in the band just beneath the title's own,
-     it never scrolls away either, whatever the page's
-     length. Its face keeps the released translucent chrome —
-     backed with the pane's own ground, so the page passing
-     beneath it never reads through */
-  #app-detail .lit-find {
-    position: sticky; top: 44px; z-index: 1;
-    /* the released chrome, composed against the pane's own
-       ground as ONE opaque color — the exact arithmetic the
-       translucent face painted over the pane's white, so the
-       bar keeps its face byte-for-byte while the page passing
-       beneath it never reads through. (A layered translucent
-       face would need a backing; CSS colors may back only the
-       last layer — the composed single color is the honest
-       form of the same face) */
-    background-color: color-mix(in srgb,
-      var(--fg) 14%, var(--bg-panel));
-  }
-  /* ...and the band CLOSES: the margin between the pinned
-     title and the pinned bar would stay transparent and let
-     the spine peek out above the bar — the one thing the
-     desktop never allows (there the bar travels with the
-     page, so the graph can never rise above it). The bar
-     carries its own white shoulder — the pane's ground
-     reaching up through the margin, two pixels into the
-     title's band so no hairline ever shows — making the
-     white one continuous run from the title's top to the
-     bar's lower end. At rest the shoulder sits in the empty
-     margin, white over white: invisible */
-  #app-detail .lit-find::before {
-    content: ""; position: absolute;
-    left: 0; right: 0; top: -14px; height: 14px;
-    background: var(--bg-panel);
-  }
-  /* the search: a glass at the canvas's crown opens the bar,
-     the glass speaks the collapse (✕) once the bar stands
-     open. The bar keeps its released face EXACTLY — centered
-     crown, input pill, scope, count, walk cluster, its own
-     squeeze and all — placed in the clear row beneath the
-     logo chip: never over it, never beside it cramped into
-     a corner-scale fragment of itself. The same bar the
-     desktop speaks, only gated behind the glass */
+  .detail-title, .title-badges { font-size: 18px; }
+  .detail-summary, .detail-doc { font-size: 13px; }
+  .detail-doc h1, .detail-doc h2, .detail-doc h3 { font-size: 15px; }
+  /* the phone cannot hold the corner bar: the head wraps and
+     the opened bar takes the full row beneath the title and
+     its doors — the band the phone always spoke — its field
+     flowing like every bar's now does. The doors hang from
+     the title's own smaller line (18px, not the desktop's
+     27), and the row keeps wholly to that line — both
+     buttons in the title's own breath — so the band's row
+     beneath spans the head's full width free of it */
+  .detail-doors {
+    top: calc(6px + 18px * 1.12 / 2 - 12px); }
+  .detail-head { flex-wrap: wrap; }
+  #app-detail .detail-head .lit-find {
+    position: static; translate: none; right: auto; width: auto;
+    order: 9; flex: 1 1 100%; margin-right: 0;
+    /* the band is itself a flex item of the wrapped head, and
+       the flex algorithm guards every item with an automatic
+       minimum: its min-content — which carries the input's own
+       form-control default width (the ~176px of an empty
+       field, whatever its flex basis says), so without this
+       word the band refuses to shrink and overflows its row
+       beneath the hanging column. min-width: 0 lets the band
+       take its true floor: the input scrolls its own text,
+       the walk cluster and the ✕ are the necessary buttons
+       and they always fit */
+    min-width: 0; }
+  /* the search's own dialect on the small screen: the glass
+     and the closed bar are the universal law above — here
+     only their ROWS speak, measured off the smaller chip:
+     both buttons keep the chip's own margins (its top, its
+     side), the glass's box spans the chip's clamped height
+     with its icon a third of it, the locus a breath beneath,
+     and the bar opening in the clear band beneath them, the
+     same 10px gap the crown speaks at every width. The bar
+     keeps its released face EXACTLY — centered crown, input
+     pill, scope, count, walk cluster, its own squeeze and
+     all — never over the chip, never beside it cramped into
+     a corner-scale fragment of itself */
   .find-toggle {
-    position: absolute; right: 12px; z-index: 4;
-    /* the glass rides the chip's own row — centered against
-       the chip's fluid height, whatever the viewport's width */
-    top: calc(14px + (clamp(34px, 9vw, 46px) - 40px) / 2);
-    display: flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; padding: 0;
-    border: none; border-radius: 12px; cursor: pointer;
-    background: color-mix(in srgb, var(--fg) 14%, var(--bg));
-    color: var(--fg-dim);
-    font: 400 17px/1 var(--font, sans-serif);
+    top: 14px; right: 16px;
+    height: clamp(34px, 9vw, 46px);
   }
-  .find-toggle:hover { color: var(--fg); }
+  .home-toggle {
+    top: calc(14px + clamp(34px, 9vw, 46px) + 4px);
+    right: 16px; height: clamp(34px, 9vw, 46px);
+  }
+  .find-toggle svg, .home-toggle svg {
+    width: calc(clamp(34px, 9vw, 46px) / 3);
+    height: calc(clamp(34px, 9vw, 46px) / 3);
+  }
+  /* the bar clears the WHOLE crown stack: find, then home,
+     then the bar. The old value stood on the home button's
+     own band (the bar's z 150 over the button's z 4, the
+     button buried beneath the open bar, its top sliver
+     alone peeking out). On a canvas too narrow to sit
+     beside anything the midline law has no meaning —
+     clearing the stack is the phone's own form of it */
   .graph-find {
-    /* the bar's row is measured off the chip's own height: it
-       opens in the clear band beneath the chip, the same 10px
-       gap the crown speaks at every width */
-    top: calc(24px + clamp(34px, 9vw, 46px));
-    visibility: hidden; opacity: 0; translate: 0 -6px;
-    transition: opacity .18s ease, translate .18s ease,
-      visibility 0s linear .18s;
+    top: calc(14px + 2 * clamp(34px, 9vw, 46px) + 12px);
+    /* the phone's bar tops the stack by its TOP edge, not its
+       center: the -50% y the desktop's midline speaks is
+       un-done here, so the 12px gap breathes between the
+       home button's own bottom and the bar's true top. And
+       the desktop's beside-the-glass anchor gives way to the
+       phone's own centered dialect: the bar opens in the
+       clear band beneath the whole crown stack, not beside a
+       column the narrow ground cannot spare */
+    right: auto; left: 50%;
+    transform: translateX(-50%);
   }
   /* the desktop's rail-closed squeeze (the bar clearing the
      chip over a 340px rail column) has no meaning on a
@@ -1479,27 +1857,16 @@ body.booting #app-detail.open { animation: none; }
   #app-main.rail-closed .graph-find {
     width: min(clamp(520px, 46%, 680px), calc(100% - 24px));
   }
-  #app-main.find-open .graph-find {
-    visibility: visible; opacity: 1; translate: 0 0;
-    transition: opacity .18s ease, translate .18s ease;
-  }
   /* the bar yields to the rail: while the overlay owns the
-     screen the bar never floats above it */
+     screen the bar never floats above it — even open */
   #app-main:not(.rail-closed) .graph-find { visibility: hidden; }
-  /* the bar's phone dialect: the narrow ground cannot carry
-     the released bar's words, and the centered input's pill
-     owns the middle — nothing may ride behind it. The scope
-     keeps only its ▾ (its menu still speaks the full
-     wording), the count stands down — the pill lights the
-     hits and ‹ › walks them — and the bar's voice steps down
-     from the desktop's 16 to a phone's 13 */
+  /* the bar's phone dialect: only the voice steps down, from
+     the desktop's 16 to a phone's 13 — the pill is already
+     the marker alone, the field already flows, and the
+     pane's own band keeps its tally between the arrows; the
+     canvas crown's own squeeze (its container query above)
+     stands the tally down where that ground runs out */
   .lit-find { font-size: 13px; }
-  .lit-find-scope { font-size: 0; width: auto; max-width: none;
-    min-width: 0; overflow: visible; text-overflow: clip; }
-  .lit-find-scope::before { content: "▾"; margin-right: 0;
-    font-size: 12px; }
-  .lit-find-scope::after { content: none; }
-  .lit-find-n { display: none; }
   /* the canvas-edge chevrons grow for a finger */
   .rail-toggle, .pane-toggle {
     width: 26px; height: 84px; margin: 8px;

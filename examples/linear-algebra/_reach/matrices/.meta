@@ -1,0 +1,12 @@
+---
+id: matrices
+---
+# Matrices
+
+A matrix is what a linear transformation looks like when written down. Linearity is the whole contract: the grid lines stay parallel and evenly spaced, so the images of the basis vectors determine everything. Where the basis lands, there everything lands.
+
+The columns of a matrix are exactly those images. Reading a matrix column by column, rather than as a grid of numbers, is the single habit that makes the rest of the subject legible. Multiplication then stops being a arbitrary recipe: it is composition, one transformation followed by another, and the formula is forced by that meaning.
+
+## Watch
+
+Chapter 3 builds matrices from the transformation. Chapter 4 derives matrix multiplication from composition, and the row-times-column rule finally has a reason. Chapter 5 lifts the whole story into three dimensions.

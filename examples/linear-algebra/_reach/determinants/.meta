@@ -1,0 +1,12 @@
+---
+id: determinants
+---
+# Determinants
+
+The determinant is the one number a linear transformation cannot hide: the factor by which it scales area in the plane, volume in space. A grid cell of size one lands on a cell of size the determinant. Zero means the space was flattened, and a dimension was lost.
+
+Linearity makes it multiplicative: compose transformations and the factors multiply, which is the fastest proof that the determinant of a product is the product of determinants. Its sign carries direction, whether the orientation of space was preserved or flipped.
+
+## Watch
+
+Chapter 6 builds the number from area alone. Chapter 12 answers the fair follow-up: fine as theory, but how would one actually compute it, and why does the strange alternating formula hold.

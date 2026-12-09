@@ -1,0 +1,23 @@
+[
+  {
+    "key": "sanderson-2016-eigenvectors",
+    "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+    "url": "https://www.youtube.com/watch?v=PFDu9oVAE-g",
+    "speaker": "Grant Sanderson",
+    "year": 2016
+  },
+  {
+    "key": "strang-2011-eigenvalues",
+    "title": "21. Eigenvalues and Eigenvectors",
+    "url": "https://www.youtube.com/watch?v=cdZnhQjJu4I",
+    "speaker": "Gilbert Strang",
+    "year": 2011
+  },
+  {
+    "key": "sanderson-2016-quick-trick",
+    "title": "A quick trick for computing eigenvalues | Chapter 15, Essence of linear algebra",
+    "url": "https://www.youtube.com/watch?v=e50Bj7jn9IQ",
+    "speaker": "Grant Sanderson",
+    "year": 2016
+  }
+]

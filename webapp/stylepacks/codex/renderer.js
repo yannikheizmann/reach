@@ -12,6 +12,7 @@
  */
 import { md } from "../../kernel/md.js";
 import { fitClamp } from "../../kernel/cardfit.js";
+import { kinds, hueKey } from "../../core/kinds.js";
 import { quadraticLength, quadraticSlice, quadraticViewport } from "./curves.js";
 const esc = (s) => String(s).replace(/[&<>"]/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -471,20 +472,34 @@ export const Renderer = {
         byOwner.get(q).push(s);
       }
       const g = t.label.gap, cg = t.radial.chipGap ?? 4;
+      // the kinds that ride their owner as a badge dot come from
+      // the theme (badgeKinds) — itself the registry's bundle
+      // list, so a newly registered special kind rides the
+      // crown the moment it exists: literature's green book
+      // chip, video's red clapperboard, one law for them all
+      const BK = new Set(t.radial.badgeKinds || []);
       for (const [pid, group] of byOwner) {
         const pa = P[pid], pd = dims.get(pid);
         const ha = pd ? pd.h : 24;
-        // literature rides its owner: a badge DOT at the node's
-        // top edge, in the node's own reading frame — a
+        // a special bundle rides its owner: a badge DOT at the
+        // node's top edge, in the node's own reading frame — a
         // superscript, no edge. (Other attribute kinds keep
         // the ring grid until they migrate the same way.) The
         // badge's P is only the camera's anchor — the dot itself
         // is drawn inside the owner's group
         let grid = group;
-        if (pd && group.some(s => s.n.kind === "literature")) {
-          const badges = group.filter(s => s.n.kind === "literature");
+        // the satellites stand in the color wheel's order before
+        // anything else divides them — badges, grid, whichever
+        // row they ride — so a node's colored marks always read
+        // as a spectrum
+        group.sort((a, b) => {
+          const [ha, la] = hueKey(a.kc.fill), [hb, lb] = hueKey(b.kc.fill);
+          return ha - hb || la - lb;
+        });
+        if (pd && group.some(s => BK.has(s.n.kind))) {
+          const badges = group.filter(s => BK.has(s.n.kind));
           pd.badges = badges;
-          grid = group.filter(s => s.n.kind !== "literature");
+          grid = group.filter(s => !BK.has(s.n.kind));
           // the top edge in the reading frame: outward for nodes
           // that read upright, inward for flipped ones
           let raw = pa.a * 180 / Math.PI - 90;
@@ -559,8 +574,8 @@ export const Renderer = {
       if (e.type === "contains") {
         const da = dims.get(e.from), db = dims.get(e.to);
         if (b.sat && a.sat) continue;   // inside a chip grid
-        if (b.sat && m.get(e.to).kind === "literature")
-          continue;   // a literature badge rides its owner — no edge
+        if (b.sat && kinds.bundleOf(e.to))
+          continue;   // a special bundle badge rides its owner — no edge
         if (b.sat) {
           // attribute link: leaves the node's very CENTER and runs
           // AROUND the ring into the attribute's near tip — a
@@ -675,15 +690,55 @@ export const Renderer = {
       // the top edge of its reading frame: the dot scales about
       // its own center (transform-origin), so the lift and grow
       // the pointer pass toggles stay purely visual
-      const badges = (pd.badges || []).map(s => {
+      const row = pd.badges || [];
+      // the presented row's stride: dot bar 19, grown 2.15 by
+      // the lift, plus a breath between neighbors
+      const stride = 19 * 2.15 + 1.5;
+      const badges = row.map((s, i, all) => {
         const ns2 = t.nodeStyle(m, s.id);
         inView.kind.set(ns2.kc.label, ns2);
         // the lift survives selection: the selected node's badges
         // (or the selected badge itself) stay presented as long
         // as the selection lasts — baked, not a hover fling
         const lifted = sel || selN === s.id;
+        // the pair's stance, one law for a lone dot and a row:
+        // at REST the dots stack slightly overlapping, coins on
+        // a crown; PRESENTED they part to sit beside each other
+        // on ONE shared halo strip, baked in the owner's group
+        // after this map — and the parting GLIDES: it rides
+        // custom properties through CSS, never a transform
+        // attribute (the label flip's badge filter keys on the
+        // badge g carrying none), and the badge's own CSS
+        // transition must own the move — a swallowed transform
+        // here is the whole difference between dots walking
+        // apart and dots teleporting apart
+        const dot = t.chip.thick + 2;
+        const one = all.length > 1 ? i - (all.length - 1) / 2 : 0;
+        const rest = one * dot * .72;
+        const apart = one * stride;
+        // the pair parts TOGETHER: while anything of the pair is
+        // presented — the owner chosen, or one bundle's own page
+        // open — the row holds the apart stance, so a lifted dot
+        // never drags its strip over a tucked sibling
+        const shown = sel || all.some(x => x.id === selN);
+        // the stem must hold the pointer through the parting: a
+        // stationary pointer at the dot's REST spot stays inside
+        // the corridor while the badge walks to its APART spot,
+        // so a pair's stem spans both — the hover never falls
+        // into dead air mid-flight and flickers
+        const sx = Math.min(-9.5, rest - apart - 9.5);
+        const sw = Math.max(19, Math.abs(rest - apart) + 19);
+        // the parted spot is GEOMETRY, not a CSS transform: the
+        // dot sits at its presented cx as an attribute (user
+        // units, the same space the strip speaks), and the CSS
+        // carries only the DELTA down to rest. A CSS-px offset
+        // drifted against the SVG-space strip whenever the page
+        // zoom changed the CSS-to-user scale — the presented row
+        // must be pure user-space by construction
         return `<g data-id="${esc(s.id)}"` +
-          ` class="badge${dimNodeOf(s.id) < 1 ? " dim" : ""}${lifted ? " lift" : ""}">` +
+          ` class="badge${dimNodeOf(s.id) < 1 ? " dim" : ""}${lifted ? " lift" : ""}"` +
+          `${all.length > 1 ? ' data-pair=""' : ""}` +
+          ` style="--bx:${f(shown ? 0 : rest - apart)}px;--bxa:0px">` +
           // no <title> child: the native grey tooltip is banned
           // app-wide — the badge's own lift speaks for it
           `<g transform="translate(0,${f(-h / 2)})">` +
@@ -691,41 +746,73 @@ export const Renderer = {
           // up into the halo's underside — the pointer never
           // falls into dead air moving between the node and its
           // lifted badge; the whole corridor reads as the badge
-          `<rect class="badge-stem" x="-9.5" y="-21" width="19" height="21"/>` +
+          `<rect class="badge-stem" x="${f(sx)}" y="-21" width="${f(sw)}" height="21"/>` +
           `<g class="badge-dot">` +
-          // the bar: a soft chrome halo around the lifted dot —
-          // the strip the traffic lights sit on. Sized in the
-          // dot's own units (it rides the grow scale); widens
-          // when further kinds join as dots. It is the badge's
-          // own hit envelope — hover and click land on the dot
-          // through it
-          `<rect class="badge-bar" x="-9.5" y="-9.5" width="19" height="19" rx="9.5"/>` +
-          `<circle r="${f(t.chip.thick / 2 + 1)}" fill="${ns2.kc.fill}"/>` +
+          // the bar: a soft chrome halo around a LONE lifted dot
+          // — its own strip and its own hit envelope, baked at
+          // the dot's LIFTED spot like the dot itself. A pair
+          // wears ONE shared strip instead, baked in the owner's
+          // group after this map; its dots carry no bar
+          `${all.length > 1 ? "" :
+            `<rect class="badge-bar" x="${f(-20.425)}" y="${f(-60.425)}"` +
+            ` width="40.85" height="40.85" rx="${f(20.425)}"/>`}` +
+          // the dot rides at its LIFTED spot as baked geometry:
+          // its center sits IN the strip's center by construction
+          // (both speak the owner group's units), and both
+          // rasterize on the one path — a CSS transform on the
+          // dot itself snapped at device scales and parted the
+          // ink from its strip, whatever the rects said. The CSS
+          // now carries only the journey down to rest (identity
+          // while lifted), and the same transition glides it
+          `<circle cx="${f(apart)}" cy="-40"` +
+          ` r="${f((t.chip.thick / 2 + 1) * 2.15)}" fill="${ns2.kc.fill}"/>` +
           `</g></g></g>`;
       }).join("");
+      // the ONE halo a presented row shares: a single soft-chrome
+      // strip behind the whole parted row, the pill the dots
+      // sit on together. It hugs the row it holds — the
+      // neighbors' stride plus a grown dot's half on each end,
+      // centered on the row — and breathes in with the same
+      // ease the dots lift; it never takes a pointer — the
+      // dots and their wide stems stay the row's hit zone
+      const half = (row.length - 1) / 2 * stride + 20.425;
+      const halo = row.length > 1
+        ? `<g class="badge-halo"><rect x="${f(-half)}"` +
+          ` y="${f(-h / 2 - 60.425)}" width="${f(2 * half)}"` +
+          ` height="40.85" rx="20.425"/></g>`
+        : "";
+      // the row's shared strip shows while anything of the row
+      // is presented — the owner chosen, or one bundle's page
+      // open — the same law that parts the dots
+      const pairShown = row.length > 1 &&
+        (sel || row.some(x => x.id === selN));
+      const ocls = [dimNodeOf(n.id) < 1 ? "dim" : "",
+        pairShown ? "halo-on" : ""].filter(Boolean).join(" ");
       boxes.push(`<g data-id="${esc(n.id)}"` +
         ` data-full="${fullOf(n.id)}" data-ghost="${ghostOf(n.id)}"` +
-        `${dimNodeOf(n.id) < 1
-          ? ' class="dim"' : ""}
+        `${ocls ? ` class="${ocls}"` : ""}
         transform="translate(${f(p.x)},${f(p.y)}) rotate(${f(rdeg)})"${op}>
         ${"" /* no <title> child: the native grey tooltip is
                banned app-wide — the hover card speaks instead */}
-        ${sHits && sHits.has(n.id)
-          ? `<rect class="hit-ring${sCur === n.id ? " cur" : ""}"
-              x="${f(-w / 2 - 5)}" y="${f(-h / 2 - 5)}"
-              width="${f(w + 10)}" height="${f(h + 10)}"
-              rx="${f(rx + 5)}"/>` : ""}
+        ${"" /* the walked hit's one mark: no ring — its own
+               box takes the rose the find window's word wears,
+               its title the ink that reads on it, the mark's
+               own pairing. Spoken through classes so a themed
+               --rose still owns the hue, and the box keeps
+               every hover and click it ever had */}
         <rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}"
-          rx="${f(rx)}" fill="${kc.fill}"${sel
+          rx="${f(rx)}" fill="${kc.fill}"${sCur === n.id
+          ? ` class="hit-box"` : ""}${sel
           ? ` stroke="${kc.text}" stroke-width="2.6"` : ""}/>
-        <text text-anchor="middle" fill="${kc.text}"
+        <text text-anchor="middle" fill="${kc.text}"${sCur === n.id
+          ? ` class="hit-ink"` : ""}
           font-weight="${f(p.depth === 1 ? t.label.branchWeight
             : t.label.deepWeight)}"
           font-family="${esc(p.depth === 1
             ? t.label.branchFont : t.label.deepFont)}"
           font-size="${f(size)}">${lines.map((l, i) =>
           `<tspan x="0" y="${f(y0 + i * lh + size * .35)}">${esc(l)}</tspan>`
-        ).join("")}</text>${badges}</g>`);
+        ).join("")}</text>${halo}${badges}</g>`);
     }
     // the legend is the codex-legend sidebar widget — the
     // renderer owns its content because it knows what is in view
@@ -760,8 +847,10 @@ export const Renderer = {
       this._hubG = this.g.querySelector("[data-hub]");
       this._nodeEls = [...byId].map(([id, el]) => ({
         id, el, badge: el.classList.contains("badge"),
-        box: dims.has(id) ? el.querySelector(":scope > rect:not(.hit-ring)") : null,
-        ring: dims.has(id) ? el.querySelector(":scope > .hit-ring") : null,
+        box: dims.has(id) ? el.querySelector(":scope > rect") : null,
+        text: dims.has(id) ? el.querySelector(":scope > text") : null,
+        hit: !!el.querySelector(":scope > rect.hit-box"),
+        halo: dims.has(id) ? el.querySelector(":scope > g.badge-halo") : null,
         dims: dims.get(id),
       }));
       this._treeEls = [...this.g.querySelectorAll("path[data-to]")];
@@ -892,6 +981,16 @@ export const Renderer = {
       if (d || badge) el.classList.toggle("dim", opacity < 1);
       if (!badge) {
         attr(el, "opacity", opacity < 1 ? opacity : null);
+        // the pair's ONE shared halo rides the same restored
+        // state: the selection — the owner, or one of its
+        // bundles' own pages — lights the row's strip
+        if (item.halo) {
+          let on = id === selN;
+          for (const c of el.children)
+            if (c.classList.contains("badge") &&
+                c.getAttribute("data-id") === selN) on = true;
+          el.classList.toggle("halo-on", on);
+        }
       } else {
         el.classList.toggle("lift", el.parentNode.getAttribute("data-id") === selN || id === selN);
       }
@@ -904,22 +1003,18 @@ export const Renderer = {
         attr(box, "stroke", null);
         attr(box, "stroke-width", null);
       }
-      let ring = item.ring;
-      if (sHits && sHits.has(id)) {
-        if (!ring) {
-          ring = document.createElementNS(this.svg.namespaceURI, "rect");
-          const ns = this.t.nodeStyle(this._geometry.model, id);
-          const rx = ns.shape === "square" ? 0
-            : ns.shape === "rect" ? this.t.box.radius : d.h / 2;
-          for (const [key, value] of Object.entries({
-            x: f(-d.w / 2 - 5), y: f(-d.h / 2 - 5),
-            width: f(d.w + 10), height: f(d.h + 10), rx: f(rx + 5),
-          })) ring.setAttribute(key, value);
-          el.insertBefore(ring, box);
-          item.ring = ring;
-        }
-        attr(ring, "class", `hit-ring${sCur === id ? " cur" : ""}`);
-      } else if (ring) { ring.remove(); item.ring = null; }
+      // the walked hit's one mark: no ring — the node's own
+      // box takes the rose, its title the ink that reads on
+      // it, and when the walk moves on the box returns to
+      // its kind's colors untouched. The classes speak the
+      // theme's own --rose and --fg, so nothing is baked here
+      // but the flip itself
+      const hit = sCur === id;
+      if (hit !== item.hit) {
+        item.hit = hit;
+        box.classList.toggle("hit-box", hit);
+        if (item.text) item.text.classList.toggle("hit-ink", hit);
+      }
     }
     for (const el of this._treeEls) {
       if (el.style.opacity) el.style.opacity = "";
@@ -1056,6 +1151,35 @@ export const Renderer = {
       + slack;
     this._fitR = fitR;
     const k = Math.min(w, h) / (2 * fitR);
+    // the band a small screen's bottom sheet leaves in the
+    // clear: below the small-screen width the reading pane is
+    // a bottom sheet — it takes no grid column, so the width
+    // is the whole screen, but only the strip above the sheet
+    // stays clear. Every fit the canvas speaks — the selection's
+    // own and the home's alike — centers in THAT band while
+    // the sheet stands: the same right the pane's column gives
+    // on the desktop, spoken from below. The sheet's height
+    // reads off its own resolved style: its rise is a
+    // transform, so the height is the settled truth even
+    // while the sheet climbs. And the sheet's FALL is the
+    // home's own return: the band it pushed the fit into is
+    // gone, and the home glides back down to the whole canvas
+    // (`fell` below lands it — one glide, the rotation kept:
+    // a pane closing never spins the picture under the
+    // reader, whatever width it speaks)
+    let band = h, fell = false;
+    {
+      const sheet = document.getElementById("app-detail");
+      const small = !!sheet &&
+        matchMedia("(max-width: 900px)").matches;
+      const up = !!(small && sheet.classList.contains("open"));
+      if (up) {
+        const sh = parseFloat(getComputedStyle(sheet).height);
+        if (isFinite(sh) && sh > 0 && sh < h) band = h - sh;
+      }
+      fell = !!(small && this._sheetUp && !up);
+      this._sheetUp = up;
+    }
     // the free camera's zoom-out floor lives in _floor() —
     // computed LIVE at the wheel tick, from the canvas that is
     // actually on screen. See there
@@ -1073,24 +1197,10 @@ export const Renderer = {
       // rests to the node's mark — never a two-leg trip through
       // the center of a canvas that is already gone
       const cw = this._settleW();
-      // and the height of that canvas: below the small-screen
-      // width the reading pane is a bottom sheet — it takes no
-      // grid column, so the width is the whole screen, but
-      // only the strip above the sheet stays clear. The node
-      // centers THERE: the same right the pane's column gives
-      // on the desktop, spoken from below — the selection
-      // lands in the clear band above the pane, never hidden
-      // behind it. The sheet's height reads off its own
-      // resolved style: its rise is a transform, so the height
-      // is the settled truth even while the sheet climbs
-      let ch = h;
-      const sheet = document.getElementById("app-detail");
-      if (sheet && matchMedia("(max-width: 900px)").matches) {
-        const sh = parseFloat(getComputedStyle(sheet).height);
-        if (isFinite(sh) && sh > 0 && sh < h) ch = h - sh;
-      }
+      // the node centers in the BAND above the sheet — never
+      // hidden behind it
       return this._setView(
-        { k: kk, x: cw / 2 - kk * rx, y: ch / 2 - kk * ry },
+        { k: kk, x: cw / 2 - kk * rx, y: band / 2 - kk * ry },
         !snap);
     }
     if (this._focus) {
@@ -1104,18 +1214,23 @@ export const Renderer = {
     // the home lands where the geometry will REST — the same
     // settled canvas the selection's own fit targets — so a
     // home commanded mid-pane-animation is one glide to the
-    // true frame, never a land and a correcting slide after
+    // true frame, never a land and a correcting slide after.
+    // On a small screen the home waits in the BAND above the
+    // sheet while it stands: a home commanded with the sheet
+    // up lands the whole graph in the clear strip, never
+    // behind the panel; the sheet's own fall lands it back
     const hw = this._settleW();
-    const kh = Math.min(hw, h) / (2 * fitR);
+    const kh = Math.min(hw, band) / (2 * fitR);
     this._k = kh;
-    this._home = { k: kh, x: hw / 2, y: h / 2 };
+    this._home = { k: kh, x: hw / 2, y: band / 2 };
     // the reader's camera is never recentered: a background
     // click (the deselect) keeps zoom, pan, AND turn exactly
     // where they are. The boot, a resize while at home, and the
     // explicit dblclick home (which unwinds the turn to zero)
-    // still frame the hub fit
-    if (!this._laid || home || this._homeNow)
-      this._setView({ k: kh, x: hw / 2, y: h / 2 });
+    // still frame the hub fit — and a fallen sheet on a small
+    // screen returns the home its band pushed away
+    if (!this._laid || home || this._homeNow || fell)
+      this._setView({ k: kh, x: hw / 2, y: band / 2 });
     else
       this._setView({ k: this.view.k, x: this.view.x,
         y: this.view.y });
@@ -1136,7 +1251,7 @@ export const Renderer = {
     const m = app && app.state.model;
     if (!m) return id;
     const P = (this.layout && this.layout.nodes) || {};
-    for (let i = 0; i < 3 && (m.get(id) || {}).kind === "literature"; i++) {
+    for (let i = 0; i < 3 && kinds.bundleOf(id); i++) {
       const q = P[id];
       const next = q && q.sat && q.owner != null
         ? q.owner : m.parent(id);
@@ -1410,7 +1525,7 @@ export const Renderer = {
       const m0 = app.state.model;
       const PP0 = (this.layout && this.layout.nodes) || {};
       if (id && PP0[id] && PP0[id].sat &&
-          (m0.get(id) || {}).kind === "literature")
+          kinds.bundleOf(id))
         id = PP0[id].owner != null ? PP0[id].owner : id;
       id = id && S.hits && S.hits.has(id) ? id : null;
     }
@@ -1419,9 +1534,9 @@ export const Renderer = {
     if (!app) return;
     const m = app.state.model;
     const PP = (this.layout && this.layout.nodes) || {};
-    // hovering a literature badge feels like hovering its owner
+    // hovering a special badge feels like hovering its owner
     if (id && PP[id] && PP[id].sat &&
-        (m.get(id) || {}).kind === "literature")
+        kinds.bundleOf(id))
       id = PP[id].owner != null ? PP[id].owner : id;
     // the hover card rides the same resolution the lit language
     // settled: a badge tells its owner's story, a node its own
@@ -1518,6 +1633,23 @@ export const Renderer = {
         el.getAttribute("data-id") === selId ||
         (!!id && !searchLive && oid === id));
     }
+    // the row's ONE shared halo breathes with it: a single strip
+    // behind the whole pair, so it lights when anything of the
+    // row is presented — the owner hovered or chosen, or one
+    // bundle's own page open — the same law that parts the
+    // dots. Decided per OWNER: any badge up lights the strip,
+    // never badge-by-badge (a flapping toggle could blink it)
+    {
+      const up = new Map();
+      for (const { el } of this._badgeEls || []) {
+        const og = el.parentNode, oid = og.getAttribute("data-id");
+        const on = oid === selId ||
+          el.getAttribute("data-id") === selId ||
+          (!!id && !searchLive && oid === id);
+        up.set(og, (up.get(og) || false) || on);
+      }
+      for (const [og, on] of up) og.classList.toggle("halo-on", on);
+    }
     // the hover crosses surfaces: the explorer's row takes the
     // same breath — the tree highlights the hovered node's
     // line, exactly as its own :hover would, and drops it when
@@ -1549,26 +1681,38 @@ export const Renderer = {
     if (!n) return;
     const card = document.createElement("div");
     card.className = "lit-card";
-    // a paper — a row inside a literature bundle — tells the
-    // story the lit graph's own hover card tells: the paper's
-    // full name in the family serif, who wrote it and where,
-    // the abstract clamped to a hint. The lit view's exact
-    // build, so hovering the row on the left and the dot on
-    // the literature page speak one card. The root's own
-    // papers ride ids with no leading slash — "_literature/…"
-    // — and speak it like any other bundle's
-    if (n.kind === "literature" && /(^|\/)_literature\//.test(id)) {
+    // a record — a row inside a special bundle — tells the
+    // story its view's own hover card tells. The registry
+    // decides who the records are (any kind owning a bundle,
+    // literature or video), and each kind says its piece:
+    // a paper names its authors and venue, a video its speaker
+    // and platform. The bundle itself is not a record and
+    // speaks the default voice
+    const meta = n.kind && kinds.get(n.kind);
+    if (meta && meta.bundle && !kinds.bundleOf(id)) {
       const who = [];
-      if (n.authors && n.authors.length)
-        who.push(n.authors.join(", "));
-      const venue =
-        [n.venue, n.year].filter(Boolean).join(", ");
-      if (venue) who.push(venue);
-      const abs = (n.abstract || "").replace(/\s+/g, " ")
-        .trim();
+      if (n.kind === "video") {
+        if (n.speaker) who.push(n.speaker);
+        const where = [n.platform, n.year].filter(Boolean)
+          .join(", ");
+        if (where) who.push(where);
+      } else {
+        if (n.authors && n.authors.length)
+          who.push(n.authors.join(", "));
+        const venue =
+          [n.venue, n.year].filter(Boolean).join(", ");
+        if (venue) who.push(venue);
+      }
+      let abs = n.abstract || "";
+      if (!abs && n.kind === "video")
+        // a video's note opens with the same heading the card's
+        // title just spoke — the hint starts after it
+        abs = (n.docText || "")
+          .replace(/^(?:#[^\n]*\n+)+/, "");
+      abs = abs.replace(/\s+/g, " ").trim();
       card.innerHTML =
         `<div class="lit-card-t">` +
-        `${esc(n.paperTitle || n.title)}</div>` +
+        `${esc(n.paperTitle || n.videoTitle || n.title)}</div>` +
         (who.length
           ? `<div class="lit-card-a">` +
             `${esc(who.join(" — "))}</div>` : "") +
@@ -1665,6 +1809,18 @@ export const Renderer = {
       if (S && S.hits && cid && S.hits.has(cid)) {
         this._bgT = null;
         this.ctx.app._searchJump(cid);
+        return;
+      }
+      // a live search owns the stage, and its click law reads
+      // on the crown's special dots too: a dot without a hit
+      // of its own answers NOTHING while the query lives — no
+      // page opens, the bundle waits for the search to die or
+      // for its own hit to be walked. The dot's own hit (the
+      // jump above) stays the one way a dot speaks under a
+      // search, exactly like every other node
+      if (S && S.hits && cid && !S.hits.has(cid) &&
+          el.closest && el.closest("g.badge")) {
+        this._bgT = null;
         return;
       }
       if (!el) {

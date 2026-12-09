@@ -1,0 +1,12 @@
+---
+id: eigenthings
+---
+# Eigenthings
+
+Most vectors move when a transformation acts on them: both their length and their direction change. Some do not: the transformation leaves their line untouched, at most rescaling them. Those are the eigenvectors, and the rescaling factors are the eigenvalues.
+
+They are the transformation's own skeleton. In the basis of its eigenvectors, the matrix becomes diagonal, and powers, exponentials, and long-run behavior all collapse into arithmetic on the diagonal. This is the payoff of coordinates: choose the language the transformation is simplest in, and the eigenvectors are exactly that language.
+
+## Watch
+
+Chapter 14 builds the concept and the equation $Av = \lambda v$. Strang's lecture 21 covers the same ground the theorem-way, with the determinant connection made explicit. Chapter 15 is the practical delight: a two-second computation for two by two matrices.
