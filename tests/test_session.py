@@ -733,6 +733,14 @@ class ViewerToolsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self._tool("reach_viewer_reading")
 
+    def test_hand_names_what_the_hand_hovers(self):
+        self.srv.bridge.set_view(self._view(
+            hand={"x": 400, "y": 300, "spread": 0,
+                  "region": "pane", "targets": [], "age": 0,
+                  "over": 'the pane\'s button "Connectors"'}))
+        out = self._tool("reach_viewer_hand")
+        self.assertIn('over: the pane\'s button "Connectors"', out)
+
     def test_hand_reports_a_held_target(self):
         self.srv.bridge.set_view(self._view(
             hand={"x": 400, "y": 300, "spread": 2.1,

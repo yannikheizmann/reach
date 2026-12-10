@@ -221,6 +221,8 @@ def reach_viewer_state():
         out.append("reader hand: x=%s y=%s, spread %spx, region %s"
                    % (h.get("x"), h.get("y"), h.get("spread"),
                       h.get("region")))
+        if h.get("over"):
+            out.append("reader hand over: %s" % h["over"])
     cam = view.get("camera") or {}
     out.append("camera: k=%.3f x=%.0f y=%.0f"
                % (cam.get("k", 0), cam.get("x", 0), cam.get("y", 0)))
@@ -297,6 +299,8 @@ def reach_viewer_hand():
     out = ["the reader's hand (%.0fs old): %s" % (age, verdict)]
     out.append("position: x=%s y=%s, spread %spx, region %s"
                % (h.get("x"), h.get("y"), spread, h.get("region")))
+    if h.get("over"):
+        out.append("over: %s" % h["over"])
     return "\n".join(out)
 
 

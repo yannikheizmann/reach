@@ -26,7 +26,9 @@ before the camera moves, so you always see what was clicked. Your
 own answers travel the other way: the text you underline on the
 open page (`reach_viewer_reading`) and where your hand rests or
 roams (`reach_viewer_hand`, with the position's spread telling a
-held target from a circling sweep) are part of the published
+held target from a circling sweep, and what the hand hovers —
+a node, the page's lit graph, or the pane's own buttons and
+headings) are part of the published
 view, so the agent can pick them up without asking you to type
 anything. Your
 first touch on the

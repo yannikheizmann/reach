@@ -706,8 +706,43 @@ export class Session {
       x: Math.round(x), y: Math.round(y),
       spread: Math.round(spread * 10) / 10,
       region: this._handRegion(x, y),
+      over: this._handOver(x, y),
       targets, age,
     };
+  }
+
+  /** What the hand rests ON, beyond the region, named for a
+   *  reader: a canvas node, the page's own lit-graph node, or
+   *  the pane's buttons, links, and headings — so "on the
+   *  pane" can become "on the pane's Connectors fold". One
+   *  hit-test at the mean position, read at publish time. */
+  _handOver(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el) return null;
+    const g = el.closest ? el.closest("svg g[data-id]") : null;
+    if (g) {
+      const id = g.getAttribute("data-id");
+      if (this.ctx.els.canvas.contains(g)) {
+        const m = this.ctx.app.state.model;
+        if (m && m.get(id)) return "node `" + id + "`";
+      } else if (this.ctx.els.detail &&
+                 this.ctx.els.detail.contains(g)) {
+        return "the page's lit-graph node `" + id + "`";
+      }
+    }
+    const pane = this.ctx.els.detail;
+    if (pane && pane.contains(el)) {
+      const lab = el.closest(
+        "button, a, summary, h1, h2, h3, h4, h5, h6");
+      if (lab) {
+        const text = (lab.textContent || "")
+          .replace(/\s+/g, " ").trim();
+        return "the pane's " + lab.tagName.toLowerCase() +
+          (text ? " \"" + text.slice(0, 40) + "\"" : "");
+      }
+      return "the pane's text";
+    }
+    return null;
   }
 
   /** The node under a point of the reader's hand, if any:

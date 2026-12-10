@@ -2365,10 +2365,12 @@ export class App {
                             clientY: rr.top + rr.height / 2 + 1});
               const hr = s._snapshot().hand;
               const okRoot = !!hr &&
-                (hr.targets || []).includes(".");
+                (hr.targets || []).includes(".") &&
+                hr.over === "node `.`";
               checks.push(t("the root answers a pointing hand",
                 okRoot, "targets=" +
-                  JSON.stringify(hr && hr.targets)));
+                  JSON.stringify(hr && hr.targets) +
+                  " over=" + JSON.stringify(hr && hr.over)));
               s._mouseGone();
             }
           }
