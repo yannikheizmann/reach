@@ -2068,6 +2068,8 @@ export class App {
              "dormant: no /~session bridge answered");
         skip("a paused follow mutes the agent's focus",
              "dormant: no /~session bridge answered");
+        skip("the agent's scroll walks the open page",
+             "dormant: no /~session bridge answered");
       } else {
         const vis = [...this.visibleIds()].map(id => m.get(id))
           .filter(n => n && n.kind !== "literature" &&
@@ -2077,6 +2079,8 @@ export class App {
           skip("the agent's focus lands like a click",
                "needs two visible research nodes");
           skip("a paused follow mutes the agent's focus",
+               "needs two visible research nodes");
+          skip("the agent's scroll walks the open page",
                "needs two visible research nodes");
         } else {
           checks.push(t("the session chip speaks without a tooltip",
@@ -2097,6 +2101,28 @@ export class App {
             okB === false && this.state.selection === a,
             "ok=" + okB + " sel=" + this.state.selection));
           s.follow = true;
+          // the page hand: `a`'s page is open; the scroll must
+          // actually walk it, and a paused follow must mute it
+          const sc = s._pageScroller();
+          const range = sc ? sc.scrollHeight - sc.clientHeight : 0;
+          if (!sc || range < 40) {
+            skip("the agent's scroll walks the open page",
+                 "the open page is too short to scroll");
+          } else {
+            const t0 = sc.scrollTop;
+            const okS = s._scroll({top: 0.9, smooth: false});
+            const landed = Math.abs(sc.scrollTop -
+              (t0 + range * 0.9)) < 2;
+            s.follow = false;
+            const okM = s._scroll({top: 0.1, smooth: false});
+            const muted = okM === false && Math.abs(sc.scrollTop -
+              (t0 + range * 0.9)) < 2;
+            s.follow = true;
+            checks.push(t("the agent's scroll walks the open page",
+              okS === true && landed && muted,
+              "ok=" + okS + " landed=" + landed + " muted=" + muted));
+            sc.scrollTo({top: t0});
+          }
           if (selBefore && m.get(selBefore) &&
               selBefore !== this.state.selection)
             this.select(selBefore);

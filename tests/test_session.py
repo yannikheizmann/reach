@@ -200,6 +200,23 @@ class SessionBridgeTest(unittest.TestCase):
             self.srv.post("/~session/focus", {"select": True})
         self.assertEqual(ctx.exception.code, 400)
 
+    def test_scroll_reaches_a_connected_stream(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.assertEqual(
+            self.srv.post("/~session/scroll", {"top": 0.5})["viewers"],
+            1)
+        t.join(timeout=3)
+        self.assertEqual(box["event"]["type"], "page-scroll")
+        self.assertEqual(box["event"]["top"], 0.5)
+        # a heading goes through untouched, an out-of-range
+        # fraction is clamped server-side, an empty body is a 400
+        self.srv.post("/~session/scroll", {"heading": "content"})
+        self.srv.post("/~session/scroll", {"top": 7})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.srv.post("/~session/scroll", {})
+        self.assertEqual(ctx.exception.code, 400)
+
 
 class WatcherTest(unittest.TestCase):
     """A real project, a real recompile, a real broadcast."""
@@ -377,6 +394,46 @@ class ViewerToolsTest(unittest.TestCase):
              "follow": False, "camera": {"k": 1, "x": 0, "y": 0}})
         out = self._tool("reach_viewer_status")
         self.assertIn("steering PAUSED", out)
+
+    def test_scroll_glides_the_open_page(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(
+            {"selection": "vectors", "world": None, "follow": True,
+             "paneScroll": {"top": 0, "heading": None},
+             "camera": {"k": 1, "x": 0, "y": 0}})
+        out = self._tool("reach_viewer_scroll", fraction=0.5)
+        self.assertIn("50% down", out)
+        out = self._tool("reach_viewer_scroll", heading="content")
+        self.assertIn("first heading matching", out)
+
+    def test_scroll_needs_a_target(self):
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_scroll")
+        self.assertIn("pass fraction", str(ctx.exception))
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_scroll", fraction=2)
+        self.assertIn("[0, 1]", str(ctx.exception))
+
+    def test_scroll_fails_loudly_with_no_page_open(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(
+            {"selection": None, "world": None, "follow": True,
+             "camera": {"k": 1, "x": 0, "y": 0}})
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_scroll", fraction=0.5)
+        self.assertIn("no page is open", str(ctx.exception))
+
+    def test_scroll_fails_loudly_when_the_reader_paused_steering(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(
+            {"selection": "vectors", "world": None, "follow": False,
+             "camera": {"k": 1, "x": 0, "y": 0}})
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_scroll", fraction=0.5)
+        self.assertIn("PAUSED", str(ctx.exception))
 
     def test_a_missing_bridge_teaches_the_fix(self):
         from reach.mcp.tools import session as tools

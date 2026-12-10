@@ -69,7 +69,8 @@ export class Session {
 
   /** One bridge event. data-updated: one debounced reload per
    *  rebuild burst (the watcher already debounces; this keeps a
-   *  slow SSE gap from stacking). focus-node: the glide. */
+   *  slow SSE gap from stacking). focus-node: the glide.
+   *  page-scroll: the agent's hand on the open page. */
   _event(e) {
     if (!e || !e.type) return;
     if (e.type === "data-updated") {
@@ -77,7 +78,92 @@ export class Session {
       this._reloadTimer = setTimeout(() => location.reload(), 400);
     } else if (e.type === "focus-node") {
       this._focus(e.id, e.select !== false);
+    } else if (e.type === "page-scroll") {
+      this._scroll(e);
     }
+  }
+
+  /** The agent's page hand, with the same law as focus: only
+   *  while the reader's follow is on. e.top is a fraction of
+   *  the pane's scrollable height (0 the page's head, 1 its
+   *  foot); e.heading glides to the first heading whose text
+   *  contains it. smooth=false snaps — the selftest's exactness
+   *  needs the landed frame, not the glide. */
+  _scroll(e) {
+    if (!this.follow || !e) return false;
+    const sc = this._pageScroller();
+    if (!sc) return false;
+    if (typeof e.heading === "string" && e.heading) {
+      const want = e.heading.toLowerCase();
+      for (const h of sc.querySelectorAll("h1,h2,h3")) {
+        const text = (h.textContent || "").toLowerCase();
+        if (text.includes(want)) {
+          const y = h.getBoundingClientRect().top -
+            sc.getBoundingClientRect().top + sc.scrollTop - 24;
+          sc.scrollTo({top: Math.max(0, y),
+                       behavior: e.smooth === false ? "auto" : "smooth"});
+          this._publishSoon();
+          return true;
+        }
+      }
+      return false;                 // no such heading on this page
+    }
+    if (typeof e.top !== "number") return false;
+    const range = sc.scrollHeight - sc.clientHeight;
+    sc.scrollTo({top: range * Math.min(1, Math.max(0, e.top)),
+                 behavior: e.smooth === false ? "auto" : "smooth"});
+    this._publishSoon();
+    return true;
+  }
+
+  /** The pane's scroll container. The stylepacks disagree
+   *  about WHICH child scrolls (minimal scrolls
+   *  .detail-inner, classic its sections), so the scroller is
+   *  found by its own marks: overflowY says it scrolls, its
+   *  content outgrows it, and among all such children it is
+   *  the TALLEST — the pane's body. Geometry alone is a lie
+   *  (a clipped heading reports overflow it can never scroll;
+   *  a wide KaTeX formula reports overflow-y auto for its
+   *  three clipped pixels). Null when no page is open. */
+  _pageScroller() {
+    const pane = this.ctx.els.detail;
+    if (!pane || !pane.classList.contains("open")) return null;
+    let best = null;
+    for (const el of pane.querySelectorAll("*")) {
+      if (el.clientHeight < 120) continue;   // formula boxes never
+      const oy = getComputedStyle(el).overflowY;
+      if ((oy === "auto" || oy === "scroll") &&
+          el.scrollHeight > el.clientHeight + 1 &&
+          (!best || el.clientHeight > best.clientHeight))
+        best = el;
+    }
+    return best;
+  }
+
+  /** Where the reader stands in the open page: the fraction
+   *  read and the nearest heading — the agent's map while
+   *  narrating a long page. */
+  _paneScroll() {
+    const sc = this._pageScroller();
+    if (!sc) return null;
+    const range = sc.scrollHeight - sc.clientHeight;
+    const top = sc.getBoundingClientRect().top;
+    let heading = null;
+    for (const h of sc.querySelectorAll("h1,h2,h3")) {
+      if (h.getBoundingClientRect().top - top < 60)
+        heading = (h.textContent || "").trim();
+    }
+    return {
+      top: range > 0 ? +(sc.scrollTop / range).toFixed(3) : 0,
+      heading,
+    };
+  }
+
+  /** A publish a beat after a glide, so the agent's next state
+   *  read sees where the pane landed, not where it left. */
+  _publishSoon() {
+    clearTimeout(this._soonTimer);
+    this._soonTimer = setTimeout(() => this._publish(), 450);
   }
 
   /** The agent's camera move — the reader's own click, spoken
@@ -123,6 +209,7 @@ export class Session {
       focusMode: st.focusMode,
       focusRoot: st.focusRoot,
       follow: this.follow,
+      paneScroll: this._paneScroll(),
       camera: v ? {k: +v.k.toFixed(4), x: Math.round(v.x),
                    y: Math.round(v.y)} : null,
       at: Date.now(),
@@ -184,6 +271,8 @@ export class Session {
     this.connected = false;
     if (this._es) { this._es.close(); this._es = null; }
     if (this._pulse) { clearInterval(this._pulse); this._pulse = null; }
+    if (this._soonTimer) {
+      clearTimeout(this._soonTimer); this._soonTimer = null; }
     if (this._chip) { this._chip.remove(); this._chip = null; }
     delete window.__reachSession;
   }

@@ -138,9 +138,11 @@ opencode mcp add reach -- uv run --directory /path/to/reach reach-mcp
 
 When the graph is served with `--serve --watch`, the viewer tools
 open a live session between the reader's tab and the agent: the
-agent can ask what the reader is looking at right now and glide
-their camera to a topic while the explanation reaches it, and every
-compiled update reaches the open tab without a manual reload. The
+agent can ask what the reader is looking at right now, glide
+their camera to a topic while the explanation reaches it, and
+walk the reader's open page through a long topic, section by
+section. Every compiled update reaches the open tab without a
+manual reload. The
 bridge URL travels in `REACH_BRIDGE_URL` (default
 `http://127.0.0.1:8734`), so the agent and the browser can sit on
 different machines, an SSH forward apart. The reader stays in
@@ -160,6 +162,7 @@ they tap it back on.
 | `reach_viewer_status` | The live session: connected viewers, watch state, the freshest published view |
 | `reach_viewer_state` | What the reader is looking at right now: selection, world, camera, follow state |
 | `reach_viewer_focus` | Glide the reader's camera to a node as the explanation reaches it |
+| `reach_viewer_scroll` | Walk the reader's open page: to a fraction of its height, or to a heading |
 | `reach_tools_overview` | The tools and their arguments |
 
 Agents that write projects follow the `reach-author` skill in

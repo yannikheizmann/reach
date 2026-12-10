@@ -10,6 +10,9 @@ directory is served by reach itself, three more doors open:
                           reader is looking at right now
   POST /~session/focus    the agent's steering wheel: glide the
                           reader's camera to a node
+  POST /~session/scroll   the agent's page hand: glide the
+                          reader's open page to a fraction of
+                          its height, or to a heading
 
 Plus the quiet ones the viewer probes with and the agent polls:
 GET /~session/ping, /~session/status, /~session/view.
@@ -258,14 +261,14 @@ class SessionMixin:
                 self._session_json({"error": "no such endpoint"},
                                    404)
         elif method == "POST":
-            if tail in ("view", "focus"):
+            if tail in ("view", "focus", "scroll"):
                 body = self._session_body()
                 if body is None:
                     return True
                 if tail == "view":
                     n = self.bridge.set_view(body)
                     self._session_json({"ok": True, "viewers": n})
-                else:
+                elif tail == "focus":
                     if not isinstance(body, dict) or \
                             not body.get("id"):
                         self._session_json(
@@ -274,6 +277,33 @@ class SessionMixin:
                     self.bridge.broadcast(
                         {"type": "focus-node", "id": body["id"],
                          "select": body.get("select", True)})
+                    self._session_json(
+                        {"ok": True,
+                         "viewers": self.bridge.clients()})
+                else:
+                    # the page scroll: a fraction of the pane's
+                    # scrollable height, or a heading to land on.
+                    # The browser owns the page geometry (which
+                    # pane child scrolls, what headings exist);
+                    # here the body is only shaped and relayed
+                    event = {}
+                    if isinstance(body, dict):
+                        try:
+                            top = float(body.get("top"))
+                        except (TypeError, ValueError):
+                            top = None
+                        if top is not None and top == top:  # NaN guard
+                            event["top"] = min(1.0, max(0.0, top))
+                        heading = body.get("heading")
+                        if isinstance(heading, str) and heading:
+                            event["heading"] = heading
+                    if not event:
+                        self._session_json(
+                            {"error": "scroll needs top (0..1) "
+                             "or heading (text)"}, 400)
+                        return True
+                    event["type"] = "page-scroll"
+                    self.bridge.broadcast(event)
                     self._session_json(
                         {"ok": True,
                          "viewers": self.bridge.clients()})

@@ -32,6 +32,36 @@ def _bridge_url():
     return os.environ.get("REACH_BRIDGE_URL", DEFAULT_URL).rstrip("/")
 
 
+def _assert_listening(viewers, view, age):
+    """The honest delivery report, shared by focus and scroll:
+    a delivered command is worthless with nobody connected or
+    while the reader's steering is paused — the browser drops
+    it, and nothing moves on screen. The reader's tab publishes
+    the follow flip instantly (keepalive POST), so the freshest
+    view tells the truth within milliseconds."""
+    if not viewers:
+        raise ValueError(
+            "the command was accepted but NO viewer tab is "
+            "connected: nobody saw it. Have the reader open the "
+            "served page (reach_viewer_status shows connections).")
+    if view and view.get("follow") is False:
+        raise ValueError(
+            "the command reached %d viewer%s, but the reader's "
+            "steering is PAUSED (their freshest view, %.0fs old): "
+            "the browser is ignoring steering commands, and nothing "
+            "will move on their screen. Ask the reader to tap the "
+            "chip in the canvas's bottom-left corner back to "
+            "\"following\" — only the reader can re-enable it."
+            % (viewers, "" if viewers == 1 else "s", age))
+
+
+def _freshest_view():
+    """(view, age) from the bridge; (None, 0) when nobody has
+    published yet."""
+    v = _bridge_call("/~session/view")
+    return v.get("view"), v.get("ageSeconds") or 0
+
+
 def _bridge_call(path, body=None):
     """One request against the session bridge. Returns the parsed
     JSON answer; raises ValueError (the protocol's isError path)
@@ -123,6 +153,16 @@ def reach_viewer_state():
                % ("following" if view.get("follow")
                   else "PAUSED by the reader — focus commands are "
                        "being ignored until they re-enable"))
+    ps = view.get("paneScroll")
+    if ps:
+        near = ""
+        if ps.get("heading"):
+            near = " — near \"%s\"" % ps["heading"]
+        out.append("page scroll: %.0f%% down%s"
+                   % (100 * (ps.get("top") or 0), near))
+    elif sel:
+        out.append("page scroll: at the page's head (pane closed "
+                    "or the page too short to scroll)")
     cam = view.get("camera") or {}
     out.append("camera: k=%.3f x=%.0f y=%.0f"
                % (cam.get("k", 0), cam.get("x", 0), cam.get("y", 0)))
@@ -164,33 +204,64 @@ def reach_viewer_focus(project, node, select=True):
             "%s" % (node, hint or "(none)"))
     res = _bridge_call("/~session/focus",
                        {"id": node, "select": bool(select)})
-    viewers = res.get("viewers", 0)
-    if not viewers:
-        raise ValueError(
-            "the command was accepted but NO viewer tab is "
-            "connected: nobody saw it. Have the reader open the "
-            "served page (reach_viewer_status shows connections).")
-    # the honest outcome: a delivered command is worthless while
-    # the reader's steering is paused — the browser drops every
-    # focus event until the reader taps the chip back on. The
-    # reader's tab publishes the flip instantly (keepalive POST),
-    # so the freshest view tells the truth within milliseconds.
-    v = _bridge_call("/~session/view")
-    view, age = v.get("view"), v.get("ageSeconds") or 0
-    if view and view.get("follow") is False:
-        raise ValueError(
-            "the command reached %d viewer%s, but the reader's "
-            "steering is PAUSED (their freshest view, %.0fs old): "
-            "the browser is ignoring focus commands, and nothing "
-            "will move on their screen. Ask the reader to tap the "
-            "chip in the canvas's bottom-left corner back to "
-            "\"following\" — only the reader can re-enable it."
-            % (viewers, "" if viewers == 1 else "s", age))
+    view, age = _freshest_view()
+    _assert_listening(res.get("viewers", 0), view, age)
     out = ["focused `%s` (%s) — delivered to %d viewer%s"
-           % (node, n.get("title") or node, viewers,
-              "" if viewers == 1 else "s"), ""]
+           % (node, n.get("title") or node, res["viewers"],
+              "" if res["viewers"] == 1 else "s"), ""]
     out.append("The camera glides there now (the reader's follow "
                "must be on; their own interaction pauses it).")
+    return "\n".join(out)
+
+
+@register(
+    "reach_viewer_scroll",
+    """Glide the reader's open page: to a fraction of its height
+(0 the page's head, 1 its foot) or to the first heading whose
+text matches. The reading companion to reach_viewer_focus —
+while explaining a long page section by section, this walks the
+reader's pane through it. The reader's pane position (fraction
+read, nearest heading) publishes back, so reach_viewer_state
+shows where the pane actually landed. Same law as focus: the
+reader's follow must be on, and the tool fails loudly when it
+is paused or no page is open.""",
+    [("fraction", "number", "where in the open page to glide: "
+      "0 is the top, 1 the bottom (a fraction of the page's "
+      "scrollable height)", False),
+     ("heading", "string", "glide to the first heading whose "
+      "text contains this, case-insensitive (e.g. "
+      "'cross-attention')", False)])
+def reach_viewer_scroll(fraction=None, heading=None):
+    if fraction is None and not heading:
+        raise ValueError(
+            "pass fraction (0..1) or heading (text to find in "
+            "the reader's open page)")
+    if fraction is not None and not (
+            isinstance(fraction, (int, float)) and
+            0 <= fraction <= 1):
+        raise ValueError("fraction must be a number in [0, 1]")
+    body = {}
+    if fraction is not None:
+        body["top"] = float(fraction)
+    if heading:
+        body["heading"] = str(heading)
+    res = _bridge_call("/~session/scroll", body)
+    view, age = _freshest_view()
+    _assert_listening(res.get("viewers", 0), view, age)
+    if view and not view.get("selection"):
+        raise ValueError(
+            "no page is open in the reader's pane: scroll glides "
+            "the OPEN page — reach_viewer_focus a node first "
+            "(select opens its page at the top)")
+    where = ("%.0f%% down" % (100 * float(fraction))
+             if fraction is not None
+             else "to the first heading matching `%s`" % heading)
+    out = ["page glide: %s the open page — delivered to %d viewer%s"
+           % (where, res["viewers"],
+              "" if res["viewers"] == 1 else "s"), ""]
+    out.append("The pane glides there now; reach_viewer_state "
+               "reports where it landed (fraction read, nearest "
+               "heading).")
     return "\n".join(out)
 
 
