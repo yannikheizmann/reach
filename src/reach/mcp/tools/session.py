@@ -19,12 +19,14 @@ no client framework, small timeouts — a missing bridge must
 never hang an agent turn.
 
 The steering law, shared by focus, scroll, mark, and point: the
-reader's tab owns every pixel and drops every command while the
-reader's follow is off, so each tool reads the freshest published
-view to fail loudly on a paused reader — and mark and point go
-one step further, waiting for the reader's tab to publish the
-result (the mark count, what the dot sits on) before claiming
-success. A command nobody can see is a lie.
+reader's tab owns every pixel. While no explanation has begun,
+a steering command is what wakes the follow button and arms
+following; once the reader decouples from a running explanation
+the tab ghosts every command, so each tool reads the freshest
+published view to fail loudly on a decoupled reader — and mark
+and point go one step further, waiting for the reader's tab to
+publish the result (the mark count, what the dot sits on) before
+claiming success. A command nobody can see is a lie.
 """
 import json
 import os
@@ -44,27 +46,43 @@ def _bridge_url():
     return os.environ.get("REACH_BRIDGE_URL", DEFAULT_URL).rstrip("/")
 
 
+def _steer_state(view):
+    """One phrase for the three laws of the follow button: not
+    live yet (the next steering command wakes it and steers),
+    following, or decoupled by the reader."""
+    if not view.get("live"):
+        return ("no explanation steering yet — the next steering "
+                "command wakes the follow button and steers")
+    if view.get("follow"):
+        return "following the explanation"
+    return ("DECOPLED by the reader — commands are ghosted "
+            "until they rejoin (the follow button or Shift-F)")
+
+
 def _assert_listening(viewers, view, age):
-    """The honest delivery report, shared by focus and scroll:
-    a delivered command is worthless with nobody connected or
-    while the reader's steering is paused — the browser drops
-    it, and nothing moves on screen. The reader's tab publishes
-    the follow flip instantly (keepalive POST), so the freshest
-    view tells the truth within milliseconds."""
+    """The honest delivery report, shared by all steering tools:
+    a delivered command is worthless with nobody connected, and
+    while the reader has decoupled from a RUNNING explanation
+    the browser ghosts it, and nothing moves on screen. A viewer
+    where no explanation has begun is the opposite case: the
+    steering command itself is what wakes the follow button and
+    arms following, so it must not fail. The reader's tab
+    publishes state flips instantly (keepalive POST), so the
+    freshest view tells the truth within milliseconds."""
     if not viewers:
         raise ValueError(
             "the command was accepted but NO viewer tab is "
             "connected: nobody saw it. Have the reader open the "
             "served page (reach_viewer_status shows connections).")
-    if view and view.get("follow") is False:
+    if view and view.get("live") and view.get("follow") is False:
         raise ValueError(
-            "the command reached %d viewer%s, but the reader's "
-            "steering is PAUSED (their freshest view, %.0fs old): "
-            "the browser is ignoring steering commands, and nothing "
-            "will move on their screen. Ask the reader to tap the "
-            "rose follow button at the canvas's crown (or press "
-            "Shift-F) to rejoin the explanation where it is now — "
-            "only the reader can re-enable it."
+            "the command reached %d viewer%s, but the reader has "
+            "DECOPLED from the explanation (their freshest view, "
+            "%.0fs old): the browser is ghosting steering "
+            "commands, and nothing will move on their screen. "
+            "Ask the reader to tap the rose follow button at the "
+            "canvas's crown (or press Shift-F) to rejoin the "
+            "explanation where it is now — only the reader can."
             % (viewers, "" if viewers == 1 else "s", age))
 
 
@@ -141,8 +159,9 @@ def reach_viewer_status():
     "reach_viewer_state",
     """Report what the reader is looking at RIGHT NOW: the
 selected node, the open graph world (viewRoot), the focus mode,
-the free camera, and whether the reader is letting the agent
-steer (follow on) or has paused it. The single most important
+the free camera, and the state of the follow button: no
+explanation steering yet (the next steering command wakes it),
+following, or decoupled by the reader. The single most important
 signal before answering a question like \"what does this mean\"
 — the \"this\" is usually on their screen.""")
 def reach_viewer_state():
@@ -165,10 +184,7 @@ def reach_viewer_state():
     out.append("focus mode: %s"
                % ("on (`%s`)" % view["focusRoot"]
                   if view.get("focusMode") else "off"))
-    out.append("agent steering: %s"
-               % ("following" if view.get("follow")
-                  else "PAUSED by the reader — steering commands "
-                       "being ignored until they re-enable"))
+    out.append("agent steering: %s" % _steer_state(view))
     ps = view.get("paneScroll")
     if ps:
         near = ""
@@ -200,11 +216,12 @@ def reach_viewer_state():
     """Glide the reader's camera to a node: the viewer selects the
 node (its page opens) and the camera lands on it, the same
 motion a reader's click produces. The node may live in another
-graph world — the viewer opens that world first. Requires the
-reader's follow to be on (a reader's own interaction pauses it);
-the tool FAILS LOUDLY when the reader's freshest view shows
-steering paused, because then nothing moves on their screen no
-matter what the agent says. Set select=false to move only the
+graph world — the viewer opens that world first. A viewer where
+no explanation has begun WAKES on this command: the follow
+button lights rose and the camera follows. Once the reader has
+decoupled from a running explanation the tool FAILS LOUDLY,
+because then nothing moves on their screen no matter what the
+agent says until they rejoin. Set select=false to move only the
 camera, leaving the reader's pane untouched.""",
     [("project", "string", "path to the project root (the folder "
       "containing _reach/, GOAL.md)", True),
@@ -235,10 +252,9 @@ def reach_viewer_focus(project, node, select=True):
     out = ["focused `%s` (%s) — delivered to %d viewer%s"
            % (node, n.get("title") or node, res["viewers"],
               "" if res["viewers"] == 1 else "s"), ""]
-    out.append("The camera glides there now (the reader's follow "
-               "must be on; their own interaction pauses it, and "
-               "rejoining glides them to wherever the explanation "
-               "has gone while they were away).")
+    out.append("The camera glides there now (the reader's own "
+               "touch decouples them; rejoining glides them to "
+               "wherever the explanation has gone meanwhile).")
     return "\n".join(out)
 
 
@@ -250,9 +266,9 @@ text matches. The reading companion to reach_viewer_focus —
 while explaining a long page section by section, this walks the
 reader's pane through it. The reader's pane position (fraction
 read, nearest heading) publishes back, so reach_viewer_state
-shows where the pane actually landed. Same law as focus: the
-reader's follow must be on, and the tool fails loudly when it
-is paused or no page is open.""",
+shows where the pane actually landed. Same law as focus: a
+decoupled reader makes the tool fail loudly, and so does no
+open page.""",
     [("fraction", "number", "where in the open page to glide: "
       "0 is the top, 1 the bottom (a fraction of the page's "
       "scrollable height)", False),
@@ -318,8 +334,8 @@ clears them) and never touch the compiled page. The mark count
 publishes back with the reader's pane position, and the tool
 WAITS for that count before claiming success: a quote that is
 not on the page fails loudly instead of silently. Use clear=true
-to wipe every mark. Same law as focus: the reader's follow must
-be on.""",
+to wipe every mark. Same law as focus: a decoupled reader
+makes the tool fail loudly.""",
     [("quote", "string", "text to highlight, exactly as it "
       "appears on the reader's open page (case-insensitive, "
       "within one text element)", False),
@@ -373,7 +389,7 @@ loops; action=pulse flashes it; action=hide removes the dot
 (the reader's touch removes it too). The viewer publishes what
 the dot sits on, and the tool WAITS for that before claiming
 success: a target it could not resolve fails loudly. Same law
-as focus: the reader's follow must be on.""",
+as focus: a decoupled reader makes the tool fail loudly.""",
     [("node", "string", "the node id to point at (a folder path "
       "id like efficiency/sparse-attention)", False),
      ("edge", "array", "the edge to point at, its two node ids "
@@ -454,6 +470,8 @@ def _describe_view(view):
     text = "%s in %s" % (
         "`%s`" % sel if sel else "nothing selected",
         "the home world" if not root else "the `%s` world" % root)
-    if view.get("follow") is False:
-        text += " — steering PAUSED by the reader"
+    if view.get("live") and view.get("follow") is False:
+        text += " — decoupled by the reader"
+    elif not view.get("live"):
+        text += " — no explanation steering yet"
     return text

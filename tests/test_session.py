@@ -394,11 +394,20 @@ class ViewerToolsTest(unittest.TestCase):
 
     def test_state_describes_the_readers_view(self):
         self.srv.bridge.set_view(
-            {"selection": "vectors", "world": None,
+            {"selection": "vectors", "world": None, "live": True,
              "follow": True, "camera": {"k": 1, "x": 0, "y": 0}})
         out = self._tool("reach_viewer_state")
         self.assertIn("selection: `vectors`", out)
         self.assertIn("agent steering: following", out)
+
+    def test_state_names_a_viewer_where_no_explanation_runs(self):
+        # before the first steering command the button is grey and
+        # the tab ghosts nothing yet: this command is what wakes it
+        self.srv.bridge.set_view(
+            {"selection": None, "world": None, "follow": False,
+             "camera": {"k": 1, "x": 0, "y": 0}})
+        out = self._tool("reach_viewer_state")
+        self.assertIn("no explanation steering yet", out)
 
     def test_state_fails_loudly_when_no_viewer_spoke(self):
         with self.assertRaises(ValueError):
@@ -428,23 +437,37 @@ class ViewerToolsTest(unittest.TestCase):
         self.addCleanup(t.join, timeout=3)
         self.assertEqual(self.srv.bridge.clients(), 1)
         self.srv.bridge.set_view(
-            {"selection": None, "world": None,
+            {"selection": None, "world": None, "live": True,
              "follow": False, "camera": {"k": 1, "x": 0, "y": 0}})
         with self.assertRaises(ValueError) as ctx:
             self._tool("reach_viewer_focus",
                        project=str(self.root), node="vectors")
         msg = str(ctx.exception)
-        self.assertIn("PAUSED", msg)
+        self.assertIn("DECOPLED", msg)
         self.assertIn("nothing will move", msg)
         self.assertIn("follow button", msg)
         self.assertIn("Shift-F", msg)
 
-    def test_status_names_the_pause_in_its_summary(self):
+    def test_focus_wakes_a_viewer_where_no_explanation_runs(self):
+        # the other side of the liveness law: a decoupled-looking
+        # view from a tab where no explanation has begun is NOT a
+        # refusal — the steering command itself wakes the follow
+        # button and arms following, so the tool must deliver
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
         self.srv.bridge.set_view(
             {"selection": None, "world": None,
              "follow": False, "camera": {"k": 1, "x": 0, "y": 0}})
+        out = self._tool("reach_viewer_focus",
+                         project=str(self.root), node="vectors")
+        self.assertIn("delivered to 1 viewer", out)
+
+    def test_status_names_the_pause_in_its_summary(self):
+        self.srv.bridge.set_view(
+            {"selection": None, "world": None, "live": True,
+             "follow": False, "camera": {"k": 1, "x": 0, "y": 0}})
         out = self._tool("reach_viewer_status")
-        self.assertIn("steering PAUSED", out)
+        self.assertIn("decoupled by the reader", out)
 
     def test_scroll_glides_the_open_page(self):
         box, t = self.srv.sse_reader()
@@ -480,16 +503,18 @@ class ViewerToolsTest(unittest.TestCase):
         box, t = self.srv.sse_reader()
         self.addCleanup(t.join, timeout=3)
         self.srv.bridge.set_view(
-            {"selection": "vectors", "world": None, "follow": False,
+            {"selection": "vectors", "world": None, "live": True,
+             "follow": False,
              "camera": {"k": 1, "x": 0, "y": 0}})
         with self.assertRaises(ValueError) as ctx:
             self._tool("reach_viewer_scroll", fraction=0.5)
-        self.assertIn("PAUSED", str(ctx.exception))
+        self.assertIn("DECOPLED", str(ctx.exception))
 
     # -- the pen and the finger -------------------------------------
 
     def _view(self, **over):
-        v = {"selection": "vectors", "world": None, "follow": True,
+        v = {"selection": "vectors", "world": None, "live": True,
+             "follow": True,
              "paneScroll": {"top": 0, "heading": None},
              "marks": 0, "pointer": None,
              "camera": {"k": 1, "x": 0, "y": 0}}
@@ -541,7 +566,7 @@ class ViewerToolsTest(unittest.TestCase):
         self.srv.bridge.set_view(self._view(follow=False))
         with self.assertRaises(ValueError) as ctx:
             self._tool("reach_viewer_mark", quote="anything")
-        self.assertIn("PAUSED", str(ctx.exception))
+        self.assertIn("DECOPLED", str(ctx.exception))
 
     def test_point_rests_the_dot_and_reports_it(self):
         self._reader(

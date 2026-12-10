@@ -98,8 +98,16 @@ export class Session {
     document.addEventListener("keydown", this._keyBound,
                                {capture: true});
     // the reader's own hand pauses steering — the agent's camera
-    // commands are programmatic and never raise these
-    const pause = () => this._setFollow(false);
+    // commands are programmatic and never raise these. The one
+    // exception is the follow button itself: its press is the
+    // control, never the wheel. Without this, the canvas's
+    // pointerdown (capture) decouples on the press, and the
+    // click that follows toggles straight back on — the button
+    // could never be switched off by its own tap
+    const pause = (ev) => {
+      if (this._btn && this._btn.contains(ev.target)) return;
+      this._setFollow(false);
+    };
     for (const [tgt, ev, opts] of [
       [this.ctx.els.canvas, "pointerdown", {capture: true}],
       [this.ctx.els.canvas, "wheel", {capture: true, passive: true}],
@@ -501,6 +509,7 @@ export class Session {
       graph: st.graph,
       focusMode: st.focusMode,
       focusRoot: st.focusRoot,
+      live: this._live,
       follow: this.follow,
       paneScroll: this._paneScroll(),
       marks: this._markHl ? this._markHl.size : 0,
