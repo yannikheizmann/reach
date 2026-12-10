@@ -445,16 +445,38 @@ class ViewerToolsTest(unittest.TestCase):
         self.srv.bridge.clear_pins()     # answered: bell resets too
         self.assertIsNone(self.srv.bridge.asked_at())
 
-    def test_pin_route_rings_reads_and_resets_the_bell(self):
+    def test_ack_marks_pins_answered_without_removing(self):
+        self.srv.bridge.pin({"page": "vectors"})
+        self.assertIsNone(self.srv.bridge.acked_at())
+        at = self.srv.bridge.ack()
+        self.assertEqual(self.srv.bridge.acked_at(), at)
+        # the answer marks, it never empties: the pin stays
+        self.assertEqual(len(self.srv.bridge.pins()), 1)
+        time.sleep(0.01)
+        self.srv.bridge.pin({"page": "attention"})
+        # the older pin is answered; the newer one waits
+        acked = self.srv.bridge.acked_at()
+        states = [p["at"] <= acked for p in self.srv.bridge.pins()]
+        self.assertEqual(states, [True, False])
+        self.srv.bridge.clear_pins()
+        self.assertIsNone(self.srv.bridge.acked_at())
+
+    def test_pin_route_rings_acks_and_reads_the_stamps(self):
         ring = self.srv.post("/~session/pin", {"ask": True})
         self.assertTrue(ring["ok"])
         self.assertGreater(ring["askedAt"], 0)
+        ack = self.srv.post("/~session/pin", {"ack": True})
+        self.assertTrue(ack["ok"])
+        self.assertGreaterEqual(ack["ackedAt"], ring["askedAt"])
         j = self.srv.get("/~session/pin")
         self.assertEqual(j["askedAt"], ring["askedAt"])
+        self.assertEqual(j["ackedAt"], ack["ackedAt"])
         self.assertEqual(j["pins"], [])
         c = self.srv.post("/~session/pin", {"clear": True})
         self.assertEqual(c["cleared"], 0)
-        self.assertIsNone(self.srv.get("/~session/pin")["askedAt"])
+        j = self.srv.get("/~session/pin")
+        self.assertIsNone(j["askedAt"])
+        self.assertIsNone(j["ackedAt"])
 
     def test_status_reports_the_session(self):
         self.srv.bridge.set_view({"selection": "vectors"})
@@ -854,6 +876,29 @@ class ViewerToolsTest(unittest.TestCase):
         self.assertIn("queue cleared (1 pin removed)", out)
         self.assertIsNone(self.srv.bridge.asked_at())
         self.assertIn("no pins waiting", self._tool("reach_viewer_pins"))
+
+    def test_pins_answered_stay_queued_and_new_ones_show(self):
+        self.srv.bridge.pin({"page": "vectors", "hand": {}})
+        first = self._tool("reach_viewer_pins")   # answers pin 1
+        self.assertIn("NEW since your last answer", first)
+        self.assertIn("pins marked answered", first)
+        self.assertEqual(len(self.srv.bridge.pins()), 1)
+        self.srv.bridge.pin({"page": "attention", "hand": {}})
+        second = self._tool("reach_viewer_pins")  # pin 2 is new
+        self.assertIn("already answered - still queued", second)
+        self.assertIn("NEW since your last answer", second)
+        self.assertEqual(len(self.srv.bridge.pins()), 2)
+        # the ring waits until the answer marks it
+        self.srv.bridge.ask()
+        third = self._tool("reach_viewer_pins")
+        self.assertIn("RANG", third)
+
+    def test_pins_peek_marks_nothing(self):
+        self.srv.bridge.pin({"page": "vectors", "hand": {}})
+        out = self._tool("reach_viewer_pins", ack=False)
+        self.assertIn("NEW since your last answer", out)
+        self.assertNotIn("pins marked answered", out)
+        self.assertIsNone(self.srv.bridge.acked_at())
 
     def test_a_missing_bridge_teaches_the_fix(self):
         from reach.mcp.tools import session as tools

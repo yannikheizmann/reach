@@ -156,9 +156,9 @@ def reach_viewer_status():
                 "answers: what they underlined and where their "
                 "hand points; reach_viewer_pins reads the "
                 "moments they froze with the p key and answers "
-                "the bell of the a key (the last ten pins, "
-                "clear=true empties them and the bell). "
-                "reach_viewer_end"
+                "the bell of the a key (the last ten pins stay "
+                "queued — answered pins are marked, not "
+                "removed). reach_viewer_end"
                 " closes the explanation when the telling is "
                 "over.")
     return "\n".join(out)
@@ -317,19 +317,25 @@ underlined and where their hand rested, and the queue keeps
 the last ten. The pins queue SILENTLY: the reader collects
 places while browsing, then rings the bell with the a key
 when they want your eyes on the queue — answer promptly when
-the output says the bell is fresh. Answer about every pin,
-oldest first, and say WHICH pin you mean. Nothing pinned is
-an honest answer, not an error. Use clear=true to empty the
-queue once you have answered, so stale pins never
-masquerade as fresh questions (the bell resets with it).""",
-    [("clear", "boolean", "empty the pin queue after this "
+the output says the bell is fresh. Answering never removes a
+pin (the reader may want to ask about one again): every pin
+read here is marked as answered, and the next reading tells
+the answered ones from the NEW ones since your last answer.
+Nothing pinned is an honest answer, not an error. Use
+ack=false for a silent peek that marks nothing, and
+clear=true only when the reader explicitly wants the queue
+emptied.""",
+    [("ack", "boolean", "mark the pins you are about to read "
+      "as answered (default true)", False),
+     ("clear", "boolean", "empty the pin queue after this "
       "reading (default false)", False)])
-def reach_viewer_pins(clear=False):
+def reach_viewer_pins(ack=True, clear=False):
     res = _bridge_call("/~session/pin")
     pins = res.get("pins") or []
     asked = res.get("askedAt")
+    acked = res.get("ackedAt")
     out = []
-    if asked:
+    if asked and (not acked or acked < asked):
         out.append("the reader RANG (pressed a) %ds ago — they "
                    "want your eyes on this queue now"
                    % max(0, round(time.time() - asked)))
@@ -342,7 +348,10 @@ def reach_viewer_pins(clear=False):
                    % (len(pins), "" if len(pins) == 1 else "s"))
         for i, p in enumerate(pins, 1):
             age = max(0, round(time.time() - (p.get("at") or 0)))
-            bits = ["pin %d (%ds ago)" % (i, age)]
+            state = ("NEW since your last answer"
+                     if not acked or p["at"] > acked
+                     else "already answered - still queued")
+            bits = ["pin %d (%ds ago, %s)" % (i, age, state)]
             page = p.get("page")
             if page:
                 bits.append("page `%s`" % page)
@@ -375,6 +384,12 @@ def reach_viewer_pins(clear=False):
         out.append("queue cleared (%d pin%s removed)"
                    % (cres.get("cleared", 0),
                       "" if cres.get("cleared", 0) == 1 else "s"))
+    elif ack and pins:
+        # the pins stay queued — this read only marks them
+        # answered, so the next ring tells fresh from covered
+        ares = _bridge_call("/~session/pin", {"ack": True})
+        out.append("pins marked answered (they stay queued; "
+                   "only newer pins will read as NEW)")
     return "\n".join(out)
 
 

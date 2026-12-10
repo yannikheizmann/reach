@@ -2133,6 +2133,8 @@ export class App {
              "dormant: no /~session bridge answered");
         skip("the a key rings for the agent",
              "dormant: no /~session bridge answered");
+        skip("answering marks without removing",
+             "dormant: no /~session bridge answered");
         skip("rejoining returns to the explanation",
              "dormant: no /~session bridge answered");
         skip("rejoining replays the page hand",
@@ -2170,6 +2172,8 @@ export class App {
           skip("a key pins what the reader means",
                "needs two visible research nodes");
           skip("the a key rings for the agent",
+               "needs two visible research nodes");
+          skip("answering marks without removing",
                "needs two visible research nodes");
           skip("rejoining returns to the explanation",
                "needs two visible research nodes");
@@ -2431,6 +2435,23 @@ export class App {
               checks.push(t("the a key rings for the agent",
                 okAsk, "askedAt=" +
                   JSON.stringify(after && after.askedAt)));
+              // answering marks, never removes: the agent's ack
+              // stamps where the answer ended, and the pins
+              // stay queued for the next question
+              const ack = await fetch("/~session/pin",
+                {method: "POST",
+                 headers: {"Content-Type": "application/json"},
+                 body: JSON.stringify({ack: true})})
+                .then((r) => r.json())
+                .catch(() => null);
+              const acked = await fetch("/~session/pin")
+                .then((r) => r.json())
+                .catch(() => null);
+              const okAck = !!(ack && ack.ackedAt &&
+                acked && acked.ackedAt === ack.ackedAt);
+              checks.push(t("answering marks without removing",
+                okAck, "ackedAt=" +
+                  JSON.stringify(acked && acked.ackedAt)));
             }
           }
           // the follow's own law: while decoupled the reader

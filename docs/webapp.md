@@ -36,7 +36,9 @@ joins a queue of your last ten pins (`reach_viewer_pins`),
 answered together or one by one, with a rose ring as the
 receipt. The pins queue silently; when you want the agent to
 look, press `a` to ring the bell (one gold ring as the
-receipt), and clear the queue with the answer. Your
+receipt). Answered pins stay queued and marked, so you can
+ask about one again; the agent empties the queue only when
+you ask. Your
 first touch on the
 graph decouples
 you (the story keeps a ghost of where it goes), and one tap on the

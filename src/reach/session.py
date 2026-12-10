@@ -24,9 +24,11 @@ directory is served by reach itself, three more doors open:
                           and where the hand rests; the last ten
                           wait for the agent's reach_viewer_pins.
                           POST ask=true is the a key: the bell
-                          that says "look now" (GET reads the
-                          queue and the bell, POST clear=true
-                          empties both)
+                          that says "look now"; POST ack=true is
+                          the agent's answer mark (the pins stay
+                          queued, answered and fresh told apart).
+                          GET reads the queue and both stamps,
+                           POST clear=true empties everything
   POST /~session/end      the closing word: the explanation is
                           over — the follow button goes grey
 
@@ -70,6 +72,8 @@ class Bridge:
         self._view_at = 0.0
         self._pins = []               # the reader's frozen moments (last 10)
         self._asked_at = None         # the reader's bell: when a last rang
+        self._acked_at = None         # the agent's answer mark: pins at or
+                                      # before this are already answered
         self.watch = False             # True once a watcher recompiles
         self._webdir = webdir
 
@@ -119,12 +123,15 @@ class Bridge:
     # The reader's frozen moments: the p key in the viewer posts
     # what is underlined and where the hand rests, and the queue
     # keeps the last ten so one question can carry several
-    # places. The pins queue silently; the a key rings the bell
+    # places. Answering never removes a pin — the reader may
+    # want to ask about one again — so the agent's read leaves
+    # an ack stamp instead: pins at or before it are answered,
+    # pins after it wait, and the next ring tells the two apart.
+    # The pins queue silently; the a key rings the bell
     # (asked_at) when the reader wants the agent's eyes on the
-    # queue — pinning is collecting, ringing is asking. Only the
-    # reader's own clear (or the agent's, through
-    # reach_viewer_pins) empties the queue, and the bell resets
-    # with it: an answered question is answered.
+    # queue — pinning is collecting, ringing is asking. Only a
+    # clear (the agent's reach_viewer_pins with clear=true)
+    # empties the queue and resets both stamps.
 
     def pin(self, pin):
         """Add one pin, stamped by the bridge's own clock; the
@@ -153,11 +160,24 @@ class Bridge:
         with self._lock:
             return self._asked_at
 
+    def ack(self):
+        """The agent answered: stamp the mark. Pins at or before
+        this moment count as answered; the queue itself is
+        untouched, so a pin can be asked about again."""
+        with self._lock:
+            self._acked_at = time.time()
+            return self._acked_at
+
+    def acked_at(self):
+        with self._lock:
+            return self._acked_at
+
     def clear_pins(self):
         with self._lock:
             n = len(self._pins)
             self._pins = []
             self._asked_at = None   # answered: the bell resets too
+            self._acked_at = None
             return n
 
     # -- the data stamp -----------------------------------------------
@@ -326,7 +346,8 @@ class SessionMixin:
                 else:
                     self._session_json(
                         {"pins": self.bridge.pins(),
-                         "askedAt": self.bridge.asked_at()})
+                         "askedAt": self.bridge.asked_at(),
+                         "ackedAt": self.bridge.acked_at()})
             else:
                 self._session_json({"error": "no such endpoint"},
                                    404)
@@ -341,12 +362,17 @@ class SessionMixin:
                     self._session_json({"ok": True, "viewers": n})
                 elif tail == "pin":
                     # the reader's own queue: a pin lands, a bell
-                    # rings, or the queue empties — never anything
-                    # in between
+                    # rings, the agent answers, or the queue
+                    # empties — never anything in between
                     if isinstance(body, dict) and body.get("ask"):
                         at = self.bridge.ask()
                         self._session_json({"ok": True,
                                             "askedAt": at})
+                        return True
+                    if isinstance(body, dict) and body.get("ack"):
+                        at = self.bridge.ack()
+                        self._session_json({"ok": True,
+                                            "ackedAt": at})
                         return True
                     if isinstance(body, dict) and body.get("clear"):
                         n = self.bridge.clear_pins()
