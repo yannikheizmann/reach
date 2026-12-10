@@ -9,7 +9,7 @@
 | `reach-website` | Marketing site source, maintained separately |
 | `yannikheizmann` | Personal website; its `public/reach/` is a copy of the marketing site |
 
-The latest release is `v0.3.0`. Read Git history and repository status rather
+The latest release is `v0.4.0`. Read Git history and repository status rather
 than treating a chat transcript or an old local roadmap as the source of truth.
 Machine-local profiles, authentication, and private workspace inventories are
 not part of this public handoff.
