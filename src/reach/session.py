@@ -13,6 +13,12 @@ directory is served by reach itself, three more doors open:
   POST /~session/scroll   the agent's page hand: glide the
                           reader's open page to a fraction of
                           its height, or to a heading
+  POST /~session/mark     the agent's pen: highlight a quote of
+                          the reader's open page, or clear every
+                          mark
+  POST /~session/point    the agent's finger: rest a dot on a
+                          node, an edge, or page text, with
+                          circle and pulse gestures, or hide it
 
 Plus the quiet ones the viewer probes with and the agent polls:
 GET /~session/ping, /~session/status, /~session/view.
@@ -261,7 +267,7 @@ class SessionMixin:
                 self._session_json({"error": "no such endpoint"},
                                    404)
         elif method == "POST":
-            if tail in ("view", "focus", "scroll"):
+            if tail in ("view", "focus", "scroll", "mark", "point"):
                 body = self._session_body()
                 if body is None:
                     return True
@@ -280,7 +286,7 @@ class SessionMixin:
                     self._session_json(
                         {"ok": True,
                          "viewers": self.bridge.clients()})
-                else:
+                elif tail == "scroll":
                     # the page scroll: a fraction of the pane's
                     # scrollable height, or a heading to land on.
                     # The browser owns the page geometry (which
@@ -303,6 +309,98 @@ class SessionMixin:
                              "or heading (text)"}, 400)
                         return True
                     event["type"] = "page-scroll"
+                    self.bridge.broadcast(event)
+                    self._session_json(
+                        {"ok": True,
+                         "viewers": self.bridge.clients()})
+                elif tail == "mark":
+                    # the page pen: highlight a quote of the
+                    # reader's open page, or clear every mark.
+                    # The browser owns the page's text — the
+                    # viewer finds the quote and reports the mark
+                    # count back through its published view, so
+                    # the sender can verify it landed
+                    quote = body.get("quote") \
+                        if isinstance(body, dict) else None
+                    clear = isinstance(body, dict) and \
+                        bool(body.get("clear"))
+                    if clear:
+                        event = {"type": "page-mark",
+                                 "action": "clear"}
+                    elif isinstance(quote, str) and quote.strip():
+                        event = {"type": "page-mark",
+                                 "action": "add",
+                                 "quote": quote.strip()[:400]}
+                    else:
+                        self._session_json(
+                            {"error": "mark needs quote (text as "
+                             "it appears on the page) or clear"},
+                            400)
+                        return True
+                    self.bridge.broadcast(event)
+                    self._session_json(
+                        {"ok": True,
+                         "viewers": self.bridge.clients()})
+                else:
+                    # the pointer: a dot the agent rests on a
+                    # node, an edge, or a quote of the open page,
+                    # with gestures (circle, pulse). The browser
+                    # owns every pixel — it resolves the semantic
+                    # target to screen coordinates and publishes
+                    # what the dot sits on, so a miss is visible
+                    # to the sender as a miss
+                    action = body.get("action") \
+                        if isinstance(body, dict) else None
+                    if action not in ("point", "circle", "pulse",
+                                      "hide"):
+                        self._session_json(
+                            {"error": "point action must be one "
+                             "of point, circle, pulse, hide"},
+                            400)
+                        return True
+                    event = {"type": "page-point", "action": action}
+                    if action != "hide":
+                        targets = [k for k in ("node", "edge",
+                                               "quote")
+                                   if isinstance(body, dict) and
+                                   body.get(k) is not None]
+                        if len(targets) != 1:
+                            self._session_json(
+                                {"error": "point needs exactly one "
+                                 "target: node (an id), edge "
+                                 "([from, to]), or quote (page "
+                                 "text)"}, 400)
+                            return True
+                        if targets[0] == "node":
+                            if not isinstance(body["node"], str) \
+                                    or not body["node"].strip():
+                                self._session_json(
+                                    {"error": "node must be a node "
+                                     "id string"}, 400)
+                                return True
+                            event["node"] = body["node"].strip()
+                        elif targets[0] == "edge":
+                            edge = body["edge"]
+                            if (not isinstance(edge, list) or
+                                    len(edge) != 2 or
+                                    not all(isinstance(e, str) and
+                                            e.strip()
+                                            for e in edge)):
+                                self._session_json(
+                                    {"error": "edge must be "
+                                     "[from, to] node ids"},
+                                    400)
+                                return True
+                            event["edge"] = [e.strip() for e in edge]
+                        else:
+                            if not isinstance(body["quote"], str) \
+                                    or not body["quote"].strip():
+                                self._session_json(
+                                    {"error": "quote must be text "
+                                     "as it appears on the page"},
+                                    400)
+                                return True
+                            event["quote"] = body["quote"].strip()[:400]
                     self.bridge.broadcast(event)
                     self._session_json(
                         {"ok": True,

@@ -1,9 +1,11 @@
 """reach_viewer_* — the live session tools.
 
-The three tools that let an agent work WITH the reader instead
-of merely AROUND them: ask what the reader is looking at right
-now, announce whether anyone is watching at all, and glide the
-reader's camera to a topic as the explanation reaches it.
+The tools that let an agent work WITH the reader instead of
+merely AROUND them: ask what the reader is looking at right
+now, announce whether anyone is watching at all, glide the
+reader's camera to a topic as the explanation reaches it, walk
+the reader's open page, highlight a quote of it, and rest a
+dot on a node, an edge, or its text.
 
 They speak to the /~session/* bridge that `reach --serve --watch`
 answers (reach/session.py). The bridge URL travels in
@@ -15,9 +17,18 @@ learns the session is offline instead of guessing.
 Stdlib only, like the rest of the MCP server: urllib for HTTP,
 no client framework, small timeouts — a missing bridge must
 never hang an agent turn.
+
+The steering law, shared by focus, scroll, mark, and point: the
+reader's tab owns every pixel and drops every command while the
+reader's follow is off, so each tool reads the freshest published
+view to fail loudly on a paused reader — and mark and point go
+one step further, waiting for the reader's tab to publish the
+result (the mark count, what the dot sits on) before claiming
+success. A command nobody can see is a lie.
 """
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -26,6 +37,7 @@ from . import _shared
 
 DEFAULT_URL = "http://127.0.0.1:8734"
 TIMEOUT = 3          # seconds; a local (or forwarded) bridge answers fast
+VERIFY_TIMEOUT = 1.6  # seconds a published result may take to arrive
 
 
 def _bridge_url():
@@ -115,9 +127,12 @@ def reach_viewer_status():
         out.append("last view: none yet — a tab is connected but "
                     "has not published state")
     out.append("")
-    out.append("The camera tools: reach_viewer_state reads what "
-               "the reader sees; reach_viewer_focus glides the "
-               "reader's camera to a node.")
+    out.append("The steering tools: reach_viewer_state reads "
+                "what the reader sees; reach_viewer_focus "
+                "glides the camera, reach_viewer_scroll walks "
+                "the open page, reach_viewer_mark highlights "
+                "its text, and reach_viewer_point rests a dot "
+                "on a node.")
     return "\n".join(out)
 
 
@@ -151,7 +166,7 @@ def reach_viewer_state():
                   if view.get("focusMode") else "off"))
     out.append("agent steering: %s"
                % ("following" if view.get("follow")
-                  else "PAUSED by the reader — focus commands are "
+                  else "PAUSED by the reader — steering commands "
                        "being ignored until they re-enable"))
     ps = view.get("paneScroll")
     if ps:
@@ -162,7 +177,17 @@ def reach_viewer_state():
                    % (100 * (ps.get("top") or 0), near))
     elif sel:
         out.append("page scroll: at the page's head (pane closed "
-                    "or the page too short to scroll)")
+                   "or the page too short to scroll)")
+    marks = view.get("marks") or 0
+    if marks:
+        out.append("page marks: %d highlight%s on the open page"
+                   % (marks, "" if marks == 1 else "s"))
+    pt = view.get("pointer")
+    if pt:
+        out.append("pointer: on %s `%s`"
+                   % (pt.get("kind"), pt.get("ref")))
+    else:
+        out.append("pointer: none")
     cam = view.get("camera") or {}
     out.append("camera: k=%.3f x=%.0f y=%.0f"
                % (cam.get("k", 0), cam.get("x", 0), cam.get("y", 0)))
@@ -263,6 +288,161 @@ def reach_viewer_scroll(fraction=None, heading=None):
                "reports where it landed (fraction read, nearest "
                "heading).")
     return "\n".join(out)
+
+
+def _wait_view(match, timeout=VERIFY_TIMEOUT):
+    """Poll the bridge's freshest published view until match(view)
+    is true. Returns the confirming view, or None on timeout —
+    the reader's tab is the only honest witness of what a command
+    did on screen, and it publishes a beat after applying one."""
+    end = time.time() + timeout
+    while True:
+        view, _ = _freshest_view()
+        if view and match(view):
+            return view
+        if time.time() >= end:
+            return None
+        time.sleep(0.15)
+
+
+@register(
+    "reach_viewer_mark",
+    """Highlight a quote of the reader's OPEN page — the pen beside
+reach_viewer_scroll's hand. While explaining, quote a sentence
+(or a few words) exactly as the page renders it and the reader
+sees it highlighted; marks are session-scoped (turning the page
+clears them) and never touch the compiled page. The mark count
+publishes back with the reader's pane position, and the tool
+WAITS for that count before claiming success: a quote that is
+not on the page fails loudly instead of silently. Use clear=true
+to wipe every mark. Same law as focus: the reader's follow must
+be on.""",
+    [("quote", "string", "text to highlight, exactly as it "
+      "appears on the reader's open page (case-insensitive, "
+      "within one text element)", False),
+     ("clear", "boolean", "clear every mark on the reader's "
+      "page (default false)", False)])
+def reach_viewer_mark(quote=None, clear=False):
+    if clear:
+        res = _bridge_call("/~session/mark", {"clear": True})
+        view, age = _freshest_view()
+        _assert_listening(res.get("viewers", 0), view, age)
+        return "cleared every page mark — the reader's page is clean"
+    if not quote or not str(quote).strip():
+        raise ValueError(
+            "pass quote (text as it appears on the reader's open "
+            "page) or clear=true")
+    q = str(quote).strip()
+    # the baseline: how many marks the page already carries
+    base, _ = _freshest_view()
+    base_marks = (base or {}).get("marks") or 0
+    res = _bridge_call("/~session/mark", {"quote": q})
+    view, age = _freshest_view()
+    _assert_listening(res.get("viewers", 0), view, age)
+    if view and not view.get("selection"):
+        raise ValueError(
+            "no page is open in the reader's pane: mark highlights "
+            "the OPEN page — reach_viewer_focus a node first "
+            "(select opens its page at the top)")
+    v = _wait_view(lambda v: (v.get("marks") or 0) > base_marks)
+    if not v:
+        raise ValueError(
+            "the quote was NOT marked: it does not appear on the "
+            "reader's open page (or their browser cannot "
+            "highlight). Quote the text exactly as the page "
+            "renders it — reach_viewer_state shows the page's "
+            "nearest heading and how many marks are on it.")
+    marks = v["marks"]
+    return ("marked the open page (%d mark%s now) — delivered to "
+            "%d viewer%s"
+            % (marks, "" if marks == 1 else "s", res["viewers"],
+               "" if res["viewers"] == 1 else "s"))
+
+
+@register(
+    "reach_viewer_point",
+    """Rest a red dot on the reader's screen — the finger for what
+cannot be marked: a node, an edge (its two ends), or a quote of
+the open page. The target is semantic and the reader's viewer
+resolves it to live screen coordinates, so the dot rides their
+camera and pane. action=circle orbits the target a couple of
+loops; action=pulse flashes it; action=hide removes the dot
+(the reader's touch removes it too). The viewer publishes what
+the dot sits on, and the tool WAITS for that before claiming
+success: a target it could not resolve fails loudly. Same law
+as focus: the reader's follow must be on.""",
+    [("node", "string", "the node id to point at (a folder path "
+      "id like efficiency/sparse-attention)", False),
+     ("edge", "array", "the edge to point at, its two node ids "
+      "[from, to]", False),
+     ("quote", "string", "page text to point at, exactly as it "
+      "appears on the reader's open page", False),
+     ("action", "string", "the gesture: point (default: rest the "
+      "dot on the target), circle (orbit it), pulse (a look-here "
+      "flash), or hide (no target needed)", False)])
+def reach_viewer_point(node=None, edge=None, quote=None,
+                       action=None):
+    action = action or "point"
+    if action not in ("point", "circle", "pulse", "hide"):
+        raise ValueError(
+            "action must be one of point, circle, pulse, hide")
+    if action == "hide":
+        res = _bridge_call("/~session/point", {"action": "hide"})
+        view, age = _freshest_view()
+        _assert_listening(res.get("viewers", 0), view, age)
+        return ("pointer hidden — delivered to %d viewer%s"
+                % (res["viewers"],
+                   "" if res["viewers"] == 1 else "s"))
+    if isinstance(edge, str) and "->" in edge:
+        edge = [p.strip() for p in edge.split("->", 1)]
+    given = [k for k, v in (("node", node), ("edge", edge),
+                            ("quote", quote)) if v is not None]
+    if len(given) != 1:
+        raise ValueError(
+            "point needs exactly one target: node (an id), edge "
+            "([from, to]), or quote (page text)")
+    body = {"action": action}
+    if node is not None:
+        if not isinstance(node, str) or not node.strip():
+            raise ValueError("node must be a node id string")
+        body["node"] = node.strip()
+        kind, want = "node", node.strip()
+    elif edge is not None:
+        if (not isinstance(edge, (list, tuple)) or len(edge) != 2 or
+                not all(isinstance(e, str) and e.strip()
+                        for e in edge)):
+            raise ValueError("edge must be [from, to] node ids "
+                             "(or a 'from->to' string)")
+        edge = [e.strip() for e in edge]
+        body["edge"] = edge
+        kind, want = "edge", "%s->%s" % (edge[0], edge[1])
+    else:
+        if not isinstance(quote, str) or not quote.strip():
+            raise ValueError("quote must be text as it appears on "
+                             "the reader's open page")
+        q = quote.strip()[:400]
+        body["quote"] = q
+        kind, want = "quote", q[:60]
+    res = _bridge_call("/~session/point", body)
+    view, age = _freshest_view()
+    _assert_listening(res.get("viewers", 0), view, age)
+    v = _wait_view(lambda v:
+                   (v.get("pointer") or {}).get("kind") == kind and
+                   (v.get("pointer") or {}).get("ref") == want)
+    if not v:
+        raise ValueError(
+            "the dot could NOT land: the reader's viewer did not "
+            "resolve `%s` (an unknown id, a culled or off-canvas "
+            "node, a quote that is not on the open page). "
+            "reach_viewer_focus the node first so it is on "
+            "screen, and reach_viewer_state shows what the dot "
+            "sits on." % want)
+    gesture = {"point": "resting on", "circle": "circling",
+               "pulse": "pulsing at"}[action]
+    return ("the dot is %s %s `%s` — delivered to %d viewer%s"
+            % (gesture, {"node": "node", "edge": "edge",
+                         "quote": "the text"}[kind], want,
+               res["viewers"], "" if res["viewers"] == 1 else "s"))
 
 
 def _describe_view(view):

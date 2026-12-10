@@ -217,6 +217,56 @@ class SessionBridgeTest(unittest.TestCase):
             self.srv.post("/~session/scroll", {})
         self.assertEqual(ctx.exception.code, 400)
 
+    def test_mark_reaches_a_connected_stream(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.assertEqual(
+            self.srv.post("/~session/mark",
+                          {"quote": "the score"})["viewers"], 1)
+        t.join(timeout=3)
+        self.assertEqual(box["event"]["type"], "page-mark")
+        self.assertEqual(box["event"]["action"], "add")
+        self.assertEqual(box["event"]["quote"], "the score")
+        # clear is a valid event; empty and blank bodies are 400s
+        self.assertEqual(
+            self.srv.post("/~session/mark", {"clear": True})["ok"],
+            True)
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.srv.post("/~session/mark", {})
+        self.assertEqual(ctx.exception.code, 400)
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.srv.post("/~session/mark", {"quote": "   "})
+        self.assertEqual(ctx.exception.code, 400)
+
+    def test_point_reaches_a_connected_stream(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.assertEqual(
+            self.srv.post("/~session/point",
+                          {"action": "circle",
+                           "edge": ["a", "b"]})["viewers"], 1)
+        t.join(timeout=3)
+        self.assertEqual(box["event"]["type"], "page-point")
+        self.assertEqual(box["event"]["action"], "circle")
+        self.assertEqual(box["event"]["edge"], ["a", "b"])
+        # a quote target, a hide, and the shape failures
+        self.assertEqual(
+            self.srv.post("/~session/point",
+                          {"action": "pulse", "quote": "here"})["ok"],
+            True)
+        self.assertEqual(
+            self.srv.post("/~session/point",
+                          {"action": "hide"})["ok"], True)
+        for bad in ({"action": "point"},                 # no target
+                    {"action": "point", "node": "a",    # two targets
+                     "quote": "b"},
+                    {"action": "wag", "node": "a"},     # no such gesture
+                    {"action": "point", "edge": ["a"]},  # half an edge
+                    {"action": "point", "node": ""}):   # blank id
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                self.srv.post("/~session/point", bad)
+            self.assertEqual(ctx.exception.code, 400)
+
 
 class WatcherTest(unittest.TestCase):
     """A real project, a real recompile, a real broadcast."""
@@ -434,6 +484,111 @@ class ViewerToolsTest(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             self._tool("reach_viewer_scroll", fraction=0.5)
         self.assertIn("PAUSED", str(ctx.exception))
+
+    # -- the pen and the finger -------------------------------------
+
+    def _view(self, **over):
+        v = {"selection": "vectors", "world": None, "follow": True,
+             "paneScroll": {"top": 0, "heading": None},
+             "marks": 0, "pointer": None,
+             "camera": {"k": 1, "x": 0, "y": 0}}
+        v.update(over)
+        return v
+
+    def _reader(self, **later):
+        """A connected viewer whose tab answers a beat after the
+        next command lands, the way a browser's publish does."""
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(self._view())
+        if later:
+            timer = threading.Timer(
+                0.3, lambda: self.srv.bridge.set_view(later))
+            timer.start()
+            self.addCleanup(timer.cancel)
+        return box, t
+
+    def test_mark_waits_for_the_landed_count(self):
+        self._reader(marks=2)
+        out = self._tool("reach_viewer_mark", quote="the score")
+        self.assertIn("2 marks now", out)
+
+    def test_mark_fails_loudly_when_the_quote_is_not_on_the_page(self):
+        self._reader()      # the count never rises: no such text
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_mark", quote="not there")
+        self.assertIn("NOT marked", str(ctx.exception))
+
+    def test_mark_clear_wipes_the_page(self):
+        self.srv.bridge.set_view(self._view(marks=2))
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        out = self._tool("reach_viewer_mark", clear=True)
+        self.assertIn("cleared", out)
+
+    def test_mark_fails_loudly_with_no_page_open(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(self._view(selection=None))
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_mark", quote="anything")
+        self.assertIn("no page is open", str(ctx.exception))
+
+    def test_mark_fails_loudly_when_the_reader_paused_steering(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(self._view(follow=False))
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_mark", quote="anything")
+        self.assertIn("PAUSED", str(ctx.exception))
+
+    def test_point_rests_the_dot_and_reports_it(self):
+        self._reader(
+            pointer={"kind": "node", "ref": "vectors"})
+        out = self._tool("reach_viewer_point", node="vectors")
+        self.assertIn("the dot is resting on node `vectors`", out)
+
+    def test_point_accepts_an_edge_pair(self):
+        self._reader(
+            pointer={"kind": "edge", "ref": "a->b"})
+        out = self._tool("reach_viewer_point", edge=["a", "b"])
+        self.assertIn("the dot is resting on edge `a->b`", out)
+
+    def test_point_fails_loudly_when_the_target_cannot_land(self):
+        self._reader()      # the viewer never resolved the target
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_point", node="ghost")
+        self.assertIn("could NOT land", str(ctx.exception))
+
+    def test_point_hide_needs_no_target(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(self._view())
+        out = self._tool("reach_viewer_point", action="hide")
+        self.assertIn("pointer hidden", out)
+
+    def test_point_needs_exactly_one_known_target(self):
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_point")
+        self.assertIn("exactly one target", str(ctx.exception))
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_point", node="a", quote="b")
+        self.assertIn("exactly one target", str(ctx.exception))
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_point", node="a", action="wag")
+        self.assertIn("action must be", str(ctx.exception))
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_point", edge=["a"])
+        self.assertIn("[from, to]", str(ctx.exception))
+
+    def test_state_reports_marks_and_pointer(self):
+        self.srv.bridge.set_view(self._view(
+            paneScroll={"top": .3, "heading": "Context"},
+            marks=2,
+            pointer={"kind": "node", "ref": "vectors"}))
+        out = self._tool("reach_viewer_state")
+        self.assertIn("page marks: 2 highlights", out)
+        self.assertIn("pointer: on node `vectors`", out)
 
     def test_a_missing_bridge_teaches_the_fix(self):
         from reach.mcp.tools import session as tools

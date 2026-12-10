@@ -18,10 +18,10 @@ not part of this public handoff.
 
 - `src/reach/crawler.py`: `.meta`/literature/relation parsing and compilation.
 - `src/reach/session.py`: the live session bridge for `--serve --watch`:
-  the viewer state store, the SSE stream, the focus and page-scroll
-  relays, and the file watcher that recompiles quiet changes and
-  announces every rebuild. Stdlib only, mixed into the dev server's
-  request handler.
+  the viewer state store, the SSE stream, the relays (focus, page
+  scroll, page marks, pointer), and the file watcher that recompiles
+  quiet changes and announces every rebuild. Stdlib only, mixed into
+  the dev server's request handler.
 - `src/reach/mcp/`: MCP protocol and graph-query tools; the
   `reach_viewer_*` tools talk to a session bridge over plain HTTP
   (`REACH_BRIDGE_URL`).
@@ -29,11 +29,14 @@ not part of this public handoff.
 - `webapp/kernel/app.js`: state, navigation, graph worlds, search, boot stages.
 - `webapp/kernel/session.js`: the viewer's half of the live session:
   probes once, sleeps on static hosting, subscribes to the bridge's
-  stream, publishes the reader's view (selection, world, camera,
-  and how far the open page is read), and applies the agent's
-  focus and page-scroll commands through the same paths a
-  reader's click takes. The follow chip is the session's only
-  visible chrome.
+  stream, publishes the reader's view (selection, world, camera, how
+  far the open page is read, what is marked, where the dot sits), and
+  applies the agent's commands (focus, page scroll, page marks, the
+  pointer dot) through the same paths a reader's own actions take.
+  Marks paint through the CSS Custom Highlight API (ranges, never DOM
+  surgery); the dot resolves its semantic targets from live DOM
+  geometry every frame, so it rides the reader's camera. The follow
+  chip and the dot are the session's only visible chrome.
 - `webapp/kernel/loading.js`: loading indicator; the graph becomes interactive
   only after preparation finishes.
 - `webapp/kernel/md.js`: shared Markdown/KaTeX rendering and plain-text search

@@ -303,6 +303,45 @@ body {
 .session-chip:hover { opacity: 1; }
 #app-main:not(.rail-closed) .session-chip { left: -318px; }
 
+/* The agent's finger (kernel/session.js builds it): a small red
+   dot the explanation can rest on a node, an edge, or a piece
+   of page text, with two gestures — orbit (circling a target)
+   and pulse (a "look here" flash). Fixed to the viewport because
+   targets are resolved from live DOM geometry every frame; never
+   intercepts the reader's pointer */
+.reach-pointer {
+  position: fixed; left: 0; top: 0;
+  width: 14px; height: 14px;
+  margin: 0; z-index: 40;
+  border-radius: 99px;
+  background: #e0313a;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #e0313a 22%, transparent),
+    0 1px 6px rgba(0, 0, 0, .3);
+  pointer-events: none;
+  transition: transform .25s ease;
+}
+.reach-pointer.orbit {
+  transition: none;            /* the orbit owns every frame */
+}
+.reach-pointer.pulse::after {
+  content: "";
+  position: absolute; inset: -3px;
+  border-radius: 99px;
+  border: 2px solid #e0313a;
+  animation: reach-pulse .9s ease-out 3;
+}
+@keyframes reach-pulse {
+  from { transform: scale(1); opacity: .9; }
+  to   { transform: scale(3.2); opacity: 0; }
+}
+
+/* The agent's pen: the session's page marks paint through the
+   CSS Custom Highlight API — ranges, never DOM surgery, so the
+   page stays exactly as compiled */
+::highlight(reach-mark) {
+  background-color: color-mix(in srgb, #f5c81e 55%, transparent);
+}
+
 /* the rail's ✕: the same close the right pane's chrome
    carries, at the rail's own head — dim, dark on hover */
 .rail-close {

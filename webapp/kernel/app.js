@@ -2070,6 +2070,10 @@ export class App {
              "dormant: no /~session bridge answered");
         skip("the agent's scroll walks the open page",
              "dormant: no /~session bridge answered");
+        skip("the agent's pen marks the open page",
+             "dormant: no /~session bridge answered");
+        skip("the agent's finger rests on a node",
+             "dormant: no /~session bridge answered");
       } else {
         const vis = [...this.visibleIds()].map(id => m.get(id))
           .filter(n => n && n.kind !== "literature" &&
@@ -2081,6 +2085,10 @@ export class App {
           skip("a paused follow mutes the agent's focus",
                "needs two visible research nodes");
           skip("the agent's scroll walks the open page",
+               "needs two visible research nodes");
+          skip("the agent's pen marks the open page",
+               "needs two visible research nodes");
+          skip("the agent's finger rests on a node",
                "needs two visible research nodes");
         } else {
           checks.push(t("the session chip speaks without a tooltip",
@@ -2122,6 +2130,62 @@ export class App {
               okS === true && landed && muted,
               "ok=" + okS + " landed=" + landed + " muted=" + muted));
             sc.scrollTo({top: t0});
+          }
+          // the pen: `a`'s page is open — a quote from its own
+          // heading must highlight, and a paused follow must
+          // mute the pen (the count is the published truth)
+          if (typeof Highlight === "undefined" ||
+              typeof CSS === "undefined" || !CSS.highlights) {
+            skip("the agent's pen marks the open page",
+                 "this browser lacks the Highlight API");
+          } else {
+            const pane = s.ctx.els.detail;
+            const head = pane && pane.querySelector("h1,h2,h3");
+            const qt = head
+              ? (head.textContent || "").trim().slice(0, 24) : "";
+            if (!qt) {
+              skip("the agent's pen marks the open page",
+                   "the open page has no quoteable text");
+            } else {
+              s._clearMarks();
+              s.follow = true;
+              const okP = s._mark({action: "add", quote: qt});
+              const n1 = s._markHl ? s._markHl.size : 0;
+              s.follow = false;
+              const okPM = s._mark({action: "add", quote: qt});
+              const n2 = s._markHl ? s._markHl.size : 0;
+              s.follow = true;
+              checks.push(t("the agent's pen marks the open page",
+                okP === true && n1 === 1 &&
+                  okPM === false && n2 === 1,
+                "ok=" + okP + " marks=" + n1 + " muted=" + okPM));
+              s._clearMarks();
+            }
+          }
+          // the finger: a visible node's group must resolve to a
+          // live anchor; the reader's pause must drop new
+          // commands and hide the dot (the agent's presence
+          // leaves with its authority)
+          const nb = s._pointer ? null : s._nodeRect(a);
+          if (!nb) {
+            skip("the agent's finger rests on a node",
+                 "no on-screen group for the node");
+          } else {
+            s.follow = true;
+            const okF = s._point({node: a});
+            const xy = s._pointerXY();
+            const onIt = !!xy &&
+              Math.abs(xy.x - (nb.left + nb.width / 2)) < 2 &&
+              Math.abs(xy.y - (nb.top + nb.height / 2)) < 2;
+            s._setFollow(false);
+            const okFM = s._point({node: b});
+            const hid = s._pointer === null;
+            s._setFollow(true);
+            checks.push(t("the agent's finger rests on a node",
+              okF === true && onIt && okFM === false && hid,
+              "ok=" + okF + " onIt=" + !!onIt +
+                " muted=" + okFM + " hid=" + hid));
+            s._point({action: "hide"});
           }
           if (selBefore && m.get(selBefore) &&
               selBefore !== this.state.selection)
