@@ -716,6 +716,59 @@ class ViewerToolsTest(unittest.TestCase):
         self.assertIn("page marks: 2 highlights", out)
         self.assertIn("pointer: on node `vectors`", out)
 
+    def test_reading_reports_the_readers_own_underline(self):
+        self.srv.bridge.set_view(self._view(
+            reading={"text": "the residual stream carries "
+                             "positions forward", "node": "vectors"}))
+        out = self._tool("reach_viewer_reading")
+        self.assertIn("the reader underlined this on `vectors`", out)
+        self.assertIn("residual stream", out)
+
+    def test_reading_is_honest_when_nothing_is_selected(self):
+        self.srv.bridge.set_view(self._view())
+        out = self._tool("reach_viewer_reading")
+        self.assertIn("nothing is underlined", out)
+
+    def test_reading_fails_loudly_when_no_viewer_spoke(self):
+        with self.assertRaises(ValueError):
+            self._tool("reach_viewer_reading")
+
+    def test_hand_reports_a_held_target(self):
+        self.srv.bridge.set_view(self._view(
+            hand={"x": 400, "y": 300, "spread": 2.1,
+                  "region": "canvas", "targets": ["vectors"],
+                  "age": 0}))
+        out = self._tool("reach_viewer_hand")
+        self.assertIn("resting on one specific target", out)
+        self.assertIn("over node `vectors`", out)
+        self.assertIn("spread 2.1px", out)
+
+    def test_hand_reports_a_circling_group(self):
+        self.srv.bridge.set_view(self._view(
+            hand={"x": 400, "y": 300, "spread": 64.0,
+                  "region": "canvas",
+                  "targets": ["vectors", "attention", "softmax"],
+                  "age": 0}))
+        out = self._tool("reach_viewer_hand")
+        self.assertIn("sweeping wide across the view", out)
+        self.assertIn("likely pointing at the group", out)
+
+    def test_hand_reports_a_resting_hand_by_its_age(self):
+        self.srv.bridge.set_view(self._view(
+            hand={"x": 400, "y": 300, "spread": 0,
+                  "region": "pane", "targets": [], "age": 6000}))
+        out = self._tool("reach_viewer_hand")
+        self.assertIn("holding still on one spot", out)
+
+    def test_hand_is_honest_when_the_hand_is_gone(self):
+        self.srv.bridge.set_view(self._view())
+        out = self._tool("reach_viewer_hand")
+        self.assertIn("not on the page right now", out)
+
+    def test_hand_fails_loudly_when_no_viewer_spoke(self):
+        with self.assertRaises(ValueError):
+            self._tool("reach_viewer_hand")
+
     def test_a_missing_bridge_teaches_the_fix(self):
         from reach.mcp.tools import session as tools
         env = dict(os.environ,

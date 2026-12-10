@@ -61,6 +61,10 @@ export class Session {
     this._pointer = null;       // what the dot rests on {kind, t, move}
     this._ptFrame = null;       // the dot's rAF loop handle
     this._dotFrameBound = (t) => this._dotFrame(t);
+    this._mouseBuf = [];        // the reader's hand: {x, y, t} samples
+    this._mouseLast = null;     // the last sample, kept for a resting hand
+    this._mouseBound = (ev) => this._mouseMove(ev);
+    this._mouseGoneBound = () => this._mouseGone();
   }
 
   /** Probe once; connect only when a bridge answers. Never
@@ -117,6 +121,18 @@ export class Session {
       [this.ctx.els.canvas, "wheel", {capture: true, passive: true}],
       [document, "keydown", {capture: true}],
     ]) tgt.addEventListener(ev, pause, opts);
+    // the reader's answers, two inbound channels the agent can
+    // ask about but never steer through: the text they
+    // underline with their own hand, and where their hand
+    // rests or roams. Both ride the published view; a
+    // selection is re-read live at publish time, and the
+    // hand keeps a short window of samples so the summary can
+    // tell a held target from a circling sweep
+    document.addEventListener("pointermove", this._mouseBound,
+      {passive: true});
+    document.addEventListener("pointerleave", this._mouseGoneBound);
+    document.addEventListener("selectionchange",
+      () => this._publishSoon());
     this._pulse = setInterval(() => this._publish(), 1500);
     this._buildButton();
     this._publish();
@@ -625,6 +641,119 @@ export class Session {
     return true;
   }
 
+  /** What the reader has underlined with their own hand, read
+   *  live at publish time (a selection made and kept is the
+   *  reader holding their answer up): the text itself, the
+   *  page it lives on. Only the reading pane counts — a drag
+   *  through the find field or the graph's labels is not an
+   *  answer about the page. */
+  _readReading() {
+    const s = document.getSelection();
+    if (!s || s.isCollapsed || s.rangeCount !== 1) return null;
+    const n = s.anchorNode;
+    if (!n) return null;
+    const el = n.nodeType === 1 ? n : n.parentNode;
+    const pane = this.ctx.els.detail;
+    if (!el || !pane || !pane.contains(el)) return null;
+    const text = s.toString().replace(/\s+/g, " ").trim();
+    if (!text) return null;
+    return {
+      text: text.length > 800 ? text.slice(0, 797) + "..." : text,
+      node: this.ctx.app.state.selection,
+    };
+  }
+
+  /** Where the reader's own hand rests or roams, read live at
+   *  publish time: the mean and the spread of the last few
+   *  seconds of movement — a few pixels of spread says one
+   *  specific target, a wide spread says a sweep or a circling
+   *  — plus the region under it and any nodes the path
+   *  touched. A hand that left the window is nothing, and a
+   *  hand still for half a minute has earned silence too. */
+  _readHand() {
+    const now = Date.now();
+    const win = this._mouseBuf.filter((q) => q.t >= now - 4000);
+    let x, y, spread, age;
+    if (win.length) {
+      const n = win.length;
+      let sx = 0, sy = 0;
+      for (const q of win) { sx += q.x; sy += q.y; }
+      x = sx / n; y = sy / n;
+      let vx = 0, vy = 0;
+      for (const q of win) {
+        vx += (q.x - x) ** 2; vy += (q.y - y) ** 2;
+      }
+      spread = Math.sqrt(Math.max(vx, vy) / n);
+      age = 0;
+    } else {
+      const l = this._mouseLast;
+      if (!l || now - l.t > 30000) return null;
+      x = l.x; y = l.y; spread = 0;
+      // coarse 2s buckets: an honest age without a post every
+      // pulse while the hand just rests
+      age = 2000 * Math.ceil((now - l.t) / 2000);
+      win.push(l);
+    }
+    // the hovered nodes: hit-test a strided sample of the path,
+    // resolved at publish time — never per move event
+    const targets = [];
+    const step = Math.max(1, Math.floor(win.length / 24));
+    for (let i = 0; i < win.length && targets.length < 8; i += step) {
+      const id = this._handTarget(win[i].x, win[i].y);
+      if (id && !targets.includes(id)) targets.push(id);
+    }
+    return {
+      x: Math.round(x), y: Math.round(y),
+      spread: Math.round(spread * 10) / 10,
+      region: this._handRegion(x, y),
+      targets, age,
+    };
+  }
+
+  /** The node under a point of the reader's hand, if any:
+   *  only the main canvas's groups count — a pane's own lit
+   *  graph is the page's business, not the canvas's. */
+  _handTarget(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el || !el.closest) return null;
+    const g = el.closest("svg g[data-id]:not(.badge)");
+    if (!g || g.getAttribute("data-id") === "." ||
+        !this.ctx.els.canvas.contains(g)) return null;
+    return g.getAttribute("data-id");
+  }
+
+  /** Which part of the reader's world a point sits over: the
+   *  open page's pane, the canvas, or the chrome around
+   *  them. */
+  _handRegion(x, y) {
+    const pane = this.ctx.els.detail;
+    if (pane && pane.classList.contains("open")) {
+      const r = pane.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)
+        return "pane";
+    }
+    const r = this.ctx.els.canvas.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
+      ? "canvas" : "chrome";
+  }
+
+  _mouseMove(ev) {
+    const s = {x: ev.clientX, y: ev.clientY, t: Date.now()};
+    this._mouseLast = s;
+    this._mouseBuf.push(s);
+    const cut = s.t - 5000;
+    while (this._mouseBuf.length && this._mouseBuf[0].t < cut)
+      this._mouseBuf.shift();
+  }
+
+  /** The hand left the window: its position is no longer the
+   *  reader's answer about anything. */
+  _mouseGone() {
+    this._mouseBuf.length = 0;
+    this._mouseLast = null;
+    this._publishSoon();
+  }
+
   /** The reader's view, published whenever it moves. Small,
    *  rounded numbers: this is a signal, not a teleporter. */
   _snapshot() {
@@ -643,6 +772,8 @@ export class Session {
       follow: this.follow,
       paneScroll: this._paneScroll(),
       marks: this._markHl ? this._markHl.size : 0,
+      reading: this._readReading(),
+      hand: this._readHand(),
       pointer: this._pointer && this._pointer.move !== "ripple"
         ? {kind: this._pointer.kind, ref: this._pointerRef()} : null,
       camera: v ? {k: +v.k.toFixed(4), x: Math.round(v.x),

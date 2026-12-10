@@ -2123,6 +2123,10 @@ export class App {
              "dormant: no /~session bridge answered");
         skip("the agent's finger rests on a node",
              "dormant: no /~session bridge answered");
+        skip("the reader's underline rides the view",
+             "dormant: no /~session bridge answered");
+        skip("the reader's hand rides the view",
+             "dormant: no /~session bridge answered");
         skip("rejoining returns to the explanation",
              "dormant: no /~session bridge answered");
         skip("rejoining replays the page hand",
@@ -2150,6 +2154,10 @@ export class App {
           skip("the agent's pen lifts a single mark",
                "needs two visible research nodes");
           skip("the agent's finger rests on a node",
+               "needs two visible research nodes");
+          skip("the reader's underline rides the view",
+               "needs two visible research nodes");
+          skip("the reader's hand rides the view",
                "needs two visible research nodes");
           skip("rejoining returns to the explanation",
                "needs two visible research nodes");
@@ -2289,6 +2297,52 @@ export class App {
               "ok=" + okF + " onIt=" + !!onIt +
                 " muted=" + okFM + " hid=" + hid));
             s._point({action: "hide"});
+          }
+          // the reader's own answers, inbound: an underline in
+          // the open pane and where the hand rests both ride
+          // the published view, read live at snapshot time
+          {
+            const pane = s.ctx.els.detail;
+            const head = pane && pane.querySelector("h1,h2,h3");
+            if (!head || !(head.textContent || "").trim()) {
+              skip("the reader's underline rides the view",
+                   "the open page has no selectable text");
+            } else {
+              const sel = document.getSelection();
+              const r = document.createRange();
+              r.selectNodeContents(head);
+              const keep = sel.rangeCount === 1 ? sel.getRangeAt(0) : null;
+              sel.removeAllRanges();
+              sel.addRange(r);
+              const rd = s._snapshot().reading;
+              const okR = !!rd && !!rd.text &&
+                rd.text.indexOf(
+                  (head.textContent || "").trim().slice(0, 12)) >= 0 &&
+                rd.node === this.state.selection;
+              sel.removeAllRanges();
+              if (keep) sel.addRange(keep);
+              checks.push(t("the reader's underline rides the view",
+                okR, "reading=" + JSON.stringify(rd)));
+            }
+            // a synthetic hand: three close moves onto the
+            // canvas read back as a tight mean with a tiny
+            // spread, and a hand that leaves reads as nothing
+            const cr = s.ctx.els.canvas.getBoundingClientRect();
+            s._mouseBuf.length = 0;
+            s._mouseLast = null;
+            s._mouseMove({clientX: cr.left + 100, clientY: cr.top + 100});
+            s._mouseMove({clientX: cr.left + 102, clientY: cr.top + 101});
+            s._mouseMove({clientX: cr.left + 98, clientY: cr.top + 99});
+            const h = s._snapshot().hand;
+            const okH = !!h && h.region === "canvas" &&
+              Math.abs(h.x - (cr.left + 100)) <= 2 &&
+              Math.abs(h.y - (cr.top + 100)) <= 2 &&
+              (h.spread || 0) <= 3 && h.age === 0;
+            s._mouseGone();
+            const gone = s._snapshot().hand === null;
+            checks.push(t("the reader's hand rides the view",
+              okH && gone,
+              "hand=" + JSON.stringify(h) + " gone=" + gone));
           }
           // the follow's own law: while decoupled the reader
           // holds still and the ghost remembers where the

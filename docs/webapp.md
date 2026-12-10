@@ -22,7 +22,13 @@ may then glide your camera, walk and highlight the open page (lifting
 one mark or leaving it, quote by quote), and
 rest, circle, or blink a dot on the graph. Every click it makes
 leaves a brief vibrating echo on the node it clicked, a beat
-before the camera moves, so you always see what was clicked; your
+before the camera moves, so you always see what was clicked. Your
+own answers travel the other way: the text you underline on the
+open page (`reach_viewer_reading`) and where your hand rests or
+roams (`reach_viewer_hand`, with the position's spread telling a
+held target from a circling sweep) are part of the published
+view, so the agent can pick them up without asking you to type
+anything. Your
 first touch on the
 graph decouples
 you (the story keeps a ghost of where it goes), and one tap on the

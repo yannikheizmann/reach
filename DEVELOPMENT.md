@@ -30,7 +30,8 @@ not part of this public handoff.
 - `webapp/kernel/session.js`: the viewer's half of the live session:
   probes once, sleeps on static hosting, subscribes to the bridge's
   stream, publishes the reader's view (selection, world, camera, how
-  far the open page is read, what is marked, where the dot sits), and
+  far the open page is read, what is marked, where the dot sits,
+  what is underlined, where the reader's hand rests), and
   applies the agent's commands (focus, page scroll, page marks, the
   pointer dot with `point`, `circle`, and `blink` gestures) through
   the same paths a reader's own actions take. A relayed focus first

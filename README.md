@@ -171,6 +171,8 @@ story.
 | `reach_viewer_scroll` | Walk the reader's open page: to a fraction of its height, or to a heading |
 | `reach_viewer_mark` | Highlight a quote of the reader's open page; remove=true lifts that one mark, clear=true wipes them all (session-scoped, verified through the published view) |
 | `reach_viewer_point` | Rest a dot on a node, an edge, or page text, with circle and blink gestures |
+| `reach_viewer_reading` | What the reader has underlined with their own hand on the open page right now |
+| `reach_viewer_hand` | Where the reader's own hand points right now: mean position, spread, region, hovered nodes |
 | `reach_viewer_end` | Close the explanation: the follow button goes grey until the next story begins |
 | `reach_tools_overview` | The tools and their arguments |
 

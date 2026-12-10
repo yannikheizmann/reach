@@ -151,7 +151,10 @@ def reach_viewer_status():
                 "glides the camera, reach_viewer_scroll walks "
                 "the open page, reach_viewer_mark highlights "
                 "its text, and reach_viewer_point rests a dot "
-                "on a node. reach_viewer_end closes the "
+                "on a node. reach_viewer_reading and "
+                "reach_viewer_hand read the reader's own "
+                "answers: what they underlined and where their "
+                "hand points. reach_viewer_end closes the "
                 "explanation when the telling is over.")
     return "\n".join(out)
 
@@ -206,9 +209,94 @@ def reach_viewer_state():
                    % (pt.get("kind"), pt.get("ref")))
     else:
         out.append("pointer: none")
+    rd = view.get("reading")
+    if rd:
+        out.append("reader underline: \"%s%s\" (their own "
+                   "selection on `%s`)"
+                   % ((rd.get("text") or "")[:60],
+                      "..." if len(rd.get("text") or "") > 60
+                      else "", rd.get("node")))
+    h = view.get("hand")
+    if h:
+        out.append("reader hand: x=%s y=%s, spread %spx, region %s"
+                   % (h.get("x"), h.get("y"), h.get("spread"),
+                      h.get("region")))
     cam = view.get("camera") or {}
     out.append("camera: k=%.3f x=%.0f y=%.0f"
                % (cam.get("k", 0), cam.get("x", 0), cam.get("y", 0)))
+    return "\n".join(out)
+
+
+@register(
+    "reach_viewer_reading",
+    """Read what the reader has underlined with their own hand on
+the open page RIGHT NOW: the selected text and the node whose
+page it lives on. This is the reader's own answer channel — ask
+it when they say \"this part\" or \"what does THIS mean\" and
+you cannot see their screen. Nothing underlined is an honest
+answer (they may just not have selected yet), not an error. The
+view carries the selection only while it is held; a fresher
+underline reaches the bridge within about a second.""")
+def reach_viewer_reading():
+    view, age = _freshest_view()
+    if not view:
+        raise ValueError(
+            "no viewer has published state yet: a browser tab is "
+            "connected but silent, or nobody is connected "
+            "(reach_viewer_status tells them apart)")
+    sel = view.get("reading")
+    if not sel:
+        return ("nothing is underlined right now (the reader's "
+                "view is %.0fs old): the reader has not selected "
+                "text on their open page" % age)
+    out = ["the reader underlined this on `%s` (%.0fs old):"
+           % (sel.get("node"), age)]
+    out.append('"%s"' % sel.get("text", ""))
+    return "\n".join(out)
+
+
+@register(
+    "reach_viewer_hand",
+    """Read where the reader's own hand is pointing RIGHT NOW: the
+mean position over the last few seconds of movement, the
+SPREAD (a few pixels means they are holding on one specific
+thing; a wide spread means they are sweeping or circling a
+group of things), the region under it (pane, canvas, or
+chrome), and any nodes the path touched. A hand that left the
+window or has not moved for half a minute reads as nothing —
+honestly. Ask this when the reader points somewhere on the tab
+and says \"what about this\" or \"here\".""")
+def reach_viewer_hand():
+    view, age = _freshest_view()
+    if not view:
+        raise ValueError(
+            "no viewer has published state yet: a browser tab is "
+            "connected but silent, or nobody is connected "
+            "(reach_viewer_status tells them apart)")
+    h = view.get("hand")
+    if not h:
+        return ("the reader's hand is not on the page right now "
+                "(the reader's view is %.0fs old): it left the "
+                "window, or has not moved in half a minute" % age)
+    spread = h.get("spread") or 0
+    targets = h.get("targets") or []
+    if h.get("age", 0) >= 2000:
+        verdict = "holding still on one spot"
+    elif spread <= 6:
+        verdict = "resting on one specific target"
+    elif spread <= 40:
+        verdict = "roaming a small area"
+    else:
+        verdict = "sweeping wide across the view"
+    if len(targets) == 1:
+        verdict += " — over node `%s`" % targets[0]
+    elif targets:
+        verdict += (" — over %d nodes (%s), likely pointing at "
+                    "the group" % (len(targets), ", ".join(
+                        "`%s`" % t for t in targets[:4])))
+    out = ["the reader's hand (%.0fs old): %s" % (age, verdict)]
+    out.append("position: x=%s y=%s, spread %spx, region %s"
+               % (h.get("x"), h.get("y"), spread, h.get("region")))
     return "\n".join(out)
 
 
