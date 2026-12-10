@@ -435,6 +435,27 @@ class ViewerToolsTest(unittest.TestCase):
         self.assertEqual(n, 10)
         self.assertEqual(self.srv.bridge.pins(), [])
 
+    def test_ask_rings_and_clear_resets_the_bell(self):
+        self.assertIsNone(self.srv.bridge.asked_at())
+        at1 = self.srv.bridge.ask()
+        self.assertEqual(self.srv.bridge.asked_at(), at1)
+        time.sleep(0.01)
+        at2 = self.srv.bridge.ask()      # ringing again re-stamps
+        self.assertGreater(at2, at1)
+        self.srv.bridge.clear_pins()     # answered: bell resets too
+        self.assertIsNone(self.srv.bridge.asked_at())
+
+    def test_pin_route_rings_reads_and_resets_the_bell(self):
+        ring = self.srv.post("/~session/pin", {"ask": True})
+        self.assertTrue(ring["ok"])
+        self.assertGreater(ring["askedAt"], 0)
+        j = self.srv.get("/~session/pin")
+        self.assertEqual(j["askedAt"], ring["askedAt"])
+        self.assertEqual(j["pins"], [])
+        c = self.srv.post("/~session/pin", {"clear": True})
+        self.assertEqual(c["cleared"], 0)
+        self.assertIsNone(self.srv.get("/~session/pin")["askedAt"])
+
     def test_status_reports_the_session(self):
         self.srv.bridge.set_view({"selection": "vectors"})
         out = self._tool("reach_viewer_status")
@@ -817,6 +838,22 @@ class ViewerToolsTest(unittest.TestCase):
     def test_pins_are_honest_when_the_queue_is_empty(self):
         out = self._tool("reach_viewer_pins")
         self.assertIn("no pins waiting", out)
+
+    def test_pins_ring_when_the_reader_asked(self):
+        self.srv.bridge.pin({"page": "vectors", "hand": {}})
+        self.srv.bridge.ask()
+        out = self._tool("reach_viewer_pins")
+        self.assertIn("RANG", out)
+        self.assertIn("1 pin waiting", out)
+
+    def test_pins_ring_resets_when_the_queue_clears(self):
+        self.srv.bridge.pin({"page": "vectors", "hand": {}})
+        self.srv.bridge.ask()
+        out = self._tool("reach_viewer_pins", clear=True)
+        self.assertIn("RANG", out)
+        self.assertIn("queue cleared (1 pin removed)", out)
+        self.assertIsNone(self.srv.bridge.asked_at())
+        self.assertIn("no pins waiting", self._tool("reach_viewer_pins"))
 
     def test_a_missing_bridge_teaches_the_fix(self):
         from reach.mcp.tools import session as tools

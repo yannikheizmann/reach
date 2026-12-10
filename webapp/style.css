@@ -383,6 +383,23 @@ body {
   100% { scale: 1.8; opacity: 0; }
 }
 
+/* The bell's receipt: the a key rang for the agent — gold, the
+   agent's own pen color, one pulse where the reader stood (the
+   same pulse law as the pin's rose ring) */
+.reach-ask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #f5c81e;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  animation: reach-pin .8s ease-out 1 both;
+}
+
 /* The agent's pen: the session's page marks paint through the
    CSS Custom Highlight API — ranges, never DOM surgery, so the
    page stays exactly as compiled */

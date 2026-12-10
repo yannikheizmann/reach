@@ -2131,6 +2131,8 @@ export class App {
              "dormant: no /~session bridge answered");
         skip("a key pins what the reader means",
              "dormant: no /~session bridge answered");
+        skip("the a key rings for the agent",
+             "dormant: no /~session bridge answered");
         skip("rejoining returns to the explanation",
              "dormant: no /~session bridge answered");
         skip("rejoining replays the page hand",
@@ -2166,6 +2168,8 @@ export class App {
           skip("the root answers a pointing hand",
                "needs two visible research nodes");
           skip("a key pins what the reader means",
+               "needs two visible research nodes");
+          skip("the a key rings for the agent",
                "needs two visible research nodes");
           skip("rejoining returns to the explanation",
                "needs two visible research nodes");
@@ -2404,6 +2408,29 @@ export class App {
               checks.push(t("a key pins what the reader means",
                 okPin, "pin=" + JSON.stringify(pin)));
               s._mouseGone();
+            }
+            // the reader's bell: pressing a rings for the agent
+            // without pinning — the pins queue silently, and
+            // only this key says when to look. The bridge stamps
+            // the ring, so this reads it back over HTTP
+            {
+              const before = await fetch("/~session/pin")
+                .then((r) => r.json())
+                .catch(() => null);
+              document.dispatchEvent(
+                new KeyboardEvent("keydown", {key: "a"}));
+              // the ring's POST is fire-and-forget: give it a
+              // beat before reading the bell back
+              await new Promise((r) => setTimeout(r, 250));
+              const after = await fetch("/~session/pin")
+                .then((r) => r.json())
+                .catch(() => null);
+              const okAsk = !!(after && after.askedAt &&
+                after.askedAt >
+                  ((before && before.askedAt) || 0));
+              checks.push(t("the a key rings for the agent",
+                okAsk, "askedAt=" +
+                  JSON.stringify(after && after.askedAt)));
             }
           }
           // the follow's own law: while decoupled the reader

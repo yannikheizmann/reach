@@ -155,8 +155,10 @@ def reach_viewer_status():
                 "reach_viewer_hand read the reader's own "
                 "answers: what they underlined and where their "
                 "hand points; reach_viewer_pins reads the "
-                "moments they froze with the p key (the last "
-                "ten, clear=true empties them). reach_viewer_end"
+                "moments they froze with the p key and answers "
+                "the bell of the a key (the last ten pins, "
+                "clear=true empties them and the bell). "
+                "reach_viewer_end"
                 " closes the explanation when the telling is "
                 "over.")
     return "\n".join(out)
@@ -312,19 +314,25 @@ def reach_viewer_hand():
     """Read the reader's PINS — the moments they froze for you:
 each press of the p key in their tab captured what was
 underlined and where their hand rested, and the queue keeps
-the last ten. This is how the reader asks about several
-places at once: they pin three things while browsing, then
-say \"what are these?\" — answer about every pin, oldest
-first, and say WHICH pin you mean. Nothing pinned is an
-honest answer, not an error. Use clear=true to empty the
+the last ten. The pins queue SILENTLY: the reader collects
+places while browsing, then rings the bell with the a key
+when they want your eyes on the queue — answer promptly when
+the output says the bell is fresh. Answer about every pin,
+oldest first, and say WHICH pin you mean. Nothing pinned is
+an honest answer, not an error. Use clear=true to empty the
 queue once you have answered, so stale pins never
-masquerade as fresh questions.""",
+masquerade as fresh questions (the bell resets with it).""",
     [("clear", "boolean", "empty the pin queue after this "
       "reading (default false)", False)])
 def reach_viewer_pins(clear=False):
     res = _bridge_call("/~session/pin")
     pins = res.get("pins") or []
+    asked = res.get("askedAt")
     out = []
+    if asked:
+        out.append("the reader RANG (pressed a) %ds ago — they "
+                   "want your eyes on this queue now"
+                   % max(0, round(time.time() - asked)))
     if not pins:
         out.append("no pins waiting: the reader has not pressed "
                    "p in their tab (the queue holds the last "

@@ -18,7 +18,8 @@ not part of this public handoff.
 
 - `src/reach/crawler.py`: `.meta`/literature/relation parsing and compilation.
 - `src/reach/session.py`: the live session bridge for `--serve --watch`:
-  the viewer state store, the reader's pin queue, the SSE stream,
+  the viewer state store, the reader's pin queue and its ask
+  bell, the SSE stream,
   the relays (focus, page
   scroll, page marks, pointer, the closing `end` word), and the file
   watcher that recompiles quiet changes and announces every rebuild.

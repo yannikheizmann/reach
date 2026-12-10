@@ -53,6 +53,7 @@ export class Session {
     this._decSel = null;         // the page open when the reader decoupled
     this._keyBound = null;       // the Shift-F toggle
     this._pinBound = null;       // the p key: pin what I mean
+    this._askBound = null;       // the a key: ring for the agent
     this._pulse = null;         // the publish interval
     this._lastSent = "";        // the last published snapshot (JSON)
     this._reloadTimer = null;
@@ -126,6 +127,26 @@ export class Session {
       if (this.ctx.app._hintKill) this.ctx.app._hintKill();
     };
     document.addEventListener("keydown", this._pinBound,
+                              {capture: true});
+    // the reader's bell: `a` rings for the agent — the pins
+    // queue silently, and only this key says when to look.
+    // Registered BEFORE the pause law and swallowed whole,
+    // like p: ringing is not taking the wheel, and the ring
+    // must never decouple the follow. It is the reader's
+    // alone — no explanation needed
+    this._askBound = (ev) => {
+      if (ev.key !== "a" || ev.shiftKey || ev.metaKey ||
+          ev.ctrlKey || ev.altKey || ev.repeat) return;
+      const t = ev.target;
+      if (t && t.closest &&
+          t.closest("input, textarea, select, [contenteditable]"))
+        return;
+      this._ask();
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      if (this.ctx.app._hintKill) this.ctx.app._hintKill();
+    };
+    document.addEventListener("keydown", this._askBound,
                               {capture: true});
     // the reader's own hand pauses steering — the agent's camera
     // commands are programmatic and never raise these. The one
@@ -861,6 +882,35 @@ export class Session {
     setTimeout(() => el.remove(), 900);
   }
 
+  /** The reader's bell: `a` rings for the agent — the pins
+   *  queue silently, and this key says when to look. The bridge
+   *  stamps the ring so a watcher can tell a fresh one from an
+   *  old; ringing again simply re-stamps it. */
+  _ask() {
+    fetch("/~session/pin", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ask: true}),
+      keepalive: true}).catch(() => {});
+    this._askPulse();
+  }
+
+  /** The bell's receipt: one gold ring — the agent's own pen
+   *  color — where the reader stands when they ring; the view's
+   *  heart when no hand rests anywhere. */
+  _askPulse() {
+    const h = this._readHand();
+    const x = h ? h.x : innerWidth / 2;
+    const y = h ? h.y : innerHeight / 2;
+    const el = document.createElement("div");
+    el.className = "reach-ask";
+    // the individual translate property, as the pin's ring: the
+    // scale animation must grow the ring around its own center
+    el.style.translate = (x - 14).toFixed(1) + "px " +
+      (y - 14).toFixed(1) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 900);
+  }
+
   /** The reader's view, published whenever it moves. Small,
    *  rounded numbers: this is a signal, not a teleporter. */
   _snapshot() {
@@ -999,6 +1049,10 @@ export class Session {
     if (this._pinBound) {
       document.removeEventListener("keydown", this._pinBound, true);
       this._pinBound = null;
+    }
+    if (this._askBound) {
+      document.removeEventListener("keydown", this._askBound, true);
+      this._askBound = null;
     }
     if (this._pulse) { clearInterval(this._pulse); this._pulse = null; }
     if (this._soonTimer) {

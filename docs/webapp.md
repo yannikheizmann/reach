@@ -34,7 +34,9 @@ anything. You can also freeze a moment for the agent: press
 `p` and whatever you have underlined plus where your hand rests
 joins a queue of your last ten pins (`reach_viewer_pins`),
 answered together or one by one, with a rose ring as the
-receipt. Your
+receipt. The pins queue silently; when you want the agent to
+look, press `a` to ring the bell (one gold ring as the
+receipt), and clear the queue with the answer. Your
 first touch on the
 graph decouples
 you (the story keeps a ghost of where it goes), and one tap on the
