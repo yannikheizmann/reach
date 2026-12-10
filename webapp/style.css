@@ -355,6 +355,34 @@ body {
   100% { scale: 1; opacity: 0; }
 }
 
+/* The reader's pin (kernel/session.js posts it): the p key
+   freezes the moment — the underline held, where the hand
+   rests — onto the bridge's queue, and this rose ring is the
+   receipt, painted once where they stood and gone within a
+   second. The pulse animates the individual scale property;
+   the position travels in the individual translate property,
+   which composes OUTSIDE the scale — the lesson of the wild
+   cursor — so the ring grows around its own center wherever
+   it rests */
+.reach-pin {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #DA8C8C;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  animation: reach-pin .8s ease-out 1 both;
+}
+@keyframes reach-pin {
+  0%   { scale: .4; opacity: .9; }
+  60%  { opacity: .5; }
+  100% { scale: 1.8; opacity: 0; }
+}
+
 /* The agent's pen: the session's page marks paint through the
    CSS Custom Highlight API — ranges, never DOM surgery, so the
    page stays exactly as compiled */

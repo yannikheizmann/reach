@@ -423,6 +423,18 @@ class ViewerToolsTest(unittest.TestCase):
         with unittest.mock.patch.dict(os.environ, env):
             return fn(**args)
 
+    def test_pins_keep_the_last_ten_and_clear(self):
+        for i in range(12):
+            self.srv.bridge.pin({"page": "n%d" % i})
+        pins = self.srv.bridge.pins()
+        self.assertEqual(len(pins), 10)
+        self.assertEqual(pins[0]["page"], "n2")   # oldest kept: #3
+        self.assertEqual(pins[-1]["page"], "n11")
+        self.assertTrue(all("at" in p for p in pins))
+        n = self.srv.bridge.clear_pins()
+        self.assertEqual(n, 10)
+        self.assertEqual(self.srv.bridge.pins(), [])
+
     def test_status_reports_the_session(self):
         self.srv.bridge.set_view({"selection": "vectors"})
         out = self._tool("reach_viewer_status")
@@ -776,6 +788,35 @@ class ViewerToolsTest(unittest.TestCase):
     def test_hand_fails_loudly_when_no_viewer_spoke(self):
         with self.assertRaises(ValueError):
             self._tool("reach_viewer_hand")
+
+    def test_pins_list_the_readers_frozen_moments(self):
+        self.srv.bridge.pin({
+            "page": "vectors",
+            "reading": {"text": "the residual stream",
+                        "node": "vectors"},
+            "hand": None})
+        self.srv.bridge.pin({
+            "page": "attention",
+            "reading": None,
+            "hand": {"x": 400, "y": 300, "spread": 3.2,
+                     "region": "canvas", "over": "node `x`",
+                     "targets": ["x"], "age": 0}})
+        out = self._tool("reach_viewer_pins")
+        self.assertIn("2 pins waiting, oldest first", out)
+        self.assertIn("pin 1", out)
+        self.assertIn("underlined: \"the residual stream\"", out)
+        self.assertIn("pin 2", out)
+        self.assertIn("over node `x`", out)
+
+    def test_pins_clear_empties_the_queue(self):
+        self.srv.bridge.pin({"page": "vectors", "hand": {}})
+        out = self._tool("reach_viewer_pins", clear=True)
+        self.assertIn("queue cleared (1 pin removed)", out)
+        self.assertEqual(self.srv.bridge.pins(), [])
+
+    def test_pins_are_honest_when_the_queue_is_empty(self):
+        out = self._tool("reach_viewer_pins")
+        self.assertIn("no pins waiting", out)
 
     def test_a_missing_bridge_teaches_the_fix(self):
         from reach.mcp.tools import session as tools

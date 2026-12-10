@@ -173,6 +173,7 @@ story.
 | `reach_viewer_point` | Rest a dot on a node, an edge, or page text, with circle and blink gestures |
 | `reach_viewer_reading` | What the reader has underlined with their own hand on the open page right now |
 | `reach_viewer_hand` | Where the reader's own hand points right now: mean position, spread, region, what it hovers (nodes, the page's lit graph, pane buttons and headings) |
+| `reach_viewer_pins` | The reader's frozen moments: each press of `p` in their tab queues the underline and hand state (last ten); clear=true empties the queue |
 | `reach_viewer_end` | Close the explanation: the follow button goes grey until the next story begins |
 | `reach_tools_overview` | The tools and their arguments |
 

@@ -19,6 +19,12 @@ directory is served by reach itself, three more doors open:
   POST /~session/point    the agent's finger: rest a dot on a
                           node, an edge, or page text, with
                           circle and blink gestures, or hide it
+  POST /~session/pin      the reader's own queue: the p key in
+                          the viewer freezes what is underlined
+                          and where the hand rests; the last ten
+                          wait for the agent's reach_viewer_pins
+                          (GET reads the queue, POST clear=true
+                          empties it)
   POST /~session/end      the closing word: the explanation is
                           over — the follow button goes grey
 
@@ -60,6 +66,7 @@ class Bridge:
         self._clients = set()          # of queue.Queue — one per SSE stream
         self._view = None              # the latest POSTed view state
         self._view_at = 0.0
+        self._pins = []               # the reader's frozen moments (last 10)
         self.watch = False             # True once a watcher recompiles
         self._webdir = webdir
 
@@ -104,6 +111,33 @@ class Bridge:
     def view(self):
         with self._lock:
             return self._view, self._view_at
+
+    # -- the reader's pins --------------------------------------------
+    # The reader's frozen moments: the p key in the viewer posts
+    # what is underlined and where the hand rests, and the queue
+    # keeps the last ten so one question can carry several
+    # places. The reader pins; only the reader's own clear (or
+    # the agent's, through reach_viewer_pins) empties it.
+
+    def pin(self, pin):
+        """Add one pin, stamped by the bridge's own clock; the
+        newest ten stay. Returns the queue's length."""
+        with self._lock:
+            pin = dict(pin)
+            pin["at"] = time.time()
+            self._pins.append(pin)
+            del self._pins[:-10]
+            return len(self._pins)
+
+    def pins(self):
+        with self._lock:
+            return list(self._pins)
+
+    def clear_pins(self):
+        with self._lock:
+            n = len(self._pins)
+            self._pins = []
+            return n
 
     # -- the data stamp -----------------------------------------------
 
@@ -265,18 +299,41 @@ class SessionMixin:
                                     if view_at else None})
             elif tail == "events":
                 self._session_stream()
+            elif tail == "pin":
+                if not self.bridge:
+                    self._session_json({"error": "no bridge"}, 400)
+                else:
+                    self._session_json({"pins": self.bridge.pins()})
             else:
                 self._session_json({"error": "no such endpoint"},
                                    404)
         elif method == "POST":
             if tail in ("view", "focus", "scroll", "mark", "point",
-                        "end"):
+                        "pin", "end"):
                 body = self._session_body()
                 if body is None:
                     return True
                 if tail == "view":
                     n = self.bridge.set_view(body)
                     self._session_json({"ok": True, "viewers": n})
+                elif tail == "pin":
+                    # the reader's own queue: a pin lands, or the
+                    # queue empties — never anything in between
+                    if isinstance(body, dict) and body.get("clear"):
+                        n = self.bridge.clear_pins()
+                        self._session_json({"ok": True, "cleared": n})
+                        return True
+                    pin = body.get("pin") \
+                        if isinstance(body, dict) else None
+                    if not isinstance(pin, dict) or (
+                            not pin.get("reading") and
+                            not pin.get("hand")):
+                        self._session_json(
+                            {"error": "a pin needs a reading or a "
+                             "hand"}, 400)
+                        return True
+                    n = self.bridge.pin(pin)
+                    self._session_json({"ok": True, "pins": n})
                 elif tail == "focus":
                     if not isinstance(body, dict) or \
                             not body.get("id"):

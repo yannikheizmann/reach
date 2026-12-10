@@ -52,6 +52,7 @@ export class Session {
     this._ghost = null;          // where the explanation went while decoupled
     this._decSel = null;         // the page open when the reader decoupled
     this._keyBound = null;       // the Shift-F toggle
+    this._pinBound = null;       // the p key: pin what I mean
     this._pulse = null;         // the publish interval
     this._lastSent = "";        // the last published snapshot (JSON)
     this._reloadTimer = null;
@@ -105,6 +106,27 @@ export class Session {
     };
     document.addEventListener("keydown", this._keyBound,
                                {capture: true});
+    // the reader's pin: `p` freezes what they mean right now —
+    // the underline they hold and where their hand rests — onto
+    // the bridge's queue (the last ten), for the agent's
+    // reach_viewer_pins. Registered BEFORE the pause law and
+    // swallowed whole when it pins: asking a question is not
+    // taking the wheel, and a pin must never decouple the
+    // follow. It is the reader's alone — no explanation needed
+    this._pinBound = (ev) => {
+      if (ev.key !== "p" || ev.shiftKey || ev.metaKey ||
+          ev.ctrlKey || ev.altKey || ev.repeat) return;
+      const t = ev.target;
+      if (t && t.closest &&
+          t.closest("input, textarea, select, [contenteditable]"))
+        return;
+      if (!this._pin()) return;   // nothing to pin: p stays a p
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      if (this.ctx.app._hintKill) this.ctx.app._hintKill();
+    };
+    document.addEventListener("keydown", this._pinBound,
+                              {capture: true});
     // the reader's own hand pauses steering — the agent's camera
     // commands are programmatic and never raise these. The one
     // exception is the follow button itself: its press is the
@@ -795,6 +817,50 @@ export class Session {
     this._publishSoon();
   }
 
+  /** The reader's pin: freeze what they mean right now — the
+   *  underline they hold and where their hand rests — onto the
+   *  bridge's queue (the last ten), where reach_viewer_pins
+   *  picks the moments up. Returns false when there is nothing
+   *  to pin: no underline, no hand. */
+  _pin() {
+    const reading = this._readReading();
+    const hand = this._readHand();
+    if (!reading && !hand) return false;
+    fetch("/~session/pin", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({pin: {
+        page: this.ctx.app.state.selection,
+        reading, hand,
+      }}), keepalive: true}).catch(() => {});
+    this._pinPulse(reading, hand);
+    return true;
+  }
+
+  /** The pin's receipt: one rose ring where the reader stood
+   *  when they pressed the key, painted once and gone. */
+  _pinPulse(reading, hand) {
+    let x, y;
+    if (hand) {
+      x = hand.x; y = hand.y;
+    } else {
+      const s = document.getSelection();
+      const r = s && s.rangeCount
+        ? s.getRangeAt(0).getBoundingClientRect() : null;
+      if (!r || (!r.width && !r.height)) return;
+      x = r.left + r.width / 2;
+      y = r.top + r.height / 2;
+    }
+    const el = document.createElement("div");
+    el.className = "reach-pin";
+    // the individual translate property, so the pulse's scale
+    // animation grows the ring around its own center — the
+    // lesson of the wild cursor
+    el.style.translate = (x - 11).toFixed(1) + "px " +
+      (y - 11).toFixed(1) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 900);
+  }
+
   /** The reader's view, published whenever it moves. Small,
    *  rounded numbers: this is a signal, not a teleporter. */
   _snapshot() {
@@ -929,6 +995,10 @@ export class Session {
     if (this._keyBound) {
       document.removeEventListener("keydown", this._keyBound, true);
       this._keyBound = null;
+    }
+    if (this._pinBound) {
+      document.removeEventListener("keydown", this._pinBound, true);
+      this._pinBound = null;
     }
     if (this._pulse) { clearInterval(this._pulse); this._pulse = null; }
     if (this._soonTimer) {

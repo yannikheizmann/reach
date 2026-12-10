@@ -30,7 +30,11 @@ held target from a circling sweep, and what the hand hovers —
 a node, the page's lit graph, or the pane's own buttons and
 headings) are part of the published
 view, so the agent can pick them up without asking you to type
-anything. Your
+anything. You can also freeze a moment for the agent: press
+`p` and whatever you have underlined plus where your hand rests
+joins a queue of your last ten pins (`reach_viewer_pins`),
+answered together or one by one, with a rose ring as the
+receipt. Your
 first touch on the
 graph decouples
 you (the story keeps a ghost of where it goes), and one tap on the

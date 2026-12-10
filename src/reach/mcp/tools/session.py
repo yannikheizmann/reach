@@ -154,8 +154,11 @@ def reach_viewer_status():
                 "on a node. reach_viewer_reading and "
                 "reach_viewer_hand read the reader's own "
                 "answers: what they underlined and where their "
-                "hand points. reach_viewer_end closes the "
-                "explanation when the telling is over.")
+                "hand points; reach_viewer_pins reads the "
+                "moments they froze with the p key (the last "
+                "ten, clear=true empties them). reach_viewer_end"
+                " closes the explanation when the telling is "
+                "over.")
     return "\n".join(out)
 
 
@@ -301,6 +304,69 @@ def reach_viewer_hand():
                % (h.get("x"), h.get("y"), spread, h.get("region")))
     if h.get("over"):
         out.append("over: %s" % h["over"])
+    return "\n".join(out)
+
+
+@register(
+    "reach_viewer_pins",
+    """Read the reader's PINS — the moments they froze for you:
+each press of the p key in their tab captured what was
+underlined and where their hand rested, and the queue keeps
+the last ten. This is how the reader asks about several
+places at once: they pin three things while browsing, then
+say \"what are these?\" — answer about every pin, oldest
+first, and say WHICH pin you mean. Nothing pinned is an
+honest answer, not an error. Use clear=true to empty the
+queue once you have answered, so stale pins never
+masquerade as fresh questions.""",
+    [("clear", "boolean", "empty the pin queue after this "
+      "reading (default false)", False)])
+def reach_viewer_pins(clear=False):
+    res = _bridge_call("/~session/pin")
+    pins = res.get("pins") or []
+    out = []
+    if not pins:
+        out.append("no pins waiting: the reader has not pressed "
+                   "p in their tab (the queue holds the last "
+                   "ten frozen moments)")
+    else:
+        out.append("%d pin%s waiting, oldest first:"
+                   % (len(pins), "" if len(pins) == 1 else "s"))
+        for i, p in enumerate(pins, 1):
+            age = max(0, round(time.time() - (p.get("at") or 0)))
+            bits = ["pin %d (%ds ago)" % (i, age)]
+            page = p.get("page")
+            if page:
+                bits.append("page `%s`" % page)
+            out.append("  " + ", ".join(bits))
+            rd = p.get("reading")
+            if rd:
+                text = rd.get("text") or ""
+                out.append('    underlined: "%s"'
+                           % (text[:160] +
+                              ("..." if len(text) > 160 else "")))
+            h = p.get("hand")
+            if h:
+                line = ("    hand: x=%s y=%s, spread %spx, "
+                        "region %s"
+                        % (h.get("x"), h.get("y"),
+                           h.get("spread"), h.get("region")))
+                if h.get("over"):
+                    line += ", over %s" % h["over"]
+                tg = h.get("targets") or []
+                if len(tg) == 1:
+                    line += ", node `%s`" % tg[0]
+                elif tg:
+                    line += (", nodes %s"
+                             % ", ".join("`%s`" % t for t in tg[:4]))
+                out.append(line)
+            if not rd and not h:
+                out.append("    (empty moment)")
+    if clear:
+        cres = _bridge_call("/~session/pin", {"clear": True})
+        out.append("queue cleared (%d pin%s removed)"
+                   % (cres.get("cleared", 0),
+                      "" if cres.get("cleared", 0) == 1 else "s"))
     return "\n".join(out)
 
 

@@ -2129,6 +2129,8 @@ export class App {
              "dormant: no /~session bridge answered");
         skip("the root answers a pointing hand",
              "dormant: no /~session bridge answered");
+        skip("a key pins what the reader means",
+             "dormant: no /~session bridge answered");
         skip("rejoining returns to the explanation",
              "dormant: no /~session bridge answered");
         skip("rejoining replays the page hand",
@@ -2162,6 +2164,8 @@ export class App {
           skip("the reader's hand rides the view",
                "needs two visible research nodes");
           skip("the root answers a pointing hand",
+               "needs two visible research nodes");
+          skip("a key pins what the reader means",
                "needs two visible research nodes");
           skip("rejoining returns to the explanation",
                "needs two visible research nodes");
@@ -2371,6 +2375,34 @@ export class App {
                 okRoot, "targets=" +
                   JSON.stringify(hr && hr.targets) +
                   " over=" + JSON.stringify(hr && hr.over)));
+              s._mouseGone();
+            }
+            // the reader's pin: pressing p freezes the moment
+            // onto the bridge's queue — hand, over, page —
+            // receipt ring and all. The queue is the bridge's,
+            // so this reads it back over HTTP
+            {
+              s._mouseBuf.length = 0;
+              s._mouseLast = null;
+              s._mouseMove({clientX: cr.left + 60,
+                            clientY: cr.top + 60});
+              s._mouseMove({clientX: cr.left + 61,
+                            clientY: cr.top + 61});
+              document.dispatchEvent(
+                new KeyboardEvent("keydown", {key: "p"}));
+              // the pin's POST is fire-and-forget: give it a
+              // beat before reading the queue back
+              await new Promise((r) => setTimeout(r, 250));
+              const pin = await fetch("/~session/pin")
+                .then((r) => r.json())
+                .then((j) => (j.pins || []).slice(-1)[0] || null)
+                .catch(() => null);
+              const okPin = !!pin && !!pin.hand &&
+                pin.hand.region === "canvas" &&
+                Math.abs(pin.hand.x - (cr.left + 60)) <= 2 &&
+                pin.page === this.state.selection;
+              checks.push(t("a key pins what the reader means",
+                okPin, "pin=" + JSON.stringify(pin)));
               s._mouseGone();
             }
           }
