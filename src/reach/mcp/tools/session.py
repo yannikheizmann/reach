@@ -62,8 +62,9 @@ def _assert_listening(viewers, view, age):
             "steering is PAUSED (their freshest view, %.0fs old): "
             "the browser is ignoring steering commands, and nothing "
             "will move on their screen. Ask the reader to tap the "
-            "chip in the canvas's bottom-left corner back to "
-            "\"following\" — only the reader can re-enable it."
+            "rose follow button at the canvas's crown (or press "
+            "Shift-F) to rejoin the explanation where it is now — "
+            "only the reader can re-enable it."
             % (viewers, "" if viewers == 1 else "s", age))
 
 
@@ -235,7 +236,9 @@ def reach_viewer_focus(project, node, select=True):
            % (node, n.get("title") or node, res["viewers"],
               "" if res["viewers"] == 1 else "s"), ""]
     out.append("The camera glides there now (the reader's follow "
-               "must be on; their own interaction pauses it).")
+               "must be on; their own interaction pauses it, and "
+               "rejoining glides them to wherever the explanation "
+               "has gone while they were away).")
     return "\n".join(out)
 
 

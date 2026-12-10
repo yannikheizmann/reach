@@ -2062,8 +2062,8 @@ export class App {
     {
       const s = this.session;
       if (!s || !s.connected) {
-        checks.push(t("no session chip without a bridge",
-          !document.querySelector(".session-chip")));
+        checks.push(t("no follow button without a bridge",
+          !document.querySelector(".session-follow")));
         skip("the agent's focus lands like a click",
              "dormant: no /~session bridge answered");
         skip("a paused follow mutes the agent's focus",
@@ -2073,6 +2073,10 @@ export class App {
         skip("the agent's pen marks the open page",
              "dormant: no /~session bridge answered");
         skip("the agent's finger rests on a node",
+             "dormant: no /~session bridge answered");
+        skip("rejoining returns to the explanation",
+             "dormant: no /~session bridge answered");
+        skip("rejoining replays the page hand",
              "dormant: no /~session bridge answered");
       } else {
         const vis = [...this.visibleIds()].map(id => m.get(id))
@@ -2090,11 +2094,16 @@ export class App {
                "needs two visible research nodes");
           skip("the agent's finger rests on a node",
                "needs two visible research nodes");
+          skip("rejoining returns to the explanation",
+               "needs two visible research nodes");
+          skip("rejoining replays the page hand",
+               "needs two visible research nodes");
         } else {
-          checks.push(t("the session chip speaks without a tooltip",
-            !!s._chip && !s._chip.hasAttribute("title") &&
-              !!s._chip.querySelector("i") &&
-              s._chip.textContent.length > 0));
+          checks.push(t("the follow button speaks without a tooltip",
+            !!s._btn && !s._btn.hasAttribute("title") &&
+              !!s._btn.querySelector("svg") &&
+              !s._btn.textContent.trim() &&
+              !!s._btn.getAttribute("aria-label")));
           const a = vis[Math.floor(vis.length / 2)].id;
           const b = vis[0].id !== a ? vis[0].id : vis[1].id;
           const selBefore = this.state.selection;
@@ -2186,6 +2195,46 @@ export class App {
               "ok=" + okF + " onIt=" + !!onIt +
                 " muted=" + okFM + " hid=" + hid));
             s._point({action: "hide"});
+          }
+          // the follow's own law: while decoupled the reader
+          // holds still and the ghost remembers where the
+          // explanation went; rejoining glides there — the
+          // would-be position, not the reader's own
+          s._live = true;
+          s._setFollow(false);
+          const heldSel = this.state.selection;
+          s._event({type: "focus-node", id: b, select: true});
+          const heldStill = this.state.selection === heldSel;
+          const ghostSet = !!s._ghost && !!s._ghost.focus &&
+            s._ghost.focus.id === b;
+          s._setFollow(true);
+          const rejoined = this.state.selection === b;
+          checks.push(t("rejoining returns to the explanation",
+            heldStill && ghostSet && rejoined,
+            "held=" + heldStill + " ghost=" + ghostSet +
+              " rejoined=" + rejoined));
+          // and the page hand is ghosted with it: a scroll the
+          // agent spoke while the reader was away replays on
+          // rejoin, on the page it belonged to
+          const scg = s._pageScroller();
+          const scgRange = scg ? scg.scrollHeight - scg.clientHeight : 0;
+          if (!scg || scgRange < 40) {
+            skip("rejoining replays the page hand",
+                 "the open page is too short to scroll");
+          } else {
+            s._setFollow(false);
+            const top0 = scg.scrollTop;
+            s._event({type: "page-scroll", top: .8, smooth: false});
+            const pageHeld = Math.abs(scg.scrollTop - top0) < 2;
+            s._setFollow(true);
+            const sc2 = s._pageScroller();
+            const want = sc2
+              ? (sc2.scrollHeight - sc2.clientHeight) * .8 : -1;
+            const pageRejoined = !!sc2 &&
+              Math.abs(sc2.scrollTop - want) < 2;
+            checks.push(t("rejoining replays the page hand",
+              pageHeld && pageRejoined,
+              "held=" + pageHeld + " rejoined=" + pageRejoined));
           }
           if (selBefore && m.get(selBefore) &&
               selBefore !== this.state.selection)

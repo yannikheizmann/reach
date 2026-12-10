@@ -148,9 +148,10 @@ compiled update reaches the open tab without a manual reload. The
 bridge URL travels in `REACH_BRIDGE_URL` (default
 `http://127.0.0.1:8734`), so the agent and the browser can sit on
 different machines, an SSH forward apart. The reader stays in
-charge: a small chip in the corner shows when the agent may steer,
-and the reader's first touch on the graph pauses the steering until
-they tap it back on.
+charge: a follow button under the canvas crown's center button
+lights rose while the agent steers, the reader's first touch on
+the graph decouples it, and one tap (or Shift-F) rejoins the
+explanation wherever it has gone meanwhile.
 
 | Tool | Purpose |
 |---|---|

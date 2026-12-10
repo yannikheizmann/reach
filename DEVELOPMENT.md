@@ -36,7 +36,8 @@ not part of this public handoff.
   Marks paint through the CSS Custom Highlight API (ranges, never DOM
   surgery); the dot resolves its semantic targets from live DOM
   geometry every frame, so it rides the reader's camera. The follow
-  chip and the dot are the session's only visible chrome.
+  button (under the crown's center button) and the dot are the
+  session's only visible chrome.
 - `webapp/kernel/loading.js`: loading indicator; the graph becomes interactive
   only after preparation finishes.
 - `webapp/kernel/md.js`: shared Markdown/KaTeX rendering and plain-text search

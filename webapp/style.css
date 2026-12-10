@@ -254,68 +254,59 @@ body {
 #app-main:not(.rail-closed) .rail-toggle { display: none; }
 #app-main.detail-open .pane-toggle { display: none; }
 
-/* the session chip: the live bridge's one word, over the
-   canvas's bottom-left corner — the brand chip's own milk
-   glass, mirrored at the bottom edge. It exists only while a
-   serve bridge answers (kernel/session.js builds it), says
-   "following" while the agent may steer the camera, and the
-   reader's first touch turns it to "paused" — one tap turns
-   it back. The rail's opening slides it beneath the rail's
-   corner, the same .3s glide the brand chip rides */
-.session-chip {
-  position: absolute; z-index: 3;
-  left: 22px; bottom: 18px;
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 14px 9px;
-  border: none;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--bg-panel) 55%, transparent);
-  backdrop-filter: blur(14px) saturate(1.35);
-  -webkit-backdrop-filter: blur(14px) saturate(1.35);
-  box-shadow: var(--shadow);
-  color: var(--fg);
-  font-family: var(--ui, system-ui, sans-serif);
-  font-size: 12px; font-weight: 500;
-  letter-spacing: .02em;
-  cursor: pointer;
-  transition: left .3s ease, opacity .15s ease;
+/* The follow button (kernel/session.js builds it): the crown's
+   third door, under the locus — one icon, a dot held in a ring,
+   the explanation holding the reader's place. It exists only
+   while a serve bridge answers. Grey and inert while no
+   explanation runs; the first steering event lights it rose, and
+   while steering it breathes; the reader's own touch stills it —
+   the story goes on unseen — and one tap (or Shift-F) rejoins
+   mid-flight, gliding to where the explanation has gone */
+.session-follow {
+  position: absolute; right: 22px; z-index: 4;
+  top: calc(18px + 54px + 4px + 44px + 4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; width: 44px; height: 44px;
+  border: none; background: none;
+  color: var(--fg-dim);
+  opacity: .35; cursor: default;
 }
-.session-chip:focus-visible {
-  outline: 2px solid var(--fg); outline-offset: 3px; }
-.session-chip i {
-  width: 7px; height: 7px; border-radius: 99px;
-  background: var(--fg);
-  /* the dot breathes while the agent may steer — the pulse is
-     the chip's whole "live" vocabulary, no color invention */
-  animation: session-pulse 2.4s ease-in-out infinite;
+.session-follow svg { width: 18px; height: 18px; }
+.session-follow:focus-visible {
+  outline: 2px solid var(--fg); outline-offset: 2px;
+  border-radius: 8px; opacity: 1;
 }
-.session-chip.off i {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--fg);
-  animation: none;
-  opacity: .55;
+.session-follow.live {
+  opacity: 1; cursor: pointer;
+  color: var(--rose, #DA8C8C);
 }
-@keyframes session-pulse {
+.session-follow.live:not(.following) {
+  color: var(--fg-dim);
+}
+.session-follow.live:not(.following):hover { color: var(--fg); }
+.session-follow.following svg {
+  animation: session-breathe 2.4s ease-in-out infinite;
+}
+@keyframes session-breathe {
   0%, 100% { opacity: 1; }
-  50% { opacity: .35; }
+  50% { opacity: .3; }
 }
-.session-chip.off { opacity: .75; }
-.session-chip:hover { opacity: 1; }
-#app-main:not(.rail-closed) .session-chip { left: -318px; }
 
-/* The agent's finger (kernel/session.js builds it): a small red
-   dot the explanation can rest on a node, an edge, or a piece
-   of page text, with two gestures — orbit (circling a target)
-   and pulse (a "look here" flash). Fixed to the viewport because
-   targets are resolved from live DOM geometry every frame; never
-   intercepts the reader's pointer */
+/* The agent's finger (kernel/session.js builds it): a small rose
+   dot — the app's one accent — the explanation can rest on a
+   node, an edge, or a piece of page text, with two gestures —
+   orbit (circling a target) and pulse (a "look here" flash).
+   Fixed to the viewport because targets are resolved from live
+   DOM geometry every frame; never intercepts the reader's
+   pointer */
 .reach-pointer {
   position: fixed; left: 0; top: 0;
   width: 14px; height: 14px;
   margin: 0; z-index: 40;
   border-radius: 99px;
-  background: #e0313a;
-  box-shadow: 0 0 0 3px color-mix(in srgb, #e0313a 22%, transparent),
+  background: var(--rose, #DA8C8C);
+  box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--rose, #DA8C8C) 22%, transparent),
     0 1px 6px rgba(0, 0, 0, .3);
   pointer-events: none;
   transition: transform .25s ease;
@@ -327,8 +318,11 @@ body {
   content: "";
   position: absolute; inset: -3px;
   border-radius: 99px;
-  border: 2px solid #e0313a;
-  animation: reach-pulse .9s ease-out 3;
+  border: 2px solid var(--rose, #DA8C8C);
+  /* forwards: the last frame is opacity 0, and it must STAY
+     there — without a fill mode the ring snaps back to full
+     opacity when the flash ends and rides the dot forever */
+  animation: reach-pulse .9s ease-out 3 forwards;
 }
 @keyframes reach-pulse {
   from { transform: scale(1); opacity: .9; }
@@ -1919,19 +1913,29 @@ text.hit-ink { fill: var(--fg, #2A0000); }
     width: calc(clamp(34px, 9vw, 46px) / 3);
     height: calc(clamp(34px, 9vw, 46px) / 3);
   }
+  /* the follow button rides the same column, a breath under the
+     locus, at the phone's own height and icon scale */
+  .session-follow {
+    top: calc(14px + 2 * clamp(34px, 9vw, 46px) + 8px);
+    right: 16px; height: clamp(34px, 9vw, 46px);
+  }
+  .session-follow svg {
+    width: calc(clamp(34px, 9vw, 46px) / 3);
+    height: calc(clamp(34px, 9vw, 46px) / 3);
+  }
   /* the bar clears the WHOLE crown stack: find, then home,
-     then the bar. The old value stood on the home button's
-     own band (the bar's z 150 over the button's z 4, the
-     button buried beneath the open bar, its top sliver
-     alone peeking out). On a canvas too narrow to sit
-     beside anything the midline law has no meaning —
-     clearing the stack is the phone's own form of it */
+     then follow, then the bar. The old value stood on the home
+     button's own band (the bar's z 150 over the button's z 4,
+     the button buried beneath the open bar, its top sliver
+     alone peeking out). On a canvas too narrow to sit beside
+     anything the midline law has no meaning — clearing the
+     stack is the phone's own form of it */
   .graph-find {
-    top: calc(14px + 2 * clamp(34px, 9vw, 46px) + 12px);
+    top: calc(14px + 3 * clamp(34px, 9vw, 46px) + 16px);
     /* the phone's bar tops the stack by its TOP edge, not its
        center: the -50% y the desktop's midline speaks is
-       un-done here, so the 12px gap breathes between the
-       home button's own bottom and the bar's true top. And
+       un-done here, so the 16px gap breathes between the
+       follow button's own bottom and the bar's true top. And
        the desktop's beside-the-glass anchor gives way to the
        phone's own centered dialect: the bar opens in the
        clear band beneath the whole crown stack, not beside a

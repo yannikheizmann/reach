@@ -26,10 +26,15 @@
  *     an agent's "what does THIS mean", and the only honest
  *     way for the agent to verify what its commands did.
  *
- *   - the follow chip: agent steering is ON until the reader
- *     touches the graph (pointer, wheel, key) — then it pauses,
- *     visibly, one tap from resuming. The reader always wins;
- *     the published state says which way it stands.
+ *   - the follow button: the crown's third door, under the
+ *     locus. Grey while no explanation runs; the first steering
+ *     event lights it rose and it breathes while it steers.
+ *     The reader's first touch (pointer, wheel, key) decouples
+ *     — the camera stays theirs — while a ghost keeps walking
+ *     the explanation's path; one tap on the button (or ⇧F)
+ *     rejoins mid-flight, gliding to where they would be had
+ *     they kept following. The reader always wins; the
+ *     published state says which way it stands.
  */
 export class Session {
   /** @param ctx the kernel ctx {bus, app, els, ...} */
@@ -37,8 +42,12 @@ export class Session {
     this.ctx = ctx;
     this.connected = false;
     this.follow = true;          // agent steering on until the reader acts
+    this._live = false;          // an explanation has begun steering
     this._es = null;
-    this._chip = null;
+    this._btn = null;            // the crown's follow button
+    this._ghost = null;          // where the explanation went while decoupled
+    this._decSel = null;         // the page open when the reader decoupled
+    this._keyBound = null;       // the Shift-F toggle
     this._pulse = null;         // the publish interval
     this._lastSent = "";        // the last published snapshot (JSON)
     this._reloadTimer = null;
@@ -66,7 +75,28 @@ export class Session {
       try { this._event(JSON.parse(m.data)); } catch (e) { /* ignore */ }
     };
     this._es.onerror = () => this._teardown();   // server gone: dormant
-    this._buildChip();
+    // Shift-F toggles the follow. Registered BEFORE the pause
+    // law below, and this one key is swallowed whole — it is a
+    // toggle, never the reader taking the wheel; any other key
+    // still pauses, as any touch does. A typed F inside an
+    // editable field belongs to the field, never to us
+    this._keyBound = (ev) => {
+      if (ev.key !== "F" || !ev.shiftKey ||
+          ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      const t = ev.target;
+      if (t && t.closest &&
+          t.closest("input, textarea, select, [contenteditable]"))
+        return;
+      if (!this._live) return;   // no explanation, no toggle
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      // the stop above also hushes the app's key listeners, so
+      // the follow button's own hover card dies by our hand
+      if (this.ctx.app._hintKill) this.ctx.app._hintKill();
+      this._setFollow(!this.follow);
+    };
+    document.addEventListener("keydown", this._keyBound,
+                               {capture: true});
     // the reader's own hand pauses steering — the agent's camera
     // commands are programmatic and never raise these
     const pause = () => this._setFollow(false);
@@ -76,27 +106,62 @@ export class Session {
       [document, "keydown", {capture: true}],
     ]) tgt.addEventListener(ev, pause, opts);
     this._pulse = setInterval(() => this._publish(), 1500);
+    this._buildButton();
     this._publish();
   }
 
   /** One bridge event. data-updated: one debounced reload per
    *  rebuild burst (the watcher already debounces; this keeps a
-   *  slow SSE gap from stacking). focus-node: the glide.
-   *  page-scroll: the agent's hand on the open page. */
+   *  slow SSE gap from stacking). The four steering events each
+   *  begin the explanation (the button wakes); focus-node and
+   *  page-scroll are also the ghost's bread while the reader is
+   *  decoupled — the would-be position rejoining returns to.
+   *  page-mark and page-point are ephemeral and never ghosted. */
   _event(e) {
     if (!e || !e.type) return;
     if (e.type === "data-updated") {
       if (this._reloadTimer) return;
       this._reloadTimer = setTimeout(() => location.reload(), 400);
     } else if (e.type === "focus-node") {
+      this._goLive();
+      if (!this.follow) {
+        // decoupled: remember where the explanation went, never
+        // move the reader. Rejoining glides here — to where they
+        // would be had they kept following
+        this._ghost = {focus: {id: e.id, select: e.select !== false}};
+        return;
+      }
       this._focus(e.id, e.select !== false);
     } else if (e.type === "page-scroll") {
+      this._goLive();
+      if (!this.follow) {
+        // the scroll walks the page the explanation is on: the
+        // last focused page, or — while no focus intervened —
+        // the page the reader was reading when they decoupled
+        if (this._ghost) this._ghost.scroll = e;
+        else this._ghost = {sel: this._decSel, scroll: e};
+        return;
+      }
       this._scroll(e);
     } else if (e.type === "page-mark") {
+      this._goLive();
       this._mark(e);
     } else if (e.type === "page-point") {
+      this._goLive();
       this._point(e);
     }
+  }
+
+  /** The explanation has begun: the button wakes from grey to
+   *  rose, and following arms itself — the reader never has to
+   *  arm anything to be told a story. Once live, forever live:
+   *  a story pauses and resumes but never un-begins. */
+  _goLive() {
+    if (this._live) return;
+    this._live = true;
+    this.follow = true;
+    this._paintButton();
+    this._publish();
   }
 
   /** The agent's page hand, with the same law as focus: only
@@ -462,43 +527,72 @@ export class Session {
     if (this.follow === on) return;
     this.follow = on;
     // the reader took the wheel: the agent's finger leaves the
-    // canvas (its marks stay — they are annotations, not steering)
-    if (!on && this._pointer) {
-      this._pointer = null;
-      if (this._dot) this._dot.style.display = "none";
+    // canvas (its marks stay — they are annotations, not
+    // steering), the ghost starts fresh, and the page the
+    // reader leaves open is remembered — the explanation may
+    // still be walking it
+    if (!on) {
+      this._decSel = this.ctx.app.state.selection;
+      this._ghost = null;
+      if (this._pointer) {
+        this._pointer = null;
+        if (this._dot) this._dot.style.display = "none";
+      }
+    } else if (this._ghost) {
+      // rejoin: glide to where the explanation is NOW — where
+      // the reader would be had they never left. The ghost is
+      // spent doing it; a fresh decoupling starts a fresh ghost
+      const g = this._ghost;
+      this._ghost = null;
+      if (g.focus) this._focus(g.focus.id, g.focus.select);
+      else if (g.sel && this.ctx.app.state.model &&
+               this.ctx.app.state.model.get(g.sel))
+        this.ctx.app.select(g.sel);
+      if (g.scroll) this._scroll(g.scroll);
     }
-    if (this._chip) this._paintChip();
+    this._paintButton();
     this._publish();
   }
 
-  /** The chip: the session's one visible word. ON says the
-   *  agent may steer; the reader's first touch turns it OFF,
-   *  and one tap turns it back on. */
-  _buildChip() {
+  /** The follow button: the crown's third door, under the
+   *  locus. One icon — a dot held in a ring, the explanation
+   *  holding the reader's place. Grey while no explanation
+   *  runs; live and rose it breathes while steering; the
+   *  reader's own touch stills it, and one tap (or Shift-F)
+   *  rejoins mid-flight. The hover card is the app's own,
+   *  never the platform's grey tooltip. */
+  _buildButton() {
     const b = document.createElement("button");
-    b.className = "session-chip";
-    b.setAttribute("aria-pressed", "true");
+    b.className = "session-follow";
+    b.innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18" ` +
+      `aria-hidden="true"><circle cx="9" cy="9" r="2.4" ` +
+      `fill="currentColor"/><circle cx="9" cy="9" r="6.3" ` +
+      `fill="none" stroke="currentColor" stroke-width="1.3"/></svg>`;
     b.addEventListener("click", (e) => {
       e.stopPropagation();
-      this._setFollow(!this.follow);
+      if (this._live) this._setFollow(!this.follow);
     });
-    this.ctx.els.main.appendChild(b);
-    this._chip = b;
-    this._paintChip();
+    this.ctx.els.canvas.appendChild(b);
+    this._btn = b;
+    this.ctx.app._hintBind(b, () => !this._live
+      ? "no explanation running"
+      : this.follow
+        ? "following the explanation"
+        : "decoupled — rejoin where it is now",
+      "your touch decouples; this button or Shift-F rejoins");
+    this._paintButton();
   }
 
-  _paintChip() {
-    if (!this._chip) return;
-    this._chip.classList.toggle("off", !this.follow);
-    this._chip.setAttribute("aria-pressed", String(this.follow));
-    this._chip.innerHTML = this.follow
-      ? `<i></i>following`
-      : `<i></i>paused`;
-    // aria-label, never a title attribute: the app bans native
-    // tooltips everywhere (?selftest=1 enforces it)
-    this._chip.setAttribute("aria-label", this.follow
-      ? "the agent may steer this view — your touch pauses it"
-      : "agent steering paused — tap to let it steer again");
+  _paintButton() {
+    if (!this._btn) return;
+    this._btn.classList.toggle("live", this._live);
+    this._btn.classList.toggle("following", this._live && this.follow);
+    this._btn.setAttribute("aria-pressed", String(this.follow));
+    this._btn.setAttribute("aria-label", !this._live
+      ? "no explanation running"
+      : this.follow
+        ? "following the agent's explanation — your touch decouples"
+        : "decoupled from the explanation — rejoin where it is now");
   }
 
   /** The bridge went away: everything folds back to the static
@@ -507,6 +601,10 @@ export class Session {
   _teardown() {
     this.connected = false;
     if (this._es) { this._es.close(); this._es = null; }
+    if (this._keyBound) {
+      document.removeEventListener("keydown", this._keyBound, true);
+      this._keyBound = null;
+    }
     if (this._pulse) { clearInterval(this._pulse); this._pulse = null; }
     if (this._soonTimer) {
       clearTimeout(this._soonTimer); this._soonTimer = null; }
@@ -514,7 +612,7 @@ export class Session {
       cancelAnimationFrame(this._ptFrame); this._ptFrame = null; }
     if (this._dot) { this._dot.remove(); this._dot = null; }
     this._clearMarks();
-    if (this._chip) { this._chip.remove(); this._chip = null; }
+    if (this._btn) { this._btn.remove(); this._btn = null; }
     delete window.__reachSession;
   }
 }

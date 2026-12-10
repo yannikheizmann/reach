@@ -15,12 +15,15 @@ from disk.
 With `--serve --watch` the tab stays live: every quiet change to the
 project recompiles and reaches the open browser, which reloads and
 lands exactly where you stood (selected node, open world, rail
-fold). While a serve process answers, a small chip at the canvas's
-bottom-left corner also appears: it says when an agent may steer
-your camera, walk and highlight the open page, and rest a dot on
-the graph, and your first touch on the graph pauses the steering
-until you tap the chip back on. On static hosting, none of this
-exists: the page is just the compiled graph.
+fold). While a serve process answers, a follow button also appears
+under the canvas crown's center button: grey until an agent starts
+steering, rose and breathing while an explanation runs. The agent
+may then glide your camera, walk and highlight the open page, and
+rest a dot on the graph; your first touch on the graph decouples
+you (the story keeps a ghost of where it goes), and one tap on the
+button, or Shift-F, rejoins it exactly where it has arrived. On
+static hosting, none of this exists: the page is just the compiled
+graph.
 
 The recordings below use the Deep Learning example. The
 [live demo](demo/) uses the Transformer example; both are included

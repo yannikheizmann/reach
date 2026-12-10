@@ -436,7 +436,8 @@ class ViewerToolsTest(unittest.TestCase):
         msg = str(ctx.exception)
         self.assertIn("PAUSED", msg)
         self.assertIn("nothing will move", msg)
-        self.assertIn("chip", msg)
+        self.assertIn("follow button", msg)
+        self.assertIn("Shift-F", msg)
 
     def test_status_names_the_pause_in_its_summary(self):
         self.srv.bridge.set_view(
