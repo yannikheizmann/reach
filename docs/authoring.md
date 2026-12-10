@@ -156,6 +156,8 @@ A topic's videos open as its watchlist, and each row leads to the
 video's own page with the player, the speaker and the note. Videos
 are optional per topic, exactly as literature is.
 
+<video src="assets/demo/clips/videos.mp4" poster="assets/demo/clips/videos.png" autoplay loop muted playsinline aria-label="Backpropagation's videos as a graph: three recordings on a ring, two of them under their speaker's bracket; clicking one opens its page with the speaker, the note and the embedded player."></video>
+
 ## Relations
 
 Each node has one place in the tree. Relations to nodes in other

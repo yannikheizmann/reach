@@ -26,7 +26,7 @@ before the camera moves, so you always see what was clicked. Your
 own answers travel the other way: the text you underline on the
 open page (`reach_viewer_reading`) and where your hand rests or
 roams (`reach_viewer_hand`, with the position's spread telling a
-held target from a circling sweep, and what the hand hovers —
+held target from a circling sweep, and what the hand hovers:
 a node, the page's lit graph, or the pane's own buttons and
 headings) are part of the published
 view, so the agent can pick them up without asking you to type
@@ -48,6 +48,8 @@ silent for five minutes, the button goes grey until the next
 story begins. On
 static hosting, none of this exists: the page is just the compiled
 graph.
+
+<video src="assets/demo/clips/session.mp4" poster="assets/demo/clips/session.png" autoplay loop muted playsinline aria-label="An agent steers the reader's view: the camera glides to Attention and its page opens, a phrase is highlighted, and a dot circles the Transformers node. The reader then underlines a phrase, pins it with the p key and rings for the agent with the a key."></video>
 
 The recordings below use the Deep Learning example. The
 [live demo](demo/) uses the Transformer example; both are included
@@ -87,7 +89,7 @@ hovered.
 
 ## Search
 
-<video src="assets/demo/clips/search.mp4" poster="assets/demo/clips/search.png" autoplay loop muted playsinline aria-label="Typing attention highlights the matches; Enter walks from one match to the next; the scope button lists the searched fields."></video>
+<video src="assets/demo/clips/search.mp4" poster="assets/demo/clips/search.png" autoplay loop muted playsinline aria-label="The glass opens the search; typing attention highlights the matches; Enter walks from one match to the next; the scope button lists the searched fields."></video>
 
 The search lives behind a magnifier glass at the canvas's crown,
 at every width the same door. Clicking the glass opens the bar and
@@ -100,7 +102,8 @@ The search field highlights matches as you type and dims everything
 else. The counter shows the number of matches.
 
 - Enter or the arrow keys move between matches. Each match shows the
-  matching text in context.
+  matching text in context, with its math typeset. A match inside a
+  formula highlights the whole formula.
 - The scope button next to the field selects what is searched:
   `title`, `summary` (node bodies), and `abstract` (paper
   abstracts). By default, everything except abstracts is searched.
@@ -154,6 +157,8 @@ underneath it.
   watchlist rows.
 
 <video src="assets/demo/clips/literature.mp4" poster="assets/demo/clips/literature.png" autoplay loop muted playsinline aria-label="A literature graph; clicking a paper opens its page with authors, abstract and PDF."></video>
+
+<video src="assets/demo/clips/videos.mp4" poster="assets/demo/clips/videos.png" autoplay loop muted playsinline aria-label="Backpropagation's videos page: three recordings on a ring, grouped by speaker; clicking one opens its page with the note and the player."></video>
 - **Sections** such as relations and PDF remember whether they are
   open, per node.
 - **Context menus** on search results and relations offer *open in
