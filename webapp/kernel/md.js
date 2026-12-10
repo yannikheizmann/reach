@@ -130,8 +130,69 @@ export function md(src, opts) {
  *  One face of the one rendering: the marks render, then fall
  *  away, and the words remain */
 export function mdText(src) {
-  if (src == null || src === "") return "";
+  return mdSearch(src).text;
+}
+
+/** One formula, typeset inline — the voice a card's breath
+ *  speaks its math in. Without KaTeX the source stands in,
+ *  escaped: plain words, never markup */
+export function mdMath(tex) {
+  if (!window.katex) return escH(tex);
+  try { return renderMath(tex, false); } catch (e) { return escH(tex); }
+}
+
+/** The plain wording AND where its math lives: `text` is what
+ *  a search matches and a match window slices; `math` lists
+ *  each formula's range in that text with its source, so a
+ *  window can typeset the formula instead of spelling it.
+ *
+ *  KaTeX answers one formula in three layers — the MathML a
+ *  screen reader hears, an annotation that keeps the TeX
+ *  source, and the spans the eye sees. Reading all of them as
+ *  text says the formula three times, raw TeX in the middle;
+ *  here it is read ONCE, in the MathML's words */
+export function mdSearch(src) {
+  if (src == null || src === "") return { text: "", math: [] };
   const d = document.createElement("div");
-  d.innerHTML = md(src, { inline: true });
-  return (d.textContent || "").replace(/\s+/g, " ").trim();
+  const html = md(src, { inline: true });
+  d.innerHTML = html;
+  // most text carries no math at all: its words are simply the
+  // element's own — no walk, the path a large corpus stays on
+  if (!html.includes('class="katex'))
+    return { text: (d.textContent || "").replace(/\s+/g, " ").trim(),
+             math: [] };
+  let text = "";
+  const math = [];
+  // whitespace folds as the words arrive, so every offset
+  // recorded on the way stays true in the finished text
+  const put = (t) => {
+    t = t.replace(/\s+/g, " ");
+    if (!text || text.endsWith(" ")) t = t.replace(/^ /, "");
+    text += t;
+  };
+  const walk = (el) => {
+    for (const c of el.childNodes) {
+      if (c.nodeType === 3) put(c.nodeValue);
+      else if (c.nodeType !== 1) continue;
+      else if (c.classList.contains("katex")) {
+        const note = c.querySelector(
+          'annotation[encoding="application/x-tex"]');
+        const said = c.querySelector(".katex-mathml");
+        let words = "";
+        if (said) {
+          const heard = said.cloneNode(true);
+          for (const a of heard.querySelectorAll("annotation")) a.remove();
+          words = heard.textContent || "";
+        }
+        const s = text.length;
+        put(words || (note && note.textContent) || "");
+        if (note && text.length > s)
+          math.push({ s, e: text.length, tex: note.textContent });
+      } else walk(c);
+    }
+  };
+  walk(d);
+  text = text.replace(/ $/, "");
+  for (const m of math) m.e = Math.min(m.e, text.length);
+  return { text, math: math.filter((m) => m.e > m.s) };
 }

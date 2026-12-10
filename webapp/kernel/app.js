@@ -16,7 +16,7 @@
  */
 
 import { kinds } from "../core/kinds.js";
-import { md, mdText } from "./md.js";
+import { md, mdText, mdMath, mdSearch } from "./md.js";
 import { Loading } from "./loading.js";
 import { scopeWording, scopeMount, scopeCard } from "./findbar.js";
 import { Session } from "./session.js";
@@ -1499,6 +1499,32 @@ export class App {
         tx === "Backtranslation Turning monolingual text " +
           "synthetic-parallel — a trick reused.",
         tx.slice(0, 60)));
+      // math is said ONCE in the search's wording — never its
+      // three KaTeX layers, never raw TeX — and the match
+      // window typesets it, the hover card's own way
+      const ms = mdSearch("Area is $\\pi r^2$ for a disc.");
+      const said = ms.math[0]
+        ? ms.text.slice(ms.math[0].s, ms.math[0].e) : "";
+      checks.push(t("search reads a formula once, without its source",
+        !window.katex || (ms.math.length === 1 &&
+          !ms.text.includes("\\") &&
+          ms.text.split(said).length === 2 &&
+          ms.math[0].tex === "\\pi r^2" &&
+          ms.text.startsWith("Area is ") &&
+          ms.text.endsWith(" for a disc.")),
+        JSON.stringify(ms).slice(0, 120)));
+      const at = ms.text.indexOf("disc");
+      const wt = this._searchWinText(
+        { text: ms.text, math: ms.math, s: at, e: at + 4 },
+        (x) => x);
+      const wm = ms.math[0] ? this._searchWinText(
+        { text: ms.text, math: ms.math,
+          s: ms.math[0].s, e: ms.math[0].s + 1 }, (x) => x) : "";
+      checks.push(t("the match window typesets its math",
+        !window.katex || (wt.includes('class="katex"') &&
+          wt.includes("<mark>disc</mark>") &&
+          /<mark><span class="katex">/.test(wm)),
+        wt.replace(/<[^>]+>/g, "").slice(0, 80)));
       // a regular node whose breath carries a real ** pair —
       // never a literature one (its group is a badge); a stray
       // unmatched ** is honest markup, not a rendering failure
@@ -2992,10 +3018,10 @@ export class App {
     const m = this.state.model;
     const fld = [];
     if (this._searchFields.has("title"))
-      fld.push(["Title", this._searchText(n, "title",
+      fld.push(["Title", ...this._searchEntry(n, "title",
         n.paperTitle || n.title || "")]);
     if (this._searchFields.has("summary"))
-      fld.push(["Summary", this._searchText(n, "summary", n.docText || "")]);
+      fld.push(["Summary", ...this._searchEntry(n, "summary", n.docText || "")]);
     if (this._searchFields.has("abstract")) {
       // every special bundle's records speak through their
       // owner: a paper's abstract, a video's note body — the
@@ -3015,7 +3041,7 @@ export class App {
               .replace(/^(?:#[^\n]*\n+)+/, "");
           if (deep)
             fld.push(["Abstract",
-              this._searchText(rn, "abstract", deep)]);
+              ...this._searchEntry(rn, "abstract", deep)]);
         }
       }
     }
@@ -3028,6 +3054,12 @@ export class App {
    * identities so edited content or newly available vendors cannot stale
    * the result. Weak keys let a replaced model be collected. */
   _searchText(node, field, source) {
+    return this._searchEntry(node, field, source)[0];
+  }
+
+  /** the field's wording and where its math lives: [text, math].
+   *  The match reads the text; the window typesets the math */
+  _searchEntry(node, field, source) {
     if (!this._searchTextCache || this._searchMarked !== window.marked ||
         this._searchKatex !== window.katex) {
       this._searchTextCache = new WeakMap();
@@ -3038,10 +3070,10 @@ export class App {
     if (!fields) this._searchTextCache.set(node, fields = new Map());
     let value = fields.get(field);
     if (!value || value.source !== source) {
-      value = { source, text: mdText(source) };
+      value = { source, ...mdSearch(source) };
       fields.set(field, value);
     }
-    return value.text;
+    return [value.text, value.math];
   }
 
   /** Prepare the exact same search text during idle time, one field at
@@ -3115,11 +3147,11 @@ export class App {
     for (const n of m.nodes()) {
       if (!vis.has(n.id) || !this._searchCandidate(n)) continue;
       let carried = 0;
-      for (const [label, text] of this._searchTexts(n)) {
+      for (const [label, text, math] of this._searchTexts(n)) {
         const T = (text || "").toLowerCase();
         let i = T.indexOf(q);
         while (i >= 0) {
-          occ.push({ id: n.id, label, text, s: i, e: i + q.length });
+          occ.push({ id: n.id, label, text, math, s: i, e: i + q.length });
           carried++;
           i = T.indexOf(q, i + q.length);
         }
@@ -3222,6 +3254,38 @@ export class App {
    *  landed; a hover raises it at once. Wandering never lays
    *  it down — the x and Escape end it, a new hit re-aims it
    *  (the lit findwin's law) */
+  /** the window's breath: the words around the landing, the
+   *  landing wearing the rose — and the math TYPESET, the
+   *  hover card's own way, never spelled out. A formula is one
+   *  thing: the window's edge never cuts through it, and a
+   *  landing inside it lights the whole formula */
+  _searchWinText(o, esc) {
+    const text = o.text, math = o.math || [];
+    let a = Math.max(0, o.s - 60), b = Math.min(text.length, o.e + 90);
+    for (const m of math) {
+      if (m.s < a && a < m.e) a = m.s;
+      if (m.s < b && b < m.e) b = m.e;
+    }
+    let html = a > 0 ? "… " : "", i = a;
+    const plain = (s, e) => {
+      if (e <= s) return;
+      const ms = Math.max(s, o.s), me = Math.min(e, o.e);
+      html += ms < me
+        ? esc(text.slice(s, ms)) + `<mark>${esc(text.slice(ms, me))}</mark>` +
+          esc(text.slice(me, e))
+        : esc(text.slice(s, e));
+    };
+    for (const m of math) {
+      if (m.e <= a || m.s >= b) continue;
+      plain(i, m.s);
+      const set = mdMath(m.tex);
+      html += m.s < o.e && m.e > o.s ? `<mark>${set}</mark>` : set;
+      i = m.e;
+    }
+    plain(i, b);
+    return html + (b < text.length ? " …" : "");
+  }
+
   _searchWinShow(o, settle = 0) {
     this._searchWinKill();
     const s = this.state.search;
@@ -3241,11 +3305,7 @@ export class App {
         `<span class="lit-card-a">in ${esc(o.label)}</span>` +
         `<span class="lit-findwin-c">${mine} hit` +
         `${mine === 1 ? "" : "s"}</span></div>` +
-        `<div class="lit-findwin-t">${o.s > 60 ? "… " : ""}` +
-        `${esc(o.text.slice(Math.max(0, o.s - 60), o.s))}` +
-        `<mark>${esc(o.text.slice(o.s, o.e))}</mark>` +
-        `${esc(o.text.slice(o.e, o.e + 90))}` +
-        `${o.e + 90 < o.text.length ? " …" : ""}</div>` +
+        `<div class="lit-findwin-t">${this._searchWinText(o, esc)}</div>` +
         `<span class="lit-findwin-open">page ↗</span>`;
       this._els.canvas.appendChild(win);
       // the page navigator speaks the pane's whole tab
