@@ -1,0 +1,23 @@
+[
+  {
+    "key": "sanderson-2017-backpropagation",
+    "title": "Backpropagation, intuitively | Deep Learning Chapter 3",
+    "url": "https://www.youtube.com/watch?v=Ilg3gGewQ5U",
+    "speaker": "Grant Sanderson",
+    "year": 2017
+  },
+  {
+    "key": "sanderson-2017-backpropagation-calculus",
+    "title": "Backpropagation calculus | Deep Learning Chapter 4",
+    "url": "https://www.youtube.com/watch?v=tIeHLnjs5U8",
+    "speaker": "Grant Sanderson",
+    "year": 2017
+  },
+  {
+    "key": "karpathy-2022-micrograd",
+    "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+    "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    "speaker": "Andrej Karpathy",
+    "year": 2022
+  }
+]

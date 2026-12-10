@@ -29,6 +29,12 @@ official API. Publication venues and years refer to the identified
 versions; preprints are labeled as such. Citation edges are included only
 when the referenced title is verified in the citing work's source text.
 
+Videos are a watchlist, not sources: no claim on a topic's page rests on
+one. Each title, channel and year is read from the video's own public
+page. A note states only what the video's title, chapter list or
+description supports, in original wording. Some recordings are newer than
+the 2023 bound on the literature, because they explain earlier work.
+
 ## Boundaries
 
 This is an educational account, not a current model leaderboard. It omits

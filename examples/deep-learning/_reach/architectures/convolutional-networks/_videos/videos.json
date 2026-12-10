@@ -1,0 +1,16 @@
+[
+  {
+    "key": "sanderson-2022-convolution",
+    "title": "But what is a convolution?",
+    "url": "https://www.youtube.com/watch?v=KuXjwB4LzSA",
+    "speaker": "Grant Sanderson",
+    "year": 2022
+  },
+  {
+    "key": "stanford-2017-convolutional-networks",
+    "title": "Lecture 5 | Convolutional Neural Networks",
+    "url": "https://www.youtube.com/watch?v=bNb2fEVKeEo",
+    "speaker": "Stanford CS231n",
+    "year": 2017
+  }
+]

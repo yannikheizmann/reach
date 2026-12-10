@@ -1,0 +1,16 @@
+[
+  {
+    "key": "karpathy-2023-build-gpt",
+    "title": "Let's build GPT: from scratch, in code, spelled out.",
+    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "speaker": "Andrej Karpathy",
+    "year": 2023
+  },
+  {
+    "key": "karpathy-2024-reproduce-gpt2",
+    "title": "Let's reproduce GPT-2 (124M)",
+    "url": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+    "speaker": "Andrej Karpathy",
+    "year": 2024
+  }
+]

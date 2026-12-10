@@ -1,0 +1,16 @@
+[
+  {
+    "key": "sanderson-2024-attention",
+    "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+    "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+    "speaker": "Grant Sanderson",
+    "year": 2024
+  },
+  {
+    "key": "kilcher-2017-attention-is-all-you-need",
+    "title": "Attention Is All You Need",
+    "url": "https://www.youtube.com/watch?v=iDulhoQ2pro",
+    "speaker": "Yannic Kilcher",
+    "year": 2017
+  }
+]
