@@ -19,6 +19,7 @@ import { kinds } from "../core/kinds.js";
 import { md, mdText } from "./md.js";
 import { Loading } from "./loading.js";
 import { scopeWording, scopeMount, scopeCard } from "./findbar.js";
+import { Session } from "./session.js";
 
 export class EventBus {
   constructor() { this._subs = new Map(); }
@@ -321,6 +322,11 @@ export class App {
     this.bus.on("node:toggle-collapse", ({ id }) =>
       this.toggleCollapse(id));
     this.bus.on("canvas:background-click", () => this.select(null));
+    // 7b. the live session channel — the agent/reader bridge
+    // (reach --serve --watch). Dormant on static hosting: the
+    // probe inside mount() answers and nothing else happens.
+    this.session = new Session(this.ctx);
+    this.session.mount();
     Loading.stage("Drawing graph…", 3);
     await Loading.paint();
     this._update("boot");
@@ -1518,6 +1524,49 @@ export class App {
               { bubbles: true }));
         }
       }
+      // the clamp's edge, measured: a summary carrying math
+      // paints ink taller than its line's slot, and the engine's
+      // count-times-stride clamp arithmetic would slice the last
+      // visible line in half — fitClamp sizes the clip past the
+      // real ink instead, so no line ever arrives cut
+      {
+        const mathN = m.nodes().find((n) => {
+          if (n.kind === "literature" ||
+              !/\$[^$]+\$/.test(breath(n))) return false;
+          const g = this._els.canvas.querySelector(
+            `svg g[data-id="${CSS.escape(n.id)}"]:not(.badge)`);
+          return !!g && g.getBoundingClientRect().width > 0;
+        });
+        if (!mathN) {
+          skip("the hover card's last line never arrives cut",
+            "no math-bearing node is on screen");
+        } else {
+          const g = this._els.canvas.querySelector(
+            `svg g[data-id="${CSS.escape(mathN.id)}"]:not(.badge)`);
+          g.dispatchEvent(new PointerEvent("pointerover",
+            { bubbles: true }));
+          const card = document.querySelector(".lit-card .lit-card-s");
+          let edge = "no card";
+          if (card) {
+            const clip = card.getBoundingClientRect().bottom;
+            edge = "clean edge";
+            const walk = document.createTreeWalker(card,
+              NodeFilter.SHOW_TEXT);
+            for (let tn; (tn = walk.nextNode()); ) {
+              const rg = document.createRange();
+              rg.selectNodeContents(tn);
+              for (const r of rg.getClientRects())
+                if (r.width > 0 && r.top < clip - .5 &&
+                    r.bottom > clip + .5) edge = "sliced";
+            }
+          }
+          checks.push(t("the hover card's last line never arrives cut",
+            !!card && edge === "clean edge", edge));
+          this.renderer.g.ownerSVGElement
+            .dispatchEvent(new PointerEvent("pointerleave",
+              { bubbles: true }));
+        }
+      }
     }
     // the tab's own card: a name the strip cut short is told
     // whole on hover — the app's card, never the platform's
@@ -2048,6 +2097,419 @@ export class App {
       if (sel0 && sel0 !== this.state.selection &&
         m.get(sel0)) this.select(sel0);
     }
+    // the live session channel (kernel/session.js): exercised
+    // only where a bridge answers (reach --serve --watch). A
+    // static host must leave the session asleep — that much is
+    // always checked; the steering checks skip when dormant,
+    // the way the graph-shape checks skip on a small project
+    {
+      const s = this.session;
+      if (!s || !s.connected) {
+        checks.push(t("no follow button without a bridge",
+          !document.querySelector(".session-follow")));
+        skip("the agent's focus lands like a click",
+             "dormant: no /~session bridge answered");
+        skip("the click's echo vibrates where the agent clicked",
+             "dormant: no /~session bridge answered");
+        skip("the agent's finger blinks where it lands",
+             "dormant: no /~session bridge answered");
+        skip("a paused follow mutes the agent's focus",
+             "dormant: no /~session bridge answered");
+        skip("the agent's scroll walks the open page",
+             "dormant: no /~session bridge answered");
+        skip("the agent's pen marks the open page",
+             "dormant: no /~session bridge answered");
+        skip("the agent's pen lifts a single mark",
+             "dormant: no /~session bridge answered");
+        skip("the agent's finger rests on a node",
+             "dormant: no /~session bridge answered");
+        skip("the reader's underline rides the view",
+             "dormant: no /~session bridge answered");
+        skip("the reader's hand rides the view",
+             "dormant: no /~session bridge answered");
+        skip("the root answers a pointing hand",
+             "dormant: no /~session bridge answered");
+        skip("a key pins what the reader means",
+             "dormant: no /~session bridge answered");
+        skip("the a key rings for the agent",
+             "dormant: no /~session bridge answered");
+        skip("answering marks without removing",
+             "dormant: no /~session bridge answered");
+        skip("rejoining returns to the explanation",
+             "dormant: no /~session bridge answered");
+        skip("rejoining replays the page hand",
+             "dormant: no /~session bridge answered");
+        skip("the closing word stills the button",
+             "dormant: no /~session bridge answered");
+      } else {
+        const vis = [...this.visibleIds()].map(id => m.get(id))
+          .filter(n => n && n.kind !== "literature" &&
+            n.kind !== "video" && n.id !== m.rootId() &&
+            !this.registry.resolve("Layouter").isAttribute(m, n.id));
+        if (vis.length < 2) {
+          skip("the agent's focus lands like a click",
+               "needs two visible research nodes");
+          skip("the click's echo vibrates where the agent clicked",
+               "needs two visible research nodes");
+          skip("the agent's finger blinks where it lands",
+               "needs two visible research nodes");
+          skip("a paused follow mutes the agent's focus",
+               "needs two visible research nodes");
+          skip("the agent's scroll walks the open page",
+               "needs two visible research nodes");
+          skip("the agent's pen marks the open page",
+               "needs two visible research nodes");
+          skip("the agent's pen lifts a single mark",
+               "needs two visible research nodes");
+          skip("the agent's finger rests on a node",
+               "needs two visible research nodes");
+          skip("the reader's underline rides the view",
+               "needs two visible research nodes");
+          skip("the reader's hand rides the view",
+               "needs two visible research nodes");
+          skip("the root answers a pointing hand",
+               "needs two visible research nodes");
+          skip("a key pins what the reader means",
+               "needs two visible research nodes");
+          skip("the a key rings for the agent",
+               "needs two visible research nodes");
+          skip("answering marks without removing",
+               "needs two visible research nodes");
+          skip("rejoining returns to the explanation",
+               "needs two visible research nodes");
+          skip("rejoining replays the page hand",
+               "needs two visible research nodes");
+          skip("the closing word stills the button",
+               "needs two visible research nodes");
+        } else {
+          checks.push(t("the follow button speaks without a tooltip",
+            !!s._btn && !s._btn.hasAttribute("title") &&
+              !!s._btn.querySelector("svg") &&
+              !s._btn.textContent.trim() &&
+              !!s._btn.getAttribute("aria-label")));
+          const a = vis[Math.floor(vis.length / 2)].id;
+          const b = vis[0].id !== a ? vis[0].id : vis[1].id;
+          const selBefore = this.state.selection;
+          s.follow = true;
+          const okA = s._focus(a, true);
+          checks.push(t("the agent's focus lands like a click",
+            okA === true && this.state.selection === a,
+            "ok=" + okA + " sel=" + this.state.selection));
+          // the click's echo: a relayed focus paints a vibrating
+          // dot on the clicked node BEFORE the camera moves —
+          // the reader sees what was clicked, not just where
+          // they arrive; it is chrome, never a published finger
+          const okEcho = s._ripple(a);
+          checks.push(t("the click's echo vibrates where the agent clicked",
+            okEcho === true && !!s._dot &&
+              s._dot.classList.contains("ripple") &&
+              !!s._pointer && s._pointer.move === "ripple" &&
+              s._pointerRef() === a,
+            "ok=" + okEcho + " ripple=" +
+              !!(s._dot && s._dot.classList.contains("ripple")) +
+              " ref=" + (s._pointer ? s._pointerRef() : null)));
+          s._point({action: "hide"});
+          // the finger can blink: an explicit look-here flash on
+          // the node the explanation is talking about — a dot
+          // placed and blinked, never a pulse riding every focus
+          const okBlink = s._point({node: a, action: "blink"});
+          checks.push(t("the agent's finger blinks where it lands",
+            okBlink === true && !!s._dot &&
+              s._dot.classList.contains("blink"),
+            "ok=" + okBlink + " blink=" +
+              !!(s._dot && s._dot.classList.contains("blink"))));
+          s._point({action: "hide"});
+          s.follow = false;
+          const okB = s._focus(b, true);
+          checks.push(t("a paused follow mutes the agent's focus",
+            okB === false && this.state.selection === a,
+            "ok=" + okB + " sel=" + this.state.selection));
+          s.follow = true;
+          // the page hand: `a`'s page is open; the scroll must
+          // actually walk it, and a paused follow must mute it
+          const sc = s._pageScroller();
+          const range = sc ? sc.scrollHeight - sc.clientHeight : 0;
+          if (!sc || range < 40) {
+            skip("the agent's scroll walks the open page",
+                 "the open page is too short to scroll");
+          } else {
+            const t0 = sc.scrollTop;
+            const okS = s._scroll({top: 0.9, smooth: false});
+            const landed = Math.abs(sc.scrollTop -
+              (t0 + range * 0.9)) < 2;
+            s.follow = false;
+            const okM = s._scroll({top: 0.1, smooth: false});
+            const muted = okM === false && Math.abs(sc.scrollTop -
+              (t0 + range * 0.9)) < 2;
+            s.follow = true;
+            checks.push(t("the agent's scroll walks the open page",
+              okS === true && landed && muted,
+              "ok=" + okS + " landed=" + landed + " muted=" + muted));
+            sc.scrollTo({top: t0});
+          }
+          // the pen: `a`'s page is open — a quote from its own
+          // heading must highlight, and a paused follow must
+          // mute the pen (the count is the published truth)
+          if (typeof Highlight === "undefined" ||
+              typeof CSS === "undefined" || !CSS.highlights) {
+            skip("the agent's pen marks the open page",
+                 "this browser lacks the Highlight API");
+            skip("the agent's pen lifts a single mark",
+                 "this browser lacks the Highlight API");
+          } else {
+            const pane = s.ctx.els.detail;
+            const head = pane && pane.querySelector("h1,h2,h3");
+            const qt = head
+              ? (head.textContent || "").trim().slice(0, 24) : "";
+            if (!qt) {
+              skip("the agent's pen marks the open page",
+                   "the open page has no quoteable text");
+              skip("the agent's pen lifts a single mark",
+                   "the open page has no quoteable text");
+            } else {
+              s._clearMarks();
+              s.follow = true;
+              const okP = s._mark({action: "add", quote: qt});
+              const n1 = s._markHl ? s._markHl.size : 0;
+              s.follow = false;
+              const okPM = s._mark({action: "add", quote: qt});
+              const n2 = s._markHl ? s._markHl.size : 0;
+              s.follow = true;
+              checks.push(t("the agent's pen marks the open page",
+                okP === true && n1 === 1 &&
+                  okPM === false && n2 === 1,
+                "ok=" + okP + " marks=" + n1 + " muted=" + okPM));
+              // the pen can also LIFT: removing the same quote
+              // unmarks exactly it — the count returns to zero
+              const okL = s._mark({action: "remove", quote: qt});
+              const n3 = s._markHl ? s._markHl.size : 0;
+              checks.push(t("the agent's pen lifts a single mark",
+                okL === true && n3 === 0,
+                "ok=" + okL + " marks=" + n3));
+              s._clearMarks();
+            }
+          }
+          // the finger: a visible node's group must resolve to a
+          // live anchor; the reader's pause must drop new
+          // commands and hide the dot (the agent's presence
+          // leaves with its authority)
+          const nb = s._pointer ? null : s._nodeRect(a);
+          if (!nb) {
+            skip("the agent's finger rests on a node",
+                 "no on-screen group for the node");
+          } else {
+            s.follow = true;
+            const okF = s._point({node: a});
+            const xy = s._pointerXY();
+            const onIt = !!xy &&
+              Math.abs(xy.x - (nb.left + nb.width / 2)) < 2 &&
+              Math.abs(xy.y - (nb.top + nb.height / 2)) < 2;
+            s._setFollow(false);
+            const okFM = s._point({node: b});
+            const hid = s._pointer === null;
+            s._setFollow(true);
+            checks.push(t("the agent's finger rests on a node",
+              okF === true && onIt && okFM === false && hid,
+              "ok=" + okF + " onIt=" + !!onIt +
+                " muted=" + okFM + " hid=" + hid));
+            s._point({action: "hide"});
+          }
+          // the reader's own answers, inbound: an underline in
+          // the open pane and where the hand rests both ride
+          // the published view, read live at snapshot time
+          {
+            const pane = s.ctx.els.detail;
+            const head = pane && pane.querySelector("h1,h2,h3");
+            if (!head || !(head.textContent || "").trim()) {
+              skip("the reader's underline rides the view",
+                   "the open page has no selectable text");
+            } else {
+              const sel = document.getSelection();
+              const r = document.createRange();
+              r.selectNodeContents(head);
+              const keep = sel.rangeCount === 1 ? sel.getRangeAt(0) : null;
+              sel.removeAllRanges();
+              sel.addRange(r);
+              const rd = s._snapshot().reading;
+              const okR = !!rd && !!rd.text &&
+                rd.text.indexOf(
+                  (head.textContent || "").trim().slice(0, 12)) >= 0 &&
+                rd.node === this.state.selection;
+              sel.removeAllRanges();
+              if (keep) sel.addRange(keep);
+              checks.push(t("the reader's underline rides the view",
+                okR, "reading=" + JSON.stringify(rd)));
+            }
+            // a synthetic hand: three close moves onto the
+            // canvas read back as a tight mean with a tiny
+            // spread, and a hand that leaves reads as nothing
+            const cr = s.ctx.els.canvas.getBoundingClientRect();
+            s._mouseBuf.length = 0;
+            s._mouseLast = null;
+            s._mouseMove({clientX: cr.left + 100, clientY: cr.top + 100});
+            s._mouseMove({clientX: cr.left + 102, clientY: cr.top + 101});
+            s._mouseMove({clientX: cr.left + 98, clientY: cr.top + 99});
+            const h = s._snapshot().hand;
+            const okH = !!h && h.region === "canvas" &&
+              Math.abs(h.x - (cr.left + 100)) <= 2 &&
+              Math.abs(h.y - (cr.top + 100)) <= 2 &&
+              (h.spread || 0) <= 3 && h.age === 0;
+            s._mouseGone();
+            const gone = s._snapshot().hand === null;
+            checks.push(t("the reader's hand rides the view",
+              okH && gone,
+              "hand=" + JSON.stringify(h) + " gone=" + gone));
+            // the root: its group carries the id ".", a real
+            // node, not a placeholder — a hand resting on the
+            // reach mark at the center must answer as a target
+            const rg = s.ctx.els.canvas.querySelector(
+              'g[data-id="."]');
+            if (!rg) {
+              skip("the root answers a pointing hand",
+                   "no root group on screen");
+            } else {
+              const rr = rg.getBoundingClientRect();
+              s._mouseBuf.length = 0;
+              s._mouseLast = null;
+              s._mouseMove({clientX: rr.left + rr.width / 2,
+                            clientY: rr.top + rr.height / 2});
+              s._mouseMove({clientX: rr.left + rr.width / 2 + 1,
+                            clientY: rr.top + rr.height / 2 + 1});
+              const hr = s._snapshot().hand;
+              const okRoot = !!hr &&
+                (hr.targets || []).includes(".") &&
+                hr.over === "node `.`";
+              checks.push(t("the root answers a pointing hand",
+                okRoot, "targets=" +
+                  JSON.stringify(hr && hr.targets) +
+                  " over=" + JSON.stringify(hr && hr.over)));
+              s._mouseGone();
+            }
+            // the reader's pin: pressing p freezes the moment
+            // onto the bridge's queue — hand, over, page —
+            // receipt ring and all. The queue is the bridge's,
+            // so this reads it back over HTTP
+            {
+              s._mouseBuf.length = 0;
+              s._mouseLast = null;
+              s._mouseMove({clientX: cr.left + 60,
+                            clientY: cr.top + 60});
+              s._mouseMove({clientX: cr.left + 61,
+                            clientY: cr.top + 61});
+              document.dispatchEvent(
+                new KeyboardEvent("keydown", {key: "p"}));
+              // the pin's POST is fire-and-forget: give it a
+              // beat before reading the queue back
+              await new Promise((r) => setTimeout(r, 250));
+              const pin = await fetch("/~session/pin")
+                .then((r) => r.json())
+                .then((j) => (j.pins || []).slice(-1)[0] || null)
+                .catch(() => null);
+              const okPin = !!pin && !!pin.hand &&
+                pin.hand.region === "canvas" &&
+                Math.abs(pin.hand.x - (cr.left + 60)) <= 2 &&
+                pin.page === this.state.selection;
+              checks.push(t("a key pins what the reader means",
+                okPin, "pin=" + JSON.stringify(pin)));
+              s._mouseGone();
+            }
+            // the reader's bell: pressing a rings for the agent
+            // without pinning — the pins queue silently, and
+            // only this key says when to look. The bridge stamps
+            // the ring, so this reads it back over HTTP
+            {
+              const before = await fetch("/~session/pin")
+                .then((r) => r.json())
+                .catch(() => null);
+              document.dispatchEvent(
+                new KeyboardEvent("keydown", {key: "a"}));
+              // the ring's POST is fire-and-forget: give it a
+              // beat before reading the bell back
+              await new Promise((r) => setTimeout(r, 250));
+              const after = await fetch("/~session/pin")
+                .then((r) => r.json())
+                .catch(() => null);
+              const okAsk = !!(after && after.askedAt &&
+                after.askedAt >
+                  ((before && before.askedAt) || 0));
+              checks.push(t("the a key rings for the agent",
+                okAsk, "askedAt=" +
+                  JSON.stringify(after && after.askedAt)));
+              // answering marks, never removes: the agent's ack
+              // stamps where the answer ended, and the pins
+              // stay queued for the next question
+              const ack = await fetch("/~session/pin",
+                {method: "POST",
+                 headers: {"Content-Type": "application/json"},
+                 body: JSON.stringify({ack: true})})
+                .then((r) => r.json())
+                .catch(() => null);
+              const acked = await fetch("/~session/pin")
+                .then((r) => r.json())
+                .catch(() => null);
+              const okAck = !!(ack && ack.ackedAt &&
+                acked && acked.ackedAt === ack.ackedAt);
+              checks.push(t("answering marks without removing",
+                okAck, "ackedAt=" +
+                  JSON.stringify(acked && acked.ackedAt)));
+            }
+          }
+          // the follow's own law: while decoupled the reader
+          // holds still and the ghost remembers where the
+          // explanation went; rejoining glides there — the
+          // would-be position, not the reader's own
+          s._live = true;
+          s._setFollow(false);
+          const heldSel = this.state.selection;
+          s._event({type: "focus-node", id: b, select: true});
+          const heldStill = this.state.selection === heldSel;
+          const ghostSet = !!s._ghost && !!s._ghost.focus &&
+            s._ghost.focus.id === b;
+          s._setFollow(true);
+          const rejoined = this.state.selection === b;
+          checks.push(t("rejoining returns to the explanation",
+            heldStill && ghostSet && rejoined,
+            "held=" + heldStill + " ghost=" + ghostSet +
+              " rejoined=" + rejoined));
+          // and the page hand is ghosted with it: a scroll the
+          // agent spoke while the reader was away replays on
+          // rejoin, on the page it belonged to
+          const scg = s._pageScroller();
+          const scgRange = scg ? scg.scrollHeight - scg.clientHeight : 0;
+          if (!scg || scgRange < 40) {
+            skip("rejoining replays the page hand",
+                 "the open page is too short to scroll");
+          } else {
+            s._setFollow(false);
+            const top0 = scg.scrollTop;
+            s._event({type: "page-scroll", top: .8, smooth: false});
+            const pageHeld = Math.abs(scg.scrollTop - top0) < 2;
+            s._setFollow(true);
+            const sc2 = s._pageScroller();
+            const want = sc2
+              ? (sc2.scrollHeight - sc2.clientHeight) * .8 : -1;
+            const pageRejoined = !!sc2 &&
+              Math.abs(sc2.scrollTop - want) < 2;
+            checks.push(t("rejoining replays the page hand",
+              pageHeld && pageRejoined,
+              "held=" + pageHeld + " rejoined=" + pageRejoined));
+          }
+          // and the story can end: the closing word stills the
+          // button grey, spends the ghost, and the finger leaves
+          // with the agent (marks stay — they are annotations)
+          s._live = true;
+          s._ghost = null;
+          s._event({type: "explanation-end"});
+          const slept = s._live === false && !s._ghost &&
+            !s._btn.classList.contains("live");
+          checks.push(t("the closing word stills the button",
+            slept, "slept=" + slept));
+          if (selBefore && m.get(selBefore) &&
+              selBefore !== this.state.selection)
+            this.select(selBefore);
+        }
+      }
+    }
     const pre = document.createElement("pre");
     pre.id = "selftest-result";
     const failed = checks.filter(c => !c.ok);
@@ -2445,12 +2907,15 @@ export class App {
   /** a bare button's hover card: the app's own card parked
    *  under the button, the same language the scope button's
    *  card speaks (the native grey tooltip is banned app-wide).
-   *  The title may be a function — read at every enter, so a
-   *  card whose wording changes (the scope's selection) always
+   *  The title may be a function — read at every enter and on
+   *  every refresh, so a card whose wording changes (the
+   *  scope's selection, the follow button's state) always
    *  speaks its current state. A finger has no hover — only a
    *  mouse, a trackpad or a stylus raises it — and any key
    *  press lays it down */
   _hintBind(el, title, sub) {
+    el._hintTitle = title;
+    el._hintSub = sub;
     el.addEventListener("pointerenter", (ev) => {
       if (ev.pointerType === "touch") return;
       this._hintKill();
@@ -2460,25 +2925,45 @@ export class App {
       card.innerHTML =
         `<div class="lit-card-t">${t}</div>` +
         `<div class="lit-card-s">${sub}</div>`;
-      // the card lives in the MAIN view alone: however many
-      // panes stand open, it never rides over them. A canvas
-      // too narrow for its words wraps them inside the view
-      // instead of out of it
-      const cv = this._els.canvas.getBoundingClientRect();
-      card.style.maxWidth = "min(300px, " + Math.max(60, cv.width - 8) + "px)";
+      // the card must be IN the page before it is measured:
+      // an unattached element has no width, and the placement
+      // math would push it off the right edge of the screen
       document.body.appendChild(card);
-      // the card's RIGHT edge hugs the button's own right edge:
-      // the two buttons share one column, and a short card
-      // hugs the icon it explains — never the neighbor's
-      // alignment, never a gap to its own glyph — while the
-      // clamp keeps even a wide card inside the main view
-      const r = el.getBoundingClientRect();
-      card.style.left =
-        Math.max(cv.left + 4, r.right - card.offsetWidth) + "px";
-      card.style.top = (r.bottom + 10) + "px";
+      this._hintPlace(card, el);
       this._hintEl = card;
+      this._hintFor = el;
     });
     el.addEventListener("pointerleave", () => this._hintKill());
+  }
+
+  /** the card lives in the MAIN view alone: however many panes
+   *  stand open, it never rides over them. A canvas too narrow
+   *  for its words wraps them inside the view instead of out
+   *  of it. The card's RIGHT edge hugs the button's own right
+   *  edge: the two buttons share one column, and a short card
+   *  hugs the icon it explains — never the neighbor's
+   *  alignment, never a gap to its own glyph — while the clamp
+   *  keeps even a wide card inside the main view */
+  _hintPlace(card, el) {
+    const cv = this._els.canvas.getBoundingClientRect();
+    card.style.maxWidth = "min(300px, " + Math.max(60, cv.width - 8) + "px)";
+    const r = el.getBoundingClientRect();
+    card.style.left =
+      Math.max(cv.left + 4, r.right - card.offsetWidth) + "px";
+    card.style.top = (r.bottom + 10) + "px";
+  }
+
+  /** a state change under a hovered button: the card re-reads
+   *  its title and re-parks itself, so a button that toggles
+   *  never speaks a state it has already left */
+  _hintRefresh() {
+    if (!this._hintEl || !this._hintFor) return;
+    const t = typeof this._hintFor._hintTitle === "function"
+      ? this._hintFor._hintTitle() : this._hintFor._hintTitle;
+    this._hintEl.innerHTML =
+      `<div class="lit-card-t">${t}</div>` +
+      `<div class="lit-card-s">${this._hintFor._hintSub}</div>`;
+    this._hintPlace(this._hintEl, this._hintFor);
   }
 
   _hintKill() {
@@ -2486,6 +2971,7 @@ export class App {
       this._hintEl.remove();
       this._hintEl = null;
     }
+    this._hintFor = null;
   }
 
   _searchCandidate(n) {

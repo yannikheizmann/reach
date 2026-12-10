@@ -12,6 +12,43 @@ This serves the graph at `http://127.0.0.1:8734`. The data is
 embedded in the page, so `webapp/index.html` also opens directly
 from disk.
 
+With `--serve --watch` the tab stays live: every quiet change to the
+project recompiles and reaches the open browser, which reloads and
+lands exactly where you stood (selected node, open world, rail
+fold). While a serve process answers, a follow button also appears
+under the canvas crown's center button: grey until an agent starts
+steering, rose and breathing while an explanation runs. The agent
+may then glide your camera, walk and highlight the open page (lifting
+one mark or leaving it, quote by quote), and
+rest, circle, or blink a dot on the graph. Every click it makes
+leaves a brief vibrating echo on the node it clicked, a beat
+before the camera moves, so you always see what was clicked. Your
+own answers travel the other way: the text you underline on the
+open page (`reach_viewer_reading`) and where your hand rests or
+roams (`reach_viewer_hand`, with the position's spread telling a
+held target from a circling sweep, and what the hand hovers —
+a node, the page's lit graph, or the pane's own buttons and
+headings) are part of the published
+view, so the agent can pick them up without asking you to type
+anything. You can also freeze a moment for the agent: press
+`p` and whatever you have underlined plus where your hand rests
+joins a queue of your last ten pins (`reach_viewer_pins`),
+answered together or one by one, with a rose ring as the
+receipt. The pins queue silently; when you want the agent to
+look, press `a` to ring the bell (one gold ring as the
+receipt). Answered pins stay queued and marked, so you can
+ask about one again; the agent empties the queue only when
+you ask. Your
+first touch on the
+graph decouples
+you (the story keeps a ghost of where it goes), and one tap on the
+button, or Shift-F, rejoins it exactly where it has arrived. When
+the agent closes the explanation (`reach_viewer_end`) or falls
+silent for five minutes, the button goes grey until the next
+story begins. On
+static hosting, none of this exists: the page is just the compiled
+graph.
+
 The recordings below use the Deep Learning example. The
 [live demo](demo/) uses the Transformer example; both are included
 in the repository.
@@ -132,6 +169,29 @@ index.html#n=<node-id>&g=<subtree-root>&rail=1
 
 All three parts are optional. `n=` selects a node, `g=` opens a
 subtree tab, and `rail=1` opens the rail.
+
+## Small screens
+
+On a phone or any window up to 900 pixels wide, the same graph
+folds into a touch shell. The rail becomes a full-screen overlay
+that slides in from the left and leaves through its close
+button; the brand chip keeps its place above it, its glass
+passing every touch through. The pane becomes a bottom sheet:
+it rises over the graph, the open page's title stays pinned
+while its text scrolls beneath, and dragging the sheet's head
+down dismisses it.
+
+The camera answers the fingers. One finger pans, a pinch zooms
+around the selected node, and a double-tap returns to the whole
+graph. A picked node centers in the clear strip above the
+sheet, so the sheet never covers what was just chosen, and the
+zoom stays untouched.
+
+The search keeps its corner glass. It opens the bar full width
+beneath the chip and is also the only way to close it; the
+bar's own x clears the text. The bar speaks a slightly smaller
+dialect on a phone: the scope stays as a bare dropdown, and the
+hit card parks below the open bar.
 
 ## Self-test
 

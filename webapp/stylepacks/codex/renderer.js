@@ -1751,7 +1751,9 @@ export const Renderer = {
     // diagonal rule, mirrored. The canvas's edge is read live,
     // so the card clears the rail and follows the pane opening
     // and folding; the pane's padding is read live, so both
-    // cards follow one design constant
+    // cards follow one design constant; and the foot is the
+    // VISIBLE main view's — above the phone's bottom sheet,
+    // never beneath it
     const pad = parseFloat(getComputedStyle(
       document.getElementById("app-detail") || document.body)
       .paddingLeft) || 26;
@@ -1760,7 +1762,32 @@ export const Renderer = {
     const left = (cv ? cv.getBoundingClientRect().left : 0) + m;
     const ch = card.offsetHeight;
     card.style.left = left + "px";
-    card.style.top = Math.max(8, window.innerHeight - ch - m) + "px";
+    // the card's FOOT is the visible main view's own foot: the
+    // window's, unless an open reading pane covers the
+    // canvas's bottom-left corner — the phone's bottom sheet,
+    // which cuts the main view off from below — in which case
+    // the card parks above the sheet, inside the main view the
+    // reader can actually see. The desktop's side pane never
+    // touches this corner, and the sheet's own top edge is
+    // read live, so the card follows the pane opening and
+    // folding
+    let foot = window.innerHeight;
+    const det = document.getElementById("app-detail");
+    if (det && det.classList.contains("open")) {
+      const cs = getComputedStyle(det);
+      if (cs.position === "fixed") {
+        // The phone's sheet rises by transform: mid-animation its
+        // live rect speaks where it is NOW, not where it is
+        // GOING — the open sheet's resting top is the window's
+        // foot minus its layout height, so the card parks above
+        // the sheet it will finish rising into, never beneath it
+        foot = Math.min(foot, window.innerHeight - det.offsetHeight);
+      } else {
+        const dr = det.getBoundingClientRect();
+        if (dr.left <= left && dr.bottom >= foot) foot = dr.top;
+      }
+    }
+    card.style.top = Math.max(8, foot - ch - m) + "px";
   },
 
   /** A camera move's re-resolution: the wheel moved the graph

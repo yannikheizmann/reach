@@ -40,10 +40,15 @@
   Summaries render Markdown and LaTeX math.
 - **Literature built in.** BibTeX in. Authors, abstracts and PDFs,
   one click away.
+- **Videos built in.** A curated watchlist per topic: platform
+  embeds or local recordings, each with its own page.
 - **Connections across branches.** Declared relations such as
   `informs` or `reuses` are drawn as arcs.
 - **Search everything.** Titles, summaries and paper abstracts at
   once.
+- **At home on a phone.** The same graph folds into a touch shell:
+  bottom-sheet pages, a full-screen rail, and a camera that
+  pans, pinches, and double-taps home.
 - **Built for agents.** An MCP server lets AI agents write, check and
   query the same graph.
 - **Local and dependency-free.** Python standard library only; the
@@ -109,6 +114,11 @@ The graph opens at `http://127.0.0.1:8734`. Replace
 `--serve`, reach writes the webapp only; `webapp/index.html` then
 opens directly from disk.
 
+Add `--watch` and the open tab stays live: every quiet change to the
+project recompiles and reaches the browser without a manual reload,
+and agents can follow and steer the reader's view through the
+viewer tools below.
+
 To look around before installing, open the
 [live demo](https://yannikheizmann.github.io/reach/demo/), which runs
 the same example in the browser.
@@ -131,6 +141,26 @@ Register that command with any MCP client. In OpenCode:
 opencode mcp add reach -- uv run --directory /path/to/reach reach-mcp
 ```
 
+When the graph is served with `--serve --watch`, the viewer tools
+open a live session between the reader's tab and the agent: the
+agent can ask what the reader is looking at right now, glide
+their camera to a topic while the explanation reaches it, walk
+the reader's open page through a long topic section by section,
+highlight a sentence of it while quoting it, and rest a dot on
+a node or an edge that has no text to quote. Every command is
+verified against what the reader's tab publishes back, every
+compiled update reaches the open tab without a manual reload. The
+bridge URL travels in `REACH_BRIDGE_URL` (default
+`http://127.0.0.1:8734`), so the agent and the browser can sit on
+different machines, an SSH forward apart. The reader stays in
+charge: a follow button under the canvas crown's center button
+lights rose while the agent steers, the reader's first touch on
+the graph decouples it, and one tap (or Shift-F) rejoins the
+explanation wherever it has gone meanwhile. The explanation
+ends by the agent's closing word (`reach_viewer_end`) or five
+silent minutes, and the button sleeps grey until the next
+story.
+
 | Tool | Purpose |
 |---|---|
 | `reach_check` | Compile a project and list every warning, plus checks on titles, summaries, folder names and BibTeX |
@@ -140,6 +170,16 @@ opencode mcp add reach -- uv run --directory /path/to/reach reach-mcp
 | `reach_node` | One node in full: its text, children, relations and files |
 | `reach_tree` | A subtree as an indented outline |
 | `reach_neighbors` | Every relation touching a node, in both directions |
+| `reach_viewer_status` | The live session: connected viewers, watch state, the freshest published view |
+| `reach_viewer_state` | What the reader is looking at right now: selection, world, camera, follow state |
+| `reach_viewer_focus` | Glide the reader's camera to a node as the explanation reaches it; each click leaves a brief vibrating echo on the node, a beat before the move |
+| `reach_viewer_scroll` | Walk the reader's open page: to a fraction of its height, or to a heading |
+| `reach_viewer_mark` | Highlight a quote of the reader's open page; remove=true lifts that one mark, clear=true wipes them all (session-scoped, verified through the published view) |
+| `reach_viewer_point` | Rest a dot on a node, an edge, or page text, with circle and blink gestures |
+| `reach_viewer_reading` | What the reader has underlined with their own hand on the open page right now |
+| `reach_viewer_hand` | Where the reader's own hand points right now: mean position, spread, region, what it hovers (nodes, the page's lit graph, pane buttons and headings) |
+| `reach_viewer_pins` | The reader's frozen moments: each press of `p` in their tab queues the underline and hand state (last ten); `a` rings the bell that asks the agent to look; answered pins stay queued and marked, clear=true empties only on request |
+| `reach_viewer_end` | Close the explanation: the follow button goes grey until the next story begins |
 | `reach_tools_overview` | The tools and their arguments |
 
 Agents that write projects follow the `reach-author` skill in

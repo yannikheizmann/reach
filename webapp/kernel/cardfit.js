@@ -41,11 +41,22 @@ export function fitClamp(el, count = 5) {
     if (!L || r.top > L.bottom - 1) lines.push({ ...r });
     else if (r.bottom > L.bottom) L.bottom = r.bottom;
   }
-  // nothing runs past the clamp's count: the CSS size holds
-  if (lines.length <= count) { el.style.height = ""; return; }
+  const top = el.getBoundingClientRect().top;
+  if (!lines.length) { el.style.height = ""; return; }
+  if (lines.length <= count) {
+    /* the count fits — but the REGION may not: a line taller
+       than the stride (the math, a font's own metrics) pushes
+       the last line's ink past the engine's count-times-stride
+       arithmetic, and the clamp slices the line mid-ink, an
+       ellipsis riding over half a line. The box then grows to
+       its measured ink: the count keeps its meaning, the edge
+       keeps its truth */
+    const ink = lines[lines.length - 1].bottom + 1.5 - top;
+    el.style.height = ink > count * stride + .5 ? ink + "px" : "";
+    return;
+  }
   // the clip lands just past the last visible line's ink, and
   // never far enough down to admit the next line's top
-  const top = el.getBoundingClientRect().top;
   const h = Math.min(lines[count - 1].bottom + 1.5,
                      lines[count].top - .5) - top;
   el.style.height = h >= stride ? h + "px" : "";

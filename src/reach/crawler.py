@@ -44,6 +44,9 @@ import urllib.request
 import webbrowser
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
+from . import session
+from .session import SessionMixin
+
 #: `__meta__` folders are compile artifacts (like node_modules after
 #: a node compile): the crawler writes each node's structural index
 #: there and never reads it back as graph content
@@ -1364,16 +1367,19 @@ class Graph:
         return html
 
 
-class _NoCacheHandler(SimpleHTTPRequestHandler):
+class _NoCacheHandler(SessionMixin, SimpleHTTPRequestHandler):
     """Dev server: never let the browser replay a stale build.
     /pdf/<node id> serves a paper's pdf: a corpus file when one
     exists, else the arXiv original, downloaded on first request
-    and cached under data/.pdf-cache/."""
+    and cached under data/.pdf-cache/.
+    /~session/* is the live viewer bridge (reach/session.py)."""
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         SimpleHTTPRequestHandler.end_headers(self)
 
     def do_GET(self):
+        if self._session_route("GET"):
+            return
         if self.path.startswith("/pdf/"):
             return self._pdf(urllib.parse.unquote(self.path[5:]))
         SimpleHTTPRequestHandler.do_GET(self)
@@ -1386,6 +1392,11 @@ class _NoCacheHandler(SimpleHTTPRequestHandler):
             return self._pdf(urllib.parse.unquote(self.path[5:]),
                              head=True)
         SimpleHTTPRequestHandler.do_HEAD(self)
+
+    def do_POST(self):
+        if self._session_route("POST"):
+            return
+        self._not_found("POST is only answered under /~session/")
 
     def _not_found(self, msg):
         body = msg.encode("utf-8")
@@ -1435,13 +1446,23 @@ class _NoCacheHandler(SimpleHTTPRequestHandler):
         self._send_pdf(cache, head)
 
 
-def serve(webdir, port):
-    os.chdir(webdir)
+def serve(webdir, port, project_root=None, watch=False):
+    # the bridge is built over the ABSOLUTE outdir: serve chdirs
+    # into it, and the watcher (which recompiles into it) and the
+    # stamp endpoint must survive that move
+    outdir = os.path.abspath(webdir)
+    bridge = session.Bridge(outdir)
+    _NoCacheHandler.bridge = bridge
+    if watch and project_root:
+        session.Watcher(project_root, outdir, bridge).start()
+        print("watching %s — every quiet change recompiles and "
+              "reaches the connected viewers" % project_root)
+    os.chdir(outdir)
     # threaded: one slow /pdf/ fetch (an arXiv download) must never
     # queue every other request behind it — the browser stays live
     httpd = ThreadingHTTPServer(("127.0.0.1", port), _NoCacheHandler)
     url = "http://127.0.0.1:%d/index.html" % port
-    print("serving %s at %s (Ctrl+C to stop)" % (webdir, url))
+    print("serving %s at %s (Ctrl+C to stop)" % (outdir, url))
     threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
         httpd.serve_forever()
@@ -1506,6 +1527,11 @@ def main():
     ap.add_argument("--serve", nargs="?", const=8734, type=int,
                     help="serve the webapp after writing (optionally a "
                          "port number)")
+    ap.add_argument("--watch", action="store_true",
+                    help="with --serve: recompile the project on every "
+                         "quiet change and push live updates to "
+                         "connected viewers (the agent-side /~session "
+                         "bridge answers on the same port)")
     ap.add_argument("--tree", action="store_true",
                     help="print the whole graph as a tree — folders plus "
                          "declared additional edges as `name*` "
@@ -1525,8 +1551,12 @@ def main():
     g = Graph(root).crawl()
     g.write(a.out)
     g.write_meta()
-    if a.serve:
-        serve(a.out, a.serve)
+    if a.serve or a.watch:
+        # --watch is live update THROUGH a serve: without a port
+        # there is no channel to push through, so it implies the
+        # default one
+        serve(a.out, a.serve or 8734, project_root=root,
+              watch=a.watch)
 
 
 if __name__ == "__main__":

@@ -254,6 +254,159 @@ body {
 #app-main:not(.rail-closed) .rail-toggle { display: none; }
 #app-main.detail-open .pane-toggle { display: none; }
 
+/* The follow button (kernel/session.js builds it): the crown's
+   third door, under the locus — one icon, a dot held in a ring,
+   the explanation holding the reader's place. It exists only
+   while a serve bridge answers. Grey and inert while no
+   explanation runs; the first steering event lights it rose, and
+   while steering it breathes; the reader's own touch stills it —
+   the story goes on unseen — and one tap (or Shift-F) rejoins
+   mid-flight, gliding to where the explanation has gone */
+.session-follow {
+  position: absolute; right: 22px; z-index: 4;
+  top: calc(18px + 54px + 4px + 44px + 4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; width: 44px; height: 44px;
+  border: none; background: none;
+  color: var(--fg-dim);
+  opacity: .35; cursor: default;
+}
+.session-follow svg { width: 18px; height: 18px; }
+.session-follow:focus-visible {
+  outline: 2px solid var(--fg); outline-offset: 2px;
+  border-radius: 8px; opacity: 1;
+}
+.session-follow.live {
+  opacity: 1; cursor: pointer;
+  color: var(--rose, #DA8C8C);
+}
+.session-follow.live:not(.following) {
+  color: var(--fg-dim);
+}
+.session-follow.live:not(.following):hover { color: var(--fg); }
+.session-follow.following svg {
+  animation: session-breathe 2.4s ease-in-out infinite;
+}
+@keyframes session-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+
+/* The agent's finger (kernel/session.js builds it): a small rose
+   dot — the app's one accent — the explanation can rest on a
+   node, an edge, or a piece of page text, with two gestures —
+   orbit (circling a target) and blink (a "look here" flash) —
+   plus the click's own echo: a brief vibration on the node a
+   relayed focus clicked, painted before the camera moves.
+   Fixed to the viewport because targets are resolved from live
+   DOM geometry every frame; never intercepts the reader's
+   pointer */
+.reach-pointer {
+  position: fixed; left: 0; top: 0;
+  width: 14px; height: 14px;
+  margin: 0; z-index: 40;
+  border-radius: 99px;
+  background: var(--rose, #DA8C8C);
+  box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--rose, #DA8C8C) 22%, transparent),
+    0 1px 6px rgba(0, 0, 0, .3);
+  pointer-events: none;
+  /* no transform transition — the frame loop owns every frame
+     (kernel/session.js rewrites the transform each rAF to follow
+     its target through camera glides). A transition here made
+     every frame restart a 250ms ease: the dot lagged a beat
+     behind, swam, and overshot whenever the camera moved */
+}
+.reach-pointer.orbit {
+  transition: none;            /* the orbit owns every frame */
+}
+.reach-pointer.blink {
+  animation: reach-blink .55s ease-in-out 2;
+}
+@keyframes reach-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .12; }
+}
+/* the click's echo (kernel/session.js paints it): a short
+   vibration on the node the agent clicked, a beat before the
+   camera moves — so the reader sees WHAT was clicked, not just
+   where they arrive. It animates the individual `scale` property
+   and fades itself out; the echo never outlives a second.
+   transition: none — the echo owns every frame while it rides
+   the camera glide, and a transform transition restarting each
+   frame would only make the dot swim behind a fast-moving
+   target. The pulse is safe ONLY because the frame loop places
+   the dot through the individual `translate` property, which
+   composes outside `scale`: placed via `transform` instead, the
+   pulse scaled the dot's POSITION around the viewport corner
+   and flung it far from its node — the wild cursor */
+.reach-pointer.ripple {
+  transition: none;
+  animation: reach-ripple .8s ease-out 1 both;
+}
+@keyframes reach-ripple {
+  0%   { scale: .4; opacity: 0; }
+  12%  { scale: 1.7; opacity: 1; }
+  24%  { scale: .9; }
+  36%  { scale: 1.5; }
+  48%  { scale: 1; }
+  60%  { scale: 1.3; }
+  74%  { scale: 1; }
+  100% { scale: 1; opacity: 0; }
+}
+
+/* The reader's pin (kernel/session.js posts it): the p key
+   freezes the moment — the underline held, where the hand
+   rests — onto the bridge's queue, and this rose ring is the
+   receipt, painted once where they stood and gone within a
+   second. The pulse animates the individual scale property;
+   the position travels in the individual translate property,
+   which composes OUTSIDE the scale — the lesson of the wild
+   cursor — so the ring grows around its own center wherever
+   it rests */
+.reach-pin {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #DA8C8C;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  animation: reach-pin .8s ease-out 1 both;
+}
+@keyframes reach-pin {
+  0%   { scale: .4; opacity: .9; }
+  60%  { opacity: .5; }
+  100% { scale: 1.8; opacity: 0; }
+}
+
+/* The bell's receipt: the a key rang for the agent — gold, the
+   agent's own pen color, one pulse where the reader stood (the
+   same pulse law as the pin's rose ring) */
+.reach-ask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #f5c81e;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  animation: reach-pin .8s ease-out 1 both;
+}
+
+/* The agent's pen: the session's page marks paint through the
+   CSS Custom Highlight API — ranges, never DOM surgery, so the
+   page stays exactly as compiled */
+::highlight(reach-mark) {
+  background-color: color-mix(in srgb, #f5c81e 55%, transparent);
+}
+
 /* the rail's ✕: the same close the right pane's chrome
    carries, at the rail's own head — dim, dark on hover */
 .rail-close {
@@ -1813,12 +1966,12 @@ text.hit-ink { fill: var(--fg, #2A0000); }
      both buttons keep the chip's own margins (its top, its
      side), the glass's box spans the chip's clamped height
      with its icon a third of it, the locus a breath beneath,
-     and the bar opening in the clear band beneath them, the
-     same 10px gap the crown speaks at every width. The bar
-     keeps its released face EXACTLY — centered crown, input
-     pill, scope, count, walk cluster, its own squeeze and
-     all — never over the chip, never beside it cramped into
-     a corner-scale fragment of itself */
+     and the bar opening directly beside the glass, the crown
+     row's own law at every width. The bar keeps its released
+     face EXACTLY — centered crown, input pill, scope, count,
+     walk cluster, its own squeeze and all — never over the
+     chip, its width capped to the ground the crown row
+     leaves it */
   .find-toggle {
     top: 14px; right: 16px;
     height: clamp(34px, 9vw, 46px);
@@ -1831,31 +1984,63 @@ text.hit-ink { fill: var(--fg, #2A0000); }
     width: calc(clamp(34px, 9vw, 46px) / 3);
     height: calc(clamp(34px, 9vw, 46px) / 3);
   }
+  /* the follow button rides the same column, a breath under the
+     locus, at the phone's own height and icon scale */
+  .session-follow {
+    top: calc(14px + 2 * clamp(34px, 9vw, 46px) + 8px);
+    right: 16px; height: clamp(34px, 9vw, 46px);
+  }
+  .session-follow svg {
+    width: calc(clamp(34px, 9vw, 46px) / 3);
+    height: calc(clamp(34px, 9vw, 46px) / 3);
+  }
   /* the bar clears the WHOLE crown stack: find, then home,
-     then the bar. The old value stood on the home button's
-     own band (the bar's z 150 over the button's z 4, the
-     button buried beneath the open bar, its top sliver
-     alone peeking out). On a canvas too narrow to sit
-     beside anything the midline law has no meaning —
-     clearing the stack is the phone's own form of it */
+     then follow, then the bar. The old value stood on the home
+     button's own band (the bar's z 150 over the button's z 4,
+     the button buried beneath the open bar, its top sliver
+     alone peeking out). On a canvas too narrow to sit beside
+     anything the midline law has no meaning — clearing the
+     stack is the phone's own form of it */
+  /* the bar parks DIRECTLY BESIDE the glass that opens it — the
+     desktop's own crown law, at the phone's scale: the right
+     edge keeps the base rule's own 70px anchor (the glass
+     column is a fixed 44px at every width), and the midline
+     rides the find button's own midline (the base rule's
+     translateY(-50%) centers whatever height the bar grows
+     to). The width caps twice: never past the crown row's clear
+     ground — the brand chip holds the canvas's top-left at
+     every width, and the bar may never run under it — and
+     never past a fair share of a narrow canvas. The 209 the
+     first cap stands on: the glass column's 70px anchor plus
+     the chip's widest ground (16 inset + its own content, the
+     wordmark at its largest voice ≈ 127) plus a 12 breath */
   .graph-find {
-    top: calc(14px + 2 * clamp(34px, 9vw, 46px) + 12px);
-    /* the phone's bar tops the stack by its TOP edge, not its
-       center: the -50% y the desktop's midline speaks is
-       un-done here, so the 12px gap breathes between the
-       home button's own bottom and the bar's true top. And
-       the desktop's beside-the-glass anchor gives way to the
-       phone's own centered dialect: the bar opens in the
-       clear band beneath the whole crown stack, not beside a
-       column the narrow ground cannot spare */
-    right: auto; left: 50%;
-    transform: translateX(-50%);
+    top: calc(14px + clamp(34px, 9vw, 46px) / 2);
+    width: min(clamp(320px, 46%, 520px), calc(100% - 209px));
   }
   /* the desktop's rail-closed squeeze (the bar clearing the
      chip over a 340px rail column) has no meaning on a
-     full-screen canvas: the bar keeps its full ground */
+     full-screen canvas: the same beside-the-glass law holds,
+     chip and all */
   #app-main.rail-closed .graph-find {
-    width: min(clamp(520px, 46%, 680px), calc(100% - 24px));
+    width: min(clamp(320px, 46%, 520px), calc(100% - 209px));
+  }
+  /* below the smallest modern phone the crown row runs out of
+     ground: the chip and the glass column leave less than the
+     bar's own interior needs, and the beside-the-glass law
+     becomes arithmetically impossible. There — and only there —
+     the bar falls back to the clear band beneath the whole
+     crown stack, the one ground a screen this narrow can
+     spare */
+  @media (max-width: 355px) {
+    .graph-find {
+      top: calc(14px + 3 * clamp(34px, 9vw, 46px) + 16px);
+      left: 12px; right: 12px; width: auto;
+      transform: none;
+    }
+    /* the rail-closed width caps ride their own specificity:
+       the band's full ground needs them un-done too */
+    #app-main.rail-closed .graph-find { width: auto; }
   }
   /* the bar yields to the rail: while the overlay owns the
      screen the bar never floats above it — even open */
