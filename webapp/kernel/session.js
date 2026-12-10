@@ -712,14 +712,20 @@ export class Session {
 
   /** The node under a point of the reader's hand, if any:
    *  only the main canvas's groups count — a pane's own lit
-   *  graph is the page's business, not the canvas's. */
+   *  graph is the page's business, not the canvas's. The root
+   *  node's group carries the id ".", which is a real node,
+   *  not a placeholder: every id the model knows counts,
+   *  including it — excluding it made a hand resting on the
+   *  reach mark at the canvas's center read as "no node". */
   _handTarget(x, y) {
     const el = document.elementFromPoint(x, y);
     if (!el || !el.closest) return null;
     const g = el.closest("svg g[data-id]:not(.badge)");
-    if (!g || g.getAttribute("data-id") === "." ||
-        !this.ctx.els.canvas.contains(g)) return null;
-    return g.getAttribute("data-id");
+    if (!g || !this.ctx.els.canvas.contains(g)) return null;
+    const id = g.getAttribute("data-id");
+    const m = this.ctx.app.state.model;
+    if (!m || !m.get(id)) return null;
+    return id;
   }
 
   /** Which part of the reader's world a point sits over: the

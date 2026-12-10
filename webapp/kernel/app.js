@@ -2127,6 +2127,8 @@ export class App {
              "dormant: no /~session bridge answered");
         skip("the reader's hand rides the view",
              "dormant: no /~session bridge answered");
+        skip("the root answers a pointing hand",
+             "dormant: no /~session bridge answered");
         skip("rejoining returns to the explanation",
              "dormant: no /~session bridge answered");
         skip("rejoining replays the page hand",
@@ -2158,6 +2160,8 @@ export class App {
           skip("the reader's underline rides the view",
                "needs two visible research nodes");
           skip("the reader's hand rides the view",
+               "needs two visible research nodes");
+          skip("the root answers a pointing hand",
                "needs two visible research nodes");
           skip("rejoining returns to the explanation",
                "needs two visible research nodes");
@@ -2343,6 +2347,30 @@ export class App {
             checks.push(t("the reader's hand rides the view",
               okH && gone,
               "hand=" + JSON.stringify(h) + " gone=" + gone));
+            // the root: its group carries the id ".", a real
+            // node, not a placeholder — a hand resting on the
+            // reach mark at the center must answer as a target
+            const rg = s.ctx.els.canvas.querySelector(
+              'g[data-id="."]');
+            if (!rg) {
+              skip("the root answers a pointing hand",
+                   "no root group on screen");
+            } else {
+              const rr = rg.getBoundingClientRect();
+              s._mouseBuf.length = 0;
+              s._mouseLast = null;
+              s._mouseMove({clientX: rr.left + rr.width / 2,
+                            clientY: rr.top + rr.height / 2});
+              s._mouseMove({clientX: rr.left + rr.width / 2 + 1,
+                            clientY: rr.top + rr.height / 2 + 1});
+              const hr = s._snapshot().hand;
+              const okRoot = !!hr &&
+                (hr.targets || []).includes(".");
+              checks.push(t("the root answers a pointing hand",
+                okRoot, "targets=" +
+                  JSON.stringify(hr && hr.targets)));
+              s._mouseGone();
+            }
           }
           // the follow's own law: while decoupled the reader
           // holds still and the ghost remembers where the
