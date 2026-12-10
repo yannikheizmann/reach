@@ -170,6 +170,29 @@ index.html#n=<node-id>&g=<subtree-root>&rail=1
 All three parts are optional. `n=` selects a node, `g=` opens a
 subtree tab, and `rail=1` opens the rail.
 
+## Small screens
+
+On a phone or any window up to 900 pixels wide, the same graph
+folds into a touch shell. The rail becomes a full-screen overlay
+that slides in from the left and leaves through its close
+button; the brand chip keeps its place above it, its glass
+passing every touch through. The pane becomes a bottom sheet:
+it rises over the graph, the open page's title stays pinned
+while its text scrolls beneath, and dragging the sheet's head
+down dismisses it.
+
+The camera answers the fingers. One finger pans, a pinch zooms
+around the selected node, and a double-tap returns to the whole
+graph. A picked node centers in the clear strip above the
+sheet, so the sheet never covers what was just chosen, and the
+zoom stays untouched.
+
+The search keeps its corner glass. It opens the bar full width
+beneath the chip and is also the only way to close it; the
+bar's own x clears the text. The bar speaks a slightly smaller
+dialect on a phone: the scope stays as a bare dropdown, and the
+hit card parks below the open bar.
+
 ## Self-test
 
 `index.html?selftest=1` runs the webapp's end-to-end checks (model,

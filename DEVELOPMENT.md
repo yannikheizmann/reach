@@ -19,10 +19,9 @@ not part of this public handoff.
 - `src/reach/crawler.py`: `.meta`/literature/relation parsing and compilation.
 - `src/reach/session.py`: the live session bridge for `--serve --watch`:
   the viewer state store, the reader's pin queue and its ask
-  bell, the SSE stream,
-  the relays (focus, page
-  scroll, page marks, pointer, the closing `end` word), and the file
-  watcher that recompiles quiet changes and announces every rebuild.
+  bell, the SSE stream, the relays (focus, page scroll, page
+  marks, pointer, the closing `end` word), and the file watcher
+  that recompiles quiet changes and announces every rebuild.
   Stdlib only, mixed into the dev server's request handler.
 - `src/reach/mcp/`: MCP protocol and graph-query tools; the
   `reach_viewer_*` tools talk to a session bridge over plain HTTP
@@ -42,6 +41,9 @@ not part of this public handoff.
   published as nothing. The explanation ends by
   the agent's closing word or by the idle backstop, and the follow
   button sleeps grey until the next story.
+  The reader's own keys ride with it: p freezes a pin onto
+  the bridge's queue, a rings the bell that asks the agent to
+  look.
   Marks paint through the CSS Custom Highlight API (ranges, never DOM
   surgery); the dot resolves its semantic targets from live DOM
   geometry every frame, so it rides the reader's camera. The follow

@@ -22,7 +22,7 @@ project. Both examples are included in the repository.
 - [Authoring a project](authoring.md): the folder structure, `.meta`
   files, literature, relations, and the compile's warnings.
 - [Reading the graph](webapp.md): the canvas, search, the rail, the
-  pane, and deep links.
+  pane, deep links, and small screens.
 
 ## Reference
 

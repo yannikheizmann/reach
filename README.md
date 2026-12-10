@@ -40,10 +40,15 @@
   Summaries render Markdown and LaTeX math.
 - **Literature built in.** BibTeX in. Authors, abstracts and PDFs,
   one click away.
+- **Videos built in.** A curated watchlist per topic: platform
+  embeds or local recordings, each with its own page.
 - **Connections across branches.** Declared relations such as
   `informs` or `reuses` are drawn as arcs.
 - **Search everything.** Titles, summaries and paper abstracts at
   once.
+- **At home on a phone.** The same graph folds into a touch shell:
+  bottom-sheet pages, a full-screen rail, and a camera that
+  pans, pinches, and double-taps home.
 - **Built for agents.** An MCP server lets AI agents write, check and
   query the same graph.
 - **Local and dependency-free.** Python standard library only; the
