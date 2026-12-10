@@ -19,9 +19,9 @@ not part of this public handoff.
 - `src/reach/crawler.py`: `.meta`/literature/relation parsing and compilation.
 - `src/reach/session.py`: the live session bridge for `--serve --watch`:
   the viewer state store, the SSE stream, the relays (focus, page
-  scroll, page marks, pointer), and the file watcher that recompiles
-  quiet changes and announces every rebuild. Stdlib only, mixed into
-  the dev server's request handler.
+  scroll, page marks, pointer, the closing `end` word), and the file
+  watcher that recompiles quiet changes and announces every rebuild.
+  Stdlib only, mixed into the dev server's request handler.
 - `src/reach/mcp/`: MCP protocol and graph-query tools; the
   `reach_viewer_*` tools talk to a session bridge over plain HTTP
   (`REACH_BRIDGE_URL`).
@@ -32,7 +32,13 @@ not part of this public handoff.
   stream, publishes the reader's view (selection, world, camera, how
   far the open page is read, what is marked, where the dot sits), and
   applies the agent's commands (focus, page scroll, page marks, the
-  pointer dot) through the same paths a reader's own actions take.
+  pointer dot with `point`, `circle`, and `blink` gestures) through
+  the same paths a reader's own actions take. A relayed focus first
+  paints the click's echo: a short vibrating dot on the clicked
+  node, a beat before the camera moves, fading within a second and
+  published as nothing. The explanation ends by
+  the agent's closing word or by the idle backstop, and the follow
+  button sleeps grey until the next story.
   Marks paint through the CSS Custom Highlight API (ranges, never DOM
   surgery); the dot resolves its semantic targets from live DOM
   geometry every frame, so it rides the reader's camera. The follow

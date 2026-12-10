@@ -151,7 +151,10 @@ different machines, an SSH forward apart. The reader stays in
 charge: a follow button under the canvas crown's center button
 lights rose while the agent steers, the reader's first touch on
 the graph decouples it, and one tap (or Shift-F) rejoins the
-explanation wherever it has gone meanwhile.
+explanation wherever it has gone meanwhile. The explanation
+ends by the agent's closing word (`reach_viewer_end`) or five
+silent minutes, and the button sleeps grey until the next
+story.
 
 | Tool | Purpose |
 |---|---|
@@ -164,10 +167,11 @@ explanation wherever it has gone meanwhile.
 | `reach_neighbors` | Every relation touching a node, in both directions |
 | `reach_viewer_status` | The live session: connected viewers, watch state, the freshest published view |
 | `reach_viewer_state` | What the reader is looking at right now: selection, world, camera, follow state |
-| `reach_viewer_focus` | Glide the reader's camera to a node as the explanation reaches it |
+| `reach_viewer_focus` | Glide the reader's camera to a node as the explanation reaches it; each click leaves a brief vibrating echo on the node, a beat before the move |
 | `reach_viewer_scroll` | Walk the reader's open page: to a fraction of its height, or to a heading |
-| `reach_viewer_mark` | Highlight a quote of the reader's open page (session-scoped, verified through the published view) |
-| `reach_viewer_point` | Rest a dot on a node, an edge, or page text, with circle and pulse gestures |
+| `reach_viewer_mark` | Highlight a quote of the reader's open page; remove=true lifts that one mark, clear=true wipes them all (session-scoped, verified through the published view) |
+| `reach_viewer_point` | Rest a dot on a node, an edge, or page text, with circle and blink gestures |
+| `reach_viewer_end` | Close the explanation: the follow button goes grey until the next story begins |
 | `reach_tools_overview` | The tools and their arguments |
 
 Agents that write projects follow the `reach-author` skill in

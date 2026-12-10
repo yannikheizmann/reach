@@ -18,7 +18,9 @@ directory is served by reach itself, three more doors open:
                           mark
   POST /~session/point    the agent's finger: rest a dot on a
                           node, an edge, or page text, with
-                          circle and pulse gestures, or hide it
+                          circle and blink gestures, or hide it
+  POST /~session/end      the closing word: the explanation is
+                          over — the follow button goes grey
 
 Plus the quiet ones the viewer probes with and the agent polls:
 GET /~session/ping, /~session/status, /~session/view.
@@ -267,7 +269,8 @@ class SessionMixin:
                 self._session_json({"error": "no such endpoint"},
                                    404)
         elif method == "POST":
-            if tail in ("view", "focus", "scroll", "mark", "point"):
+            if tail in ("view", "focus", "scroll", "mark", "point",
+                        "end"):
                 body = self._session_body()
                 if body is None:
                     return True
@@ -315,18 +318,25 @@ class SessionMixin:
                          "viewers": self.bridge.clients()})
                 elif tail == "mark":
                     # the page pen: highlight a quote of the
-                    # reader's open page, or clear every mark.
-                    # The browser owns the page's text — the
-                    # viewer finds the quote and reports the mark
-                    # count back through its published view, so
-                    # the sender can verify it landed
+                    # reader's open page, lift one specific mark,
+                    # or clear every mark. The browser owns the
+                    # page's text — the viewer finds the quote and
+                    # reports the mark count back through its
+                    # published view, so the sender can verify it
+                    # landed
                     quote = body.get("quote") \
                         if isinstance(body, dict) else None
                     clear = isinstance(body, dict) and \
                         bool(body.get("clear"))
+                    remove = body.get("remove") \
+                        if isinstance(body, dict) else None
                     if clear:
                         event = {"type": "page-mark",
                                  "action": "clear"}
+                    elif isinstance(remove, str) and remove.strip():
+                        event = {"type": "page-mark",
+                                 "action": "remove",
+                                 "quote": remove.strip()[:400]}
                     elif isinstance(quote, str) and quote.strip():
                         event = {"type": "page-mark",
                                  "action": "add",
@@ -334,28 +344,40 @@ class SessionMixin:
                     else:
                         self._session_json(
                             {"error": "mark needs quote (text as "
-                             "it appears on the page) or clear"},
+                             "it appears on the page), remove "
+                             "(the quote to lift), or clear"},
                             400)
                         return True
                     self.bridge.broadcast(event)
                     self._session_json(
                         {"ok": True,
                          "viewers": self.bridge.clients()})
+                elif tail == "end":
+                    # the closing word: no body, no arguments —
+                    # the agent says the explanation is over, and
+                    # the follow button goes grey (the tab keeps
+                    # its own idle backstop for an agent that
+                    # forgets or dies)
+                    self.bridge.broadcast(
+                        {"type": "explanation-end"})
+                    self._session_json(
+                        {"ok": True,
+                         "viewers": self.bridge.clients()})
                 else:
                     # the pointer: a dot the agent rests on a
                     # node, an edge, or a quote of the open page,
-                    # with gestures (circle, pulse). The browser
+                    # with gestures (circle, blink). The browser
                     # owns every pixel — it resolves the semantic
                     # target to screen coordinates and publishes
                     # what the dot sits on, so a miss is visible
                     # to the sender as a miss
                     action = body.get("action") \
                         if isinstance(body, dict) else None
-                    if action not in ("point", "circle", "pulse",
+                    if action not in ("point", "circle", "blink",
                                       "hide"):
                         self._session_json(
                             {"error": "point action must be one "
-                             "of point, circle, pulse, hide"},
+                             "of point, circle, blink, hide"},
                             400)
                         return True
                     event = {"type": "page-point", "action": action}

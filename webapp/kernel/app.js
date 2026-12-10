@@ -1524,6 +1524,49 @@ export class App {
               { bubbles: true }));
         }
       }
+      // the clamp's edge, measured: a summary carrying math
+      // paints ink taller than its line's slot, and the engine's
+      // count-times-stride clamp arithmetic would slice the last
+      // visible line in half — fitClamp sizes the clip past the
+      // real ink instead, so no line ever arrives cut
+      {
+        const mathN = m.nodes().find((n) => {
+          if (n.kind === "literature" ||
+              !/\$[^$]+\$/.test(breath(n))) return false;
+          const g = this._els.canvas.querySelector(
+            `svg g[data-id="${CSS.escape(n.id)}"]:not(.badge)`);
+          return !!g && g.getBoundingClientRect().width > 0;
+        });
+        if (!mathN) {
+          skip("the hover card's last line never arrives cut",
+            "no math-bearing node is on screen");
+        } else {
+          const g = this._els.canvas.querySelector(
+            `svg g[data-id="${CSS.escape(mathN.id)}"]:not(.badge)`);
+          g.dispatchEvent(new PointerEvent("pointerover",
+            { bubbles: true }));
+          const card = document.querySelector(".lit-card .lit-card-s");
+          let edge = "no card";
+          if (card) {
+            const clip = card.getBoundingClientRect().bottom;
+            edge = "clean edge";
+            const walk = document.createTreeWalker(card,
+              NodeFilter.SHOW_TEXT);
+            for (let tn; (tn = walk.nextNode()); ) {
+              const rg = document.createRange();
+              rg.selectNodeContents(tn);
+              for (const r of rg.getClientRects())
+                if (r.width > 0 && r.top < clip - .5 &&
+                    r.bottom > clip + .5) edge = "sliced";
+            }
+          }
+          checks.push(t("the hover card's last line never arrives cut",
+            !!card && edge === "clean edge", edge));
+          this.renderer.g.ownerSVGElement
+            .dispatchEvent(new PointerEvent("pointerleave",
+              { bubbles: true }));
+        }
+      }
     }
     // the tab's own card: a name the strip cut short is told
     // whole on hover — the app's card, never the platform's
@@ -2066,17 +2109,25 @@ export class App {
           !document.querySelector(".session-follow")));
         skip("the agent's focus lands like a click",
              "dormant: no /~session bridge answered");
+        skip("the click's echo vibrates where the agent clicked",
+             "dormant: no /~session bridge answered");
+        skip("the agent's finger blinks where it lands",
+             "dormant: no /~session bridge answered");
         skip("a paused follow mutes the agent's focus",
              "dormant: no /~session bridge answered");
         skip("the agent's scroll walks the open page",
              "dormant: no /~session bridge answered");
         skip("the agent's pen marks the open page",
              "dormant: no /~session bridge answered");
+        skip("the agent's pen lifts a single mark",
+             "dormant: no /~session bridge answered");
         skip("the agent's finger rests on a node",
              "dormant: no /~session bridge answered");
         skip("rejoining returns to the explanation",
              "dormant: no /~session bridge answered");
         skip("rejoining replays the page hand",
+             "dormant: no /~session bridge answered");
+        skip("the closing word stills the button",
              "dormant: no /~session bridge answered");
       } else {
         const vis = [...this.visibleIds()].map(id => m.get(id))
@@ -2086,17 +2137,25 @@ export class App {
         if (vis.length < 2) {
           skip("the agent's focus lands like a click",
                "needs two visible research nodes");
+          skip("the click's echo vibrates where the agent clicked",
+               "needs two visible research nodes");
+          skip("the agent's finger blinks where it lands",
+               "needs two visible research nodes");
           skip("a paused follow mutes the agent's focus",
                "needs two visible research nodes");
           skip("the agent's scroll walks the open page",
                "needs two visible research nodes");
           skip("the agent's pen marks the open page",
                "needs two visible research nodes");
+          skip("the agent's pen lifts a single mark",
+               "needs two visible research nodes");
           skip("the agent's finger rests on a node",
                "needs two visible research nodes");
           skip("rejoining returns to the explanation",
                "needs two visible research nodes");
           skip("rejoining replays the page hand",
+               "needs two visible research nodes");
+          skip("the closing word stills the button",
                "needs two visible research nodes");
         } else {
           checks.push(t("the follow button speaks without a tooltip",
@@ -2112,6 +2171,30 @@ export class App {
           checks.push(t("the agent's focus lands like a click",
             okA === true && this.state.selection === a,
             "ok=" + okA + " sel=" + this.state.selection));
+          // the click's echo: a relayed focus paints a vibrating
+          // dot on the clicked node BEFORE the camera moves —
+          // the reader sees what was clicked, not just where
+          // they arrive; it is chrome, never a published finger
+          const okEcho = s._ripple(a);
+          checks.push(t("the click's echo vibrates where the agent clicked",
+            okEcho === true && !!s._dot &&
+              s._dot.classList.contains("ripple") &&
+              !!s._pointer && s._pointer.move === "ripple" &&
+              s._pointerRef() === a,
+            "ok=" + okEcho + " ripple=" +
+              !!(s._dot && s._dot.classList.contains("ripple")) +
+              " ref=" + (s._pointer ? s._pointerRef() : null)));
+          s._point({action: "hide"});
+          // the finger can blink: an explicit look-here flash on
+          // the node the explanation is talking about — a dot
+          // placed and blinked, never a pulse riding every focus
+          const okBlink = s._point({node: a, action: "blink"});
+          checks.push(t("the agent's finger blinks where it lands",
+            okBlink === true && !!s._dot &&
+              s._dot.classList.contains("blink"),
+            "ok=" + okBlink + " blink=" +
+              !!(s._dot && s._dot.classList.contains("blink"))));
+          s._point({action: "hide"});
           s.follow = false;
           const okB = s._focus(b, true);
           checks.push(t("a paused follow mutes the agent's focus",
@@ -2147,6 +2230,8 @@ export class App {
               typeof CSS === "undefined" || !CSS.highlights) {
             skip("the agent's pen marks the open page",
                  "this browser lacks the Highlight API");
+            skip("the agent's pen lifts a single mark",
+                 "this browser lacks the Highlight API");
           } else {
             const pane = s.ctx.els.detail;
             const head = pane && pane.querySelector("h1,h2,h3");
@@ -2154,6 +2239,8 @@ export class App {
               ? (head.textContent || "").trim().slice(0, 24) : "";
             if (!qt) {
               skip("the agent's pen marks the open page",
+                   "the open page has no quoteable text");
+              skip("the agent's pen lifts a single mark",
                    "the open page has no quoteable text");
             } else {
               s._clearMarks();
@@ -2168,6 +2255,13 @@ export class App {
                 okP === true && n1 === 1 &&
                   okPM === false && n2 === 1,
                 "ok=" + okP + " marks=" + n1 + " muted=" + okPM));
+              // the pen can also LIFT: removing the same quote
+              // unmarks exactly it — the count returns to zero
+              const okL = s._mark({action: "remove", quote: qt});
+              const n3 = s._markHl ? s._markHl.size : 0;
+              checks.push(t("the agent's pen lifts a single mark",
+                okL === true && n3 === 0,
+                "ok=" + okL + " marks=" + n3));
               s._clearMarks();
             }
           }
@@ -2236,6 +2330,16 @@ export class App {
               pageHeld && pageRejoined,
               "held=" + pageHeld + " rejoined=" + pageRejoined));
           }
+          // and the story can end: the closing word stills the
+          // button grey, spends the ghost, and the finger leaves
+          // with the agent (marks stay — they are annotations)
+          s._live = true;
+          s._ghost = null;
+          s._event({type: "explanation-end"});
+          const slept = s._live === false && !s._ghost &&
+            !s._btn.classList.contains("live");
+          checks.push(t("the closing word stills the button",
+            slept, "slept=" + slept));
           if (selBefore && m.get(selBefore) &&
               selBefore !== this.state.selection)
             this.select(selBefore);
@@ -2639,12 +2743,15 @@ export class App {
   /** a bare button's hover card: the app's own card parked
    *  under the button, the same language the scope button's
    *  card speaks (the native grey tooltip is banned app-wide).
-   *  The title may be a function — read at every enter, so a
-   *  card whose wording changes (the scope's selection) always
+   *  The title may be a function — read at every enter and on
+   *  every refresh, so a card whose wording changes (the
+   *  scope's selection, the follow button's state) always
    *  speaks its current state. A finger has no hover — only a
    *  mouse, a trackpad or a stylus raises it — and any key
    *  press lays it down */
   _hintBind(el, title, sub) {
+    el._hintTitle = title;
+    el._hintSub = sub;
     el.addEventListener("pointerenter", (ev) => {
       if (ev.pointerType === "touch") return;
       this._hintKill();
@@ -2654,25 +2761,45 @@ export class App {
       card.innerHTML =
         `<div class="lit-card-t">${t}</div>` +
         `<div class="lit-card-s">${sub}</div>`;
-      // the card lives in the MAIN view alone: however many
-      // panes stand open, it never rides over them. A canvas
-      // too narrow for its words wraps them inside the view
-      // instead of out of it
-      const cv = this._els.canvas.getBoundingClientRect();
-      card.style.maxWidth = "min(300px, " + Math.max(60, cv.width - 8) + "px)";
+      // the card must be IN the page before it is measured:
+      // an unattached element has no width, and the placement
+      // math would push it off the right edge of the screen
       document.body.appendChild(card);
-      // the card's RIGHT edge hugs the button's own right edge:
-      // the two buttons share one column, and a short card
-      // hugs the icon it explains — never the neighbor's
-      // alignment, never a gap to its own glyph — while the
-      // clamp keeps even a wide card inside the main view
-      const r = el.getBoundingClientRect();
-      card.style.left =
-        Math.max(cv.left + 4, r.right - card.offsetWidth) + "px";
-      card.style.top = (r.bottom + 10) + "px";
+      this._hintPlace(card, el);
       this._hintEl = card;
+      this._hintFor = el;
     });
     el.addEventListener("pointerleave", () => this._hintKill());
+  }
+
+  /** the card lives in the MAIN view alone: however many panes
+   *  stand open, it never rides over them. A canvas too narrow
+   *  for its words wraps them inside the view instead of out
+   *  of it. The card's RIGHT edge hugs the button's own right
+   *  edge: the two buttons share one column, and a short card
+   *  hugs the icon it explains — never the neighbor's
+   *  alignment, never a gap to its own glyph — while the clamp
+   *  keeps even a wide card inside the main view */
+  _hintPlace(card, el) {
+    const cv = this._els.canvas.getBoundingClientRect();
+    card.style.maxWidth = "min(300px, " + Math.max(60, cv.width - 8) + "px)";
+    const r = el.getBoundingClientRect();
+    card.style.left =
+      Math.max(cv.left + 4, r.right - card.offsetWidth) + "px";
+    card.style.top = (r.bottom + 10) + "px";
+  }
+
+  /** a state change under a hovered button: the card re-reads
+   *  its title and re-parks itself, so a button that toggles
+   *  never speaks a state it has already left */
+  _hintRefresh() {
+    if (!this._hintEl || !this._hintFor) return;
+    const t = typeof this._hintFor._hintTitle === "function"
+      ? this._hintFor._hintTitle() : this._hintFor._hintTitle;
+    this._hintEl.innerHTML =
+      `<div class="lit-card-t">${t}</div>` +
+      `<div class="lit-card-s">${this._hintFor._hintSub}</div>`;
+    this._hintPlace(this._hintEl, this._hintFor);
   }
 
   _hintKill() {
@@ -2680,6 +2807,7 @@ export class App {
       this._hintEl.remove();
       this._hintEl = null;
     }
+    this._hintFor = null;
   }
 
   _searchCandidate(n) {

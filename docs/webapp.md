@@ -18,10 +18,18 @@ lands exactly where you stood (selected node, open world, rail
 fold). While a serve process answers, a follow button also appears
 under the canvas crown's center button: grey until an agent starts
 steering, rose and breathing while an explanation runs. The agent
-may then glide your camera, walk and highlight the open page, and
-rest a dot on the graph; your first touch on the graph decouples
+may then glide your camera, walk and highlight the open page (lifting
+one mark or leaving it, quote by quote), and
+rest, circle, or blink a dot on the graph. Every click it makes
+leaves a brief vibrating echo on the node it clicked, a beat
+before the camera moves, so you always see what was clicked; your
+first touch on the
+graph decouples
 you (the story keeps a ghost of where it goes), and one tap on the
-button, or Shift-F, rejoins it exactly where it has arrived. On
+button, or Shift-F, rejoins it exactly where it has arrived. When
+the agent closes the explanation (`reach_viewer_end`) or falls
+silent for five minutes, the button goes grey until the next
+story begins. On
 static hosting, none of this exists: the page is just the compiled
 graph.
 

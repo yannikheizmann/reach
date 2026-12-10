@@ -151,7 +151,8 @@ def reach_viewer_status():
                 "glides the camera, reach_viewer_scroll walks "
                 "the open page, reach_viewer_mark highlights "
                 "its text, and reach_viewer_point rests a dot "
-                "on a node.")
+                "on a node. reach_viewer_end closes the "
+                "explanation when the telling is over.")
     return "\n".join(out)
 
 
@@ -333,15 +334,19 @@ sees it highlighted; marks are session-scoped (turning the page
 clears them) and never touch the compiled page. The mark count
 publishes back with the reader's pane position, and the tool
 WAITS for that count before claiming success: a quote that is
-not on the page fails loudly instead of silently. Use clear=true
-to wipe every mark. Same law as focus: a decoupled reader
-makes the tool fail loudly.""",
+not on the page fails loudly instead of silently. Use
+remove=true with the same quote to lift that one mark alone;
+use clear=true to wipe every mark. Same law as focus: a
+decoupled reader makes the tool fail loudly.""",
     [("quote", "string", "text to highlight, exactly as it "
       "appears on the reader's open page (case-insensitive, "
-      "within one text element)", False),
+      "within one text element); with remove=true, the marked "
+      "text to lift", False),
      ("clear", "boolean", "clear every mark on the reader's "
-      "page (default false)", False)])
-def reach_viewer_mark(quote=None, clear=False):
+      "page (default false)", False),
+     ("remove", "boolean", "lift the mark on quote alone, "
+      "leaving every other mark (default false)", False)])
+def reach_viewer_mark(quote=None, clear=False, remove=False):
     if clear:
         res = _bridge_call("/~session/mark", {"clear": True})
         view, age = _freshest_view()
@@ -350,11 +355,34 @@ def reach_viewer_mark(quote=None, clear=False):
     if not quote or not str(quote).strip():
         raise ValueError(
             "pass quote (text as it appears on the reader's open "
-            "page) or clear=true")
+            "page), or quote with remove=true to lift one mark, "
+            "or clear=true")
     q = str(quote).strip()
     # the baseline: how many marks the page already carries
     base, _ = _freshest_view()
     base_marks = (base or {}).get("marks") or 0
+    if remove:
+        # lifting one mark: the count must DROP, or the quote was
+        # never marked (or the pen never landed at all)
+        if not base_marks:
+            raise ValueError(
+                "nothing is marked on the reader's page — there is "
+                "no mark to lift")
+        res = _bridge_call("/~session/mark", {"remove": q})
+        view, age = _freshest_view()
+        _assert_listening(res.get("viewers", 0), view, age)
+        v = _wait_view(lambda v: (v.get("marks") or 0) < base_marks)
+        if not v:
+            raise ValueError(
+                "that quote is not marked: the pen lifts only a "
+                "quote it marked, quoted the same text as the "
+                "page renders it — reach_viewer_state reports how "
+                "many marks are on the page")
+        marks = v["marks"]
+        return ("lifted the mark (%d mark%s left) — delivered to "
+                "%d viewer%s"
+                % (marks, "" if marks == 1 else "s", res["viewers"],
+                   "" if res["viewers"] == 1 else "s"))
     res = _bridge_call("/~session/mark", {"quote": q})
     view, age = _freshest_view()
     _assert_listening(res.get("viewers", 0), view, age)
@@ -380,12 +408,12 @@ def reach_viewer_mark(quote=None, clear=False):
 
 @register(
     "reach_viewer_point",
-    """Rest a red dot on the reader's screen — the finger for what
+    """Rest a rose dot on the reader's screen — the finger for what
 cannot be marked: a node, an edge (its two ends), or a quote of
 the open page. The target is semantic and the reader's viewer
 resolves it to live screen coordinates, so the dot rides their
 camera and pane. action=circle orbits the target a couple of
-loops; action=pulse flashes it; action=hide removes the dot
+loops; action=blink flashes it; action=hide removes the dot
 (the reader's touch removes it too). The viewer publishes what
 the dot sits on, and the tool WAITS for that before claiming
 success: a target it could not resolve fails loudly. Same law
@@ -397,14 +425,14 @@ as focus: a decoupled reader makes the tool fail loudly.""",
      ("quote", "string", "page text to point at, exactly as it "
       "appears on the reader's open page", False),
      ("action", "string", "the gesture: point (default: rest the "
-      "dot on the target), circle (orbit it), pulse (a look-here "
+      "dot on the target), circle (orbit it), blink (a look-here "
       "flash), or hide (no target needed)", False)])
 def reach_viewer_point(node=None, edge=None, quote=None,
                        action=None):
     action = action or "point"
-    if action not in ("point", "circle", "pulse", "hide"):
+    if action not in ("point", "circle", "blink", "hide"):
         raise ValueError(
-            "action must be one of point, circle, pulse, hide")
+            "action must be one of point, circle, blink, hide")
     if action == "hide":
         res = _bridge_call("/~session/point", {"action": "hide"})
         view, age = _freshest_view()
@@ -457,11 +485,36 @@ def reach_viewer_point(node=None, edge=None, quote=None,
             "screen, and reach_viewer_state shows what the dot "
             "sits on." % want)
     gesture = {"point": "resting on", "circle": "circling",
-               "pulse": "pulsing at"}[action]
+               "blink": "blinking at"}[action]
     return ("the dot is %s %s `%s` — delivered to %d viewer%s"
             % (gesture, {"node": "node", "edge": "edge",
                          "quote": "the text"}[kind], want,
                res["viewers"], "" if res["viewers"] == 1 else "s"))
+
+
+@register(
+    "reach_viewer_end",
+    """Close the explanation: the follow button sleeps grey and
+the reader's tab returns to plain browsing until the next
+steering command begins a new story. Call it when the telling
+is over — the tab keeps its own idle backstop (five silent
+minutes grey the button by themselves), but the closing word
+is politer and immediate. Marks stay on the page (they are
+annotations); the pointer dot leaves with the agent. The tool
+WAITS for the tab to publish the sleep before claiming it.""",
+    [])
+def reach_viewer_end():
+    res = _bridge_call("/~session/end", {})
+    _assert_listening(res.get("viewers", 0), None, 0)
+    v = _wait_view(lambda view: view.get("live") is False)
+    if not v:
+        raise ValueError(
+            "the closing word was delivered but the reader's tab "
+            "did not publish the sleep — reach_viewer_state shows "
+            "where it stands.")
+    return ("the explanation is closed — the follow button sleeps "
+            "grey, delivered to %d viewer%s"
+            % (res["viewers"], "" if res["viewers"] == 1 else "s"))
 
 
 def _describe_view(view):

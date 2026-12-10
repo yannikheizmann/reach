@@ -5,7 +5,7 @@
  * /~session/*: the viewer's half of the agent/reader pair. The
  * app stays a static site first — mount() probes once, and a
  * plain 404 (GitHub Pages, any static hosting) leaves the whole
- * module asleep: no chip, no stream, no posts.
+ * module asleep: no button, no stream, no posts.
  *
  * When a bridge answers, three things come alive:
  *
@@ -33,8 +33,10 @@
  *     — the camera stays theirs — while a ghost keeps walking
  *     the explanation's path; one tap on the button (or ⇧F)
  *     rejoins mid-flight, gliding to where they would be had
- *     they kept following. The reader always wins; the
- *     published state says which way it stands.
+ *     they kept following. The explanation ends by the agent's
+ *     closing word — or five silent minutes — and the button
+ *     sleeps grey until the next story. The reader always wins;
+ *     the published state says which way it stands.
  */
 export class Session {
   /** @param ctx the kernel ctx {bus, app, els, ...} */
@@ -43,6 +45,8 @@ export class Session {
     this.connected = false;
     this.follow = true;          // agent steering on until the reader acts
     this._live = false;          // an explanation has begun steering
+    this._lastSteer = 0;         // when the last steering event arrived
+    this._idleMs = 5 * 60 * 1000;  // the backstop: five silent minutes
     this._es = null;
     this._btn = null;            // the crown's follow button
     this._ghost = null;          // where the explanation went while decoupled
@@ -124,7 +128,9 @@ export class Session {
    *  begin the explanation (the button wakes); focus-node and
    *  page-scroll are also the ghost's bread while the reader is
    *  decoupled — the would-be position rejoining returns to.
-   *  page-mark and page-point are ephemeral and never ghosted. */
+   *  page-mark and page-point are ephemeral and never ghosted.
+   *  explanation-end is the agent's closing word: the button
+   *  sleeps grey until a new story begins. */
   _event(e) {
     if (!e || !e.type) return;
     if (e.type === "data-updated") {
@@ -139,7 +145,7 @@ export class Session {
         this._ghost = {focus: {id: e.id, select: e.select !== false}};
         return;
       }
-      this._focus(e.id, e.select !== false);
+      this._focus(e.id, e.select !== false, true);
     } else if (e.type === "page-scroll") {
       this._goLive();
       if (!this.follow) {
@@ -157,17 +163,41 @@ export class Session {
     } else if (e.type === "page-point") {
       this._goLive();
       this._point(e);
+    } else if (e.type === "explanation-end") {
+      this._goIdle();
     }
   }
 
   /** The explanation has begun: the button wakes from grey to
    *  rose, and following arms itself — the reader never has to
    *  arm anything to be told a story. Once live, forever live:
-   *  a story pauses and resumes but never un-begins. */
+   *  a story pauses and resumes but never un-begins — until it
+   *  ends, by the agent's closing word or the idle backstop. */
   _goLive() {
+    this._lastSteer = Date.now();
     if (this._live) return;
     this._live = true;
     this.follow = true;
+    this._paintButton();
+    this._publish();
+  }
+
+  /** The explanation is over — the agent's own closing word, or
+   *  the idle backstop when it falls silent for five minutes.
+   *  The button sleeps grey until a new story begins, the ghost
+   *  is spent, and the finger leaves with the agent (its marks
+   *  stay: they are annotations, not presence). */
+  _goIdle() {
+    if (!this._live) return;
+    this._live = false;
+    this._ghost = null;
+    if (this._pointer) {
+      this._pointer = null;
+      if (this._dot) {
+        this._dot.style.display = "none";
+        this._dot.classList.remove("ripple");
+      }
+    }
     this._paintButton();
     this._publish();
   }
@@ -290,15 +320,29 @@ export class Session {
   }
 
   /** The agent's pen: highlight a quote of the reader's open
-   *  page, or clear every mark. Marks are ranges in the CSS
-   *  Highlight API — the page's DOM is never touched — and they
-   *  belong to the session: turning the page clears them. The
-   *  mark count publishes with the pane position, so the
-   *  sender can tell a landed quote from a missed one. */
+   *  page, lift one specific mark, or clear every mark. Marks
+   *  are ranges in the CSS Highlight API — the page's DOM is
+   *  never touched — and they belong to the session: turning the
+   *  page clears them. The browser's highlight set matches
+   *  ranges by IDENTITY, so the pen keeps the exact range
+   *  objects it painted, per quote: lifting a mark deletes those
+   *  stored objects, never a freshly-found lookalike. The mark
+   *  count publishes with the pane position, so the sender can
+   *  tell a landed quote from a missed one. */
   _mark(e) {
     if (!this.follow || !e) return false;
     if (e.action === "clear") {
       this._clearMarks();
+      this._publishSoon();
+      return true;
+    }
+    if (e.action === "remove") {
+      const list = this._markMap && this._markMap.get(e.quote || "");
+      if (list) {
+        for (const r of list) this._markHl.delete(r);
+        this._markMap.delete(e.quote);
+        if (!this._markHl.size) this._clearMarks();
+      }
       this._publishSoon();
       return true;
     }
@@ -308,7 +352,12 @@ export class Session {
     const r = this._findQuote(e.quote || "");
     if (!r) return false;        // the quote is not on this page
     if (!this._markHl) this._markHl = new Highlight();
+    if (!this._markMap) this._markMap = new Map();
     this._markHl.add(r);
+    // the painted range, kept by identity: only this exact
+    // object can be lifted again
+    if (!this._markMap.has(e.quote)) this._markMap.set(e.quote, []);
+    this._markMap.get(e.quote).push(r);
     CSS.highlights.set("reach-mark", this._markHl);
     this._markSel = this.ctx.app.state.selection;
     this._publishSoon();
@@ -317,6 +366,7 @@ export class Session {
 
   _clearMarks() {
     this._markHl = null;
+    this._markMap = null;
     this._markSel = null;
     if (typeof CSS !== "undefined" && CSS.highlights)
       CSS.highlights.delete("reach-mark");
@@ -324,7 +374,7 @@ export class Session {
 
   /** The agent's finger: rest a dot on a node, an edge's
    *  midpoint, or a quote of the open page, with circle and
-   *  pulse gestures. The target is semantic — the viewer
+   *  blink gestures. The target is semantic — the viewer
    *  resolves it to live screen coordinates, so the dot rides
    *  the reader's camera and pane without knowing their math.
    *  Requires follow; a target that vanishes (a culled node, a
@@ -334,7 +384,10 @@ export class Session {
     if (!this.follow || !e) return false;
     if (e.action === "hide") {
       this._pointer = null;
-      if (this._dot) this._dot.style.display = "none";
+      if (this._dot) {
+        this._dot.style.display = "none";
+        this._dot.classList.remove("ripple");
+      }
       this._publishSoon();
       return true;
     }
@@ -356,10 +409,9 @@ export class Session {
     this._pointer = {kind, t, move: e.action === "circle"
       ? "circle" : "rest", t0: performance.now()};
     if (!this._dot) this._buildDot();
-    this._dot.style.display = "";
-    if (e.action === "pulse") this._pulseDot();
-    if (!this._ptFrame)
-      this._ptFrame = requestAnimationFrame(this._dotFrameBound);
+    this._dot.classList.remove("ripple");   // the finger replaces any echo
+    if (e.action === "blink") this._blinkDot();
+    this._showDot();
     this._publishSoon();
     return true;
   }
@@ -372,11 +424,11 @@ export class Session {
     this._dot = d;
   }
 
-  _pulseDot() {
+  _blinkDot() {
     const d = this._dot;
-    d.classList.remove("pulse");
+    d.classList.remove("blink");
     void d.offsetWidth;           // restart the animation
-    d.classList.add("pulse");
+    d.classList.add("blink");
   }
 
   /** The dot's heartbeat: while a target is pointed at, every
@@ -393,9 +445,44 @@ export class Session {
     if (!pos) {                  // the target vanished (culled,
       this._pointer = null;       // page turned): honest exit
       this._dot.style.display = "none";
+      this._dot.classList.remove("ripple");
       this._publishSoon();
       return;
     }
+    if (p.move === "ripple" && now - p.t0 > 950) {
+      // the click's echo: vibrated, rode the glide, and now it
+      // is gone — never a presence, published as nothing
+      this._pointer = null;
+      this._dot.style.display = "none";
+      this._dot.classList.remove("ripple");
+      return;
+    }
+    this._placeDot(now, pos);
+    this._ptFrame = requestAnimationFrame(this._dotFrameBound);
+  }
+
+  /** The dot's one door to visibility. The transform is written
+   *  BEFORE display flips: a re-shown dot must never paint a
+   *  frame at its previous life's stale position — the node it
+   *  left may have since glided across the canvas, and one such
+   *  frame reads as a wild cursor leaping between two places.
+   *  A freshly built dot has no transform at all, and would
+   *  flash at the CSS origin before the frame loop placed it. */
+  _showDot() {
+    this._placeDot(performance.now());
+    this._dot.style.display = "";
+    if (!this._ptFrame)
+      this._ptFrame = requestAnimationFrame(this._dotFrameBound);
+  }
+
+  /** Write the dot's transform from its pointer's live anchor —
+   *  the single placement law, shared by the show and the frame
+   *  loop so the two can never disagree. Returns false when the
+   *  target has no anchor (a vanished node, a turned page). */
+  _placeDot(now, pos) {
+    const p = this._pointer;
+    pos = pos || this._pointerXY();
+    if (!pos) return false;
     let x = pos.x, y = pos.y;
     if (p.move === "circle") {
       const t = (now - p.t0) / 1000;
@@ -407,10 +494,19 @@ export class Session {
     } else {
       this._dot.classList.remove("orbit");
     }
-    this._dot.style.transform =
-      "translate(" + (x - 7).toFixed(1) + "px," +
-      (y - 7).toFixed(1) + "px)";
-    this._ptFrame = requestAnimationFrame(this._dotFrameBound);
+    // `translate`, the individual property — NOT `transform`. The
+    // ripple's pulse animates the individual `scale` property,
+    // and the composition order (translate, then rotate, then
+    // scale, then transform) puts an animated scale OUTSIDE a
+    // transform- translate: the pulse scaled the dot's position
+    // around the viewport corner, so a dot placed at (309, 526)
+    // flung to (532, 901) at the pulse's 1.7 beat — a wild
+    // cursor leaping away from its node. Placed via `translate`,
+    // the position composes outside the pulse and the dot grows
+    // in place, wherever it rests
+    this._dot.style.translate =
+      (x - 7).toFixed(1) + "px " + (y - 7).toFixed(1) + "px";
+    return true;
   }
 
   /** The target's live screen anchor {x, y, r} in viewport
@@ -470,28 +566,62 @@ export class Session {
    *  another world opens that world first, the same door a
    *  reader walks through. select() is the whole reader's click
    *  (page, pane, hash, glide); select=false moves only the
-   *  camera — the pane and its page stay untouched. */
-  _focus(id, select) {
+   *  camera — the pane and its page stay untouched.
+   *
+   *  A relayed click (echo=true, the bridge's word) announces
+   *  itself first: a vibrating dot lands on the clicked node
+   *  a beat BEFORE anything moves, so the reader sees what was
+   *  clicked, not just where they arrive. The echo is chrome,
+   *  never a presence: it fades within a second, publishes
+   *  nothing, and never clobbers the agent's explicit finger. */
+  _focus(id, select, echo) {
     const app = this.ctx.app, st = app.state;
     if (!this.follow || !st.ready || !st.model) return false;
     if (!id || !st.model.get(id)) return false;
-    if (!app.inWorld(id)) {
-      if (app.graphable(id)) app.graphOpen(id);
-      else app.graphSwitch(0);       // the home world
-    }
-    if (select !== false) {
-      app.select(id);
-    } else {
-      // camera only — but never to a node the reader cannot
-      // see: a path folded away opens first, the same
-      // disclosure select() performs
-      if (!app.visibleIds().has(id))
-        for (const a of st.model.ancestors(id))
-          st.collapsed.delete(a);
-      app.setFocus(id);
-      app._update("session");
-    }
-    this._publish();
+    const seen = echo && this._ripple(id);
+    const go = () => {
+      if (!this.follow) return;   // the reader took the wheel mid-hold
+      if (!app.inWorld(id)) {
+        if (app.graphable(id)) app.graphOpen(id);
+        else app.graphSwitch(0);       // the home world
+      }
+      if (select !== false) {
+        app.select(id);
+      } else {
+        // camera only — but never to a node the reader cannot
+        // see: a path folded away opens first, the same
+        // disclosure select() performs
+        if (!app.visibleIds().has(id))
+          for (const a of st.model.ancestors(id))
+            st.collapsed.delete(a);
+        app.setFocus(id);
+        app._update("session");
+      }
+      // a click the reader could not see land (another world, a
+      // folded path) still gets its echo — at the destination
+      if (echo && !seen) this._ripple(id);
+      this._publish();
+    };
+    seen ? setTimeout(go, 200) : go();
+    return true;
+  }
+
+  /** The click's echo: the dot vibrates on the node the agent
+   *  clicked — painted before the camera moves, riding it, then
+   *  gone. Returns whether the echo landed; a node that is not
+   *  on screen right now echoes after the move instead, and an
+   *  explicit finger already on the page is never disturbed. */
+  _ripple(id) {
+    if (this._pointer) return false;
+    const st = this.ctx.app.state;
+    if (!st.model || !st.model.get(id) || !this._nodeRect(id))
+      return false;
+    this._pointer = {kind: "node", t: {node: id},
+                     move: "ripple", t0: performance.now()};
+    if (!this._dot) this._buildDot();
+    this._dot.classList.remove("blink");
+    this._dot.classList.add("ripple");
+    this._showDot();
     return true;
   }
 
@@ -513,7 +643,7 @@ export class Session {
       follow: this.follow,
       paneScroll: this._paneScroll(),
       marks: this._markHl ? this._markHl.size : 0,
-      pointer: this._pointer
+      pointer: this._pointer && this._pointer.move !== "ripple"
         ? {kind: this._pointer.kind, ref: this._pointerRef()} : null,
       camera: v ? {k: +v.k.toFixed(4), x: Math.round(v.x),
                    y: Math.round(v.y)} : null,
@@ -522,6 +652,14 @@ export class Session {
   }
 
   _publish() {
+    // the idle backstop: five silent minutes end the
+    // explanation. The agent's closing word usually comes
+    // first; this catches the agent that forgets or dies
+    // mid-sentence, so the button never breathes to an
+    // empty room forever
+    if (this._live && this._lastSteer &&
+        Date.now() - this._lastSteer > this._idleMs)
+      this._goIdle();
     if (!this.connected) return;
     const snap = this._snapshot();
     const j = JSON.stringify(snap);
@@ -545,7 +683,10 @@ export class Session {
       this._ghost = null;
       if (this._pointer) {
         this._pointer = null;
-        if (this._dot) this._dot.style.display = "none";
+        if (this._dot) {
+          this._dot.style.display = "none";
+          this._dot.classList.remove("ripple");
+        }
       }
     } else if (this._ghost) {
       // rejoin: glide to where the explanation is NOW — where
@@ -602,6 +743,9 @@ export class Session {
       : this.follow
         ? "following the agent's explanation — your touch decouples"
         : "decoupled from the explanation — rejoin where it is now");
+    // the hover card speaks the state it is in NOW: a click or a
+    // Shift-F under the pointer rewords it in place
+    if (this.ctx.app._hintRefresh) this.ctx.app._hintRefresh();
   }
 
   /** The bridge went away: everything folds back to the static

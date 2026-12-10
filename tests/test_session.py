@@ -218,24 +218,61 @@ class SessionBridgeTest(unittest.TestCase):
         self.assertEqual(ctx.exception.code, 400)
 
     def test_mark_reaches_a_connected_stream(self):
-        box, t = self.srv.sse_reader()
+        # one stream, three events in order: add, remove, clear —
+        # a multi-event reader, so the remove broadcast is heard
+        # without racing a second single-event stream
+        events = []
+
+        def read():
+            req = urllib.request.Request(
+                self.srv.url + "/~session/events")
+            try:
+                with urllib.request.urlopen(req, timeout=10) as r:
+                    for raw in r:
+                        line = raw.decode("utf-8").strip()
+                        if line.startswith("data: "):
+                            events.append(json.loads(line[6:]))
+                            if len(events) >= 3:
+                                return
+            except Exception:               # the test server stopped
+                pass
+        t = threading.Thread(target=read, daemon=True)
+        t.start()
         self.addCleanup(t.join, timeout=3)
+        deadline = time.time() + 3
+        while time.time() < deadline and self.srv.bridge.clients() < 1:
+            time.sleep(0.02)
         self.assertEqual(
             self.srv.post("/~session/mark",
                           {"quote": "the score"})["viewers"], 1)
-        t.join(timeout=3)
-        self.assertEqual(box["event"]["type"], "page-mark")
-        self.assertEqual(box["event"]["action"], "add")
-        self.assertEqual(box["event"]["quote"], "the score")
-        # clear is a valid event; empty and blank bodies are 400s
+        self.assertEqual(
+            self.srv.post("/~session/mark",
+                          {"remove": "the score"})["ok"], True)
         self.assertEqual(
             self.srv.post("/~session/mark", {"clear": True})["ok"],
             True)
+        deadline = time.time() + 3
+        while time.time() < deadline and len(events) < 3:
+            time.sleep(0.02)
+        t.join(timeout=3)
+        self.assertEqual(len(events), 3)
+        self.assertEqual(events[0],
+                         {"type": "page-mark", "action": "add",
+                          "quote": "the score"})
+        self.assertEqual(events[1],
+                         {"type": "page-mark", "action": "remove",
+                          "quote": "the score"})
+        self.assertEqual(events[2],
+                         {"type": "page-mark", "action": "clear"})
+        # empty and blank bodies are 400s
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self.srv.post("/~session/mark", {})
         self.assertEqual(ctx.exception.code, 400)
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self.srv.post("/~session/mark", {"quote": "   "})
+        self.assertEqual(ctx.exception.code, 400)
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.srv.post("/~session/mark", {"remove": "   "})
         self.assertEqual(ctx.exception.code, 400)
 
     def test_point_reaches_a_connected_stream(self):
@@ -252,7 +289,7 @@ class SessionBridgeTest(unittest.TestCase):
         # a quote target, a hide, and the shape failures
         self.assertEqual(
             self.srv.post("/~session/point",
-                          {"action": "pulse", "quote": "here"})["ok"],
+                          {"action": "blink", "quote": "here"})["ok"],
             True)
         self.assertEqual(
             self.srv.post("/~session/point",
@@ -261,6 +298,7 @@ class SessionBridgeTest(unittest.TestCase):
                     {"action": "point", "node": "a",    # two targets
                      "quote": "b"},
                     {"action": "wag", "node": "a"},     # no such gesture
+                    {"action": "pulse", "node": "a"},   # old name, now blink
                     {"action": "point", "edge": ["a"]},  # half an edge
                     {"action": "point", "node": ""}):   # blank id
             with self.assertRaises(urllib.error.HTTPError) as ctx:
@@ -462,6 +500,33 @@ class ViewerToolsTest(unittest.TestCase):
                          project=str(self.root), node="vectors")
         self.assertIn("delivered to 1 viewer", out)
 
+    def test_end_reaches_a_connected_stream(self):
+        box, t = self.srv.sse_reader()
+        self.assertEqual(self.srv.bridge.clients(), 1)
+        got = self.srv.post("/~session/end", {})
+        self.assertEqual(got["viewers"], 1)
+        t.join(timeout=3)
+        self.assertEqual(box["event"]["type"], "explanation-end")
+
+    def test_end_closes_the_explanation(self):
+        # the closing word: the tab publishes the sleep a beat
+        # after the command lands, the way a browser's publish
+        # does, and the tool waits for that before claiming it
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(
+            {"selection": None, "world": None, "live": True,
+             "follow": True, "camera": {"k": 1, "x": 0, "y": 0}})
+        timer = threading.Timer(0.3, lambda: self.srv.bridge.set_view(
+            {"selection": None, "world": None, "live": False,
+             "follow": True, "camera": {"k": 1, "x": 0, "y": 0}}))
+        timer.start()
+        self.addCleanup(timer.cancel)
+        out = self._tool("reach_viewer_end")
+        self.assertIn("sleeps grey", out)
+        t.join(timeout=3)
+        self.assertEqual(box["event"]["type"], "explanation-end")
+
     def test_status_names_the_pause_in_its_summary(self):
         self.srv.bridge.set_view(
             {"selection": None, "world": None, "live": True,
@@ -551,6 +616,41 @@ class ViewerToolsTest(unittest.TestCase):
         self.addCleanup(t.join, timeout=3)
         out = self._tool("reach_viewer_mark", clear=True)
         self.assertIn("cleared", out)
+
+    def test_mark_remove_lifts_one_specific_mark(self):
+        # the page carries two marks; a beat after the command the
+        # tab publishes one — the lifted quote is gone, the rest
+        # stays
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(self._view(marks=2))
+        timer = threading.Timer(
+            0.3, lambda: self.srv.bridge.set_view(self._view(marks=1)))
+        timer.start()
+        self.addCleanup(timer.cancel)
+        out = self._tool("reach_viewer_mark", quote="the score",
+                         remove=True)
+        self.assertIn("1 mark left", out)
+
+    def test_mark_remove_fails_loudly_when_nothing_is_marked(self):
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(self._view(marks=0))
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_mark", quote="the score",
+                       remove=True)
+        self.assertIn("nothing is marked", str(ctx.exception))
+
+    def test_mark_remove_fails_loudly_when_the_quote_was_not_marked(self):
+        # two marks sit on the page, but not this quote: the count
+        # never drops, so the tool says so instead of pretending
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.srv.bridge.set_view(self._view(marks=2))
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_mark", quote="not marked",
+                       remove=True)
+        self.assertIn("not marked", str(ctx.exception))
 
     def test_mark_fails_loudly_with_no_page_open(self):
         box, t = self.srv.sse_reader()
