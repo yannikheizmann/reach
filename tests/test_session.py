@@ -352,6 +352,32 @@ class ViewerToolsTest(unittest.TestCase):
                        project=str(self.root), node="nope")
         self.assertIn("no node `nope`", str(ctx.exception))
 
+    def test_focus_fails_loudly_when_the_reader_paused_steering(self):
+        # the exact failure mode of the first live tour: the
+        # reader touched the graph before the agent's first
+        # command, every focus was delivered and silently
+        # dropped, and the agent narrated to a frozen screen
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
+        self.assertEqual(self.srv.bridge.clients(), 1)
+        self.srv.bridge.set_view(
+            {"selection": None, "world": None,
+             "follow": False, "camera": {"k": 1, "x": 0, "y": 0}})
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_focus",
+                       project=str(self.root), node="vectors")
+        msg = str(ctx.exception)
+        self.assertIn("PAUSED", msg)
+        self.assertIn("nothing will move", msg)
+        self.assertIn("chip", msg)
+
+    def test_status_names_the_pause_in_its_summary(self):
+        self.srv.bridge.set_view(
+            {"selection": None, "world": None,
+             "follow": False, "camera": {"k": 1, "x": 0, "y": 0}})
+        out = self._tool("reach_viewer_status")
+        self.assertIn("steering PAUSED", out)
+
     def test_a_missing_bridge_teaches_the_fix(self):
         from reach.mcp.tools import session as tools
         env = dict(os.environ,

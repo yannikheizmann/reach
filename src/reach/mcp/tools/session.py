@@ -135,9 +135,11 @@ def reach_viewer_state():
 node (its page opens) and the camera lands on it, the same
 motion a reader's click produces. The node may live in another
 graph world — the viewer opens that world first. Requires the
-reader's follow to be on (a reader's own interaction pauses
-it; reach_viewer_state reports it). Set select=false to move
-only the camera, leaving the reader's pane untouched.""",
+reader's follow to be on (a reader's own interaction pauses it);
+the tool FAILS LOUDLY when the reader's freshest view shows
+steering paused, because then nothing moves on their screen no
+matter what the agent says. Set select=false to move only the
+camera, leaving the reader's pane untouched.""",
     [("project", "string", "path to the project root (the folder "
       "containing _reach/, GOAL.md)", True),
      ("node", "string", "the node id to focus (a folder path id "
@@ -168,6 +170,22 @@ def reach_viewer_focus(project, node, select=True):
             "the command was accepted but NO viewer tab is "
             "connected: nobody saw it. Have the reader open the "
             "served page (reach_viewer_status shows connections).")
+    # the honest outcome: a delivered command is worthless while
+    # the reader's steering is paused — the browser drops every
+    # focus event until the reader taps the chip back on. The
+    # reader's tab publishes the flip instantly (keepalive POST),
+    # so the freshest view tells the truth within milliseconds.
+    v = _bridge_call("/~session/view")
+    view, age = v.get("view"), v.get("ageSeconds") or 0
+    if view and view.get("follow") is False:
+        raise ValueError(
+            "the command reached %d viewer%s, but the reader's "
+            "steering is PAUSED (their freshest view, %.0fs old): "
+            "the browser is ignoring focus commands, and nothing "
+            "will move on their screen. Ask the reader to tap the "
+            "chip in the canvas's bottom-left corner back to "
+            "\"following\" — only the reader can re-enable it."
+            % (viewers, "" if viewers == 1 else "s", age))
     out = ["focused `%s` (%s) — delivered to %d viewer%s"
            % (node, n.get("title") or node, viewers,
               "" if viewers == 1 else "s"), ""]
@@ -179,6 +197,9 @@ def reach_viewer_focus(project, node, select=True):
 def _describe_view(view):
     sel = view.get("selection")
     root = view.get("world")
-    return "%s in %s" % (
+    text = "%s in %s" % (
         "`%s`" % sel if sel else "nothing selected",
         "the home world" if not root else "the `%s` world" % root)
+    if view.get("follow") is False:
+        text += " — steering PAUSED by the reader"
+    return text
