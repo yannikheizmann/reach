@@ -9,7 +9,7 @@
 | `reach-website` | Marketing site source, maintained separately |
 | `yannikheizmann` | Personal website; its `public/reach/` is a copy of the marketing site |
 
-The latest release is `v0.1.0`. Read Git history and repository status rather
+The latest release is `v0.2.1`. Read Git history and repository status rather
 than treating a chat transcript or an old local roadmap as the source of truth.
 Machine-local profiles, authentication, and private workspace inventories are
 not part of this public handoff.
@@ -17,9 +17,20 @@ not part of this public handoff.
 ## Architecture
 
 - `src/reach/crawler.py`: `.meta`/literature/relation parsing and compilation.
-- `src/reach/mcp/`: MCP protocol and graph-query tools.
+- `src/reach/session.py`: the live session bridge for `--serve --watch`:
+  the viewer state store, the SSE stream, the focus relay, and the
+  file watcher that recompiles quiet changes and announces every
+  rebuild. Stdlib only, mixed into the dev server's request handler.
+- `src/reach/mcp/`: MCP protocol and graph-query tools; the
+  `reach_viewer_*` tools talk to a session bridge over plain HTTP
+  (`REACH_BRIDGE_URL`).
 - `webapp/config.js`: selects a stylepack and starts the app.
 - `webapp/kernel/app.js`: state, navigation, graph worlds, search, boot stages.
+- `webapp/kernel/session.js`: the viewer's half of the live session:
+  probes once, sleeps on static hosting, subscribes to the bridge's
+  stream, publishes the reader's view, and applies the agent's
+  focus commands through the same paths a reader's click takes.
+  The follow chip is the session's only visible chrome.
 - `webapp/kernel/loading.js`: loading indicator; the graph becomes interactive
   only after preparation finishes.
 - `webapp/kernel/md.js`: shared Markdown/KaTeX rendering and plain-text search
@@ -52,6 +63,14 @@ Use a different unused scratch directory if that path already exists. The
 default demo is Transformers. Replace the input with the sibling
 `../reach-machine-learning` for a dense graph. Do not overwrite local generated
 ML data just to make `git status` look clean.
+
+`--serve` may add `--watch`: the project is recompiled on every quiet
+change (offline, no network fetches) and each rebuild is announced to
+connected browser tabs, which reload and land where the reader stood
+(the URL hash already mirrors the view). The same server answers the
+`/~session/*` bridge the `reach_viewer_*` MCP tools speak to; on
+static hosting the webapp probes once and the whole channel sleeps,
+so deployed sites are untouched.
 
 Compiling re-stamps the output's import map and stylesheet with content hashes.
 When updating an existing compiled site, copy the current webapp sources first,

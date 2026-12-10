@@ -109,6 +109,11 @@ The graph opens at `http://127.0.0.1:8734`. Replace
 `--serve`, reach writes the webapp only; `webapp/index.html` then
 opens directly from disk.
 
+Add `--watch` and the open tab stays live: every quiet change to the
+project recompiles and reaches the browser without a manual reload,
+and agents can follow and steer the reader's view through the
+viewer tools below.
+
 To look around before installing, open the
 [live demo](https://yannikheizmann.github.io/reach/demo/), which runs
 the same example in the browser.
@@ -131,6 +136,18 @@ Register that command with any MCP client. In OpenCode:
 opencode mcp add reach -- uv run --directory /path/to/reach reach-mcp
 ```
 
+When the graph is served with `--serve --watch`, the viewer tools
+open a live session between the reader's tab and the agent: the
+agent can ask what the reader is looking at right now and glide
+their camera to a topic while the explanation reaches it, and every
+compiled update reaches the open tab without a manual reload. The
+bridge URL travels in `REACH_BRIDGE_URL` (default
+`http://127.0.0.1:8734`), so the agent and the browser can sit on
+different machines, an SSH forward apart. The reader stays in
+charge: a small chip in the corner shows when the agent may steer,
+and the reader's first touch on the graph pauses the steering until
+they tap it back on.
+
 | Tool | Purpose |
 |---|---|
 | `reach_check` | Compile a project and list every warning, plus checks on titles, summaries, folder names and BibTeX |
@@ -140,6 +157,9 @@ opencode mcp add reach -- uv run --directory /path/to/reach reach-mcp
 | `reach_node` | One node in full: its text, children, relations and files |
 | `reach_tree` | A subtree as an indented outline |
 | `reach_neighbors` | Every relation touching a node, in both directions |
+| `reach_viewer_status` | The live session: connected viewers, watch state, the freshest published view |
+| `reach_viewer_state` | What the reader is looking at right now: selection, world, camera, follow state |
+| `reach_viewer_focus` | Glide the reader's camera to a node as the explanation reaches it |
 | `reach_tools_overview` | The tools and their arguments |
 
 Agents that write projects follow the `reach-author` skill in

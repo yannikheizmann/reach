@@ -19,6 +19,7 @@ import { kinds } from "../core/kinds.js";
 import { md, mdText } from "./md.js";
 import { Loading } from "./loading.js";
 import { scopeWording, scopeMount, scopeCard } from "./findbar.js";
+import { Session } from "./session.js";
 
 export class EventBus {
   constructor() { this._subs = new Map(); }
@@ -321,6 +322,11 @@ export class App {
     this.bus.on("node:toggle-collapse", ({ id }) =>
       this.toggleCollapse(id));
     this.bus.on("canvas:background-click", () => this.select(null));
+    // 7b. the live session channel — the agent/reader bridge
+    // (reach --serve --watch). Dormant on static hosting: the
+    // probe inside mount() answers and nothing else happens.
+    this.session = new Session(this.ctx);
+    this.session.mount();
     Loading.stage("Drawing graph…", 3);
     await Loading.paint();
     this._update("boot");
@@ -2047,6 +2053,55 @@ export class App {
       }
       if (sel0 && sel0 !== this.state.selection &&
         m.get(sel0)) this.select(sel0);
+    }
+    // the live session channel (kernel/session.js): exercised
+    // only where a bridge answers (reach --serve --watch). A
+    // static host must leave the session asleep — that much is
+    // always checked; the steering checks skip when dormant,
+    // the way the graph-shape checks skip on a small project
+    {
+      const s = this.session;
+      if (!s || !s.connected) {
+        checks.push(t("no session chip without a bridge",
+          !document.querySelector(".session-chip")));
+        skip("the agent's focus lands like a click",
+             "dormant: no /~session bridge answered");
+        skip("a paused follow mutes the agent's focus",
+             "dormant: no /~session bridge answered");
+      } else {
+        const vis = [...this.visibleIds()].map(id => m.get(id))
+          .filter(n => n && n.kind !== "literature" &&
+            n.kind !== "video" && n.id !== m.rootId() &&
+            !this.registry.resolve("Layouter").isAttribute(m, n.id));
+        if (vis.length < 2) {
+          skip("the agent's focus lands like a click",
+               "needs two visible research nodes");
+          skip("a paused follow mutes the agent's focus",
+               "needs two visible research nodes");
+        } else {
+          checks.push(t("the session chip speaks without a tooltip",
+            !!s._chip && !s._chip.hasAttribute("title") &&
+              !!s._chip.querySelector("i") &&
+              s._chip.textContent.length > 0));
+          const a = vis[Math.floor(vis.length / 2)].id;
+          const b = vis[0].id !== a ? vis[0].id : vis[1].id;
+          const selBefore = this.state.selection;
+          s.follow = true;
+          const okA = s._focus(a, true);
+          checks.push(t("the agent's focus lands like a click",
+            okA === true && this.state.selection === a,
+            "ok=" + okA + " sel=" + this.state.selection));
+          s.follow = false;
+          const okB = s._focus(b, true);
+          checks.push(t("a paused follow mutes the agent's focus",
+            okB === false && this.state.selection === a,
+            "ok=" + okB + " sel=" + this.state.selection));
+          s.follow = true;
+          if (selBefore && m.get(selBefore) &&
+              selBefore !== this.state.selection)
+            this.select(selBefore);
+        }
+      }
     }
     const pre = document.createElement("pre");
     pre.id = "selftest-result";

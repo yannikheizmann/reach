@@ -1,0 +1,362 @@
+"""The live session bridge: watcher, HTTP surface, and the
+viewer MCP tools, exercised against real objects — a real
+ThreadingHTTPServer on an ephemeral port, a real recompile of a
+temp project — so the test speaks the same wire the browser and
+the agent speak."""
+import json
+import os
+import shutil
+import socket
+import tempfile
+import threading
+import time
+import unittest
+import unittest.mock
+import urllib.error
+import urllib.request
+from http.server import (ThreadingHTTPServer,
+                         SimpleHTTPRequestHandler)
+from pathlib import Path
+
+from reach import session as session_mod
+from reach.crawler import Graph
+from reach.mcp import registry
+from reach.mcp.registry import by_name
+
+registry.load_tools()      # the @register decorators must run
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def _free_port():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
+
+class _Handler(session_mod.SessionMixin,
+               SimpleHTTPRequestHandler):
+    """The session wire surface only: no files, no pdfs — the
+    bridge's own answers are what the tests drive."""
+
+    def log_message(self, *a):     # silence the test output
+        pass
+
+    def do_GET(self):
+        if self._session_route("GET"):
+            return
+        self._session_json({"error": "not found"}, 404)
+
+    def do_POST(self):
+        if self._session_route("POST"):
+            return
+        self._session_json({"error": "not found"}, 404)
+
+
+class _BridgeServer:
+    """One bridge on one ephemeral port, as a test fixture."""
+
+    def __init__(self, webdir):
+        self.tmp = tempfile.TemporaryDirectory()
+        if webdir is None:
+            self.webdir = Path(self.tmp.name) / "web"
+            (self.webdir / "data").mkdir(parents=True)
+            (self.webdir / "data" / "graph-data.js").write_text(
+                "window.GRAPH_DATA = {};\n")
+        else:
+            self.webdir = Path(webdir)
+        self.bridge = session_mod.Bridge(str(self.webdir))
+        _Handler.bridge = self.bridge
+        self.port = _free_port()
+        self.httpd = ThreadingHTTPServer(
+            ("127.0.0.1", self.port), _Handler)
+        threading.Thread(target=self.httpd.serve_forever,
+                         daemon=True).start()
+
+    def stop(self):
+        self.httpd.shutdown()
+        self.tmp.cleanup()
+
+    @property
+    def url(self):
+        return "http://127.0.0.1:%d" % self.port
+
+    def get(self, path):
+        with urllib.request.urlopen(self.url + path,
+                                    timeout=3) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    def post(self, path, body):
+        req = urllib.request.Request(
+            self.url + path,
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=3) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    def sse_reader(self):
+        """One connected SSE stream. Returns (box, thread): the
+        thread fills box["event"] with the first data event."""
+        box = {}
+
+        def read():
+            req = urllib.request.Request(
+                self.url + "/~session/events")
+            try:
+                with urllib.request.urlopen(req, timeout=5) as r:
+                    for raw in r:
+                        line = raw.decode("utf-8").strip()
+                        if line.startswith("data: "):
+                            box["event"] = json.loads(line[6:])
+                            return
+            except Exception as e:              # noqa: BLE001
+                box["error"] = e
+        t = threading.Thread(target=read, daemon=True)
+        t.start()
+        deadline = time.time() + 3
+        while time.time() < deadline and self.bridge.clients() < 1:
+            time.sleep(0.02)
+        return box, t
+
+
+class SessionBridgeTest(unittest.TestCase):
+    def setUp(self):
+        self.srv = _BridgeServer(None)
+        self.addCleanup(self.srv.stop)
+
+    # -- bridge internals -----------------------------------------
+
+    def test_stamp_matches_the_crawlers_language(self):
+        import hashlib
+        stamp = self.srv.bridge.stamp()
+        raw = (self.srv.webdir / "data" / "graph-data.js")\
+            .read_bytes()
+        self.assertEqual(stamp,
+                         hashlib.sha256(raw).hexdigest()[:12])
+        (self.srv.webdir / "data" / "graph-data.js").write_text(
+            "window.GRAPH_DATA = {\"n\": 1};\n")
+        self.assertNotEqual(self.srv.bridge.stamp(), stamp)
+
+    def test_broadcast_reaches_subscribers_and_drops_silently(self):
+        b = self.srv.bridge
+        q1, q2 = b.subscribe(), b.subscribe()
+        self.assertEqual(b.clients(), 2)
+        b.broadcast({"type": "focus-node", "id": "x"})
+        self.assertEqual(q1.get(timeout=1)["id"], "x")
+        self.assertEqual(q2.get(timeout=1)["id"], "x")
+        full = session_mod.queue.Queue(maxsize=1)
+        full.put("stale")               # a stalled stream
+        b._clients.add(full)
+        b.broadcast({"type": "data-updated"})
+        self.assertEqual(q1.get(timeout=1)["type"], "data-updated")
+        b.unsubscribe(q1)
+        b.unsubscribe(q2)
+        b.unsubscribe(full)
+        self.assertEqual(b.clients(), 0)
+
+    # -- the HTTP surface -------------------------------------------
+
+    def test_ping_status_and_view_roundtrip(self):
+        srv = self.srv
+        ping = srv.get("/~session/ping")
+        self.assertTrue(ping["ok"])
+        self.assertFalse(ping["watch"])
+        self.assertEqual(srv.get("/~session/status")["viewers"], 0)
+        self.assertIsNone(srv.get("/~session/view")["view"])
+        srv.post("/~session/view",
+                 {"selection": "vectors", "follow": True})
+        view = srv.get("/~session/view")["view"]
+        self.assertEqual(view["selection"], "vectors")
+        self.assertTrue(view["follow"])
+
+    def test_focus_reaches_a_connected_stream(self):
+        srv = self.srv
+        box, t = srv.sse_reader()
+        self.assertEqual(srv.bridge.clients(), 1,
+                         "the SSE stream did not register")
+        got = srv.post("/~session/focus",
+                       {"id": "vectors", "select": True})
+        self.assertEqual(got["viewers"], 1)
+        t.join(timeout=3)
+        self.assertEqual(box["event"]["type"], "focus-node")
+        self.assertEqual(box["event"]["id"], "vectors")
+        self.assertTrue(box["event"]["select"])
+        # the stream is gone: the EOF probe must unregister it
+        # within its one-second beat, so a focus with no viewer
+        # is honestly delivered to zero
+        deadline = time.time() + 3
+        while time.time() < deadline and \
+                self.srv.bridge.clients() > 0:
+            time.sleep(0.05)
+        self.assertEqual(self.srv.bridge.clients(), 0)
+        self.assertEqual(
+            self.srv.post("/~session/focus", {"id": "x"})["viewers"],
+            0)
+
+    def test_focus_requires_an_id(self):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.srv.post("/~session/focus", {"select": True})
+        self.assertEqual(ctx.exception.code, 400)
+
+
+class WatcherTest(unittest.TestCase):
+    """A real project, a real recompile, a real broadcast."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name) / "project"
+        self.out = Path(self.tmp.name) / "web"
+        self.root.mkdir()
+        (self.root / "GOAL.md").write_text("# Test\n")
+        entry = self.root / "_reach"
+        entry.mkdir()
+        (entry / ".meta").write_text(
+            "---\nid: test-topic\n---\n# Topic\n")
+        (entry / "branch").mkdir()
+        (entry / "branch" / ".meta").write_text("# Branch\n")
+        shutil.copytree(REPO / "webapp", self.out)
+        Graph(str(self.root), offline=True).crawl()\
+            .write(str(self.out))
+        self.bridge = session_mod.Bridge(str(self.out))
+        self.watcher = session_mod.Watcher(
+            str(self.root), str(self.out), self.bridge,
+            poll=0.05, quiet=0.15)
+        self.watcher.start()
+        self.addCleanup(self.watcher.stop)
+        self.q = self.bridge.subscribe()
+
+    def _wait_event(self, timeout=10):
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            try:
+                return self.q.get(timeout=0.5)
+            except Exception:              # noqa: BLE001
+                pass
+        raise AssertionError("no watcher event arrived")
+
+    def test_a_quiet_change_recompiles_and_announces(self):
+        stamp0 = self.bridge.stamp()
+        time.sleep(0.3)                    # let a snapshot settle
+        (self.root / "_reach" / "branch" / ".meta")\
+            .write_text("# Branch, edited\n")
+        event = self._wait_event()
+        self.assertEqual(event["type"], "data-updated")
+        self.assertNotEqual(event["stamp"], stamp0)
+        self.assertTrue(self.bridge.watch)
+        # the recompiled build really contains the edit
+        data = json.loads(
+            (self.out / "data" / "graph-data.js")
+            .read_text().split("window.GRAPH_DATA = ", 1)[1]
+            .rsplit(";", 1)[0])
+        titles = [n.get("title") for n in data["nodes"]]
+        self.assertIn("Branch, edited", titles)
+
+    def test_a_failed_recompile_never_kills_the_watcher(self):
+        """The agent edits THROUGH broken intermediate states; the
+        watcher must skip a failed rebuild and still announce the
+        next quiet one."""
+        calls = {"n": 0}
+
+        def flaky():
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("mid-edit state")
+            return "rebuilt"
+        self.watcher._compile = flaky
+        (self.root / "_reach" / "branch" / ".meta")\
+            .write_text("# Branch, half-edited\n")
+        # the failed rebuild happens (and is skipped); only a
+        # NEXT change reaches the good rebuild
+        deadline = time.time() + 5
+        while time.time() < deadline and calls["n"] < 1:
+            time.sleep(0.05)
+        (self.root / "_reach" / "branch" / ".meta")\
+            .write_text("# Branch, edited again\n")
+        event = self._wait_event()
+        self.assertEqual(event["type"], "data-updated")
+        self.assertGreaterEqual(calls["n"], 2)
+
+    def test_output_inside_the_project_is_not_watched(self):
+        """The watcher must not watch its own output: compiling
+        into a folder inside the project must not re-trigger."""
+        inner = self.root / "inside-out"
+        shutil.copytree(self.out, inner)
+        w = session_mod.Watcher(str(self.root), str(inner),
+                                self.bridge, poll=0.05, quiet=0.15)
+        snap = w._snapshot()
+        self.assertFalse(
+            any(p.startswith(str(inner) + os.sep) for p in snap))
+
+
+class ViewerToolsTest(unittest.TestCase):
+    """The MCP tools against a live bridge, exactly the way an
+    agent's process talks to it."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.srv = _BridgeServer(None)
+        self.addCleanup(self.srv.stop)
+        # a tiny real project for focus validation
+        self.root = Path(self.tmp.name) / "project"
+        self.root.mkdir()
+        (self.root / "GOAL.md").write_text("# Test\n")
+        entry = self.root / "_reach"
+        entry.mkdir()
+        (entry / ".meta").write_text(
+            "---\nid: test-topic\n---\n# Topic\n")
+        (entry / "vectors").mkdir()
+        (entry / "vectors" / ".meta").write_text("# Vectors\n")
+
+    def _tool(self, name, **args):
+        fn = by_name(name)["fn"]
+        env = dict(os.environ,
+                   REACH_BRIDGE_URL=self.srv.url)
+        with unittest.mock.patch.dict(os.environ, env):
+            return fn(**args)
+
+    def test_status_reports_the_session(self):
+        self.srv.bridge.set_view({"selection": "vectors"})
+        out = self._tool("reach_viewer_status")
+        self.assertIn("viewers connected: 0", out)
+        self.assertIn("live recompile (--watch): off", out)
+        self.assertIn("vectors", out)
+
+    def test_state_describes_the_readers_view(self):
+        self.srv.bridge.set_view(
+            {"selection": "vectors", "world": None,
+             "follow": True, "camera": {"k": 1, "x": 0, "y": 0}})
+        out = self._tool("reach_viewer_state")
+        self.assertIn("selection: `vectors`", out)
+        self.assertIn("agent steering: following", out)
+
+    def test_state_fails_loudly_when_no_viewer_spoke(self):
+        with self.assertRaises(ValueError):
+            self._tool("reach_viewer_state")
+
+    def test_focus_validates_then_steers(self):
+        q = self.srv.bridge.subscribe()
+        out = self._tool("reach_viewer_focus",
+                         project=str(self.root), node="vectors")
+        self.assertIn("focused `vectors`", out)
+        event = q.get(timeout=1)
+        self.assertEqual(event["type"], "focus-node")
+        self.assertEqual(event["id"], "vectors")
+
+    def test_focus_rejects_an_unknown_node_with_a_hint(self):
+        with self.assertRaises(ValueError) as ctx:
+            self._tool("reach_viewer_focus",
+                       project=str(self.root), node="nope")
+        self.assertIn("no node `nope`", str(ctx.exception))
+
+    def test_a_missing_bridge_teaches_the_fix(self):
+        from reach.mcp.tools import session as tools
+        env = dict(os.environ,
+                   REACH_BRIDGE_URL="http://127.0.0.1:1")
+        with unittest.mock.patch.dict(os.environ, env):
+            with self.assertRaises(ValueError) as ctx:
+                tools.reach_viewer_status()
+        self.assertIn("--serve", str(ctx.exception))

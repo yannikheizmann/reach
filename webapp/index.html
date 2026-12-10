@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=c760c296bbd5">
+<link rel="stylesheet" href="style.css?v=2886a1511833">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
 </head>
 <body>
@@ -69,42 +69,43 @@
        module can never run against a newer build -->
   <script type="importmap" id="reach-modules">{
  "imports": {
-  "./config.js": "./config.js?v=cd00ed1660a3",
-  "./core/kinds.js": "./core/kinds.js?v=c1360f9b24c0",
-  "./core/model.js": "./core/model.js?v=c0cecec70e1d",
-  "./kernel/app.js": "./kernel/app.js?v=56d8868d01de",
-  "./kernel/cardfit.js": "./kernel/cardfit.js?v=49366ec6ba41",
-  "./kernel/contracts.js": "./kernel/contracts.js?v=39937b25b814",
-  "./kernel/findbar.js": "./kernel/findbar.js?v=c9dd7d5e37de",
-  "./kernel/loading.js": "./kernel/loading.js?v=33cba86e450f",
-  "./kernel/md.js": "./kernel/md.js?v=6e42f731eeb2",
-  "./kernel/registry.js": "./kernel/registry.js?v=bbebc98c2283",
-  "./layouts/compact.js": "./layouts/compact.js?v=d8d60f2c581c",
-  "./layouts/order-worker.js": "./layouts/order-worker.js?v=dabc9ced0938",
-  "./layouts/order.js": "./layouts/order.js?v=b650b8a4b9bb",
-  "./layouts/radial.js": "./layouts/radial.js?v=60b6fa834050",
-  "./stylepacks/classic/datasource.js": "./stylepacks/classic/datasource.js?v=63d196b6f0c6",
-  "./stylepacks/classic/detail.js": "./stylepacks/classic/detail.js?v=5dd8ab844df2",
-  "./stylepacks/classic/index.js": "./stylepacks/classic/index.js?v=94100698328e",
-  "./stylepacks/classic/renderer.js": "./stylepacks/classic/renderer.js?v=54daeba07dfb",
-  "./stylepacks/classic/theme.js": "./stylepacks/classic/theme.js?v=9272ff45a142",
-  "./stylepacks/classic/widgets.js": "./stylepacks/classic/widgets.js?v=f205a75a66b9",
-  "./stylepacks/codex/curves.js": "./stylepacks/codex/curves.js?v=d6c155a23c4f",
-  "./stylepacks/codex/index.js": "./stylepacks/codex/index.js?v=d50cbadd2012",
-  "./stylepacks/codex/legend.js": "./stylepacks/codex/legend.js?v=f531146009bc",
-  "./stylepacks/codex/profiles.js": "./stylepacks/codex/profiles.js?v=9847d2a5fdef",
-  "./stylepacks/codex/renderer.js": "./stylepacks/codex/renderer.js?v=3335ed77d6bd",
-  "./stylepacks/codex/theme.js": "./stylepacks/codex/theme.js?v=5a7fbe6743da",
-  "./stylepacks/minimal/datasource.js": "./stylepacks/minimal/datasource.js?v=202c7a607ab6",
-  "./stylepacks/minimal/detail.js": "./stylepacks/minimal/detail.js?v=47a694872cca",
-  "./stylepacks/minimal/index.js": "./stylepacks/minimal/index.js?v=267d7a3d655f",
-  "./stylepacks/minimal/pdfview.js": "./stylepacks/minimal/pdfview.js?v=54e6d180464f",
-  "./stylepacks/minimal/renderer.js": "./stylepacks/minimal/renderer.js?v=8861aa83e4c2",
-  "./stylepacks/minimal/theme.js": "./stylepacks/minimal/theme.js?v=725fdd93a7d5"
+  "./config.js": "./config.js?v=cd00ed1660",
+  "./core/kinds.js": "./core/kinds.js?v=c1360f9b24",
+  "./core/model.js": "./core/model.js?v=c0cecec70e",
+  "./kernel/app.js": "./kernel/app.js?v=8e16232d17",
+  "./kernel/cardfit.js": "./kernel/cardfit.js?v=49366ec6ba",
+  "./kernel/contracts.js": "./kernel/contracts.js?v=39937b25b8",
+  "./kernel/findbar.js": "./kernel/findbar.js?v=c9dd7d5e37",
+  "./kernel/loading.js": "./kernel/loading.js?v=33cba86e45",
+  "./kernel/md.js": "./kernel/md.js?v=6e42f731ee",
+  "./kernel/registry.js": "./kernel/registry.js?v=bbebc98c22",
+  "./kernel/session.js": "./kernel/session.js?v=25276e8e88",
+  "./layouts/compact.js": "./layouts/compact.js?v=d8d60f2c58",
+  "./layouts/order-worker.js": "./layouts/order-worker.js?v=dabc9ced09",
+  "./layouts/order.js": "./layouts/order.js?v=b650b8a4b9",
+  "./layouts/radial.js": "./layouts/radial.js?v=60b6fa8340",
+  "./stylepacks/classic/datasource.js": "./stylepacks/classic/datasource.js?v=63d196b6f0",
+  "./stylepacks/classic/detail.js": "./stylepacks/classic/detail.js?v=5dd8ab844d",
+  "./stylepacks/classic/index.js": "./stylepacks/classic/index.js?v=9410069832",
+  "./stylepacks/classic/renderer.js": "./stylepacks/classic/renderer.js?v=54daeba07d",
+  "./stylepacks/classic/theme.js": "./stylepacks/classic/theme.js?v=9272ff45a1",
+  "./stylepacks/classic/widgets.js": "./stylepacks/classic/widgets.js?v=f205a75a66",
+  "./stylepacks/codex/curves.js": "./stylepacks/codex/curves.js?v=d6c155a23c",
+  "./stylepacks/codex/index.js": "./stylepacks/codex/index.js?v=d50cbadd20",
+  "./stylepacks/codex/legend.js": "./stylepacks/codex/legend.js?v=f531146009",
+  "./stylepacks/codex/profiles.js": "./stylepacks/codex/profiles.js?v=9847d2a5fd",
+  "./stylepacks/codex/renderer.js": "./stylepacks/codex/renderer.js?v=3335ed77d6",
+  "./stylepacks/codex/theme.js": "./stylepacks/codex/theme.js?v=5a7fbe6743",
+  "./stylepacks/minimal/datasource.js": "./stylepacks/minimal/datasource.js?v=202c7a607a",
+  "./stylepacks/minimal/detail.js": "./stylepacks/minimal/detail.js?v=47a694872c",
+  "./stylepacks/minimal/index.js": "./stylepacks/minimal/index.js?v=267d7a3d65",
+  "./stylepacks/minimal/pdfview.js": "./stylepacks/minimal/pdfview.js?v=54e6d18046",
+  "./stylepacks/minimal/renderer.js": "./stylepacks/minimal/renderer.js?v=8861aa83e4",
+  "./stylepacks/minimal/theme.js": "./stylepacks/minimal/theme.js?v=725fdd93a7"
  }
 }</script>
 
   <!-- kernel boot -->
-  <script type="module" src="config.js?v=cd00ed1660a3"></script>
+  <script type="module" src="config.js?v=cd00ed1660"></script>
 </body>
 </html>

@@ -12,6 +12,15 @@ This serves the graph at `http://127.0.0.1:8734`. The data is
 embedded in the page, so `webapp/index.html` also opens directly
 from disk.
 
+With `--serve --watch` the tab stays live: every quiet change to the
+project recompiles and reaches the open browser, which reloads and
+lands exactly where you stood (selected node, open world, rail
+fold). While a serve process answers, a small chip at the canvas's
+bottom-left corner also appears: it says when an agent may steer
+your camera, and your first touch on the graph pauses the steering
+until you tap the chip back on. On static hosting, none of this
+exists: the page is just the compiled graph.
+
 The recordings below use the Deep Learning example. The
 [live demo](demo/) uses the Transformer example; both are included
 in the repository.
