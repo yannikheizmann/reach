@@ -18,6 +18,7 @@ import { scopeWording, scopeMount, scopeCard } from "../../kernel/findbar.js";
 import { kinds, hueKey } from "../../core/kinds.js";
 import { createNoteCanvas } from "./notecanvas.js";
 import { pdfThumb } from "./pdfthumb.js";
+import { mountNotebook, notebookThumb } from "./notebook.js";
 import { sceneSnapshot } from "../../kernel/scene.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
@@ -1108,7 +1109,12 @@ export const DetailPanel = {
   /** a note's second line: what it is and when it was made */
   _noteLabel(node) {
     const what = node.noteType === "pdf" ? "PDF page"
-      : node.noteType === "scene" ? "Scene" : "Photograph";
+      : node.noteType === "scene" ? "Scene"
+      : node.noteType === "notebook"
+        ? "Notebook" + (node.notePages
+          ? " · " + node.notePages
+            + (node.notePages === 1 ? " page" : " pages") : "")
+      : "Photograph";
     const when = (node.noteDate || "").slice(0, 10);
     return [what, when].filter(Boolean).join(" · ");
   },
@@ -1151,6 +1157,23 @@ export const DetailPanel = {
       this._foldView = v;
       v.load(node.noteFile);
       v.show(true);
+      return;
+    }
+    if (node.noteType === "notebook") {
+      let doc;
+      try {
+        const r = await fetch(node.noteFile, { cache: "no-store" });
+        doc = await r.json();
+      } catch (e) { doc = null; }
+      if (this._shownId !== node.id) return;
+      if (!doc || !Array.isArray(doc.pages)) {
+        slot.innerHTML = `<div class="note-missing">the notebook ` +
+          `could not be read</div>`;
+        return;
+      }
+      slot.innerHTML = `<div class="nb-wrap"></div>`;
+      this._noteSurface = mountNotebook(
+        slot.querySelector(".nb-wrap"), node.id, doc);
       return;
     }
     if (node.noteType === "image") {
@@ -1240,9 +1263,14 @@ export const DetailPanel = {
           show(el, file);
         } else if (kind === "pdf") {
           show(el, await pdfThumb(file, 420));
-        } else {
+        } else if (kind === "scene") {
           const r = await fetch(file, { cache: "no-store" });
           show(el, sceneSnapshot(await r.json(), 420));
+        } else if (kind === "notebook") {
+          const r = await fetch(file, { cache: "no-store" });
+          const doc = await r.json();
+          const nid = el.closest("[data-id]").dataset.id;
+          show(el, await notebookThumb(nid, doc, 420));
         }
       } catch (e) { el.dataset.thumb = "failed"; }
     };

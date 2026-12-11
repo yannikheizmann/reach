@@ -81,6 +81,32 @@ class Notes(unittest.TestCase):
         g = crawler.Graph(self.proj, offline=True).crawl()
         self.assertNotIn("eigen/_notes/orphan", g.nodes)
 
+    def test_a_notebook_registers_its_pages_and_backgrounds(self):
+        with open(os.path.join(self.notes, "book.reachnotes"),
+                  "w") as f:
+            json.dump({"type": "reach-notes", "version": 1,
+                       "pages": [
+                           {"page": {"width": 841.89,
+                                     "height": 1190.55},
+                            "background": {"type": "image",
+                                           "file": "page.png"},
+                            "elements": [{"type": "freedraw",
+                                          "x": 1, "y": 2,
+                                          "points": [[0, 0]]}]},
+                           {"page": {"width": 841.89,
+                                     "height": 1190.55},
+                            "elements": []}]}, f)
+        g = crawler.Graph(self.proj, offline=True).crawl()
+        n = g.nodes["eigen/_notes/book"]
+        self.assertEqual(n["noteType"], "notebook")
+        self.assertEqual(n["notePages"], 2)
+        self.assertIn("book.reachnotes", n["files"])
+        out = os.path.join(self.tmp, "site2")
+        g.write(out)
+        self.assertTrue(os.path.isfile(os.path.join(
+            out, "data", "notes",
+            "eigen--_notes--book--page.png")))
+
     def test_the_build_copies_the_pages(self):
         out = os.path.join(self.tmp, "site")
         self.g.write(out)

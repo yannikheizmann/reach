@@ -38,7 +38,7 @@
  *     sleeps grey until the next story. The reader always wins;
  *     the published state says which way it stands.
  */
-import { sceneSnapshot } from "./scene.js";
+import { sceneSnapshot, drawElement } from "./scene.js";
 
 export class Session {
   /** @param ctx the kernel ctx {bus, app, els, ...} */
@@ -261,6 +261,54 @@ export class Session {
         cv.height = Math.round(vp.height);
         await pg.render({ canvasContext: cv.getContext("2d"),
                           viewport: vp }).promise;
+        dataUrl = cv.toDataURL("image/jpeg", 0.85);
+      } else if (n.noteType === "notebook") {
+        const r = await fetch(n.noteFile, { cache: "no-store" });
+        const doc = await r.json();
+        const pages = Array.isArray(doc.pages) ? doc.pages : [];
+        if (!pages.length) return;
+        const pg0 = pages[Math.min(page, pages.length) - 1] || {};
+        const pw = +((pg0.page || {}).width) || 1123;
+        const ph = +((pg0.page || {}).height) || 1587;
+        const w = Math.min(1400, pw);
+        const scale = w / pw;
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = Math.round(ph * scale);
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        const bg = pg0.background;
+        const fileOf = (f) => "data/notes/"
+          + n.id.replace(/\//g, "--") + "--" + f;
+        try {
+          if (bg && bg.type === "pdf") {
+            const lib = window.pdfjsLib;
+            lib.GlobalWorkerOptions.workerSrc =
+              "vendor/pdf.worker.min.js";
+            const d = await lib.getDocument(fileOf(bg.file)).promise;
+            const pg = await d.getPage(Math.max(1, +bg.page || 1));
+            const v1 = pg.getViewport({ scale: 1 });
+            const vp = pg.getViewport({ scale: cv.width / v1.width });
+            await pg.render({ canvasContext: ctx,
+                              viewport: vp }).promise;
+          } else if (bg && bg.type === "image") {
+            const img = new Image();
+            img.src = fileOf(bg.file);
+            await img.decode();
+            ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          }
+        } catch (err) { /* blank paper */ }
+        ctx.save();
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        ctx.beginPath();
+        ctx.rect(0, 0, pw, ph);
+        ctx.clip();
+        const face = getComputedStyle(document.documentElement)
+          .getPropertyValue("--node-face").trim() || "Georgia, serif";
+        for (const e of pg0.elements || [])
+          drawElement(ctx, e, face);
+        ctx.restore();
         dataUrl = cv.toDataURL("image/jpeg", 0.85);
       } else if (n.noteType === "scene") {
         const r = await fetch(n.noteFile, { cache: "no-store" });

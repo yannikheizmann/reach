@@ -2232,3 +2232,13 @@ text.hit-ink { fill: var(--fg, #2A0000); }
    the kind's own hue at rest, exactly the tree row's */
 .tab.active.note {
   background: rgba(63, 90, 107, .22); }
+
+/* the notebook: pages stacked, each a sheet on the pane */
+.nb-wrap { display: flex; flex-direction: column; gap: 18px; }
+.nb-page { margin: 0; position: relative; }
+.nb-canvas {
+  width: 100%; height: auto; display: block;
+  border-radius: 3px; background: #fff;
+  box-shadow: 0 1px 3px rgba(42, 0, 0, .12),
+              0 0 0 1px rgba(42, 0, 0, .05);
+}

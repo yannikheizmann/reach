@@ -503,6 +503,7 @@ class Graph:
         self._pdfs = {}          # node id -> {local, arxiv} sources
         self._videos = {}        # node id -> local video file source
         self._notes = {}         # node id -> (source file, its name)
+        self._notes_extra = {}   # (note id, name) -> background file
         self._lit_refs = []      # (node id, [referenced keys])
         self._uid = {}           # declared stable id -> node id
         self._pending_edges = [] # (rel, edge) — resolved after the walk
@@ -1026,6 +1027,7 @@ class Graph:
     #: edits
     NOTE_MEDIA = (".pdf", ".png", ".jpg", ".jpeg", ".webp")
     NOTE_SCENE = (".excalidraw",)
+    NOTE_BOOK = (".reachnotes",)
 
     def _register_notes(self, crel, cpath, depth):
         """The reader's own pages: the files ARE the notes. A
@@ -1059,21 +1061,21 @@ class Graph:
                 groups.setdefault(stem, {})["media"] = name
             elif ext in self.NOTE_SCENE:
                 groups.setdefault(stem, {})["scene"] = name
+            elif ext in self.NOTE_BOOK:
+                groups.setdefault(stem, {})["book"] = name
             elif ext == ".md":
                 groups.setdefault(stem, {})["note"] = name
         for key in entries:
             g = groups.get(key) or {}
-            if not (g.get("media") or g.get("scene")):
+            if not (g.get("media") or g.get("scene")
+                    or g.get("book")):
                 print("  warning: notes entry %r in %s has no page "
                       "file — skipped" % (key, crel))
         for key in sorted(groups):
             g = groups[key]
-            src = g.get("media") or g.get("scene")
+            src = g.get("media") or g.get("scene") or g.get("book")
             if not src:
                 continue      # a stray .md with no page is no note
-            if g.get("media") and g.get("scene"):
-                print("  warning: %s/%s has both a page file and a "
-                      "scene — the page file wins" % (crel, key))
             e = entries.get(key) or {}
             nid = crel + "/" + key
             note_name = g.get("note")
@@ -1095,9 +1097,41 @@ class Graph:
             kind = "pdf" if low.endswith(".pdf") else (
                 "scene" if low.endswith(self.NOTE_SCENE[0])
                 else "image")
+            book = None
+            if low.endswith(self.NOTE_BOOK[0]):
+                try:
+                    with open(os.path.join(cpath, src),
+                              encoding="utf-8") as f:
+                        book = json.load(f)
+                except (OSError, ValueError):
+                    print("  warning: %s/%s is not a readable "
+                          "notebook — skipped" % (crel, key))
+                    continue
+                if not isinstance(book, dict) \
+                        or not isinstance(book.get("pages"), list):
+                    print("  warning: %s/%s has no pages list — "
+                          "skipped" % (crel, key))
+                    continue
+                kind = "notebook"
+                # the pages name their own backgrounds, files
+                # sitting beside the notebook: they ride into
+                # the build together
+                for pno, page in enumerate(book["pages"], 1):
+                    bg = (page or {}).get("background") or {}
+                    f = str(bg.get("file") or "").strip()
+                    if not f or bg.get("type") not in ("pdf",
+                                                       "image"):
+                        continue
+                    bpath = os.path.join(cpath, f)
+                    if not os.path.isfile(bpath):
+                        print("  warning: %s/%s: page %d names a "
+                              "missing background %r — the page "
+                              "stays blank" % (crel, key, pno, f))
+                        continue
+                    self._notes_extra[(nid, f)] = bpath
             self._notes[nid] = (os.path.join(cpath, src), src)
             files = [f for f in (note_name, g.get("media"),
-                                 g.get("scene")) if f]
+                                 g.get("scene"), g.get("book")) if f]
             self.nodes[nid] = {
                 "id": nid, "parent": crel, "depth": depth,
                 "path": nid, "kind": NotesNode.kind, "uid": key,
@@ -1109,6 +1143,8 @@ class Graph:
                 "noteKey": key,
                 "noteType": kind,
                 "noteDate": date,
+                "notePages": (len(book["pages"]) if book
+                              else None),
                 # the build copies the page or scene into
                 # data/notes/ and this becomes its served path
                 "noteFile": src,
@@ -1364,6 +1400,9 @@ class Graph:
                 fname = nid.replace("/", "--") + ext
                 shutil.copy2(src, os.path.join(ndir, fname))
                 self.nodes[nid]["noteFile"] = "data/notes/" + fname
+            for (nid, name), src in self._notes_extra.items():
+                fname = nid.replace("/", "--") + "--" + name
+                shutil.copy2(src, os.path.join(ndir, fname))
             print("wrote %s (%d notes)"
                   % (ndir, len(self._notes)))
         data = self._inline_images(self.data())
