@@ -17,6 +17,8 @@ import { fitClamp } from "../../kernel/cardfit.js";
 import { scopeWording, scopeMount, scopeCard } from "../../kernel/findbar.js";
 import { kinds, hueKey } from "../../core/kinds.js";
 import { createNoteCanvas } from "./notecanvas.js";
+import { pdfThumb } from "./pdfthumb.js";
+import { sceneSnapshot } from "../../kernel/scene.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -846,7 +848,7 @@ export const DetailPanel = {
     // the view doors stand before the graph binds: the glass
     // joins them from above, and the bar parks between them
     if (isBundle && node.kind !== "note") this._mountDoors(node);
-    if (isBundle && node.kind === "note") this._bindNoteAdd(node);
+    if (isBundle && node.kind === "note") this._noteThumbs();
     this._bindLinks();
     this._inner.scrollTop = 0;
   },
@@ -1096,6 +1098,7 @@ export const DetailPanel = {
   /* ---------------- notes ---------------- */
 
   _killNoteSurface() {
+    if (this._thumbKill) { this._thumbKill(); this._thumbKill = null; }
     if (this._noteSurface) {
       try { this._noteSurface.destroy(); } catch (e) { /* gone */ }
       this._noteSurface = null;
@@ -1176,25 +1179,20 @@ export const DetailPanel = {
       return;
     }
     if (this._shownId !== node.id) return;   // the pane moved on
+    // reach visualizes what the folder holds; drawing into a
+    // scene from the app is not here yet, so the page is read
+    // as a page (agents write scenes through reach_note_draw)
     this._noteSurface = createNoteCanvas(wrap, {
       scene: raw,
-      readOnly: !live,
-      onSave: async (scene) => {
-        const r = await fetch("/~session/note-scene", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: node.id, scene }),
-        });
-        if (!r.ok) throw new Error("save failed");
-      },
+      readOnly: true,
     });
   },
 
-  /** a notes bundle's page: the grid, newest first — the note
-   *  apps' own shelf, inside the pane. Ordered by date (the
-   *  file's, or the one notes.json names); the add door stands
-   *  above it only where a bridge answers, because adding a page
-   *  needs the serve that will compile it. */
+  /** a notes bundle's page: the grid, newest first, each card
+   *  showing the page itself — a pdf's first page, a photograph,
+   *  or the scene's sheet, rendered lazily as the reader scrolls
+   *  the shelf. No authoring doors: reach shows what the folder
+   *  holds; content arrives through the folder and the tools. */
   _notesGrid(node, kids) {
     const { model } = this.ctx.getState();
     const notes = kids.map(id => model.get(id))
@@ -1202,75 +1200,67 @@ export const DetailPanel = {
     notes.sort((a, b) =>
       (b.noteDate || "").localeCompare(a.noteDate || "")
       || (a.noteTitle || "").localeCompare(b.noteTitle || ""));
-    const live = !!(this.ctx.app.session
-      && this.ctx.app.session.connected);
     const cards = notes.map(n => {
-      const thumb = n.noteType === "image"
-        ? `<img class="note-card-img" src="${esc(n.noteFile)}"` +
-          ` alt="" loading="lazy">`
-        : `<span class="note-card-glyph nc-glyph-` +
-          `${esc(n.noteType)}" aria-hidden="true"></span>`;
       return `<div class="note-card edge-link"` +
         ` data-id="${esc(n.id)}" role="button" tabindex="0">` +
-        `<span class="note-card-thumb">${thumb}</span>` +
+        `<span class="note-card-thumb" data-thumb="${esc(n.noteType)}"` +
+        ` data-file="${esc(n.noteFile || "")}"></span>` +
         `<span class="note-card-name">` +
         `${esc(n.noteTitle || n.title)}</span>` +
         `<span class="note-card-meta">` +
         `${esc(this._noteLabel(n))}</span></div>`;
     }).join("");
-    const add = live
-      ? `<div class="note-add">` +
-        `<button class="note-add-btn" data-add="page">` +
-        `add a page</button>` +
-        `<button class="note-add-btn" data-add="scene">` +
-        `new scene</button>` +
-        `<span class="note-add-status" aria-live="polite"></span>` +
-        `</div>`
-      : "";
-    return add + `<div class="notes-grid">${cards}</div>`;
+    return `<div class="notes-grid">${cards}</div>`;
   },
 
-  _bindNoteAdd(node) {
-    const row = this._sections.querySelector(".note-add");
-    if (!row) return;
-    const status = row.querySelector(".note-add-status");
-    const say = (t) => { if (status) status.textContent = t || ""; };
-    row.querySelector('[data-add="page"]')
-      .addEventListener("click", () => {
-        const inp = document.createElement("input");
-        inp.type = "file";
-        inp.accept = "image/*,application/pdf";
-        inp.addEventListener("change", async () => {
-          const f = inp.files && inp.files[0];
-          if (!f) return;
-          say("uploading " + f.name + " …");
-          try {
-            const r = await fetch(
-              "/~session/note-upload?node=" +
-              encodeURIComponent(node.id) +
-              "&name=" + encodeURIComponent(f.name),
-              { method: "POST", body: f });
-            if (!r.ok) throw new Error(await r.text());
-            say("added — the page lands here in a moment");
-          } catch (e) {
-            say("could not add the page");
-          }
-        });
-        inp.click();
-      });
-    row.querySelector('[data-add="scene"]')
-      .addEventListener("click", async () => {
-        say("creating a scene …");
-        try {
-          const r = await fetch(
-            "/~session/note-new?node=" +
-            encodeURIComponent(node.id), { method: "POST" });
-          if (!r.ok) throw new Error(await r.text());
-          say("created — it opens from the grid");
-        } catch (e) {
-          say("could not create a scene");
+  /** the cards' previews, one by one as they scroll into reach:
+   *  an image is its own preview, a pdf's first page and a scene's
+   *  sheet are rendered on demand. The observer dies with the
+   *  turn, exactly like the canvas. */
+  _noteThumbs() {
+    if (this._thumbKill) { this._thumbKill(); this._thumbKill = null; }
+    const cards = [...this._sections
+      .querySelectorAll(".note-card-thumb[data-thumb]")];
+    if (!cards.length) return;
+    const show = (el, url) => {
+      if (!url || !el.isConnected) return;
+      el.innerHTML = `<img class="note-card-img" src="${url}"` +
+        ` alt="">`;
+      el.dataset.thumb = "done";
+    };
+    const paintThumb = async (el) => {
+      if (el.dataset.thumb !== "pdf" && el.dataset.thumb !== "scene"
+          && el.dataset.thumb !== "image") return;
+      if (el.dataset.busy) return;
+      const kind = el.dataset.thumb;
+      const file = el.dataset.file;
+      el.dataset.busy = "1";
+      try {
+        if (kind === "image") {
+          show(el, file);
+        } else if (kind === "pdf") {
+          show(el, await pdfThumb(file, 420));
+        } else {
+          const r = await fetch(file, { cache: "no-store" });
+          show(el, sceneSnapshot(await r.json(), 420));
         }
-      });
+      } catch (e) { el.dataset.thumb = "failed"; }
+    };
+    // the shelf may stand taller than the pane: render what is
+    // in reach first, the rest as it scrolls close
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach(paintThumb);
+      return;
+    }
+    const io = new IntersectionObserver((rows) => {
+      for (const row of rows) {
+        if (!row.isIntersecting) continue;
+        io.unobserve(row.target);
+        paintThumb(row.target);
+      }
+    }, { root: this._inner || null, rootMargin: "360px 0px" });
+    cards.forEach(el => io.observe(el));
+    this._thumbKill = () => io.disconnect();
   },
 
   /** the pdf dropdown under the abstract: mounted greyed while

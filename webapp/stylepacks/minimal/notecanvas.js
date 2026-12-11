@@ -1,6 +1,6 @@
 import {
   normalize, elementSize, hit, faceOf, drawElement,
-  clamp, dist, newId, TOOLS, STROKES, FILLS, WIDTHS,
+  clamp, dist, newId, pageOf, TOOLS, STROKES, FILLS, WIDTHS,
   MIN_ZOOM, MAX_ZOOM,
 } from "../../kernel/scene.js";
 
@@ -31,6 +31,7 @@ import {
 
 export function createNoteCanvas(wrap, opts = {}) {
   let scene = normalize(opts.scene);
+  let page = pageOf(scene);
   let readOnly = !!opts.readOnly;
   let tool = "select";
   let stroke = STROKES[0], fill = FILLS[0], width = WIDTHS[1];
@@ -140,13 +141,31 @@ export function createNoteCanvas(wrap, opts = {}) {
   }
 
   /* ---- geometry ---- */
+  let userMoved = false;
+
+  function fit() {
+    const r = stage.getBoundingClientRect();
+    const m = 20;
+    const z = Math.min((r.width - m * 2) / page.width,
+                       (r.height - m * 2) / page.height);
+    view.zoom = clamp(z, MIN_ZOOM, MAX_ZOOM);
+    view.x = (r.width - page.width * view.zoom) / 2;
+    view.y = (r.height - page.height * view.zoom) / 2;
+  }
+
   function resize() {
     const dpr = window.devicePixelRatio || 1;
+    // the stage takes the sheet's own aspect at the pane's
+    // width: a page, not a window into an endless plane
+    const w = stage.getBoundingClientRect().width || 600;
+    stage.style.height = Math.round(w * page.height / page.width)
+      + "px";
     const r = stage.getBoundingClientRect();
     cv.width = Math.max(2, Math.round(r.width * dpr));
     cv.height = Math.max(2, Math.round(r.height * dpr));
     cv.style.width = r.width + "px";
     cv.style.height = r.height + "px";
+    if (!userMoved) fit();
     paint();
   }
   function toScene(e) {
@@ -161,21 +180,31 @@ export function createNoteCanvas(wrap, opts = {}) {
     const W = cv.width / dpr, H = cv.height / dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, W, H);
     ctx.setTransform(dpr * view.zoom, 0, 0, dpr * view.zoom,
       dpr * view.x, dpr * view.y);
-    // the paper's dots
-    const step = 26;
-    if (view.zoom > 0.35) {
-      ctx.fillStyle = "rgba(17,17,17,.10)";
-      const x0 = (-view.x) / view.zoom, y0 = (-view.y) / view.zoom;
-      const x1 = x0 + W / view.zoom, y1 = y0 + H / view.zoom;
-      for (let x = Math.floor(x0 / step) * step; x < x1; x += step)
-        for (let y = Math.floor(y0 / step) * step; y < y1; y += step)
+    // the sheet: one page, white, with the app's soft paper
+    // edge — never a drawn border
+    ctx.save();
+    ctx.shadowColor = "rgba(42, 0, 0, .16)";
+    ctx.shadowBlur = 22 / view.zoom;
+    ctx.shadowOffsetY = 5 / view.zoom;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, page.width, page.height);
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, page.width, page.height);
+    ctx.clip();
+    // the paper's faint dots, inside the page only
+    const step = 28;
+    if (view.zoom > 0.12) {
+      ctx.fillStyle = "rgba(42, 0, 0, .07)";
+      for (let x = step; x < page.width; x += step)
+        for (let y = step; y < page.height; y += step)
           ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
     }
     for (const e of scene.elements) drawElement(ctx, e, face);
+    ctx.restore();
     if (selection) {
       const e = scene.elements.find(x => x.id === selection);
       if (e) {
@@ -367,6 +396,7 @@ export function createNoteCanvas(wrap, opts = {}) {
 
   function onMove(ev) {
     if (touchGesture && pointers.has(ev.pointerId)) {
+      userMoved = true;
       pointers.set(ev.pointerId, { type: ev.pointerType, x: ev.clientX, y: ev.clientY });
       const [ia, ib] = touchGesture.ids;
       const a = pointers.get(ia), b = pointers.get(ib);
@@ -386,6 +416,7 @@ export function createNoteCanvas(wrap, opts = {}) {
       return;
     }
     if (drag && drag.mode === "pan") {
+      userMoved = true;
       view.x = drag.vx + (ev.clientX - drag.sx);
       view.y = drag.vy + (ev.clientY - drag.sy);
       paint();
@@ -445,6 +476,7 @@ export function createNoteCanvas(wrap, opts = {}) {
   cv.addEventListener("contextmenu", e => e.preventDefault());
   cv.addEventListener("wheel", (ev) => {
     ev.preventDefault();
+    userMoved = true;
     const r = cv.getBoundingClientRect();
     if (ev.ctrlKey || ev.metaKey || Math.abs(ev.deltaY) > 60) {
       const z = clamp(view.zoom * Math.exp(-ev.deltaY / 500),
@@ -519,13 +551,18 @@ export function createNoteCanvas(wrap, opts = {}) {
   }
   window.addEventListener("keydown", onKey);
 
+  // a page being read carries no authoring chrome at all: the
+  // bar leaves the document (not merely hidden), so nothing of
+  // an editor stands beside the sheet
+  if (readOnly) bar.remove();
+
   const ro = new ResizeObserver(resize);
   ro.observe(stage);
 
   setReadOnly(readOnly);
   resize();
   if (!scene.elements.length && !readOnly) status("draw here");
-  emptyEl.hidden = scene.elements.length > 0;
+  emptyEl.hidden = readOnly || scene.elements.length > 0;
 
   return {
     el,
@@ -539,6 +576,7 @@ export function createNoteCanvas(wrap, opts = {}) {
         !== JSON.stringify(scene.elements);
       if (changed) {
         scene = next;
+        page = pageOf(next);
         undoStack.length = 0; redoStack.length = 0;
         selection = null;
         paint();

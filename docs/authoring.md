@@ -173,18 +173,20 @@ scenes drawn in reach itself.
   not enough.
 - Everything that exports PDF imports unchanged, so a GoodNotes
   or Notability notebook arrives page by page (multi-page exports
-  open in the in-app reader). The iPad route writes directly into
-  the folder: serve the project with the network open
-  (`uv run reach <project> -o <site> --serve --host 0.0.0.0
-  --watch`, or `reach_serve` with `host: 0.0.0.0`), open the
-  printed address on the tablet, and the notes page's "add a
-  page" door photographs or uploads into `_notes/` while the
-  watcher compiles it. The upload is unauthenticated: keep it on
-  a trusted network.
-- A scene opens in reach's own canvas: an unbounded page with a
-  pen, shapes, text, an eraser, undo, pan and zoom. The
-  document is Excalidraw's element JSON, so a scene round-trips
-  through that format.
+  open in the in-app reader). Pages arrive through the folder
+  and the agent tools: drop the file into `_notes/`, or hand it
+  to `reach_note_import`. The webapp shows the shelf and the
+  pages; it does not create content yet. A page photographed on
+  a tablet reaches the folder the same way (share it into the
+  project, or have an agent file it); the serve becomes
+  network-reachable with `--host 0.0.0.0` when a tool posts from
+  another device.
+- A scene opens as an A3 page: the sheet with its drawing,
+  fitted to the pane, pannable and zoomable. The document is
+  Excalidraw's element JSON (with an optional page size; A3
+  until another is asked for), so a scene round-trips through
+  that format, and an agent draws into it with
+  `reach_note_draw`.
 - Agents work the same pages: `reach_notes` lists them,
   `reach_note_import` files one with a transcription,
   `reach_note_new` and `reach_note_draw` make and fill a scene,

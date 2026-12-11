@@ -141,7 +141,8 @@ topic direction. Each reserved name has one registered meaning:
 - **`_notes/`** holds the reader's own pages for the containing
   node. A note is a `<key>.pdf` or `<key>.png/.jpg/.jpeg/.webp`
   page, or a `<key>.excalidraw` scene (the canvas's own document,
-  close to Excalidraw's format). An optional `<key>.md` is the
+  close to Excalidraw's format; an optional `page` object says
+  the sheet's size, A3 when absent). An optional `<key>.md` is the
   transcription: the node's text, and what the search reads. An
   optional `notes.json` list may add titles and dates
   (`{"key": "...", "title": "...", "date": "..."}`); a file's

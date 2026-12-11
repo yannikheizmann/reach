@@ -42,10 +42,10 @@
   one click away.
 - **Videos built in.** A curated watchlist per topic: platform
   embeds or local recordings, each with its own page.
-- **Your own notes.** A shelf of the reader's pages: photographed
-  handwriting, note-app PDFs, and scenes drawn in the built-in
-  canvas (Excalidraw's format), searchable through their
-  transcriptions.
+- **Your own notes.** A shelf of the reader's pages, each card
+  previewing the page itself: photographed handwriting,
+  note-app PDFs, and A3 scenes in Excalidraw's format, written
+  by the agent tools and searchable through their transcriptions.
 - **Connections across branches.** Declared relations such as
   `informs` or `reuses` are drawn as arcs.
 - **Search everything.** Titles, summaries and paper abstracts at

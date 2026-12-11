@@ -2089,18 +2089,6 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 /* the shelf: a notes bundle's grid, newest first. The same card
    grammar a note app uses: a page-shaped thumbnail, the name, the
    date — no chrome beyond what the pane already speaks */
-.note-add {
-  display: flex; align-items: center; gap: .6em;
-  margin: 0 0 14px; flex-wrap: wrap;
-}
-.note-add-btn {
-  font: inherit; font-size: 13px; padding: .35em .85em;
-  border: 1px solid var(--border); border-radius: 999px;
-  background: var(--bg-panel, var(--bg)); color: var(--fg);
-  cursor: pointer;
-}
-.note-add-btn:hover { border-color: var(--fg-dim); }
-.note-add-status { font-size: 12.5px; color: var(--fg-dim); }
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -2112,34 +2100,33 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 }
 .note-card-thumb {
   display: flex; align-items: center; justify-content: center;
-  aspect-ratio: 3 / 4; border: 1px solid var(--border);
-  border-radius: 8px; background: var(--bg-inset, #f6f8fa);
+  /* A3, portrait: the sheet's own shape */
+  aspect-ratio: 297 / 420;
+  border-radius: 4px; background: #fff;
+  /* the paper's own edge: a soft shadow and a whisper of warm
+     ink — the app never draws a hard border around a page */
+  box-shadow: 0 1px 3px rgba(42, 0, 0, .12),
+              0 0 0 1px rgba(42, 0, 0, .05);
   overflow: hidden;
-  transition: border-color .15s ease;
+  transition: box-shadow .15s ease, transform .15s ease;
 }
-.note-card:hover .note-card-thumb { border-color: var(--fg-dim); }
+.note-card:hover .note-card-thumb {
+  box-shadow: 0 3px 10px rgba(42, 0, 0, .16),
+              0 0 0 1px rgba(42, 0, 0, .05);
+}
 .note-card:focus-visible .note-card-thumb {
   outline: 2px solid var(--fg); outline-offset: 2px;
 }
 .note-card-img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-}
-.note-card-glyph {
-  width: 34%; aspect-ratio: 1; border-radius: 50%;
-  background-color: #3F5A6B;
-  background-repeat: no-repeat;
-  background-position: 50% 50%;
-  background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='translate(12 12) scale(.62) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h7l4 4v12H7z'/%3E%3Cpath d='M14 4v4h4'/%3E%3Cpath d='M10 12h5M10 15h5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-.note-card-glyph.nc-glyph-image {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='translate(12 12) scale(.62) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='14' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='M4 16l4.5-4.5L13 16l2.5-2.5L20 18'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-.note-card-glyph.nc-glyph-scene {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='translate(12 12) scale(.62) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17c3-6 5 2 8-3s4 1 8-3'/%3E%3Ccircle cx='6' cy='7' r='1.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  width: 100%; height: 100%; object-fit: contain;
+  display: block; background: #fff;
 }
 .note-card-name {
   font-size: 13.5px; line-height: 1.25; color: var(--fg);
+  /* a page's name is one line: a long title ends at the card's
+     edge with an ellipsis, like the tab strip's own names */
+  max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .note-card-meta { font-size: 11.5px; color: var(--fg-dim); }
 
@@ -2171,9 +2158,12 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 .nc-wrap { display: flex; flex-direction: column; gap: 8px; }
 .nc-bar {
   display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-  padding: 6px 8px; border: 1px solid var(--border);
+  padding: 6px 8px; border: 1px solid var(--border-soft);
   border-radius: 10px; background: var(--bg-panel, var(--bg));
 }
+/* a page being read carries no tools: editing returns later,
+   through the panel's own door, and brings the bar with it */
+.nc-wrap.nc-ro .nc-bar { display: none; }
 .nc-btn {
   width: 30px; height: 30px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -2212,9 +2202,10 @@ text.hit-ink { fill: var(--fg, #2A0000); }
   min-height: 1em;
 }
 .nc-stage {
-  position: relative; border: 1px solid var(--border);
-  border-radius: 10px; overflow: hidden;
-  height: clamp(340px, 62vh, 760px); background: #fff;
+  position: relative; overflow: hidden;
+  /* the stage holds the sheet at the pane's own ground: the
+     page's shadow falls on the pane, not inside a frame */
+  background: transparent;
   touch-action: none;
 }
 .nc-canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }

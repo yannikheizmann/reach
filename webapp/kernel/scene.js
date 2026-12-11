@@ -33,9 +33,23 @@ export const MIN_ZOOM = 0.15, MAX_ZOOM = 6;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const dist = (ax, ay, bx, by) => Math.hypot(bx - ax, by - ay);
 
+/** A3 at 96 dpi, portrait: the sheet a note is drawn on for
+ *  now (297 by 420 mm). A scene may carry its own page; this is
+ *  what an unlabelled one becomes. */
+export const A3 = Object.freeze({ size: "A3", width: 1123,
+                                  height: 1587 });
+
+export function pageOf(scene) {
+  const p = scene && scene.page;
+  if (p && +p.width > 40 && +p.height > 40)
+    return { size: p.size || "custom", width: +p.width,
+             height: +p.height };
+  return { ...A3 };
+}
+
 export function emptyScene() {
   return { type: "excalidraw", version: 2, source: "reach",
-           elements: [],
+           page: { ...A3 }, elements: [],
            appState: { viewBackgroundColor: "#ffffff" } };
 }
 
@@ -47,6 +61,7 @@ export function normalize(raw) {
   const els = Array.isArray(s.elements) ? s.elements : [];
   return {
     ...s,
+    page: pageOf(s),
     type: s.type || "excalidraw",
     version: s.version || 2,
     source: s.source || "reach",
@@ -206,30 +221,25 @@ export function drawElement(ctx, e, face) {
  *  an image-capable model a page (the snapshot relay) */
 export function sceneSnapshot(raw, width = 1400) {
   const s = normalize(raw);
-  const els = s.elements;
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const e of els) {
-    const b = elementSize(e);
-    x0 = Math.min(x0, b.x0); y0 = Math.min(y0, b.y0);
-    x1 = Math.max(x1, b.x1); y1 = Math.max(y1, b.y1);
-  }
-  if (!els.length) { x0 = 0; y0 = 0; x1 = 800; y1 = 500; }
-  const pad = 24;
-  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
-  const w = Math.max(60, x1 - x0), h = Math.max(40, y1 - y0);
-  const outW = Math.max(160, Math.min(width, Math.round(w)));
-  const scale = outW / w;
+  const page = pageOf(s);
+  const outW = Math.max(160, Math.min(width, page.width));
+  const scale = outW / page.width;
   const cv = document.createElement("canvas");
-  cv.width = Math.round(w * scale);
-  cv.height = Math.round(h * scale);
+  cv.width = Math.round(page.width * scale);
+  cv.height = Math.round(page.height * scale);
   const ctx = cv.getContext("2d");
+  // the sheet, cropped to the page: what the reader's canvas
+  // shows, and exactly what the agent receives
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.setTransform(scale, 0, 0, scale, -x0 * scale, -y0 * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.beginPath();
+  ctx.rect(0, 0, page.width, page.height);
+  ctx.clip();
   const face = getComputedStyle(document.documentElement)
     .getPropertyValue("--node-face").trim()
     || "Georgia, serif";
-  for (const e of els) drawElement(ctx, e, face);
-  return cv.toDataURL("image/jpeg", 0.82);
+  for (const e of s.elements) drawElement(ctx, e, face);
+  return cv.toDataURL("image/jpeg", 0.86);
 }
 
