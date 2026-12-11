@@ -28,6 +28,7 @@ Issues = "https://github.com/yannikheizmann/reach/issues"
 [project.scripts]
 reach = "reach.cli:main"
 reach-mcp = "reach.mcp:main"
+reach-notes = "reach.notes.cli:main"
 
 [build-system]
 requires = ["hatchling"]
