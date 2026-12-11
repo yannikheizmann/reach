@@ -34,6 +34,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import ssl
 import sys
 import threading
@@ -1575,7 +1576,22 @@ class _NoCacheHandler(SessionMixin, SimpleHTTPRequestHandler):
         self._send_pdf(cache, head)
 
 
-def serve(webdir, port, project_root=None, watch=False):
+def _lan_ip():
+    """A best-effort LAN address for the "open this on the
+    tablet" hint. No packet is sent; the socket only picks the
+    route's own source address."""
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except OSError:
+        return None
+
+
+def serve(webdir, port, project_root=None, watch=False,
+          host="127.0.0.1"):
     # the bridge is built over the ABSOLUTE outdir: serve chdirs
     # into it, and the watcher (which recompiles into it) and the
     # stamp endpoint must survive that move
@@ -1592,8 +1608,17 @@ def serve(webdir, port, project_root=None, watch=False):
     os.chdir(outdir)
     # threaded: one slow /pdf/ fetch (an arXiv download) must never
     # queue every other request behind it — the browser stays live
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), _NoCacheHandler)
-    url = "http://127.0.0.1:%d/index.html" % port
+    httpd = ThreadingHTTPServer((host, port), _NoCacheHandler)
+    # the URL a browser should open: loopback by default; when
+    # the server was opened to the network (an iPad uploading a
+    # page), name the address the tablet can dial
+    if host == "0.0.0.0":
+        lan = _lan_ip()
+        url = "http://%s:%d/index.html" % (lan or "127.0.0.1", port)
+        print("reachable on your network: open %s on the tablet "
+              "(a trusted network only)" % url)
+    else:
+        url = "http://%s:%d/index.html" % (host, port)
     print("serving %s at %s (Ctrl+C to stop)" % (outdir, url))
     threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
@@ -1659,6 +1684,10 @@ def main():
     ap.add_argument("--serve", nargs="?", const=8734, type=int,
                     help="serve the webapp after writing (optionally a "
                          "port number)")
+    ap.add_argument("--host", default="127.0.0.1",
+                    help="with --serve: the interface to bind "
+                         "(0.0.0.0 opens the graph, and the notes "
+                         "upload, to your network; a trusted one)")
     ap.add_argument("--watch", action="store_true",
                     help="with --serve: recompile the project on every "
                          "quiet change and push live updates to "
@@ -1688,7 +1717,7 @@ def main():
         # there is no channel to push through, so it implies the
         # default one
         serve(a.out, a.serve or 8734, project_root=root,
-              watch=a.watch)
+              watch=a.watch, host=a.host)
 
 
 if __name__ == "__main__":

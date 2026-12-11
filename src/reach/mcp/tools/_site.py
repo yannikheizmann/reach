@@ -183,14 +183,14 @@ def serving_url(root):
     return None
 
 
-def spawn_server(root, site, port, watch):
+def spawn_server(root, site, port, watch, host="127.0.0.1"):
     """Run the real CLI as a child process — the exact `reach
     <project> --serve` path, unchanged — and wait until the port
     answers. The child outlives this tool call; its output is
     discarded (the in-process compile already surfaced every
     warning that mattered)."""
     args = [sys.executable, "-m", "reach.cli", root,
-            "-o", site, "--serve", str(port)]
+            "-o", site, "--serve", str(port), "--host", host]
     if watch:
         args.append("--watch")
     child = subprocess.Popen(
