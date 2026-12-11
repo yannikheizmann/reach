@@ -129,26 +129,106 @@ It is the project shown in the trailer and documentation recordings.
 ## For agents
 
 reach includes an MCP server, so an agent can write a project,
-check it, and read it back.
+check it, and read it back. A chat client that speaks MCP can
+do the same: asked to draw a topic up as a graph, it creates
+the project on your machine and opens it in your browser.
+
+No checkout is needed. [uv](https://docs.astral.sh/uv/) runs
+reach straight from this repository, and every client below
+starts the server with the same command:
 
 ```sh
-uv run --directory /path/to/reach reach-mcp
+uvx --from git+https://github.com/yannikheizmann/reach reach-mcp
 ```
 
-Register that command with any MCP client. In OpenCode:
+### Updates
+
+`uvx` checks the repository each time a client starts the
+server. A change pushed to reach therefore arrives on the next
+start of the client, with no command to run. Three consequences
+are worth knowing:
+
+- Starting the server needs a network connection. Without one
+  it does not start.
+- A normal start takes about a second. The first start
+  downloads the repository, and the first start after an update
+  rebuilds reach; both can take longer than ten seconds, which
+  matters for clients with a startup limit (see ChatGPT below).
+- The default follows the `main` branch. To stay on one release,
+  append its tag to the address:
+  `git+https://github.com/yannikheizmann/reach@v0.5.0`.
+
+To update only when you choose, and to work offline, install
+reach as a program instead:
 
 ```sh
-opencode mcp add reach -- uv run --directory /path/to/reach reach-mcp
+uv tool install --from git+https://github.com/yannikheizmann/reach reach
+which reach-mcp
 ```
 
-In Claude Desktop (no clone, no terminal; `uvx` fetches and builds
-reach from the repository):
+Register the path that `which` prints as the command, with no
+arguments. `uv tool upgrade reach` then fetches the newest
+version, and restarting the client starts it.
+
+### OpenCode
+
+```sh
+opencode mcp add reach -- uvx --from git+https://github.com/yannikheizmann/reach reach-mcp
+```
+
+From a checkout of this repository, use
+`uv run --directory /path/to/reach reach-mcp` as the command
+instead.
+
+### ChatGPT desktop app and Codex
+
+The ChatGPT desktop app, the Codex CLI and the Codex IDE
+extension share one configuration file, `~/.codex/config.toml`.
+Add this block to it, with the path that `which uvx` prints on
+your machine:
+
+```toml
+[mcp_servers.reach]
+command = "/opt/homebrew/bin/uvx"
+args = ["--from", "git+https://github.com/yannikheizmann/reach", "reach-mcp"]
+startup_timeout_sec = 120
+```
+
+Quit the app and open it again. Typing `/mcp` in a chat lists
+reach with its tools. The same fields can be entered in the app
+under Settings, MCP servers, Add server, with the type STDIO.
+
+Two details in that block are required:
+
+- The full path of `uvx`. A desktop app does not see the
+  shell's `PATH`, so the bare name `uvx` is not found.
+- `startup_timeout_sec`. The default limit is ten seconds, and
+  a first start or a start after an update can take longer.
+
+If reach is listed but has no tools:
+
+- "Auth unsupported" is the normal label of a local server and
+  not an error.
+- "Startup failed" after a few milliseconds means the command
+  is not an existing file. Compare it with what `which uvx`
+  prints; a path that starts with `~`, arguments typed into the
+  command field, or a trailing space all cause it.
+- A startup that times out means the `startup_timeout_sec` line
+  is missing.
+- On a company-managed installation, an administrator can
+  restrict which MCP servers may run. A server that is not on
+  that list stays disabled whatever its configuration says.
+
+### Claude Desktop
+
+In `claude_desktop_config.json`, again with the full path of
+`uvx`:
 
 ```json
 {
   "mcpServers": {
     "reach": {
-      "command": "uvx",
+      "command": "/opt/homebrew/bin/uvx",
       "args": ["--from", "git+https://github.com/yannikheizmann/reach",
                "reach-mcp"]
     }
@@ -156,28 +236,12 @@ reach from the repository):
 }
 ```
 
-In the ChatGPT desktop app (and Codex, which shares its
-configuration), install reach once as a local program and point
-the app at the installed file:
+### ChatGPT on the web
 
-```sh
-uv tool install --from git+https://github.com/yannikheizmann/reach reach
-which reach-mcp
-```
-
-Then Settings, MCP servers, Add server: type STDIO, and as the
-command the full path that `which` printed, with no arguments.
-Save and restart the app. The full path matters: a desktop app
-does not see the shell's `PATH`, and a server that has to be
-downloaded at launch can miss the app's ten second startup
-limit. Either failure shows the server as enabled with no
-tools. The label "Auth unsupported" is normal for a local
-server and is not an error. `uv tool upgrade reach` updates it.
-
-ChatGPT on the web and other clients that connect to a URL
-instead of launching a process use the HTTP transport. It runs
-on the machine the graph should appear on, and a tunnel gives
-the chat a way in:
+ChatGPT on the web, and any other client that connects to a URL
+instead of starting a program, uses the HTTP transport. The
+server runs on the machine the graph should appear on, and a
+tunnel gives the chat a way in:
 
 ```sh
 uvx --from git+https://github.com/yannikheizmann/reach \
@@ -186,14 +250,16 @@ cloudflared tunnel --url http://127.0.0.1:8790
 ```
 
 In ChatGPT on the web: Plugins, the plus button, Add custom MCP
-server, and paste the tunnel's URL with `/mcp` on the end. Then
-ask for a graph in the chat: the project is scaffolded and
-written through the tools, and the localhost graph opens in the
-browser of the machine running `reach-mcp --http`. The server
-binds the loopback only, so the tunnel is the single exposed
-thing: keep it short-lived (a free tunnel's URL changes every
-run, which retires the old connector by itself) and pass
-`--token <secret>` if the client can send a bearer key.
+server, and paste the tunnel's URL with `/mcp` on the end. The
+graph then opens in the browser of the machine that runs
+`reach-mcp --http`. The server binds the loopback only, so the
+tunnel is the single exposed thing: anyone who has its URL can
+use the tools while it runs. Keep it short-lived (a free
+tunnel's URL changes every run, which retires the old
+connection by itself) and pass `--token <secret>` if the client
+can send a bearer key.
+
+### What the tools do
 
 The server carries both halves of working with a project. The
 reading tools traverse a compiled graph; the authoring tools

@@ -25,7 +25,18 @@ not part of this public handoff.
   Stdlib only, mixed into the dev server's request handler.
 - `src/reach/mcp/`: MCP protocol and graph-query tools; the
   `reach_viewer_*` tools talk to a session bridge over plain HTTP
-  (`REACH_BRIDGE_URL`).
+  (`REACH_BRIDGE_URL`). `protocol.py` holds the transport-free
+  JSON-RPC dispatch (`handle`) and the stdio loop; `httpapi.py`
+  serves the same dispatch over HTTP (`reach-mcp --http`), bound
+  to the loopback.
+- `src/reach/mcp/tools/`: one module per tool. The authoring
+  tools (`project.py`, `author.py`, `build.py`, `serve.py`,
+  `link.py`) write a project, compile it into its own
+  `<project>/.reach/site`, and serve it by starting the CLI as a
+  child process; `_site.py` is their shared plumbing. They call
+  the compiler and never change it. The wheel ships `webapp/`
+  beside the crawler (`force-include` in `pyproject.toml`), which
+  is what lets an install without a checkout compile and serve.
 - `webapp/config.js`: selects a stylepack and starts the app.
 - `webapp/kernel/app.js`: state, navigation, graph worlds, search, boot stages.
 - `webapp/kernel/session.js`: the viewer's half of the live session:
