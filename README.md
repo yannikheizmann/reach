@@ -180,6 +180,16 @@ From a checkout of this repository, use
 `uv run --directory /path/to/reach reach-mcp` as the command
 instead.
 
+### Claude Code
+
+```sh
+claude mcp add --scope user reach -- uvx --from git+https://github.com/yannikheizmann/reach reach-mcp
+```
+
+`--scope user` registers reach for every project. Without it,
+the server is added for the current folder only. `claude mcp
+list` then shows reach as connected.
+
 ### ChatGPT desktop app and Codex
 
 The ChatGPT desktop app, the Codex CLI and the Codex IDE
