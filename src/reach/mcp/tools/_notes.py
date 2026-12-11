@@ -12,7 +12,7 @@ MEDIA = (".pdf", ".png", ".jpg", ".jpeg", ".webp")
 SCENE = ".excalidraw"
 #: element types the canvas draws
 TYPES = {"rectangle", "diamond", "ellipse", "line", "arrow",
-         "freedraw", "text", "rect"}
+         "freedraw", "path", "text", "rect"}
 
 
 def slug(text, fallback="note"):
@@ -110,7 +110,7 @@ def norm_elements(items):
         if clean["type"] == "text":
             if not isinstance(clean.get("text"), str):
                 raise ValueError("a text element carries its text")
-        if clean["type"] in ("freedraw", "line", "arrow"):
+        if clean["type"] in ("freedraw", "line", "arrow", "path"):
             pts = clean.get("points")
             if not isinstance(pts, list) or len(pts) < 1:
                 raise ValueError(

@@ -80,6 +80,8 @@ export function normalize(raw) {
         points: Array.isArray(e.points) ? e.points.map(p => [+p[0],
           +p[1]]) : undefined,
         pressures: Array.isArray(e.pressures) ? e.pressures : undefined,
+        widths: Array.isArray(e.widths) ? e.widths : undefined,
+        closed: !!e.closed,
         text: typeof e.text === "string" ? e.text : undefined,
         fontSize: +e.fontSize || 20,
         seed: e.seed || Math.floor(Math.random() * 1e9),
@@ -102,7 +104,8 @@ export function hit(e, x, y, pad) {
     const dx = (x - cx) / rx, dy = (y - cy) / ry;
     return dx * dx + dy * dy <= 1.15;
   }
-  if (e.type === "freedraw" || e.type === "line" || e.type === "arrow") {
+  if (e.type === "freedraw" || e.type === "line" || e.type === "arrow"
+      || e.type === "path") {
     const pts = e.points && e.points.length ? e.points : [[0, 0]];
     const w = Math.max(0.5, e.strokeWidth * 1.5) + (pad || 0);
     for (let i = 1; i < pts.length; i++) {
@@ -143,20 +146,63 @@ export function drawElement(ctx, e, face) {
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   if (e.type === "freedraw" && e.points && e.points.length) {
-    // variable width by pressure, smoothed through midpoints:
-    // the hand's ink, not a polyline
+    // the hand's ink: every sample is drawn THROUGH (a vertex
+    // is a point the pen touched, corners included), each
+    // segment at its own pressure's width. Dense pen data
+    // reads smooth; a sparse corner stays a corner
     const pts = e.points;
     const press = e.pressures || [];
+    if (pts.length === 1) {
+      ctx.beginPath();
+      ctx.arc(e.x + pts[0][0], e.y + pts[0][1],
+        Math.max(0.4, e.strokeWidth * 0.5), 0, Math.PI * 2);
+      ctx.fillStyle = e.strokeColor;
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+    const wid = Array.isArray(e.widths) ? e.widths : null;
     for (let i = 1; i < pts.length; i++) {
       const p0 = pts[i - 1], p1 = pts[i];
-      const pr = press[i] != null ? press[i] : 0.5;
+      const pr = (press[i] != null ? press[i] : 0.5)
+        + (press[i - 1] != null ? press[i - 1] : 0.5);
       ctx.beginPath();
-      ctx.lineWidth = Math.max(0.4,
-        e.strokeWidth * (0.55 + 1.35 * clamp(pr, 0, 1)));
-      const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
-      ctx.moveTo(e.x + p1[0], e.y + p1[1]);
-      ctx.quadraticCurveTo(e.x + p0[0], e.y + p0[1],
-        e.x + mx, e.y + my);
+      if (wid) {
+        // a real pen width, point by point
+        ctx.lineWidth = Math.max(0.3,
+          ((+wid[i] || 0) + (+wid[i - 1] || 0)) / 2);
+      } else {
+        ctx.lineWidth = Math.max(0.4,
+          e.strokeWidth * (0.55 + 1.35 * clamp(pr / 2, 0, 1)));
+      }
+      ctx.moveTo(e.x + p0[0], e.y + p0[1]);
+      ctx.lineTo(e.x + p1[0], e.y + p1[1]);
+      ctx.stroke();
+    }
+  } else if (e.type === "path") {
+    // a closed outline with a fill — the shape tools' box, and
+    // what GoodNotes calls a filled stroke: the interior at its
+    // own alpha, the outline at the pen's colour
+    const pts = e.points || [];
+    if (pts.length > 1) {
+      ctx.beginPath();
+      ctx.moveTo(e.x + pts[0][0], e.y + pts[0][1]);
+      for (const p of pts.slice(1))
+        ctx.lineTo(e.x + p[0], e.y + p[1]);
+      if (e.closed) ctx.closePath();
+      if (Array.isArray(e.widths) && e.widths.length) {
+        const w = e.widths.reduce((a2, b2) => a2 + (+b2 || 0), 0)
+          / e.widths.length;
+        ctx.lineWidth = Math.max(0.3, w);
+      }
+      if (e.backgroundColor && e.backgroundColor !== "transparent") {
+        const fa = (e.fillOpacity == null ? 100 : e.fillOpacity) / 100;
+        ctx.save();
+        ctx.globalAlpha = alpha * fa;
+        ctx.fillStyle = e.backgroundColor;
+        ctx.fill();
+        ctx.restore();
+      }
       ctx.stroke();
     }
   } else if (e.type === "line" || e.type === "arrow") {
