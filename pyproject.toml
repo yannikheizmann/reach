@@ -33,8 +33,15 @@ reach-mcp = "reach.mcp:main"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+# The webapp rides in the wheel at the exact path the CLI's
+# default output dir expects (beside the crawler), so an install
+# with no clone can compile and serve a project. The project's
+# own compiled data never ships: `data/` is per-project output.
 [tool.hatch.build.targets.wheel]
 packages = ["src/reach"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"webapp" = "reach/webapp"
 
 [tool.uv]
 package = true

@@ -141,6 +141,52 @@ Register that command with any MCP client. In OpenCode:
 opencode mcp add reach -- uv run --directory /path/to/reach reach-mcp
 ```
 
+In Claude Desktop (no clone, no terminal; `uvx` fetches and builds
+reach from the repository):
+
+```json
+{
+  "mcpServers": {
+    "reach": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/yannikheizmann/reach",
+               "reach-mcp"]
+    }
+  }
+}
+```
+
+ChatGPT and other clients that connect to a URL instead of
+launching a process use the HTTP transport. It runs on the
+machine the graph should appear on, and a tunnel gives the chat
+a way in:
+
+```sh
+uvx --from git+https://github.com/yannikheizmann/reach \
+  reach-mcp --http 8790
+cloudflared tunnel --url http://127.0.0.1:8790
+```
+
+In ChatGPT: Settings, Connectors (or Plugins), add a custom MCP
+server, and paste the tunnel's URL with `/mcp` on the end. Then
+ask for a graph in the chat: the project is scaffolded and
+written through the tools, and the localhost graph opens in the
+browser of the machine running `reach-mcp --http`. The server
+binds the loopback only, so the tunnel is the single exposed
+thing: keep it short-lived (a free tunnel's URL changes every
+run, which retires the old connector by itself) and pass
+`--token <secret>` if the client can send a bearer key.
+
+The server carries both halves of working with a project. The
+reading tools traverse a compiled graph; the authoring tools
+write one: a chat can scaffold a project with
+`reach_project_new`, grow it node by node with
+`reach_node_write`, gate it with `reach_check`, and then
+`reach_serve` it into a live localhost graph that opens in the
+browser. While the serve runs with watch on (the default), every
+node the chat writes appears on the open page without a reload,
+and the viewer tools below can steer the reader through it.
+
 When the graph is served with `--serve --watch`, the viewer tools
 open a live session between the reader's tab and the agent: the
 agent can ask what the reader is looking at right now, glide
@@ -163,6 +209,11 @@ story.
 
 | Tool | Purpose |
 |---|---|
+| `reach_project_new` | Scaffold a project folder: GOAL.md charter plus the `_reach` entry folder with the root node |
+| `reach_node_write` | Write (or rewrite) one node: its folder, `.meta` and optional `.edges`; folder names are slugs, reserved folders are refused |
+| `reach_compile` | Build the project's own site (`.reach/site`): webapp code plus graph data, with the compiler's warnings verbatim |
+| `reach_serve` | Serve the project as a live localhost graph, open the browser, and record port and pid; with watch on, writes reach the open page |
+| `reach_link` | The deep link into the served graph that opens it standing on one node |
 | `reach_check` | Compile a project and list every warning, plus checks on titles, summaries, folder names and BibTeX |
 | `reach_graph_overview` | Families, node counts, declared and dangling relations |
 | `reach_literature_pdfs` | For each BibTeX entry: PDF attached, fetchable, or missing |

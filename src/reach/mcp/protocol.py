@@ -1,12 +1,16 @@
-"""The MCP wire protocol for reach: JSON-RPC 2.0, newline-
-delimited, over stdio (the current MCP stdio transport).
-Stdlib only — same discipline as the rest of reach.
+"""The MCP wire protocol for reach: JSON-RPC 2.0. The protocol
+itself is transport-free — `handle` is one message in, one
+response object out — and the transports sit on top: stdio
+(newline-delimited, the MCP stdio transport) and HTTP
+(single-shot POSTs, the streamable HTTP transport). Stdlib
+only — same discipline as the rest of reach.
 
 Implemented surface: initialize / notifications/initialized /
-ping / tools/list / tools/call. Notifications are consumed
-silently; unknown methods answer the standard -32601. A tool
-exception becomes an isError reply — the server never dies on a
-bad project path or a crawling error.
+ping / tools/list / tools/call (plus the empty resources/list
+and prompts/list). Notifications are consumed silently; unknown
+methods answer the standard -32601. A tool exception becomes an
+isError reply — the server never dies on a bad project path or
+a crawling error.
 """
 import json
 import sys
@@ -16,17 +20,15 @@ PROTOCOL = "2025-06-18"
 SERVER_INFO = {"name": "reach", "version": "0.1.0"}
 
 
-def _result(req_id, result):
-    sys.stdout.write(json.dumps(
-        {"jsonrpc": "2.0", "id": req_id, "result": result}) + "\n")
-    sys.stdout.flush()
-
-
-def _error(req_id, code, message):
-    sys.stdout.write(json.dumps(
-        {"jsonrpc": "2.0", "id": req_id,
-         "error": {"code": code, "message": message}}) + "\n")
-    sys.stdout.flush()
+def _response(req_id, result=None, error=None):
+    """The JSON-RPC 2.0 envelope: always an id, exactly one of
+    result/error."""
+    resp = {"jsonrpc": "2.0", "id": req_id}
+    if error is not None:
+        resp["error"] = error
+    else:
+        resp["result"] = result
+    return resp
 
 
 def _tool_result(text, is_error=False):
@@ -34,8 +36,66 @@ def _tool_result(text, is_error=False):
             "isError": is_error}
 
 
+def handle(msg, tools):
+    """One JSON-RPC message in, its response object out. None
+    means notification: consumed, no reply ever. Pure — the
+    transports do the reading and the writing."""
+    if not isinstance(msg, dict) or "id" not in msg:
+        return None
+    rid = msg["id"]
+    method = msg.get("method")
+    params = msg.get("params") or {}
+    if method == "initialize":
+        return _response(rid, {
+            "protocolVersion": params.get(
+                "protocolVersion", PROTOCOL),
+            "capabilities": {"tools": {"listChanged": False}},
+            "serverInfo": SERVER_INFO,
+        })
+    if method == "ping":
+        return _response(rid, {})
+    if method == "tools/list":
+        return _response(rid, {"tools": [
+            {"name": t["name"], "description": t["description"],
+             "inputSchema": t["inputSchema"]} for t in tools]})
+    if method == "tools/call":
+        name = params.get("name")
+        t = next((x for x in tools if x["name"] == name), None)
+        if not t:
+            return _response(rid, error={
+                "code": -32602, "message": "unknown tool: %r" % name})
+        args = params.get("arguments") or {}
+        unknown = set(args) - set(t["inputSchema"]["properties"])
+        if unknown:
+            return _response(rid, _tool_result(
+                "unknown argument(s): %s — schema: %s"
+                % (", ".join(sorted(unknown)),
+                   json.dumps(t["inputSchema"])), True))
+        try:
+            return _response(rid, _tool_result(t["fn"](**args)))
+        except SystemExit as e:
+            return _response(rid, _tool_result(str(e), True))
+        except Exception:
+            return _response(rid, _tool_result(
+                "%s\n%s" % (traceback.format_exc(),
+                            "the project may not match the "
+                            "reach format"), True))
+    if method == "resources/list":
+        return _response(rid, {"resources": []})
+    if method == "prompts/list":
+        return _response(rid, {"prompts": []})
+    return _response(rid, error={
+        "code": -32601, "message": "method not found: %r" % method})
+
+
+def _write(resp):
+    sys.stdout.write(json.dumps(resp) + "\n")
+    sys.stdout.flush()
+
+
 def serve_stdio(tools):
-    """The server loop. `tools` is the registry's TOOLS list
+    """The stdio transport: newline-delimited JSON-RPC over the
+    process's stdin/stdout. `tools` is the registry's TOOLS list
     (already loaded)."""
     for line in sys.stdin:
         line = line.strip()
@@ -44,53 +104,9 @@ def serve_stdio(tools):
         try:
             msg = json.loads(line)
         except ValueError:
-            _error(None, -32700, "parse error")
+            _write(_response(None, error={
+                "code": -32700, "message": "parse error"}))
             continue
-        if "id" not in msg:            # a notification — consume it
-            continue
-        method = msg.get("method")
-        params = msg.get("params") or {}
-        rid = msg["id"]
-        if method == "initialize":
-            _result(rid, {
-                "protocolVersion": params.get(
-                    "protocolVersion", PROTOCOL),
-                "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": SERVER_INFO,
-            })
-        elif method == "ping":
-            _result(rid, {})
-        elif method == "tools/list":
-            _result(rid, {"tools": [
-                {"name": t["name"], "description": t["description"],
-                 "inputSchema": t["inputSchema"]} for t in tools]})
-        elif method == "tools/call":
-            name = params.get("name")
-            t = next((x for x in tools if x["name"] == name), None)
-            if not t:
-                _error(rid, -32602, "unknown tool: %r" % name)
-                continue
-            args = params.get("arguments") or {}
-            unknown = set(args) - set(
-                t["inputSchema"]["properties"])
-            if unknown:
-                _result(rid, _tool_result(
-                    "unknown argument(s): %s — schema: %s"
-                    % (", ".join(sorted(unknown)),
-                       json.dumps(t["inputSchema"])), True))
-                continue
-            try:
-                _result(rid, _tool_result(t["fn"](**args)))
-            except SystemExit as e:
-                _result(rid, _tool_result(str(e), True))
-            except Exception:
-                _result(rid, _tool_result(
-                    "%s\n%s" % (traceback.format_exc(),
-                                "the project may not match the "
-                                "reach format"), True))
-        elif method == "resources/list":
-            _result(rid, {"resources": []})
-        elif method == "prompts/list":
-            _result(rid, {"prompts": []})
-        else:
-            _error(rid, -32601, "method not found: %r" % method)
+        resp = handle(msg, tools)
+        if resp is not None:
+            _write(resp)
