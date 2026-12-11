@@ -16,6 +16,7 @@ import { md } from "../../kernel/md.js";
 import { fitClamp } from "../../kernel/cardfit.js";
 import { scopeWording, scopeMount, scopeCard } from "../../kernel/findbar.js";
 import { kinds, hueKey } from "../../core/kinds.js";
+import { createNoteCanvas } from "./notecanvas.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -707,6 +708,7 @@ export const DetailPanel = {
 
   _render(node) {
     this._killPdfViews();
+    this._killNoteSurface();
     // the pane's cards die with the turn — but the canvas's
     // own floats (the crown search's window among them) are
     // not this pane's to lay down
@@ -724,9 +726,11 @@ export const DetailPanel = {
     // a bundle's RECORD (a leaf — bundles have children) opens
     // as its own tab in the panel, not as the selected node
     const bm = kinds.get(node.kind);
-    if (bm && bm.bundle && !(kids && kids.length))
+    if (bm && bm.bundle && !(kids && kids.length)) {
+      if (node.kind === "note") return this._renderNote(node);
       return node.kind === "video"
         ? this._renderVideo(node) : this._renderPaper(node);
+    }
     this._shownId = node.id;
     const el = this.el;
     const title = el.querySelector(".detail-title");
@@ -825,7 +829,13 @@ export const DetailPanel = {
     this._bundleView = isBundle
       ? (modes.get(node.id) === "list" ? "list" : "graph")
       : null;
-    if (isBundle) {
+    if (isBundle && node.kind === "note") {
+      // notes are the reader's own pages: a grid, ordered by
+      // date — no graph of the bundle, no view switch. The
+      // ordinary pane keeps its own laws untouched
+      this._bundleView = null;
+      head = this._notesGrid(node, kids);
+    } else if (isBundle) {
       const rows = node.kind === "video" ? this._videoList(kids)
         : kids.map(id => this._litRow(id)).join("");
       head = this._bundleView === "list"
@@ -835,7 +845,8 @@ export const DetailPanel = {
     this._restoreFolds();
     // the view doors stand before the graph binds: the glass
     // joins them from above, and the bar parks between them
-    if (isBundle) this._mountDoors(node);
+    if (isBundle && node.kind !== "note") this._mountDoors(node);
+    if (isBundle && node.kind === "note") this._bindNoteAdd(node);
     this._bindLinks();
     this._inner.scrollTop = 0;
   },
@@ -1081,6 +1092,186 @@ export const DetailPanel = {
     return rows ? `<div class="video-list">${rows}</div>` : "";
   },
 
+
+  /* ---------------- notes ---------------- */
+
+  _killNoteSurface() {
+    if (this._noteSurface) {
+      try { this._noteSurface.destroy(); } catch (e) { /* gone */ }
+      this._noteSurface = null;
+    }
+  },
+
+  /** a note's second line: what it is and when it was made */
+  _noteLabel(node) {
+    const what = node.noteType === "pdf" ? "PDF page"
+      : node.noteType === "scene" ? "Scene" : "Photograph";
+    const when = (node.noteDate || "").slice(0, 10);
+    return [what, when].filter(Boolean).join(" · ");
+  },
+
+  /** a note record's page: its own title, the transcription (the
+   *  node's text, searchable like any page), and the page itself
+   *  — the pdf reader, the image, or the canvas. The pane's own
+   *  grammar: title, line, summary, the view, connections. */
+  _renderNote(node) {
+    this._shownId = node.id;
+    const el = this.el;
+    this._clearTitleTones();
+    const stale = el.querySelector(".title-badges");
+    if (stale) stale.remove();
+    this._tabCardKill();
+    el.querySelector(".detail-title").textContent =
+      node.noteTitle || node.title;
+    const au = el.querySelector(".detail-authors");
+    au.textContent = this._noteLabel(node);
+    au.hidden = !au.textContent;
+    const abs = el.querySelector(".detail-summary");
+    const body = (node.docText || "")
+      .replace(/^(?:#[^\n]*\n+)+/, "");
+    abs.innerHTML = md(body);
+    abs.hidden = !abs.textContent;
+    this._sections.innerHTML =
+      `<div class="note-view"></div>` + this._connections(node, true);
+    this._restoreFolds();
+    this._bindLinks();
+    this._inner.scrollTop = 0;
+    this._mountNoteView(node, this._sections.querySelector(".note-view"));
+  },
+
+  async _mountNoteView(node, slot) {
+    if (!slot) return;
+    if (node.noteType === "pdf") {
+      slot.innerHTML =
+        `<div class="note-pdf"><div class="note-pdf-inner pdf-frame"></div></div>`;
+      const v = createPdfView(slot.querySelector(".note-pdf-inner"));
+      this._foldView = v;
+      v.load(node.noteFile);
+      v.show(true);
+      return;
+    }
+    if (node.noteType === "image") {
+      slot.innerHTML = `<figure class="note-figure">` +
+        `<img class="note-image" src="${esc(node.noteFile)}"` +
+        ` alt="${esc(node.noteTitle || node.title)}">` +
+        `<figcaption class="note-caption">` +
+        `<a class="note-raw" href="${esc(node.noteFile)}"` +
+        ` target="_blank" rel="noopener">open the original ↗</a>` +
+        `</figcaption></figure>`;
+      return;
+    }
+    // a scene: the canvas, editable in a served project and
+    // read-only on a static host — the same page either way
+    const live = !!(this.ctx.app.session
+      && this.ctx.app.session.connected);
+    slot.innerHTML = `<div class="note-canvas"></div>`;
+    const wrap = slot.querySelector(".note-canvas");
+    let raw;
+    try {
+      const r = await fetch(node.noteFile, { cache: "no-store" });
+      raw = await r.json();
+    } catch (e) {
+      slot.innerHTML = `<div class="note-missing">the scene file ` +
+        `could not be read</div>`;
+      return;
+    }
+    if (this._shownId !== node.id) return;   // the pane moved on
+    this._noteSurface = createNoteCanvas(wrap, {
+      scene: raw,
+      readOnly: !live,
+      onSave: async (scene) => {
+        const r = await fetch("/~session/note-scene", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: node.id, scene }),
+        });
+        if (!r.ok) throw new Error("save failed");
+      },
+    });
+  },
+
+  /** a notes bundle's page: the grid, newest first — the note
+   *  apps' own shelf, inside the pane. Ordered by date (the
+   *  file's, or the one notes.json names); the add door stands
+   *  above it only where a bridge answers, because adding a page
+   *  needs the serve that will compile it. */
+  _notesGrid(node, kids) {
+    const { model } = this.ctx.getState();
+    const notes = kids.map(id => model.get(id))
+      .filter(n => n && n.noteType);
+    notes.sort((a, b) =>
+      (b.noteDate || "").localeCompare(a.noteDate || "")
+      || (a.noteTitle || "").localeCompare(b.noteTitle || ""));
+    const live = !!(this.ctx.app.session
+      && this.ctx.app.session.connected);
+    const cards = notes.map(n => {
+      const thumb = n.noteType === "image"
+        ? `<img class="note-card-img" src="${esc(n.noteFile)}"` +
+          ` alt="" loading="lazy">`
+        : `<span class="note-card-glyph nc-glyph-` +
+          `${esc(n.noteType)}" aria-hidden="true"></span>`;
+      return `<div class="note-card edge-link"` +
+        ` data-id="${esc(n.id)}" role="button" tabindex="0">` +
+        `<span class="note-card-thumb">${thumb}</span>` +
+        `<span class="note-card-name">` +
+        `${esc(n.noteTitle || n.title)}</span>` +
+        `<span class="note-card-meta">` +
+        `${esc(this._noteLabel(n))}</span></div>`;
+    }).join("");
+    const add = live
+      ? `<div class="note-add">` +
+        `<button class="note-add-btn" data-add="page">` +
+        `add a page</button>` +
+        `<button class="note-add-btn" data-add="scene">` +
+        `new scene</button>` +
+        `<span class="note-add-status" aria-live="polite"></span>` +
+        `</div>`
+      : "";
+    return add + `<div class="notes-grid">${cards}</div>`;
+  },
+
+  _bindNoteAdd(node) {
+    const row = this._sections.querySelector(".note-add");
+    if (!row) return;
+    const status = row.querySelector(".note-add-status");
+    const say = (t) => { if (status) status.textContent = t || ""; };
+    row.querySelector('[data-add="page"]')
+      .addEventListener("click", () => {
+        const inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "image/*,application/pdf";
+        inp.addEventListener("change", async () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          say("uploading " + f.name + " …");
+          try {
+            const r = await fetch(
+              "/~session/note-upload?node=" +
+              encodeURIComponent(node.id) +
+              "&name=" + encodeURIComponent(f.name),
+              { method: "POST", body: f });
+            if (!r.ok) throw new Error(await r.text());
+            say("added — the page lands here in a moment");
+          } catch (e) {
+            say("could not add the page");
+          }
+        });
+        inp.click();
+      });
+    row.querySelector('[data-add="scene"]')
+      .addEventListener("click", async () => {
+        say("creating a scene …");
+        try {
+          const r = await fetch(
+            "/~session/note-new?node=" +
+            encodeURIComponent(node.id), { method: "POST" });
+          if (!r.ok) throw new Error(await r.text());
+          say("created — it opens from the grid");
+        } catch (e) {
+          say("could not create a scene");
+        }
+      });
+  },
 
   /** the pdf dropdown under the abstract: mounted greyed while
    *  the server is asked whether the paper is servable — a real

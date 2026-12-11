@@ -168,6 +168,22 @@ class VideoNode(Node):
 
 
 @register
+class NotesNode(Node):
+    """The reader's own pages for the folder that contains the
+    reserved `_notes` folder. The files ARE the notes: a page
+    `.pdf` or an image, or a scene `.excalidraw` (the canvas
+    document, close to Excalidraw's format). An optional
+    `<key>.md` carries the transcription (the node's text, and
+    what the search reads); `notes.json` may add titles and
+    dates. Nothing else is required: dropping a file into the
+    folder is adding a note."""
+    kind = "note"
+    display = "Notes"
+    folder_names = ("_notes",)
+    record_ext = (".md",)
+
+
+@register
 class DirectionNode(Node):
     """Default: a research direction / subproblem folder."""
     kind = "direction"
@@ -485,6 +501,7 @@ class Graph:
         self._lit_index = {}     # bib key -> node id (project-wide)
         self._pdfs = {}          # node id -> {local, arxiv} sources
         self._videos = {}        # node id -> local video file source
+        self._notes = {}         # node id -> (source file, its name)
         self._lit_refs = []      # (node id, [referenced keys])
         self._uid = {}           # declared stable id -> node id
         self._pending_edges = [] # (rel, edge) — resolved after the walk
@@ -682,6 +699,8 @@ class Graph:
                 self._register_literature(crel, cpath, depth + 1)
             elif K is VideoNode:
                 self._register_videos(crel, cpath, depth + 1)
+            elif K is NotesNode:
+                self._register_notes(crel, cpath, depth + 1)
             elif RK:
                 for rf in cfiles:
                     if not rf.endswith(RK.record_ext) or rf == ".meta":
@@ -1001,6 +1020,102 @@ class Graph:
                                "type": "contains", "note": "",
                                "origin": "tree"})
 
+    #: a note's page: an exported document (every note app can
+    #: export one), a photographed page, or a scene the canvas
+    #: edits
+    NOTE_MEDIA = (".pdf", ".png", ".jpg", ".jpeg", ".webp")
+    NOTE_SCENE = (".excalidraw",)
+
+    def _register_notes(self, crel, cpath, depth):
+        """The reader's own pages: the files ARE the notes. A
+        page is a `<key>.pdf` or `<key>.png/.jpg/.webp`, or a
+        `<key>.excalidraw` scene. An optional `<key>.md` carries
+        the transcription (the node's text and the search's
+        reading); `notes.json` may add titles and dates. A note
+        without a page file is skipped with a warning, exactly
+        as a folder without a .meta is not a node."""
+        try:
+            names = sorted(os.listdir(cpath))
+        except OSError:
+            return
+        meta = load_json(os.path.join(cpath, "notes.json"))
+        entries = {}
+        if isinstance(meta, list):
+            for e in meta:
+                if isinstance(e, dict) and e.get("key"):
+                    entries[str(e["key"])] = e
+        elif meta is not None:
+            print("  warning: %s/notes.json is not a list — "
+                  "ignored" % crel)
+        groups = {}
+        for name in names:
+            full = os.path.join(cpath, name)
+            if name.startswith(".") or not os.path.isfile(full):
+                continue
+            stem, ext = os.path.splitext(name)
+            ext = ext.lower()
+            if ext in self.NOTE_MEDIA:
+                groups.setdefault(stem, {})["media"] = name
+            elif ext in self.NOTE_SCENE:
+                groups.setdefault(stem, {})["scene"] = name
+            elif ext == ".md":
+                groups.setdefault(stem, {})["note"] = name
+        for key in entries:
+            g = groups.get(key) or {}
+            if not (g.get("media") or g.get("scene")):
+                print("  warning: notes entry %r in %s has no page "
+                      "file — skipped" % (key, crel))
+        for key in sorted(groups):
+            g = groups[key]
+            src = g.get("media") or g.get("scene")
+            if not src:
+                continue      # a stray .md with no page is no note
+            if g.get("media") and g.get("scene"):
+                print("  warning: %s/%s has both a page file and a "
+                      "scene — the page file wins" % (crel, key))
+            e = entries.get(key) or {}
+            nid = crel + "/" + key
+            note_name = g.get("note")
+            note = read_text(os.path.join(cpath, note_name)) \
+                if note_name else None
+            title = str(e.get("title") or "").strip() \
+                or (first_heading(note) if note else "") \
+                or display_title_from_slug(key)
+            date = str(e.get("date") or "").strip() or None
+            if not date:
+                try:
+                    date = time.strftime(
+                        "%Y-%m-%dT%H:%M:%S",
+                        time.localtime(os.path.getmtime(
+                            os.path.join(cpath, src))))
+                except OSError:
+                    date = None
+            low = src.lower()
+            kind = "pdf" if low.endswith(".pdf") else (
+                "scene" if low.endswith(self.NOTE_SCENE[0])
+                else "image")
+            self._notes[nid] = (os.path.join(cpath, src), src)
+            files = [f for f in (note_name, g.get("media"),
+                                 g.get("scene")) if f]
+            self.nodes[nid] = {
+                "id": nid, "parent": crel, "depth": depth,
+                "path": nid, "kind": NotesNode.kind, "uid": key,
+                "title": title,
+                "doc": None, "docText": note or "",
+                "files": files, "isFile": True,
+                # the note's own record — what the panel shows
+                "noteTitle": title,
+                "noteKey": key,
+                "noteType": kind,
+                "noteDate": date,
+                # the build copies the page or scene into
+                # data/notes/ and this becomes its served path
+                "noteFile": src,
+            }
+            self.edges.append({"from": crel, "to": nid,
+                               "type": "contains", "note": "",
+                               "origin": "index"})
+
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:
             return
@@ -1236,6 +1351,20 @@ class Graph:
                 self.nodes[nid]["videoFile"] = "data/videos/" + fname
             print("wrote %s (%d videos)"
                   % (vdir, len(self._videos)))
+        # a note's page or scene rides into the build the same
+        # way: data/notes/ is the one place both reach's own
+        # server and a static host serve. The node's noteFile
+        # becomes its served path
+        if self._notes:
+            ndir = os.path.join(outdir, "data", "notes")
+            os.makedirs(ndir, exist_ok=True)
+            for nid, (src, name) in self._notes.items():
+                ext = os.path.splitext(name)[1].lower()
+                fname = nid.replace("/", "--") + ext
+                shutil.copy2(src, os.path.join(ndir, fname))
+                self.nodes[nid]["noteFile"] = "data/notes/" + fname
+            print("wrote %s (%d notes)"
+                  % (ndir, len(self._notes)))
         data = self._inline_images(self.data())
         ipath = os.path.join(outdir, "index.html")
         jpath = os.path.join(outdir, "data", "graph.json")
@@ -1453,6 +1582,9 @@ def serve(webdir, port, project_root=None, watch=False):
     outdir = os.path.abspath(webdir)
     bridge = session.Bridge(outdir)
     _NoCacheHandler.bridge = bridge
+    # the notes routes write the reader's pages back into the
+    # project this serve compiled from
+    _NoCacheHandler.project_root = project_root
     if watch and project_root:
         session.Watcher(project_root, outdir, bridge).start()
         print("watching %s — every quiet change recompiles and "

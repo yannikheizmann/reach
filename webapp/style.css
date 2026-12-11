@@ -2057,3 +2057,183 @@ text.hit-ink { fill: var(--fg, #2A0000); }
     width: 26px; height: 84px; margin: 8px;
   }
 }
+
+/* ---- notes: the reader's own pages --------------------------------
+   A note is a page: an exported document, a photograph, or a scene
+   the canvas edits. The tone follows the literature book and the
+   videos slate: one dark muted disc, its glyph drawn white and
+   baked into ONE image, the plain circles taking the hue alone. */
+.t-note::before {
+  content: ""; display: inline-block;
+  width: .78em; height: .78em;
+  vertical-align: middle; margin-right: .3em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%233F5A6B'/%3E%3Cg transform='translate(12 12) scale(.58) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h7l4 4v12H7z'/%3E%3Cpath d='M14 4v4h4'/%3E%3Cpath d='M10 12h5M10 15h5M10 18h3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.detail-title.t-note::before { transform: translateY(-0.13em); }
+.tab-title.t-note::before {
+  transform: translateY(-0.065em);
+  opacity: .6;
+}
+.tab:hover .tab-title.t-note::before,
+.tab.active .tab-title.t-note::before { opacity: 1; }
+.title-badge.t-note::before { margin-right: 0; }
+.tree-name.t-note::before { transform: translateY(-0.065em); }
+.tree-row.note.sel { background-color: rgba(63, 90, 107, .18); }
+.lit-card.tone-note {
+  background:
+    color-mix(in srgb, #3F5A6B 20%, var(--bg-panel, var(--bg)));
+}
+
+/* the shelf: a notes bundle's grid, newest first. The same card
+   grammar a note app uses: a page-shaped thumbnail, the name, the
+   date — no chrome beyond what the pane already speaks */
+.note-add {
+  display: flex; align-items: center; gap: .6em;
+  margin: 0 0 14px; flex-wrap: wrap;
+}
+.note-add-btn {
+  font: inherit; font-size: 13px; padding: .35em .85em;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg-panel, var(--bg)); color: var(--fg);
+  cursor: pointer;
+}
+.note-add-btn:hover { border-color: var(--fg-dim); }
+.note-add-status { font-size: 12.5px; color: var(--fg-dim); }
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+.note-card {
+  display: flex; flex-direction: column; gap: 6px;
+  cursor: pointer; padding: 0; text-align: left;
+}
+.note-card-thumb {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 3 / 4; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg-inset, #f6f8fa);
+  overflow: hidden;
+  transition: border-color .15s ease;
+}
+.note-card:hover .note-card-thumb { border-color: var(--fg-dim); }
+.note-card:focus-visible .note-card-thumb {
+  outline: 2px solid var(--fg); outline-offset: 2px;
+}
+.note-card-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.note-card-glyph {
+  width: 34%; aspect-ratio: 1; border-radius: 50%;
+  background-color: #3F5A6B;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='translate(12 12) scale(.62) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h7l4 4v12H7z'/%3E%3Cpath d='M14 4v4h4'/%3E%3Cpath d='M10 12h5M10 15h5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.note-card-glyph.nc-glyph-image {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='translate(12 12) scale(.62) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='14' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='M4 16l4.5-4.5L13 16l2.5-2.5L20 18'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.note-card-glyph.nc-glyph-scene {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='translate(12 12) scale(.62) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17c3-6 5 2 8-3s4 1 8-3'/%3E%3Ccircle cx='6' cy='7' r='1.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.note-card-name {
+  font-size: 13.5px; line-height: 1.25; color: var(--fg);
+}
+.note-card-meta { font-size: 11.5px; color: var(--fg-dim); }
+
+/* a note record's page: the transcription (the pane's summary)
+   above, the page itself below */
+.note-view { margin: 10px 0 18px; }
+.note-figure { margin: 0; }
+.note-image {
+  max-width: 100%; height: auto; display: block;
+  border-radius: 6px; border: 1px solid var(--border);
+  background: #fff;
+}
+.note-caption {
+  margin-top: 8px; font-size: 12.5px; color: var(--fg-dim);
+}
+.note-raw {
+  color: inherit; text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.note-pdf { width: 100%; }
+.note-pdf-inner { width: 100%; }
+.note-canvas { width: 100%; }
+.note-missing {
+  font-size: 13px; color: var(--fg-dim); padding: 18px 0;
+}
+
+/* the canvas surface: reach's own scene editor, close to
+   Excalidraw's hand, in the pane's own tokens */
+.nc-wrap { display: flex; flex-direction: column; gap: 8px; }
+.nc-bar {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  padding: 6px 8px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg-panel, var(--bg));
+}
+.nc-btn {
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: none; color: var(--fg);
+  border-radius: 7px; cursor: pointer; padding: 0;
+}
+.nc-btn:hover { background: var(--bg-inset, #f0f0f0); }
+.nc-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+}
+.nc-btn svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.nc-width span {
+  display: block; width: 14px; background: currentColor;
+  border-radius: 2px;
+}
+.nc-sw {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid transparent; padding: 0; cursor: pointer;
+  background: var(--sw, transparent);
+}
+.nc-sw[aria-pressed="true"] { border-color: var(--fg); }
+.nc-sw-fill { background: var(--sw, transparent); border: 1px solid var(--border); }
+.nc-sw-fill[aria-pressed="true"] { border-color: var(--fg); }
+.nc-sw-fill[data-fill="none"] { background: transparent; position: relative; }
+.nc-sw-fill[data-fill="none"] span {
+  position: absolute; inset: 3px; border-radius: 50%;
+  background: linear-gradient(45deg, transparent 45%,
+    var(--fg-dim) 45%, var(--fg-dim) 55%, transparent 55%);
+}
+.nc-sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
+.nc-status {
+  margin-left: auto; font-size: 12px; color: var(--fg-dim);
+  min-height: 1em;
+}
+.nc-stage {
+  position: relative; border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  height: clamp(340px, 62vh, 760px); background: #fff;
+  touch-action: none;
+}
+.nc-canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.nc-ro .nc-canvas { cursor: grab; }
+.nc-empty {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center;
+  color: var(--fg-dim); font-size: 13px; pointer-events: none;
+}
+.nc-empty[hidden] { display: none; }
+.nc-text-input {
+  position: absolute; z-index: 5; min-width: 90px;
+  border: 1px dashed var(--fg-dim);
+  background: rgba(255, 255, 255, .92); color: #1e1e1e;
+  font-family: var(--node-face, serif); padding: 2px 4px;
+  resize: none; outline: none; line-height: 1.25;
+}
+/* the shelf speaks the app's link grammar exactly: the card
+   itself is the door (no underline anywhere), the NAME takes the
+   dotted hover the video rows' names take */
+.note-card.edge-link { text-decoration: none; }
+.note-card:hover .note-card-name { text-decoration: underline dotted; }

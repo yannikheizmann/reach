@@ -39,6 +39,16 @@ not part of this public handoff.
   is what lets an install without a checkout compile and serve.
 - `webapp/config.js`: selects a stylepack and starts the app.
 - `webapp/kernel/app.js`: state, navigation, graph worlds, search, boot stages.
+- `webapp/kernel/scene.js`: the note canvas's document and
+  renderer (Excalidraw's element vocabulary); the style pack's
+  canvas edits with it and the session's page snapshot draws with
+  it.
+- `webapp/stylepacks/minimal/notecanvas.js`: the seam canvas
+  (pen, shapes, text, eraser, undo, pan, zoom) and its toolbar,
+  in the pane's own tokens. A scene saves through the serve's
+  note route and is read-only on a static host.
+- `src/reach/mcp/tools/note_*.py`: the note tools: list, import,
+  new, draw, page.
 - `webapp/kernel/session.js`: the viewer's half of the live session:
   probes once, sleeps on static hosting, subscribes to the bridge's
   stream, publishes the reader's view (selection, world, camera, how

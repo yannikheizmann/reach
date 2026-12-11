@@ -90,4 +90,7 @@ export const kinds = new KindRegistry()
               description: "Background literature: one node per work." })
   .register({ name: "video", label: "Videos", color: "#7B2E33",
               bundle: "_videos", tone: "vid",
-              description: "Curated videos: one node per recording." });
+              description: "Curated videos: one node per recording." })
+  .register({ name: "note", label: "Notes", color: "#3F5A6B",
+              bundle: "_notes", tone: "note",
+              description: "Your own pages: one node per note." });

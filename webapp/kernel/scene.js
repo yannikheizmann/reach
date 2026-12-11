@@ -1,0 +1,235 @@
+/**
+ * kernel/scene — the reach scene: a note canvas document.
+ *
+ * The model and the renderer of a scene, in Excalidraw's
+ * element vocabulary (rectangle, diamond, ellipse, line,
+ * arrow, freedraw, text), so a scene can round-trip through
+ * that format and an agent can draw into one by adding
+ * elements. Pure: the style pack's canvas and the viewer's
+ * snapshot relay both draw with it.
+ */
+export const newId = () => "e" + Math.random().toString(36).slice(2, 10);
+
+export const TOOLS = [
+  ["hand", "Pan", "M6 9l6-5 6 5M6 9v7a2 2 0 002 2h8a2 2 0 002-2V9"],
+  ["select", "Select", "M5 3l14 7-6 2-2 6z"],
+  ["pen", "Pen", "M4 20l4-1 11-11-3-3L5 16z"],
+  ["eraser", "Eraser", "M7 17l10-10 5 5-10 10H7z M3 21h18"],
+  ["rect", "Rectangle", "M4 5h16v14H4z"],
+  ["diamond", "Diamond", "M12 3l9 9-9 9-9-9z"],
+  ["ellipse", "Ellipse", "M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7z"],
+  ["arrow", "Arrow", "M4 20L20 4M20 4h-7M20 4v7"],
+  ["line", "Line", "M4 20L20 4"],
+  ["text", "Text", "M4 6h16M12 6v14"],
+];
+
+export const STROKES = ["#1e1e1e", "#c0392b", "#2563eb", "#2E6B46", "#7B2E33"];
+export const FILLS = ["transparent", "#fff6d5", "#dbeafe", "#dcfce7",
+               "#fee2e2"];
+export const WIDTHS = [1, 2, 4];
+
+export const MIN_ZOOM = 0.15, MAX_ZOOM = 6;
+
+export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export const dist = (ax, ay, bx, by) => Math.hypot(bx - ax, by - ay);
+
+export function emptyScene() {
+  return { type: "excalidraw", version: 2, source: "reach",
+           elements: [],
+           appState: { viewBackgroundColor: "#ffffff" } };
+}
+
+/** normalize a loaded scene: tolerate Excalidraw's own files,
+ *  keep every field the elements carry (agents and Excalidraw
+ *  add more than we draw) */
+export function normalize(raw) {
+  const s = (raw && typeof raw === "object") ? raw : {};
+  const els = Array.isArray(s.elements) ? s.elements : [];
+  return {
+    ...s,
+    type: s.type || "excalidraw",
+    version: s.version || 2,
+    source: s.source || "reach",
+    appState: s.appState || {},
+    elements: els.filter(e => e && typeof e === "object"
+      && typeof e.type === "string").map(e => ({
+        id: e.id || newId(),
+        type: e.type,
+        x: +e.x || 0, y: +e.y || 0,
+        width: +e.width || 0, height: +e.height || 0,
+        angle: +e.angle || 0,
+        strokeColor: e.strokeColor || "#1e1e1e",
+        backgroundColor: e.backgroundColor || "transparent",
+        strokeWidth: +e.strokeWidth || 2,
+        opacity: e.opacity == null ? 100 : +e.opacity,
+        points: Array.isArray(e.points) ? e.points.map(p => [+p[0],
+          +p[1]]) : undefined,
+        pressures: Array.isArray(e.pressures) ? e.pressures : undefined,
+        text: typeof e.text === "string" ? e.text : undefined,
+        fontSize: +e.fontSize || 20,
+        seed: e.seed || Math.floor(Math.random() * 1e9),
+      })),
+  };
+}
+
+export function elementSize(e) {
+  const x0 = Math.min(e.x, e.x + e.width);
+  const y0 = Math.min(e.y, e.y + e.height);
+  return { x0, y0, x1: x0 + Math.abs(e.width),
+           y1: y0 + Math.abs(e.height) };
+}
+
+export function hit(e, x, y, pad) {
+  if (e.type === "ellipse") {
+    const b = elementSize(e), cx = (b.x0 + b.x1) / 2,
+      cy = (b.y0 + b.y1) / 2,
+      rx = Math.max(1, (b.x1 - b.x0) / 2), ry = Math.max(1, (b.y1 - b.y0) / 2);
+    const dx = (x - cx) / rx, dy = (y - cy) / ry;
+    return dx * dx + dy * dy <= 1.15;
+  }
+  if (e.type === "freedraw" || e.type === "line" || e.type === "arrow") {
+    const pts = e.points && e.points.length ? e.points : [[0, 0]];
+    const w = Math.max(0.5, e.strokeWidth * 1.5) + (pad || 0);
+    for (let i = 1; i < pts.length; i++) {
+      const ax = e.x + pts[i - 1][0], ay = e.y + pts[i - 1][1];
+      const bx = e.x + pts[i][0], by = e.y + pts[i][1];
+      const L = dist(ax, ay, bx, by) || 1;
+      const t = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / (L * L), 0, 1);
+      if (dist(x, y, ax + t * (bx - ax), ay + t * (by - ay)) <= w) return true;
+    }
+    if (pts.length === 1)
+      return dist(x, y, e.x, e.y) <= w;
+    return false;
+  }
+  const b = elementSize(e);
+  const m = Math.max(3, e.strokeWidth) + (pad || 0);
+  return x >= b.x0 - m && x <= b.x1 + m && y >= b.y0 - m
+    && y <= b.y1 + m;
+}
+
+/** the browser's canvas font for a scene text: the app's face */
+export function faceOf(host) {
+  const cs = getComputedStyle(host);
+  return cs.getPropertyValue("--node-face").trim()
+    || getComputedStyle(document.documentElement)
+      .getPropertyValue("--node-face").trim()
+    || "'Latin Modern Roman', Georgia, serif";
+}
+
+/** draw one element on a 2d context already in scene space */
+export function drawElement(ctx, e, face) {
+  const alpha = (e.opacity == null ? 100 : e.opacity) / 100;
+  if (alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = e.strokeColor;
+  ctx.fillStyle = e.backgroundColor;
+  ctx.lineWidth = e.strokeWidth;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (e.type === "freedraw" && e.points && e.points.length) {
+    // variable width by pressure, smoothed through midpoints:
+    // the hand's ink, not a polyline
+    const pts = e.points;
+    const press = e.pressures || [];
+    for (let i = 1; i < pts.length; i++) {
+      const p0 = pts[i - 1], p1 = pts[i];
+      const pr = press[i] != null ? press[i] : 0.5;
+      ctx.beginPath();
+      ctx.lineWidth = Math.max(0.4,
+        e.strokeWidth * (0.55 + 1.35 * clamp(pr, 0, 1)));
+      const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
+      ctx.moveTo(e.x + p1[0], e.y + p1[1]);
+      ctx.quadraticCurveTo(e.x + p0[0], e.y + p0[1],
+        e.x + mx, e.y + my);
+      ctx.stroke();
+    }
+  } else if (e.type === "line" || e.type === "arrow") {
+    const pts = e.points && e.points.length > 1
+      ? e.points : [[0, 0], [e.width, e.height]];
+    ctx.beginPath();
+    ctx.moveTo(e.x + pts[0][0], e.y + pts[0][1]);
+    for (const p of pts.slice(1)) ctx.lineTo(e.x + p[0], e.y + p[1]);
+    ctx.stroke();
+    if (e.type === "arrow") {
+      const a = pts[pts.length - 2], b = pts[pts.length - 1];
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      const L = Math.max(9, e.strokeWidth * 4.5);
+      ctx.beginPath();
+      ctx.moveTo(e.x + b[0], e.y + b[1]);
+      ctx.lineTo(e.x + b[0] - L * Math.cos(ang - 0.42),
+        e.y + b[1] - L * Math.sin(ang - 0.42));
+      ctx.moveTo(e.x + b[0], e.y + b[1]);
+      ctx.lineTo(e.x + b[0] - L * Math.cos(ang + 0.42),
+        e.y + b[1] - L * Math.sin(ang + 0.42));
+      ctx.stroke();
+    }
+  } else if (e.type === "rectangle") {
+    if (e.backgroundColor !== "transparent"
+        && e.backgroundColor !== "none") {
+      ctx.fillRect(e.x, e.y, e.width, e.height);
+    }
+    ctx.strokeRect(e.x, e.y, e.width, e.height);
+  } else if (e.type === "diamond") {
+    const x0 = Math.min(e.x, e.x + e.width), y0 = Math.min(e.y, e.y + e.height);
+    const w = Math.abs(e.width), h = Math.abs(e.height);
+    ctx.beginPath();
+    ctx.moveTo(x0 + w / 2, y0);
+    ctx.lineTo(x0 + w, y0 + h / 2);
+    ctx.lineTo(x0 + w / 2, y0 + h);
+    ctx.lineTo(x0, y0 + h / 2);
+    ctx.closePath();
+    if (e.backgroundColor !== "transparent"
+        && e.backgroundColor !== "none") ctx.fill();
+    ctx.stroke();
+  } else if (e.type === "ellipse") {
+    const x0 = Math.min(e.x, e.x + e.width), y0 = Math.min(e.y, e.y + e.height);
+    const w = Math.abs(e.width), h = Math.abs(e.height);
+    ctx.beginPath();
+    ctx.ellipse(x0 + w / 2, y0 + h / 2, Math.max(0.5, w / 2),
+      Math.max(0.5, h / 2), 0, 0, Math.PI * 2);
+    if (e.backgroundColor !== "transparent"
+        && e.backgroundColor !== "none") ctx.fill();
+    ctx.stroke();
+  } else if (e.type === "text") {
+    ctx.fillStyle = e.strokeColor;
+    ctx.font = `${e.fontSize}px ${face}`;
+    ctx.textBaseline = "top";
+    const lines = String(e.text || "").split("\n");
+    lines.forEach((line, i) =>
+      ctx.fillText(line, e.x, e.y + i * e.fontSize * 1.25));
+  }
+  ctx.restore();
+}
+
+/** render a scene to a data URL, for the reader's tab to hand
+ *  an image-capable model a page (the snapshot relay) */
+export function sceneSnapshot(raw, width = 1400) {
+  const s = normalize(raw);
+  const els = s.elements;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const e of els) {
+    const b = elementSize(e);
+    x0 = Math.min(x0, b.x0); y0 = Math.min(y0, b.y0);
+    x1 = Math.max(x1, b.x1); y1 = Math.max(y1, b.y1);
+  }
+  if (!els.length) { x0 = 0; y0 = 0; x1 = 800; y1 = 500; }
+  const pad = 24;
+  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const w = Math.max(60, x1 - x0), h = Math.max(40, y1 - y0);
+  const outW = Math.max(160, Math.min(width, Math.round(w)));
+  const scale = outW / w;
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(w * scale);
+  cv.height = Math.round(h * scale);
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(scale, 0, 0, scale, -x0 * scale, -y0 * scale);
+  const face = getComputedStyle(document.documentElement)
+    .getPropertyValue("--node-face").trim()
+    || "Georgia, serif";
+  for (const e of els) drawElement(ctx, e, face);
+  return cv.toDataURL("image/jpeg", 0.82);
+}
+

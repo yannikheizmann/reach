@@ -42,6 +42,10 @@
   one click away.
 - **Videos built in.** A curated watchlist per topic: platform
   embeds or local recordings, each with its own page.
+- **Your own notes.** A shelf of the reader's pages: photographed
+  handwriting, note-app PDFs, and scenes drawn in the built-in
+  canvas (Excalidraw's format), searchable through their
+  transcriptions.
 - **Connections across branches.** Declared relations such as
   `informs` or `reuses` are drawn as arcs.
 - **Search everything.** Titles, summaries and paper abstracts at
@@ -298,6 +302,11 @@ story.
 | `reach_compile` | Build the project's own site (`.reach/site`): webapp code plus graph data, with the compiler's warnings verbatim |
 | `reach_serve` | Serve the project as a live localhost graph, open the browser, and record port and pid; with watch on, writes reach the open page |
 | `reach_link` | The deep link into the served graph that opens it standing on one node |
+| `reach_notes` | A node's own pages: type, title, date, newest first |
+| `reach_note_import` | Import a PDF or image as a page, with its transcription |
+| `reach_note_new` | Create a blank scene in a node's notes |
+| `reach_note_draw` | Draw into a scene: Excalidraw elements, appended or replaced |
+| `reach_note_page` | One page as an image, rendered by the reader's open tab |
 | `reach_check` | Compile a project and list every warning, plus checks on titles, summaries, folder names and BibTeX |
 | `reach_graph_overview` | Families, node counts, declared and dangling relations |
 | `reach_literature_pdfs` | For each BibTeX entry: PDF attached, fetchable, or missing |

@@ -158,6 +158,39 @@ are optional per topic, exactly as literature is.
 
 <video src="assets/demo/clips/videos.mp4" poster="assets/demo/clips/videos.png" autoplay loop muted playsinline aria-label="Backpropagation's videos as a graph: three recordings on a ring, two of them under their speaker's bracket; clicking one opens its page with the speaker, the note and the embedded player."></video>
 
+## Notes
+
+Notes hold the reader's own pages beside a topic: handwritten
+pages photographed on a tablet, exports from a note app, or
+scenes drawn in reach itself.
+
+- `_notes/` is the reserved folder. A page is `<key>.pdf` or
+  `<key>.png/.jpg/.webp`; a scene is `<key>.excalidraw`. An
+  optional `<key>.md` carries the transcription, which is the
+  page's searchable text.
+- Write no index at all and every file still registers as a
+  page. `notes.json` adds titles and dates when a file name is
+  not enough.
+- Everything that exports PDF imports unchanged, so a GoodNotes
+  or Notability notebook arrives page by page (multi-page exports
+  open in the in-app reader). The iPad route writes directly into
+  the folder: serve the project, open it on the tablet, and the
+  notes page's "add a page" door photographs or uploads into
+  `_notes/` while the watcher compiles it.
+- A scene opens in reach's own canvas: an unbounded page with a
+  pen, shapes, text, an eraser, undo, pan and zoom. The
+  document is Excalidraw's element JSON, so a scene round-trips
+  through that format.
+- Agents work the same pages: `reach_notes` lists them,
+  `reach_note_import` files one with a transcription,
+  `reach_note_new` and `reach_note_draw` make and fill a scene,
+  and `reach_note_page` returns a page as an image for a model
+  that can see.
+
+Notes are the reader's material, not the project's argument: a
+page never carries an edge and never grades the project. Its
+transcription joins the search like any other text.
+
 ## Relations
 
 Each node has one place in the tree. Relations to nodes in other

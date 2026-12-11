@@ -94,7 +94,7 @@ branch, connected by typed cross-edges.
 ## Node kinds
 
 Every node carries a registered structural `kind` (`root`,
-`direction`, `literature`, `video`, …). Kinds are registered once:
+`direction`, `literature`, `video`, `note`, …). Kinds are registered once:
 as concrete `Node` subclasses in the crawler (`@register`), and in
 a presentation registry in the webapp (`core/kinds.js`). Coloring,
 filtering and alternate views read the kind registry instead of
@@ -137,6 +137,17 @@ topic direction. Each reserved name has one registered meaning:
   and without a note the video's description becomes the summary.
   An explicit field always wins over the crawled one. Adding a
   video to the graph means adding an entry.
+
+- **`_notes/`** holds the reader's own pages for the containing
+  node. A note is a `<key>.pdf` or `<key>.png/.jpg/.jpeg/.webp`
+  page, or a `<key>.excalidraw` scene (the canvas's own document,
+  close to Excalidraw's format). An optional `<key>.md` is the
+  transcription: the node's text, and what the search reads. An
+  optional `notes.json` list may add titles and dates
+  (`{"key": "...", "title": "...", "date": "..."}`); a file's
+  date is used when none is given. Dropping a file into the
+  folder is adding a note; no index is required. The build copies
+  each page into `data/notes/`.
 
 ## Edges
 

@@ -81,11 +81,13 @@ export const reachWeb = {
     direction:          { fill: "#A9C4E5", text: "#1F3B63", label: "research" },
     literature:         { fill: "#2E6B46", text: "#FFF7E0", label: "literature" },
     video:              { fill: "#7B2E33", text: "#FFF7E0", label: "videos" },
+    note:               { fill: "#3F5A6B", text: "#FFF7E0", label: "notes" },
     default:            { fill: "#A39090", text: "#2A0000", label: "other" },
   },
   // SHAPE = kind: rect (soft corners), circle
   shape: {
     direction: "rect", literature: "circle", video: "circle",
+    note: "circle",
     default: "rect",
   },
   link: {
