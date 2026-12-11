@@ -1252,8 +1252,8 @@ export const DetailPanel = {
       el.dataset.thumb = "done";
     };
     const paintThumb = async (el) => {
-      if (el.dataset.thumb !== "pdf" && el.dataset.thumb !== "scene"
-          && el.dataset.thumb !== "image") return;
+      if (!["pdf", "scene", "image", "notebook"]
+          .includes(el.dataset.thumb)) return;
       if (el.dataset.busy) return;
       const kind = el.dataset.thumb;
       const file = el.dataset.file;
