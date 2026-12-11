@@ -2237,3 +2237,7 @@ text.hit-ink { fill: var(--fg, #2A0000); }
    dotted hover the video rows' names take */
 .note-card.edge-link { text-decoration: none; }
 .note-card:hover .note-card-name { text-decoration: underline dotted; }
+/* the active notes tab wears the same wash its siblings do —
+   the kind's own hue at rest, exactly the tree row's */
+.tab.active.note {
+  background: rgba(63, 90, 107, .22); }
