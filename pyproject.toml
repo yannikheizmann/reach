@@ -1,6 +1,6 @@
 [project]
 name = "reach"
-version = "0.4.1"
+version = "0.5.0"
 description = "Break down topics into interactive knowledge graphs. Explore ideas, subtopics, and literature, or ask an AI agent questions about them."
 readme = "README.md"
 requires-python = ">=3.9"
