@@ -27,7 +27,7 @@ project itself; serve the result with reach_serve.""",
      ("fetch", "boolean", "also fetch missing public abstracts "
       "over the network (the full CLI behavior)", False)])
 def reach_compile(project, fetch=None):
-    root = os.path.abspath(project)
+    root = _site.root_of(project)
     if not os.path.isdir(root):
         raise ValueError("project root does not exist: %r" % project)
     g, lines, site = _site.compile_into(root, fetch=bool(fetch))

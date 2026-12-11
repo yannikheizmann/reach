@@ -33,7 +33,7 @@ that exists and is not empty.""",
      ("id", "string", "optional stable handle for the root node "
       "(default: the slug of the title)", False)])
 def reach_project_new(project, title, question, goal=None, id=None):
-    root = os.path.abspath(project)
+    root = _site.root_of(project)
     if os.path.isdir(root) and os.listdir(root):
         raise ValueError("project folder exists and is not "
                          "empty: %r" % root)

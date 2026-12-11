@@ -156,10 +156,28 @@ reach from the repository):
 }
 ```
 
-ChatGPT and other clients that connect to a URL instead of
-launching a process use the HTTP transport. It runs on the
-machine the graph should appear on, and a tunnel gives the chat
-a way in:
+In the ChatGPT desktop app (and Codex, which shares its
+configuration), install reach once as a local program and point
+the app at the installed file:
+
+```sh
+uv tool install --from git+https://github.com/yannikheizmann/reach reach
+which reach-mcp
+```
+
+Then Settings, MCP servers, Add server: type STDIO, and as the
+command the full path that `which` printed, with no arguments.
+Save and restart the app. The full path matters: a desktop app
+does not see the shell's `PATH`, and a server that has to be
+downloaded at launch can miss the app's ten second startup
+limit. Either failure shows the server as enabled with no
+tools. The label "Auth unsupported" is normal for a local
+server and is not an error. `uv tool upgrade reach` updates it.
+
+ChatGPT on the web and other clients that connect to a URL
+instead of launching a process use the HTTP transport. It runs
+on the machine the graph should appear on, and a tunnel gives
+the chat a way in:
 
 ```sh
 uvx --from git+https://github.com/yannikheizmann/reach \
@@ -167,7 +185,7 @@ uvx --from git+https://github.com/yannikheizmann/reach \
 cloudflared tunnel --url http://127.0.0.1:8790
 ```
 
-In ChatGPT: Settings, Connectors (or Plugins), add a custom MCP
+In ChatGPT on the web: Plugins, the plus button, Add custom MCP
 server, and paste the tunnel's URL with `/mcp` on the end. Then
 ask for a graph in the chat: the project is scaffolded and
 written through the tools, and the localhost graph opens in the

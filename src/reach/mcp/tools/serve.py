@@ -29,7 +29,7 @@ child process; .reach/serve.json records its port and pid.""",
      ("watch", "boolean", "recompile and live-update the open "
       "page on every quiet file change (default: on)", False)])
 def reach_serve(project, port=None, watch=None):
-    root = os.path.abspath(project)
+    root = _site.root_of(project)
     if not os.path.isdir(root):
         raise ValueError("project root does not exist: %r" % project)
 

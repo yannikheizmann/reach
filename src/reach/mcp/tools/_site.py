@@ -35,6 +35,14 @@ _SKIP = shutil.ignore_patterns("data", ".cache", "__meta__")
 _SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,49}")
 
 
+def root_of(project):
+    """The absolute project root from a tool's `project`
+    argument. A chat writes paths the way a person does, so a
+    leading ~ means the home folder (a server launched by a
+    desktop app has no shell to expand it)."""
+    return os.path.abspath(os.path.expanduser(project))
+
+
 def site_dir(root):
     """The compiled site directory of a project."""
     return os.path.join(root, SITE_DIR, "site")

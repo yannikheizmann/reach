@@ -28,7 +28,7 @@ The project must be serving (reach_serve starts that).""",
      ("open", "boolean", "open the link in the reader's browser "
       "now", False)])
 def reach_link(project, target, open=None):
-    root = _shared.resolve(project)
+    root = _shared.resolve(_site.root_of(project))
     url = _site.serving_url(root)
     if not url:
         raise ValueError("this project is not being served — "

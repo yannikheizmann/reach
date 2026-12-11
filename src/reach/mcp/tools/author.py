@@ -69,7 +69,7 @@ nodes and are refused; '.' rewrites the root node.""",
       False)])
 def reach_node_write(project, path, title, content, id=None,
                      hide=None, edges=None):
-    root = os.path.abspath(project)
+    root = _site.root_of(project)
     if not os.path.isdir(root):
         raise ValueError("project root does not exist: %r" % project)
     entry = crawler.find_entry(root)
