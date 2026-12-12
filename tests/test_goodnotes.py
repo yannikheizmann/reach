@@ -486,6 +486,61 @@ class Codec(unittest.TestCase):
                          before)
         self.assertEqual(texts2[0]["flow"], texts[0]["flow"])
 
+    def test_numbered_list_continues_across_boxes(self):
+        import zipfile
+        table = (r'{\*\listtable{\list\listtemplateid1'
+                 r'{\listlevel\levelnfc23;}}}')
+        override = (r'{\*\listoverridetable{\listoverride'
+                    r'\listid1\ls1}}')
+
+        def box(eid, y, text, marker=None, lists=None):
+            run = {"text": text, "size": 20, "color": "#111111",
+                   "font": "Helvetica", "list": "numbered",
+                   "listId": 1}
+            if marker:
+                run["marker"] = marker
+            el = {"id": eid, "type": "text", "x": 60, "y": y,
+                  "width": 300, "height": 40, "angle": 0,
+                  "strokeColor": "#111111",
+                  "backgroundColor": "transparent", "strokeWidth": 1,
+                  "opacity": 100, "text": text, "fontSize": 20,
+                  "textBox": True, "runs": [run]}
+            if lists:
+                el["rtfLists"] = lists
+            return el
+
+        doc = model.new_document("lists")
+        doc["pages"][0]["elements"] = [
+            box("a", 50, "first", "1.\t", [table, override]),
+            box("b", 100, "second", "2.\t"),
+            box("c", 150, "third"),
+        ]
+        p = self.path("lists.goodnotes")
+        r = notes.save(model.validate(doc), p, "goodnotes")
+        self.assertIn("text style",
+                      [e["capability"] for e in r.entries])
+        with zipfile.ZipFile(p) as z:
+            page = sorted(n for n in z.namelist()
+                          if n.startswith("notes/"))[0]
+            rtfs = [bytes(f[3][0]).decode("cp1252", "replace")
+                    for kind, oid, f, h, b, hf
+                    in archive._parse_objects(z.read(page))
+                    if kind == 8]
+        self.assertEqual(len(rtfs), 3)
+        for text, marker in (("first", "1."), ("second", "2."),
+                             ("third", "3.")):
+            box_rtf = next(x for x in rtfs if text + "}" in x)
+            self.assertIn(marker + "\\tab", box_rtf)
+            self.assertIn("listtable", box_rtf)   # borrowed where needed
+            self.assertIn("listoverridetable", box_rtf)
+        back, _ = notes.load(p, "goodnotes")
+        texts = [e for p in back["pages"] for e in p["elements"]
+                 if e["type"] == "text"]
+        self.assertEqual([e["text"] for e in texts],
+                         ["1. first", "2. second", "3. third"])
+        self.assertEqual([e["runs"][0]["marker"] for e in texts],
+                         ["1.\t", "2.\t", "3.\t"])
+
     def test_shapes_and_text_are_named_in_the_report(self):
         rng = random.Random(5)
         doc = _sample_doc(rng, shapes=True)

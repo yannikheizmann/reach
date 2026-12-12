@@ -216,7 +216,10 @@ tables, list controls and text, escapes) and written back as a
 native kind-8 box, so weight, slant, underline, strike, colour,
 size, font, list structure and alignment survive a same-format
 round trip. The original list tables ride along so the app's own
-numbering still has its definitions. "Start typing" paragraphs use the same
+numbering still has its definitions; a box that references a list
+defined in another box borrows that definition, and a numbered run
+without its own marker takes the next number in reading order for
+its list id, so numbering continues across separate boxes. "Start typing" paragraphs use the same
 parser, keep their runs, list kind and `flow` metadata (index,
 indent, pitch, marker), and are written back as native kind-12
 paragraphs with that metadata; only their on-screen flow layout is

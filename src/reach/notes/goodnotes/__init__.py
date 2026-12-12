@@ -486,7 +486,79 @@ def _flow_body(oid, e):
             + wire.field_varint(28, 24))
 
 
-def _textbox_rtf(e, runs, lists):
+def _marker_number(marker):
+    m = re.match(r"^\s*\(?(\d+)[.)]?\s*(?:\t|$)", marker or "")
+    return int(m.group(1)) if m else None
+
+
+def _list_numbering(pages):
+    """{ (page, element): [number per run] } for numbered runs, in
+    reading order, sharing one counter per list id across boxes."""
+    counters = {}
+    out = {}
+    for pi, page in enumerate(pages):
+        texts = [(ei, e) for ei, e in enumerate(page["elements"])
+                 if e["type"] == "text"]
+        texts.sort(key=lambda pair: (float(pair[1].get("y") or 0),
+                                     float(pair[1].get("x") or 0)))
+        for ei, e in texts:
+            nums = []
+            for run in e.get("runs") or []:
+                if run.get("list") != "numbered":
+                    nums.append(None)
+                    continue
+                key = run.get("listId")
+                if key is None:
+                    key = ("box", pi, ei)
+                number = _marker_number(run.get("marker"))
+                if number is None:
+                    number = counters.get(key, 0) + 1
+                counters[key] = number
+                nums.append(number)
+            out[(pi, ei)] = nums
+    return out
+
+
+def _list_definitions(pages):
+    """{ ls id: (listtable, listoverridetable) } from every element."""
+    found = {}
+    for page in pages:
+        for e in page["elements"]:
+            groups = e.get("rtfLists") or []
+            table = next((g for g in groups
+                          if "listtable" in g[:60]), None)
+            override = next((g for g in groups
+                             if "listoverridetable" in g[:60]), None)
+            if not override:
+                continue
+            for m in re.finditer(r"\\listid(\d+)\\ls(\d+)",
+                                 override):
+                found[int(m.group(2))] = (table, override)
+    return found
+
+
+def _textbox_lists(e, definitions):
+    """The list tables this box needs, borrowing a definition when
+    the box references a list another box defines."""
+    lists = list(e.get("rtfLists") or [])
+    defined = set()
+    for group in lists:
+        for m in re.finditer(r"\\listid(\d+)\\ls(\d+)", group):
+            defined.add(int(m.group(2)))
+    used = {int(r["listId"]) for r in e.get("runs") or []
+            if r.get("listId") is not None}
+    for ls in used:
+        if ls in defined:
+            continue
+        table, override = definitions.get(ls, (None, None))
+        if table and table not in lists:
+            lists.append(table)
+        if override and override not in lists:
+            lists.append(override)
+    return lists
+
+
+def _textbox_rtf(e, runs, lists, numbers=None):
     """The Cocoa RTF of a text box: font and colour tables, preserved
     list tables, one styled group per run, and each paragraph's
     alignment, list id, level and marker."""
@@ -506,7 +578,7 @@ def _textbox_rtf(e, runs, lists):
 
     parts = []
     at_start = True
-    for run in runs:
+    for ridx, run in enumerate(runs):
         text = run.get("text") or ""
         pieces = text.split("\n")
         for idx, piece in enumerate(pieces):
@@ -520,9 +592,13 @@ def _textbox_rtf(e, runs, lists):
                         int(list_id), int(run.get("level") or 0))
                 parts.append(para)
                 marker = run.get("marker")
-                if not marker and run.get("list"):
-                    marker = ("1.\t" if run.get("list") == "numbered"
-                              else "\u2022\t")
+                if not marker and run.get("list") == "numbered":
+                    num = 1
+                    if numbers and ridx < len(numbers) and numbers[ridx]:
+                        num = numbers[ridx]
+                    marker = "%d.\t" % num
+                elif not marker and run.get("list") == "bullet":
+                    marker = "\u2022\t"
                 if marker:
                     parts.append("{\\listtext\t" + marker + "}")
                     piece = marker + piece
@@ -552,12 +628,13 @@ def _textbox_rtf(e, runs, lists):
             + "".join(lists or []) + "".join(parts) + "\\par}")
 
 
-def _textbox_body(oid, e):
+def _textbox_body(oid, e, numbers=None, definitions=None):
     """A kind-8 text box: placement matrix in f2 and its RTF in f3."""
     runs = e.get("runs") or []
     if not runs:
         return None
-    rtf = _textbox_rtf(e, runs, e.get("rtfLists") or [])
+    lists = _textbox_lists(e, definitions or {})
+    rtf = _textbox_rtf(e, runs, lists, numbers)
     if not rtf:
         return None
     text = "".join(run.get("text") or "" for run in runs)
@@ -803,8 +880,10 @@ def write_document(doc, path):
                         os.unlink(tmp_pdf)
                 continue
             lost_paper += 1
+    numbering = _list_numbering(pages)
+    definitions = _list_definitions(pages)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        for page in pages:
+        for pi, page in enumerate(pages):
             p = _Page()
             W, H = page["page"]["width"], page["page"]["height"]
             records = []
@@ -831,7 +910,8 @@ def write_document(doc, path):
                         pass
             # the file lists objects topmost first; the reader
             # reverses to paint order, so write ours reversed
-            for e in reversed(page["elements"]):
+            for ei in reversed(range(len(page["elements"]))):
+                e = page["elements"][ei]
                 if e.get("type") == "text":
                     oid = _oid(p, e)
                     if isinstance(e.get("flow"), dict):
@@ -842,7 +922,9 @@ def write_document(doc, path):
                             flow_written += 1
                             continue
                     if e.get("textBox"):
-                        body = _textbox_body(oid, e)
+                        body = _textbox_body(
+                            oid, e, numbering.get((pi, ei)),
+                            definitions)
                         if body is not None:
                             records.append(_header(p, oid, cls=24))
                             records.append(wire.field_bytes(8, body))
