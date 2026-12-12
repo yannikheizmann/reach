@@ -23,6 +23,7 @@ RGBA colour (float sub-fields 1..4), `f6` a translation
 `{1: dx, 2: dy}` added to every point. A fill body references its
 outline stroke's uuid in `f5` and carries the interior RGBA in `f7`.
 """
+import base64
 import re
 import struct
 import zipfile
@@ -452,6 +453,15 @@ def read_connector(fields):
     }
 
 
+def _opaque_entry(hraw, braw, **extra):
+    """A raw object pair in the model's opaque bucket."""
+    entry = {"vendor": "goodnotes",
+             "header": base64.b64encode(hraw).decode(),
+             "body": base64.b64encode(braw).decode()}
+    entry.update(extra)
+    return entry
+
+
 def _hex_rgba(rgba):
     return "#%02x%02x%02x" % tuple(
         max(0, min(255, round(c * 255))) for c in rgba[:3])
@@ -693,21 +703,21 @@ def read_page(data, attachments=None, save_image=None):
                 }))
             else:
                 texts_lost += 1
-                opaque.append((hraw, braw))
+                opaque.append(_opaque_entry(hraw, braw))
         elif kind == 21:
             text = read_text_object(f, oid)
             if text is not None:
                 items.append(("text", text))
             else:
                 texts_lost += 1
-                opaque.append((hraw, braw))
+                opaque.append(_opaque_entry(hraw, braw))
         elif kind == 12:
             flow = read_flow_text(f, oid)
             if flow is not None:
                 flows.append(flow)
             else:
                 texts_lost += 1
-                opaque.append((hraw, braw))
+                opaque.append(_opaque_entry(hraw, braw))
         elif kind == 1:
             mat = _matrix(f.get(2, [None])[0]) \
                 if isinstance(f.get(2), list) else None
@@ -725,17 +735,21 @@ def read_page(data, attachments=None, save_image=None):
                         "x": mat[0][0], "y": mat[0][1],
                         "width": mat[1][0], "height": mat[1][1],
                         "file": fname, "id": oid}))
-                else:
-                    lost_images += 1
+                    continue
+                lost_images += 1
             else:
                 lost_images += 1
-            opaque.append((hraw, braw))
+            extra = {}
+            if blob and uuid:
+                extra = {"attachment": uuid,
+                         "data": base64.b64encode(blob).decode()}
+            opaque.append(_opaque_entry(hraw, braw, **extra))
         elif kind == 22:
             arrow = read_connector(f)
             if arrow is not None:
                 items.append(("arrow", arrow))
             else:
-                opaque.append((hraw, braw))
+                opaque.append(_opaque_entry(hraw, braw))
     by_id = {s.id: s for kind, s in items if kind == "stroke"}
     for f in fills:
         target = f.get(5, [None])[0]

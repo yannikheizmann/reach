@@ -13,6 +13,7 @@ paths, shapes as f9 geometry with their fill objects, arrows as
 kind-22 connectors, text as RTF boxes, images as attachments and
 the paper PDF as page paper.
 """
+import base64
 import os
 import re
 import uuid
@@ -198,15 +199,10 @@ def read_document(path):
                     "angle": 0, "opacity": 100,
                     "file": im["file"],
                 })
-        import base64
         pages.append({"page": {"width": round(size[0], 2),
                                "height": round(size[1], 2)},
                       "background": bg, "elements": elements,
-                      "opaque": [{
-                          "vendor": "goodnotes",
-                          "header": base64.b64encode(h).decode(),
-                          "body": base64.b64encode(b).decode(),
-                      } for h, b in opaque]})
+                      "opaque": opaque})
     if not pages:
         raise archive.ArchiveError("the archive holds no pages")
     doc = model.stamp({"type": model.KIND, "version": model.VERSION,
@@ -463,6 +459,8 @@ def write_document(doc, path):
     archive_pages = []
     lost_text = lost_paper = 0
     split_arrows = 0
+    lost_image_files = 0
+    written_attachments = set()
     papers = {}            # paper uuid -> pdf bytes
     page_paper = {}        # page uuid -> (paper uuid, page)
     base_dir = os.path.dirname(os.path.abspath(path))
@@ -515,6 +513,18 @@ def write_document(doc, path):
                     records.append(base64.b64decode(o["body"]))
                 except (KeyError, ValueError):
                     continue
+                # an object the reader could not map may name an
+                # attachment; its bytes ride in the entry so the
+                # object still has its image after the round trip
+                au = o.get("attachment")
+                data = o.get("data")
+                if au and data and au not in written_attachments:
+                    try:
+                        z.writestr("attachments/" + au,
+                                   base64.b64decode(data))
+                        written_attachments.add(au)
+                    except (KeyError, ValueError):
+                        pass
             # the file lists objects topmost first; the reader
             # reverses to paint order, so write ours reversed
             for e in reversed(page["elements"]):
@@ -556,6 +566,8 @@ def write_document(doc, path):
                     continue
                 if e.get("type") == "image":
                     src = os.path.join(base_dir, e.get("file") or "")
+                    if not os.path.isfile(src):
+                        lost_image_files += 1
                     if os.path.isfile(src):
                         with open(src, "rb") as f:
                             blob = f.read()
@@ -649,6 +661,9 @@ def write_document(doc, path):
     if lost_text:
         report.lost("text", "%d unmapped text object(s) remain in "
                     "the opaque bucket" % lost_text)
+    if lost_image_files:
+        report.lost("images", "%d image file(s) were not beside the "
+                    "document" % lost_image_files)
     text_written = sum(1 for p in pages for e in p["elements"]
                        if e.get("type") == "text")
     if text_written:

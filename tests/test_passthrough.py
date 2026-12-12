@@ -160,6 +160,65 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class GoodNotesOpaqueImages(Workspace):
+    def _image_doc(self):
+        doc = model.new_document("images")
+        doc["pages"][0]["elements"] = [{
+            "id": "i", "type": "image", "x": 30, "y": 40,
+            "width": 80, "height": 60, "angle": 0, "opacity": 100,
+            "file": "photo.png"}]
+        return model.validate(doc)
+
+    def test_an_unmapped_image_keeps_its_attachment(self):
+        import struct
+        import zlib
+
+        def chunk(t, d):
+            return (struct.pack(">I", len(d)) + t + d
+                    + struct.pack(">I",
+                                  zlib.crc32(t + d) & 0xFFFFFFFF))
+        png = (b"\x89PNG\r\n\x1a\n"
+               + chunk(b"IHDR", struct.pack(">IIBBBBB", 4, 4, 8, 2,
+                                            0, 0, 0))
+               + chunk(b"IDAT", zlib.compress(
+                   b"".join(b"\x00" + bytes((200, 57, 43)) * 4
+                            for _ in range(4))))
+               + chunk(b"IEND", b""))
+        with open(self.path("photo.png"), "wb") as f:
+            f.write(png)
+        p = self.path("a.goodnotes")
+        notes.save(self._image_doc(), p, "goodnotes")
+        # strip the placement matrix: the image becomes unmodeled
+        with zipfile.ZipFile(p) as z:
+            members = {n: z.read(n) for n in z.namelist()}
+        page = sorted(n for n in members if n.startswith("notes/"))[0]
+        out, seen = [], False
+        for rec in wire.records(members[page]):
+            top = wire.parse(rec)
+            if len(top) == 1 and next(iter(top)) == 1:
+                body = wire.parse(next(iter(top.values()))[0])
+                oid = body.get(1, [b""])[0]
+                rec = wire.field_bytes(1, wire.field_bytes(1, oid))
+                seen = True
+            out.append(rec)
+        self.assertTrue(seen)
+        members[page] = b"".join(wire.varint(len(r)) + r for r in out)
+        with zipfile.ZipFile(p, "w") as z:
+            for n, d in members.items():
+                z.writestr(n, d)
+        doc, _ = notes.load(p, "goodnotes")
+        self.assertEqual([e for e in doc["pages"][0]["elements"]
+                          if e["type"] == "image"], [])
+        entry = doc["pages"][0]["opaque"][0]
+        self.assertTrue(entry.get("attachment"))
+        self.assertTrue(entry.get("data"))
+        q = self.path("b.goodnotes")
+        notes.save(doc, q, "goodnotes")
+        with zipfile.ZipFile(q) as z:
+            self.assertIn("attachments/" + entry["attachment"],
+                          z.namelist())
+
+
 class GoodNotesConnectorVariants(Workspace):
     """A connector shape the published format does not describe is
     not guessed at: it stays in the opaque bucket, byte for byte."""

@@ -136,6 +136,9 @@ Rules:
 
 - The same format's writer re-emits its vendor's objects verbatim,
   before its own content, so a round trip is lossless.
+- Vendor-specific extra fields are permitted on an entry. GoodNotes
+  uses `attachment` and `data` so an image object the reader could
+  not model still carries its attachment bytes back into the file.
 - Any other writer does not attempt a mapping and reports
   `opaque objects` as lost.
 - Opaque entries never affect rendering in reach.
