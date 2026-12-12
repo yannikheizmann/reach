@@ -1,0 +1,217 @@
+"""The GoodNotes codec, proven against itself and against the
+fixture archives it writes.
+
+The format has no published schema, so these tests build archives
+with reach's own writer and read them back: the round trip is the
+proof, and every approximation the codec makes is asserted in the
+fidelity report. (Decoder units — wire format, LZ4 frame, tpl
+paths — are exercised directly too.)
+"""
+import math
+import os
+import random
+import shutil
+import tempfile
+import unittest
+
+from reach import notes
+from reach.notes import model
+from reach.notes.goodnotes import archive, lz4, tpl, wire
+
+
+class Units(unittest.TestCase):
+    def test_wire_varints_and_records(self):
+        data = wire.field_varint(1, 300) + wire.field_bytes(
+            2, b"hello") + wire.field_float(3, 1.5)
+        f = wire.parse(data)
+        self.assertEqual(f[1], [300])
+        self.assertEqual(f[2], [b"hello"])
+        self.assertAlmostEqual(f[3][0], 1.5)
+        stream = b"".join(wire.varint(len(r)) + r
+                          for r in (b"a", b"bb", b"ccc"))
+        self.assertEqual(wire.records(stream), [b"a", b"bb", b"ccc"])
+
+    def test_lz4_raw_frame_round_trip(self):
+        payload = b"the pen is heavier than the page " * 20
+        blob = lz4.compress(payload)
+        self.assertTrue(lz4.is_framed(blob))
+        self.assertEqual(lz4.decompress(blob), payload)
+
+    def test_tpl_constant_and_pressure_paths(self):
+        pts = [[0, 0], [10, 10], [20, 5]]
+        paths, _ = tpl.decode(tpl.encode_polyline(pts, 2.0))
+        self.assertEqual([[p[0], p[1]] for p in paths[0]], pts)
+        self.assertAlmostEqual(paths[0][0][2], 2.0 * 11 / 12, 3)
+        paths, _ = tpl.decode(tpl.encode_pressure(pts, [1.0, 2.0, 3.0]))
+        self.assertEqual([[p[0], p[1]] for p in paths[0]], pts)
+        self.assertAlmostEqual(paths[0][1][2], 2.0, 3)
+
+
+def _sample_doc(rng, shapes=False):
+    """A document of strokes and filled shapes, the parts of the
+    model the GoodNotes writer carries exactly."""
+    els = []
+    n = 0
+    for _ in range(rng.randint(3, 8)):
+        n += 1
+        k = rng.randint(2, 9)
+        pts = [[round(rng.uniform(0, 400), 2),
+                round(rng.uniform(0, 400), 2)] for _ in range(k)]
+        els.append({
+            "id": "s%d" % n, "type": "freedraw", "x": 0, "y": 0,
+            "width": 0, "height": 0, "angle": 0,
+            "strokeColor": rng.choice(["#1e1e1e", "#c0392b",
+                                        "#2563eb"]),
+            "backgroundColor": "transparent",
+            "strokeWidth": rng.choice([1, 2, 3]),
+            "opacity": rng.choice([100, 60]),
+            "points": pts,
+            "widths": [round(rng.uniform(0.5, 4), 2)
+                       for _ in range(k)],
+        })
+    for _ in range(2):
+        n += 1
+        els.append({
+            "id": "f%d" % n, "type": "path", "x": 0, "y": 0,
+            "width": 0, "height": 0, "angle": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#fff6d5", "fillOpacity": 10,
+            "strokeWidth": 2, "opacity": 100, "closed": True,
+            "points": [[10, 10], [200, 10], [200, 120],
+                       [10, 120], [10, 10]],
+            "widths": [4, 4, 4, 4, 4],
+        })
+    if shapes:
+        els.append({"id": "r1", "type": "rectangle", "x": 20,
+                    "y": 20, "width": 80, "height": 40,
+                    "strokeColor": "#111111",
+                    "backgroundColor": "transparent",
+                    "strokeWidth": 1, "opacity": 100})
+        els.append({"id": "t1", "type": "text", "x": 5, "y": 5,
+                    "width": 10, "height": 20, "text": "typed",
+                    "fontSize": 20, "strokeColor": "#111111"})
+    doc = {"type": model.KIND, "version": model.VERSION,
+           "pages": [{"page": {"width": 841.89, "height": 1190.55},
+                      "background": None, "elements": els}]}
+    return model.validate(doc)
+
+
+class Codec(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="reach-gn-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def path(self, name):
+        return os.path.join(self.tmp, name)
+
+    def test_round_trip_is_exact_for_the_elements_it_carries(self):
+        rng = random.Random(3)
+        for _ in range(4):
+            doc = _sample_doc(rng)
+            p = self.path("a.goodnotes")
+            r = notes.save(doc, p, "goodnotes")
+            self.assertFalse(r.losses)
+            back, r2 = notes.load(p, "goodnotes")
+            self.assertFalse(r2.losses)
+            self.assertEqual(len(back["pages"]),
+                             len(doc["pages"]))
+            a = doc["pages"][0]["elements"]
+            b = back["pages"][0]["elements"]
+            self.assertEqual(len(a), len(b))
+            for ea, eb in zip(a, b):
+                self.assertEqual(ea["type"], eb["type"])
+                self.assertEqual(
+                    [[round(x, 1), round(y, 1)] for x, y in
+                     ea["points"]],
+                    [[round(x, 1), round(y, 1)] for x, y in
+                     eb["points"]])
+                wa = ea.get("widths") or [ea["strokeWidth"]] * len(
+                    ea["points"])
+                wb = eb.get("widths") or [eb["strokeWidth"]] * len(
+                    eb["points"])
+                for x, y in zip(wa, wb):
+                    self.assertAlmostEqual(x, y, 2)
+                self.assertEqual(ea["strokeColor"],
+                                 eb["strokeColor"])
+                if ea["type"] == "path":
+                    self.assertEqual(ea["backgroundColor"],
+                                     eb["backgroundColor"])
+                    self.assertAlmostEqual(ea["fillOpacity"],
+                                           eb["fillOpacity"], 1)
+
+    def test_shapes_and_text_are_named_in_the_report(self):
+        rng = random.Random(5)
+        doc = _sample_doc(rng, shapes=True)
+        p = self.path("b.goodnotes")
+        r = notes.save(doc, p, "goodnotes")
+        caps = {e["capability"]: e["status"] for e in r.entries}
+        self.assertEqual(caps.get("shapes"), "approx")
+        self.assertEqual(caps.get("text"), "lost")
+        back, r2 = notes.load(p, "goodnotes")
+        types = [e["type"] for e in back["pages"][0]["elements"]]
+        self.assertNotIn("text", types)
+
+    def test_a_shape_keeps_its_corners(self):
+        doc = model.new_document()
+        doc["pages"][0]["elements"] = [{
+            "id": "r", "type": "rectangle", "x": 10, "y": 20,
+            "width": 100, "height": 50, "strokeColor": "#111111",
+            "backgroundColor": "transparent", "strokeWidth": 1,
+            "opacity": 100}]
+        p = self.path("c.goodnotes")
+        notes.save(doc, p, "goodnotes")
+        back, _ = notes.load(p, "goodnotes")
+        el = back["pages"][0]["elements"][0]
+        self.assertEqual(el["type"], "freedraw")
+        pts = [[round(x, 1), round(y, 1)] for x, y in el["points"]]
+        self.assertEqual(pts, [[10, 20], [110, 20], [110, 70],
+                               [10, 70], [10, 20]])
+
+    def test_paper_is_embedded_and_read_back(self):
+        # a paper PDF beside the document becomes the page's paper
+        from reach.notes import registry
+        base = self.path("paper-src")
+        os.makedirs(base)
+        paper_doc = model.new_document("paper")
+        paper_doc["pages"][0]["page"] = {"width": 841.89,
+                                         "height": 1190.55}
+        registry.save(paper_doc, os.path.join(base, "p.pdf"), "pdf")
+        doc = model.new_document("with paper")
+        doc["pages"][0]["page"] = {"width": 841.89,
+                                   "height": 1190.55}
+        doc["pages"][0]["background"] = {"type": "pdf",
+                                         "file": "p.pdf", "page": 1}
+        doc["pages"][0]["elements"] = [{
+            "id": "a", "type": "freedraw", "x": 0, "y": 0,
+            "width": 0, "height": 0, "angle": 0,
+            "strokeColor": "#111111", "backgroundColor":
+            "transparent", "strokeWidth": 1, "opacity": 100,
+            "points": [[10, 10], [30, 40]]}]
+        p = os.path.join(base, "w.goodnotes")
+        r = notes.save(doc, p, "goodnotes")
+        self.assertEqual(
+            [e["status"] for e in r.entries
+             if e["capability"] == "paper"], ["approx"])
+        back, _ = notes.load(p, "goodnotes")
+        bg = back["pages"][0]["background"]
+        self.assertEqual(bg["type"], "pdf")
+        self.assertEqual(bg["page"], 1)
+        self.assertEqual(back["pages"][0]["page"],
+                         {"width": 841.89, "height": 1190.55})
+
+    def test_the_source_rides_in_the_lossless_bucket(self):
+        doc = _sample_doc(random.Random(9))
+        p = self.path("d.goodnotes")
+        notes.save(doc, p, "goodnotes")
+        back, _ = notes.load(p, "goodnotes")
+        self.assertEqual(back["conversion"]["adapter"], "goodnotes")
+        self.assertEqual(back["conversion"]["source_size"],
+                         os.path.getsize(p))
+        import base64
+        raw = base64.b64decode(back["source"]["bytes"])
+        with open(p, "rb") as f:
+            self.assertEqual(raw, f.read())
+
+
+if __name__ == "__main__":
+    unittest.main()

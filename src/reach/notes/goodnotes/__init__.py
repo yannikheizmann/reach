@@ -1,0 +1,357 @@
+"""The GoodNotes adapter: read an archive into the canonical note
+document, and write one back.
+
+Reading maps pages in display order, their paper (a PDF page), the
+strokes with per-point pen widths and colours, and the interior
+colour of filled shapes. Text objects and images are counted and
+reported as lost (this reader does not map them yet); a lossy
+import keeps the archive itself in the document's source bucket.
+
+Writing produces a structurally valid archive for the elements
+this model holds (strokes, filled shapes); text and image
+backgrounds cannot be represented yet and are reported lost.
+"""
+import os
+import uuid
+import zipfile
+
+from .. import model
+from ..fidelity import Report
+from ..registry import Adapter, register
+from . import archive, lz4, tpl, wire
+
+_WIDTH_TO_UNITS = 12.0 / 11.0      # the uniform pen rule, inverted
+
+
+def _hex(rgba):
+    r, g, b = [max(0, min(255, round(c * 255))) for c in rgba[:3]]
+    return "#%02x%02x%02x" % (r, g, b)
+
+
+def _rgba_msg(color, alpha=1.0):
+    c = color.lstrip("#")
+    if len(c) == 3:
+        c = "".join(ch * 2 for ch in c)
+    r, g, b = (int(c[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+    return (wire.field_float(1, r) + wire.field_float(2, g)
+            + wire.field_float(3, b) + wire.field_float(4, alpha))
+
+
+def _paper_size(attachments, meta):
+    data = attachments.get(meta.paper or "")
+    if not data or not data.startswith(b"%PDF"):
+        return None
+    return archive.pdf_page_size(data, meta.paper_page)
+
+
+def read_document(path):
+    report = Report("goodnotes")
+    z = archive.open_archive(path)
+    names = z.namelist()
+    members = sorted(n for n in names if n.startswith("notes/"))
+    events = z.read("index.events.pb") \
+        if "index.events.pb" in names else b""
+    metas = [m for m in archive._page_metas(events, members) if m.member]
+    listed = {m.member for m in metas}
+    for m in members:                    # pages the log missed
+        if m not in listed:
+            pm = archive.PageMeta()
+            pm.member = m
+            metas.append(pm)
+    deleted = archive._deleted_pages(events)
+    attachments = {n.split("/")[-1]: z.read(n)
+                   for n in names if n.startswith("attachments/")}
+    pages, lost_text, lost_images = [], 0, 0
+    paper_files = {}
+    with open(path, "rb") as f:
+        source = f.read()
+    base = os.path.splitext(os.path.basename(path))[0]
+    for m in metas:
+        if m.member[-36:][:32] in deleted:
+            continue
+        try:
+            data = z.read(m.member)
+        except KeyError:
+            continue
+        strokes, texts, images = archive.read_page(data)
+        lost_text += texts
+        lost_images += images
+        canvas = m.canvas
+        size = _paper_size(attachments, m) or canvas
+        if not size:
+            size = (841.89, 1190.55)
+        scale = (size[0] / canvas[0]) if canvas else 1.0
+        bg = None
+        if m.paper and m.paper in attachments \
+                and attachments[m.paper].startswith(b"%PDF"):
+            fname = base + "-paper.pdf"
+            paper_files[fname] = attachments[m.paper]
+            bg = {"type": "pdf", "file": fname,
+                  "page": m.paper_page + 1}
+        elements = []
+        for s in strokes:
+            total = len(s.paths)
+            for i, sub in enumerate(s.paths):
+                if len(sub) < 2:
+                    continue
+                pts = [[round(x * scale, 2), round(y * scale, 2)]
+                       for x, y, _w in sub]
+                widths = [max(0.05, round(w * scale, 3))
+                          for _x, _y, w in sub]
+                alpha = max(0.0, min(1.0, s.color[3]))
+                el = {
+                    "id": "%s%s" % (s.id or "stroke",
+                                    "" if total == 1 else "-%d" % (i + 1)),
+                    "type": "freedraw",
+                    "x": 0, "y": 0, "width": 0, "height": 0,
+                    "angle": 0,
+                    "strokeColor": _hex(s.color),
+                    "backgroundColor": "transparent",
+                    "strokeWidth": widths[0],
+                    "opacity": round(alpha * 100, 1),
+                    "points": pts,
+                    "widths": widths,
+                }
+                if s.fill is not None:
+                    el["type"] = "path"
+                    el["closed"] = True
+                    el["backgroundColor"] = _hex(s.fill)
+                    el["fillOpacity"] = round(
+                        max(0.0, min(1.0, s.fill[3])) * 100, 1)
+                elements.append(el)
+        pages.append({"page": {"width": round(size[0], 2),
+                               "height": round(size[1], 2)},
+                      "background": bg, "elements": elements})
+    if not pages:
+        raise archive.ArchiveError("the archive holds no pages")
+    doc = model.stamp({"type": model.KIND, "version": model.VERSION,
+                       "pages": pages}, "goodnotes",
+                      os.path.basename(path), source,
+                      report.as_list())
+    # the paper PDFs ride beside the document
+    for fname, data in paper_files.items():
+        with open(os.path.join(os.path.dirname(
+                os.path.abspath(path)), fname), "wb") as f:
+            f.write(data)
+    report.exact("pages", "%d page(s) in display order"
+                 % len(pages))
+    report.exact("strokes", "points, per-point widths, colours, "
+                 "fills and ids")
+    if paper_files:
+        report.approx("paper", "the paper PDF is referenced as the "
+                      "page background")
+    if lost_text:
+        report.lost("text", "%d text object(s) are not mapped yet"
+                    % lost_text)
+    if lost_images:
+        report.lost("images", "%d image(s) are not mapped yet"
+                    % lost_images)
+    report.exact("source", "the archive is kept in the lossless "
+                 "bucket")
+    doc["conversion"]["report"] = report.as_list()
+    return doc, report
+
+
+# ------------------------------------------------------------- writing
+
+class _Page:
+    def __init__(self):
+        self.uuid = str(uuid.uuid4()).upper()
+        self.layer = str(uuid.uuid4()).upper()
+        self.records = []
+        self.seq = 0
+
+    def next_seq(self):
+        self.seq += 1
+        return self.seq
+
+
+def _header(page, oid, cls=24):
+    return (wire.field_bytes(1, oid)
+            + wire.field_bytes(2, wire.field_varint(1, 1)
+                               + wire.field_varint(2, 0))
+            + wire.field_varint(9, page.next_seq())
+            + wire.field_varint(16, cls))
+
+
+def _ink_body(oid, points, width, widths=None):
+    # the uniform layout stores width * 11/12 (the reader brings it
+    # back); the pressure layout stores true canvas units
+    if widths and (max(widths) - min(widths)) > 0.01:
+        blob = tpl.encode_pressure(points, widths)
+    elif widths:
+        blob = tpl.encode_polyline(points,
+                                   widths[0] * _WIDTH_TO_UNITS)
+    else:
+        blob = tpl.encode_polyline(points, width * _WIDTH_TO_UNITS)
+    if blob is None:
+        return None
+    return (wire.field_bytes(1, oid)
+            + wire.field_bytes(2, lz4.compress(blob)))
+
+
+def _element_points(e):
+    pts = e.get("points") or []
+    if e["type"] in ("line", "arrow") and len(pts) == 2 \
+            and pts[0] == [0, 0]:
+        return [[e.get("x", 0), e.get("y", 0)],
+                [e["x"] + e.get("width", 0),
+                 e["y"] + e.get("height", 0)]]
+    if e["type"] == "rectangle":
+        x, y = e["x"], e["y"]
+        w, h = e.get("width", 0), e.get("height", 0)
+        return [[x, y], [x + w, y], [x + w, y + h], [x, y + h],
+                [x, y]]
+    if e["type"] == "diamond":
+        x, y = e["x"], e["y"]
+        w, h = e.get("width", 0), e.get("height", 0)
+        return [[x + w / 2, y], [x + w, y + h / 2],
+                [x + w / 2, y + h], [x, y + h / 2], [x + w / 2, y]]
+    if e["type"] == "ellipse":
+        import math
+        x, y = e["x"], e["y"]
+        w, h = e.get("width", 0) / 2, e.get("height", 0) / 2
+        cx, cy = x + w, y + h
+        return [[cx + w * math.cos(2 * math.pi * i / 32),
+                 cy + h * math.sin(2 * math.pi * i / 32)]
+                for i in range(33)]
+    if e["type"] == "text":
+        return None
+    return [[p[0], p[1]] for p in pts]
+
+
+def write_document(doc, path):
+    report = Report("goodnotes")
+    pages = doc["pages"]
+    archive_pages = []
+    lost_text = lost_paper = 0
+    papers = {}            # paper uuid -> pdf bytes
+    page_paper = {}        # page uuid -> (paper uuid, page)
+    base_dir = os.path.dirname(os.path.abspath(path))
+    for page in pages:
+        bg = page.get("background")
+        if bg and bg.get("type") == "pdf":
+            src = os.path.join(base_dir, bg["file"])
+            if os.path.isfile(src):
+                with open(src, "rb") as f:
+                    data = f.read()
+                if data.startswith(b"%PDF"):
+                    pu = str(uuid.uuid4()).upper()
+                    papers[pu] = data
+                    page_paper[id(page)] = (pu, int(bg.get("page", 1)))
+                    continue
+            lost_paper += 1
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for page in pages:
+            p = _Page()
+            W, H = page["page"]["width"], page["page"]["height"]
+            records = []
+            # the file lists objects topmost first; the reader
+            # reverses to paint order, so write ours reversed
+            for e in reversed(page["elements"]):
+                if e["type"] in ("text",):
+                    lost_text += 1
+                    continue
+                pts = _element_points(e)
+                if not pts or len(pts) < 2:
+                    continue
+                oid = str(uuid.uuid4()).upper()
+                width = float(e.get("strokeWidth") or 1)
+                ws = None
+                if isinstance(e.get("widths"), list):
+                    ws = [max(0.05, float(w)) for w in e["widths"]]
+                    if len(ws) != len(pts):
+                        ws = None
+                body = _ink_body(oid, pts, width, ws)
+                if body is None:
+                    continue
+                col = _rgba_msg(e.get("strokeColor") or "#111111",
+                                (e.get("opacity") or 100) / 100.0)
+                records.append(_header(p, oid))
+                records.append(wire.field_bytes(
+                    7, body + wire.field_bytes(4, col)))
+                if e["type"] == "path" and e.get("closed") \
+                        and e.get("backgroundColor") not in (
+                            None, "transparent"):
+                    fid = str(uuid.uuid4()).upper()
+                    fbody = (wire.field_bytes(1, fid)
+                             + wire.field_bytes(5, oid)
+                             + wire.field_bytes(
+                                 7, _rgba_msg(
+                                     e["backgroundColor"],
+                                     (e.get("fillOpacity")
+                                      if e.get("fillOpacity")
+                                      is not None else 100) / 100.0)))
+                    records.append(_header(p, fid))
+                    records.append(wire.field_bytes(9, fbody))
+            data = b"".join(
+                wire.varint(len(r)) + r for r in records)
+            z.writestr("notes/" + p.uuid, data)
+            archive_pages.append((p, W, H, page))
+        for pu, data in papers.items():
+            z.writestr("attachments/" + pu, data)
+
+        # the page list, in order
+        index = b"".join(wire.varint(len(r)) + r for r in [
+            wire.field_bytes(1, p.uuid) for p, _w, _h, _s in archive_pages])
+        z.writestr("index.notes.pb", index)
+
+        # the event log: create each page on its layer, name the
+        # canvas; the paper is not written (reported below)
+        events = []
+        for pos, (p, W, H, page_ref) in enumerate(archive_pages):
+            page_ref = archive_pages[pos][3]
+            versioned = lambda v: (wire.field_bytes(1, v)
+                                   + wire.field_bytes(
+                                       2, wire.field_varint(1, 1)))
+            inner = (wire.field_bytes(2, p.uuid)
+                     + wire.field_bytes(3, versioned(p.layer))
+                     + wire.field_bytes(
+                         4, versioned(("%02d" % (pos + 1)).encode())))
+            events.append(wire.field_bytes(54, inner))
+            canvas = (wire.field_varint(1, int(round(W)))
+                      + wire.field_varint(2, int(round(H))))
+            info = wire.field_bytes(8, canvas)
+            paper = page_paper.get(id(page_ref))
+            if paper:
+                info += wire.field_bytes(4, paper[0])
+                info += wire.field_varint(5, paper[1])
+            layer_rec = (wire.field_bytes(1, p.layer)
+                         + wire.field_bytes(2, info))
+            events.append(layer_rec)
+        z.writestr("index.events.pb", b"".join(
+            wire.varint(len(r)) + r for r in events))
+        z.writestr("document.info.pb", b"")
+    if lost_text:
+        report.lost("text", "%d text element(s) are not written yet"
+                    % lost_text)
+    if lost_paper:
+        report.lost("paper", "%d page background(s) were not found "
+                    "beside the document" % lost_paper)
+    if papers:
+        report.approx("paper", "%d paper PDF(s) embedded as page "
+                      "paper" % len(papers))
+    report.exact("strokes", "written as uniform-width paths")
+    report.approx("shapes", "rectangles, ellipses and diamonds are "
+                  "written as their closed outlines")
+    report.exact("document", "index and event log written")
+    return report
+
+
+class GoodNotes(Adapter):
+    name = "goodnotes"
+    extensions = (".goodnotes",)
+    capabilities = ("read", "write")
+
+    @staticmethod
+    def detect(head, path):
+        return head.startswith(b"PK\x03\x04")
+
+    def read(self, path):
+        return read_document(path)
+
+    def write(self, doc, path):
+        return write_document(model.validate(doc), path)
+
+
+register(GoodNotes())

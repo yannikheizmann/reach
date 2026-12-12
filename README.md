@@ -340,7 +340,9 @@ Agents that write projects follow the `reach-author` skill in
 - [Notes adapters](docs/notes-adapters.md): the `.reachnotes`
   interchange document, its fidelity rulebook, and
   `reach-notes` (inspect or convert any note file, with the
-  report of what the conversion carried).
+  report of what the conversion carried). `reach-notes
+  conformance <dir>` builds the same note in every format for a
+  side-by-side comparison.
 
 ## Contributing
 

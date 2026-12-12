@@ -28,6 +28,22 @@ def main(argv=None):
                     help="print the report as JSON")
     a = ap.parse_args(argv)
 
+    if a.source == "conformance":
+        from .conformance import build
+        target = a.target or "reach-conformance"
+        report = build(target)
+        print("conformance kit written to %s" % target)
+        print("%-24s %-10s %-12s %s" % ("source", "adapter",
+                                        "verdict", "summary"))
+        for r in report:
+            print("%-24s %-10s %-12s %s"
+                  % (r["source"], r["adapter"], r["verdict"],
+                     r["summary"]))
+        print("report: %s/report.html" % target)
+        print("serve the project: reach %s/project --serve"
+              % target)
+        return 0
+
     if a.adapters:
         for name, caps in registry.capabilities().items():
             print("%-12s %s" % (name, ", ".join(caps)))

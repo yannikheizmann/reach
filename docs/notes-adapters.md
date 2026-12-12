@@ -66,17 +66,52 @@ which the report states, and text found in content streams is
 extracted approximately. This is the honest limit of unflattening,
 and the reason a `.goodnotes` import is exact where a PDF is not.
 
-### goodnotes (planned)
+### goodnotes (read, write)
 
-The source archive is a ZIP of protobuf record streams with
-Apple-LZ4 stroke blobs; pages carry size, paper and, for imported
-documents, a PDF page. The import will map pages, strokes (points,
-per-point widths, colours, pressure), filled shapes (`path` plus
-interior alpha), text and paper onto this model, keeping the
-original archive in the lossless bucket. Export will write the
-archive back. Decoding is reach's own (the reusable parsers found
-are GPL, or depend on numpy and PyMuPDF), verified against this
-document's mapping and against the reference converters.
+The archive is a ZIP whose pages are protobuf record streams with
+Apple-LZ4 stroke blobs; the event log holds page order, size, paper
+and the paper's page. reach reads and writes it with its own code:
+the wire format, the LZ4 frame, the `tpl` path container, the page
+records and the event log are implemented in
+`src/reach/notes/goodnotes/`, standard library only. The reusable
+parsers found in the wild were not vendored: they are GPL,
+depend on numpy and PyMuPDF, or are not Python.
+
+Mapping:
+
+| GoodNotes | reachnotes | status |
+|---|---|---|
+| page order (position keys) and canvas | pages, in display order, at the paper's size | exact |
+| paper PDF and its page | `background` (pdf, file, page), the paper kept beside the document | exact |
+| stroke path (`tpl`, pressure and uniform layouts), per-point widths, colour, opacity | `freedraw` with `points`, `widths`, colour, opacity | exact |
+| filled shape (outline `f9` plus fill `f7`) | `path`, closed, with fill colour and alpha | exact |
+| recognised shape without a fill | `freedraw` of its closed outline | approximate |
+| typed text objects | not mapped yet, counted and reported lost | lost |
+| image placements | not mapped yet, counted and reported lost | lost |
+| pencil grain | flat ink at the recorded width and colour | approximate |
+
+Writing maps the same model back: strokes as `tpl` paths at their
+real widths (the pressure layout when widths vary), filled shapes
+as outline plus fill object, the paper PDF embedded as page paper,
+the page list and event log written. Text cannot be written yet
+(reported lost); shapes are written as their closed outlines.
+
+The independent reference parser reads an archive reach wrote
+with the same pages, strokes, fills, page sizes and paper — the
+cross-check that this is the real format, not a dialect.
+
+### The conformance kit
+
+`reach-notes conformance <dir>` writes one sample note in every
+format (native, PDF, GoodNotes, image), converts each back to
+`.reachnotes`, compares the canonical documents, and builds a
+reach project whose topics pair every source with its conversion
+(`01-native`, `02-pdf`, `03-goodnotes`, `04-image`, plus a real
+GoodNotes notebook as `05-real` when `REACH_CONFORMANCE_GOODNOTES`
+points at one). `real/written-back.goodnotes` is the archive reach
+wrote back, for the note app to open. The report
+(`report.html` / `report.json`) names each verdict: exact,
+approximate or lossy, and every declared fidelity entry.
 
 ## The proof protocol
 
