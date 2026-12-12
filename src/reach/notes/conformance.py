@@ -273,6 +273,9 @@ def build(outdir):
             base, "_notes", "converted.reachnotes"), "reachnotes")
         registry.save(doc_real, os.path.join(
             real, "written-back.goodnotes"), "goodnotes")
+        # and a pdf export: foreign viewers get the ink and the paper
+        registry.save(doc_real, os.path.join(
+            real, "written-back.pdf"), "pdf")
         with open(os.path.join(base, ".meta"), "w") as f:
             f.write("---\nid: 05-real---\n# Real notebook\n\nA "
                     "GoodNotes notebook, reach's decode of it, and "
