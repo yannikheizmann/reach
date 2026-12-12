@@ -55,6 +55,7 @@ class Matrix(unittest.TestCase):
         self.assertIsNone(doc["pages"][0]["background"])
         self.assertIn("page style",
                       [e["capability"] for e in rep.entries])
+        self.assertIn("font", [e["capability"] for e in rep.entries])
 
     def test_a_foreign_excalidraw_reads_every_kind(self):
         f = self.report["foreign"]["excalidraw"]
@@ -68,6 +69,12 @@ class Matrix(unittest.TestCase):
         arrow = [e for e in doc["pages"][0]["elements"]
                  if e["type"] == "arrow"][0]
         self.assertEqual(len(arrow["points"]), 3)
+        # roughness and other canvas styling have no model field
+        _doc, rep = registry.load(
+            os.path.join(self.tmp, "foreign", "foreign.excalidraw"),
+            "excalidraw")
+        self.assertIn("styling",
+                      [e["capability"] for e in rep.entries])
 
     def test_a_foreign_pdf_unflattens_paths_and_text(self):
         f = self.report["foreign"]["pdf"]

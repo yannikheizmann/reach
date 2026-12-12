@@ -271,7 +271,7 @@ def foreign_fixtures(outdir):
 <stroke tool="highlighter" color="#f7ca1d80" width="12.0" fill="0">50 120 300 120</stroke>
 <stroke tool="eraser" color="#000000ff" width="10.0" fill="0">10 10 20 20</stroke>
 <stroke tool="pen" color="#1e1e1eff" width="1.0" fill="128">320 40 460 40 460 140 320 140 320 40</stroke>
-<text font="Sans" size="14.00000000" x="50" y="200" color="#000000ff" ts="0" fn="">typed in xournal</text>
+<text font="Georgia" size="14.00000000" x="50" y="200" color="#000000ff" ts="0" fn="">typed in xournal</text>
 </layer></page></xournal>"""
     p = os.path.join(outdir, "foreign.xopp")
     with open(p, "wb") as f:
@@ -284,7 +284,7 @@ def foreign_fixtures(outdir):
                  {"id": "a", "type": "rectangle", "x": 20, "y": 20,
                   "width": 120, "height": 60, "strokeColor": "#1e1e1e",
                   "backgroundColor": "#dbeafe", "strokeWidth": 2,
-                  "opacity": 100},
+                  "opacity": 100, "roughness": 2},
                  {"id": "b", "type": "ellipse", "x": 180, "y": 20,
                   "width": 90, "height": 60, "strokeColor": "#2E6B46",
                   "backgroundColor": "transparent", "strokeWidth": 2,

@@ -119,6 +119,7 @@ class Xournal(Adapter):
                     # dropping them silently
                     styled += 1
             els, opaque = [], []
+            fonts = set()
             for layer in page_el.iter("layer"):
                 for el in list(layer):
                     tag = el.tag
@@ -174,6 +175,7 @@ class Xournal(Adapter):
                             "text": (el.text or "").strip(),
                             "fontSize": float(el.get("size") or 20),
                         }, "xournal page %d" % pno))
+                        fonts.add(el.get("font") or "Sans")
                     elif tag == "image":
                         try:
                             import base64
@@ -220,13 +222,17 @@ class Xournal(Adapter):
                         })
             pages.append({"page": {"width": W, "height": H},
                           "background": bg, "elements": els,
-                          "opaque": opaque})
+                          "opaque": opaque, "_fonts": fonts})
         if not pages:
             raise model.NoteError("the file holds no pages")
         report.exact("pages", "%d page(s)" % len(pages))
         report.exact("strokes", "points, per-point widths, colours, "
                      "fills")
         report.exact("text", "position, size, colour")
+        font_names = {f for p in pages for f in p.pop("_fonts", [])}
+        if font_names - {"Sans"}:
+            report.approx("font", "font family is not modeled: %s"
+                          % ", ".join(sorted(font_names - {"Sans"})))
         if styled:
             report.approx("page style", "%d page(s) use ruling or a "
                           "page colour the model has no field for; the "

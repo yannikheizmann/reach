@@ -42,11 +42,17 @@ class Excalidraw(Adapter):
             raise model.NoteError("not an Excalidraw scene")
         els, opaque = [], []
         lost = 0
+        styled = 0
         files = doc.get("files") or {}
         saved = 0
         base = os.path.splitext(os.path.abspath(path))[0]
         for i, e in enumerate(doc.get("elements") or []):
             t = e.get("type")
+            if any(e.get(k) not in (None, default) for k, default in (
+                    ("roughness", 1), ("strokeStyle", "solid"),
+                    ("fillStyle", "hachure"), ("fontFamily", 1),
+                    ("textAlign", "left"), ("verticalAlign", "top"))):
+                styled += 1
             if t == "image":
                 fid = e.get("fileId")
                 entry = files.get(fid) or {}
@@ -119,6 +125,11 @@ class Excalidraw(Adapter):
                 out, "excalidraw element %d" % i))
         W, H = self._size(doc, els)
         report.exact("elements", "the shared vocabulary, one to one")
+        if styled:
+            report.approx("styling", "%d element(s) use a stroke style, "
+                          "roughness, fill style, font or alignment the "
+                          "model has no field for; the plain style is "
+                          "written" % styled)
         report.approx("ids", "kept when present, minted otherwise")
         report.approx("page", "the canvas is sized to the drawing")
         if lost:

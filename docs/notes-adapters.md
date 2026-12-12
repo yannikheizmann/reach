@@ -16,7 +16,11 @@ that report is what this page promises.
 | photograph | `background.type = "image"`, `file` | the image itself |
 | pen stroke | `freedraw` + `points` + `widths` | per-point width when the source has it |
 | closed shape with interior | `path` + `closed` + `backgroundColor` + `fillOpacity` | the shape tools' box |
+| vector shape | `rectangle`, `ellipse`, `diamond`, or a `path` with a `shape` hint | keeps its native form where the target has one |
+| arrow | `arrow` + `points` | a route, with a head in the stroke-only formats |
 | typed text | `text` + `text`, `fontSize`, position | real text, not paths |
+| image element | `image` + `file`, position, size | a picture placed on the page |
+| vendor object | `opaque` | bytes the model does not draw, kept for its own format |
 | identity | every element has an `id` | stable within the document |
 | provenance | `conversion` + `source` | adapter, source hash, and the source bytes |
 
@@ -79,7 +83,8 @@ or one per point, colours `#rrggbbaa`, and `fill` as the interior
 alpha. Text is text. reach reads it into pages and writes it back
 the same way (shapes as their closed outlines, which the report
 names). A ruled, graph or coloured page has no field in the model,
-so it reads as a blank page and the report says so. The format has
+so it reads as a blank page and the report says so, as does a text
+font family other than the default. The format has
 no object ids; ids are minted on import.
 
 ### excalidraw (read, write)
@@ -89,7 +94,9 @@ one (rectangle, ellipse, diamond, line, arrow, freedraw, text),
 so a scene round-trips almost untouched: points, pressures,
 colours, opacity and text all survive. There are no pages; a
 multi-page document writes one file per page, and the page is
-sized to the drawing. A filled `path` becomes a freedraw whose
+sized to the drawing. Canvas styling the model has no field for
+(roughness, stroke style, fill style, font family, alignment) is
+declared when a file uses it. A filled `path` becomes a freedraw whose
 interior colour rides in `backgroundColor` (the canvas draws the
 outline).
 
@@ -231,15 +238,19 @@ eraser (skipped) and a fill, an Excalidraw scene with a
 three-point arrow, opacity and a two-line text, and a PDF with
 text, a line and an embedded image. The PDF reader unflattens the
 page's content stream into strokes, shapes and text; a foreign
-PDF's embedded images and its pages after the first are reported
-lost.
+PDF's embedded images are extracted as image elements and every
+page of its tree is read.
 
 ## The proof protocol
 
 The suite in `tests/test_notes_format.py` enforces the mapping:
 
-- seeded random documents run through every adapter pair and come
-  back canonical (native exact; pdf exact by its comments);
+- seeded random documents run through every writer and must lose
+  nothing silently; a second conversion is a fixed point;
+- every ordered pair of formats carries a note A -> B -> A and
+  declares whatever either step could not carry;
+- the schema, the specification table and the model name the same
+  element vocabulary;
 - every claimed loss must appear in the report and the test names
   the capability, so a silent drop fails the suite;
 - unknown formats are refused with a teaching message;
