@@ -75,6 +75,22 @@ class Notes(unittest.TestCase):
         box = self.g.nodes["eigen/_notes/box"]
         self.assertEqual(box["noteType"], "scene")
 
+    def test_a_referenced_image_is_an_attachment_not_a_note(self):
+        with open(os.path.join(self.notes, "book.reachnotes"),
+                  "w") as f:
+            json.dump({"type": "reach-notes", "version": 1,
+                       "pages": [{"page": {"width": 900,
+                                           "height": 700},
+                                  "elements": [{
+                                      "id": "i", "type": "image",
+                                      "x": 1, "y": 2, "width": 3,
+                                      "height": 4,
+                                      "file": "page.png"}]}]}, f)
+        g = crawler.Graph(self.proj, offline=True).crawl()
+        ids = {n for n, x in g.nodes.items() if x.get("noteType")}
+        self.assertIn("eigen/_notes/book", ids)
+        self.assertNotIn("eigen/_notes/page", ids)
+
     def test_a_stray_md_is_no_note(self):
         with open(os.path.join(self.notes, "orphan.md"), "w") as f:
             f.write("# No page\n\nnothing to show\n")

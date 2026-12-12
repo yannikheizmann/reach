@@ -14,6 +14,7 @@ and a read produces one page sized to the drawing.
 import json
 import math
 import os
+import re
 
 from . import model
 from .fidelity import Report
@@ -41,8 +42,42 @@ class Excalidraw(Adapter):
             raise model.NoteError("not an Excalidraw scene")
         els, opaque = [], []
         lost = 0
+        files = doc.get("files") or {}
+        saved = 0
+        base = os.path.splitext(os.path.abspath(path))[0]
         for i, e in enumerate(doc.get("elements") or []):
             t = e.get("type")
+            if t == "image":
+                fid = e.get("fileId")
+                entry = files.get(fid) or {}
+                url = entry.get("dataURL") or ""
+                m = re.match(r"data:([^;]+);base64,(.*)$", url, re.S)
+                if not fid or not m:
+                    lost += 1
+                    continue
+                mime = m.group(1)
+                ext = (".jpg" if "jpeg" in mime or "jpg" in mime
+                       else ".png" if "png" in mime
+                       else ".webp" if "webp" in mime else ".bin")
+                import base64
+                fname = os.path.basename(base) + "-img%d%s" % (
+                    saved + 1, ext)
+                saved += 1
+                with open(os.path.join(
+                        os.path.dirname(os.path.abspath(path)),
+                        fname), "wb") as f:
+                    f.write(base64.b64decode(m.group(2)))
+                els.append(model.normalize_element({
+                    "id": str(e.get("id") or "img%d" % i),
+                    "type": "image", "x": float(e.get("x") or 0),
+                    "y": float(e.get("y") or 0),
+                    "width": float(e.get("width") or 0),
+                    "height": float(e.get("height") or 0),
+                    "angle": float(e.get("angle") or 0),
+                    "opacity": float(e.get("opacity") or 100),
+                    "file": fname,
+                }, "excalidraw image %d" % i))
+                continue
             if t not in _KINDS:
                 lost += 1
                 import base64
@@ -125,7 +160,34 @@ class Excalidraw(Adapter):
         written = []
         for pno, page in enumerate(doc["pages"], 1):
             els = []
+            files_out = {}
             for e in page["elements"]:
+                if e["type"] == "image":
+                    src = os.path.join(os.path.dirname(
+                        os.path.abspath(path)), e.get("file") or "")
+                    if not os.path.isfile(src):
+                        continue
+                    with open(src, "rb") as f:
+                        data = f.read()
+                    mime = ("image/jpeg" if data[:2] == b"\xff\xd8"
+                            else "image/png" if data[:8].startswith(
+                                b"\x89PNG") else "application/octet-stream")
+                    import base64
+                    fid = e["id"]
+                    files_out[fid] = {
+                        "id": fid, "mimeType": mime,
+                        "dataURL": "data:%s;base64,%s"
+                        % (mime, base64.b64encode(data).decode()),
+                        "created": 0}
+                    els.append({"type": "image", "id": fid,
+                                "fileId": fid,
+                                "x": e["x"], "y": e["y"],
+                                "width": e["width"],
+                                "height": e["height"],
+                                "angle": e.get("angle", 0),
+                                "opacity": e.get("opacity", 100),
+                                "status": "saved", "scale": [1, 1]})
+                    continue
                 if e["type"] in ("path",):
                     out = {"type": "freedraw", "id": e["id"],
                            "x": e["x"], "y": e["y"],
@@ -177,6 +239,7 @@ class Excalidraw(Adapter):
                     continue
             scene = {"type": "excalidraw", "version": 2,
                      "source": "reach", "elements": els,
+                     "files": files_out,
                      "appState": {"viewBackgroundColor": "#ffffff"}}
             name = path if pno == 1 else "%s-p%d%s" % (base, pno, ext)
             with open(name, "w", encoding="utf-8") as f:

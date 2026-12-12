@@ -52,12 +52,16 @@ class Kit(unittest.TestCase):
             notes_dir = os.path.join(reach, slug, "_notes")
             self.assertTrue(os.path.isfile(os.path.join(
                 notes_dir, "converted.reachnotes")), slug)
-            sources = [f for f in os.listdir(notes_dir)
-                       if os.path.splitext(f)[1].lower() in (
-                           ".pdf", ".png", ".jpg", ".goodnotes",
-                           ".reachnotes", ".excalidraw", ".xopp")
-                       and f != "converted.reachnotes"]
-            self.assertEqual(len(sources), 1, slug)
+            if slug.endswith("-image"):
+                self.assertTrue(os.path.isfile(os.path.join(
+                    notes_dir, "photo.png")), slug)
+            else:
+                sources = [f for f in os.listdir(notes_dir)
+                           if os.path.splitext(f)[1].lower() in (
+                               ".pdf", ".jpg", ".goodnotes",
+                               ".reachnotes", ".excalidraw", ".xopp")
+                           and f != "converted.reachnotes"]
+                self.assertGreaterEqual(len(sources), 1, slug)
             with open(os.path.join(notes_dir, "notes.json")) as f:
                 entries = json.load(f)
             self.assertIn("converted",

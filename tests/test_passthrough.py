@@ -94,12 +94,12 @@ class GoodNotes(Workspace):
 
 
 class Xournal(Workspace):
-    def test_an_image_element_survives_xournal_in_and_out(self):
+    def test_an_unknown_element_survives_xournal_in_and_out(self):
         xml = """<?xml version="1.0"?>
 <xournal fileversion="4"><page width="500" height="400">
 <background type="solid" color="#ffffffff"/><layer>
 <stroke tool="pen" color="#000000ff" width="1.0">10 10 60 40</stroke>
-<image x="100" y="100" width="80" height="60">iVBORw0KGgo=</image>
+<audio x="10" y="10" src="take.m4a"/>
 </layer></page></xournal>"""
         p = self.path("x.xopp")
         with open(p, "wb") as f:
@@ -111,7 +111,24 @@ class Xournal(Workspace):
         back, _ = notes.load(out, "xournal")
         self.assertEqual(len(back["pages"][0]["opaque"]), 1)
         with gzip.open(out) as f:
-            self.assertIn(b"<image", f.read())
+            self.assertIn(b"<audio", f.read())
+
+    def test_an_image_element_is_read_as_an_image(self):
+        png = b"\x89PNG\r\n\x1a\n" + b"x" * 8
+        import base64
+        xml = """<?xml version="1.0"?>
+<xournal fileversion="4"><page width="500" height="400">
+<layer><image x="100" y="100" width="80" height="60">%s</image>
+</layer></page></xournal>""" % base64.b64encode(png).decode()
+        p = self.path("i.xopp")
+        with open(p, "wb") as f:
+            f.write(gzip.compress(xml.encode()))
+        doc, _ = notes.load(p, "xournal")
+        imgs = [e for e in doc["pages"][0]["elements"]
+                if e["type"] == "image"]
+        self.assertEqual(len(imgs), 1)
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, imgs[0]["file"])))
 
 
 class Excalidraw(Workspace):

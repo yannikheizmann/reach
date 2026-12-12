@@ -164,12 +164,24 @@ states two rules, and the suite proves them:
    report names each such downgrade; the matrix fails on an
    undeclared loss.
 
-Engine gaps that are ours rather than the target's, and the
-order to close them: image elements in the model and the viewer
-(so images are visible and moveable, not only opaque); typed text
-in GoodNotes (read and write); native shapes with fills on export
-(Excalidraw and PDF can); a PDF page merger for pdf backgrounds
-in foreign viewers.
+Images and typed text are model elements now. `image` carries
+its file, position, size and opacity; the viewer draws it on the
+page, the crawler copies the file beside the note and rewrites
+the reference, and files referenced by a note are attachments,
+never pages of their own. GoodNotes images are attachments with
+a placement matrix (exact both ways); PDF images are XObjects
+(embedded on write, extracted from a `Do` on read); Xournal++
+images are the format's own `<image>`; Excalidraw images ride in
+its `files` map. GoodNotes typed text is read from its Cocoa RTF
+text boxes (text, size, colour, box) and written back as one,
+which the report marks as an approximation of the app's own box.
+
+Remaining engine gaps, in order: a PDF page merger so a pdf
+background draws in foreign viewers; arrow heads in the stroke-only
+formats; native shapes from a shape hint (so a GoodNotes rectangle
+exports as an Excalidraw rectangle rather than an outline); object
+ids where a format has them; a foreign PDF's pages beyond the
+first.
 
 ## The mapping matrix
 

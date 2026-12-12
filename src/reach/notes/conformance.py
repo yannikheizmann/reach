@@ -78,6 +78,9 @@ def sample_document():
          "strokeColor": "#1e1e1e", "backgroundColor": "transparent",
          "strokeWidth": 1.4, "opacity": 100,
          "points": [[0, 0], [260, 0]]},
+        {"id": "img", "type": "image", "x": 560, "y": 620,
+         "width": 220, "height": 150, "angle": 0, "opacity": 100,
+         "file": "photo.png"},
         {"id": "text", "type": "text", "x": 120, "y": 620,
          "width": 300, "height": 30, "angle": 0,
          "strokeColor": "#1e1e1e", "backgroundColor": "transparent",
@@ -135,6 +138,7 @@ def build(outdir):
     os.makedirs(inputs, exist_ok=True)
     os.makedirs(converted, exist_ok=True)
     doc = sample_document()
+    _png(os.path.join(inputs, "photo.png"))
     report = []
 
     def note(name, src_path, src_adapter, doc_in):
@@ -203,16 +207,32 @@ def build(outdir):
         ext = os.path.splitext(src)[1].lower()
         note_exts = (".pdf", ".png", ".jpg", ".jpeg", ".webp",
                      ".reachnotes", ".excalidraw")
-        if ext in (".png", ".jpg", ".jpeg", ".webp"):
-            # the conversion references the image by its own name
-            src_name = os.path.basename(src)
-        else:
-            src_name = "source" + ext
+        src_name = "source" + ext
         shutil.copy2(os.path.join(outdir, src),
                      os.path.join(base, "_notes", src_name))
-        shutil.copy2(os.path.join(
-            outdir, "converted", slug + ".reachnotes"),
-            os.path.join(base, "_notes", "converted.reachnotes"))
+        conv_path = os.path.join(
+            outdir, "converted", slug + ".reachnotes")
+        shutil.copy2(conv_path,
+                     os.path.join(base, "_notes", "converted.reachnotes"))
+        # the files a conversion references (images, papers) ride
+        # beside it
+        import json as _json
+        with open(conv_path, encoding="utf-8") as fh:
+            conv_doc = _json.load(fh)
+        wanted = set()
+        for pg in conv_doc.get("pages") or []:
+            bg = pg.get("background") or {}
+            if bg.get("file"):
+                wanted.add(bg["file"])
+            for el in pg.get("elements") or []:
+                if el.get("type") == "image" and el.get("file"):
+                    wanted.add(el["file"])
+        for fname in wanted:
+            srcf = os.path.join(outdir, "inputs", fname)
+            if not os.path.isfile(srcf):
+                srcf = os.path.join(outdir, "converted", fname)
+            if os.path.isfile(srcf):
+                shutil.copy2(srcf, os.path.join(base, "_notes", fname))
         entries = []
         if ext in note_exts:
             entries.append({

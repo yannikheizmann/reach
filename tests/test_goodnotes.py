@@ -146,10 +146,12 @@ class Codec(unittest.TestCase):
         r = notes.save(doc, p, "goodnotes")
         caps = {e["capability"]: e["status"] for e in r.entries}
         self.assertEqual(caps.get("shapes"), "approx")
-        self.assertEqual(caps.get("text"), "lost")
+        self.assertEqual(caps.get("text"), "approx")
         back, r2 = notes.load(p, "goodnotes")
-        types = [e["type"] for e in back["pages"][0]["elements"]]
-        self.assertNotIn("text", types)
+        texts = [e for e in back["pages"][0]["elements"]
+                 if e["type"] == "text"]
+        self.assertEqual(len(texts), 1)
+        self.assertEqual(texts[0]["text"], "typed")
 
     def test_a_shape_keeps_its_corners(self):
         doc = model.new_document()

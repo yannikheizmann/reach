@@ -1,5 +1,5 @@
 import {
-  normalize, elementSize, hit, faceOf, drawElement,
+  normalize, elementSize, hit, faceOf, drawElement, preloadImages,
   clamp, dist, newId, pageOf, TOOLS, STROKES, FILLS, WIDTHS,
   MIN_ZOOM, MAX_ZOOM,
 } from "../../kernel/scene.js";
@@ -561,6 +561,7 @@ export function createNoteCanvas(wrap, opts = {}) {
 
   setReadOnly(readOnly);
   resize();
+  preloadImages(scene.elements).then(() => paint());
   if (!scene.elements.length && !readOnly) status("draw here");
   emptyEl.hidden = readOnly || scene.elements.length > 0;
 
@@ -577,6 +578,7 @@ export function createNoteCanvas(wrap, opts = {}) {
       if (changed) {
         scene = next;
         page = pageOf(next);
+        preloadImages(next.elements).then(() => paint());
         undoStack.length = 0; redoStack.length = 0;
         selection = null;
         paint();

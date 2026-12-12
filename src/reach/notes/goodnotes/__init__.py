@@ -73,9 +73,24 @@ def read_document(path):
             data = z.read(m.member)
         except KeyError:
             continue
-        strokes, texts, images, opaque = archive.read_page(data)
-        lost_text += texts
-        lost_images += images
+        img_counter = [0]
+        base_out = os.path.splitext(os.path.basename(path))[0]
+
+        def save_image(blob):
+            ext = (".png" if blob[:8].startswith(b"\x89PNG")
+                   else ".jpg" if blob[:2] == b"\xff\xd8"
+                   else ".bin")
+            img_counter[0] += 1
+            fname = "%s-img%d%s" % (base_out, img_counter[0], ext)
+            with open(os.path.join(os.path.dirname(
+                    os.path.abspath(path)), fname), "wb") as f:
+                f.write(blob)
+            return fname
+        strokes, text_recs, image_recs, opaque, images_lost, \
+            texts_lost = archive.read_page(data, attachments,
+                                          save_image)
+        lost_text += texts_lost
+        lost_images += images_lost
         canvas = m.canvas
         size = _paper_size(attachments, m) or canvas
         if not size:
@@ -119,6 +134,32 @@ def read_document(path):
                     el["fillOpacity"] = round(
                         max(0.0, min(1.0, s.fill[3])) * 100, 1)
                 elements.append(el)
+        for tr in text_recs:
+            elements.append({
+                "id": tr["id"] or "text%d" % len(elements),
+                "type": "text",
+                "x": round(tr["x"] * scale, 2),
+                "y": round(tr["y"] * scale, 2),
+                "width": round(tr["width"] * scale, 2),
+                "height": round(tr["height"] * scale, 2),
+                "angle": 0,
+                "strokeColor": tr["color"],
+                "backgroundColor": "transparent",
+                "strokeWidth": 1, "opacity": 100,
+                "text": tr["text"],
+                "fontSize": round(max(4.0, tr["fontSize"] * scale), 2),
+            })
+        for im in image_recs:
+            elements.append({
+                "id": im["id"] or "img%d" % len(elements),
+                "type": "image",
+                "x": round(im["x"] * scale, 2),
+                "y": round(im["y"] * scale, 2),
+                "width": round(im["width"] * scale, 2),
+                "height": round(im["height"] * scale, 2),
+                "angle": 0, "opacity": 100,
+                "file": im["file"],
+            })
         import base64
         pages.append({"page": {"width": round(size[0], 2),
                                "height": round(size[1], 2)},
@@ -274,6 +315,67 @@ def write_document(doc, path):
             p = _Page()
             W, H = page["page"]["width"], page["page"]["height"]
             records = []
+            for e in page["elements"]:
+                if e.get("type") == "text":
+                    oid = str(uuid.uuid4()).upper()
+                    txt = e.get("text") or ""
+                    size = float(e.get("fontSize") or 14)
+                    color = e.get("strokeColor") or "#111111"
+                    c = color.lstrip("#")
+                    if len(c) == 3:
+                        c = "".join(ch * 2 for ch in c)
+                    r_, g_, b_ = (int(c[i:i + 2], 16)
+                                  for i in (0, 2, 4))
+                    body_rtf = (txt.replace("\\", "\\\\")
+                                .replace("{", "\\{")
+                                .replace("}", "\\}")
+                                .replace("\n", "\\par "))
+                    rtf = ("{\\rtf1\\ansi\\ansicpg1252\\deff0"
+                           "{\\fonttbl{\\f0\\fnil Helvetica;}}"
+                           "{\\colortbl;\\red%d\\green%d\\blue%d;}"
+                           "\\f0\\fs%d\\cf1 %s\\par}"
+                           % (r_, g_, b_, int(round(size * 2)),
+                              body_rtf)).encode("cp1252", "replace")
+                    point = lambda x, y: (wire.field_float(1, x)
+                                          + wire.field_float(2, y))
+                    width = float(e.get("width") or 0) or \
+                        max(40.0, len(txt) * size * 0.55)
+                    height = float(e.get("height") or 0) or \
+                        max(size, (txt.count("\n") + 1) * size * 1.3)
+                    matrix = (wire.field_bytes(
+                        1, point(float(e.get("x") or 0),
+                                 float(e.get("y") or 0)))
+                        + wire.field_bytes(2, point(width, height)))
+                    body = (wire.field_bytes(1, oid)
+                            + wire.field_bytes(2, matrix)
+                            + wire.field_bytes(3, rtf))
+                    records.append(_header(p, oid, cls=35))
+                    records.append(wire.field_bytes(8, body))
+                    continue
+                if e.get("type") != "image":
+                    continue
+                src = os.path.join(base_dir, e.get("file") or "")
+                if not os.path.isfile(src):
+                    continue
+                with open(src, "rb") as f:
+                    blob = f.read()
+                au = str(uuid.uuid4()).upper()
+                z.writestr("attachments/" + au, blob)
+                oid = str(uuid.uuid4()).upper()
+                header = (_header(p, oid)
+                          + wire.field_bytes(4, au))
+                point = lambda x, y: (wire.field_float(1, x)
+                                      + wire.field_float(2, y))
+                matrix = (wire.field_bytes(
+                    1, point(float(e.get("x") or 0),
+                             float(e.get("y") or 0)))
+                    + wire.field_bytes(
+                        2, point(float(e.get("width") or 1),
+                                 float(e.get("height") or 1))))
+                body = (wire.field_bytes(1, oid)
+                        + wire.field_bytes(2, matrix))
+                records.append(header)
+                records.append(wire.field_bytes(1, body))
             import base64
             for o in page.get("opaque") or []:
                 if o.get("vendor") != "goodnotes":
@@ -286,9 +388,6 @@ def write_document(doc, path):
             # the file lists objects topmost first; the reader
             # reverses to paint order, so write ours reversed
             for e in reversed(page["elements"]):
-                if e["type"] in ("text",):
-                    lost_text += 1
-                    continue
                 pts = _element_points(e)
                 if not pts:
                     continue
@@ -373,8 +472,13 @@ def write_document(doc, path):
         report.exact("opaque objects", "%d goodnotes object(s) "
                      "re-emitted verbatim" % opaque)
     if lost_text:
-        report.lost("text", "%d text element(s) are not written yet"
-                    % lost_text)
+        report.lost("text", "%d unmapped text object(s) remain in "
+                    "the opaque bucket" % lost_text)
+    text_written = sum(1 for p in pages for e in p["elements"]
+                       if e.get("type") == "text")
+    if text_written:
+        report.approx("text", "%d text element(s) written as Cocoa "
+                      "RTF text boxes" % text_written)
     if lost_paper:
         report.lost("paper", "%d page background(s) were not found "
                     "beside the document" % lost_paper)
@@ -382,6 +486,8 @@ def write_document(doc, path):
         report.approx("paper", "%d paper PDF(s) embedded as page "
                       "paper (an image page rides as a one-page pdf)"
                       % len(papers))
+    report.exact("images", "embedded as attachments with their "
+                 "placement")
     report.exact("strokes", "written as uniform-width paths")
     report.approx("shapes", "rectangles, ellipses and diamonds are "
                   "written as their closed outlines")

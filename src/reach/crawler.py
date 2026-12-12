@@ -1050,10 +1050,35 @@ class Graph:
         elif meta is not None:
             print("  warning: %s/notes.json is not a list — "
                   "ignored" % crel)
+        # files a notebook or scene references are its attachments,
+        # not pages of their own
+        referenced = set()
+        for name in names:
+            stem, ext = os.path.splitext(name)
+            if ext.lower() not in (self.NOTE_BOOK + self.NOTE_SCENE):
+                continue
+            try:
+                with open(os.path.join(cpath, name),
+                          encoding="utf-8") as fh:
+                    holder = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            holders = (holder.get("pages") if isinstance(holder, dict)
+                       and isinstance(holder.get("pages"), list)
+                       else [holder])
+            for hh in holders or []:
+                bg = (hh or {}).get("background") or {}
+                if bg.get("file"):
+                    referenced.add(str(bg["file"]))
+                for el in (hh or {}).get("elements") or []:
+                    if el.get("file"):
+                        referenced.add(str(el["file"]))
         groups = {}
         for name in names:
             full = os.path.join(cpath, name)
             if name.startswith(".") or not os.path.isfile(full):
+                continue
+            if name in referenced:
                 continue
             stem, ext = os.path.splitext(name)
             ext = ext.lower()
@@ -1129,6 +1154,32 @@ class Graph:
                               "stays blank" % (crel, key, pno, f))
                         continue
                     self._notes_extra[(nid, f)] = bpath
+                for page in book["pages"]:
+                    for el in (page or {}).get("elements") or []:
+                        if el.get("type") != "image":
+                            continue
+                        f = str(el.get("file") or "").strip()
+                        ipath = os.path.join(cpath, f)
+                        if f and os.path.isfile(ipath):
+                            self._notes_extra[(nid, f)] = ipath
+                        elif f:
+                            print("  warning: %s/%s names a missing "
+                                  "image %r — it stays blank"
+                                  % (crel, key, f))
+            elif low.endswith(self.NOTE_SCENE[0]):
+                try:
+                    with open(os.path.join(cpath, src),
+                              encoding="utf-8") as fh:
+                        scene = json.load(fh)
+                except (OSError, ValueError):
+                    scene = None
+                for el in (scene or {}).get("elements") or []:
+                    if el.get("type") != "image":
+                        continue
+                    f = str(el.get("file") or "").strip()
+                    ipath = os.path.join(cpath, f)
+                    if f and os.path.isfile(ipath):
+                        self._notes_extra[(nid, f)] = ipath
             self._notes[nid] = (os.path.join(cpath, src), src)
             files = [f for f in (note_name, g.get("media"),
                                  g.get("scene"), g.get("book")) if f]
@@ -1398,7 +1449,30 @@ class Graph:
             for nid, (src, name) in self._notes.items():
                 ext = os.path.splitext(name)[1].lower()
                 fname = nid.replace("/", "--") + ext
-                shutil.copy2(src, os.path.join(ndir, fname))
+                dest = os.path.join(ndir, fname)
+                if ext in self.NOTE_BOOK + self.NOTE_SCENE:
+                    # rewrite every image element to its served
+                    # path, so the viewer needs no naming rule
+                    try:
+                        with open(src, encoding="utf-8") as fh:
+                            doc = json.load(fh)
+                        prefix = "data/notes/" + nid.replace(
+                            "/", "--") + "--"
+                        holders = (doc["pages"] if ext in self.NOTE_BOOK
+                                   else [doc])
+                        for holder in holders:
+                            for el in (holder or {}).get(
+                                    "elements") or []:
+                                if el.get("type") == "image" \
+                                        and el.get("file"):
+                                    el["file"] = prefix + os.path.basename(
+                                        el["file"])
+                        with open(dest, "w", encoding="utf-8") as fh:
+                            json.dump(doc, fh, separators=(",", ":"))
+                    except (OSError, ValueError, KeyError):
+                        shutil.copy2(src, dest)
+                else:
+                    shutil.copy2(src, dest)
                 self.nodes[nid]["noteFile"] = "data/notes/" + fname
             for (nid, name), src in self._notes_extra.items():
                 fname = nid.replace("/", "--") + "--" + name

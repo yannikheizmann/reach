@@ -12,7 +12,7 @@
  * of thing. Backgrounds copied into the build carry the note's
  * prefix (see the crawler): data/notes/<note>--<name>.
  */
-import { drawElement, faceOf } from "../../kernel/scene.js";
+import { drawElement, faceOf, preloadImages } from "../../kernel/scene.js";
 
 const A3 = { width: 1123, height: 1587 };
 
@@ -73,6 +73,7 @@ async function paintPage(cv, page, pageDoc, nid, w, h) {
   const bg = pageDoc.background
     ? { ...pageDoc.background, src: fileOf(nid, pageDoc.background.file) }
     : null;
+  await preloadImages(pageDoc.elements || []);
   try {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     await paintBackground(ctx, bg, page, cv.width, cv.height);

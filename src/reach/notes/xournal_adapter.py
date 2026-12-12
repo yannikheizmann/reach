@@ -156,6 +156,39 @@ class Xournal(Adapter):
                             "text": (el.text or "").strip(),
                             "fontSize": float(el.get("size") or 20),
                         }, "xournal page %d" % pno))
+                    elif tag == "image":
+                        try:
+                            import base64
+                            raw = base64.b64decode((el.text or "")
+                                                   .strip())
+                            ext = (".png" if raw[:8].startswith(
+                                b"\x89PNG") else ".jpg" if raw[:2] ==
+                                b"\xff\xd8" else ".bin")
+                            fname = os.path.basename(
+                                os.path.splitext(path)[0]) + "-img%d%s" \
+                                % (len([
+                                    e for e in els
+                                    if e["type"] == "image"]) + 1, ext)
+                            with open(os.path.join(
+                                    os.path.dirname(os.path.abspath(
+                                        path)), fname), "wb") as f:
+                                f.write(raw)
+                            els.append(model.normalize_element({
+                                "id": "x%d-i%d" % (pno, len(els)),
+                                "type": "image",
+                                "x": float(el.get("x") or 0),
+                                "y": float(el.get("y") or 0),
+                                "width": float(el.get("width") or 0),
+                                "height": float(el.get("height") or 0),
+                                "angle": 0, "opacity": 100,
+                                "file": fname,
+                            }, "xournal page %d" % pno))
+                        except (ValueError, TypeError):
+                            opaque.append({"vendor": "xournal",
+                                           "xml": base64.b64encode(
+                                               ET.tostring(
+                                                   el, encoding=\
+                                                   "utf-8")).decode()})
                     else:
                         # an element the model does not draw:
                         # its own XML rides along, for a lossless
@@ -228,6 +261,20 @@ class Xournal(Adapter):
                                "color": "#ffffffff"})
             layer = ET.SubElement(pel, "layer")
             for e in page["elements"]:
+                if e["type"] == "image":
+                    import base64
+                    src = os.path.join(os.path.dirname(
+                        os.path.abspath(path)), e.get("file") or "")
+                    if not os.path.isfile(src):
+                        continue
+                    with open(src, "rb") as f:
+                        data = f.read()
+                    im = ET.SubElement(layer, "image", {
+                        "x": "%f" % e["x"], "y": "%f" % e["y"],
+                        "width": "%f" % e["width"],
+                        "height": "%f" % e["height"]})
+                    im.text = base64.b64encode(data).decode()
+                    continue
                 if e["type"] == "text":
                     t = ET.SubElement(layer, "text", {
                         "font": "Sans", "size": "%f"

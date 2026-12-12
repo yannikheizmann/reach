@@ -181,7 +181,7 @@ def _alpha_name(alpha, names):
     return names[key]
 
 
-def _ops_for_page(page, H, gstates, images):
+def _ops_for_page(page, H, gstates, images, elem_images=None):
     """The page's drawing operators (PDF space: y flipped)."""
     ops = []
     bg = page.get("background")
@@ -194,8 +194,24 @@ def _ops_for_page(page, H, gstates, images):
     def y(v):
         return H - v
 
+    elem_images = elem_images or {}
     for e in page.get("elements") or []:
         t = e["type"]
+        if t == "image":
+            name = elem_images.get(e["id"])
+            if not name:
+                continue
+            op = (e.get("opacity")
+                  if e.get("opacity") is not None else 100) / 100.0
+            gs = _alpha_name(op, gstates)
+            ix = float(e.get("x") or 0)
+            iy = float(e.get("y") or 0)
+            iw = float(e.get("width") or 1)
+            ih = float(e.get("height") or 1)
+            ops.append("%s%.3f %.3f %.3f %.3f %.3f %.3f cm /%s Do"
+                       % ("/%s gs " % gs if gs else "", iw, 0, 0, ih,
+                          ix, H - iy - ih, name))
+            continue
         op = (e.get("opacity") if e.get("opacity") is not None
               else 100) / 100.0
         gs = _alpha_name(op, gstates)
@@ -338,10 +354,35 @@ def write_pdf(doc, path):
         W = float(page["page"]["width"])
         H = float(page["page"]["height"])
         gstates = {}
-        names = {name: (n, o) for name, (n, o) in image_names.items()}
+        # per-element images embed like backgrounds
+        elem_images = {}
+        for e in page.get("elements") or []:
+            if e.get("type") != "image" or not e.get("file"):
+                continue
+            src = os.path.join(os.path.dirname(os.path.abspath(path)),
+                               e["file"])
+            if not os.path.isfile(src):
+                report.lost("image", "%s not beside the output"
+                            % e["file"])
+                continue
+            try:
+                iw, ih, flt, data = _image_dict(src)
+            except model.NoteError as ex:
+                report.lost("image", str(ex))
+                continue
+            name = "Ei%d" % (len(elem_images) + 1)
+            obj = pdf.add((
+                "<< /Type /XObject /Subtype /Image /Width %d "
+                "/Height %d /ColorSpace /DeviceRGB /BitsPerComponent 8 "
+                "/Filter /%s /Length %d >>\nstream\n"
+                % (iw, ih, flt, len(data))).encode() + data
+                + b"\nendstream")
+            image_objs[name] = obj
+            elem_images[e["id"]] = name
         ops = _ops_for_page(page, H, gstates,
                             {f: (v[0], None)
-                             for f, v in image_names.items()})
+                             for f, v in image_names.items()},
+                            elem_images)
         # the canonical page, for reach's own round trip
         blob = zlib.compress(json.dumps(
             page, separators=(",", ":")).encode(), 6)
@@ -477,7 +518,7 @@ def _tokens(data):
         i += 1
 
 
-def _unflatten(raw, height):
+def _unflatten(raw, height, images=None, save_image=None):
     """Read the elements a foreign PDF's first content stream spells
     out: paths as strokes or filled shapes, text as text. Approximate
     by nature — a PDF holds paths, not objects with ids, widths or
@@ -494,6 +535,9 @@ def _unflatten(raw, height):
     cur = None
     text_size = 12.0
     text_pos = (0.0, 0.0)
+    rect = None
+    cm_stack = []
+    last_name = None
     stack = []
     pending = []
 
@@ -548,9 +592,11 @@ def _unflatten(raw, height):
             op = val
             if op == "q":
                 stack.append((stroke, fill, width, alpha))
+                cm_stack.append(rect)
             elif op == "Q":
                 if stack:
                     stroke, fill, width, alpha = stack.pop()
+                rect = cm_stack.pop() if cm_stack else None
             elif op in ("RG", "rg"):
                 set_color(pending, op == "rg")
                 pending = []
@@ -622,13 +668,43 @@ def _unflatten(raw, height):
                 pending = []
             elif op in ("Tj", "TJ", "'", '"'):
                 pass        # the string token that follows is read below
+            elif op == "cm":
+                if len(pending) >= 6:
+                    a_, b_, c_, d_, e_, f_ = [
+                        float(v) for v in pending[-6:]]
+                    rect = (e_, f_, abs(a_), abs(d_))
+                pending = []
             elif op == "Do":
-                lost_images += 1
+                if (last_name and images and rect
+                        and last_name in images and save_image):
+                    data, mime = images[last_name]
+                    fname = save_image(last_name, data, mime)
+                    if fname:
+                        e_, f_, a_, d_ = rect
+                        els.append(model.normalize_element({
+                            "id": "pdf-i%d" % len(els),
+                            "type": "image",
+                            "x": round(e_, 2),
+                            "y": round(height - f_ - d_, 2),
+                            "width": round(a_, 2),
+                            "height": round(d_, 2),
+                            "angle": 0, "opacity": 100,
+                            "file": fname,
+                        }, "pdf image"))
+                    else:
+                        lost_images += 1
+                else:
+                    lost_images += 1
+                last_name = None
+                pending = []
+            elif op == "gs":
                 pending = []
             else:
                 pending = []
         elif kind == "num":
             pending.append(val)
+        elif kind == "name":
+            last_name = val
         elif kind == "str":
             txt = val.decode("latin-1", "replace")
             els.append({"id": "pdf-t%d" % len(els), "type": "text",
@@ -669,6 +745,60 @@ def _page_content(raw):
         except zlib.error:
             pass
         out += data + b"\n"
+    return out
+
+
+def _png_from_rgb(w, h, rgb):
+    def chunk(t, d):
+        return (struct.pack(">I", len(d)) + t + d
+                + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF))
+    rows = b"".join(b"\x00" + rgb[y * w * 3:(y + 1) * w * 3]
+                    for y in range(h))
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2,
+                                         0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(rows, 6))
+            + chunk(b"IEND", b""))
+
+
+def _page_images(raw):
+    """{name: (bytes, mime)} of the first page's image XObjects."""
+    objs = {}
+    for m in re.finditer(rb"(\d+)\s+0\s+obj(.*?)endobj", raw,
+                         re.S):
+        objs[int(m.group(1))] = m.group(2)
+    page = next((b for b in objs.values()
+                 if re.search(rb"/Type\s*/Page\b", b)), b"")
+    out = {}
+    for name, ref in re.findall(
+            rb"/([A-Za-z0-9]+)\s+(\d+)\s+0\s+R",
+            (re.search(rb"/XObject\s*<<(.*?)>>", page, re.S)
+             or [b"", b""])[1]):
+        body = objs.get(int(ref))
+        if not body:
+            continue
+        m = re.search(rb"stream\r?\n(.*?)\r?\nendstream", body,
+                      re.S)
+        if not m:
+            continue
+        data = m.group(1)
+        if b"/DCTDecode" in body:
+            out[name.decode()] = (data, "image/jpeg")
+            continue
+        if b"/FlateDecode" in body:
+            wm = re.search(rb"/Width\s+(\d+)", body)
+            hm = re.search(rb"/Height\s+(\d+)", body)
+            cs = re.search(rb"/ColorSpace\s*/(\w+)", body)
+            if not (wm and hm):
+                continue
+            w, h = int(wm.group(1)), int(hm.group(1))
+            try:
+                px = zlib.decompress(data)
+            except zlib.error:
+                continue
+            if cs and cs.group(1) == b"DeviceRGB" and len(px) == w * h * 3:
+                out[name.decode()] = (_png_from_rgb(w, h, px),
+                                      "image/png")
     return out
 
 
@@ -718,7 +848,19 @@ class PDFAdapter(Adapter):
             W = float(m.group(3)) - float(m.group(1))
             H = float(m.group(4)) - float(m.group(2))
         content = _page_content(raw)
-        els, lost_images = _unflatten(content, H)
+        imgs = _page_images(raw)
+        counter = [0]
+
+        def save_image(name, data, mime):
+            ext = ".jpg" if "jpeg" in mime else ".png"
+            fname = os.path.splitext(os.path.basename(path))[0] \
+                + "-img%d%s" % (counter[0] + 1, ext)
+            counter[0] += 1
+            with open(os.path.join(os.path.dirname(
+                    os.path.abspath(path)), fname), "wb") as f:
+                f.write(data)
+            return fname
+        els, lost_images = _unflatten(content, H, imgs, save_image)
         report.exact("page", "one page whose background is the pdf")
         report.approx("paths", "%d element(s) read from the content "
                       "stream: lines, curves and rectangles as strokes "
@@ -727,9 +869,13 @@ class PDFAdapter(Adapter):
                       "ids, pressure and object types are inferred")
         report.approx("text", "runs as text, at their recorded "
                       "position and size")
+        extracted = counter[0]
+        if extracted:
+            report.exact("images", "%d embedded image(s) extracted "
+                         "as image elements" % extracted)
         if lost_images:
-            report.lost("images", "%d embedded image(s) are not "
-                        "mapped yet" % lost_images)
+            report.lost("images", "%d embedded image(s) could not be "
+                        "extracted" % lost_images)
         report.lost("page count", "a foreign pdf opens as its first "
                     "page; use the pdf reader for all pages")
         doc = model.validate({

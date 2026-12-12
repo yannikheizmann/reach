@@ -91,6 +91,10 @@ FEATURES = [
       "backgroundColor": "transparent", "strokeWidth": 2,
       "opacity": 35,
       "points": [[400, 520], [500, 560], [600, 540]]}),
+    ("image element",
+     {"id": "im", "type": "image", "x": 560, "y": 420,
+      "width": 220, "height": 150, "angle": 0, "opacity": 100,
+      "file": "photo.png"}),
     ("one-point stroke",
      {"id": "dot", "type": "freedraw", "x": 0, "y": 0,
       "width": 0, "height": 0, "angle": 0,
@@ -178,6 +182,16 @@ def _verdict(feat, back, declared):
         if (feat.get("strokeColor") or "").lower() != \
                 (back.get("strokeColor") or "").lower():
             return "approximate" if declared else "SILENT"
+        if feat["type"] == "text":
+            if (feat.get("text") or "").strip() != \
+                    (back.get("text") or "").strip():
+                return "approximate" if declared else "SILENT"
+        if feat["type"] == "image":
+            if abs(float(feat.get("width", 0))
+                   - float(back.get("width", 0))) > 1 or \
+                    abs(float(feat.get("height", 0))
+                        - float(back.get("height", 0))) > 1:
+                return "approximate" if declared else "SILENT"
         return "exact"
     # a declared transformation (shape -> outline, path -> freedraw)
     return "approximate" if declared else "SILENT"
@@ -339,6 +353,8 @@ def run(outdir):
     doc = feature_document()
     # the backgrounds name files beside the sample: a paper pdf and
     # an image, so writers that embed them can
+    with open(os.path.join(outdir, "photo.png"), "wb") as f:
+        f.write(_png())
     paper = model.new_document("paper")
     paper["pages"][0]["page"] = {"width": 900, "height": 700}
     registry.save(paper, os.path.join(outdir, "paper.pdf"), "pdf")

@@ -184,7 +184,7 @@ def _parse_objects(data):
             deleted = fields.get(14, [0])[0] == 1 or \
                 header.get(3, [0])[0] == 1
             if not deleted:
-                out.append((kind, oid, fields, hbytes, rec))
+                out.append((kind, oid, fields, hbytes, rec, header))
             header, hbytes = {}, b""
             continue
         header, hbytes = top, rec
@@ -293,13 +293,95 @@ class Stroke:
         self.kind = kind
 
 
-def read_page(data):
-    """(strokes, count_text, count_images, opaque) of one page.
-    `opaque` holds the raw record pairs of objects the model does
-    not draw (text, images, connectors), so writing the same
-    format back is lossless."""
-    strokes, fills, texts, images, opaque = [], [], 0, 0, []
-    for kind, oid, f, hraw, braw in _parse_objects(data):
+def _point(v):
+    if not isinstance(v, (bytes, bytearray)):
+        return None
+    f = wire.parse(v)
+    x, y = f.get(1, [None])[0], f.get(2, [None])[0]
+    if isinstance(x, (int, float)) and isinstance(y, (int, float)):
+        return (float(x), float(y))
+    return None
+
+
+def _matrix(msg):
+    """(top-left, size) of a placement matrix message: fields 1 and
+    2 are point messages."""
+    f = wire.parse(msg)
+    p1, p2 = _point(f.get(1, [None])[0]), _point(f.get(2, [None])[0])
+    if p1 and p2:
+        return p1, p2
+    return None
+
+
+def _rtf_plain(rtf):
+    r"""Plain text of a Cocoa RTF document: groups the note does not
+    show dropped, escapes resolved, \par as a newline."""
+    text = rtf.decode("cp1252", "replace")
+
+    def drop_group(src, open_at):
+        depth, i = 0, open_at
+        while i < len(src):
+            if src[i] == "{":
+                depth += 1
+            elif src[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    return src[:open_at] + src[i + 1:]
+            i += 1
+        return src[:open_at]
+    for name in ("fonttbl", "colortbl", "stylesheet", "info",
+                 "pict"):
+        while True:
+            i = text.find("{\\" + name)
+            if i < 0:
+                break
+            text = drop_group(text, i)
+    text = text.replace("\\par", "\n").replace("\\line", "\n")
+    text = text.replace("\\tab", "\t")
+    text = re.sub(r"\\'([0-9a-fA-F]{2})",
+                  lambda m: bytes([int(m.group(1), 16)]).decode(
+                      "cp1252", "replace"), text)
+    text = re.sub(r"\\u(-?\d+)\??",
+                  lambda m: chr(int(m.group(1)) % 65536)
+                  if int(m.group(1)) >= 0 else
+                  chr(65536 + int(m.group(1))), text)
+    text = re.sub(r"\\[a-zA-Z]+(-?\d+)? ?", "", text)
+    text = text.replace("\\{", "{").replace("\\}", "}") \
+        .replace("\\\\", "\\")
+    text = text.replace("{", "").replace("}", "")
+    return "\n".join(l.rstrip() for l in text.splitlines()).strip()
+
+
+def _rtf_style(rtf):
+    """(font size in canvas units, colour hex) of the first run."""
+    text = rtf.decode("cp1252", "replace")
+    size = 14.0
+    m = re.search(r"\\fs(\d+)", text)
+    if m:
+        size = max(4.0, int(m.group(1)) / 2.0)
+    color = "#111111"
+    table = re.search(r"\\colortbl;(.*?)}", text, re.S)
+    cf = re.search(r"\\cf(\d+)", text)
+    if table and cf:
+        entries = re.findall(r"\\red(\d+)\\green(\d+)\\blue(\d+)",
+                             table.group(1))
+        idx = int(cf.group(1)) - 1
+        if 0 <= idx < len(entries):
+            color = "#%02x%02x%02x" % tuple(
+                int(v) for v in entries[idx])
+    return size, color
+
+
+def read_page(data, attachments=None, save_image=None):
+    """(strokes, count_text, image elements, opaque, lost images)
+    of one page. Images are extracted as files through
+    `save_image`; `opaque` holds the raw record pairs of every
+    unmodeled object, so a same-format write loses nothing."""
+    strokes, fills, texts, images, opaque = [], [], [], [], []
+    lost_images = 0
+    texts_lost = 0
+    attachments = attachments or {}
+    for kind, oid, f, hraw, braw, hfields in _parse_objects(data):
         if kind == 7:
             color = _rgba(f.get(4, [None])[0]) or (0.0, 0.0, 0.0, 1.0)
             dx = dy = 0.0
@@ -344,11 +426,52 @@ def read_page(data):
                                   kind="pencil" if pencil else "pen"))
         elif kind == 9:
             fills.append(f)
-        elif kind in (8, 21, 12):
-            texts += 1
+        elif kind == 8:
+            rtf = None
+            for v in f.values():
+                for x in v:
+                    if isinstance(x, (bytes, bytearray)) \
+                            and b"\\rtf1" in x:
+                        rtf = bytes(x)
+                        break
+            mat = _matrix(f.get(2, [None])[0]) \
+                if isinstance(f.get(2), list) else None
+            if rtf and mat:
+                size, color = _rtf_style(rtf)
+                texts.append({
+                    "id": oid or "text",
+                    "x": mat[0][0], "y": mat[0][1],
+                    "width": mat[1][0], "height": mat[1][1],
+                    "text": _rtf_plain(rtf),
+                    "fontSize": size, "color": color,
+                })
+            else:
+                texts_lost += 1
+                opaque.append((hraw, braw))
+        elif kind in (21, 12):
+            texts_lost += 1
             opaque.append((hraw, braw))
         elif kind == 1:
-            images += 1
+            mat = _matrix(f.get(2, [None])[0]) \
+                if isinstance(f.get(2), list) else None
+            uuid = None
+            for hf in (7, 4):
+                u = uuid_of(hfields.get(hf, [None])[0])
+                if u:
+                    uuid = u
+                    break
+            blob = attachments.get(uuid or "")
+            if mat and blob and save_image:
+                fname = save_image(blob)
+                if fname:
+                    images.append({"x": mat[0][0], "y": mat[0][1],
+                                   "width": mat[1][0],
+                                   "height": mat[1][1],
+                                   "file": fname, "id": oid})
+                else:
+                    lost_images += 1
+            else:
+                lost_images += 1
             opaque.append((hraw, braw))
         elif kind == 22:
             opaque.append((hraw, braw))
@@ -365,7 +488,7 @@ def read_page(data):
         if rgba is not None:
             st.fill = rgba
     strokes.reverse()       # the file lists topmost first
-    return strokes, texts, images, opaque
+    return strokes, texts, images, opaque, lost_images, texts_lost
 
 
 def pdf_page_size(data, index=0):

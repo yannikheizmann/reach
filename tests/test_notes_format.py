@@ -47,7 +47,8 @@ def random_doc(rng, pages=None):
                            (595, 842)])
         els = []
         for i in range(rng.randint(0, 8)):
-            t = rng.choice(model.ELEMENT_TYPES)
+            t = rng.choice([x for x in model.ELEMENT_TYPES
+                            if x != "image"])
             col = rng.choice(COLORS)
             op = rng.choice([100, 100, 55, 30])
             e = {"id": "e%d-%d" % (p, i), "type": t,

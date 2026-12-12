@@ -38,7 +38,7 @@
  *     sleeps grey until the next story. The reader always wins;
  *     the published state says which way it stands.
  */
-import { sceneSnapshot, drawElement } from "./scene.js";
+import { sceneSnapshot, drawElement, preloadImages } from "./scene.js";
 
 export class Session {
   /** @param ctx the kernel ctx {bus, app, els, ...} */
@@ -299,6 +299,7 @@ export class Session {
             ctx.drawImage(img, 0, 0, cv.width, cv.height);
           }
         } catch (err) { /* blank paper */ }
+        await preloadImages(pg0.elements || []);
         ctx.save();
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
         ctx.beginPath();

@@ -34,7 +34,7 @@ KIND = "reach-notes"
 
 #: the element kinds the renderers draw
 ELEMENT_TYPES = ("freedraw", "path", "rectangle", "diamond",
-                 "ellipse", "line", "arrow", "text")
+                 "ellipse", "line", "arrow", "text", "image")
 
 #: fields every element needs, and the fields each kind needs
 _REQ = ("id", "type")
@@ -47,6 +47,7 @@ _REQ_BY_TYPE = {
     "text": ("x", "y", "text"),
     "line": ("points",),
     "arrow": ("points",),
+    "image": ("x", "y", "width", "height", "file"),
 }
 
 
@@ -114,6 +115,14 @@ def normalize_element(e, where):
             _color(out[f], f, where)
     if out["type"] == "text" and not isinstance(out["text"], str):
         raise NoteError("%s: a text element carries text" % where)
+    if out["type"] == "image":
+        if not isinstance(out.get("file"), str) or not out["file"]:
+            raise NoteError("%s: an image element names its file"
+                            % where)
+        for f in ("width", "height"):
+            if not out.get(f):
+                raise NoteError("%s: an image element has size"
+                                % where)
     return out
 
 

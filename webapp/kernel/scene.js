@@ -39,6 +39,28 @@ export const dist = (ax, ay, bx, by) => Math.hypot(bx - ax, by - ay);
 export const A3 = Object.freeze({ size: "A3", width: 1123,
                                   height: 1587 });
 
+//: src -> loaded image, filled by preloadImages()
+const readyImages = new Map();
+
+/** Load every image an element list names, once; resolves when
+ *  they are decoded (a missing file resolves as null and draws
+ *  nothing). */
+export function preloadImages(els) {
+  const srcs = [...new Set((els || [])
+    .filter(e => e.type === "image" && e.file)
+    .map(e => e.file))];
+  return Promise.all(srcs.map(src => {
+    if (readyImages.has(src)) return readyImages.get(src);
+    const img = new Image();
+    const p = new Promise(res => {
+      img.onload = () => res(img);
+      img.onerror = () => res(null);
+    }).then(i => { if (i) readyImages.set(src, i); return i; });
+    img.src = src;
+    return p;
+  }));
+}
+
 export function pageOf(scene) {
   const p = scene && scene.page;
   if (p && +p.width > 40 && +p.height > 40)
@@ -252,6 +274,19 @@ export function drawElement(ctx, e, face) {
     if (e.backgroundColor !== "transparent"
         && e.backgroundColor !== "none") ctx.fill();
     ctx.stroke();
+  } else if (e.type === "image") {
+    const img = readyImages.get(e.file);
+    if (img) {
+      ctx.save();
+      ctx.translate(e.x, e.y);
+      if (e.angle) {
+        ctx.translate(e.width / 2, e.height / 2);
+        ctx.rotate(e.angle);
+        ctx.translate(-e.width / 2, -e.height / 2);
+      }
+      ctx.drawImage(img, 0, 0, e.width, e.height);
+      ctx.restore();
+    }
   } else if (e.type === "text") {
     ctx.fillStyle = e.strokeColor;
     ctx.font = `${e.fontSize}px ${face}`;
