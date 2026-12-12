@@ -531,9 +531,9 @@ def _list_definitions(pages):
                              if "listoverridetable" in g[:60]), None)
             if not override:
                 continue
-            for m in re.finditer(r"\\listid(\d+)\\ls(\d+)",
-                                 override):
-                found[int(m.group(2))] = (table, override)
+            for m in re.finditer(r"\\listid(\d+)(.*?)\\ls(\d+)",
+                                 override, re.S):
+                found[int(m.group(3))] = (table, override)
     return found
 
 
@@ -543,8 +543,9 @@ def _textbox_lists(e, definitions):
     lists = list(e.get("rtfLists") or [])
     defined = set()
     for group in lists:
-        for m in re.finditer(r"\\listid(\d+)\\ls(\d+)", group):
-            defined.add(int(m.group(2)))
+        for m in re.finditer(r"\\listid(\d+)(.*?)\\ls(\d+)",
+                             group, re.S):
+            defined.add(int(m.group(3)))
     used = {int(r["listId"]) for r in e.get("runs") or []
             if r.get("listId") is not None}
     for ls in used:
