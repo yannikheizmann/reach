@@ -311,6 +311,13 @@ class Xournal(Adapter):
                 st = ET.SubElement(layer, "stroke", attrs)
                 st.text = " ".join("%.6f %.6f" % (p[0], p[1])
                                    for p in pts)
+                if e["type"] == "arrow":
+                    from ._draw import arrow_head_strokes
+                    for head in arrow_head_strokes(
+                            pts, e.get("strokeWidth")):
+                        hs = ET.SubElement(layer, "stroke", attrs)
+                        hs.text = " ".join("%.6f %.6f" % (p[0], p[1])
+                                           for p in head)
             import base64
             for o in page.get("opaque") or []:
                 if o.get("vendor") != "xournal":

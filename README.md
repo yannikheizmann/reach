@@ -337,6 +337,9 @@ Agents that write projects follow the `reach-author` skill in
 - [Reading the graph](https://yannikheizmann.github.io/reach/webapp.html):
   the canvas, search, the rail, the pane, and deep links.
 - [Format specification](FORMAT.md): the concise reference.
+- [The `.reachnotes` specification](docs/reachnotes-spec.md):
+  the normative model, the vendor object bucket, the fidelity
+  contract and the adapter interface.
 - [Notes adapters](docs/notes-adapters.md): the `.reachnotes`
   interchange document, its fidelity rulebook, and
   `reach-notes` (inspect or convert any note file, with the

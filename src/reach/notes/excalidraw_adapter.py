@@ -188,6 +188,21 @@ class Excalidraw(Adapter):
                                 "opacity": e.get("opacity", 100),
                                 "status": "saved", "scale": [1, 1]})
                     continue
+                if e["type"] == "path" and e.get("shape") in (
+                        "rectangle", "ellipse", "diamond"):
+                    from ._draw import bounds_of
+                    bx, by, bw, bh = bounds_of(e.get("points"))
+                    els.append({
+                        "type": e["shape"], "id": e["id"],
+                        "x": bx, "y": by, "width": bw, "height": bh,
+                        "angle": e.get("angle", 0),
+                        "strokeColor": e["strokeColor"],
+                        "backgroundColor": e.get(
+                            "backgroundColor", "transparent"),
+                        "strokeWidth": e["strokeWidth"],
+                        "opacity": e.get("opacity", 100),
+                        "fillStyle": "solid"})
+                    continue
                 if e["type"] in ("path",):
                     out = {"type": "freedraw", "id": e["id"],
                            "x": e["x"], "y": e["y"],

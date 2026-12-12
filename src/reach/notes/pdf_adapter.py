@@ -197,6 +197,13 @@ def _ops_for_page(page, H, gstates, images, elem_images=None):
     elem_images = elem_images or {}
     for e in page.get("elements") or []:
         t = e["type"]
+        if t == "path" and e.get("shape") in ("rectangle", "ellipse",
+                                              "diamond"):
+            from ._draw import bounds_of
+            bx, by, bw, bh = bounds_of(e.get("points"))
+            e = dict(e, type=e["shape"], x=bx, y=by, width=bw,
+                     height=bh)
+            t = e["type"]
         if t == "image":
             name = elem_images.get(e["id"])
             if not name:
@@ -314,6 +321,40 @@ def _ops_for_page(page, H, gstates, images, elem_images=None):
     return ops
 
 
+def _background_elements(paper, page_no, save_dir, prefix):
+    """(elements, extracted images) of a paper pdf's page, or
+    ([], 0) when it cannot be read."""
+    with open(paper, "rb") as f:
+        raw = f.read()
+    pages, objs = _page_tree(raw)
+    if not pages:
+        return [], 0
+    idx = min(max(1, int(page_no or 1)), len(pages)) - 1
+    _n, body = pages[idx]
+    H = _page_parts(body, objs)[1]
+    cfield = re.search(rb"/Contents\s*(\[(.*?)\]|(\d+)\s+0\s+R)",
+                       body, re.S)
+    refs = []
+    if cfield:
+        if cfield.group(2) is not None:
+            refs = _refs(cfield.group(2))
+        elif cfield.group(3):
+            refs = [int(cfield.group(3))]
+    content = b"\n".join(_stream_of(objs, r) for r in refs)
+    imgs = _page_images(raw, body, objs)
+    counter = [0]
+
+    def saver(name, data, mime):
+        ext = ".jpg" if "jpeg" in mime else ".png"
+        counter[0] += 1
+        fname = "%s-img%d%s" % (prefix, counter[0], ext)
+        with open(os.path.join(save_dir, fname), "wb") as f:
+            f.write(data)
+        return fname
+    els, _lost = _unflatten(content, H, imgs, saver)
+    return els, counter[0]
+
+
 def write_pdf(doc, path):
     """Write the document as a PDF; returns a fidelity report."""
     report = Report("pdf")
@@ -354,9 +395,37 @@ def write_pdf(doc, path):
         W = float(page["page"]["width"])
         H = float(page["page"]["height"])
         gstates = {}
+        # a pdf-page background is redrawn as vector elements, so
+        # foreign viewers see the paper too (the page's canonical
+        # document still rides in the comment)
+        draw_page = page
+        bg = page.get("background") or {}
+        if bg.get("type") == "pdf" and bg.get("file"):
+            paper = os.path.join(os.path.dirname(
+                os.path.abspath(path)), bg["file"])
+            if not os.path.isfile(paper):
+                report.lost("pdf background", "the paper file %r is "
+                            "not beside the output" % bg["file"])
+            if os.path.isfile(paper):
+                bg_els, bg_imgs = _background_elements(
+                    paper, bg.get("page", 1),
+                    os.path.dirname(os.path.abspath(path)),
+                    "paper-p%d" % (i + 1))
+                if bg_els:
+                    # the paper's own size may differ from the page
+                    draw_page = {"page": page["page"],
+                                 "background": None,
+                                 "elements": bg_els
+                                 + list(page.get("elements") or [])}
+                    report.approx("pdf background", "the paper page "
+                                  "is redrawn as vector elements (%d)"
+                                  % len(bg_els))
+                else:
+                    report.lost("pdf background", "the paper page "
+                                "holds no drawable content")
         # per-element images embed like backgrounds
         elem_images = {}
-        for e in page.get("elements") or []:
+        for e in draw_page.get("elements") or []:
             if e.get("type") != "image" or not e.get("file"):
                 continue
             src = os.path.join(os.path.dirname(os.path.abspath(path)),
@@ -379,7 +448,7 @@ def write_pdf(doc, path):
                 + b"\nendstream")
             image_objs[name] = obj
             elem_images[e["id"]] = name
-        ops = _ops_for_page(page, H, gstates,
+        ops = _ops_for_page(draw_page, H, gstates,
                             {f: (v[0], None)
                              for f, v in image_names.items()},
                             elem_images)
@@ -426,11 +495,6 @@ def write_pdf(doc, path):
     if opaque:
         report.lost("opaque objects", "%d vendor object(s) have no "
                     "mapping in PDF" % opaque)
-    if any((p.get("background") or {}).get("type") == "pdf"
-           for p in doc["pages"]):
-        report.lost("pdf page background",
-                    "not drawn in foreign viewers (no page merger); "
-                    "kept for reach's round trip")
     return report
 
 
@@ -720,6 +784,69 @@ def _unflatten(raw, height, images=None, save_image=None):
     return els, lost_images
 
 
+def _objects(raw):
+    objs = {}
+    for m in re.finditer(rb"(\d+)\s+0\s+obj(.*?)endobj", raw,
+                         re.S):
+        objs[int(m.group(1))] = m.group(2)
+    return objs
+
+
+def _refs(raw_field):
+    return [int(n) for n in re.findall(rb"(\d+)\s+0\s+R",
+                                       raw_field or b"")]
+
+
+def _page_tree(raw, objs=None):
+    """Every page object of the document, in order, as full object
+    bodies (following /Pages /Kids). Falls back to scanning for
+    /Type /Page when the tree cannot be walked."""
+    objs = objs or _objects(raw)
+    root = next((i for i, b in objs.items()
+                 if re.search(rb"/Type\s*/Catalog\b", b)), None)
+    pages = []
+
+    def walk(n, depth=0):
+        if depth > 12 or n not in objs:
+            return
+        body = objs[n]
+        if re.search(rb"/Type\s*/Pages\b", body):
+            kids = re.search(rb"/Kids\s*\[(.*?)\]", body, re.S)
+            for k in _refs(kids.group(1) if kids else b""):
+                walk(k, depth + 1)
+        elif re.search(rb"/Type\s*/Page\b", body):
+            pages.append((n, body))
+    if root is not None:
+        walk(root)
+    if not pages:
+        pages = [(n, b) for n, b in objs.items()
+                 if re.search(rb"/Type\s*/Page\b", b)]
+    return pages, objs
+
+
+def _page_parts(body, objs):
+    """(width, height) of a page object."""
+    m = re.search(rb"/MediaBox\s*\[\s*(-?[\d.]+)\s+"
+                  rb"(-?[\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]",
+                  body)
+    if not m:
+        return 595.0, 842.0
+    return (float(m.group(3)) - float(m.group(1)),
+            float(m.group(4)) - float(m.group(2)))
+
+
+def _stream_of(objs, n):
+    body = objs.get(n) or b""
+    m = re.search(rb"stream\r?\n(.*?)\r?\nendstream", body, re.S)
+    if not m:
+        return b""
+    data = m.group(1)
+    try:
+        return zlib.decompress(data)
+    except zlib.error:
+        return data
+
+
 def _page_content(raw):
     """The first page's content stream(s), decoded."""
     objs = {}
@@ -761,14 +888,13 @@ def _png_from_rgb(w, h, rgb):
             + chunk(b"IEND", b""))
 
 
-def _page_images(raw):
-    """{name: (bytes, mime)} of the first page's image XObjects."""
-    objs = {}
-    for m in re.finditer(rb"(\d+)\s+0\s+obj(.*?)endobj", raw,
-                         re.S):
-        objs[int(m.group(1))] = m.group(2)
-    page = next((b for b in objs.values()
-                 if re.search(rb"/Type\s*/Page\b", b)), b"")
+def _page_images(raw, page=None, objs=None):
+    """{name: (bytes, mime)} of a page's image XObjects."""
+    if objs is None:
+        objs = _objects(raw)
+    if page is None:
+        page = next((b for b in objs.values()
+                     if re.search(rb"/Type\s*/Page\b", b)), b"")
     out = {}
     for name, ref in re.findall(
             rb"/([A-Za-z0-9]+)\s+(\d+)\s+0\s+R",
@@ -838,6 +964,69 @@ class PDFAdapter(Adapter):
                               "ignored; what they see is the drawn "
                               "page")
                 return doc, report
+        # a foreign pdf: every page's content stream unflattened,
+        # with the pdf itself as each page's background
+        pages_objs, objs = _page_tree(raw)
+        if not pages_objs:
+            pages_objs = [(None, b"")]
+        base = os.path.splitext(os.path.basename(path))[0]
+        out_pages = []
+        lost_images = 0
+        extracted = 0
+        element_count = 0
+        for pno, (_num, body) in enumerate(pages_objs, 1):
+            W, H = _page_parts(body, objs)
+            cfield = re.search(
+                rb"/Contents\s*(\[(.*?)\]|(\d+)\s+0\s+R)", body,
+                re.S)
+            refs = []
+            if cfield:
+                if cfield.group(2) is not None:
+                    refs = _refs(cfield.group(2))
+                elif cfield.group(3):
+                    refs = [int(cfield.group(3))]
+            content = b"\n".join(_stream_of(objs, r) for r in refs)
+            imgs = _page_images(raw, body, objs)
+            counter = [0]
+
+            def save_image(name, data, mime, pno=pno, counter=counter):
+                ext = ".jpg" if "jpeg" in mime else ".png"
+                counter[0] += 1
+                fname = "%s-p%d-img%d%s" % (base, pno, counter[0], ext)
+                with open(os.path.join(os.path.dirname(
+                        os.path.abspath(path)), fname), "wb") as f:
+                    f.write(data)
+                return fname
+            els, p_lost = _unflatten(content, H, imgs, save_image)
+            extracted += counter[0]
+            lost_images += p_lost
+            element_count += len(els)
+            out_pages.append({
+                "page": {"width": W, "height": H},
+                "background": {"type": "pdf",
+                               "file": os.path.basename(path),
+                               "page": pno},
+                "elements": els,
+            })
+        report.exact("pages", "%d page(s) read from the page tree"
+                     % len(out_pages))
+        report.approx("paths", "%d element(s) read from the content "
+                      "streams: lines, curves and rectangles as "
+                      "strokes or fills" % element_count)
+        report.approx("identity", "a pdf holds paths, not objects: "
+                      "ids, pressure and object types are inferred")
+        report.approx("text", "runs as text, at their recorded "
+                      "position and size")
+        if extracted:
+            report.exact("images", "%d embedded image(s) extracted "
+                         "as image elements" % extracted)
+        if lost_images:
+            report.lost("images", "%d embedded image(s) could not be "
+                        "extracted" % lost_images)
+        doc = model.validate({
+            "type": model.KIND, "version": model.VERSION,
+            "pages": out_pages})
+        return doc, report
         # a foreign pdf: its first content stream unflattened over
         # the pdf as background, so paths and text are editable
         m = re.search(rb"/MediaBox\s*\[\s*(-?[\d.]+)\s+"

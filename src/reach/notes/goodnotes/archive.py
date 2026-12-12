@@ -256,6 +256,7 @@ def shape_outline(geometry):
                 pts.append((a * p0[0] + bb * p1[0] + c * p2[0],
                             a * p0[1] + bb * p1[1] + c * p2[1]))
             closed = False
+    shape_kind = None
     for field_no, kind in ((3, "rect"), (4, "ellipse")):
         msg = f.get(field_no, [None])[0]
         if pts is None and isinstance(msg, (bytes, bytearray)):
@@ -276,17 +277,20 @@ def shape_outline(geometry):
                          for i in range(73)]
             pts = _transform(local, centre, rot)
             closed = True
+            shape_kind = kind
     if not pts:
         return None
     w = f.get(15, [None])[0]
     w = w if isinstance(w, (int, float)) and 0.05 < w < 200 \
         else _SHAPE_DEFAULT_WIDTH
-    return pts, bool(closed), float(w)
+    return pts, bool(closed), float(w), shape_kind
 
 
 class Stroke:
-    def __init__(self, sid, paths, color, fill=None, kind="pen"):
+    def __init__(self, sid, paths, color, fill=None, kind="pen",
+                 shape=None):
         self.id = sid
+        self.shape = shape
         self.paths = paths          # [[(x, y, width), ...], ...]
         self.color = color          # (r, g, b, a) floats
         self.fill = fill
@@ -396,10 +400,10 @@ def read_page(data, attachments=None, save_image=None):
             if isinstance(geom, (bytes, bytearray)) and geom:
                 out = shape_outline(bytes(geom))
                 if out:
-                    pts, closed, w = out
+                    pts, closed, w, shape_kind = out
                     strokes.append(Stroke(
                         oid, [[(x + dx, y + dy, w) for x, y in pts]],
-                        color))
+                        color, shape=shape_kind))
                     continue
             blob = None
             for v in f.get(2, []):

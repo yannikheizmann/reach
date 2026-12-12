@@ -127,6 +127,10 @@ def read_document(path):
                     "points": pts,
                     "widths": widths,
                 }
+                if getattr(s, "shape", None) == "rect":
+                    el["shape"] = "rectangle"
+                elif getattr(s, "shape", None) == "ellipse":
+                    el["shape"] = "ellipse"
                 if s.fill is not None:
                     el["type"] = "path"
                     el["closed"] = True
@@ -387,7 +391,20 @@ def write_document(doc, path):
                     continue
             # the file lists objects topmost first; the reader
             # reverses to paint order, so write ours reversed
+            from .._draw import arrow_head_strokes
+            elements_out = []
             for e in reversed(page["elements"]):
+                elements_out.append(e)
+                if e.get("type") == "arrow":
+                    for head in arrow_head_strokes(
+                            e.get("points"), e.get("strokeWidth")):
+                        h = dict(e)
+                        h.update({"type": "freedraw",
+                                  "points": head,
+                                  "widths": [float(e.get(
+                                      "strokeWidth") or 1)] * 2})
+                        elements_out.append(h)
+            for e in elements_out:
                 pts = _element_points(e)
                 if not pts:
                     continue
@@ -494,7 +511,7 @@ def write_document(doc, path):
     report.approx("dots", "a one-point stroke is written as a "
                   "hundredth-of-a-point segment")
     report.approx("lines/arrows", "a line or arrow is written as "
-                  "its polyline; the head is drawn by reach only")
+                  "its polyline; the head as two short strokes")
     report.exact("document", "index and event log written")
     return report
 
