@@ -40,7 +40,9 @@ class Units(unittest.TestCase):
     def test_rtf_control_words_do_not_eat_words(self):
         rtf = (b"{\\rtf1\\pard\\sl-400 hello"
                b"\\par world\\pardirnatural}")
-        self.assertEqual(archive._rtf_plain(rtf), "hello\nworld")
+        runs = archive._rtf_runs(rtf)
+        self.assertEqual("".join(r["text"] for r in runs),
+                         "hello\nworld")
 
     def test_tpl_constant_and_pressure_paths(self):
         pts = [[0, 0], [10, 10], [20, 5]]
