@@ -121,7 +121,7 @@ Mapping:
 | filled shape (outline `f9` plus fill `f7`) | `path`, closed, with fill colour and alpha | exact |
 | recognised shape without a fill (`f9` geometry) | `path` with its `shape` hint (rectangle, ellipse, polygon) | exact |
 | connector (kind 22, straight or elbow) | `arrow` with its route, colour and width | exact |
-| text box (kind 8, Cocoa RTF) | `text` with content, size and colour | approximate |
+| text box (kind 8, Cocoa RTF) | `text` with `runs`: content, size, colour, font, bold, italic, underline and strike | exact |
 | text object (kind 21, Cocoa run blob) | `text` with `runs`: content, colour, size, font, bold, italic, underline, strike, list and alignment | exact |
 | "start typing" paragraph (kind 12, RTF, no geometry) | `text` laid out in reading order below the page's first line | approximate |
 | image placements (attachment and matrix) | `image` with its file, position and size | exact |
@@ -211,8 +211,10 @@ a placement matrix (exact both ways); PDF images are XObjects
 (embedded on write, extracted from a `Do` on read); Xournal++
 images are the format's own `<image>`; Excalidraw images ride in
 its `files` map. GoodNotes typed text is read from its Cocoa RTF
-text boxes (text, size, colour, box) and written back as one,
-which the report marks as an approximation of the app's own box.
+text boxes through a run parser (style stack, font and colour
+tables, escapes) and written back as a native kind-21 run object,
+so weight, slant, underline, strike, colour, size and font survive
+a same-format round trip.
 
 Remaining limits: object ids are not preserved across formats
 (geometry, widths and colours are), though a same-format

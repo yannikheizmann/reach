@@ -284,6 +284,61 @@ class Codec(unittest.TestCase):
                 run.get("font") or "", run.get("list") or "",
                 run.get("align") or "left")
 
+    def _inject_rtf_text(self, path, oid):
+        rtf = (b"{\\rtf1\\ansi\\deff0{\\fonttbl"
+               b"{\\f0\\fswiss Helvetica;}{\\f1 Georgia;}}"
+               b"{\\colortbl;\\red30\\green30\\blue30;"
+               b"\\red200\\green30\\blue40;}"
+               b"\\f0\\fs32\\cf1 plain {\\b bold} "
+               b"{\\i italic} {\\ul underline} {\\strike strike} "
+               b"{\\f1\\fs40\\cf2 red}\\par}")
+        body = (wire.field_bytes(1, oid)
+                + wire.field_bytes(2, wire.field_bytes(
+                    1, self._point(90.0, 90.0))
+                    + wire.field_bytes(2, self._point(420.0, 60.0)))
+                + wire.field_bytes(3, rtf))
+        self._append(path, self._header(oid), wire.field_bytes(8, body))
+
+    def test_rtf_styles_are_read_and_written_as_runs(self):
+        import zipfile
+        doc = _sample_doc(random.Random(6))
+        p = self.path("a.goodnotes")
+        notes.save(doc, p, "goodnotes")
+        oid = "CCCCCCCC-DDDD-EEEE-FFFF-000000000000"
+        self._inject_rtf_text(p, oid)
+        back, rep = notes.load(p, "goodnotes")
+        texts = [e for e in back["pages"][0]["elements"]
+                 if e["type"] == "text" and "plain" in (e.get("text") or "")]
+        self.assertEqual(len(texts), 1)
+        runs = texts[0]["runs"]
+        self.assertEqual([r["text"] for r in runs],
+                         ["plain ", "bold", " ", "italic", " ",
+                          "underline", " ", "strike", " ", "red"])
+        self.assertTrue(runs[1]["bold"])
+        self.assertTrue(runs[3]["italic"])
+        self.assertTrue(runs[5]["underline"])
+        self.assertTrue(runs[7]["strike"])
+        self.assertEqual(runs[9]["color"], "#c81e28")
+        self.assertEqual(runs[9]["font"], "Georgia")
+        self.assertAlmostEqual(runs[9]["size"], 20.0, 1)
+        self.assertIn("text style",
+                      [e["capability"] for e in rep.entries])
+        before = [self._run_key(r) for r in runs]
+
+        q = self.path("b.goodnotes")
+        notes.save(back, q, "goodnotes")
+        with zipfile.ZipFile(q) as z:
+            page = sorted(n for n in z.namelist()
+                          if n.startswith("notes/"))[0]
+            kinds = [k for k, oid2, f, h, b, hf
+                     in archive._parse_objects(z.read(page))]
+        self.assertIn(21, kinds)
+        again, _ = notes.load(q, "goodnotes")
+        texts2 = [e for e in again["pages"][0]["elements"]
+                  if e["type"] == "text" and "plain" in (e.get("text") or "")]
+        self.assertEqual([self._run_key(r)
+                          for r in texts2[0]["runs"]], before)
+
     def test_rich_runs_are_written_as_native_text(self):
         import zipfile
         doc = _sample_doc(random.Random(4))

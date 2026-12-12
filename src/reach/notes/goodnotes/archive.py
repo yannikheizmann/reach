@@ -389,6 +389,202 @@ def _rtf_style(rtf):
     return size, color
 
 
+def _rtf_group(text, start):
+    """(end index, the group) of the brace group starting at `start`."""
+    depth = 0
+    i = start
+    while i < len(text):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return i + 1, text[start:i + 1]
+        i += 1
+    return len(text), text[start:]
+
+
+def _rtf_destination(text, name):
+    """(start, end) of a destination group ``{\name ...}``, or None."""
+    needle = "{\\" + name
+    i = text.find(needle)
+    if i < 0:
+        return None
+    j, _ = _rtf_group(text, i)
+    return i, j
+
+
+def _rtf_tables(text):
+    """(fonts, colours, text) with the font and colour tables read and
+    every destination the page does not show removed."""
+    fonts = {}
+    group = _rtf_destination(text, "fonttbl")
+    if group:
+        table = text[group[0]:group[1]]
+        for m in re.finditer(r"\{\\f(\d+)([^{}]*);", table):
+            name = re.sub(r"\\[a-zA-Z]+-?\d* ?", "",
+                          m.group(2)).strip()
+            if name:
+                fonts[int(m.group(1))] = name
+    colors = ["#000000"]
+    group = _rtf_destination(text, "colortbl")
+    if group:
+        table = text[group[0]:group[1]]
+        for m in re.finditer(r"\\red(\d+)\\green(\d+)\\blue(\d+)",
+                             table):
+            colors.append("#%02x%02x%02x" % tuple(
+                min(255, int(v)) for v in m.groups()))
+    for name in ("fonttbl", "colortbl", "stylesheet", "info", "pict",
+                 "listtext", "expandedcolortbl"):
+        while True:
+            group = _rtf_destination(text, name)
+            if not group:
+                break
+            text = text[:group[0]] + text[group[1]:]
+    while True:
+        i = text.find("{\\*")
+        if i < 0:
+            break
+        end, _ = _rtf_group(text, i)
+        text = text[:i] + text[end:]
+    return fonts, colors, text
+
+
+def _rtf_runs(rtf):
+    """The styled runs of a Cocoa RTF document: a style stack for
+    bold, italic, underline, strike, size, colour, font and
+    alignment, the font and colour tables resolved, escapes decoded.
+    Returns a list of run dicts, or [] for no text."""
+    fonts, colors, text = _rtf_tables(rtf.decode("cp1252", "replace"))
+    base = {"bold": False, "italic": False, "underline": False,
+            "strike": False, "size": 14.0, "color": "#111111",
+            "font": None, "align": "left"}
+    stack = [dict(base)]
+    runs = []
+    at_start = True
+
+    def key(st):
+        return (st["bold"], st["italic"], st["underline"],
+                st["strike"], st["size"], st["color"], st["font"])
+
+    def emit(piece):
+        nonlocal at_start
+        if not piece:
+            return
+        st = stack[-1]
+        k = key(st)
+        if runs and runs[-1]["_key"] == k:
+            runs[-1]["text"] += piece
+        else:
+            run = {"text": piece, "_key": k,
+                   "bold": st["bold"], "italic": st["italic"],
+                   "underline": st["underline"], "strike": st["strike"],
+                   "size": st["size"], "color": st["color"]}
+            if st["font"]:
+                run["font"] = st["font"]
+            if at_start and st["align"] != "left":
+                run["align"] = st["align"]
+            runs.append(run)
+        at_start = piece.endswith("\n")
+
+    def apply(word, param):
+        st = stack[-1]
+        if word in ("b", "i", "ul", "strike", "strikedl"):
+            name = {"b": "bold", "i": "italic", "ul": "underline",
+                    "strike": "strike", "strikedl": "strike"}[word]
+            st[name] = param != 0
+        elif word == "ulnone":
+            st["underline"] = False
+        elif word == "plain":
+            stack[-1] = dict(base)
+        elif word == "fs" and param is not None:
+            st["size"] = max(1.0, param / 2.0)
+        elif word == "cf" and param is not None:
+            st["color"] = colors[param] if 0 < param < len(colors) \
+                else "#111111"
+        elif word == "f" and param is not None:
+            st["font"] = fonts.get(param)
+        elif word in ("qc", "qr", "ql"):
+            st["align"] = {"qc": "center", "qr": "right",
+                           "ql": "left"}[word]
+        elif word == "par" or word == "line":
+            emit("\n")
+        elif word == "tab" or word == "~":
+            emit("\t")
+
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "{":
+            stack.append(dict(stack[-1]))
+            i += 1
+        elif ch == "}":
+            if len(stack) > 1:
+                stack.pop()
+            i += 1
+        elif ch == "\\":
+            j = i + 1
+            if j >= n:
+                break
+            c = text[j]
+            if c in "\\{}":
+                emit(c)
+                i = j + 1
+            elif c == "'":
+                hexpair = text[j + 1:j + 3]
+                try:
+                    emit(bytes([int(hexpair, 16)]).decode(
+                        "cp1252", "replace"))
+                except ValueError:
+                    pass
+                i = j + 3
+            elif c in "~-":
+                if c == "~":
+                    emit("\u00a0")
+                i = j + 1
+            elif c == "_":
+                emit("\u2011")
+                i = j + 1
+            elif c.isalpha():
+                k = j
+                while k < n and text[k].isalpha():
+                    k += 1
+                word = text[j:k]
+                sign = 1
+                if k < n and text[k] == "-":
+                    sign, k = -1, k + 1
+                start = k
+                while k < n and text[k].isdigit():
+                    k += 1
+                param = sign * int(text[start:k]) if k > start else None
+                if k < n and text[k] == " ":
+                    k += 1
+                if word == "u" and param is not None:
+                    emit(chr(param % 65536))
+                    if k < n and text[k] == "?":
+                        k += 1
+                else:
+                    apply(word, param)
+                i = k
+            else:
+                i = j + 1
+        else:
+            j = i
+            while j < n and text[j] not in "\\{}":
+                j += 1
+            emit(text[i:j])
+            i = j
+    if runs:
+        runs[0]["text"] = runs[0]["text"].lstrip()
+        while runs and not runs[-1]["text"].strip():
+            runs.pop()
+        if runs:
+            runs[-1]["text"] = runs[-1]["text"].rstrip()
+        for run in runs:
+            run.pop("_key", None)
+    return [r for r in runs if r["text"]]
+
+
 def _anchor(v):
     if not isinstance(v, (bytes, bytearray)):
         return None
@@ -761,14 +957,16 @@ def read_page(data, attachments=None, save_image=None):
                         break
             mat = _matrix(f.get(2, [None])[0]) \
                 if isinstance(f.get(2), list) else None
-            if rtf and mat:
-                size, color = _rtf_style(rtf)
+            runs = _rtf_runs(rtf) if rtf else []
+            if runs and mat:
                 items.append(("text", {
                     "id": oid or "text",
                     "x": mat[0][0], "y": mat[0][1],
                     "width": mat[1][0], "height": mat[1][1],
-                    "text": _rtf_plain(rtf),
-                    "fontSize": size, "color": color,
+                    "text": "".join(r["text"] for r in runs),
+                    "fontSize": runs[0].get("size") or 14.0,
+                    "color": runs[0].get("color") or "#111111",
+                    "runs": runs,
                 }))
             else:
                 texts_lost += 1
