@@ -65,6 +65,7 @@ def read_document(path):
     attachments = {n.split("/")[-1]: z.read(n)
                    for n in names if n.startswith("attachments/")}
     pages, lost_text, lost_images, arrows_read = [], 0, 0, 0
+    texts_read = 0
     paper_files = {}
     with open(path, "rb") as f:
         source = f.read()
@@ -94,6 +95,7 @@ def read_document(path):
         lost_text += texts_lost
         lost_images += images_lost
         arrows_read += sum(1 for k, _r in items if k == "arrow")
+        texts_read += sum(1 for k, _r in items if k == "text")
         canvas = m.canvas
         size = _paper_size(attachments, m) or canvas
         if not size:
@@ -223,6 +225,10 @@ def read_document(path):
     if arrows_read:
         report.exact("arrows", "%d connector(s) read as arrows with "
                      "their route, colour and width" % arrows_read)
+    if texts_read:
+        report.approx("text", "%d text object(s) read: content, size "
+                      "and colour; formatting as plain text and list "
+                      "markers" % texts_read)
     if paper_files:
         report.approx("paper", "the paper PDF is referenced as the "
                       "page background")

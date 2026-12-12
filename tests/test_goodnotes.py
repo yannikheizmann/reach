@@ -37,6 +37,11 @@ class Units(unittest.TestCase):
         self.assertTrue(lz4.is_framed(blob))
         self.assertEqual(lz4.decompress(blob), payload)
 
+    def test_rtf_control_words_do_not_eat_words(self):
+        rtf = (b"{\\rtf1\\pard\\sl-400 hello"
+               b"\\par world\\pardirnatural}")
+        self.assertEqual(archive._rtf_plain(rtf), "hello\nworld")
+
     def test_tpl_constant_and_pressure_paths(self):
         pts = [[0, 0], [10, 10], [20, 5]]
         paths, _ = tpl.decode(tpl.encode_polyline(pts, 2.0))
@@ -156,6 +161,96 @@ class Codec(unittest.TestCase):
         notes.save(back, second, "goodnotes")
         again, _ = notes.load(second, "goodnotes")
         self.assertEqual(again["pages"][0]["elements"][0]["id"], uid)
+
+    def _member(self, path):
+        import zipfile
+        with zipfile.ZipFile(path) as z:
+            members = {n: z.read(n) for n in z.namelist()}
+        page = sorted(n for n in members if n.startswith("notes/"))[0]
+        return members, page
+
+    def _append(self, path, header, body):
+        import zipfile
+        members, page = self._member(path)
+        members[page] += (wire.varint(len(header)) + header
+                          + wire.varint(len(body)) + body)
+        with zipfile.ZipFile(path, "w") as z:
+            for n, d in members.items():
+                z.writestr(n, d)
+
+    @staticmethod
+    def _header(oid, cls=35):
+        return (wire.field_bytes(1, oid)
+                + wire.field_bytes(2, wire.field_varint(1, 1)
+                                   + wire.field_varint(2, 0))
+                + wire.field_varint(16, cls))
+
+    @staticmethod
+    def _point(x, y):
+        return wire.field_float(1, x) + wire.field_float(2, y)
+
+    def _char_attrs(self, size, color):
+        r, g, b = color
+        return (wire.field_bytes(3, wire.field_float(1, r)
+                                 + wire.field_float(2, g)
+                                 + wire.field_float(3, b)
+                                 + wire.field_float(4, 1.0))
+                + wire.field_float(40, size))
+
+    def test_a_cocoa_text_object_is_read(self):
+        import struct
+        doc = _sample_doc(random.Random(1))
+        p = self.path("a.goodnotes")
+        notes.save(doc, p, "goodnotes")
+        oid = "11111111-2222-3333-4444-555555555555"
+        attrs = self._char_attrs(20.0, (0.2, 0.2, 0.2))
+        run = (wire.field_bytes(1, "Cocoa text".encode())
+               + wire.field_bytes(2, attrs))
+        raw = wire.field_bytes(1, run)
+        blob = (b"bv4-" + struct.pack("<I", len(raw)) + raw
+                + b"bv4$")
+        f32 = (wire.field_bytes(1, wire.field_bytes(2, blob))
+               + wire.field_bytes(2, self._point(120.0, 60.0))
+               + wire.field_bytes(5, wire.field_bytes(1, attrs)))
+        body = (wire.field_bytes(1, oid)
+                + wire.field_bytes(20, wire.field_bytes(
+                    1, self._point(100.0, 50.0)))
+                + wire.field_bytes(32, f32))
+        self._append(p, self._header(oid), wire.field_bytes(21, body))
+        back, rep = notes.load(p, "goodnotes")
+        texts = [e for e in back["pages"][0]["elements"]
+                 if e["type"] == "text"]
+        self.assertEqual(len(texts), 1)
+        t = texts[0]
+        self.assertEqual(t["text"], "Cocoa text")
+        self.assertAlmostEqual(t["x"], 100.0, 1)
+        self.assertAlmostEqual(t["y"], 50.0, 1)
+        self.assertAlmostEqual(t["fontSize"], 20.0, 1)
+        self.assertEqual(t["strokeColor"], "#333333")
+        self.assertIn("text", [e["capability"] for e in rep.entries])
+
+    def test_a_flow_paragraph_is_laid_out_in_reading_order(self):
+        doc = _sample_doc(random.Random(2))
+        p = self.path("a.goodnotes")
+        notes.save(doc, p, "goodnotes")
+        oid = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+        rtf = (b"{\\rtf1\\ansi\\ansicpg1252{\\fonttbl{\\f0 "
+               b"Helvetica;}}{\\colortbl;\\red0\\green0\\blue0;}"
+               b"\\pard\\sl-400\\f0\\fs36 \\cf1 "
+               b"{\\listtext\t1.\t}1.\tfirst paragraph\\par}")
+        body = (wire.field_bytes(1, oid)
+                + wire.field_bytes(3, rtf)
+                + wire.field_bytes(13, wire.field_bytes(
+                    1, wire.field_varint(1, 0)))
+                + wire.field_bytes(27, wire.field_varint(1, 1)))
+        self._append(p, self._header(oid), wire.field_bytes(12, body))
+        back, _ = notes.load(p, "goodnotes")
+        texts = [e for e in back["pages"][0]["elements"]
+                 if e["type"] == "text"]
+        self.assertEqual(len(texts), 1)
+        self.assertEqual(texts[0]["text"], "1. first paragraph")
+        self.assertAlmostEqual(texts[0]["x"], 44.0 + 31.0, 1)
+        self.assertGreater(texts[0]["y"], 60.0)
 
     def test_shapes_and_text_are_named_in_the_report(self):
         rng = random.Random(5)

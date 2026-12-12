@@ -336,14 +336,24 @@ def _rtf_plain(rtf):
             i += 1
         return src[:open_at]
     for name in ("fonttbl", "colortbl", "stylesheet", "info",
-                 "pict"):
+                 "pict", "listtext"):
         while True:
             i = text.find("{\\" + name)
             if i < 0:
                 break
             text = drop_group(text, i)
-    text = text.replace("\\par", "\n").replace("\\line", "\n")
-    text = text.replace("\\tab", "\t")
+    # ignorable destinations (\* groups: expanded colour tables,
+    # generator info) are not page text
+    while True:
+        i = text.find("{\\*")
+        if i < 0:
+            break
+        text = drop_group(text, i)
+    # only the control word itself: \pard and \partightenfactor
+    # also start with "\par"
+    text = re.sub(r"\\par(?![a-zA-Z]) ?", "\n", text)
+    text = re.sub(r"\\line(?![a-zA-Z]) ?", "\n", text)
+    text = re.sub(r"\\tab(?![a-zA-Z]) ?", "\t", text)
     text = re.sub(r"\\'([0-9a-fA-F]{2})",
                   lambda m: bytes([int(m.group(1), 16)]).decode(
                       "cp1252", "replace"), text)
@@ -442,6 +452,169 @@ def read_connector(fields):
     }
 
 
+def _hex_rgba(rgba):
+    return "#%02x%02x%02x" % tuple(
+        max(0, min(255, round(c * 255))) for c in rgba[:3])
+
+
+def _attrs_of(msg):
+    """(colour hex, size) of a character-attribute message."""
+    if not isinstance(msg, (bytes, bytearray)):
+        return None, None
+    f = wire.parse(bytes(msg))
+    color = None
+    col = f.get(3, [None])[0]
+    if isinstance(col, (bytes, bytearray)):
+        rgba = _rgba(bytes(col))
+        if rgba:
+            color = _hex_rgba(rgba)
+    size = f.get(40, [None])[0]
+    if not (isinstance(size, (int, float)) and size > 0):
+        size = None
+    return color, size
+
+
+def _list_kind(msg):
+    """'bullet' or 'numbered' of a paragraph-attribute message, or
+    None. An empty list style is a bullet, style 1 is numbered."""
+    if not isinstance(msg, (bytes, bytearray)):
+        return None
+    f = wire.parse(bytes(msg))
+    lst = f.get(3, [None])[0]
+    if not isinstance(lst, (bytes, bytearray)):
+        return None
+    style = wire.parse(bytes(lst)).get(1, [None])[0]
+    if style is None:
+        return "bullet"
+    if isinstance(style, int) and style in (1, 2 ** 64 - 1 + 2):
+        return "numbered"
+    if isinstance(style, int) and style >= 2 ** 63:
+        return "numbered" if style - 2 ** 64 == 1 else None
+    return None
+
+
+def read_text_object(fields, oid=""):
+    """A kind-21 Cocoa text object as a text record (canvas units),
+    or None: placement in f20.f1, size in f32.f2, runs in f32.f1.f2,
+    defaults in f32.f5.f1 and the inset in f32.f10."""
+    f20 = fields.get(20, [None])[0]
+    f32 = fields.get(32, [None])[0]
+    if not isinstance(f20, (bytes, bytearray)) \
+            or not isinstance(f32, (bytes, bytearray)):
+        return None
+    origin = _point(wire.parse(bytes(f20)).get(1, [None])[0])
+    if not origin:
+        return None
+    content = wire.parse(bytes(f32))
+    size = _point(content.get(2, [None])[0]) or (0.0, 0.0)
+    container = content.get(1, [None])[0]
+    blob = None
+    if isinstance(container, (bytes, bytearray)):
+        blob = wire.parse(bytes(container)).get(2, [None])[0]
+    if not isinstance(blob, (bytes, bytearray)) or not blob:
+        return None
+    raw = bytes(blob)
+    try:
+        if lz4.is_framed(raw):
+            raw = lz4.decompress(raw)
+    except (ValueError, struct.error):
+        return None
+    default_color, default_size = None, None
+    dmsg = content.get(5, [None])[0]
+    if isinstance(dmsg, (bytes, bytearray)):
+        default_color, default_size = _attrs_of(
+            wire.parse(bytes(dmsg)).get(1, [None])[0])
+    inset = content.get(10, [None])[0]
+    top = left = 0.0
+    if isinstance(inset, (bytes, bytearray)):
+        ins = wire.parse(bytes(inset))
+        if isinstance(ins.get(1, [None])[0], (int, float)):
+            top = float(ins[1][0])
+        if isinstance(ins.get(2, [None])[0], (int, float)):
+            left = float(ins[2][0])
+    parts, color, size_attr = [], None, None
+    started, numbers = False, 0
+    for rmsg in wire.parse(raw).get(1, []):
+        if not isinstance(rmsg, (bytes, bytearray)):
+            continue
+        run = wire.parse(bytes(rmsg))
+        t = run.get(1, [None])[0]
+        kind = _list_kind(run.get(3, [None])[0])
+        if isinstance(t, (bytes, bytearray)):
+            for i, piece in enumerate(
+                    bytes(t).decode("utf-8", "replace").split("\n")):
+                if i:
+                    parts.append("\n")
+                    started = False
+                if not piece:
+                    continue
+                if not started:
+                    # the first text of a paragraph carries its list
+                    # marker; the app draws the marker itself, so the
+                    # text carries it for other readers
+                    started = True
+                    numbers = numbers + 1 if kind == "numbered" else 0
+                    if kind == "numbered":
+                        piece = "%d. %s" % (numbers, piece)
+                    elif kind == "bullet":
+                        piece = "\u2022 " + piece
+                parts.append(piece)
+        c, sz = _attrs_of(run.get(2, [None])[0])
+        color = color or c
+        size_attr = size_attr or sz
+    text = "".join(parts)
+    if not text:
+        return None
+    return {
+        "id": oid or "text",
+        "x": origin[0] + left, "y": origin[1] + top,
+        "width": size[0], "height": size[1],
+        "text": text,
+        "fontSize": size_attr or default_size or 18.0,
+        "color": color or default_color or "#111111",
+    }
+
+
+def read_flow_text(fields, oid=""):
+    """A kind-12 "start typing" paragraph: Cocoa RTF with no
+    geometry. Returns the paragraph and its layout hints (index,
+    indent, pitch); the page lays it out in reading order."""
+    rtf = fields.get(3, [None])[0]
+    if not isinstance(rtf, (bytes, bytearray)):
+        return None
+    text = _rtf_plain(bytes(rtf))
+    # a list paragraph stores its own marker ("\u2022\t", "1.\t");
+    # the app draws its own marker too, so keep exactly one
+    m = re.match(r"^(?:(\d+)\.|\u2022)\t", text)
+    if m:
+        marker = ("%s. " % m.group(1)) if m.group(1) else "\u2022 "
+        text = marker + text[m.end():]
+    text = text.replace("\t", " ")
+    if not text.strip():
+        return None
+    size, color = _rtf_style(bytes(rtf))
+    m = re.search(r"\\sl(-?\d+)", bytes(rtf).decode("cp1252", "replace"))
+    pitch = abs(int(m.group(1))) / 20.0 if m else max(size * 1.4,
+                                                       size + 4)
+    indent = 0
+    f27 = fields.get(27, [None])[0]
+    if isinstance(f27, (bytes, bytearray)):
+        v = wire.parse(bytes(f27)).get(1, [None])[0]
+        if isinstance(v, int):
+            indent = v
+    index = 0
+    f13 = fields.get(13, [None])[0]
+    if isinstance(f13, (bytes, bytearray)):
+        v = wire.parse(bytes(f13)).get(1, [None])[0]
+        if isinstance(v, (bytes, bytearray)):
+            v = wire.parse(bytes(v)).get(1, [None])[0]
+        if isinstance(v, int):
+            index = v
+    return {"id": oid or "text", "text": text, "fontSize": size,
+            "color": color, "width": 0.0, "height": pitch,
+            "_index": index, "_indent": indent, "_pitch": pitch}
+
+
 def read_page(data, attachments=None, save_image=None):
     """(items, opaque, lost images, lost texts) of one page, where
     items are `(kind, record)` in paint order (`stroke`, `arrow`,
@@ -449,6 +622,7 @@ def read_page(data, attachments=None, save_image=None):
     `save_image`; `opaque` holds the raw record pairs of every
     unmodeled object, so a same-format write loses nothing."""
     items, fills, opaque = [], [], []
+    flows = []
     lost_images = 0
     texts_lost = 0
     attachments = attachments or {}
@@ -520,9 +694,20 @@ def read_page(data, attachments=None, save_image=None):
             else:
                 texts_lost += 1
                 opaque.append((hraw, braw))
-        elif kind in (21, 12):
-            texts_lost += 1
-            opaque.append((hraw, braw))
+        elif kind == 21:
+            text = read_text_object(f, oid)
+            if text is not None:
+                items.append(("text", text))
+            else:
+                texts_lost += 1
+                opaque.append((hraw, braw))
+        elif kind == 12:
+            flow = read_flow_text(f, oid)
+            if flow is not None:
+                flows.append(flow)
+            else:
+                texts_lost += 1
+                opaque.append((hraw, braw))
         elif kind == 1:
             mat = _matrix(f.get(2, [None])[0]) \
                 if isinstance(f.get(2), list) else None
@@ -563,6 +748,17 @@ def read_page(data, attachments=None, save_image=None):
         rgba = _rgba(f.get(7, [None])[0])
         if rgba is not None:
             st.fill = rgba
+    # flowing paragraphs carry no geometry: lay them out in reading
+    # order below the page's first baseline, one pitch apart
+    flows.sort(key=lambda r: r["_index"])
+    baseline = 91.63
+    for flow in flows:
+        size = flow["fontSize"]
+        flow["x"] = 44.0 + flow.pop("_indent") * 31.0
+        flow["y"] = baseline - size
+        baseline += flow.pop("_pitch")
+        flow.pop("_index", None)
+        items.append(("text", flow))
     items.reverse()         # the file lists topmost first
     return items, opaque, lost_images, texts_lost
 

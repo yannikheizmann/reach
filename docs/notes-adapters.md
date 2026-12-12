@@ -110,7 +110,9 @@ Mapping:
 | filled shape (outline `f9` plus fill `f7`) | `path`, closed, with fill colour and alpha | exact |
 | recognised shape without a fill (`f9` geometry) | `path` with its `shape` hint (rectangle, ellipse, polygon) | exact |
 | connector (kind 22, straight or elbow) | `arrow` with its route, colour and width | exact |
-| typed text objects (Cocoa RTF boxes) | `text` with content, size and colour | approximate |
+| text box (kind 8, Cocoa RTF) | `text` with content, size and colour | approximate |
+| text object (kind 21, Cocoa run blob) | `text` with content, size, colour and list markers | approximate |
+| "start typing" paragraph (kind 12, RTF, no geometry) | `text` laid out in reading order below the page's first line | approximate |
 | image placements (attachment and matrix) | `image` with its file, position and size | exact |
 | pencil grain | flat ink at the recorded width and colour | approximate |
 
@@ -201,7 +203,9 @@ round trip keeps the ids the format itself carries; a target's own
 limits remain
 (Xournal++ has one colour per stroke and no shapes or arrows;
 Excalidraw has no polygon fill and no page backgrounds; PDF stores
-paths, not objects); GoodNotes pencil grain is flattened to ink.
+paths, not objects); GoodNotes pencil grain is flattened to ink and
+a flowing paragraph is laid out by reach's own simple rules, not the
+app's exact wrap and list geometry.
 
 ## The mapping matrix
 
