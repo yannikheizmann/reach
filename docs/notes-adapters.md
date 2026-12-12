@@ -123,7 +123,7 @@ Mapping:
 | connector (kind 22, straight or elbow) | `arrow` with its route, colour and width | exact |
 | text box (kind 8, Cocoa RTF) | `text` with `runs`: content, size, colour, font, bold, italic, underline and strike | exact |
 | text object (kind 21, Cocoa run blob) | `text` with `runs`: content, colour, size, font, bold, italic, underline, strike, list and alignment | exact |
-| "start typing" paragraph (kind 12, RTF, no geometry) | `text` with `runs`, laid out in reading order below the page's first line | approximate |
+| "start typing" paragraph (kind 12, RTF, no geometry) | `text` with `runs` and `flow` metadata, laid out in reading order | approximate (layout), exact (write back) |
 | image placements (attachment and matrix) | `image` with its file, position and size | exact |
 | pencil grain | flat ink at the recorded width and colour | approximate |
 
@@ -215,9 +215,10 @@ text boxes through a run parser (style stack, font and colour
 tables, escapes) and written back as a native kind-21 run object,
 so weight, slant, underline, strike, colour, size and font survive
 a same-format round trip. "Start typing" paragraphs use the same
-parser and keep their runs and list kind; their flow layout is
-reach's, and they are written back as positioned text boxes, both
-declared.
+parser, keep their runs, list kind and `flow` metadata (index,
+indent, pitch, marker), and are written back as native kind-12
+paragraphs with that metadata; only their on-screen flow layout is
+reach's own, which the reader declares.
 
 Remaining limits: object ids are not preserved across formats
 (geometry, widths and colours are), though a same-format
@@ -225,9 +226,10 @@ round trip keeps the ids the format itself carries; a target's own
 limits remain
 (Xournal++ has one colour per stroke and no shapes or arrows;
 Excalidraw has no polygon fill and no page backgrounds; PDF stores
-paths, not objects); GoodNotes pencil grain is flattened to ink and
-a flowing paragraph is laid out by reach's own simple rules, not the
-app's exact wrap and list geometry.
+paths, not objects); GoodNotes pencil grain is flattened to ink; a flowing
+paragraph is laid out on screen by reach's own simple rules, not
+the app's exact wrap, though its native kind-12 object and styling
+are written back.
 
 ## The mapping matrix
 

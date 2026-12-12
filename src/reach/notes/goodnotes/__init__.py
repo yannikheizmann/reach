@@ -182,7 +182,7 @@ def read_document(path):
                 if tr.get("runs"):
                     elements[-1]["runs"] = tr["runs"]
                 if tr.get("flow"):
-                    elements[-1]["flow"] = True
+                    elements[-1]["flow"] = tr["flow"]
             elif kind == "arrow":
                 ar = rec
                 elements.append({
@@ -376,6 +376,110 @@ def _paragraph_attrs(run):
     if align:
         out += wire.field_varint(4, align)
     return out
+
+
+def _rgb_parts(color):
+    c = (color or "#111111").lstrip("#")
+    if len(c) == 3:
+        c = "".join(ch * 2 for ch in c)
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _rtf_text(text):
+    """RTF for a run's text: ASCII only, escapes and control words."""
+    out = []
+    for ch in str(text):
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch == "{":
+            out.append("\\{")
+        elif ch == "}":
+            out.append("\\}")
+        elif ch == "\n":
+            out.append("\\par ")
+        elif ch == "\t":
+            out.append("\\tab ")
+        elif ord(ch) > 127:
+            out.append("\\u%d?" % ord(ch))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _flow_rtf(e, runs):
+    """The Cocoa RTF of a flowing paragraph: font and colour tables,
+    one group per run with its full style, the stored list marker and
+    the paragraph's line pitch and alignment."""
+    flow = e.get("flow") or {}
+    fonts, colors = [], []
+
+    def font_index(name):
+        name = name or "Helvetica"
+        if name not in fonts:
+            fonts.append(name)
+        return fonts.index(name)
+
+    def color_index(color):
+        rgb = _rgb_parts(color)
+        if rgb not in colors:
+            colors.append(rgb)
+        return colors.index(rgb) + 1
+
+    marker = flow.get("marker") or ""
+    listtext = ("{\\listtext\t" + marker + "}") if marker else ""
+    groups = []
+    for i, run in enumerate(runs):
+        text = run.get("text") or ""
+        if i == 0 and marker:
+            text = marker + text
+        attrs = "\\f%d\\fs%d\\cf%d" % (
+            font_index(run.get("font")),
+            max(1, round(float(run.get("size") or 18.0) * 2)),
+            color_index(run.get("color")))
+        attrs += "\\b" if run.get("bold") else "\\b0"
+        attrs += "\\i" if run.get("italic") else "\\i0"
+        attrs += "\\ul" if run.get("underline") else "\\ulnone"
+        attrs += "\\strike" if run.get("strike") else "\\strike0"
+        groups.append("{" + attrs + " " + _rtf_text(text) + "}")
+    align = {"center": "\\qc", "right": "\\qr"}.get(
+        runs[0].get("align"), "\\ql")
+    pitch = float(flow.get("pitch") or 0)
+    sl = ("\\sl-%d" % max(1, int(round(pitch * 20)))) if pitch else ""
+    font_table = "".join("{\\f%d %s;}" % (i, name)
+                         for i, name in enumerate(fonts or ["Helvetica"]))
+    color_table = "{\\colortbl;" + "".join(
+        "\\red%d\\green%d\\blue%d;" % rgb
+        for rgb in (colors or [(0, 0, 0)])) + "}"
+    return ("{\\rtf1\\ansi\\ansicpg1252\\cocoartf2908"
+            "{\\fonttbl" + font_table + "}" + color_table
+            + "\\pard" + sl + align + " " + listtext
+            + "".join(groups) + "\\par}")
+
+
+def _flow_body(oid, e):
+    """A kind-12 flowing paragraph: the RTF in f3, its index in f13
+    and its indent in f27, with no geometry."""
+    runs = e.get("runs") or []
+    flow = e.get("flow")
+    if not runs or not isinstance(flow, dict):
+        return None
+    rtf = _flow_rtf(e, runs)
+    if not rtf:
+        return None
+    try:
+        data = rtf.encode("cp1252", "replace")
+    except UnicodeEncodeError:
+        return None
+    index = int(flow.get("index") or 0)
+    indent = int(flow.get("indent") or 0)
+    return (wire.field_bytes(1, oid)
+            + wire.field_bytes(2, b"")
+            + wire.field_bytes(3, data)
+            + wire.field_bytes(13, wire.field_bytes(
+                1, wire.field_varint(1, index)))
+            + wire.field_varint(25, 1)
+            + wire.field_bytes(27, wire.field_varint(1, indent))
+            + wire.field_varint(28, 24))
 
 
 def _rich_text_body(oid, e):
@@ -633,14 +737,19 @@ def write_document(doc, path):
             for e in reversed(page["elements"]):
                 if e.get("type") == "text":
                     oid = _oid(p, e)
+                    if isinstance(e.get("flow"), dict):
+                        body = _flow_body(oid, e)
+                        if body is not None:
+                            records.append(_header(p, oid, cls=24))
+                            records.append(wire.field_bytes(12, body))
+                            flow_written += 1
+                            continue
                     if e.get("runs"):
                         native = _rich_text_body(oid, e)
                         if native is not None:
                             records.append(_header(p, oid, cls=35))
                             records.append(wire.field_bytes(21, native))
                             rich_written += 1
-                            if e.get("flow"):
-                                flow_written += 1
                             continue
                     plain_written += 1
                     txt = e.get("text") or ""
@@ -786,8 +895,8 @@ def write_document(doc, path):
         report.approx("text", "%d text element(s) written as Cocoa "
                       "RTF text boxes" % plain_written)
     if flow_written:
-        report.approx("flow text", "%d flowing paragraph(s) written "
-                      "as positioned text boxes" % flow_written)
+        report.exact("flow text", "%d flowing paragraph(s) written "
+                     "as native kind-12 paragraphs" % flow_written)
     if lost_paper:
         report.lost("paper", "%d page background(s) were not found "
                     "beside the document" % lost_paper)

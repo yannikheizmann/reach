@@ -405,16 +405,28 @@ class Codec(unittest.TestCase):
         self.assertEqual([r["text"] for r in runs], ["first ", "paragraph"])
         self.assertTrue(runs[1]["bold"])
         self.assertEqual(runs[0]["list"], "numbered")
+        self.assertEqual(texts[0]["flow"]["index"], 0)
+        self.assertEqual(texts[0]["flow"]["indent"], 1)
+        self.assertEqual(texts[0]["flow"]["marker"], "1.\t")
         before = [self._run_key(r) for r in runs]
         q = self.path("b.goodnotes")
         wr = notes.save(back, q, "goodnotes")
         self.assertIn("flow text",
                       [e["capability"] for e in wr.entries])
+        import zipfile
+        with zipfile.ZipFile(q) as z:
+            page = sorted(n for n in z.namelist()
+                          if n.startswith("notes/"))[0]
+            kinds = [k for k, oid2, f, h, b, hf
+                     in archive._parse_objects(z.read(page))]
+        self.assertIn(12, kinds)       # native flow, not a box
+        self.assertNotIn(21, kinds)
         again, _ = notes.load(q, "goodnotes")
         texts2 = [e for e in again["pages"][0]["elements"]
                   if e["type"] == "text" and e.get("runs")]
         self.assertEqual([self._run_key(r) for r in texts2[0]["runs"]],
                          before)
+        self.assertEqual(texts2[0]["flow"], texts[0]["flow"])
 
     def test_shapes_and_text_are_named_in_the_report(self):
         rng = random.Random(5)

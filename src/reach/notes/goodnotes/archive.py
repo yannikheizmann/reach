@@ -352,9 +352,17 @@ def _rtf_tables(text):
     group = _rtf_destination(text, "fonttbl")
     if group:
         table = text[group[0]:group[1]]
-        for m in re.finditer(r"\{\\f(\d+)([^{}]*);", table):
-            name = re.sub(r"\\[a-zA-Z]+-?\d* ?", "",
-                          m.group(2)).strip()
+        # Cocoa writes both {\fonttbl{\f0 Helvetica;}} and
+        # {\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+        inner = re.sub(r"^\{\\fonttbl", "", table)
+        if inner.endswith("}"):
+            inner = inner[:-1]
+        for entry in inner.split(";"):
+            m = re.search(r"\\f(\d+)", entry)
+            if not m:
+                continue
+            name = re.sub(r"\\[a-zA-Z]+-?\d* ?", "", entry)
+            name = name.replace("{", "").replace("}", "").strip()
             if name:
                 fonts[int(m.group(1))] = name
     colors = ["#000000"]
@@ -797,8 +805,10 @@ def read_flow_text(fields, oid=""):
     first = runs[0]
     m = re.match(r"^(?:(\d+)\.|\u2022)\t", first["text"])
     marker = ""
+    display = ""
     if m:
-        marker = ("%s. " % m.group(1)) if m.group(1) else "\u2022 "
+        marker = m.group(0)
+        display = marker.replace("\t", " ")
         first["text"] = first["text"][m.end():]
         first["list"] = "numbered" if m.group(1) else "bullet"
         runs[0] = first
@@ -806,7 +816,7 @@ def read_flow_text(fields, oid=""):
             runs.pop(0)
     if not runs:
         return None
-    text = marker + "".join(r["text"] for r in runs)
+    text = display + "".join(r["text"] for r in runs)
     text = text.replace("\t", " ")
     if not text.strip():
         return None
@@ -831,8 +841,9 @@ def read_flow_text(fields, oid=""):
             index = v
     return {"id": oid or "text", "text": text, "fontSize": size,
             "color": color, "width": 0.0, "height": pitch,
-            "runs": runs, "flow": True,
-            "_index": index, "_indent": indent, "_pitch": pitch}
+            "runs": runs,
+            "flow": {"index": index, "indent": indent,
+                     "pitch": round(pitch, 3), "marker": marker}}
 
 
 def read_page(data, attachments=None, save_image=None):
@@ -976,14 +987,14 @@ def read_page(data, attachments=None, save_image=None):
             st.fill = rgba
     # flowing paragraphs carry no geometry: lay them out in reading
     # order below the page's first baseline, one pitch apart
-    flows.sort(key=lambda r: r["_index"])
+    flows.sort(key=lambda r: r["flow"]["index"])
     baseline = 91.63
     for flow in flows:
         size = flow["fontSize"]
-        flow["x"] = 44.0 + flow.pop("_indent") * 31.0
+        meta = flow["flow"]
+        flow["x"] = 44.0 + meta["indent"] * 31.0
         flow["y"] = baseline - size
-        baseline += flow.pop("_pitch")
-        flow.pop("_index", None)
+        baseline += meta["pitch"]
         items.append(("text", flow))
     items.reverse()         # the file lists topmost first
     return items, opaque, lost_images, texts_lost
