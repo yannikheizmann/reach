@@ -69,6 +69,7 @@ def read_document(path):
     pages, lost_text, lost_images, arrows_read = [], 0, 0, 0
     texts_read = 0
     rich_read = 0
+    flow_read = 0
     paper_files = {}
     with open(path, "rb") as f:
         source = f.read()
@@ -101,6 +102,8 @@ def read_document(path):
         texts_read += sum(1 for k, _r in items if k == "text")
         rich_read += sum(1 for k, r in items
                          if k == "text" and r.get("runs"))
+        flow_read += sum(1 for k, r in items
+                         if k == "text" and r.get("flow"))
         canvas = m.canvas
         size = _paper_size(attachments, m) or canvas
         if not size:
@@ -178,6 +181,8 @@ def read_document(path):
                 })
                 if tr.get("runs"):
                     elements[-1]["runs"] = tr["runs"]
+                if tr.get("flow"):
+                    elements[-1]["flow"] = True
             elif kind == "arrow":
                 ar = rec
                 elements.append({
@@ -236,6 +241,9 @@ def read_document(path):
         report.approx("text", "%d text object(s) read: content, size "
                       "and colour; formatting as plain text and list "
                       "markers" % (texts_read - rich_read))
+    if flow_read:
+        report.approx("flow text", "%d flowing paragraph(s) laid out "
+                      "in reading order by reach's rules" % flow_read)
     if paper_files:
         report.approx("paper", "the paper PDF is referenced as the "
                       "page background")
@@ -555,7 +563,7 @@ def write_document(doc, path):
     split_arrows = 0
     lost_image_files = 0
     written_attachments = set()
-    rich_written = plain_written = 0
+    rich_written = plain_written = flow_written = 0
     papers = {}            # paper uuid -> pdf bytes
     page_paper = {}        # page uuid -> (paper uuid, page)
     base_dir = os.path.dirname(os.path.abspath(path))
@@ -631,6 +639,8 @@ def write_document(doc, path):
                             records.append(_header(p, oid, cls=35))
                             records.append(wire.field_bytes(21, native))
                             rich_written += 1
+                            if e.get("flow"):
+                                flow_written += 1
                             continue
                     plain_written += 1
                     txt = e.get("text") or ""
@@ -775,6 +785,9 @@ def write_document(doc, path):
     if plain_written:
         report.approx("text", "%d text element(s) written as Cocoa "
                       "RTF text boxes" % plain_written)
+    if flow_written:
+        report.approx("flow text", "%d flowing paragraph(s) written "
+                      "as positioned text boxes" % flow_written)
     if lost_paper:
         report.lost("paper", "%d page background(s) were not found "
                     "beside the document" % lost_paper)

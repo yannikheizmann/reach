@@ -123,7 +123,7 @@ Mapping:
 | connector (kind 22, straight or elbow) | `arrow` with its route, colour and width | exact |
 | text box (kind 8, Cocoa RTF) | `text` with `runs`: content, size, colour, font, bold, italic, underline and strike | exact |
 | text object (kind 21, Cocoa run blob) | `text` with `runs`: content, colour, size, font, bold, italic, underline, strike, list and alignment | exact |
-| "start typing" paragraph (kind 12, RTF, no geometry) | `text` laid out in reading order below the page's first line | approximate |
+| "start typing" paragraph (kind 12, RTF, no geometry) | `text` with `runs`, laid out in reading order below the page's first line | approximate |
 | image placements (attachment and matrix) | `image` with its file, position and size | exact |
 | pencil grain | flat ink at the recorded width and colour | approximate |
 
@@ -214,7 +214,10 @@ its `files` map. GoodNotes typed text is read from its Cocoa RTF
 text boxes through a run parser (style stack, font and colour
 tables, escapes) and written back as a native kind-21 run object,
 so weight, slant, underline, strike, colour, size and font survive
-a same-format round trip.
+a same-format round trip. "Start typing" paragraphs use the same
+parser and keep their runs and list kind; their flow layout is
+reach's, and they are written back as positioned text boxes, both
+declared.
 
 Remaining limits: object ids are not preserved across formats
 (geometry, widths and colours are), though a same-format

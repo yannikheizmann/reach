@@ -385,7 +385,7 @@ class Codec(unittest.TestCase):
         rtf = (b"{\\rtf1\\ansi\\ansicpg1252{\\fonttbl{\\f0 "
                b"Helvetica;}}{\\colortbl;\\red0\\green0\\blue0;}"
                b"\\pard\\sl-400\\f0\\fs36 \\cf1 "
-               b"{\\listtext\t1.\t}1.\tfirst paragraph\\par}")
+               b"{\\listtext\t1.\t}1.\tfirst {\\b paragraph}\\par}")
         body = (wire.field_bytes(1, oid)
                 + wire.field_bytes(3, rtf)
                 + wire.field_bytes(13, wire.field_bytes(
@@ -399,6 +399,20 @@ class Codec(unittest.TestCase):
         self.assertEqual(texts[0]["text"], "1. first paragraph")
         self.assertAlmostEqual(texts[0]["x"], 44.0 + 31.0, 1)
         self.assertGreater(texts[0]["y"], 60.0)
+        runs = texts[0]["runs"]
+        self.assertEqual([r["text"] for r in runs], ["first ", "paragraph"])
+        self.assertTrue(runs[1]["bold"])
+        self.assertEqual(runs[0]["list"], "numbered")
+        before = [self._run_key(r) for r in runs]
+        q = self.path("b.goodnotes")
+        wr = notes.save(back, q, "goodnotes")
+        self.assertIn("flow text",
+                      [e["capability"] for e in wr.entries])
+        again, _ = notes.load(q, "goodnotes")
+        texts2 = [e for e in again["pages"][0]["elements"]
+                  if e["type"] == "text" and e.get("runs")]
+        self.assertEqual([self._run_key(r) for r in texts2[0]["runs"]],
+                         before)
 
     def test_shapes_and_text_are_named_in_the_report(self):
         rng = random.Random(5)

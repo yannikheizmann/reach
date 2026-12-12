@@ -852,22 +852,35 @@ def read_text_object(fields, oid=""):
 
 def read_flow_text(fields, oid=""):
     """A kind-12 "start typing" paragraph: Cocoa RTF with no
-    geometry. Returns the paragraph and its layout hints (index,
-    indent, pitch); the page lays it out in reading order."""
+    geometry. Returns the paragraph's styled runs and its layout
+    hints (index, indent, pitch); the page lays it out in reading
+    order."""
     rtf = fields.get(3, [None])[0]
     if not isinstance(rtf, (bytes, bytearray)):
         return None
-    text = _rtf_plain(bytes(rtf))
-    # a list paragraph stores its own marker ("\u2022\t", "1.\t");
-    # the app draws its own marker too, so keep exactly one
-    m = re.match(r"^(?:(\d+)\.|\u2022)\t", text)
+    runs = _rtf_runs(bytes(rtf))
+    if not runs:
+        return None
+    # the stored list marker is literal text; the app draws its own,
+    # so the run loses it and carries the list kind instead
+    first = runs[0]
+    m = re.match(r"^(?:(\d+)\.|\u2022)\t", first["text"])
+    marker = ""
     if m:
         marker = ("%s. " % m.group(1)) if m.group(1) else "\u2022 "
-        text = marker + text[m.end():]
+        first["text"] = first["text"][m.end():]
+        first["list"] = "numbered" if m.group(1) else "bullet"
+        runs[0] = first
+        if not first["text"]:
+            runs.pop(0)
+    if not runs:
+        return None
+    text = marker + "".join(r["text"] for r in runs)
     text = text.replace("\t", " ")
     if not text.strip():
         return None
-    size, color = _rtf_style(bytes(rtf))
+    size = runs[0].get("size") or 18.0
+    color = runs[0].get("color") or "#111111"
     m = re.search(r"\\sl(-?\d+)", bytes(rtf).decode("cp1252", "replace"))
     pitch = abs(int(m.group(1))) / 20.0 if m else max(size * 1.4,
                                                        size + 4)
@@ -887,6 +900,7 @@ def read_flow_text(fields, oid=""):
             index = v
     return {"id": oid or "text", "text": text, "fontSize": size,
             "color": color, "width": 0.0, "height": pitch,
+            "runs": runs, "flow": True,
             "_index": index, "_indent": indent, "_pitch": pitch}
 
 
