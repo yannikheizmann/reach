@@ -350,6 +350,6 @@ column names what the conversion declared.</p>
 <table><thead><tr><th>source</th><th>adapter</th><th>verdict</th>
 <th>fidelity</th><th>differences</th></tr></thead><tbody>%s
 </tbody></table>
-<p>Served project: <code>project/</code> (topics 01-04). Open each
+<p>Served project: <code>project/</code> (topics 01-06). Open each
 topic's notes shelf to compare the source with its conversion.</p>
 """ % "".join(rows)
