@@ -963,6 +963,9 @@ class PDFAdapter(Adapter):
                 report.approx("foreign viewers", "the comments are "
                               "ignored; what they see is the drawn "
                               "page")
+                doc = model.stamp(doc, self.name,
+                                  os.path.basename(path), raw,
+                                  report.as_list())
                 return doc, report
         # a foreign pdf: every page's content stream unflattened,
         # with the pdf itself as each page's background
@@ -1026,6 +1029,8 @@ class PDFAdapter(Adapter):
         doc = model.validate({
             "type": model.KIND, "version": model.VERSION,
             "pages": out_pages})
+        doc = model.stamp(doc, self.name, os.path.basename(path), raw,
+                          report.as_list())
         return doc, report
         # a foreign pdf: its first content stream unflattened over
         # the pdf as background, so paths and text are editable

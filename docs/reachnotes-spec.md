@@ -150,8 +150,10 @@ source}` where `status` is:
 - `lost` — it did not survive; the report says what and why.
 
 A conversion with no entries is exact by definition. The report
-is stored in `conversion.report`. Importers also record the
-source file and its SHA-256, and keep its bytes in `source`.
+is stored in `conversion.report`. Every vendor importer
+records the adapter, the source file and its SHA-256, and keeps
+the source bytes in `source` (the native format is the document
+itself and needs no stamp).
 
 ## 7. Adapter interface
 

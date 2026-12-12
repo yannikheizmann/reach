@@ -79,7 +79,12 @@ class Image(Adapter):
         report.exact("page", "one page, the image's own pixels")
         report.approx("page size", "pixels at 96 dpi; the viewer "
                       "scales to the sheet")
-        return model.validate(doc), report
+        with open(path, "rb") as fh:
+            raw = fh.read()
+        doc = model.stamp(model.validate(doc), self.name,
+                          os.path.basename(path), raw,
+                          report.as_list())
+        return doc, report
 
 
 def _pixel_size(path):
