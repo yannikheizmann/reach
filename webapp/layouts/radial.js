@@ -26,6 +26,8 @@
  *   satDrop      px placeholder radial shift (renderer measures)
  *   compact      re-pack inflated depth bands independently, keeping
  *                the first ring fixed and measured boxes separated
+ *   fanMax       px of arc a sector BELOW the first ring may open to
+ *                when leftover angle is shared out; 0 = no limit
  */
 import { compactDepthBands } from "./compact.js";
 import { kinds } from "../core/kinds.js";
@@ -41,6 +43,7 @@ export const DEFAULTS = {
   stagger: "auto",   // "auto" | true | false — see below
   chipRows: 4, chipGap: 4,   // attribute chip grid beside a node
   compact: false,          // independently pack inflated depth bands
+  fanMax: 500,             // widest shared-out sector below ring 1 (px)
 };
 
 export const Layouter = {
@@ -113,7 +116,8 @@ export const Layouter = {
     //      tangential angle (radial separation clears the rest)
     //   5. leftover angle is shared out equally (every sector
     //      scaled by 2π/used), so nodes spread around the whole
-    //      circle instead of clumping in an arc
+    //      circle instead of clumping in an arc — the first ring
+    //      takes its whole share; a deeper sector stops at fanMax
     // ============================================================
     let out = {}, maxDepth = 0;
     const iR = o.innerRadius, rG = o.ringGap;
@@ -302,6 +306,29 @@ export const Layouter = {
     // A staggered layer splits in two: EVERY node on it alternates
     // sublevels (runs halve their sector, containers keep theirs;
     // same-level neighbors are two sectors apart and provably clear)
+    // the share of the leftover angle a sector takes. The strands
+    // of the first ring take all of it — they are what spreads
+    // around the circle. Below them the share is CAPPED at fanMax
+    // px of arc: a graph of a handful of nodes has many times the
+    // angle it needs (f in the tens), and an uncapped share throws
+    // two sibling leaves a quarter circle apart on the widest
+    // ring. A capped sector never drops below its own demand nor
+    // below its children's sectors, and it centers in its parent's
+    // — so the fan closes around its parent, nothing else moves.
+    // A dense graph sits at the fixpoint (f = 1): there is no
+    // leftover, the cap cannot bind, the layout is bit for bit
+    const sectorOf = new Map();
+    (function share(id, d) {
+      const n = out[id];
+      let sum = 0;
+      for (const c of kids(id)) if (!isA(c)) sum += share(c, d + 1);
+      let s = n.span * f;
+      if (d >= 2 && o.fanMax > 0)
+        s = Math.min(s, Math.max(
+          o.fanMax / Math.max(RR(d, n.leaf), 1), sum, n.span));
+      sectorOf.set(id, s);
+      return s;
+    })(root, 0);
     let cursor = 0;
     const lvlCt = new Map();
     const place = (id, d, branch) => {
@@ -313,7 +340,7 @@ export const Layouter = {
       n.grid = gridPx(L);
       const cs = kids(id).filter(c => !isA(c));
       const rr = Math.max(RR(d, n.leaf), 1);
-      const sector = n.span * f;
+      const sector = sectorOf.get(id);
       const a0 = cursor;
       if (!cs.length) {                   // run: [chips][box][air]
         const h = S(id) ? S(id).h : 40;
@@ -322,7 +349,7 @@ export const Layouter = {
         n.a = a0 + (sector - run) / 2 + (n.grid.px + h / 2) / rr;
       } else {
         let block = 0;
-        for (const c of cs) block += out[c].span * f;
+        for (const c of cs) block += sectorOf.get(c);
         if (d === 0) block += cs.length * bgPhi;
         // a single-child chain with angular slack ZIGZAGS: the
         // corridor holds more than the chain needs, so the child
