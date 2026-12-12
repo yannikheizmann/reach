@@ -154,25 +154,28 @@ def build(outdir):
         })
         return out
 
-    # native
-    p = os.path.join(inputs, "sample.reachnotes")
-    registry.save(doc, p, "reachnotes")
-    note("01-native", p, "reachnotes", doc)
-    # pdf: the writer's own pages, restored exactly by its comments
-    p = os.path.join(inputs, "sample.pdf")
-    registry.save(doc, p, "pdf")
-    note("02-pdf", p, "pdf", doc)
-    # goodnotes: strokes and filled shapes; shapes as outlines, text
-    # lost (declared)
-    p = os.path.join(inputs, "sample.goodnotes")
-    registry.save(doc, p, "goodnotes")
-    note("03-goodnotes", p, "goodnotes", doc)
-    # image: a photograph as its own page
+    # every adapter that can write gets the same note, and its
+    # conversion back
+    topics = []
+    for i, ad in enumerate(
+            [a for a in registry.adapters()
+             if "write" in a.capabilities], 1):
+        ext = ad.extensions[0]
+        src = os.path.join(inputs, "sample" + ext)
+        registry.save(doc, src, ad.name)
+        slug = "%02d-%s" % (i, ad.name)
+        note(slug, src, ad.name, doc)
+        topics.append((slug, ad.name.title(), src))
+    # the image input (read only)
+    img_slug = "%02d-image" % (len(topics) + 1)
     p = os.path.join(inputs, "photo.png")
     _png(p)
-    note("04-image", p, "image",
+    note(img_slug, p, "image",
          {"pages": [{"page": {"width": 320, "height": 240},
                      "background": None, "elements": []}]})
+    topics.append((img_slug, "Image", p))
+
+    # the written archive, for the round trip through the app
     # the written archive, for the round trip through the app
     p = os.path.join(inputs, "sample-back.goodnotes")
     registry.save(doc, p, "goodnotes")
@@ -188,12 +191,6 @@ def build(outdir):
         f.write("---\nid: conformance\n---\n# Conformance\n\nOne "
                 "note, every format: compare the pages, then edit "
                 "the conversion.\n")
-    topics = [
-        ("01-native", "Native", "inputs/sample.reachnotes"),
-        ("02-pdf", "PDF", "inputs/sample.pdf"),
-        ("03-goodnotes", "GoodNotes", "inputs/sample.goodnotes"),
-        ("04-image", "Image", "inputs/photo.png"),
-    ]
     import shutil
     for slug, title, src in topics:
         base = os.path.join(reach, slug)

@@ -65,13 +65,44 @@ def detect(path):
     return None
 
 
+#: formats with no open reader, and the way in
+_PROPRIETARY = {
+    ".ntb": "Notability",
+    ".one": "Microsoft OneNote",
+    ".rm": "reMarkable",
+    ".notability": "Notability",
+    ".sdoc": "Samsung Notes",
+    ".sdocx": "Samsung Notes",
+    ".gnbak": "GoodNotes backup (export a notebook instead)",
+    ".note": "unknown vendor",
+}
+
+
+def _proprietary_hint(path):
+    ext = os.path.splitext(path)[1].lower()
+    vendor = _PROPRIETARY.get(ext)
+    if not vendor:
+        return None
+    return ("%s is a proprietary format with no open reader. Export "
+            "the notebook as PDF from %s and import that: the PDF "
+            "adapter keeps the pages as vector backgrounds, and a "
+            "vendor adapter (GoodNotes, Xournal++, Excalidraw) keeps "
+            "the objects exactly." % (os.path.basename(path), vendor))
+
+
 def load(path, adapter=None):
     """(document, report) from any supported file."""
     a = by_name(adapter) if adapter else detect(path)
     if a is None:
+        hint = _proprietary_hint(path)
+        if hint:
+            raise model.NoteError(hint)
         raise model.NoteError(
-            "unknown note format %r: no adapter claims it"
-            % os.path.basename(path))
+            "unknown note format %r: no adapter claims it. Known "
+            "open formats: %s. Every note app exports PDF, which "
+            "renders and imports as a page." % (
+                os.path.basename(path),
+                ", ".join(e for a in _ADAPTERS for e in a.extensions)))
     return a.read(path)
 
 

@@ -66,6 +66,27 @@ which the report states, and text found in content streams is
 extracted approximately. This is the honest limit of unflattening,
 and the reason a `.goodnotes` import is exact where a PDF is not.
 
+### xournal (read, write)
+
+Xournal++'s open notebook format: gzip-compressed XML, pages with
+a size and an optional pdf background, layers of strokes whose
+points are space-separated floats and whose width is one number
+or one per point, colours `#rrggbbaa`, and `fill` as the interior
+alpha. Text is text. reach reads it into pages and writes it back
+the same way (shapes as their closed outlines, which the report
+names). The format has no object ids; ids are minted on import.
+
+### excalidraw (read, write)
+
+The open canvas JSON. Elements share reach's vocabulary one to
+one (rectangle, ellipse, diamond, line, arrow, freedraw, text),
+so a scene round-trips almost untouched: points, pressures,
+colours, opacity and text all survive. There are no pages; a
+multi-page document writes one file per page, and the page is
+sized to the drawing. A filled `path` becomes a freedraw whose
+interior colour rides in `backgroundColor` (the canvas draws the
+outline).
+
 ### goodnotes (read, write)
 
 The archive is a ZIP whose pages are protobuf record streams with
@@ -106,12 +127,21 @@ cross-check that this is the real format, not a dialect.
 format (native, PDF, GoodNotes, image), converts each back to
 `.reachnotes`, compares the canonical documents, and builds a
 reach project whose topics pair every source with its conversion
-(`01-native`, `02-pdf`, `03-goodnotes`, `04-image`, plus a real
+(one numbered topic per adapter, plus a real
 GoodNotes notebook as `05-real` when `REACH_CONFORMANCE_GOODNOTES`
 points at one). `real/written-back.goodnotes` is the archive reach
 wrote back, for the note app to open. The report
 (`report.html` / `report.json`) names each verdict: exact,
 approximate or lossy, and every declared fidelity entry.
+
+### Formats without an open reader
+
+Notability (`.ntb`), OneNote (`.one`), reMarkable (`.rm`) and
+Samsung Notes (`.sdoc`) are proprietary and are refused with a
+teaching message that names the way in: every note app exports
+PDF, and the PDF adapter imports it. A vendor adapter is a module
+of its own when a format is documented and its objects are worth
+carrying exactly.
 
 ## The proof protocol
 
