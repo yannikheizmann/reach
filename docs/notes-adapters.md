@@ -257,7 +257,12 @@ three-point arrow, opacity and a two-line text, and a PDF with
 text, a line and an embedded image. The PDF reader unflattens the
 page's content stream into strokes, shapes and text; a foreign
 PDF's embedded images are extracted as image elements and every
-page of its tree is read.
+page of its tree is read. A committed, hand-built GoodNotes archive
+(`tests/fixtures/foreign-lists.goodnotes`, built by the script beside
+it, not by the writer) holds three text boxes sharing one numbered
+list with centered, left and right alignment and only the first
+box's list definition; reading it proves kind-8 list and alignment
+fidelity against a file reach did not write.
 
 ## The proof protocol
 

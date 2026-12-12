@@ -76,6 +76,27 @@ class Matrix(unittest.TestCase):
         self.assertIn("styling",
                       [e["capability"] for e in rep.entries])
 
+    def test_a_foreign_goodnotes_reads_multibox_lists(self):
+        f = self.report["foreign"]["goodnotes"]
+        self.assertEqual(f["pages"], 1)
+        self.assertEqual(f["elements"]["text"], 3)
+        doc, _ = registry.load(
+            os.path.join(self.tmp, "foreign", "foreign-lists.goodnotes"),
+            "goodnotes")
+        texts = sorted([e for e in doc["pages"][0]["elements"]
+                        if e["type"] == "text"],
+                       key=lambda e: e["y"])
+        self.assertEqual([t["text"] for t in texts],
+                         ["1. centered first", "2. left second",
+                          "3. right third"])
+        self.assertEqual([t["runs"][0]["marker"] for t in texts],
+                         ["1.\t", "2.\t", "3.\t"])
+        self.assertEqual([t["runs"][0].get("align") for t in texts],
+                         ["center", None, "right"])
+        self.assertTrue(texts[1]["runs"][1]["bold"])
+        self.assertEqual([t["runs"][0]["listId"] for t in texts],
+                         [1, 1, 1])
+
     def test_a_foreign_pdf_unflattens_paths_and_text(self):
         f = self.report["foreign"]["pdf"]
         self.assertGreaterEqual(f["elements"].get("text"), 1)

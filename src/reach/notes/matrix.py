@@ -20,6 +20,7 @@ The matrix is also a report: `reach-notes matrix <dir>` writes
 report.html/json and the fixtures beside it.
 """
 import os
+import shutil
 import struct
 import zlib
 
@@ -395,6 +396,16 @@ def foreign_fixtures(outdir):
     with open(p, "wb") as f:
         f.write(image)
     made["image"] = p
+    # a hand-built GoodNotes archive with three list boxes, committed
+    # as a fixture: kind-8 list fidelity against a file the writer
+    # did not produce
+    here = os.path.abspath(os.path.join(
+        os.path.dirname(__file__), "..", "..", "..", "tests",
+        "fixtures", "foreign-lists.goodnotes"))
+    if os.path.isfile(here):
+        p = os.path.join(outdir, "foreign-lists.goodnotes")
+        shutil.copyfile(here, p)
+        made["goodnotes"] = p
     return made
 
 
