@@ -130,6 +130,28 @@ class ArrowHeads(Workspace):
         self.assertEqual(len(strokes), 3)
 
 
+class PDFText(unittest.TestCase):
+    def test_tj_arrays_hex_and_escapes(self):
+        from reach.notes import pdf_adapter
+        content = (
+            b"BT /F1 24 Tf 72 700 Td [(Hello) -260 (world)] TJ ET\n"
+            b"BT /F1 18 Tf 72 650 Td <00480065006c006c006f> Tj ET\n"
+            b"BT /F1 12 Tf 72 600 Td (a\\(b\\)c\\101) Tj ET")
+        els, _ = pdf_adapter._unflatten(content, 842)
+        texts = [e["text"] for e in els if e["type"] == "text"]
+        self.assertEqual(texts, ["Hello world", "Hello", "a(b)cA"])
+        self.assertEqual([round(e["fontSize"]) for e in els
+                          if e["type"] == "text"], [24, 18, 12])
+
+    def test_a_quote_moves_to_the_next_line(self):
+        from reach.notes import pdf_adapter
+        content = (b"BT /F1 12 Tf 72 700 Td (one) Tj (two) ' ET")
+        els, _ = pdf_adapter._unflatten(content, 842)
+        texts = [e for e in els if e["type"] == "text"]
+        self.assertEqual([e["text"] for e in texts], ["one", "two"])
+        self.assertGreater(texts[1]["y"], texts[0]["y"])
+
+
 class NativeGoodNotesShapes(Workspace):
     def test_shapes_are_written_as_f9_geometry(self):
         doc = model.new_document("shapes")

@@ -544,8 +544,31 @@ def _tokens(data):
             while j < n and depth:
                 ch = data[j:j + 1]
                 if ch == b"\\":
-                    out += data[j + 1:j + 2]
-                    j += 2
+                    nxt = data[j + 1:j + 2]
+                    if nxt in b"nrtbf":
+                        out += {b"n": b"\n", b"r": b"\r",
+                                b"t": b"\t", b"b": b"\b",
+                                b"f": b"\f"}[nxt]
+                        j += 2
+                    elif nxt in b"()\\":
+                        out += nxt
+                        j += 2
+                    elif nxt.isdigit():
+                        digits = b""
+                        k = j + 1
+                        while k < n and len(digits) < 3 \
+                                and data[k:k + 1] in b"01234567":
+                            digits += data[k:k + 1]
+                            k += 1
+                        out.append(int(digits, 8) & 0xFF)
+                        j = k
+                    elif nxt in b"\r\n":
+                        j += 2
+                        if nxt == b"\r" and data[j:j + 1] == b"\n":
+                            j += 1
+                    else:
+                        out += nxt
+                        j += 2
                     continue
                 if ch == b"(":
                     depth += 1
@@ -557,6 +580,27 @@ def _tokens(data):
                 j += 1
             yield ("str", bytes(out))
             i = j + 1
+            continue
+        if c == b"<":
+            if data[i:i + 2] == b"<<":
+                i += 2                     # a dictionary opens
+                continue
+            j = data.find(b">", i + 1)
+            if j < 0:
+                i = n
+                continue
+            digits = bytes(ch for ch in data[i + 1:j]
+                           if ch in b"0123456789abcdefABCDEF")
+            if len(digits) % 2:
+                digits += b"0"
+            try:
+                yield ("str", bytes.fromhex(digits.decode("ascii")))
+            except ValueError:
+                pass
+            i = j + 1
+            continue
+        if c == b">" and data[i:i + 2] == b">>":
+            i += 2
             continue
         if c == b"/":
             j = i + 1
@@ -580,6 +624,32 @@ def _tokens(data):
             i += len(m.group(0))
             continue
         i += 1
+
+
+def _decode_text(values):
+    """The text of a show operator: strings joined, with PDF escapes
+    already resolved and UTF-16 (BOM or zero-heavy) and Latin-1
+    decoded. A TJ gap of a fifth of an em or more becomes a space,
+    so words do not run together."""
+    out = []
+    for v in values:
+        if isinstance(v, (int, float)):
+            if v <= -200 and out and not out[-1].endswith((" ", "\n")):
+                out.append(" ")
+            continue
+        if not isinstance(v, bytes):
+            continue
+        if v[:2] == b"\xfe\xff":
+            out.append(v[2:].decode("utf-16-be", "replace"))
+        elif v[:2] == b"\xff\xfe":
+            out.append(v[2:].decode("utf-16-le", "replace"))
+        elif len(v) >= 4 and len(v) % 2 == 0 and \
+                sum(1 for i in range(0, len(v), 2) if v[i] == 0) >= \
+                len(v) // 4:
+            out.append(v.decode("utf-16-be", "replace"))
+        else:
+            out.append(v.decode("latin-1", "replace"))
+    return re.sub(r" {2,}", " ", "".join(out))
 
 
 def _unflatten(raw, height, images=None, save_image=None):
@@ -731,7 +801,24 @@ def _unflatten(raw, height, images=None, save_image=None):
                                 float(pending[-1]))
                 pending = []
             elif op in ("Tj", "TJ", "'", '"'):
-                pass        # the string token that follows is read below
+                if op in ("'", '"'):
+                    # show text on the next line: move first
+                    text_pos = (text_pos[0],
+                                text_pos[1] - text_size * 1.2)
+                txt = _decode_text(pending)
+                if txt:
+                    els.append({"id": "pdf-t%d" % len(els),
+                                "type": "text",
+                                "x": round(text_pos[0], 2),
+                                "y": round(height - text_pos[1]
+                                           - text_size, 2),
+                                "width": 0, "height": 0, "angle": 0,
+                                "strokeColor": stroke or "#111111",
+                                "backgroundColor": "transparent",
+                                "strokeWidth": 1,
+                                "opacity": round(alpha * 100, 1),
+                                "text": txt, "fontSize": text_size})
+                pending = []
             elif op == "cm":
                 if len(pending) >= 6:
                     a_, b_, c_, d_, e_, f_ = [
@@ -770,17 +857,8 @@ def _unflatten(raw, height, images=None, save_image=None):
         elif kind == "name":
             last_name = val
         elif kind == "str":
-            txt = val.decode("latin-1", "replace")
-            els.append({"id": "pdf-t%d" % len(els), "type": "text",
-                        "x": round(text_pos[0], 2),
-                        "y": round(height - text_pos[1] - text_size, 2),
-                        "width": 0, "height": 0, "angle": 0,
-                        "strokeColor": stroke or "#111111",
-                        "backgroundColor": "transparent",
-                        "strokeWidth": 1,
-                        "opacity": round(alpha * 100, 1),
-                        "text": txt, "fontSize": text_size})
-            pending = []
+            # text strings are shown by Tj/TJ/'/", not on their own
+            pending.append(val)
     return els, lost_images
 
 

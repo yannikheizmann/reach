@@ -48,10 +48,10 @@ document, referenced by name.
 
 Out: ink is written as stroked paths at its real point widths,
 shapes carry their fills and alphas (PDF ExtGState), text is text
-(Helvetica, an approximation of the app's face), and image
-backgrounds are embedded (jpeg passthrough, png decoded to rgb).
-A pdf-page background cannot be embedded without a page merger, so
-it is drawn in neither and reported lost for foreign viewers.
+(Helvetica, an approximation of the app's face), image elements and
+image backgrounds are embedded (jpeg passthrough, png decoded to
+rgb), and a pdf-page background is redrawn as vector elements so
+foreign viewers see the paper.
 
 Every page also carries its canonical page document, zlib
 compressed, as a private comment (`reach-page-z <base64>`).
@@ -60,13 +60,15 @@ reach restores the document from them, so our own PDF round trip
 is exact — verified by the test suite over random documents.
 
 In: a PDF carrying reach's comments restores its exact pages. A
-foreign PDF opens as one page whose background is the PDF, and its
-content stream is unflattened: lines, curves and rectangles become
-strokes or filled shapes, text becomes text at its position and
-size. Types, ids and pressure are inferred (declared), embedded
-images are not mapped, and only the first page opens; the vector
-reader shows the rest. That is the honest limit of unflattening,
-and the reason a `.goodnotes` import is exact where a PDF is not.
+foreign PDF opens through its page tree, every page with the pdf as
+its background, and each content stream is unflattened: lines,
+curves and rectangles become strokes or filled shapes, text becomes
+text at its position and size (literal and hex strings, `Tj`, `TJ`
+arrays with word gaps, the quote operators, UTF-16 and escapes), and
+embedded images are extracted beside the note as image elements.
+Types, ids and pressure are inferred (declared). That is the honest
+limit of unflattening, and the reason a `.goodnotes` import is exact
+where a PDF is not.
 
 ### xournal (read, write)
 
