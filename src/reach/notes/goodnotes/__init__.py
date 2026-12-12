@@ -73,7 +73,7 @@ def read_document(path):
             data = z.read(m.member)
         except KeyError:
             continue
-        strokes, texts, images = archive.read_page(data)
+        strokes, texts, images, opaque = archive.read_page(data)
         lost_text += texts
         lost_images += images
         canvas = m.canvas
@@ -119,9 +119,15 @@ def read_document(path):
                     el["fillOpacity"] = round(
                         max(0.0, min(1.0, s.fill[3])) * 100, 1)
                 elements.append(el)
+        import base64
         pages.append({"page": {"width": round(size[0], 2),
                                "height": round(size[1], 2)},
-                      "background": bg, "elements": elements})
+                      "background": bg, "elements": elements,
+                      "opaque": [{
+                          "vendor": "goodnotes",
+                          "header": base64.b64encode(h).decode(),
+                          "body": base64.b64encode(b).decode(),
+                      } for h, b in opaque]})
     if not pages:
         raise archive.ArchiveError("the archive holds no pages")
     doc = model.stamp({"type": model.KIND, "version": model.VERSION,
@@ -268,6 +274,15 @@ def write_document(doc, path):
             p = _Page()
             W, H = page["page"]["width"], page["page"]["height"]
             records = []
+            import base64
+            for o in page.get("opaque") or []:
+                if o.get("vendor") != "goodnotes":
+                    continue
+                try:
+                    records.append(base64.b64decode(o["header"]))
+                    records.append(base64.b64decode(o["body"]))
+                except (KeyError, ValueError):
+                    continue
             # the file lists objects topmost first; the reader
             # reverses to paint order, so write ours reversed
             for e in reversed(page["elements"]):
@@ -347,6 +362,16 @@ def write_document(doc, path):
         z.writestr("index.events.pb", b"".join(
             wire.varint(len(r)) + r for r in events))
         z.writestr("document.info.pb", b"")
+    foreign = sum(1 for p in pages for o in p.get("opaque") or []
+                  if o.get("vendor") != "goodnotes")
+    if foreign:
+        report.lost("opaque objects", "%d object(s) from another "
+                    "vendor have no mapping here" % foreign)
+    opaque = sum(1 for p in pages for o in p.get("opaque") or []
+                 if o.get("vendor") == "goodnotes")
+    if opaque:
+        report.exact("opaque objects", "%d goodnotes object(s) "
+                     "re-emitted verbatim" % opaque)
     if lost_text:
         report.lost("text", "%d text element(s) are not written yet"
                     % lost_text)

@@ -380,6 +380,11 @@ def write_pdf(doc, path):
                   "hundredth-of-a-point segment")
     report.exact("round trip", "each page carries its canonical "
                  "document as a private comment")
+    opaque = sum(1 for p in doc["pages"]
+                 for o in p.get("opaque") or [])
+    if opaque:
+        report.lost("opaque objects", "%d vendor object(s) have no "
+                    "mapping in PDF" % opaque)
     if any((p.get("background") or {}).get("type") == "pdf"
            for p in doc["pages"]):
         report.lost("pdf page background",

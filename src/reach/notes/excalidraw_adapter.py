@@ -39,12 +39,17 @@ class Excalidraw(Adapter):
             doc = json.load(f)
         if not isinstance(doc, dict) or doc.get("type") != "excalidraw":
             raise model.NoteError("not an Excalidraw scene")
-        els = []
+        els, opaque = [], []
         lost = 0
         for i, e in enumerate(doc.get("elements") or []):
             t = e.get("type")
             if t not in _KINDS:
                 lost += 1
+                import base64
+                opaque.append({
+                    "vendor": "excalidraw",
+                    "json": base64.b64encode(json.dumps(
+                        e).encode()).decode()})
                 continue
             out = {
                 "id": str(e.get("id") or "x%d" % i),
@@ -88,7 +93,8 @@ class Excalidraw(Adapter):
         return model.stamp({
             "type": model.KIND, "version": model.VERSION,
             "pages": [{"page": {"width": W, "height": H},
-                       "background": None, "elements": els}]},
+                       "background": None, "elements": els,
+                       "opaque": opaque}]},
             self.name, os.path.basename(path), raw,
             report.as_list()), report
 
@@ -160,6 +166,15 @@ class Excalidraw(Adapter):
                     out["points"] = [[p[0], p[1]] for p in
                                      e.get("points") or []]
                 els.append(out)
+            import base64
+            for o in page.get("opaque") or []:
+                if o.get("vendor") != "excalidraw":
+                    continue
+                try:
+                    els.append(json.loads(
+                        base64.b64decode(o["json"])))
+                except (KeyError, ValueError):
+                    continue
             scene = {"type": "excalidraw", "version": 2,
                      "source": "reach", "elements": els,
                      "appState": {"viewBackgroundColor": "#ffffff"}}
@@ -171,6 +186,18 @@ class Excalidraw(Adapter):
         report.approx("fills", "a filled path becomes a freedraw: the "
                       "interior colour rides in backgroundColor, and "
                       "the canvas draws only the outline")
+        foreign = sum(1 for p in doc["pages"]
+                      for o in p.get("opaque") or []
+                      if o.get("vendor") != "excalidraw")
+        if foreign:
+            report.lost("opaque objects", "%d object(s) from another "
+                        "vendor have no mapping here" % foreign)
+        kept = sum(1 for p in doc["pages"]
+                   for o in p.get("opaque") or []
+                   if o.get("vendor") == "excalidraw")
+        if kept:
+            report.exact("opaque objects", "%d excalidraw element(s) "
+                         "re-emitted verbatim" % kept)
         report.approx("backgrounds", "excalidraw has no page "
                       "background; the canvas is the drawing only")
         report.approx("page", "one canvas per page; page %d written "

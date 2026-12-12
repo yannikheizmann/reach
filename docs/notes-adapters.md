@@ -145,6 +145,32 @@ PDF, and the PDF adapter imports it. A vendor adapter is a module
 of its own when a format is documented and its objects are worth
 carrying exactly.
 
+## The completeness contract
+
+A universal format is judged by what it never loses. reachnotes
+states two rules, and the suite proves them:
+
+1. **Same format never loses anything.** Objects a vendor format
+   holds that the model does not draw are kept verbatim on the
+   page (`opaque`: the vendor's own bytes) and written back
+   verbatim. GoodNotes text, images and connectors, Xournal++
+   images and unknown elements, Excalidraw unknown elements all
+   survive a same-format round trip; the test suite checks the
+   bytes, not just the counts.
+2. **Across formats, every concept the target can express is
+   carried; the rest is declared.** A target cannot hold what it
+   has no concept of (Xournal++ has one colour per stroke,
+   Excalidraw has no polygon fill, a PDF is paths). The fidelity
+   report names each such downgrade; the matrix fails on an
+   undeclared loss.
+
+Engine gaps that are ours rather than the target's, and the
+order to close them: image elements in the model and the viewer
+(so images are visible and moveable, not only opaque); typed text
+in GoodNotes (read and write); native shapes with fills on export
+(Excalidraw and PDF can); a PDF page merger for pdf backgrounds
+in foreign viewers.
+
 ## The mapping matrix
 
 `reach-notes matrix <dir>` checks every element against every

@@ -100,7 +100,7 @@ class Xournal(Adapter):
                           "file": os.path.basename(
                               bel.get("filename")),
                           "page": int(bel.get("pageno") or 1)}
-            els = []
+            els, opaque = [], []
             for layer in page_el.iter("layer"):
                 for el in list(layer):
                     tag = el.tag
@@ -156,10 +156,20 @@ class Xournal(Adapter):
                             "text": (el.text or "").strip(),
                             "fontSize": float(el.get("size") or 20),
                         }, "xournal page %d" % pno))
-                    elif tag == "image":
-                        lost_images += 1
+                    else:
+                        # an element the model does not draw:
+                        # its own XML rides along, for a lossless
+                        # same-format round trip
+                        import base64
+                        opaque.append({
+                            "vendor": "xournal",
+                            "xml": base64.b64encode(
+                                ET.tostring(el, encoding="utf-8")
+                            ).decode(),
+                        })
             pages.append({"page": {"width": W, "height": H},
-                          "background": bg, "elements": els})
+                          "background": bg, "elements": els,
+                          "opaque": opaque})
         if not pages:
             raise model.NoteError("the file holds no pages")
         report.exact("pages", "%d page(s)" % len(pages))
@@ -254,6 +264,15 @@ class Xournal(Adapter):
                 st = ET.SubElement(layer, "stroke", attrs)
                 st.text = " ".join("%.6f %.6f" % (p[0], p[1])
                                    for p in pts)
+            import base64
+            for o in page.get("opaque") or []:
+                if o.get("vendor") != "xournal":
+                    continue
+                try:
+                    layer.append(ET.fromstring(
+                        base64.b64decode(o["xml"])))
+                except (KeyError, ValueError, ET.ParseError):
+                    continue
         xml = ET.tostring(root, encoding="utf-8",
                           xml_declaration=True)
         tmp = path + ".tmp"
@@ -268,6 +287,18 @@ class Xournal(Adapter):
                       "are written as their closed outlines")
         report.approx("lines/arrows", "a line or arrow is written as "
                       "its polyline; the head is drawn by reach only")
+        foreign = sum(1 for p in doc["pages"]
+                      for o in p.get("opaque") or []
+                      if o.get("vendor") != "xournal")
+        if foreign:
+            report.lost("opaque objects", "%d object(s) from another "
+                        "vendor have no mapping here" % foreign)
+        kept = sum(1 for p in doc["pages"]
+                   for o in p.get("opaque") or []
+                   if o.get("vendor") == "xournal")
+        if kept:
+            report.exact("opaque objects", "%d xournal element(s) "
+                         "re-emitted verbatim" % kept)
         report.approx("image backgrounds", "an image page background "
                       "is written as a companion one-page PDF")
         report.approx("fills", "xournal fills in the stroke colour; "

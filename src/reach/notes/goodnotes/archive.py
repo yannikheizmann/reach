@@ -165,26 +165,29 @@ def open_archive(path):
 
 
 def _parse_objects(data):
-    """[(kind, id, body_fields, deleted)] in file order."""
+    """[(kind, id, body_fields, header_bytes, body_bytes)] in file
+    order; the raw pair rides along for objects the model does not
+    draw."""
     out = []
     header = {}
+    hbytes = b""
     for rec in wire.records(data):
         top = wire.parse(rec)
         if len(top) == 1:
             kind = next(iter(top))
             body = top[kind][0]
             if not isinstance(body, (bytes, bytearray)):
-                header = top
+                header, hbytes = top, rec
                 continue
             fields = wire.parse(bytes(body))
             oid = uuid_of(fields.get(1, [None])[0]) or ""
             deleted = fields.get(14, [0])[0] == 1 or \
                 header.get(3, [0])[0] == 1
             if not deleted:
-                out.append((kind, oid, fields))
-            header = {}
+                out.append((kind, oid, fields, hbytes, rec))
+            header, hbytes = {}, b""
             continue
-        header = top
+        header, hbytes = top, rec
     return out
 
 
@@ -291,9 +294,12 @@ class Stroke:
 
 
 def read_page(data):
-    """(strokes, count_text, count_images) of one page file."""
-    strokes, fills, texts, images = [], [], 0, 0
-    for kind, oid, f in _parse_objects(data):
+    """(strokes, count_text, count_images, opaque) of one page.
+    `opaque` holds the raw record pairs of objects the model does
+    not draw (text, images, connectors), so writing the same
+    format back is lossless."""
+    strokes, fills, texts, images, opaque = [], [], 0, 0, []
+    for kind, oid, f, hraw, braw in _parse_objects(data):
         if kind == 7:
             color = _rgba(f.get(4, [None])[0]) or (0.0, 0.0, 0.0, 1.0)
             dx = dy = 0.0
@@ -340,8 +346,12 @@ def read_page(data):
             fills.append(f)
         elif kind in (8, 21, 12):
             texts += 1
+            opaque.append((hraw, braw))
         elif kind == 1:
             images += 1
+            opaque.append((hraw, braw))
+        elif kind == 22:
+            opaque.append((hraw, braw))
     by_id = {s.id: s for s in strokes}
     for f in fills:
         target = f.get(5, [None])[0]
@@ -355,7 +365,7 @@ def read_page(data):
         if rgba is not None:
             st.fill = rgba
     strokes.reverse()       # the file lists topmost first
-    return strokes, texts, images
+    return strokes, texts, images, opaque
 
 
 def pdf_page_size(data, index=0):

@@ -146,12 +146,23 @@ def normalize_page(p, where):
     els = p.get("elements") or []
     if not isinstance(els, list):
         raise NoteError("%s: elements is a list" % where)
+    opaque = p.get("opaque") or []
+    if not isinstance(opaque, list):
+        raise NoteError("%s: opaque is a list" % where)
+    for i, o in enumerate(opaque):
+        if not isinstance(o, dict) or not o.get("vendor"):
+            raise NoteError("%s: opaque[%d] names its vendor" % (
+                where, i))
     return {
         "page": {"width": w, "height": h},
         "background": bg,
         "elements": [normalize_element(e, "%s element %d"
                                        % (where, i))
                      for i, e in enumerate(els)],
+        # objects a vendor format holds that the model does not
+        # draw: kept verbatim so a same-format round trip is
+        # lossless, and reported lost when written elsewhere
+        "opaque": opaque,
     }
 
 
