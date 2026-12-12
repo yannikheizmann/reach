@@ -139,6 +139,24 @@ class Codec(unittest.TestCase):
                     self.assertAlmostEqual(ea["fillOpacity"],
                                            eb["fillOpacity"], 1)
 
+    def test_ids_from_the_format_survive_a_same_format_write(self):
+        uid = "EA8811F8-C39B-47E7-B294-211136726BBB"
+        doc = model.new_document("ids")
+        doc["pages"][0]["elements"] = [{
+            "id": uid, "type": "freedraw", "x": 0, "y": 0,
+            "width": 0, "height": 0, "angle": 0,
+            "strokeColor": "#111111", "backgroundColor":
+            "transparent", "strokeWidth": 2, "opacity": 100,
+            "points": [[10, 10], [40, 40], [70, 20]]}]
+        first = self.path("a.goodnotes")
+        notes.save(model.validate(doc), first, "goodnotes")
+        back, _ = notes.load(first, "goodnotes")
+        self.assertEqual(back["pages"][0]["elements"][0]["id"], uid)
+        second = self.path("b.goodnotes")
+        notes.save(back, second, "goodnotes")
+        again, _ = notes.load(second, "goodnotes")
+        self.assertEqual(again["pages"][0]["elements"][0]["id"], uid)
+
     def test_shapes_and_text_are_named_in_the_report(self):
         rng = random.Random(5)
         doc = _sample_doc(rng, shapes=True)

@@ -1,17 +1,20 @@
 """The GoodNotes adapter: read an archive into the canonical note
 document, and write one back.
 
-Reading maps pages in display order, their paper (a PDF page), the
-strokes with per-point pen widths and colours, and the interior
-colour of filled shapes. Text objects and images are counted and
-reported as lost (this reader does not map them yet); a lossy
-import keeps the archive itself in the document's source bucket.
+Reading maps pages in display order, their paper (a PDF page),
+strokes with per-point pen widths and colours, shapes with their
+geometry and fills, typed text from the app's RTF boxes, images
+from their attachments and connectors as arrows. Objects the model
+does not draw stay in the opaque bucket, so a same-format round
+trip loses nothing.
 
-Writing produces a structurally valid archive for the elements
-this model holds (strokes, filled shapes); text and image
-backgrounds cannot be represented yet and are reported lost.
+Writing produces a structurally valid archive: strokes as `tpl`
+paths, shapes as f9 geometry with their fill objects, arrows as
+kind-22 connectors, text as RTF boxes, images as attachments and
+the paper PDF as page paper.
 """
 import os
+import re
 import uuid
 import zipfile
 
@@ -242,11 +245,29 @@ class _Page:
         self.uuid = str(uuid.uuid4()).upper()
         self.layer = str(uuid.uuid4()).upper()
         self.records = []
+        self.used = set()
         self.seq = 0
 
     def next_seq(self):
         self.seq += 1
         return self.seq
+
+
+_UUID_ID = re.compile(r"^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-"
+                      r"[0-9A-F]{4}-[0-9A-F]{12}$")
+
+
+def _oid(page, e):
+    """The object id for an element: its own when the model holds a
+    goodnotes id (a same-format round trip keeps ids), a fresh one
+    otherwise."""
+    cand = str(e.get("id") or "").upper()
+    if _UUID_ID.match(cand) and cand not in page.used:
+        page.used.add(cand)
+        return cand
+    oid = str(uuid.uuid4()).upper()
+    page.used.add(oid)
+    return oid
 
 
 def _header(page, oid, cls=24):
@@ -339,7 +360,7 @@ def _element_points(e):
 def _stroke_records(p, e, pts, width, ws=None):
     """The records of one ink object: its header, its pen body, and
     the fill record that references it when it is filled."""
-    oid = str(uuid.uuid4()).upper()
+    oid = _oid(p, e)
     body = _ink_body(oid, pts, width, ws)
     if body is None:
         return []
@@ -418,7 +439,7 @@ def _connector_records(p, e, pts):
     body = (wire.field_bytes(21, f21)
             + wire.field_varint(31, 2)
             + wire.field_bytes(32, f32))
-    oid = str(uuid.uuid4()).upper()
+    oid = _oid(p, e)
     out.append(_header(p, oid, cls=24))
     out.append(wire.field_bytes(22, body))
     return out
@@ -486,7 +507,7 @@ def write_document(doc, path):
             # reverses to paint order, so write ours reversed
             for e in reversed(page["elements"]):
                 if e.get("type") == "text":
-                    oid = str(uuid.uuid4()).upper()
+                    oid = _oid(p, e)
                     txt = e.get("text") or ""
                     size = float(e.get("fontSize") or 14)
                     color = e.get("strokeColor") or "#111111"
@@ -528,7 +549,7 @@ def write_document(doc, path):
                             blob = f.read()
                         au = str(uuid.uuid4()).upper()
                         z.writestr("attachments/" + au, blob)
-                        oid = str(uuid.uuid4()).upper()
+                        oid = _oid(p, e)
                         header = (_header(p, oid)
                                   + wire.field_bytes(4, au))
                         point = lambda x, y: (

@@ -196,7 +196,9 @@ text boxes (text, size, colour, box) and written back as one,
 which the report marks as an approximation of the app's own box.
 
 Remaining limits: object ids are not preserved across formats
-(geometry, widths and colours are); a target's own limits remain
+(geometry, widths and colours are), though a same-format
+round trip keeps the ids the format itself carries; a target's own
+limits remain
 (Xournal++ has one colour per stroke and no shapes or arrows;
 Excalidraw has no polygon fill and no page backgrounds; PDF stores
 paths, not objects); GoodNotes pencil grain is flattened to ink.
