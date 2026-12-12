@@ -35,6 +35,9 @@ def main(argv=None):
         rep = run(target)
         with open(os.path.join(target, "report.html"), "w") as f:
             f.write(_html(rep))
+        import json
+        with open(os.path.join(target, "report.json"), "w") as f:
+            json.dump(rep, f, indent=1)
         for ad, d in rep["adapters"].items():
             print("%-12s %s" % (ad, "OK" if not d["silent"]
                                 else "FAIL: " + ", ".join(d["silent"])))

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reach.invalid/schemas/reachnotes-1.json",
+  "title": "reachnotes document, version 1",
+  "description": "A lossless-ish interchange document for handwritten and typed notes. The normative description is docs/reachnotes-spec.md.",
+  "type": "object",
+  "required": ["type", "version", "pages"],
+  "additionalProperties": true,
+  "properties": {
+    "type": {"const": "reach-notes"},
+    "version": {"const": 1},
+    "title": {"type": "string"},
+    "meta": {"type": "object"},
+    "pages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/page"}},
+    "conversion": {
+      "type": "object",
+      "properties": {
+        "adapter": {"type": "string"},
+        "at": {"type": "string"},
+        "source": {"type": "string"},
+        "source_sha256": {"type": "string"},
+        "source_size": {"type": "integer", "minimum": 0},
+        "report": {"type": "array", "items": {"$ref": "#/$defs/reportEntry"}}
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "encoding": {"const": "base64"},
+        "bytes": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [{"type": "number"}, {"type": "number"}],
+      "minItems": 2,
+      "maxItems": 3
+    },
+    "colour": {
+      "type": "string",
+      "pattern": "^(transparent|#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6})$"
+    },
+    "reportEntry": {
+      "type": "object",
+      "required": ["capability", "status"],
+      "properties": {
+        "capability": {"type": "string"},
+        "status": {"enum": ["exact", "approx", "lost"]},
+        "detail": {"type": "string"},
+        "source": {"type": ["string", "null"]}
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["page", "elements"],
+      "properties": {
+        "page": {
+          "type": "object",
+          "required": ["width", "height"],
+          "properties": {
+            "width": {"type": "number", "exclusiveMinimum": 0},
+            "height": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "background": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["type", "file"],
+              "properties": {
+                "type": {"enum": ["pdf", "image"]},
+                "file": {"type": "string"},
+                "page": {"type": "integer", "minimum": 1}
+              }
+            }
+          ]
+        },
+        "elements": {"type": "array", "items": {"$ref": "#/$defs/element"}},
+        "opaque": {"type": "array", "items": {"$ref": "#/$defs/opaque"}}
+      }
+    },
+    "opaque": {
+      "type": "object",
+      "required": ["vendor"],
+      "properties": {
+        "vendor": {"type": "string"},
+        "header": {"type": "string"},
+        "body": {"type": "string"},
+        "xml": {"type": "string"},
+        "json": {"type": "string"}
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": ["id", "type"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {"type": "string"},
+        "type": {
+          "enum": ["freedraw", "path", "rectangle", "ellipse",
+                   "diamond", "line", "arrow", "text", "image"]
+        },
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "width": {"type": "number"},
+        "height": {"type": "number"},
+        "angle": {"type": "number"},
+        "points": {"type": "array", "items": {"$ref": "#/$defs/point"}},
+        "widths": {"type": "array", "items": {"type": "number"}},
+        "pressures": {"type": "array", "items": {"type": "number"}},
+        "strokeColor": {"$ref": "#/$defs/colour"},
+        "backgroundColor": {"$ref": "#/$defs/colour"},
+        "strokeWidth": {"type": "number", "minimum": 0},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 100},
+        "fillOpacity": {"type": "number", "minimum": 0, "maximum": 100},
+        "closed": {"type": "boolean"},
+        "shape": {"enum": ["rectangle", "ellipse", "diamond", "polygon"]},
+        "text": {"type": "string"},
+        "fontSize": {"type": "number", "exclusiveMinimum": 0},
+        "file": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"enum": ["freedraw", "line", "arrow"]}},
+                "required": ["type"]},
+         "then": {"required": ["points"]}},
+        {"if": {"properties": {"type": {"const": "path"}},
+                "required": ["type"]},
+         "then": {"required": ["points"]}},
+        {"if": {"properties": {"type": {"enum": ["rectangle", "ellipse", "diamond"]}},
+                "required": ["type"]},
+         "then": {"required": ["x", "y", "width", "height"]}},
+        {"if": {"properties": {"type": {"const": "text"}},
+                "required": ["type"]},
+         "then": {"required": ["x", "y", "text"]}},
+        {"if": {"properties": {"type": {"const": "image"}},
+                "required": ["type"]},
+         "then": {"required": ["x", "y", "width", "height", "file"]}}
+      ]
+    }
+  }
+}
