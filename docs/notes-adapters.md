@@ -60,10 +60,12 @@ reach restores the document from them, so our own PDF round trip
 is exact — verified by the test suite over random documents.
 
 In: a PDF carrying reach's comments restores its exact pages. A
-foreign PDF opens as one page whose background is the PDF; its
-objects are not representable (a PDF holds paths, not strokes),
-which the report states, and text found in content streams is
-extracted approximately. This is the honest limit of unflattening,
+foreign PDF opens as one page whose background is the PDF, and its
+content stream is unflattened: lines, curves and rectangles become
+strokes or filled shapes, text becomes text at its position and
+size. Types, ids and pressure are inferred (declared), embedded
+images are not mapped, and only the first page opens; the vector
+reader shows the rest. That is the honest limit of unflattening,
 and the reason a `.goodnotes` import is exact where a PDF is not.
 
 ### xournal (read, write)
@@ -142,6 +144,29 @@ teaching message that names the way in: every note app exports
 PDF, and the PDF adapter imports it. A vendor adapter is a module
 of its own when a format is documented and its objects are worth
 carrying exactly.
+
+## The mapping matrix
+
+`reach-notes matrix <dir>` checks every element against every
+adapter: one document holds each element kind (constant and
+per-point widths, filled path, the three shapes, line, arrow,
+ascii and unicode text, opacity, a one-point stroke) and three
+pages (plain, a pdf background, an image background). It writes
+the document through each adapter, reads it back, and looks for
+each feature by kind and geometry. A feature is exact,
+approximate (with a declared difference), declared absent, or a
+failure — an element missing with no fidelity entry. The matrix
+is also run as a test, so an adapter cannot regress into dropping
+something quietly.
+
+Foreign fixtures test reading against the formats themselves, not
+against our writers: a Xournal++ file with a highlighter, an
+eraser (skipped) and a fill, an Excalidraw scene with a
+three-point arrow, opacity and a two-line text, and a PDF with
+text, a line and an embedded image. The PDF reader unflattens the
+page's content stream into strokes, shapes and text; a foreign
+PDF's embedded images and its pages after the first are reported
+lost.
 
 ## The proof protocol
 

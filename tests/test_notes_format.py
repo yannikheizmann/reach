@@ -238,7 +238,7 @@ class PDF(Workspace):
         self.assertEqual(len(doc["pages"]), 1)
         self.assertEqual(doc["pages"][0]["background"]["type"], "pdf")
         caps = {e["capability"]: e["status"] for e in report.entries}
-        self.assertEqual(caps.get("objects"), "lost")
+        self.assertIn(caps.get("identity"), ("approx", "lost"))
         self.assertEqual(caps.get("page count"), "lost")
 
 

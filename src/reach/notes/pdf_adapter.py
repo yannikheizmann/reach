@@ -206,8 +206,11 @@ def _ops_for_page(page, H, gstates, images):
                    % (col[0], col[1], col[2], sw))
         if t in ("freedraw", "path", "line", "arrow"):
             pts = e.get("points") or []
-            if len(pts) < 2:
+            if not pts:
                 continue
+            if len(pts) == 1:
+                pts = [pts[0], [pts[0][0] + 0.01,
+                                pts[0][1] + 0.01]]
             closed = t == "path" and e.get("closed")
             if t == "freedraw":
                 wid = e.get("widths")
@@ -373,6 +376,8 @@ def write_pdf(doc, path):
     os.replace(tmp, path)
     report.exact("ink", "paths at their real widths, shapes with "
                  "fills and alphas, text as text")
+    report.approx("dots", "a one-point stroke is drawn as a "
+                  "hundredth-of-a-point segment")
     report.exact("round trip", "each page carries its canonical "
                  "document as a private comment")
     if any((p.get("background") or {}).get("type") == "pdf"
@@ -411,18 +416,263 @@ def _streams(raw):
     return hints, streams
 
 
-def _unflatten(raw):
-    """Heuristic: the elements a foreign PDF's content streams
-    spell out (lines, curves, rects, fills, text). Approximate by
-    nature — paths are not objects."""
-    els = []
-    text_tokens = re.findall(rb"\((.*?)(?<!\\)\)\s*Tj", raw, re.S)
-    for i, t in enumerate(text_tokens):
-        els.append({"id": "pdf-t%d" % i, "type": "text",
-                    "x": 0, "y": 0, "text": t.decode(
-                        "latin-1", "replace"), "fontSize": 12,
-                    "strokeColor": "#111111"})
-    return els
+def _tokens(data):
+    """(kind, value) of a content stream: numbers, names, strings,
+    arrays and operators. Enough for the operators reach reads."""
+    i, n = 0, len(data)
+    while i < n:
+        c = data[i:i + 1]
+        if c in b" \t\r\n":
+            i += 1
+            continue
+        if c == b"%":
+            j = data.find(b"\n", i)
+            i = n if j < 0 else j + 1
+            continue
+        if c == b"(":
+            depth, j, out = 1, i + 1, bytearray()
+            while j < n and depth:
+                ch = data[j:j + 1]
+                if ch == b"\\":
+                    out += data[j + 1:j + 2]
+                    j += 2
+                    continue
+                if ch == b"(":
+                    depth += 1
+                elif ch == b")":
+                    depth -= 1
+                    if not depth:
+                        break
+                out += ch
+                j += 1
+            yield ("str", bytes(out))
+            i = j + 1
+            continue
+        if c == b"/":
+            j = i + 1
+            while j < n and data[j:j + 1] not in b" \t\r\n[]()<>/%":
+                j += 1
+            yield ("name", data[i + 1:j].decode("latin-1"))
+            i = j
+            continue
+        if c in b"+-.0123456789":
+            m = re.match(rb"[-+]?[\d.]+", data[i:])
+            if m:
+                try:
+                    yield ("num", float(m.group(0)))
+                except ValueError:
+                    pass
+                i += len(m.group(0))
+                continue
+        m = re.match(rb"[A-Za-z*'\"]+", data[i:])
+        if m:
+            yield ("op", m.group(0).decode("latin-1"))
+            i += len(m.group(0))
+            continue
+        i += 1
+
+
+def _unflatten(raw, height):
+    """Read the elements a foreign PDF's first content stream spells
+    out: paths as strokes or filled shapes, text as text. Approximate
+    by nature — a PDF holds paths, not objects with ids, widths or
+    pressure. Returned coordinates are page space (top-left)."""
+    els, lost_images = [], 0
+
+    def col(v, default):
+        return default if v is None else v
+
+    stroke = fill = None
+    width = 1.0
+    alpha = 1.0
+    path = []          # subpaths of the current path
+    cur = None
+    text_size = 12.0
+    text_pos = (0.0, 0.0)
+    stack = []
+    pending = []
+
+    def flush_path(stroke_it, fill_it):
+        nonlocal path
+        if not path:
+            return
+        for sub in path:
+            if len(sub) < 2:
+                continue
+            pts = [[round(x, 2), round(height - y, 2)]
+                   for x, y in sub]
+            closed = (abs(pts[0][0] - pts[-1][0]) < 0.02
+                      and abs(pts[0][1] - pts[-1][1]) < 0.02)
+            el = {"id": "pdf-e%d" % len(els), "type": "freedraw",
+                  "x": 0, "y": 0, "width": 0, "height": 0,
+                  "angle": 0,
+                  "strokeColor": (stroke or "#111111"),
+                  "backgroundColor": "transparent",
+                  "strokeWidth": max(0.3, width),
+                  "opacity": round(alpha * 100, 1),
+                  "points": pts}
+            if fill_it and fill:
+                el["type"] = "path"
+                el["closed"] = True
+                el["backgroundColor"] = fill
+                el["fillOpacity"] = 100
+            elif closed and len(pts) >= 4 and _is_rect(pts):
+                el["type"] = "rectangle"
+                el["x"] = min(p[0] for p in pts)
+                el["y"] = min(p[1] for p in pts)
+                el["width"] = max(p[0] for p in pts) - el["x"]
+                el["height"] = max(p[1] for p in pts) - el["y"]
+                el["points"] = None
+            if el.get("points") is None:
+                el.pop("points", None)
+            els.append(el)
+        path = []
+
+    def set_color(vals, is_fill):
+        nonlocal stroke, fill
+        if len(vals) >= 3:
+            c = "#%02x%02x%02x" % tuple(
+                max(0, min(255, round(v * 255))) for v in vals[-3:])
+            if is_fill:
+                fill = c
+            else:
+                stroke = c
+
+    for kind, val in _tokens(raw):
+        if kind == "op":
+            op = val
+            if op == "q":
+                stack.append((stroke, fill, width, alpha))
+            elif op == "Q":
+                if stack:
+                    stroke, fill, width, alpha = stack.pop()
+            elif op in ("RG", "rg"):
+                set_color(pending, op == "rg")
+                pending = []
+            elif op in ("G", "g"):
+                set_color(pending, op == "g")
+                pending = []
+            elif op == "w":
+                if pending:
+                    width = float(pending[-1])
+                pending = []
+            elif op in ("m", "l"):
+                if len(pending) >= 2:
+                    pt = (float(pending[-2]), float(pending[-1]))
+                    if op == "m":
+                        path.append([pt])
+                    elif path:
+                        path[-1].append(pt)
+                pending = []
+            elif op == "c":
+                if len(pending) >= 6:
+                    x0, y0 = (path[-1][-1] if path else
+                              (float(pending[-6]), float(pending[-5])))
+                    x1, y1, x2, y2, x3, y3 = [
+                        float(v) for v in pending[-6:]]
+                    for t in range(1, 9):
+                        u = t / 8
+                        bx = ((1 - u) ** 3 * x0 + 3 * (1 - u) ** 2 * u * x1
+                              + 3 * (1 - u) * u ** 2 * x2 + u ** 3 * x3)
+                        by = ((1 - u) ** 3 * y0 + 3 * (1 - u) ** 2 * u * y1
+                              + 3 * (1 - u) * u ** 2 * y2 + u ** 3 * y3)
+                        if path:
+                            path[-1].append((bx, by))
+                pending = []
+            elif op == "re":
+                if len(pending) >= 4:
+                    x, y, w, h = [float(v) for v in pending[-4:]]
+                    path.append([(x, y), (x + w, y), (x + w, y + h),
+                                 (x, y + h), (x, y)])
+                pending = []
+            elif op == "h":
+                if path and len(path[-1]) > 2:
+                    path[-1].append(path[-1][0])
+                pending = []
+            elif op in ("S", "s"):
+                flush_path(True, False)
+                pending = []
+            elif op in ("f", "F", "f*"):
+                flush_path(False, True)
+                pending = []
+            elif op in ("B", "b", "B*", "b*"):
+                flush_path(True, True)
+                pending = []
+            elif op == "n":
+                path = []
+                pending = []
+            elif op == "Tf":
+                if pending:
+                    text_size = float(pending[-1])
+                pending = []
+            elif op in ("Td", "TD"):
+                if len(pending) >= 2:
+                    text_pos = (float(pending[-2]),
+                                float(pending[-1]))
+                pending = []
+            elif op == "Tm":
+                if len(pending) >= 6:
+                    text_pos = (float(pending[-2]),
+                                float(pending[-1]))
+                pending = []
+            elif op in ("Tj", "TJ", "'", '"'):
+                pass        # the string token that follows is read below
+            elif op == "Do":
+                lost_images += 1
+                pending = []
+            else:
+                pending = []
+        elif kind == "num":
+            pending.append(val)
+        elif kind == "str":
+            txt = val.decode("latin-1", "replace")
+            els.append({"id": "pdf-t%d" % len(els), "type": "text",
+                        "x": round(text_pos[0], 2),
+                        "y": round(height - text_pos[1] - text_size, 2),
+                        "width": 0, "height": 0, "angle": 0,
+                        "strokeColor": stroke or "#111111",
+                        "backgroundColor": "transparent",
+                        "strokeWidth": 1,
+                        "opacity": round(alpha * 100, 1),
+                        "text": txt, "fontSize": text_size})
+            pending = []
+    return els, lost_images
+
+
+def _page_content(raw):
+    """The first page's content stream(s), decoded."""
+    objs = {}
+    for m in re.finditer(rb"(\d+)\s+0\s+obj(.*?)endobj", raw,
+                         re.S):
+        objs[int(m.group(1))] = m.group(2)
+    page = next((b for b in objs.values()
+                 if re.search(rb"/Type\s*/Page\b", b)), None)
+    if page is None:
+        return b""
+    refs = [int(x) for x in re.findall(
+        rb"/Contents\s*(\d+)\s+0\s+R", page)]
+    out = b""
+    for n in refs:
+        body = objs.get(n) or b""
+        m = re.search(rb"stream\r?\n(.*?)\r?\nendstream", body,
+                      re.S)
+        if not m:
+            continue
+        data = m.group(1)
+        try:
+            data = zlib.decompress(data)
+        except zlib.error:
+            pass
+        out += data + b"\n"
+    return out
+
+
+def _is_rect(pts):
+    if len(pts) not in (5, 4):
+        return False
+    xs = sorted({round(p[0], 2) for p in pts})
+    ys = sorted({round(p[1], 2) for p in pts})
+    return len(xs) == 2 and len(ys) == 2
 
 
 class PDFAdapter(Adapter):
@@ -453,26 +703,37 @@ class PDFAdapter(Adapter):
                               "ignored; what they see is the drawn "
                               "page")
                 return doc, report
-        # a foreign pdf: one background page (the honest default),
-        # plus the heuristic text extraction where it found any
-        els = _unflatten(raw)
+        # a foreign pdf: its first content stream unflattened over
+        # the pdf as background, so paths and text are editable
+        m = re.search(rb"/MediaBox\s*\[\s*(-?[\d.]+)\s+"
+                      rb"(-?[\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]",
+                      raw)
+        W, H = 595.0, 842.0
+        if m:
+            W = float(m.group(3)) - float(m.group(1))
+            H = float(m.group(4)) - float(m.group(2))
+        content = _page_content(raw)
+        els, lost_images = _unflatten(content, H)
+        report.exact("page", "one page whose background is the pdf")
+        report.approx("paths", "%d element(s) read from the content "
+                      "stream: lines, curves and rectangles as strokes "
+                      "or fills" % len(els))
+        report.approx("identity", "a pdf holds paths, not objects: "
+                      "ids, pressure and object types are inferred")
+        report.approx("text", "runs as text, at their recorded "
+                      "position and size")
+        if lost_images:
+            report.lost("images", "%d embedded image(s) are not "
+                        "mapped yet" % lost_images)
+        report.lost("page count", "a foreign pdf opens as its first "
+                    "page; use the pdf reader for all pages")
         doc = model.validate({
             "type": model.KIND, "version": model.VERSION,
-            "pages": [{"page": {"width": 595, "height": 842},
+            "pages": [{"page": {"width": W, "height": H},
                        "background": {"type": "pdf",
                                       "file": os.path.basename(path),
                                       "page": 1},
                        "elements": els}]})
-        report.exact("page", "one page whose background is the pdf")
-        report.lost("objects", "a foreign pdf stores paths, not "
-                    "strokes: type, identity and pressure are not "
-                    "recoverable")
-        if els:
-            report.approx("text", "%d run(s) read from content "
-                          "streams, positioned at the page origin"
-                          % len(els))
-        report.lost("page count", "a foreign pdf opens as its first "
-                    "page; use the pdf reader for all pages")
         return doc, report
 
     def write(self, doc, path):

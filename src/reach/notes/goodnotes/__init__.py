@@ -241,6 +241,28 @@ def write_document(doc, path):
                     page_paper[id(page)] = (pu, int(bg.get("page", 1)))
                     continue
             lost_paper += 1
+        elif bg and bg.get("type") == "image":
+            src = os.path.join(base_dir, bg["file"])
+            if os.path.isfile(src):
+                # an image page rides as a one-page pdf paper
+                from .. import pdf_adapter
+                one = model.new_document("paper")
+                one["pages"][0]["page"] = dict(page["page"])
+                one["pages"][0]["background"] = {
+                    "type": "image", "file": bg["file"]}
+                tmp_pdf = os.path.join(base_dir, ".reach-paper-"
+                                       + str(uuid.uuid4()) + ".pdf")
+                try:
+                    pdf_adapter.write_pdf(one, tmp_pdf)
+                    with open(tmp_pdf, "rb") as f:
+                        papers[str(uuid.uuid4()).upper()] = f.read()
+                    page_paper[id(page)] = (
+                        list(papers)[-1], 1)
+                finally:
+                    if os.path.exists(tmp_pdf):
+                        os.unlink(tmp_pdf)
+                continue
+            lost_paper += 1
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for page in pages:
             p = _Page()
@@ -253,8 +275,11 @@ def write_document(doc, path):
                     lost_text += 1
                     continue
                 pts = _element_points(e)
-                if not pts or len(pts) < 2:
+                if not pts:
                     continue
+                if len(pts) == 1:
+                    pts = [pts[0], [pts[0][0] + 0.01,
+                                    pts[0][1] + 0.01]]
                 oid = str(uuid.uuid4()).upper()
                 width = float(e.get("strokeWidth") or 1)
                 ws = None
@@ -330,10 +355,15 @@ def write_document(doc, path):
                     "beside the document" % lost_paper)
     if papers:
         report.approx("paper", "%d paper PDF(s) embedded as page "
-                      "paper" % len(papers))
+                      "paper (an image page rides as a one-page pdf)"
+                      % len(papers))
     report.exact("strokes", "written as uniform-width paths")
     report.approx("shapes", "rectangles, ellipses and diamonds are "
                   "written as their closed outlines")
+    report.approx("dots", "a one-point stroke is written as a "
+                  "hundredth-of-a-point segment")
+    report.approx("lines/arrows", "a line or arrow is written as "
+                  "its polyline; the head is drawn by reach only")
     report.exact("document", "index and event log written")
     return report
 

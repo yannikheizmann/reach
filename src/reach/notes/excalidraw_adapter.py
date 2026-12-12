@@ -65,15 +65,13 @@ class Excalidraw(Adapter):
                 pts = e.get("points") or []
                 out["points"] = [[float(p[0]), float(p[1])]
                                  for p in pts]
-                if t == "line" and len(out["points"]) > 2:
-                    out["type"] = "freedraw"
                 if e.get("pressures"):
                     out["pressures"] = list(e["pressures"])
                 if t == "arrow":
-                    out["points"] = out["points"][:1] + \
-                        out["points"][1:1] + [[
-                            float(e.get("width") or 0),
-                            float(e.get("height") or 0)]]
+                    # every waypoint is the arrow's shape; only the
+                    # head is drawn at the last one
+                    out["points"] = [[float(p[0]), float(p[1])]
+                                     for p in pts]
             if t == "text":
                 out["text"] = str(e.get("text") or "")
                 out["fontSize"] = float(e.get("fontSize") or 20)
@@ -170,6 +168,11 @@ class Excalidraw(Adapter):
                 json.dump(scene, f)
             written.append(name)
         report.exact("elements", "the shared vocabulary")
+        report.approx("fills", "a filled path becomes a freedraw: the "
+                      "interior colour rides in backgroundColor, and "
+                      "the canvas draws only the outline")
+        report.approx("backgrounds", "excalidraw has no page "
+                      "background; the canvas is the drawing only")
         report.approx("page", "one canvas per page; page %d written "
                       "as %d file(s)" % (len(doc["pages"]),
                                          len(written)))

@@ -28,6 +28,21 @@ def main(argv=None):
                     help="print the report as JSON")
     a = ap.parse_args(argv)
 
+    if a.source == "matrix":
+        from .matrix import run, _html
+        target = a.target or "reach-matrix"
+        import os
+        rep = run(target)
+        with open(os.path.join(target, "report.html"), "w") as f:
+            f.write(_html(rep))
+        for ad, d in rep["adapters"].items():
+            print("%-12s %s" % (ad, "OK" if not d["silent"]
+                                else "FAIL: " + ", ".join(d["silent"])))
+        for k, v in rep["foreign"].items():
+            print("foreign %-10s %s" % (k, v.get("elements")
+                                        or v.get("error")))
+        print("report: %s/report.html" % target)
+        return 0
     if a.source == "conformance":
         from .conformance import build
         target = a.target or "reach-conformance"

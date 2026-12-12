@@ -109,7 +109,7 @@ class Xournal(Adapter):
                         if tool == "eraser":
                             continue
                         pts = _numbers(el.text)
-                        if len(pts) < 4:
+                        if len(pts) < 2:
                             continue
                         pts = list(zip(pts[0::2], pts[1::2]))
                         widths = _numbers(el.get("width") or "1")
@@ -188,7 +188,7 @@ class Xournal(Adapter):
         ET.SubElement(root, "title").text = doc.get("title") \
             or "reach notebook"
         lost = 0
-        for page in doc["pages"]:
+        for pno, page in enumerate(doc["pages"]):
             W, H = page["page"]["width"], page["page"]["height"]
             pel = ET.SubElement(root, "page",
                                 {"width": "%.8f" % W,
@@ -199,6 +199,19 @@ class Xournal(Adapter):
                     "type": "pdf", "domain": "absolute",
                     "filename": bg["file"],
                     "pageno": str(bg.get("page", 1))})
+            elif bg and bg.get("type") == "image":
+                from . import pdf_adapter
+                one = model.new_document("paper")
+                one["pages"][0]["page"] = dict(page["page"])
+                one["pages"][0]["background"] = {
+                    "type": "image", "file": bg["file"]}
+                comp = os.path.splitext(path)[0] + "-page%d-bg.pdf" \
+                    % (pno + 1)
+                pdf_adapter.write_pdf(one, comp)
+                ET.SubElement(pel, "background", {
+                    "type": "pdf", "domain": "absolute",
+                    "filename": os.path.basename(comp),
+                    "pageno": "1"})
             else:
                 ET.SubElement(pel, "background",
                               {"type": "solid",
@@ -253,6 +266,13 @@ class Xournal(Adapter):
         report.approx("identity", "ids are not part of the format")
         report.approx("shapes", "rectangles, ellipses and diamonds "
                       "are written as their closed outlines")
+        report.approx("lines/arrows", "a line or arrow is written as "
+                      "its polyline; the head is drawn by reach only")
+        report.approx("image backgrounds", "an image page background "
+                      "is written as a companion one-page PDF")
+        report.approx("fills", "xournal fills in the stroke colour; "
+                      "a separate interior colour cannot be expressed, "
+                      "so a filled path takes its interior colour")
         return report
 
 
