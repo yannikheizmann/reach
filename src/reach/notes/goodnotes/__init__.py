@@ -288,10 +288,16 @@ def _shape_geometry(e, pts):
     corner points (f1), with the outline width in f15."""
     kind = e.get("shape") if e.get("type") == "path" else e.get("type")
     if kind in ("rectangle", "ellipse"):
-        x = float(e.get("x") or 0)
-        y = float(e.get("y") or 0)
-        w = float(e.get("width") or 0)
-        h = float(e.get("height") or 0)
+        if e.get("type") == "path" or not (e.get("width")
+                                           and e.get("height")):
+            # a hinted path keeps its geometry in its points
+            from .._draw import bounds_of
+            x, y, w, h = bounds_of(pts)
+        else:
+            x = float(e.get("x") or 0)
+            y = float(e.get("y") or 0)
+            w = float(e.get("width") or 0)
+            h = float(e.get("height") or 0)
         # the geometry's fields 1 and 2 are point *messages*
         # a rectangle's field 2 is its full size, an ellipse's is
         # its semi-axes

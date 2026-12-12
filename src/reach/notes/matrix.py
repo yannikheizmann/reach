@@ -188,7 +188,9 @@ def _verdict(feat, back, declared):
                     return "approximate" if declared else "SILENT"
             if len(feat["points"]) != len(back["points"]):
                 return "approximate" if declared else "SILENT"
-        if (feat.get("strokeColor") or "").lower() != \
+        # an image has no stroke colour of its own
+        if feat["type"] != "image" and \
+                (feat.get("strokeColor") or "").lower() != \
                 (back.get("strokeColor") or "").lower():
             return "approximate" if declared else "SILENT"
         if feat["type"] == "text":

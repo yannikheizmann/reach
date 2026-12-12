@@ -186,6 +186,9 @@ Requirements:
   skipped, highlighter kept, multi-point arrows, multi-line text,
   embedded images, every page of a PDF) tested against the
   format, not against reach's writers.
+- **Random notes** — generated notes across every element kind
+  through every writer: a missing feature must be declared, and a
+  second conversion must be a fixed point.
 - **Opaque round trips** — the vendor bytes of unmodeled objects
   must appear in the rewritten file.
 - **Rulebook drift** — every registered adapter must appear in
