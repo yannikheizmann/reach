@@ -48,6 +48,13 @@ class Matrix(unittest.TestCase):
         self.assertEqual(f["elements"]["text"], 1)
         self.assertEqual(f["elements"]["path"], 1)
         self.assertGreaterEqual(f["elements"]["freedraw"], 2)
+        # a ruled page has no field in the model; it is declared
+        doc, rep = registry.load(
+            os.path.join(self.tmp, "foreign", "foreign.xopp"),
+            "xournal")
+        self.assertIsNone(doc["pages"][0]["background"])
+        self.assertIn("page style",
+                      [e["capability"] for e in rep.entries])
 
     def test_a_foreign_excalidraw_reads_every_kind(self):
         f = self.report["foreign"]["excalidraw"]

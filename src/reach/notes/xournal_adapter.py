@@ -98,16 +98,26 @@ class Xournal(Adapter):
             root = _read_xml(f.read())
         pages = []
         lost_images = 0
+        styled = 0
         for pno, page_el in enumerate(root.iter("page"), 1):
             W = float(page_el.get("width") or 595)
             H = float(page_el.get("height") or 842)
             bg = None
             for bel in page_el.iter("background"):
-                if bel.get("type") == "pdf" and bel.get("filename"):
+                btype = (bel.get("type") or "").lower()
+                if btype == "pdf" and bel.get("filename"):
                     bg = {"type": "pdf",
                           "file": os.path.basename(
                               bel.get("filename")),
                           "page": int(bel.get("pageno") or 1)}
+                elif btype in ("ruled", "graph", "dotted") or (
+                        btype == "solid"
+                        and (bel.get("color") or "#ffffffff").lower()
+                        not in ("#ffffff", "#ffffffff")):
+                    # page ruling and colour have no field of their
+                    # own in the model; declare them rather than
+                    # dropping them silently
+                    styled += 1
             els, opaque = [], []
             for layer in page_el.iter("layer"):
                 for el in list(layer):
@@ -217,6 +227,10 @@ class Xournal(Adapter):
         report.exact("strokes", "points, per-point widths, colours, "
                      "fills")
         report.exact("text", "position, size, colour")
+        if styled:
+            report.approx("page style", "%d page(s) use ruling or a "
+                          "page colour the model has no field for; the "
+                          "page reads blank" % styled)
         report.approx("identity", "the format has no object ids; "
                       "ids are minted on import")
         if lost_images:

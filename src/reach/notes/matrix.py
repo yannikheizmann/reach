@@ -265,7 +265,7 @@ def foreign_fixtures(outdir):
     xopp = """<?xml version="1.0" standalone="no"?>
 <xournal creator="xournalpp 1.2" fileversion="4">
 <page width="594.00000000" height="420.00000000">
-<background type="solid" color="#ffffffff"/>
+<background type="ruled" style="lined" color="#b0b0b0ff"/>
 <layer>
 <stroke tool="pen" color="#1e1e1eff" width="2.0" fill="0">50 50 120 90 200 70</stroke>
 <stroke tool="highlighter" color="#f7ca1d80" width="12.0" fill="0">50 120 300 120</stroke>

@@ -78,7 +78,9 @@ points are space-separated floats and whose width is one number
 or one per point, colours `#rrggbbaa`, and `fill` as the interior
 alpha. Text is text. reach reads it into pages and writes it back
 the same way (shapes as their closed outlines, which the report
-names). The format has no object ids; ids are minted on import.
+names). A ruled, graph or coloured page has no field in the model,
+so it reads as a blank page and the report says so. The format has
+no object ids; ids are minted on import.
 
 ### excalidraw (read, write)
 
