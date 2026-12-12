@@ -189,6 +189,9 @@ Requirements:
 - **Random notes** — generated notes across every element kind
   through every writer: a missing feature must be declared, and a
   second conversion must be a fixed point.
+- **Format pairs** — a note through every ordered pair of formats
+  and back to the first: what the pair can carry survives, and
+  every loss at either step is declared.
 - **Opaque round trips** — the vendor bytes of unmodeled objects
   must appear in the rewritten file.
 - **Rulebook drift** — every registered adapter must appear in

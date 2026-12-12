@@ -664,8 +664,17 @@ def write_document(doc, path):
     report.exact("images", "embedded as attachments with their "
                  "placement")
     report.exact("strokes", "written as uniform-width paths")
-    report.exact("shapes", "rectangles and ellipses as f9 geometry, "
-                 "diamonds and polygons as f9 corner points")
+    diamonds = sum(1 for p in pages for e in p["elements"]
+                   if e.get("type") == "diamond"
+                   or e.get("shape") == "diamond")
+    if diamonds:
+        report.approx("shapes", "rectangles and ellipses as f9 "
+                      "geometry; %d diamond(s) as polygon corner "
+                      "points (the format has no diamond field)"
+                      % diamonds)
+    else:
+        report.exact("shapes", "rectangles and ellipses as f9 "
+                     "geometry, polygons as corner points")
     report.approx("dots", "a one-point stroke is written as a "
                   "hundredth-of-a-point segment")
     if split_arrows:

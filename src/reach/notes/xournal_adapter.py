@@ -24,9 +24,16 @@ from .registry import Adapter, register
 
 def _rgba(hexc):
     c = (hexc or "#000000ff").lstrip("#")
+    if c.lower() == "transparent":
+        return 0, 0, 0, 0.0
+    if len(c) == 3:
+        c = "".join(ch * 2 for ch in c)
     if len(c) == 6:
         c += "ff"
-    r, g, b, a = (int(c[i:i + 2], 16) for i in (0, 2, 4, 6))
+    try:
+        r, g, b, a = (int(c[i:i + 2], 16) for i in (0, 2, 4, 6))
+    except ValueError:
+        r, g, b, a = 0, 0, 0, 255
     return r, g, b, a / 255.0
 
 
@@ -55,7 +62,8 @@ def _outline(e):
         return [[cx + rx * math.cos(2 * math.pi * i / 48),
                  cy + ry * math.sin(2 * math.pi * i / 48)]
                 for i in range(49)]
-    return e.get("points")
+    x, y = float(e.get("x") or 0), float(e.get("y") or 0)
+    return [[px + x, py + y] for px, py in e.get("points") or []]
 
 
 def _numbers(text):
@@ -299,7 +307,9 @@ class Xournal(Adapter):
                 else:
                     attrs["width"] = "%.5f" % float(
                         e.get("strokeWidth") or 1)
-                if e["type"] == "path" and e.get("closed"):
+                if e["type"] == "path" and e.get("closed") \
+                        and e.get("backgroundColor") not in (
+                            None, "transparent"):
                     f = (e.get("fillOpacity")
                          if e.get("fillOpacity") is not None
                          else 100)
