@@ -49,32 +49,53 @@ def _pdf_escape(s):
 
 
 def _png_to_rgb(data):
-    """Decode an 8-bit png to (w, h, rgb bytes), compositing any
-    alpha onto white. Raises NoteError for formats not handled."""
+    """Decode a non-interlaced png to (w, h, rgb bytes), compositing
+    any alpha onto white. Handles grey, truecolour, palette (with
+    tRNS), grey+alpha and RGBA at 8 or 16 bits per sample. Raises
+    NoteError for what it cannot draw honestly."""
     if not data.startswith(b"\x89PNG\r\n\x1a\n"):
         raise model.NoteError("not a png")
-    pos, idat = 8, []
-    w = h = depth = color = None
+    pos, idat, palette, trns = 8, [], b"", b""
+    w = h = depth = color = interlace = None
     while pos < len(data):
         ln = struct.unpack(">I", data[pos:pos + 4])[0]
         typ = data[pos + 4:pos + 8]
         chunk = data[pos + 8:pos + 8 + ln]
         pos += 12 + ln
         if typ == b"IHDR":
-            w, h, depth, color = struct.unpack(">IIBB",
-                                               chunk[:10])
+            (w, h, depth, color, _comp, _filt,
+             interlace) = struct.unpack(">IIBBBBB", chunk[:13])
+        elif typ == b"PLTE":
+            palette = chunk
+        elif typ == b"tRNS":
+            trns = chunk
         elif typ == b"IDAT":
             idat.append(chunk)
         elif typ == b"IEND":
             break
-    if depth != 8 or color not in (2, 6):
+    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(color)
+    if (channels is None or depth not in (8, 16)
+            or interlace not in (0, None) or (color == 3 and depth != 8)):
         raise model.NoteError("png depth/colour unsupported")
-    bpp = 3 if color == 2 else 4
+    sb = 2 if depth == 16 else 1
+    bpp = channels * sb
     raw = zlib.decompress(b"".join(idat))
     stride = w * bpp
     out = bytearray(w * h * 3)
     prev = bytearray(stride)
     p = 0
+
+    def sample(row, i):
+        # 16-bit samples are big-endian; the high byte is the value
+        return row[i] if sb == 1 else row[i]
+
+    def blend(r, g, b, a):
+        if a != 255:
+            r = (r * a + 255 * (255 - a)) // 255
+            g = (g * a + 255 * (255 - a)) // 255
+            b = (b * a + 255 * (255 - a)) // 255
+        return r, g, b
+
     for y in range(h):
         f = raw[p]
         p += 1
@@ -100,16 +121,29 @@ def _png_to_rgb(data):
                     b if pb <= pc else c)
                 row[x] = (row[x] + pr) & 0xFF
         o = y * w * 3
-        if bpp == 3:
-            out[o:o + w * 3] = row
-        else:
-            for x in range(w):
-                r, g, b, a = row[x * 4:x * 4 + 4]
-                if a != 255:
-                    r = (r * a + 255 * (255 - a)) // 255
-                    g = (g * a + 255 * (255 - a)) // 255
-                    b = (b * a + 255 * (255 - a)) // 255
-                out[o + x * 3:o + x * 3 + 3] = bytes((r, g, b))
+        for x in range(w):
+            base = x * bpp
+            if color == 3:
+                idx = row[base]
+                r, g, b = palette[idx * 3:idx * 3 + 3]
+                a = trns[idx] if idx < len(trns) else 255
+            elif color == 0:
+                r = g = b = sample(row, base)
+                a = 255
+            elif color == 4:
+                r = g = b = sample(row, base)
+                a = sample(row, base + sb)
+            elif color == 2:
+                r = sample(row, base)
+                g = sample(row, base + sb)
+                b = sample(row, base + 2 * sb)
+                a = 255
+            else:
+                r = sample(row, base)
+                g = sample(row, base + sb)
+                b = sample(row, base + 2 * sb)
+                a = sample(row, base + 3 * sb)
+            out[o + x * 3:o + x * 3 + 3] = bytes(blend(r, g, b, a))
         prev = row
     return w, h, bytes(out)
 

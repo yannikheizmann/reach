@@ -130,6 +130,61 @@ class ArrowHeads(Workspace):
         self.assertEqual(len(strokes), 3)
 
 
+def _chunk(t, d):
+    import struct
+    import zlib
+    return (struct.pack(">I", len(d)) + t + d
+            + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF))
+
+
+def _png_of(color_type, w, h, rows, plte=b"", trns=b"", depth=8):
+    import struct
+    import zlib
+    ihdr = struct.pack(">IIBBBBB", w, h, depth, color_type, 0, 0, 0)
+    data = (b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr))
+    if plte:
+        data += _chunk(b"PLTE", plte)
+    if trns:
+        data += _chunk(b"tRNS", trns)
+    return (data + _chunk(b"IDAT", zlib.compress(
+        b"".join(b"\x00" + bytes(r) for r in rows)))
+        + _chunk(b"IEND", b""))
+
+
+class PDFImages(unittest.TestCase):
+    def _rgb(self, png):
+        from reach.notes import pdf_adapter
+        w, h, rgb = pdf_adapter._png_to_rgb(png)
+        return w, h, [tuple(rgb[i:i + 3]) for i in range(0, len(rgb), 3)]
+
+    def test_grey_png(self):
+        w, h, px = self._rgb(_png_of(0, 2, 1, [[10, 200]]))
+        self.assertEqual((w, h), (2, 1))
+        self.assertEqual(px, [(10, 10, 10), (200, 200, 200)])
+
+    def test_palette_png_with_transparency(self):
+        plte = bytes((255, 0, 0, 0, 255, 0))
+        w, h, px = self._rgb(_png_of(3, 2, 1, [[0, 1]], plte=plte,
+                                     trns=b"\x00"))
+        self.assertEqual(px, [(255, 255, 255), (0, 255, 0)])
+
+    def test_sixteen_bit_grey(self):
+        import struct
+        row = struct.pack(">HH", 0x1234, 0xFEDC)
+        w, h, px = self._rgb(_png_of(0, 2, 1, [row], depth=16))
+        self.assertEqual(px, [(0x12, 0x12, 0x12),
+                              (0xFE, 0xFE, 0xFE)])
+
+    def test_an_interlaced_png_is_refused(self):
+        import struct
+        from reach.notes import model, pdf_adapter
+        ihdr = struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 1)
+        png = (b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr)
+               + _chunk(b"IDAT", b"") + _chunk(b"IEND", b""))
+        with self.assertRaises(model.NoteError):
+            pdf_adapter._png_to_rgb(png)
+
+
 class PDFText(unittest.TestCase):
     def test_tj_arrays_hex_and_escapes(self):
         from reach.notes import pdf_adapter
