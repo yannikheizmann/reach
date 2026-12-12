@@ -164,6 +164,16 @@ states two rules, and the suite proves them:
    report names each such downgrade; the matrix fails on an
    undeclared loss.
 
+Arrow heads are drawn as two short strokes in the
+stroke-only formats (GoodNotes, Xournal++), and a pdf-page
+background is redrawn as vector elements on PDF export so foreign
+viewers see the paper; the canonical page still rides in the
+comment, so reach's own round trip stays exact. A closed path
+with a `shape` hint (a GoodNotes rectangle or ellipse) is written
+as the target's native shape where one exists (Excalidraw, PDF),
+not as an outline; the stroke-only formats draw its outline. A
+foreign PDF's every page is read, not only the first.
+
 Images and typed text are model elements now. `image` carries
 its file, position, size and opacity; the viewer draws it on the
 page, the crawler copies the file beside the note and rewrites
@@ -176,12 +186,11 @@ its `files` map. GoodNotes typed text is read from its Cocoa RTF
 text boxes (text, size, colour, box) and written back as one,
 which the report marks as an approximation of the app's own box.
 
-Remaining engine gaps, in order: a PDF page merger so a pdf
-background draws in foreign viewers; arrow heads in the stroke-only
-formats; native shapes from a shape hint (so a GoodNotes rectangle
-exports as an Excalidraw rectangle rather than an outline); object
-ids where a format has them; a foreign PDF's pages beyond the
-first.
+Remaining limits: object ids are not preserved across
+formats (geometry, widths and colours are); a target's own limits
+remain (Xournal++ has one colour per stroke and no shapes or
+arrows; Excalidraw has no polygon fill, no page backgrounds and no
+ids; PDF stores paths, not objects).
 
 ## The mapping matrix
 

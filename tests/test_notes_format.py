@@ -202,7 +202,7 @@ class PDF(Workspace):
                                          "file": "src.pdf", "page": 2}
         r = notes.save(doc, self.path("b.pdf"), "pdf")
         lost = [e["capability"] for e in r.losses]
-        self.assertIn("pdf page background", lost)
+        self.assertIn("pdf background", lost)
         # ... and kept for reach's own round trip
         back, _ = notes.load(self.path("b.pdf"))
         self.assertEqual(back["pages"][0]["background"],
@@ -240,7 +240,7 @@ class PDF(Workspace):
         self.assertEqual(doc["pages"][0]["background"]["type"], "pdf")
         caps = {e["capability"]: e["status"] for e in report.entries}
         self.assertIn(caps.get("identity"), ("approx", "lost"))
-        self.assertEqual(caps.get("page count"), "lost")
+        self.assertEqual(caps.get("pages"), "exact")
 
 
 class Image(Workspace):

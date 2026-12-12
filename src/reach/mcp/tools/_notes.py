@@ -12,7 +12,7 @@ MEDIA = (".pdf", ".png", ".jpg", ".jpeg", ".webp")
 SCENE = ".excalidraw"
 #: element types the canvas draws
 TYPES = {"rectangle", "diamond", "ellipse", "line", "arrow",
-         "freedraw", "path", "text", "rect"}
+         "freedraw", "path", "image", "text", "rect"}
 
 
 def slug(text, fallback="note"):
