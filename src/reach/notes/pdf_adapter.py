@@ -520,6 +520,12 @@ def write_pdf(doc, path):
     os.replace(tmp, path)
     report.exact("ink", "paths at their real widths, shapes with "
                  "fills and alphas, text as text")
+    styled_text = sum(1 for p in doc["pages"] for e in p["elements"]
+                      if e["type"] == "text" and e.get("runs"))
+    if styled_text:
+        report.approx("text style", "%d text element(s) with bold, "
+                      "italic or per-run colour and size are written "
+                      "in one style" % styled_text)
     report.approx("dots", "a one-point stroke is drawn as a "
                   "hundredth-of-a-point segment")
     report.exact("round trip", "each page carries its canonical "

@@ -79,6 +79,17 @@ FEATURES = [
       "strokeColor": "#1e1e1e", "backgroundColor": "transparent",
       "strokeWidth": 1, "opacity": 100,
       "text": "all kinds of elements", "fontSize": 28}),
+    ("text with runs",
+     {"id": "tr", "type": "text", "x": 40, "y": 640,
+      "width": 400, "height": 30, "angle": 0,
+      "strokeColor": "#1e1e1e", "backgroundColor": "transparent",
+      "strokeWidth": 1, "opacity": 100,
+      "text": "plain bold italic", "fontSize": 20,
+      "runs": [{"text": "plain ", "color": "#1e1e1e", "size": 20},
+               {"text": "bold ", "color": "#1e1e1e", "size": 20,
+                "bold": True},
+               {"text": "italic", "color": "#7B2E33", "size": 22,
+                "italic": True}]}),
     ("text, unicode",
      {"id": "tu", "type": "text", "x": 40, "y": 580,
       "width": 300, "height": 30, "angle": 0,
@@ -153,6 +164,8 @@ def _declares(feat, caps):
     """Whether the adapter's report names this feature's loss."""
     t = feat["type"]
     if t == "text":
+        if feat.get("runs"):
+            return bool(caps & {"text style", "text"})
         return "text" in caps
     if t in ("rectangle", "ellipse", "diamond"):
         return "shapes" in caps
@@ -166,6 +179,22 @@ def _declares(feat, caps):
     if t == "arrow":
         return bool(caps & {"arrows", "lines/arrows", "arrow heads"})
     return False
+
+
+def _runs_key(e):
+    """The styled text of a text element, run boundaries aside: each
+    character with its style, so an equivalent split matches."""
+    out = []
+    for r in e.get("runs") or []:
+        style = (bool(r.get("bold")), bool(r.get("italic")),
+                 bool(r.get("underline")), bool(r.get("strike")),
+                 (r.get("color") or "").lower(),
+                 round(float(r.get("size") or 0), 1),
+                 r.get("font") or "", r.get("list") or "",
+                 r.get("align") or "left")
+        for ch in r.get("text") or "":
+            out.append((ch, style))
+    return out
 
 
 def _verdict(feat, back, declared):
@@ -197,6 +226,11 @@ def _verdict(feat, back, declared):
             if (feat.get("text") or "").strip() != \
                     (back.get("text") or "").strip():
                 return "approximate" if declared else "SILENT"
+            if feat.get("runs"):
+                if not back.get("runs"):
+                    return "approximate" if declared else "SILENT"
+                if _runs_key(feat) != _runs_key(back):
+                    return "approximate" if declared else "SILENT"
         if feat["type"] == "image":
             if abs(float(feat.get("width", 0))
                    - float(back.get("width", 0))) > 1 or \

@@ -4,38 +4,85 @@
   "title": "reachnotes document, version 1",
   "description": "A lossless-ish interchange document for handwritten and typed notes. The normative description is docs/reachnotes-spec.md.",
   "type": "object",
-  "required": ["type", "version", "pages"],
+  "required": [
+    "type",
+    "version",
+    "pages"
+  ],
   "additionalProperties": true,
   "properties": {
-    "type": {"const": "reach-notes"},
-    "version": {"const": 1},
-    "title": {"type": "string"},
-    "meta": {"type": "object"},
-    "pages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/page"}},
+    "type": {
+      "const": "reach-notes"
+    },
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
     "conversion": {
       "type": "object",
       "properties": {
-        "adapter": {"type": "string"},
-        "at": {"type": "string"},
-        "source": {"type": "string"},
-        "source_sha256": {"type": "string"},
-        "source_size": {"type": "integer", "minimum": 0},
-        "report": {"type": "array", "items": {"$ref": "#/$defs/reportEntry"}}
+        "adapter": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "type": "string"
+        },
+        "source_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "report": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reportEntry"
+          }
+        }
       }
     },
     "source": {
       "type": "object",
       "properties": {
-        "name": {"type": "string"},
-        "encoding": {"const": "base64"},
-        "bytes": {"type": "string"}
+        "name": {
+          "type": "string"
+        },
+        "encoding": {
+          "const": "base64"
+        },
+        "bytes": {
+          "type": "string"
+        }
       }
     }
   },
   "$defs": {
     "point": {
       "type": "array",
-      "prefixItems": [{"type": "number"}, {"type": "number"}],
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
       "minItems": 2,
       "maxItems": 3
     },
@@ -45,100 +92,373 @@
     },
     "reportEntry": {
       "type": "object",
-      "required": ["capability", "status"],
+      "required": [
+        "capability",
+        "status"
+      ],
       "properties": {
-        "capability": {"type": "string"},
-        "status": {"enum": ["exact", "approx", "lost"]},
-        "detail": {"type": "string"},
-        "source": {"type": ["string", "null"]}
+        "capability": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "exact",
+            "approx",
+            "lost"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "page": {
       "type": "object",
-      "required": ["page", "elements"],
+      "required": [
+        "page",
+        "elements"
+      ],
       "properties": {
         "page": {
           "type": "object",
-          "required": ["width", "height"],
+          "required": [
+            "width",
+            "height"
+          ],
           "properties": {
-            "width": {"type": "number", "exclusiveMinimum": 0},
-            "height": {"type": "number", "exclusiveMinimum": 0}
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         },
         "background": {
           "oneOf": [
-            {"type": "null"},
+            {
+              "type": "null"
+            },
             {
               "type": "object",
-              "required": ["type", "file"],
+              "required": [
+                "type",
+                "file"
+              ],
               "properties": {
-                "type": {"enum": ["pdf", "image"]},
-                "file": {"type": "string"},
-                "page": {"type": "integer", "minimum": 1}
+                "type": {
+                  "enum": [
+                    "pdf",
+                    "image"
+                  ]
+                },
+                "file": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                }
               }
             }
           ]
         },
-        "elements": {"type": "array", "items": {"$ref": "#/$defs/element"}},
-        "opaque": {"type": "array", "items": {"$ref": "#/$defs/opaque"}}
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        },
+        "opaque": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opaque"
+          }
+        }
       }
     },
     "opaque": {
       "type": "object",
-      "required": ["vendor"],
+      "required": [
+        "vendor"
+      ],
       "properties": {
-        "vendor": {"type": "string"},
-        "header": {"type": "string"},
-        "body": {"type": "string"},
-        "xml": {"type": "string"},
-        "json": {"type": "string"}
+        "vendor": {
+          "type": "string"
+        },
+        "header": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "xml": {
+          "type": "string"
+        },
+        "json": {
+          "type": "string"
+        }
       }
     },
     "element": {
       "type": "object",
-      "required": ["id", "type"],
+      "required": [
+        "id",
+        "type"
+      ],
       "additionalProperties": true,
       "properties": {
-        "id": {"type": "string"},
-        "type": {
-          "enum": ["freedraw", "path", "rectangle", "ellipse",
-                   "diamond", "line", "arrow", "text", "image"]
+        "id": {
+          "type": "string"
         },
-        "x": {"type": "number"},
-        "y": {"type": "number"},
-        "width": {"type": "number"},
-        "height": {"type": "number"},
-        "angle": {"type": "number"},
-        "points": {"type": "array", "items": {"$ref": "#/$defs/point"}},
-        "widths": {"type": "array", "items": {"type": "number"}},
-        "pressures": {"type": "array", "items": {"type": "number"}},
-        "strokeColor": {"$ref": "#/$defs/colour"},
-        "backgroundColor": {"$ref": "#/$defs/colour"},
-        "strokeWidth": {"type": "number", "minimum": 0},
-        "opacity": {"type": "number", "minimum": 0, "maximum": 100},
-        "fillOpacity": {"type": "number", "minimum": 0, "maximum": 100},
-        "closed": {"type": "boolean"},
-        "shape": {"enum": ["rectangle", "ellipse", "diamond", "polygon"]},
-        "text": {"type": "string"},
-        "fontSize": {"type": "number", "exclusiveMinimum": 0},
-        "file": {"type": "string"}
+        "type": {
+          "enum": [
+            "freedraw",
+            "path",
+            "rectangle",
+            "ellipse",
+            "diamond",
+            "line",
+            "arrow",
+            "text",
+            "image"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "angle": {
+          "type": "number"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "widths": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "pressures": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "strokeColor": {
+          "$ref": "#/$defs/colour"
+        },
+        "backgroundColor": {
+          "$ref": "#/$defs/colour"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "fillOpacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "shape": {
+          "enum": [
+            "rectangle",
+            "ellipse",
+            "diamond",
+            "polygon"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "fontSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "file": {
+          "type": "string"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "bold": {
+                "type": "boolean"
+              },
+              "italic": {
+                "type": "boolean"
+              },
+              "underline": {
+                "type": "boolean"
+              },
+              "strike": {
+                "type": "boolean"
+              },
+              "color": {
+                "$ref": "#/$defs/colour"
+              },
+              "size": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "font": {
+                "type": "string"
+              },
+              "list": {
+                "enum": [
+                  "bullet",
+                  "numbered"
+                ]
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              }
+            }
+          }
+        }
       },
       "allOf": [
-        {"if": {"properties": {"type": {"enum": ["freedraw", "line", "arrow"]}},
-                "required": ["type"]},
-         "then": {"required": ["points"]}},
-        {"if": {"properties": {"type": {"const": "path"}},
-                "required": ["type"]},
-         "then": {"required": ["points"]}},
-        {"if": {"properties": {"type": {"enum": ["rectangle", "ellipse", "diamond"]}},
-                "required": ["type"]},
-         "then": {"required": ["x", "y", "width", "height"]}},
-        {"if": {"properties": {"type": {"const": "text"}},
-                "required": ["type"]},
-         "then": {"required": ["x", "y", "text"]}},
-        {"if": {"properties": {"type": {"const": "image"}},
-                "required": ["type"]},
-         "then": {"required": ["x", "y", "width", "height", "file"]}}
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "freedraw",
+                  "line",
+                  "arrow"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "points"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "path"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "points"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "rectangle",
+                  "ellipse",
+                  "diamond"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "x",
+              "y",
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "image"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "file"
+            ]
+          }
+        }
       ]
     }
   }

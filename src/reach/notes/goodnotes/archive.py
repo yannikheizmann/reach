@@ -484,6 +484,63 @@ def _attrs_of(msg):
     return color, size
 
 
+_DEFAULT_WEIGHT = -60
+_INHERIT_WEIGHT = -404
+
+
+def _signed(v):
+    v = int(v)
+    return v - (1 << 64) if v >= 1 << 63 else v
+
+
+def _char_style(msg, base):
+    """A character-attribute message resolved over a base style:
+    colour, size, font, weight (bold), italic, underline, strike."""
+    out = dict(base)
+    if not isinstance(msg, (bytes, bytearray)):
+        return out
+    f = wire.parse(bytes(msg))
+    color, size = _attrs_of(bytes(msg))
+    if color:
+        out["color"] = color
+    if size:
+        out["size"] = size
+    font = f.get(30, [None])[0]
+    if isinstance(font, (bytes, bytearray)) and font:
+        out["font"] = bytes(font).decode("utf-8", "replace")
+    weight = f.get(60, [None])[0]
+    if isinstance(weight, int):
+        weight = _signed(weight)
+        if weight != _INHERIT_WEIGHT:
+            out["bold"] = weight > _DEFAULT_WEIGHT
+    for field_no, name in ((2, "underline"), (1, "strike"),
+                           (50, "italic")):
+        v = f.get(field_no, [None])[0]
+        if isinstance(v, int):
+            out[name] = v != 0
+    return out
+
+
+def _paragraph_style(msg):
+    """The alignment and list kind a paragraph-attribute message
+    carries."""
+    out = {}
+    if not isinstance(msg, (bytes, bytearray)):
+        return out
+    f = wire.parse(bytes(msg))
+    align = f.get(4, [None])[0]
+    if isinstance(align, int):
+        out["align"] = {2: "center", 3: "right"}.get(align, "left")
+    lst = f.get(3, [None])[0]
+    if isinstance(lst, (bytes, bytearray)):
+        style = wire.parse(bytes(lst)).get(1, [None])[0]
+        if style is None:
+            out["list"] = "bullet"
+        elif isinstance(style, int):
+            out["list"] = "numbered" if _signed(style) == 1 else None
+    return out
+
+
 def _list_kind(msg):
     """'bullet' or 'numbered' of a paragraph-attribute message, or
     None. An empty list style is a bullet, style 1 is numbered."""
@@ -529,11 +586,13 @@ def read_text_object(fields, oid=""):
             raw = lz4.decompress(raw)
     except (ValueError, struct.error):
         return None
-    default_color, default_size = None, None
+    base = {"color": "#111111", "size": 18.0, "bold": False,
+            "italic": False, "underline": False, "strike": False,
+            "font": None}
     dmsg = content.get(5, [None])[0]
     if isinstance(dmsg, (bytes, bytearray)):
-        default_color, default_size = _attrs_of(
-            wire.parse(bytes(dmsg)).get(1, [None])[0])
+        base = _char_style(
+            wire.parse(bytes(dmsg)).get(1, [None])[0], base)
     inset = content.get(10, [None])[0]
     top = left = 0.0
     if isinstance(inset, (bytes, bytearray)):
@@ -542,36 +601,45 @@ def read_text_object(fields, oid=""):
             top = float(ins[1][0])
         if isinstance(ins.get(2, [None])[0], (int, float)):
             left = float(ins[2][0])
-    parts, color, size_attr = [], None, None
+    parts, runs = [], []
     started, numbers = False, 0
     for rmsg in wire.parse(raw).get(1, []):
         if not isinstance(rmsg, (bytes, bytearray)):
             continue
         run = wire.parse(bytes(rmsg))
         t = run.get(1, [None])[0]
-        kind = _list_kind(run.get(3, [None])[0])
-        if isinstance(t, (bytes, bytearray)):
-            for i, piece in enumerate(
-                    bytes(t).decode("utf-8", "replace").split("\n")):
-                if i:
-                    parts.append("\n")
-                    started = False
-                if not piece:
-                    continue
-                if not started:
-                    # the first text of a paragraph carries its list
-                    # marker; the app draws the marker itself, so the
-                    # text carries it for other readers
-                    started = True
-                    numbers = numbers + 1 if kind == "numbered" else 0
-                    if kind == "numbered":
-                        piece = "%d. %s" % (numbers, piece)
-                    elif kind == "bullet":
-                        piece = "\u2022 " + piece
-                parts.append(piece)
-        c, sz = _attrs_of(run.get(2, [None])[0])
-        color = color or c
-        size_attr = size_attr or sz
+        if not isinstance(t, (bytes, bytearray)):
+            continue
+        piece = bytes(t).decode("utf-8", "replace")
+        style = _char_style(run.get(2, [None])[0], base)
+        para = _paragraph_style(run.get(3, [None])[0])
+        # the native run, as stored: the app redraws list markers
+        native = {"text": piece}
+        for key in ("color", "size", "bold", "italic", "underline",
+                    "strike", "font"):
+            if style.get(key) not in (None, False) or \
+                    key in ("color", "size"):
+                native[key] = style[key]
+        native.update(para)
+        runs.append(native)
+        kind = para.get("list")
+        for i, seg in enumerate(piece.split("\n")):
+            if i:
+                parts.append("\n")
+                started = False
+            if not seg:
+                continue
+            if not started:
+                # the first text of a paragraph carries its list
+                # marker; the app draws the marker itself, so the
+                # portable text carries it for other readers
+                started = True
+                numbers = numbers + 1 if kind == "numbered" else 0
+                if kind == "numbered":
+                    seg = "%d. %s" % (numbers, seg)
+                elif kind == "bullet":
+                    seg = "\u2022 " + seg
+            parts.append(seg)
     text = "".join(parts)
     if not text:
         return None
@@ -580,8 +648,9 @@ def read_text_object(fields, oid=""):
         "x": origin[0] + left, "y": origin[1] + top,
         "width": size[0], "height": size[1],
         "text": text,
-        "fontSize": size_attr or default_size or 18.0,
-        "color": color or default_color or "#111111",
+        "fontSize": runs[0].get("size") if runs else base["size"],
+        "color": runs[0].get("color") if runs else base["color"],
+        "runs": runs,
     }
 
 

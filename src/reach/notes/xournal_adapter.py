@@ -37,6 +37,13 @@ def _rgba(hexc):
     return r, g, b, a / 255.0
 
 
+def _rgb6(color):
+    c = (color or "#000000").lstrip("#")
+    if len(c) == 3:
+        c = "".join(ch * 2 for ch in c)
+    return "#" + c
+
+
 def _hex(rgba):
     return "#%02x%02x%02x" % rgba[:3]
 
@@ -308,8 +315,8 @@ class Xournal(Adapter):
                         "font": "Sans", "size": "%f"
                         % float(e.get("fontSize") or 20),
                         "x": "%f" % e["x"], "y": "%f" % e["y"],
-                        "color": e.get("strokeColor", "#000000")
-                        + "ff", "ts": "0", "fn": ""})
+                        "color": _rgb6(e.get("strokeColor")) + "ff",
+                        "ts": "0", "fn": ""})
                     t.text = e.get("text") or ""
                     continue
                 pts = _outline(e)
@@ -318,7 +325,7 @@ class Xournal(Adapter):
                 widths = e.get("widths")
                 alpha = int(round((e.get("opacity", 100) / 100.0)
                                   * 255))
-                col = e.get("strokeColor", "#000000") + "%02x" % alpha
+                col = _rgb6(e.get("strokeColor")) + "%02x" % alpha
                 attrs = {"tool": "pen", "ts": "0", "fn": "",
                          "color": col}
                 if widths:
@@ -335,8 +342,7 @@ class Xournal(Adapter):
                          else 100)
                     attrs["fill"] = str(int(round(f / 100.0
                                                   * 255)))
-                    col = e.get("backgroundColor",
-                                "#000000") + "%02x" % 255
+                    col = _rgb6(e.get("backgroundColor")) + "%02x" % 255
                     attrs["color"] = col
                 st = ET.SubElement(layer, "stroke", attrs)
                 st.text = " ".join("%.6f %.6f" % (p[0], p[1])
@@ -366,6 +372,13 @@ class Xournal(Adapter):
         report.exact("pages", "size, pdf backgrounds, layers")
         report.exact("strokes", "points, widths, colours, fills")
         report.exact("text", "text, position, size, colour")
+        styled_text = sum(1 for p in doc["pages"]
+                          for e in p["elements"]
+                          if e["type"] == "text" and e.get("runs"))
+        if styled_text:
+            report.approx("text style", "%d text element(s) with "
+                          "bold, italic or per-run styling are written "
+                          "in one style" % styled_text)
         report.approx("identity", "ids are not part of the format")
         report.approx("shapes", "rectangles, ellipses and diamonds "
                       "are written as their closed outlines")

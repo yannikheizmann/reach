@@ -271,6 +271,13 @@ class Excalidraw(Adapter):
             with open(name, "w", encoding="utf-8") as f:
                 json.dump(scene, f)
             written.append(name)
+        styled_text = sum(1 for p in doc["pages"]
+                          for e in p["elements"]
+                          if e["type"] == "text" and e.get("runs"))
+        if styled_text:
+            report.approx("text style", "%d text element(s) with "
+                          "bold, italic or per-run styling are written "
+                          "in one style" % styled_text)
         report.exact("elements", "the shared vocabulary")
         report.approx("fills", "a filled path becomes a freedraw: the "
                       "interior colour rides in backgroundColor, and "

@@ -102,7 +102,7 @@ document) and `type`. Extra fields are permitted and preserved.
 | `path` | `points` | `closed`, `backgroundColor`, `fillOpacity`, `shape` (`rectangle`, `ellipse`, `diamond`, `polygon`), `widths`, `strokeWidth`, `strokeColor`, `opacity` |
 | `rectangle`, `ellipse`, `diamond` | `x`, `y`, `width`, `height` | `angle`, `backgroundColor`, `fillOpacity`, `strokeColor`, `strokeWidth`, `opacity` |
 | `line`, `arrow` | `points` | `strokeColor`, `strokeWidth`, `opacity`, `angle` |
-| `text` | `x`, `y`, `text` | `fontSize`, `width`, `height`, `angle`, `strokeColor`, `opacity` |
+| `text` | `x`, `y`, `text` | `runs`, `fontSize`, `width`, `height`, `angle`, `strokeColor`, `opacity` |
 | `image` | `x`, `y`, `width`, `height`, `file` | `angle`, `opacity` |
 
 Conventions:
@@ -118,6 +118,12 @@ Conventions:
   native shape; writers that have native shapes use it, others
   draw the outline.
 - `fontSize` is in page units; text is text, never paths.
+- `runs` is optional rich text: a list of `{text, bold, italic,
+  underline, strike, color, size, font, list, align}` pieces. The
+  flattened `text` is always present for readers that cannot style;
+  a format that has native runs keeps them, and one that does not
+  reports the styling as lost. A run's `list` (`bullet` or
+  `numbered`) and `align` describe the paragraph that run starts.
 
 ## 5. Opaque vendor objects
 

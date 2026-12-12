@@ -288,12 +288,43 @@ export function drawElement(ctx, e, face) {
       ctx.restore();
     }
   } else if (e.type === "text") {
-    ctx.fillStyle = e.strokeColor;
-    ctx.font = `${e.fontSize}px ${face}`;
     ctx.textBaseline = "top";
-    const lines = String(e.text || "").split("\n");
-    lines.forEach((line, i) =>
-      ctx.fillText(line, e.x, e.y + i * e.fontSize * 1.25));
+    const runs = Array.isArray(e.runs) && e.runs.length ? e.runs : null;
+    if (!runs) {
+      ctx.fillStyle = e.strokeColor;
+      ctx.font = `${e.fontSize}px ${face}`;
+      const lines = String(e.text || "").split("\n");
+      lines.forEach((line, i) =>
+        ctx.fillText(line, e.x, e.y + i * e.fontSize * 1.25));
+    } else {
+      // native rich text: each run keeps its weight, slant and colour,
+      // and a list paragraph gets the marker a plain reader would see
+      const base = Number(e.fontSize) || 20;
+      let x = e.x, y = e.y, atStart = true, number = 0;
+      for (const run of runs) {
+        const size = Number(run.size) || base;
+        const family = run.font
+          ? `"${String(run.font).replace(/[";]/g, "")}", ${face}`
+          : face;
+        ctx.font = `${run.italic ? "italic " : ""}`
+          + `${run.bold ? "bold " : ""}${size}px ${family}`;
+        ctx.fillStyle = run.color || e.strokeColor;
+        const pieces = String(run.text || "").split("\n");
+        pieces.forEach((piece, i) => {
+          if (i) { x = e.x; y += base * 1.25; atStart = true; }
+          if (!piece) return;
+          let text = piece;
+          if (atStart) {
+            number = run.list === "numbered" ? number + 1 : 0;
+            if (run.list === "numbered") text = `${number}. ${text}`;
+            else if (run.list === "bullet") text = `\u2022 ${text}`;
+            atStart = false;
+          }
+          ctx.fillText(text, x, y);
+          x += ctx.measureText(text).width;
+        });
+      }
+    }
   }
   ctx.restore();
 }

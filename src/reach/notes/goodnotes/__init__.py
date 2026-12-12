@@ -16,6 +16,7 @@ the paper PDF as page paper.
 import base64
 import os
 import re
+import struct
 import uuid
 import zipfile
 
@@ -67,6 +68,7 @@ def read_document(path):
                    for n in names if n.startswith("attachments/")}
     pages, lost_text, lost_images, arrows_read = [], 0, 0, 0
     texts_read = 0
+    rich_read = 0
     paper_files = {}
     with open(path, "rb") as f:
         source = f.read()
@@ -97,6 +99,8 @@ def read_document(path):
         lost_images += images_lost
         arrows_read += sum(1 for k, _r in items if k == "arrow")
         texts_read += sum(1 for k, _r in items if k == "text")
+        rich_read += sum(1 for k, r in items
+                         if k == "text" and r.get("runs"))
         canvas = m.canvas
         size = _paper_size(attachments, m) or canvas
         if not size:
@@ -172,6 +176,8 @@ def read_document(path):
                     "fontSize": round(max(4.0, tr["fontSize"] * scale),
                                       2),
                 })
+                if tr.get("runs"):
+                    elements[-1]["runs"] = tr["runs"]
             elif kind == "arrow":
                 ar = rec
                 elements.append({
@@ -221,10 +227,15 @@ def read_document(path):
     if arrows_read:
         report.exact("arrows", "%d connector(s) read as arrows with "
                      "their route, colour and width" % arrows_read)
-    if texts_read:
+    if rich_read:
+        report.exact("text style", "%d text object(s) read with "
+                     "native runs: content, bold, italic, underline, "
+                     "strike, per-run colour and size, font, list and "
+                     "alignment" % rich_read)
+    if texts_read - rich_read:
         report.approx("text", "%d text object(s) read: content, size "
                       "and colour; formatting as plain text and list "
-                      "markers" % texts_read)
+                      "markers" % (texts_read - rich_read))
     if paper_files:
         report.approx("paper", "the paper PDF is referenced as the "
                       "page background")
@@ -317,6 +328,89 @@ def _shape_geometry(e, pts):
         geometry = wire.field_bytes(1, poly)
     return geometry + wire.field_float(
         15, float(e.get("strokeWidth") or 1))
+
+
+def _signed_varint(v):
+    return int(v) & ((1 << 64) - 1)
+
+
+def _char_attrs(run):
+    """One run's character attributes: colour, size, font, weight
+    (bold at -30, regular at -60), italic, underline and strike."""
+    out = wire.field_bytes(3, _rgba_msg(run.get("color") or "#111111",
+                                       1.0))
+    size = run.get("size")
+    if size:
+        out += wire.field_float(40, float(size))
+    font = run.get("font")
+    if font:
+        out += wire.field_bytes(30, str(font).encode("utf-8"))
+    if run.get("italic"):
+        out += wire.field_varint(50, 1)
+    if run.get("underline"):
+        out += wire.field_varint(2, 1)
+    if run.get("strike"):
+        out += wire.field_varint(1, 1)
+    weight = -30 if run.get("bold") else -60
+    return out + wire.field_varint(60, _signed_varint(weight))
+
+
+def _paragraph_attrs(run):
+    """The run's paragraph style: list kind and alignment, when it
+    is the run that starts the paragraph."""
+    out = b""
+    kind = run.get("list")
+    if kind == "numbered":
+        out += wire.field_bytes(3, wire.field_varint(1, 1))
+    elif kind == "bullet":
+        out += wire.field_bytes(3, b"")
+    align = {"center": 2, "right": 3}.get(run.get("align"))
+    if align:
+        out += wire.field_varint(4, align)
+    return out
+
+
+def _rich_text_body(oid, e):
+    """A kind-21 text object: the runs in an Apple LZ4 raw frame
+    (bv4-, no compression needed), with the placement in f20, the
+    content size in f32.f2, the defaults in f32.f5 and a zero
+    inset."""
+    runs = []
+    for run in e.get("runs") or []:
+        text = run.get("text")
+        if text is None:
+            continue
+        msg = (wire.field_bytes(1, str(text).encode("utf-8"))
+               + wire.field_bytes(2, _char_attrs(run)))
+        para = _paragraph_attrs(run)
+        if para:
+            msg += wire.field_bytes(3, para)
+        runs.append(wire.field_bytes(1, msg))
+    raw = b"".join(runs)
+    if not raw:
+        return None
+    frame = (b"bv4-" + struct.pack("<I", len(raw)) + raw
+             + b"bv4$")
+    first = (e.get("runs") or [{}])[0]
+    size = float(first.get("size") or e.get("fontSize") or 18.0)
+    text = "".join(str(r.get("text") or "") for r in e["runs"])
+    width = float(e.get("width") or 0) or \
+        max(60.0, len(text) * size * 0.55)
+    height = float(e.get("height") or 0) or \
+        max(size, (text.count("\n") + 1) * size * 1.3)
+    content = (wire.field_bytes(1, wire.field_bytes(2, frame))
+               + wire.field_bytes(2, _point_msg(width, height))
+               + wire.field_bytes(5, wire.field_bytes(
+                   1, _char_attrs(first)))
+               + wire.field_bytes(10, wire.field_float(1, 0.0)
+                                  + wire.field_float(2, 0.0)
+                                  + wire.field_float(3, 0.0)
+                                  + wire.field_float(4, 0.0)))
+    return (wire.field_bytes(1, oid)
+            + wire.field_bytes(20, wire.field_bytes(
+                1, _point_msg(float(e.get("x") or 0),
+                              float(e.get("y") or 0))))
+            + wire.field_bytes(32, content))
 
 
 def _ink_body(oid, points, width, widths=None):
@@ -461,6 +555,7 @@ def write_document(doc, path):
     split_arrows = 0
     lost_image_files = 0
     written_attachments = set()
+    rich_written = plain_written = 0
     papers = {}            # paper uuid -> pdf bytes
     page_paper = {}        # page uuid -> (paper uuid, page)
     base_dir = os.path.dirname(os.path.abspath(path))
@@ -530,6 +625,14 @@ def write_document(doc, path):
             for e in reversed(page["elements"]):
                 if e.get("type") == "text":
                     oid = _oid(p, e)
+                    if e.get("runs"):
+                        native = _rich_text_body(oid, e)
+                        if native is not None:
+                            records.append(_header(p, oid, cls=35))
+                            records.append(wire.field_bytes(21, native))
+                            rich_written += 1
+                            continue
+                    plain_written += 1
                     txt = e.get("text") or ""
                     size = float(e.get("fontSize") or 14)
                     color = e.get("strokeColor") or "#111111"
@@ -664,11 +767,14 @@ def write_document(doc, path):
     if lost_image_files:
         report.lost("images", "%d image file(s) were not beside the "
                     "document" % lost_image_files)
-    text_written = sum(1 for p in pages for e in p["elements"]
-                       if e.get("type") == "text")
-    if text_written:
+    if rich_written:
+        report.exact("text style", "%d text object(s) written as "
+                     "native runs with bold, italic, underline, "
+                     "strike, per-run colour, size, font, list and "
+                     "alignment" % rich_written)
+    if plain_written:
         report.approx("text", "%d text element(s) written as Cocoa "
-                      "RTF text boxes" % text_written)
+                      "RTF text boxes" % plain_written)
     if lost_paper:
         report.lost("paper", "%d page background(s) were not found "
                     "beside the document" % lost_paper)

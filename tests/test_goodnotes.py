@@ -227,7 +227,100 @@ class Codec(unittest.TestCase):
         self.assertAlmostEqual(t["y"], 50.0, 1)
         self.assertAlmostEqual(t["fontSize"], 20.0, 1)
         self.assertEqual(t["strokeColor"], "#333333")
-        self.assertIn("text", [e["capability"] for e in rep.entries])
+        self.assertIn("text style",
+                      [e["capability"] for e in rep.entries])
+
+    @staticmethod
+    def _rich_attrs(size, color, bold=False, italic=False,
+                    underline=False, strike=False):
+        r, g, b = color
+        out = (wire.field_bytes(3, wire.field_float(1, r)
+                                + wire.field_float(2, g)
+                                + wire.field_float(3, b)
+                                + wire.field_float(4, 1.0))
+               + wire.field_float(40, size)
+               + wire.field_bytes(30, b"Georgia"))
+        if italic:
+            out += wire.field_varint(50, 1)
+        if underline:
+            out += wire.field_varint(2, 1)
+        if strike:
+            out += wire.field_varint(1, 1)
+        weight = (1 << 64) - 30 if bold else (1 << 64) - 60
+        return out + wire.field_varint(60, weight)
+
+    def _inject_rich_text(self, path, oid):
+        import struct
+        first = self._rich_attrs(24.0, (0.12, 0.11, 0.11))
+        second = self._rich_attrs(26.0, (0.48, 0.18, 0.20),
+                                  bold=True, italic=True,
+                                  underline=True, strike=True)
+        run1 = (wire.field_bytes(1, b"plain ") + wire.field_bytes(2, first)
+                + wire.field_bytes(3, wire.field_varint(4, 2)))
+        run2 = (wire.field_bytes(1, b"styled")
+                + wire.field_bytes(2, second)
+                + wire.field_bytes(3, wire.field_bytes(
+                    3, wire.field_varint(1, 1))))
+        raw = wire.field_bytes(1, run1) + wire.field_bytes(1, run2)
+        blob = b"bv4-" + struct.pack("<I", len(raw)) + raw + b"bv4$"
+        f32 = (wire.field_bytes(1, wire.field_bytes(2, blob))
+               + wire.field_bytes(2, self._point(300.0, 40.0))
+               + wire.field_bytes(5, wire.field_bytes(1, first))
+               + wire.field_bytes(10, wire.field_float(1, 2.0)
+                                  + wire.field_float(2, 3.0)))
+        body = (wire.field_bytes(1, oid)
+                + wire.field_bytes(20, wire.field_bytes(
+                    1, self._point(100.0, 50.0)))
+                + wire.field_bytes(32, f32))
+        self._append(path, self._header(oid), wire.field_bytes(21, body))
+
+    @staticmethod
+    def _run_key(run):
+        return (run.get("text"), bool(run.get("bold")),
+                bool(run.get("italic")), bool(run.get("underline")),
+                bool(run.get("strike")),
+                (run.get("color") or "").lower(),
+                round(float(run.get("size") or 0), 1),
+                run.get("font") or "", run.get("list") or "",
+                run.get("align") or "left")
+
+    def test_rich_runs_are_written_as_native_text(self):
+        import zipfile
+        doc = _sample_doc(random.Random(4))
+        p = self.path("a.goodnotes")
+        notes.save(doc, p, "goodnotes")
+        oid = "BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF"
+        self._inject_rich_text(p, oid)
+        back, rep = notes.load(p, "goodnotes")
+        texts = [e for e in back["pages"][0]["elements"]
+                 if e["type"] == "text" and e.get("runs")]
+        self.assertEqual(len(texts), 1)
+        runs = texts[0]["runs"]
+        self.assertEqual([r["text"] for r in runs], ["plain ", "styled"])
+        self.assertTrue(runs[1]["bold"])
+        self.assertTrue(runs[1]["italic"])
+        self.assertTrue(runs[1]["underline"])
+        self.assertTrue(runs[1]["strike"])
+        self.assertEqual(runs[1]["align"] if "align" in runs[1] else
+                         "left", "left")
+        self.assertEqual(runs[1]["list"], "numbered")
+        before = [self._run_key(r) for r in runs]
+
+        q = self.path("b.goodnotes")
+        wr = notes.save(back, q, "goodnotes")
+        self.assertIn("text style",
+                      [e["capability"] for e in wr.entries])
+        with zipfile.ZipFile(q) as z:
+            page = sorted(n for n in z.namelist()
+                          if n.startswith("notes/"))[0]
+            kinds = [k for k, oid2, f, h, b, hf
+                     in archive._parse_objects(z.read(page))]
+        self.assertIn(21, kinds)
+        again, _ = notes.load(q, "goodnotes")
+        texts2 = [e for e in again["pages"][0]["elements"]
+                  if e["type"] == "text" and e.get("runs")]
+        self.assertEqual([self._run_key(r) for r in texts2[0]["runs"]],
+                         before)
 
     def test_a_flow_paragraph_is_laid_out_in_reading_order(self):
         doc = _sample_doc(random.Random(2))

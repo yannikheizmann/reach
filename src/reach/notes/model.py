@@ -115,6 +115,19 @@ def normalize_element(e, where):
             _color(out[f], f, where)
     if out["type"] == "text" and not isinstance(out["text"], str):
         raise NoteError("%s: a text element carries text" % where)
+    if out["type"] == "text" and out.get("runs") is not None:
+        runs = out["runs"]
+        if not isinstance(runs, list):
+            raise NoteError("%s: runs is a list" % where)
+        for run in runs:
+            if not isinstance(run, dict) \
+                    or not isinstance(run.get("text"), str):
+                raise NoteError("%s: a run is an object with text"
+                                % where)
+            if "size" in run and run["size"] is not None:
+                _num(run["size"], "run size", where)
+            if "color" in run:
+                _color(run["color"], "run color", where)
     if out["type"] == "image":
         if not isinstance(out.get("file"), str) or not out["file"]:
             raise NoteError("%s: an image element names its file"

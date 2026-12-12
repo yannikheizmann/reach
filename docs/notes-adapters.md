@@ -122,7 +122,7 @@ Mapping:
 | recognised shape without a fill (`f9` geometry) | `path` with its `shape` hint (rectangle, ellipse, polygon) | exact |
 | connector (kind 22, straight or elbow) | `arrow` with its route, colour and width | exact |
 | text box (kind 8, Cocoa RTF) | `text` with content, size and colour | approximate |
-| text object (kind 21, Cocoa run blob) | `text` with content, size, colour and list markers | approximate |
+| text object (kind 21, Cocoa run blob) | `text` with `runs`: content, colour, size, font, bold, italic, underline, strike, list and alignment | exact |
 | "start typing" paragraph (kind 12, RTF, no geometry) | `text` laid out in reading order below the page's first line | approximate |
 | image placements (attachment and matrix) | `image` with its file, position and size | exact |
 | pencil grain | flat ink at the recorded width and colour | approximate |
@@ -131,15 +131,17 @@ Writing maps the same model back: strokes as `tpl` paths at their
 real widths (the pressure layout when widths vary), shapes as `f9`
 geometry (rectangle centre and size, ellipse semi-axes, polygon
 corner points) plus their fill object, arrows as kind-22
-connectors, typed text as an RTF text box, images as attachments
+connectors, text with `runs` as a native kind-21 object in an
+uncompressed `bv4-` frame, plain typed text as an RTF text box,
+images as attachments
 with their placement matrix, the paper PDF embedded as page paper,
 and the page list and event log. A connector variant the published
 format does not describe stays in the opaque bucket rather than
-being guessed at, so a same-format round trip keeps its bytes. A plain line has no connector
-form (connectors always carry the app's arrowhead), so it is
-written as its stroke and reported; a polyline arrow that is not
-an orthogonal elbow keeps its leading legs as ink and its last as
-a connector, also reported.
+being guessed at, so a same-format round trip keeps its bytes. A
+plain line has no connector form (connectors always carry the app's
+arrowhead), so it is written as its stroke and reported; a polyline
+arrow that is not an orthogonal elbow keeps its leading legs as ink
+and its last as a connector, also reported.
 
 The independent reference parser reads an archive reach wrote
 with the same pages, strokes, fills, page sizes and paper — the
@@ -193,8 +195,12 @@ viewers see the paper; the canonical page still rides in the
 comment, so reach's own round trip stays exact. A closed path
 with a `shape` hint (a GoodNotes rectangle or ellipse) is written
 as the target's native shape where one exists (Excalidraw, PDF),
-not as an outline; the stroke-only formats draw its outline. A
-foreign PDF's every page is read, not only the first.
+not as an outline; the stroke-only formats draw its outline. Rich
+text (per-run weight, slant, underline and colour) is kept where
+the target has it: GoodNotes writes native runs, reachnotes keeps
+them, and PDF, Xournal++ and Excalidraw write the flattened text in
+one style and say so. A foreign PDF's every page is read, not only
+the first.
 
 Images and typed text are model elements now. `image` carries
 its file, position, size and opacity; the viewer draws it on the
@@ -223,7 +229,7 @@ app's exact wrap and list geometry.
 `reach-notes matrix <dir>` checks every element against every
 adapter: one document holds each element kind (constant and
 per-point widths, filled path, the three shapes, line, arrow,
-ascii and unicode text, opacity, a one-point stroke) and three
+plain, rich and unicode text, opacity, a one-point stroke) and three
 pages (plain, a pdf background, an image background). It writes
 the document through each adapter, reads it back, and looks for
 each feature by kind and geometry. A feature is exact,
