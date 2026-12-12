@@ -598,6 +598,10 @@ class ViewerToolsTest(unittest.TestCase):
              "camera": {"k": 1, "x": 0, "y": 0}})
         out = self._tool("reach_viewer_scroll", fraction=0.5)
         self.assertIn("50% down", out)
+        # the first reader consumed its one event and disconnected;
+        # the second command needs a connected viewer too
+        box, t = self.srv.sse_reader()
+        self.addCleanup(t.join, timeout=3)
         out = self._tool("reach_viewer_scroll", heading="content")
         self.assertIn("first heading matching", out)
 
