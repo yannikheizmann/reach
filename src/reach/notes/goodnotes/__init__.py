@@ -61,7 +61,7 @@ def read_document(path):
     deleted = archive._deleted_pages(events)
     attachments = {n.split("/")[-1]: z.read(n)
                    for n in names if n.startswith("attachments/")}
-    pages, lost_text, lost_images = [], 0, 0
+    pages, lost_text, lost_images, arrows_read = [], 0, 0, 0
     paper_files = {}
     with open(path, "rb") as f:
         source = f.read()
@@ -86,11 +86,11 @@ def read_document(path):
                     os.path.abspath(path)), fname), "wb") as f:
                 f.write(blob)
             return fname
-        strokes, text_recs, image_recs, opaque, images_lost, \
-            texts_lost = archive.read_page(data, attachments,
-                                          save_image)
+        items, opaque, images_lost, texts_lost = archive.read_page(
+            data, attachments, save_image)
         lost_text += texts_lost
         lost_images += images_lost
+        arrows_read += sum(1 for k, _r in items if k == "arrow")
         canvas = m.canvas
         size = _paper_size(attachments, m) or canvas
         if not size:
@@ -104,66 +104,95 @@ def read_document(path):
             bg = {"type": "pdf", "file": fname,
                   "page": m.paper_page + 1}
         elements = []
-        for s in strokes:
-            total = len(s.paths)
-            for i, sub in enumerate(s.paths):
-                if len(sub) < 2:
-                    continue
-                pts = [[round(x * scale, 2), round(y * scale, 2)]
-                       for x, y, _w in sub]
-                widths = [max(0.05, round(w * scale, 3))
-                          for _x, _y, w in sub]
-                alpha = max(0.0, min(1.0, s.color[3]))
-                el = {
-                    "id": "%s%s" % (s.id or "stroke",
-                                    "" if total == 1 else "-%d" % (i + 1)),
-                    "type": "freedraw",
+        for kind, rec in items:
+            if kind == "stroke":
+                s = rec
+                total = len(s.paths)
+                for i, sub in enumerate(s.paths):
+                    if len(sub) < 2:
+                        continue
+                    pts = [[round(x * scale, 2),
+                            round(y * scale, 2)] for x, y, _w in sub]
+                    widths = [max(0.05, round(w * scale, 3))
+                              for _x, _y, w in sub]
+                    alpha = max(0.0, min(1.0, s.color[3]))
+                    el = {
+                        "id": "%s%s" % (
+                            s.id or "stroke",
+                            "" if total == 1 else "-%d" % (i + 1)),
+                        "type": "freedraw",
+                        "x": 0, "y": 0, "width": 0, "height": 0,
+                        "angle": 0,
+                        "strokeColor": _hex(s.color),
+                        "backgroundColor": "transparent",
+                        "strokeWidth": widths[0],
+                        "opacity": round(alpha * 100, 1),
+                        "points": pts,
+                        "widths": widths,
+                    }
+                    hint = getattr(s, "shape", None)
+                    if hint == "rect":
+                        el["shape"] = "rectangle"
+                    elif hint == "ellipse":
+                        el["shape"] = "ellipse"
+                    elif hint == "polygon":
+                        el["shape"] = "polygon"
+                    if hint:
+                        # a shape-recognised stroke is a closed path
+                        # with its shape named, filled or not
+                        el["type"] = "path"
+                        el["closed"] = True
+                    if s.fill is not None:
+                        el["type"] = "path"
+                        el["closed"] = True
+                        el["backgroundColor"] = _hex(s.fill)
+                        el["fillOpacity"] = round(
+                            max(0.0, min(1.0, s.fill[3])) * 100, 1)
+                    elements.append(el)
+            elif kind == "text":
+                tr = rec
+                elements.append({
+                    "id": tr["id"] or "text%d" % len(elements),
+                    "type": "text",
+                    "x": round(tr["x"] * scale, 2),
+                    "y": round(tr["y"] * scale, 2),
+                    "width": round(tr["width"] * scale, 2),
+                    "height": round(tr["height"] * scale, 2),
+                    "angle": 0,
+                    "strokeColor": tr["color"],
+                    "backgroundColor": "transparent",
+                    "strokeWidth": 1, "opacity": 100,
+                    "text": tr["text"],
+                    "fontSize": round(max(4.0, tr["fontSize"] * scale),
+                                      2),
+                })
+            elif kind == "arrow":
+                ar = rec
+                elements.append({
+                    "id": ar["id"] or "arrow%d" % len(elements),
+                    "type": "arrow",
                     "x": 0, "y": 0, "width": 0, "height": 0,
                     "angle": 0,
-                    "strokeColor": _hex(s.color),
+                    "strokeColor": ar["strokeColor"],
                     "backgroundColor": "transparent",
-                    "strokeWidth": widths[0],
-                    "opacity": round(alpha * 100, 1),
-                    "points": pts,
-                    "widths": widths,
-                }
-                if getattr(s, "shape", None) == "rect":
-                    el["shape"] = "rectangle"
-                elif getattr(s, "shape", None) == "ellipse":
-                    el["shape"] = "ellipse"
-                if s.fill is not None:
-                    el["type"] = "path"
-                    el["closed"] = True
-                    el["backgroundColor"] = _hex(s.fill)
-                    el["fillOpacity"] = round(
-                        max(0.0, min(1.0, s.fill[3])) * 100, 1)
-                elements.append(el)
-        for tr in text_recs:
-            elements.append({
-                "id": tr["id"] or "text%d" % len(elements),
-                "type": "text",
-                "x": round(tr["x"] * scale, 2),
-                "y": round(tr["y"] * scale, 2),
-                "width": round(tr["width"] * scale, 2),
-                "height": round(tr["height"] * scale, 2),
-                "angle": 0,
-                "strokeColor": tr["color"],
-                "backgroundColor": "transparent",
-                "strokeWidth": 1, "opacity": 100,
-                "text": tr["text"],
-                "fontSize": round(max(4.0, tr["fontSize"] * scale), 2),
-            })
-        for im in image_recs:
-            elements.append({
-                "id": im["id"] or "img%d" % len(elements),
-                "type": "image",
-                "x": round(im["x"] * scale, 2),
-                "y": round(im["y"] * scale, 2),
-                "width": round(im["width"] * scale, 2),
-                "height": round(im["height"] * scale, 2),
-                "angle": 0, "opacity": 100,
-                "file": im["file"],
-            })
+                    "strokeWidth": round(ar["strokeWidth"] * scale, 3),
+                    "opacity": ar["opacity"],
+                    "points": [[round(x * scale, 2),
+                                round(y * scale, 2)]
+                               for x, y in ar["points"]],
+                })
+            elif kind == "image":
+                im = rec
+                elements.append({
+                    "id": im["id"] or "img%d" % len(elements),
+                    "type": "image",
+                    "x": round(im["x"] * scale, 2),
+                    "y": round(im["y"] * scale, 2),
+                    "width": round(im["width"] * scale, 2),
+                    "height": round(im["height"] * scale, 2),
+                    "angle": 0, "opacity": 100,
+                    "file": im["file"],
+                })
         import base64
         pages.append({"page": {"width": round(size[0], 2),
                                "height": round(size[1], 2)},
@@ -188,6 +217,9 @@ def read_document(path):
                  % len(pages))
     report.exact("strokes", "points, per-point widths, colours, "
                  "fills and ids")
+    if arrows_read:
+        report.exact("arrows", "%d connector(s) read as arrows with "
+                     "their route, colour and width" % arrows_read)
     if paper_files:
         report.approx("paper", "the paper PDF is referenced as the "
                       "page background")
@@ -223,6 +255,39 @@ def _header(page, oid, cls=24):
                                + wire.field_varint(2, 0))
             + wire.field_varint(9, page.next_seq())
             + wire.field_varint(16, cls))
+
+
+def _point_msg(x, y):
+    return wire.field_float(1, float(x)) + wire.field_float(2, float(y))
+
+
+def _shape_geometry(e, pts):
+    """The f9 geometry message of a shape: rect (f3) and ellipse
+    (f4) as centre+size+rotation, a diamond or polygon as its
+    corner points (f1), with the outline width in f15."""
+    kind = e.get("shape") if e.get("type") == "path" else e.get("type")
+    if kind in ("rectangle", "ellipse"):
+        x = float(e.get("x") or 0)
+        y = float(e.get("y") or 0)
+        w = float(e.get("width") or 0)
+        h = float(e.get("height") or 0)
+        # the geometry's fields 1 and 2 are point *messages*
+        # a rectangle's field 2 is its full size, an ellipse's is
+        # its semi-axes
+        axes = (w, h) if kind == "rectangle" else (w / 2, h / 2)
+        inner = (wire.field_bytes(1, _point_msg(x + w / 2,
+                                                y + h / 2))
+                 + wire.field_bytes(2, _point_msg(*axes))
+                 + wire.field_float(3, float(e.get("angle") or 0)))
+        geometry = wire.field_bytes(3 if kind == "rectangle" else 4,
+                                    inner)
+    else:
+        # field 1 is a polygon message of repeated point messages
+        poly = b"".join(wire.field_bytes(1, _point_msg(px, py))
+                        for px, py in pts)
+        geometry = wire.field_bytes(1, poly)
+    return geometry + wire.field_float(
+        15, float(e.get("strokeWidth") or 1))
 
 
 def _ink_body(oid, points, width, widths=None):
@@ -271,11 +336,100 @@ def _element_points(e):
     return [[p[0], p[1]] for p in pts]
 
 
+def _stroke_records(p, e, pts, width, ws=None):
+    """The records of one ink object: its header, its pen body, and
+    the fill record that references it when it is filled."""
+    oid = str(uuid.uuid4()).upper()
+    body = _ink_body(oid, pts, width, ws)
+    if body is None:
+        return []
+    col = _rgba_msg(e.get("strokeColor") or "#111111",
+                    (e.get("opacity") or 100) / 100.0)
+    shape_kind = (e.get("shape") if e.get("type") == "path"
+                  else e.get("type"))
+    native = shape_kind in ("rectangle", "ellipse", "diamond",
+                            "polygon")
+    body_extra = wire.field_bytes(9, _shape_geometry(e, pts)) \
+        if native else b""
+    out = [_header(p, oid, cls=24),
+           wire.field_bytes(7, body + wire.field_bytes(4, col)
+                            + body_extra)]
+    if (native or (e["type"] == "path" and e.get("closed"))) \
+            and e.get("backgroundColor") not in (None, "transparent"):
+        fid = str(uuid.uuid4()).upper()
+        fbody = (wire.field_bytes(1, fid)
+                 + wire.field_bytes(5, oid)
+                 + wire.field_bytes(
+                     7, _rgba_msg(
+                         e["backgroundColor"],
+                         (e.get("fillOpacity")
+                          if e.get("fillOpacity") is not None
+                          else 100) / 100.0)))
+        out.append(_header(p, fid))
+        out.append(wire.field_bytes(9, fbody))
+    return out
+
+
+def _elbow_of(pts):
+    """(elbow, vertical) of an orthogonal four-point route, or None:
+    the connector format stores one bend plus its direction."""
+    if len(pts) != 4:
+        return None
+    if abs(pts[1][0] - pts[0][0]) < 1e-6 \
+            and abs(pts[2][1] - pts[1][1]) < 1e-6:
+        return (pts[2][0], pts[1][1]), 1     # vertical, then across
+    if abs(pts[1][1] - pts[0][1]) < 1e-6 \
+            and abs(pts[2][0] - pts[1][0]) < 1e-6:
+        return (pts[1][0], pts[2][1]), 0     # across, then vertical
+    return None
+
+
+def _connector_records(p, e, pts):
+    """The record of an arrow as a native connector: a straight
+    connector, an elbow connector for an orthogonal four-point route,
+    or the leading segments as ink with the last as a straight
+    connector."""
+    pts = [[float(x), float(y)] for x, y in pts or []]
+    if len(pts) < 2:
+        return []
+    width = float(e.get("strokeWidth") or 1)
+    out = []
+    route, bend = pts, _elbow_of(pts)
+    elbow, vertical = bend if bend else (None, 0)
+    if elbow is None and len(pts) > 2:
+        # keep every bend: everything but the last leg is ink
+        for a, b in zip(pts[:-2], pts[1:-1]):
+            out.extend(_stroke_records(p, e, [a, b], width))
+        route = pts[-2:]
+    start, end = route[0], route[-1]
+    f21 = wire.field_bytes(1, wire.field_bytes(1,
+                                               _point_msg(*start)))
+    if elbow is not None:
+        f21 += wire.field_bytes(2, _point_msg(*elbow))
+    f21 += wire.field_bytes(3, wire.field_bytes(1, _point_msg(*end)))
+    if elbow is not None:
+        f21 += wire.field_varint(4, vertical)
+    f21 += wire.field_bytes(5, _point_msg(
+        (start[0] + end[0]) / 2, (start[1] + end[1]) / 2))
+    col = _rgba_msg(e.get("strokeColor") or "#111111",
+                    (e.get("opacity") or 100) / 100.0)
+    f32 = (wire.field_float(1, width * _WIDTH_TO_UNITS)
+           + wire.field_bytes(3, wire.field_bytes(1, col)))
+    body = (wire.field_bytes(21, f21)
+            + wire.field_varint(31, 2)
+            + wire.field_bytes(32, f32))
+    oid = str(uuid.uuid4()).upper()
+    out.append(_header(p, oid, cls=24))
+    out.append(wire.field_bytes(22, body))
+    return out
+
+
 def write_document(doc, path):
     report = Report("goodnotes")
     pages = doc["pages"]
     archive_pages = []
     lost_text = lost_paper = 0
+    split_arrows = 0
     papers = {}            # paper uuid -> pdf bytes
     page_paper = {}        # page uuid -> (paper uuid, page)
     base_dir = os.path.dirname(os.path.abspath(path))
@@ -319,7 +473,18 @@ def write_document(doc, path):
             p = _Page()
             W, H = page["page"]["width"], page["page"]["height"]
             records = []
-            for e in page["elements"]:
+            import base64
+            for o in page.get("opaque") or []:
+                if o.get("vendor") != "goodnotes":
+                    continue
+                try:
+                    records.append(base64.b64decode(o["header"]))
+                    records.append(base64.b64decode(o["body"]))
+                except (KeyError, ValueError):
+                    continue
+            # the file lists objects topmost first; the reader
+            # reverses to paint order, so write ours reversed
+            for e in reversed(page["elements"]):
                 if e.get("type") == "text":
                     oid = str(uuid.uuid4()).upper()
                     txt = e.get("text") or ""
@@ -356,90 +521,50 @@ def write_document(doc, path):
                     records.append(_header(p, oid, cls=35))
                     records.append(wire.field_bytes(8, body))
                     continue
-                if e.get("type") != "image":
+                if e.get("type") == "image":
+                    src = os.path.join(base_dir, e.get("file") or "")
+                    if os.path.isfile(src):
+                        with open(src, "rb") as f:
+                            blob = f.read()
+                        au = str(uuid.uuid4()).upper()
+                        z.writestr("attachments/" + au, blob)
+                        oid = str(uuid.uuid4()).upper()
+                        header = (_header(p, oid)
+                                  + wire.field_bytes(4, au))
+                        point = lambda x, y: (
+                            wire.field_float(1, x)
+                            + wire.field_float(2, y))
+                        matrix = (wire.field_bytes(
+                            1, point(float(e.get("x") or 0),
+                                     float(e.get("y") or 0)))
+                            + wire.field_bytes(
+                                2, point(float(e.get("width") or 1),
+                                         float(e.get("height") or 1))))
+                        body = (wire.field_bytes(1, oid)
+                                + wire.field_bytes(2, matrix))
+                        records.append(header)
+                        records.append(wire.field_bytes(1, body))
                     continue
-                src = os.path.join(base_dir, e.get("file") or "")
-                if not os.path.isfile(src):
-                    continue
-                with open(src, "rb") as f:
-                    blob = f.read()
-                au = str(uuid.uuid4()).upper()
-                z.writestr("attachments/" + au, blob)
-                oid = str(uuid.uuid4()).upper()
-                header = (_header(p, oid)
-                          + wire.field_bytes(4, au))
-                point = lambda x, y: (wire.field_float(1, x)
-                                      + wire.field_float(2, y))
-                matrix = (wire.field_bytes(
-                    1, point(float(e.get("x") or 0),
-                             float(e.get("y") or 0)))
-                    + wire.field_bytes(
-                        2, point(float(e.get("width") or 1),
-                                 float(e.get("height") or 1))))
-                body = (wire.field_bytes(1, oid)
-                        + wire.field_bytes(2, matrix))
-                records.append(header)
-                records.append(wire.field_bytes(1, body))
-            import base64
-            for o in page.get("opaque") or []:
-                if o.get("vendor") != "goodnotes":
-                    continue
-                try:
-                    records.append(base64.b64decode(o["header"]))
-                    records.append(base64.b64decode(o["body"]))
-                except (KeyError, ValueError):
-                    continue
-            # the file lists objects topmost first; the reader
-            # reverses to paint order, so write ours reversed
-            from .._draw import arrow_head_strokes
-            elements_out = []
-            for e in reversed(page["elements"]):
-                elements_out.append(e)
                 if e.get("type") == "arrow":
-                    for head in arrow_head_strokes(
-                            e.get("points"), e.get("strokeWidth")):
-                        h = dict(e)
-                        h.update({"type": "freedraw",
-                                  "points": head,
-                                  "widths": [float(e.get(
-                                      "strokeWidth") or 1)] * 2})
-                        elements_out.append(h)
-            for e in elements_out:
+                    pts = _element_points(e)
+                    if pts:
+                        if len(pts) > 2 and _elbow_of(pts) is None:
+                            split_arrows += 1
+                        records.extend(_connector_records(p, e, pts))
+                    continue
                 pts = _element_points(e)
                 if not pts:
                     continue
                 if len(pts) == 1:
                     pts = [pts[0], [pts[0][0] + 0.01,
                                     pts[0][1] + 0.01]]
-                oid = str(uuid.uuid4()).upper()
                 width = float(e.get("strokeWidth") or 1)
                 ws = None
                 if isinstance(e.get("widths"), list):
                     ws = [max(0.05, float(w)) for w in e["widths"]]
                     if len(ws) != len(pts):
                         ws = None
-                body = _ink_body(oid, pts, width, ws)
-                if body is None:
-                    continue
-                col = _rgba_msg(e.get("strokeColor") or "#111111",
-                                (e.get("opacity") or 100) / 100.0)
-                records.append(_header(p, oid))
-                records.append(wire.field_bytes(
-                    7, body + wire.field_bytes(4, col)))
-                if e["type"] == "path" and e.get("closed") \
-                        and e.get("backgroundColor") not in (
-                            None, "transparent"):
-                    fid = str(uuid.uuid4()).upper()
-                    fbody = (wire.field_bytes(1, fid)
-                             + wire.field_bytes(5, oid)
-                             + wire.field_bytes(
-                                 7, _rgba_msg(
-                                     e["backgroundColor"],
-                                     (e.get("fillOpacity")
-                                      if e.get("fillOpacity")
-                                      is not None else 100) / 100.0)))
-                    records.append(_header(p, fid))
-                    records.append(wire.field_bytes(9, fbody))
+                records.extend(_stroke_records(p, e, pts, width, ws))
             data = b"".join(
                 wire.varint(len(r)) + r for r in records)
             z.writestr("notes/" + p.uuid, data)
@@ -506,12 +631,20 @@ def write_document(doc, path):
     report.exact("images", "embedded as attachments with their "
                  "placement")
     report.exact("strokes", "written as uniform-width paths")
-    report.approx("shapes", "rectangles, ellipses and diamonds are "
-                  "written as their closed outlines")
+    report.exact("shapes", "rectangles and ellipses as f9 geometry, "
+                 "diamonds and polygons as f9 corner points")
     report.approx("dots", "a one-point stroke is written as a "
                   "hundredth-of-a-point segment")
-    report.approx("lines/arrows", "a line or arrow is written as "
-                  "its polyline; the head as two short strokes")
+    if split_arrows:
+        report.approx("arrows", "straight and elbow arrows as native "
+                      "connectors; %d polyline arrow(s) keep their "
+                      "leading legs as ink and their last as a "
+                      "connector" % split_arrows)
+    else:
+        report.exact("arrows", "arrows as native connectors (straight "
+                     "or elbow) with the app's own head")
+    report.approx("lines", "a plain line is written as its stroke; a "
+                  "connector always carries the app's arrowhead")
     report.exact("document", "index and event log written")
     return report
 

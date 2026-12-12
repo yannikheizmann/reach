@@ -207,9 +207,9 @@ def encode_pressure(points, widths):
     body += struct.pack("<I", len(flags))
     for f in flags:
         body += struct.pack("<H", f)
-    body += struct.pack("<I", 3 * len(pts))     # starts (floats)
-    for (x, y), w in zip(pts, ws):
-        body += struct.pack("<fff", x, y, w / 2.0)
+    # the starts array holds the move node only: (x, y, half width)
+    body += struct.pack("<I", 3)
+    body += struct.pack("<fff", pts[0][0], pts[0][1], ws[0] / 2.0)
     body += struct.pack("<I", 6 * (len(pts) - 1))  # segments (floats)
     cur = pts[0]
     for (nxt, wc, we) in zip(pts[1:], ws[:-1], ws[1:]):

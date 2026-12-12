@@ -145,7 +145,7 @@ class Codec(unittest.TestCase):
         p = self.path("b.goodnotes")
         r = notes.save(doc, p, "goodnotes")
         caps = {e["capability"]: e["status"] for e in r.entries}
-        self.assertEqual(caps.get("shapes"), "approx")
+        self.assertEqual(caps.get("shapes"), "exact")
         self.assertEqual(caps.get("text"), "approx")
         back, r2 = notes.load(p, "goodnotes")
         texts = [e for e in back["pages"][0]["elements"]
@@ -164,7 +164,8 @@ class Codec(unittest.TestCase):
         notes.save(doc, p, "goodnotes")
         back, _ = notes.load(p, "goodnotes")
         el = back["pages"][0]["elements"][0]
-        self.assertEqual(el["type"], "freedraw")
+        self.assertEqual(el["type"], "path")
+        self.assertEqual(el["shape"], "rectangle")
         pts = [[round(x, 1), round(y, 1)] for x, y in el["points"]]
         self.assertEqual(pts, [[10, 20], [110, 20], [110, 70],
                                [10, 70], [10, 20]])

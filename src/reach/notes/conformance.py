@@ -94,6 +94,20 @@ def sample_document():
     return model.validate(doc)
 
 
+def _same_kind(x, y):
+    """Whether the pair is the same element, allowing a shape kept as
+    a hinted path (GoodNotes writes f9 geometry) and a diamond, which
+    that format stores as a polygon."""
+    if x["type"] == y["type"]:
+        return True
+    hint = y.get("shape") if y["type"] == "path" else None
+    if x["type"] in ("rectangle", "ellipse") and hint == x["type"]:
+        return True
+    if x["type"] == "diamond" and hint in ("diamond", "polygon"):
+        return True
+    return False
+
+
 def _compare(a, b):
     """(verdict, differences) of two canonical documents, in the
     terms the adapters promise: pages, element counts, types,
@@ -110,7 +124,7 @@ def _compare(a, b):
                          % (pi, len(ea), len(eb)))
             continue
         for x, y in zip(ea, eb):
-            if x["type"] != y["type"]:
+            if not _same_kind(x, y):
                 diffs.append("page %d: %s -> %s"
                              % (pi, x["type"], y["type"]))
             if "points" in x and "points" in y:
@@ -119,12 +133,19 @@ def _compare(a, b):
                                  % (pi, len(x["points"]),
                                     len(y["points"])))
                     continue
+                # absolute positions: some formats flatten an
+                # element's origin into its points
+                fx, fy = x.get("x") or 0, x.get("y") or 0
+                gx, gy = y.get("x") or 0, y.get("y") or 0
                 for (ax, ay), (bx, by) in zip(x["points"],
                                              y["points"]):
-                    if abs(ax - bx) > 1e-2 or abs(ay - by) > 1e-2:
+                    if abs((fx + ax) - (gx + bx)) > 1e-2 \
+                            or abs((fy + ay) - (gy + by)) > 1e-2:
                         diffs.append("page %d: point drift" % pi)
                         break
-            if x.get("strokeColor") != y.get("strokeColor"):
+            cx = (x.get("strokeColor") or "").lower()
+            cy = (y.get("strokeColor") or "").lower()
+            if cx != cy:
                 diffs.append("page %d: colour %s -> %s"
                              % (pi, x.get("strokeColor"),
                                 y.get("strokeColor")))

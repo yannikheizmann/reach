@@ -232,6 +232,7 @@ def shape_outline(geometry):
     import math
     f = wire.parse(geometry)
     pts = closed = None
+    shape_kind = None
 
     def pt(v):
         return _point_msg(v)
@@ -244,6 +245,8 @@ def shape_outline(geometry):
             pts = poly
             closed = (len(poly) > 2
                       and math.dist(poly[0], poly[-1]) < 1e-3)
+            if closed:
+                shape_kind = "polygon"
     if pts is None and isinstance(f.get(2, [None])[0],
                                   (bytes, bytearray)):
         b = wire.parse(f[2][0])
@@ -256,7 +259,6 @@ def shape_outline(geometry):
                 pts.append((a * p0[0] + bb * p1[0] + c * p2[0],
                             a * p0[1] + bb * p1[1] + c * p2[1]))
             closed = False
-    shape_kind = None
     for field_no, kind in ((3, "rect"), (4, "ellipse")):
         msg = f.get(field_no, [None])[0]
         if pts is None and isinstance(msg, (bytes, bytearray)):
@@ -376,12 +378,77 @@ def _rtf_style(rtf):
     return size, color
 
 
+def _anchor(v):
+    if not isinstance(v, (bytes, bytearray)):
+        return None
+    inner = wire.parse(bytes(v)).get(1, [None])[0]
+    return _point(inner)
+
+
+def read_connector(fields):
+    """A kind-22 connector as an arrow element (canvas units): the
+    route from f21.f1 to f21.f3 (with its elbow when present), the
+    width from f32.f1 and the colour from f32.f3.f1."""
+    # only the connector shape the published format describes is
+    # mapped; a variant with other fields stays opaque so a
+    # same-format round trip keeps it byte for byte
+    if set(fields) - {21, 31, 32}:
+        return None
+    if fields.get(31) and fields[31][0] not in (2, 2.0):
+        return None
+    f21b = fields.get(21, [None])[0]
+    f32b = fields.get(32, [None])[0]
+    if not isinstance(f21b, (bytes, bytearray)) \
+            or not isinstance(f32b, (bytes, bytearray)):
+        return None
+    f21 = wire.parse(bytes(f21b))
+    if set(f21) - {1, 2, 3, 4, 5}:
+        return None
+    start, end = _anchor(f21.get(1, [None])[0]), \
+        _anchor(f21.get(3, [None])[0])
+    if not start or not end:
+        return None
+    route = [start, end]
+    elbow = _point(f21.get(2, [None])[0])
+    if elbow:
+        if f21.get(4, [0])[0] == 1:
+            route = [start, (start[0], elbow[1]),
+                     (end[0], elbow[1]), end]
+        else:
+            route = [start, (elbow[0], start[1]),
+                     (elbow[0], end[1]), end]
+    style = wire.parse(bytes(f32b))
+    if set(style) - {1, 3}:
+        return None
+    w = style.get(1, [None])[0]
+    w = (w if isinstance(w, (int, float)) and w > 0 else 1.0) \
+        * tpl.UNIFORM_WIDTH_FACTOR
+    colour = style.get(3, [None])[0]
+    rgba = None
+    if isinstance(colour, (bytes, bytearray)):
+        inner = wire.parse(bytes(colour)).get(1, [None])[0]
+        rgba = _rgba(inner)
+    rgba = rgba or (0.0, 0.0, 0.0, 1.0)
+    return {
+        "id": "",
+        "type": "arrow",
+        "x": 0, "y": 0, "width": 0, "height": 0, "angle": 0,
+        "strokeColor": "#%02x%02x%02x" % tuple(
+            max(0, min(255, round(c * 255))) for c in rgba[:3]),
+        "backgroundColor": "transparent",
+        "strokeWidth": w,
+        "opacity": round(max(0.0, min(1.0, rgba[3])) * 100, 1),
+        "points": [[round(x, 3), round(y, 3)] for x, y in route],
+    }
+
+
 def read_page(data, attachments=None, save_image=None):
-    """(strokes, count_text, image elements, opaque, lost images)
-    of one page. Images are extracted as files through
+    """(items, opaque, lost images, lost texts) of one page, where
+    items are `(kind, record)` in paint order (`stroke`, `arrow`,
+    `text`, `image`). Images are extracted as files through
     `save_image`; `opaque` holds the raw record pairs of every
     unmodeled object, so a same-format write loses nothing."""
-    strokes, fills, texts, images, opaque = [], [], [], [], []
+    items, fills, opaque = [], [], []
     lost_images = 0
     texts_lost = 0
     attachments = attachments or {}
@@ -401,9 +468,9 @@ def read_page(data, attachments=None, save_image=None):
                 out = shape_outline(bytes(geom))
                 if out:
                     pts, closed, w, shape_kind = out
-                    strokes.append(Stroke(
+                    items.append(("stroke", Stroke(
                         oid, [[(x + dx, y + dy, w) for x, y in pts]],
-                        color, shape=shape_kind))
+                        color, shape=shape_kind)))
                     continue
             blob = None
             for v in f.get(2, []):
@@ -426,8 +493,9 @@ def read_page(data, attachments=None, save_image=None):
                 dy = of.get(2, [0.0])[0] or 0.0
             paths = [[(x + dx, y + dy, w) for x, y, w in path]
                      for path in paths]
-            strokes.append(Stroke(oid, paths, color,
-                                  kind="pencil" if pencil else "pen"))
+            items.append(("stroke", Stroke(
+                oid, paths, color,
+                kind="pencil" if pencil else "pen")))
         elif kind == 9:
             fills.append(f)
         elif kind == 8:
@@ -442,13 +510,13 @@ def read_page(data, attachments=None, save_image=None):
                 if isinstance(f.get(2), list) else None
             if rtf and mat:
                 size, color = _rtf_style(rtf)
-                texts.append({
+                items.append(("text", {
                     "id": oid or "text",
                     "x": mat[0][0], "y": mat[0][1],
                     "width": mat[1][0], "height": mat[1][1],
                     "text": _rtf_plain(rtf),
                     "fontSize": size, "color": color,
-                })
+                }))
             else:
                 texts_lost += 1
                 opaque.append((hraw, braw))
@@ -468,18 +536,22 @@ def read_page(data, attachments=None, save_image=None):
             if mat and blob and save_image:
                 fname = save_image(blob)
                 if fname:
-                    images.append({"x": mat[0][0], "y": mat[0][1],
-                                   "width": mat[1][0],
-                                   "height": mat[1][1],
-                                   "file": fname, "id": oid})
+                    items.append(("image", {
+                        "x": mat[0][0], "y": mat[0][1],
+                        "width": mat[1][0], "height": mat[1][1],
+                        "file": fname, "id": oid}))
                 else:
                     lost_images += 1
             else:
                 lost_images += 1
             opaque.append((hraw, braw))
         elif kind == 22:
-            opaque.append((hraw, braw))
-    by_id = {s.id: s for s in strokes}
+            arrow = read_connector(f)
+            if arrow is not None:
+                items.append(("arrow", arrow))
+            else:
+                opaque.append((hraw, braw))
+    by_id = {s.id: s for kind, s in items if kind == "stroke"}
     for f in fills:
         target = f.get(5, [None])[0]
         if not isinstance(target, (bytes, bytearray)):
@@ -491,8 +563,8 @@ def read_page(data, attachments=None, save_image=None):
         rgba = _rgba(f.get(7, [None])[0])
         if rgba is not None:
             st.fill = rgba
-    strokes.reverse()       # the file lists topmost first
-    return strokes, texts, images, opaque, lost_images, texts_lost
+    items.reverse()         # the file lists topmost first
+    return items, opaque, lost_images, texts_lost
 
 
 def pdf_page_size(data, index=0):

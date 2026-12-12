@@ -161,8 +161,10 @@ def _declares(feat, caps):
             "fills" in caps or "shapes" in caps
     if t == "freedraw" and len(feat.get("points") or []) == 1:
         return "dots" in caps
-    if t in ("line", "arrow"):
-        return bool(caps & {"lines/arrows", "arrow heads"})
+    if t == "line":
+        return bool(caps & {"lines", "lines/arrows", "arrow heads"})
+    if t == "arrow":
+        return bool(caps & {"arrows", "lines/arrows", "arrow heads"})
     return False
 
 
@@ -172,10 +174,17 @@ def _verdict(feat, back, declared):
         return "declared" if declared else "SILENT"
     if feat["type"] == back["type"]:
         if feat["type"] in ("freedraw", "path", "line", "arrow"):
+            # compare absolute positions: some formats keep an
+            # element's origin, others flatten it into the points
+            fx = float(feat.get("x") or 0)
+            fy = float(feat.get("y") or 0)
+            gx = float(back.get("x") or 0)
+            gy = float(back.get("y") or 0)
             n = min(len(feat["points"]), len(back["points"]))
             for (ax, ay), (bx, by) in zip(
                     feat["points"][:n], back["points"][:n]):
-                if abs(ax - bx) > 0.5 or abs(ay - by) > 0.5:
+                if abs((fx + ax) - (gx + bx)) > 0.5 \
+                        or abs((fy + ay) - (gy + by)) > 0.5:
                     return "approximate" if declared else "SILENT"
             if len(feat["points"]) != len(back["points"]):
                 return "approximate" if declared else "SILENT"
@@ -193,6 +202,12 @@ def _verdict(feat, back, declared):
                         - float(back.get("height", 0))) > 1:
                 return "approximate" if declared else "SILENT"
         return "exact"
+    # a native shape that came back as a hinted path (GoodNotes
+    # keeps f9 geometry; the model names it) is the same shape
+    if feat["type"] in ("rectangle", "ellipse", "diamond") \
+            and back.get("shape") in ("rectangle", "ellipse",
+                                      "diamond", "polygon"):
+        return "approximate"
     # a declared transformation (shape -> outline, path -> freedraw)
     return "approximate" if declared else "SILENT"
 
@@ -381,10 +396,28 @@ def run(outdir):
             stored = all(t != "lost" for t in bgs) and len(bgs) == 2
             if not stored and not declared_bg:
                 fails = fails + ["backgrounds"]
-            report["adapters"][ad.name] = {
-                "rows": rows, "silent": fails, "backgrounds": bgs,
-                "file": os.path.basename(path),
-            }
+            info = {"rows": rows, "silent": fails,
+                    "backgrounds": bgs,
+                    "file": os.path.basename(path)}
+            if ad.name == "goodnotes":
+                import zipfile
+                from .goodnotes import archive as _gna
+                try:
+                    with zipfile.ZipFile(path) as z:
+                        m = sorted(n for n in z.namelist()
+                                   if n.startswith("notes/"))[0]
+                        f9 = sum(1 for kind, oid, f, h, b, hf
+                                 in _gna._parse_objects(z.read(m))
+                                 if kind == 7 and 9 in f)
+                    info["f9_shapes"] = f9
+                except Exception:
+                    info["f9_shapes"] = None
+                hints = [e.get("shape") for p in back["pages"]
+                         for e in p["elements"]]
+                info["shape_hints"] = [h for h in hints
+                                       if h in ("rectangle", "ellipse",
+                                                "polygon")]
+            report["adapters"][ad.name] = info
         except Exception as e:            # a crash is a failure
             report["adapters"][ad.name] = {
                 "rows": [], "silent": ["exception: %s" % e],

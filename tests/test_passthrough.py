@@ -158,3 +158,48 @@ class Excalidraw(Workspace):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GoodNotesConnectorVariants(Workspace):
+    """A connector shape the published format does not describe is
+    not guessed at: it stays in the opaque bucket, byte for byte."""
+
+    def test_an_unknown_connector_variant_stays_opaque(self):
+        doc = model.new_document("variant")
+        doc["pages"][0]["elements"] = [{
+            "id": "a", "type": "arrow", "x": 0, "y": 0, "width": 0,
+            "height": 0, "angle": 0, "strokeColor": "#111111",
+            "backgroundColor": "transparent", "strokeWidth": 2,
+            "opacity": 100, "points": [[10, 10], [110, 10]]}]
+        p = self.path("a.goodnotes")
+        notes.save(model.validate(doc), p, "goodnotes")
+        with zipfile.ZipFile(p) as z:
+            members = {n: z.read(n) for n in z.namelist()}
+        page = sorted(n for n in members if n.startswith("notes/"))[0]
+        out = []
+        marker = None
+        for rec in wire.records(members[page]):
+            top = wire.parse(rec)
+            if len(top) == 1 and next(iter(top)) == 22:
+                body = next(iter(top.values()))[0]
+                body = bytes(body) + wire.field_varint(33, 5)
+                rec = wire.field_bytes(22, body)
+                marker = rec
+            out.append(rec)
+        self.assertIsNotNone(marker)
+        members[page] = b"".join(wire.varint(len(r)) + r for r in out)
+        with zipfile.ZipFile(p, "w") as z:
+            for n, d in members.items():
+                z.writestr(n, d)
+        back, _ = notes.load(p, "goodnotes")
+        self.assertEqual([e["type"] for e in
+                          back["pages"][0]["elements"]
+                          if e["type"] == "arrow"], [])
+        opaque = back["pages"][0]["opaque"]
+        self.assertTrue(any(o["vendor"] == "goodnotes" for o in opaque))
+        q = self.path("b.goodnotes")
+        notes.save(back, q, "goodnotes")
+        with zipfile.ZipFile(q) as z:
+            raw = z.read(sorted(n for n in z.namelist()
+                                if n.startswith("notes/"))[0])
+        self.assertIn(marker, raw)

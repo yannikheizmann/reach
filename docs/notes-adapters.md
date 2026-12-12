@@ -108,16 +108,25 @@ Mapping:
 | paper PDF and its page | `background` (pdf, file, page), the paper kept beside the document | exact |
 | stroke path (`tpl`, pressure and uniform layouts), per-point widths, colour, opacity | `freedraw` with `points`, `widths`, colour, opacity | exact |
 | filled shape (outline `f9` plus fill `f7`) | `path`, closed, with fill colour and alpha | exact |
-| recognised shape without a fill | `freedraw` of its closed outline | approximate |
-| typed text objects | not mapped yet, counted and reported lost | lost |
-| image placements | not mapped yet, counted and reported lost | lost |
+| recognised shape without a fill (`f9` geometry) | `path` with its `shape` hint (rectangle, ellipse, polygon) | exact |
+| connector (kind 22, straight or elbow) | `arrow` with its route, colour and width | exact |
+| typed text objects (Cocoa RTF boxes) | `text` with content, size and colour | approximate |
+| image placements (attachment and matrix) | `image` with its file, position and size | exact |
 | pencil grain | flat ink at the recorded width and colour | approximate |
 
 Writing maps the same model back: strokes as `tpl` paths at their
-real widths (the pressure layout when widths vary), filled shapes
-as outline plus fill object, the paper PDF embedded as page paper,
-the page list and event log written. Text cannot be written yet
-(reported lost); shapes are written as their closed outlines.
+real widths (the pressure layout when widths vary), shapes as `f9`
+geometry (rectangle centre and size, ellipse semi-axes, polygon
+corner points) plus their fill object, arrows as kind-22
+connectors, typed text as an RTF text box, images as attachments
+with their placement matrix, the paper PDF embedded as page paper,
+and the page list and event log. A connector variant the published
+format does not describe stays in the opaque bucket rather than
+being guessed at, so a same-format round trip keeps its bytes. A plain line has no connector
+form (connectors always carry the app's arrowhead), so it is
+written as its stroke and reported; a polyline arrow that is not
+an orthogonal elbow keeps its leading legs as ink and its last as
+a connector, also reported.
 
 The independent reference parser reads an archive reach wrote
 with the same pages, strokes, fills, page sizes and paper — the
@@ -186,11 +195,11 @@ its `files` map. GoodNotes typed text is read from its Cocoa RTF
 text boxes (text, size, colour, box) and written back as one,
 which the report marks as an approximation of the app's own box.
 
-Remaining limits: object ids are not preserved across
-formats (geometry, widths and colours are); a target's own limits
-remain (Xournal++ has one colour per stroke and no shapes or
-arrows; Excalidraw has no polygon fill, no page backgrounds and no
-ids; PDF stores paths, not objects).
+Remaining limits: object ids are not preserved across formats
+(geometry, widths and colours are); a target's own limits remain
+(Xournal++ has one colour per stroke and no shapes or arrows;
+Excalidraw has no polygon fill and no page backgrounds; PDF stores
+paths, not objects); GoodNotes pencil grain is flattened to ink.
 
 ## The mapping matrix
 

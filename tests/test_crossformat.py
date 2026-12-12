@@ -70,15 +70,56 @@ class ArrowHeads(Workspace):
         }]
         return model.validate(doc)
 
-    def test_goodnotes_writes_heads_as_strokes(self):
+    def test_goodnotes_writes_a_native_connector(self):
         p = self.path("a.goodnotes")
         r = notes.save(self._doc(), p, "goodnotes")
-        self.assertIn("lines/arrows",
-                      [e["capability"] for e in r.entries])
+        caps = {e["capability"]: e["status"] for e in r.entries}
+        self.assertEqual(caps.get("arrows"), "exact")
         back, _ = notes.load(p, "goodnotes")
-        strokes = [e for e in back["pages"][0]["elements"]
-                   if e["type"] == "freedraw"]
-        self.assertGreaterEqual(len(strokes), 3)
+        arrows = [e for e in back["pages"][0]["elements"]
+                  if e["type"] == "arrow"]
+        self.assertEqual(len(arrows), 1)
+        self.assertEqual(arrows[0]["points"],
+                         [[50, 100], [250, 100]])
+
+    def test_goodnotes_writes_an_elbow_connector(self):
+        doc = model.new_document("elbow")
+        doc["pages"][0]["elements"] = [{
+            "id": "b", "type": "arrow", "x": 0, "y": 0, "width": 0,
+            "height": 0, "angle": 0, "strokeColor": "#7b2e33",
+            "backgroundColor": "transparent", "strokeWidth": 1.5,
+            "opacity": 100,
+            "points": [[100, 300], [100, 420], [260, 420],
+                       [260, 500]]}]
+        p = self.path("b.goodnotes")
+        notes.save(model.validate(doc), p, "goodnotes")
+        back, _ = notes.load(p, "goodnotes")
+        arrows = [e for e in back["pages"][0]["elements"]
+                  if e["type"] == "arrow"]
+        self.assertEqual(len(arrows), 1)
+        self.assertEqual(arrows[0]["points"],
+                         [[100, 300], [100, 420], [260, 420],
+                          [260, 500]])
+
+    def test_a_polyline_arrow_keeps_its_bends(self):
+        doc = model.new_document("poly")
+        doc["pages"][0]["elements"] = [{
+            "id": "c", "type": "arrow", "x": 0, "y": 0, "width": 0,
+            "height": 0, "angle": 0, "strokeColor": "#2e6b46",
+            "backgroundColor": "transparent", "strokeWidth": 1.5,
+            "opacity": 100,
+            "points": [[300, 300], [360, 340], [420, 300],
+                       [500, 360]]}]
+        p = self.path("c.goodnotes")
+        r = notes.save(model.validate(doc), p, "goodnotes")
+        caps = {e["capability"]: e["status"] for e in r.entries}
+        self.assertEqual(caps.get("arrows"), "approx")
+        back, _ = notes.load(p, "goodnotes")
+        els = back["pages"][0]["elements"]
+        self.assertEqual(len([e for e in els if e["type"] == "arrow"]),
+                         1)
+        self.assertGreaterEqual(
+            len([e for e in els if e["type"] == "freedraw"]), 2)
 
     def test_xournal_writes_heads_as_strokes(self):
         p = self.path("a.xopp")
@@ -87,6 +128,44 @@ class ArrowHeads(Workspace):
         strokes = [e for e in back["pages"][0]["elements"]
                    if e["type"] == "freedraw"]
         self.assertEqual(len(strokes), 3)
+
+
+class NativeGoodNotesShapes(Workspace):
+    def test_shapes_are_written_as_f9_geometry(self):
+        doc = model.new_document("shapes")
+        doc["pages"][0]["elements"] = [
+            {"id": "r", "type": "rectangle", "x": 40, "y": 40,
+             "width": 200, "height": 100, "strokeColor": "#111111",
+             "backgroundColor": "#f7ca1d", "fillOpacity": 100,
+             "strokeWidth": 2, "opacity": 100},
+            {"id": "e", "type": "ellipse", "x": 300, "y": 40,
+             "width": 160, "height": 100, "strokeColor": "#2E6B46",
+             "backgroundColor": "transparent", "strokeWidth": 2,
+             "opacity": 100},
+            {"id": "d", "type": "diamond", "x": 500, "y": 40,
+             "width": 120, "height": 100, "strokeColor": "#7B2E33",
+             "backgroundColor": "transparent", "strokeWidth": 2,
+             "opacity": 100},
+        ]
+        p = self.path("s.goodnotes")
+        notes.save(model.validate(doc), p, "goodnotes")
+        back, _ = notes.load(p, "goodnotes")
+        kinds = sorted(e.get("shape")
+                       for e in back["pages"][0]["elements"])
+        self.assertEqual(kinds, ["ellipse", "polygon", "rectangle"])
+        import zipfile
+        from reach.notes.goodnotes import archive
+        with zipfile.ZipFile(p) as z:
+            m = sorted(n for n in z.namelist()
+                       if n.startswith("notes/"))[0]
+            f9 = [k for kind, oid, f, h, b, hf
+                  in archive._parse_objects(z.read(m))
+                  if kind == 7 and 9 in f for k in (1,)]
+        self.assertEqual(len(f9), 3)     # three shape strokes carry f9
+        # and the filled rectangle's fill rides along
+        filled = [e for e in back["pages"][0]["elements"]
+                  if e.get("backgroundColor") == "#f7ca1d"]
+        self.assertEqual(len(filled), 1)
 
 
 class PDFBackground(Workspace):
