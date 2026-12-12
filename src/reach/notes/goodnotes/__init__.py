@@ -183,6 +183,10 @@ def read_document(path):
                     elements[-1]["runs"] = tr["runs"]
                 if tr.get("flow"):
                     elements[-1]["flow"] = tr["flow"]
+                if tr.get("textBox"):
+                    elements[-1]["textBox"] = True
+                if tr.get("rtfLists"):
+                    elements[-1]["rtfLists"] = tr["rtfLists"]
             elif kind == "arrow":
                 ar = rec
                 elements.append({
@@ -482,6 +486,99 @@ def _flow_body(oid, e):
             + wire.field_varint(28, 24))
 
 
+def _textbox_rtf(e, runs, lists):
+    """The Cocoa RTF of a text box: font and colour tables, preserved
+    list tables, one styled group per run, and each paragraph's
+    alignment, list id, level and marker."""
+    fonts, colors = [], []
+
+    def font_index(name):
+        name = name or "Helvetica"
+        if name not in fonts:
+            fonts.append(name)
+        return fonts.index(name)
+
+    def color_index(color):
+        rgb = _rgb_parts(color)
+        if rgb not in colors:
+            colors.append(rgb)
+        return colors.index(rgb) + 1
+
+    parts = []
+    at_start = True
+    for run in runs:
+        text = run.get("text") or ""
+        pieces = text.split("\n")
+        for idx, piece in enumerate(pieces):
+            if at_start and piece:
+                para = "\\pard" + {
+                    "center": "\\qc", "right": "\\qr",
+                    "justify": "\\qj"}.get(run.get("align"), "\\ql")
+                list_id = run.get("listId")
+                if list_id is not None:
+                    para += "\\ls%d\\ilvl%d" % (
+                        int(list_id), int(run.get("level") or 0))
+                parts.append(para)
+                marker = run.get("marker")
+                if not marker and run.get("list"):
+                    marker = ("1.\t" if run.get("list") == "numbered"
+                              else "\u2022\t")
+                if marker:
+                    parts.append("{\\listtext\t" + marker + "}")
+                    piece = marker + piece
+                at_start = False
+            content = _rtf_text(piece)
+            if idx < len(pieces) - 1:
+                content += "\\par "
+            if content:
+                attrs = "\\f%d\\fs%d\\cf%d" % (
+                    font_index(run.get("font")),
+                    max(1, round(float(run.get("size") or 18.0) * 2)),
+                    color_index(run.get("color")))
+                attrs += "\\b" if run.get("bold") else "\\b0"
+                attrs += "\\i" if run.get("italic") else "\\i0"
+                attrs += "\\ul" if run.get("underline") else "\\ulnone"
+                attrs += "\\strike" if run.get("strike") else "\\strike0"
+                parts.append("{" + attrs + " " + content + "}")
+            if idx < len(pieces) - 1:
+                at_start = True
+    font_table = "".join("{\\f%d %s;}" % (i, name)
+                         for i, name in enumerate(fonts or ["Helvetica"]))
+    color_table = "{\\colortbl;" + "".join(
+        "\\red%d\\green%d\\blue%d;" % rgb
+        for rgb in (colors or [(0, 0, 0)])) + "}"
+    return ("{\\rtf1\\ansi\\ansicpg1252\\cocoartf2908"
+            "{\\fonttbl" + font_table + "}" + color_table
+            + "".join(lists or []) + "".join(parts) + "\\par}")
+
+
+def _textbox_body(oid, e):
+    """A kind-8 text box: placement matrix in f2 and its RTF in f3."""
+    runs = e.get("runs") or []
+    if not runs:
+        return None
+    rtf = _textbox_rtf(e, runs, e.get("rtfLists") or [])
+    if not rtf:
+        return None
+    text = "".join(run.get("text") or "" for run in runs)
+    size = float(runs[0].get("size") or e.get("fontSize") or 18.0)
+    width = float(e.get("width") or 0) or \
+        max(60.0, len(text) * size * 0.55)
+    height = float(e.get("height") or 0) or \
+        max(size, (text.count("\n") + 1) * size * 1.3)
+    matrix = (wire.field_bytes(
+        1, _point_msg(float(e.get("x") or 0),
+                      float(e.get("y") or 0)))
+        + wire.field_bytes(2, _point_msg(width, height)))
+    try:
+        data = rtf.encode("cp1252", "replace")
+    except UnicodeEncodeError:
+        return None
+    return (wire.field_bytes(1, oid)
+            + wire.field_bytes(2, matrix)
+            + wire.field_bytes(3, data))
+
+
 def _rich_text_body(oid, e):
     """A kind-21 text object: the runs in an Apple LZ4 raw frame
     (bv4-, no compression needed), with the placement in f20, the
@@ -667,7 +764,7 @@ def write_document(doc, path):
     split_arrows = 0
     lost_image_files = 0
     written_attachments = set()
-    rich_written = plain_written = flow_written = 0
+    rich_written = plain_written = flow_written = box_written = 0
     papers = {}            # paper uuid -> pdf bytes
     page_paper = {}        # page uuid -> (paper uuid, page)
     base_dir = os.path.dirname(os.path.abspath(path))
@@ -743,6 +840,13 @@ def write_document(doc, path):
                             records.append(_header(p, oid, cls=24))
                             records.append(wire.field_bytes(12, body))
                             flow_written += 1
+                            continue
+                    if e.get("textBox"):
+                        body = _textbox_body(oid, e)
+                        if body is not None:
+                            records.append(_header(p, oid, cls=24))
+                            records.append(wire.field_bytes(8, body))
+                            box_written += 1
                             continue
                     if e.get("runs"):
                         native = _rich_text_body(oid, e)
@@ -886,11 +990,13 @@ def write_document(doc, path):
     if lost_image_files:
         report.lost("images", "%d image file(s) were not beside the "
                     "document" % lost_image_files)
-    if rich_written:
+    if rich_written or box_written:
         report.exact("text style", "%d text object(s) written as "
-                     "native runs with bold, italic, underline, "
-                     "strike, per-run colour, size, font, list and "
-                     "alignment" % rich_written)
+                     "native styled text (%d run objects, %d text "
+                     "boxes) with bold, italic, underline, strike, "
+                     "per-run colour, size, font, list and alignment"
+                     % (rich_written + box_written, rich_written,
+                        box_written))
     if plain_written:
         report.approx("text", "%d text element(s) written as Cocoa "
                       "RTF text boxes" % plain_written)

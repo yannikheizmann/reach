@@ -284,7 +284,8 @@ class Codec(unittest.TestCase):
                 (run.get("color") or "").lower(),
                 round(float(run.get("size") or 0), 1),
                 run.get("font") or "", run.get("list") or "",
-                run.get("align") or "left")
+                run.get("align") or "left", run.get("marker") or "",
+                int(run.get("listId") or 0), int(run.get("level") or 0))
 
     def _inject_rtf_text(self, path, oid):
         rtf = (b"{\\rtf1\\ansi\\deff0{\\fonttbl"
@@ -334,12 +335,69 @@ class Codec(unittest.TestCase):
                           if n.startswith("notes/"))[0]
             kinds = [k for k, oid2, f, h, b, hf
                      in archive._parse_objects(z.read(page))]
-        self.assertIn(21, kinds)
+        self.assertIn(8, kinds)        # back to its native text box
+        self.assertNotIn(21, kinds)
         again, _ = notes.load(q, "goodnotes")
         texts2 = [e for e in again["pages"][0]["elements"]
                   if e["type"] == "text" and "plain" in (e.get("text") or "")]
         self.assertEqual([self._run_key(r)
                           for r in texts2[0]["runs"]], before)
+
+    def _inject_list_textbox(self, path, oid):
+        rtf = (b"{\\rtf1\\ansi\\ansicpg1252{\\fonttbl"
+               b"{\\f0 Helvetica;}}{\\colortbl;"
+               b"\\red30\\green30\\blue30;}"
+               b"{\\*\\listtable{\\list\\listtemplateid1"
+               b"{\\listlevel\\levelnfc23;}}}"
+               b"{\\*\\listoverridetable{\\listoverride"
+               b"\\listid1\\ls1}}"
+               b"\\pard\\qc\\f0\\fs32\\cf1 centered "
+               b"{\\b bold}\\par"
+               b"\\pard\\ql\\ls1\\ilvl0\\f0\\fs32 "
+               b"{\\listtext\t1.\t}1.\tfirst item\\par}")
+        body = (wire.field_bytes(1, oid)
+                + wire.field_bytes(2, wire.field_bytes(
+                    1, self._point(80.0, 90.0))
+                    + wire.field_bytes(2, self._point(420.0, 80.0)))
+                + wire.field_bytes(3, rtf))
+        self._append(path, self._header(oid), wire.field_bytes(8, body))
+
+    def test_textbox_lists_and_alignment_survive(self):
+        import zipfile
+        doc = _sample_doc(random.Random(7))
+        p = self.path("a.goodnotes")
+        notes.save(doc, p, "goodnotes")
+        oid = "DDDDDDDD-EEEE-FFFF-0000-111111111111"
+        self._inject_list_textbox(p, oid)
+        back, rep = notes.load(p, "goodnotes")
+        texts = [e for e in back["pages"][0]["elements"]
+                 if e["type"] == "text" and e.get("textBox")]
+        self.assertEqual(len(texts), 1)
+        t = texts[0]
+        self.assertTrue(t.get("rtfLists"))
+        self.assertIn("first item", t["text"])
+        self.assertEqual(t["runs"][0]["align"], "center")
+        listed = [r for r in t["runs"] if r.get("marker")]
+        self.assertEqual(len(listed), 1)
+        self.assertEqual(listed[0]["marker"], "1.\t")
+        self.assertEqual(listed[0]["list"], "numbered")
+        self.assertEqual(listed[0]["listId"], 1)
+        before = [self._run_key(r) for r in t["runs"]]
+        q = self.path("b.goodnotes")
+        notes.save(back, q, "goodnotes")
+        with zipfile.ZipFile(q) as z:
+            page = sorted(n for n in z.namelist()
+                          if n.startswith("notes/"))[0]
+            kinds = [k for k, oid2, f, h, b, hf
+                     in archive._parse_objects(z.read(page))]
+        self.assertIn(8, kinds)        # native text box, not a run object
+        self.assertNotIn(21, kinds)
+        again, _ = notes.load(q, "goodnotes")
+        texts2 = [e for e in again["pages"][0]["elements"]
+                  if e["type"] == "text" and e.get("textBox")]
+        self.assertEqual([self._run_key(r) for r in texts2[0]["runs"]],
+                         before)
+        self.assertEqual(texts2[0].get("rtfLists"), t.get("rtfLists"))
 
     def test_rich_runs_are_written_as_native_text(self):
         import zipfile

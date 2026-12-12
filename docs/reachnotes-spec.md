@@ -119,11 +119,12 @@ Conventions:
   draw the outline.
 - `fontSize` is in page units; text is text, never paths.
 - `runs` is optional rich text: a list of `{text, bold, italic,
-  underline, strike, color, size, font, list, align}` pieces. The
-  flattened `text` is always present for readers that cannot style;
-  a format that has native runs keeps them, and one that does not
-  reports the styling as lost. A run's `list` (`bullet` or
-  `numbered`) and `align` describe the paragraph that run starts.
+  underline, strike, color, size, font, list, align, marker,
+  listId, level}` pieces. The flattened `text` is always present for
+  readers that cannot style; a format that has native runs keeps
+  them, and one that does not reports the styling as lost. A run's
+  `list` (`bullet` or `numbered`), `marker`, `listId`, `level` and
+  `align` describe the paragraph that run starts.
 
 ## 5. Opaque vendor objects
 

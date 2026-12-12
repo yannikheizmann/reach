@@ -345,15 +345,20 @@ def _rtf_destination(text, name):
     return i, j
 
 
+_LIST_TOKEN = re.compile(
+    r"^\s*(?:\d+[.)]|[\u2022\u25e6\u25aa\u25ab\u2023\u25cf\u25cb"
+    r"\u25c6\u25c7\u25a0\u25a1])\s*\t")
+
+
 def _rtf_tables(text):
-    """(fonts, colours, text) with the font and colour tables read and
-    every destination the page does not show removed."""
+    """(fonts, colours, list groups, text): the font, colour and list
+    tables read, and every destination the page does not show removed
+    except ``listtext``, which the run parser turns into paragraph
+    metadata."""
     fonts = {}
     group = _rtf_destination(text, "fonttbl")
     if group:
         table = text[group[0]:group[1]]
-        # Cocoa writes both {\fonttbl{\f0 Helvetica;}} and
-        # {\fonttbl\f0\fswiss\fcharset0 Helvetica;}
         inner = re.sub(r"^\{\\fonttbl", "", table)
         if inner.endswith("}"):
             inner = inner[:-1]
@@ -373,8 +378,17 @@ def _rtf_tables(text):
                              table):
             colors.append("#%02x%02x%02x" % tuple(
                 min(255, int(v)) for v in m.groups()))
+    lists = []
+    for name in ("listtable", "listoverridetable"):
+        while True:
+            i = text.find("{\\*\\" + name)
+            if i < 0:
+                break
+            j, raw = _rtf_group(text, i)
+            lists.append(raw)
+            text = text[:i] + text[j:]
     for name in ("fonttbl", "colortbl", "stylesheet", "info", "pict",
-                 "listtext", "expandedcolortbl"):
+                 "expandedcolortbl"):
         while True:
             group = _rtf_destination(text, name)
             if not group:
@@ -386,21 +400,35 @@ def _rtf_tables(text):
             break
         end, _ = _rtf_group(text, i)
         text = text[:i] + text[end:]
-    return fonts, colors, text
+    return fonts, colors, lists, text
 
 
-def _rtf_runs(rtf):
-    """The styled runs of a Cocoa RTF document: a style stack for
-    bold, italic, underline, strike, size, colour, font and
-    alignment, the font and colour tables resolved, escapes decoded.
-    Returns a list of run dicts, or [] for no text."""
-    fonts, colors, text = _rtf_tables(rtf.decode("cp1252", "replace"))
+def _rtf_group_text(group):
+    """The plain text of a small group such as ``{\\listtext\t1.\t}``."""
+    s = group[1:-1] if group.startswith("{") else group
+    s = re.sub(r"\\[a-zA-Z]+-?\d* ?", "", s)
+    s = s.replace("{", "").replace("}", "")
+    s = re.sub(r"\\'([0-9a-fA-F]{2})",
+               lambda m: bytes([int(m.group(1), 16)]).decode(
+                   "cp1252", "replace"), s)
+    s = re.sub(r"\\u(-?\d+)\??",
+               lambda m: chr(int(m.group(1)) % 65536), s)
+    return s.replace("\\\\", "\\")
+
+
+def _rtf_parse(rtf):
+    """(runs, list groups) of a Cocoa RTF document."""
+    fonts, colors, lists, text = _rtf_tables(
+        rtf.decode("cp1252", "replace"))
     base = {"bold": False, "italic": False, "underline": False,
             "strike": False, "size": 14.0, "color": "#111111",
-            "font": None, "align": "left"}
+            "font": None, "align": "left", "list_id": None,
+            "level": 0}
     stack = [dict(base)]
     runs = []
     at_start = True
+    pending = [None]
+    pending_buf = [""]
 
     def key(st):
         return (st["bold"], st["italic"], st["underline"],
@@ -410,9 +438,28 @@ def _rtf_runs(rtf):
         nonlocal at_start
         if not piece:
             return
+        marker = pending[0] if at_start else None
+        if marker:
+            if not pending_buf[0] and piece.startswith(marker):
+                piece = piece[len(marker):]
+            elif not pending_buf[0] and marker.startswith(piece):
+                pending_buf[0] = piece
+                return
+            else:
+                probe = pending_buf[0] + piece
+                if marker.startswith(probe):
+                    pending_buf[0] = probe
+                    return
+                if probe.startswith(marker):
+                    piece = probe[len(marker):]
+                else:
+                    piece = probe
+                pending_buf[0] = ""
+            if not piece:
+                return
         st = stack[-1]
         k = key(st)
-        if runs and runs[-1]["_key"] == k:
+        if runs and runs[-1]["_key"] == k and not at_start:
             runs[-1]["text"] += piece
         else:
             run = {"text": piece, "_key": k,
@@ -421,8 +468,19 @@ def _rtf_runs(rtf):
                    "size": st["size"], "color": st["color"]}
             if st["font"]:
                 run["font"] = st["font"]
-            if at_start and st["align"] != "left":
-                run["align"] = st["align"]
+            if at_start:
+                if st["align"] != "left":
+                    run["align"] = st["align"]
+                if st["list_id"] is not None:
+                    run["listId"] = st["list_id"]
+                if st["level"]:
+                    run["level"] = st["level"]
+            if marker:
+                raw = marker.strip("\t")
+                run["marker"] = (raw + "\t") if raw else marker
+                run["list"] = "numbered" if re.match(
+                    r"^\s*\d+[.)]?$", raw.strip()) else "bullet"
+                pending[0] = None
             runs.append(run)
         at_start = piece.endswith("\n")
 
@@ -436,6 +494,14 @@ def _rtf_runs(rtf):
             st["underline"] = False
         elif word == "plain":
             stack[-1] = dict(base)
+        elif word == "pard":
+            st["align"] = "left"
+            st["list_id"] = None
+            st["level"] = 0
+        elif word == "ls" and param is not None:
+            st["list_id"] = param
+        elif word == "ilvl" and param is not None:
+            st["level"] = param
         elif word == "fs" and param is not None:
             st["size"] = max(1.0, param / 2.0)
         elif word == "cf" and param is not None:
@@ -443,9 +509,9 @@ def _rtf_runs(rtf):
                 else "#111111"
         elif word == "f" and param is not None:
             st["font"] = fonts.get(param)
-        elif word in ("qc", "qr", "ql"):
+        elif word in ("qc", "qr", "ql", "qj"):
             st["align"] = {"qc": "center", "qr": "right",
-                           "ql": "left"}[word]
+                           "ql": "left", "qj": "justify"}[word]
         elif word == "par" or word == "line":
             emit("\n")
         elif word == "tab" or word == "~":
@@ -455,6 +521,12 @@ def _rtf_runs(rtf):
     while i < n:
         ch = text[i]
         if ch == "{":
+            if text.startswith("{\\listtext", i):
+                end, group = _rtf_group(text, i)
+                raw = _rtf_group_text(group).strip("\t")
+                pending[0] = (raw + "\t") if raw else None
+                i = end
+                continue
             stack.append(dict(stack[-1]))
             i += 1
         elif ch == "}":
@@ -514,14 +586,21 @@ def _rtf_runs(rtf):
             emit(text[i:j])
             i = j
     if runs:
-        runs[0]["text"] = runs[0]["text"].lstrip()
+        while runs and not runs[0]["text"].strip():
+            runs.pop(0)
+        if runs:
+            runs[0]["text"] = runs[0]["text"].lstrip()
         while runs and not runs[-1]["text"].strip():
             runs.pop()
         if runs:
             runs[-1]["text"] = runs[-1]["text"].rstrip()
         for run in runs:
             run.pop("_key", None)
-    return [r for r in runs if r["text"]]
+    return [r for r in runs if r["text"]], lists
+
+
+def _rtf_runs(rtf):
+    return _rtf_parse(rtf)[0]
 
 
 def _anchor(v):
@@ -803,17 +882,20 @@ def read_flow_text(fields, oid=""):
     # the stored list marker is literal text; the app draws its own,
     # so the run loses it and carries the list kind instead
     first = runs[0]
-    m = re.match(r"^(?:(\d+)\.|\u2022)\t", first["text"])
-    marker = ""
-    display = ""
-    if m:
-        marker = m.group(0)
+    marker = first.pop("marker", "") or ""
+    if marker:
         display = marker.replace("\t", " ")
-        first["text"] = first["text"][m.end():]
-        first["list"] = "numbered" if m.group(1) else "bullet"
-        runs[0] = first
-        if not first["text"]:
-            runs.pop(0)
+    else:
+        m = re.match(r"^(?:(\d+)\.|\u2022)\t", first["text"])
+        display = ""
+        if m:
+            marker = m.group(0)
+            display = marker.replace("\t", " ")
+            first["text"] = first["text"][m.end():]
+            first["list"] = "numbered" if m.group(1) else "bullet"
+            runs[0] = first
+            if not first["text"]:
+                runs.pop(0)
     if not runs:
         return None
     text = display + "".join(r["text"] for r in runs)
@@ -913,17 +995,24 @@ def read_page(data, attachments=None, save_image=None):
                         break
             mat = _matrix(f.get(2, [None])[0]) \
                 if isinstance(f.get(2), list) else None
-            runs = _rtf_runs(rtf) if rtf else []
+            runs, lists = _rtf_parse(rtf) if rtf else ([], [])
             if runs and mat:
-                items.append(("text", {
+                text = "".join(
+                    ((r.get("marker") or "").replace("\t", " ")
+                     + r["text"]) for r in runs)
+                record = {
                     "id": oid or "text",
                     "x": mat[0][0], "y": mat[0][1],
                     "width": mat[1][0], "height": mat[1][1],
-                    "text": "".join(r["text"] for r in runs),
+                    "text": text,
                     "fontSize": runs[0].get("size") or 14.0,
                     "color": runs[0].get("color") or "#111111",
                     "runs": runs,
-                }))
+                    "textBox": True,
+                }
+                if lists:
+                    record["rtfLists"] = lists
+                items.append(("text", record))
             else:
                 texts_lost += 1
                 opaque.append(_opaque_entry(hraw, braw))

@@ -349,8 +349,20 @@
                 "enum": [
                   "left",
                   "center",
-                  "right"
+                  "right",
+                  "justify"
                 ]
+              },
+              "marker": {
+                "type": "string"
+              },
+              "listId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 0
               }
             }
           }

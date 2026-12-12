@@ -121,7 +121,7 @@ Mapping:
 | filled shape (outline `f9` plus fill `f7`) | `path`, closed, with fill colour and alpha | exact |
 | recognised shape without a fill (`f9` geometry) | `path` with its `shape` hint (rectangle, ellipse, polygon) | exact |
 | connector (kind 22, straight or elbow) | `arrow` with its route, colour and width | exact |
-| text box (kind 8, Cocoa RTF) | `text` with `runs`: content, size, colour, font, bold, italic, underline and strike | exact |
+| text box (kind 8, Cocoa RTF) | `text` with `runs`: content, styling, paragraph list (marker, id, level) and alignment | exact |
 | text object (kind 21, Cocoa run blob) | `text` with `runs`: content, colour, size, font, bold, italic, underline, strike, list and alignment | exact |
 | "start typing" paragraph (kind 12, RTF, no geometry) | `text` with `runs` and `flow` metadata, laid out in reading order | approximate (layout), exact (write back) |
 | image placements (attachment and matrix) | `image` with its file, position and size | exact |
@@ -212,9 +212,11 @@ a placement matrix (exact both ways); PDF images are XObjects
 images are the format's own `<image>`; Excalidraw images ride in
 its `files` map. GoodNotes typed text is read from its Cocoa RTF
 text boxes through a run parser (style stack, font and colour
-tables, escapes) and written back as a native kind-21 run object,
-so weight, slant, underline, strike, colour, size and font survive
-a same-format round trip. "Start typing" paragraphs use the same
+tables, list controls and text, escapes) and written back as a
+native kind-8 box, so weight, slant, underline, strike, colour,
+size, font, list structure and alignment survive a same-format
+round trip. The original list tables ride along so the app's own
+numbering still has its definitions. "Start typing" paragraphs use the same
 parser, keep their runs, list kind and `flow` metadata (index,
 indent, pitch, marker), and are written back as native kind-12
 paragraphs with that metadata; only their on-screen flow layout is
