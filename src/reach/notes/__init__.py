@@ -17,6 +17,7 @@ from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 ntb_adapter, office_adapter,
                 pencilkit_adapter,
                 remarkable_adapter, saber_adapter,
+                sdocx_adapter,
                 uim_adapter,
                 tldraw_adapter,
                pdf_adapter, xournal_adapter)  # noqa: F401

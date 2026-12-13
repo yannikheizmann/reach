@@ -87,6 +87,7 @@ and remaining checks.
 | `.sbn2`, `.sba` | yes | no | Saber: pages, strokes, pressure, translucent colours, Quill text |
 | `.note` | yes | no | Notability classic archive (zip + Session.plist) or Onyx Boox (zip + note_info): strokes, widths, colours |
 | `.ntb` | yes | no | modern Notability: FlatBuffers op log, Bézier strokes |
+| `.sdocx` | yes | no | Samsung Notes: pages, layers, strokes, colours, pen sizes |
 | `.pkdrawing` | yes | no | PencilKit: inks, strokes, per-point widths and pressure |
 | `.uim` | yes | no | Wacom UIM: RIFF + protobuf strokes, colours, brushes, per-point sizes |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |

@@ -456,6 +456,23 @@ and named), text, images, PDF backgrounds, audio, and partial-erase
 masks. Control points are read as relative to each segment's start,
 which the report states as an inference.
 
+### sdocx (read)
+
+Samsung Notes: a zip with one `<uuid>.page` member per page. A page
+is a header (size, origin, flags, version) that ends at a declared
+offset, then a layer count and framed layers; a layer is a framed
+header followed by an object count and framed objects, each with a
+32-byte hash. A stroke object is its common object base (skipped by
+its frame) and a stroke frame holding a flag block, the event array
+(uncompressed, or compressed as 16-bit fixed-point deltas), the tool
+type, and flag-gated fields such as the BGRA colour and the pen size.
+reach reads page geometry, layers, strokes, colours, pen sizes and
+pressures, and applies the public reference's pressure-clamp width,
+declared approximated. It names what it does not map: non-stroke
+object types (counted and listed), the document's string registry
+(so a highlighter is drawn as a pen of its colour and size), and
+page templates and backgrounds.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
