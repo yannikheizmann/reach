@@ -1,8 +1,9 @@
-# The `.reachnotes` specification (version 1)
+# The `.reachnotes` specification (version 2)
 
 `.reachnotes` is the interchange document for handwritten and
-typed notes: one JSON file holding a list of pages, each page an
-unchanged sheet with a background and content on top. Adapters
+typed notes: one JSON file holding a list of pages. A page is a
+*canvas* (elements placed on a sheet) or a *flow document* (blocks
+of text), and both carry the same page metadata. Adapters
 read vendor files into this document and write it back out.
 
 This document is normative. It defines the model, the vendor
@@ -40,7 +41,7 @@ adapter maps and what it cannot carry; the conformance suite
 ```json
 {
   "type": "reach-notes",
-  "version": 1,
+  "version": 2,
   "title": "Lecture 3",
   "pages": [ ... at least one page ... ],
   "meta": { ... free form ... },
@@ -78,8 +79,15 @@ adapter had it, so no conversion is ever one-way.
 ```json
 {
   "page": {"width": 841.89, "height": 1190.55},
+  "layout": "canvas",
   "background": {"type": "pdf", "file": "paper.pdf", "page": 1},
+  "ruling": null,
   "elements": [ ... ],
+  "blocks": [],
+  "frontmatter": null,
+  "cover": null,
+  "icon": null,
+  "tags": [],
   "opaque": [ ... ]
 }
 ```
@@ -87,9 +95,20 @@ adapter had it, so no conversion is ever one-way.
 | field | meaning |
 |---|---|
 | `page.width`, `page.height` | the sheet's size in page units, positive |
+| `layout` | `canvas` (default) or `flow`; a flow page carries `blocks` |
 | `background` | `null`, or `{"type": "pdf", "file", "page"}` with a 1-based page, or `{"type": "image", "file"}` |
-| `elements` | the page's content, painted in array order (later on top) |
-| `opaque` | vendor objects the model does not draw (see 5) |
+| `ruling` | optional template name (`lined`, `grid`, `dotted`, `staff`, `blank`) |
+| `elements` | canvas content, painted in array order (later on top) |
+| `blocks` | flow content (see 5); empty on a canvas page |
+| `frontmatter` | optional object: a note's own metadata (Obsidian YAML, Notion properties) |
+| `cover` | optional `{"file"}`: the page's cover image |
+| `icon` | optional emoji or icon name |
+| `tags` | optional list of tag strings |
+| `opaque` | vendor objects the model does not draw (see 7) |
+
+A canvas page may also carry blocks (a note beside a sketch); a flow
+page with no blocks and no elements is invalid, because it would be
+a page that says nothing.
 
 ## 4. Elements
 
@@ -104,6 +123,23 @@ document) and `type`. Extra fields are permitted and preserved.
 | `line`, `arrow` | `points` | `strokeColor`, `strokeWidth`, `opacity`, `angle` |
 | `text` | `x`, `y`, `text` | `runs`, `fontSize`, `width`, `height`, `angle`, `strokeColor`, `opacity` |
 | `image` | `x`, `y`, `width`, `height`, `file` | `angle`, `opacity` |
+| `note` | `x`, `y`, `width`, `height` | `text`, `spans`, `backgroundColor`, `color`, `angle`, `opacity` |
+| `frame` | `x`, `y`, `width`, `height` | `label`, `backgroundColor`, `opacity` |
+| `audio`, `video`, `file` | `x`, `y`, `width`, `height`, `file` | `mime`, `caption`, `angle`, `opacity` |
+
+Every element may also carry placement and grouping fields:
+
+| field | meaning |
+|---|---|
+| `z` | explicit stacking order; wins over array order where a format has layers |
+| `layer` | layer name (GoodNotes, Xournal++, Samsung, Notability) |
+| `group` | id of the group this element belongs to |
+| `locked`, `hidden` | state a vendor can store and a writer should keep |
+| `pen` | `{kind, name, color, size, highlighter}`: the tool that drew it |
+| `pressures`, `tilts` | per-point channels beside `widths` |
+| `spans` | inline rich text, for elements that carry `text` |
+| `align`, `fontFamily` | text layout |
+| `startArrow`, `endArrow`, `label` | arrow heads and a connector's label |
 
 Conventions:
 
@@ -126,7 +162,40 @@ Conventions:
   `list` (`bullet` or `numbered`), `marker`, `listId`, `level` and
   `align` describe the paragraph that run starts.
 
-## 5. Opaque vendor objects
+## 5. Blocks
+
+A block is one unit of a flow document. Every block is an object
+with `type`; `id` is optional (formats without block ids stay
+without them).
+
+| `type` | required fields | purpose |
+|---|---|---|
+| `heading` | `spans` | `level` 1..6 |
+| `paragraph` | `spans` | plain text |
+| `list` | `items` | `ordered`, `start`; each item is `{spans, checked?, children?}` |
+| `quote` | `spans` | a quotation |
+| `callout` | `spans` | `icon`, `color`, `foldable`, `folded`, `children` |
+| `code` | `text` | `language`, `caption` |
+| `table` | `rows` | `header` (one row of cells), cells are span lists, `align` |
+| `math` | `text` | a display formula |
+| `divider` | — | a horizontal rule |
+| `embed` | — | `kind` (`link`, `image`, `audio`, `video`, `pdf`, `note`, `canvas`, `bookmark`), `url`, `file`, `title`, `caption`, `width`, `height` |
+| `database` | `properties`, `rows` | `title`; properties `{name, type, options?}`, rows `{id?, cells}`; `views` carried verbatim |
+| `child-page` | `title` | `page` (1-based index into this document), `key` |
+| `comment` | `spans` | a comment kept with the content |
+| `raw` | `format`, `text` | content carried but not modelled (`html`, `mdx`, `latex`, …) |
+
+## 6. Inline spans
+
+`spans` is a list of runs; each run has `text` and any of `bold`,
+`italic`, `strike`, `underline`, `code`, `highlight`, `color`,
+`size`, `link`, `wikilink`, `tag`, `footnote`, `math`, and
+`mention` (`{kind, target}`). Flattened text is what every run
+concatenated; a reader without styling still has the words. A
+format without inline styling reports the styling as approximated,
+never as lost, because the text survives.
+
+## 7. Opaque vendor objects
 
 A page may carry the vendor's own bytes for objects the model
 does not draw:
@@ -150,7 +219,7 @@ Rules:
   `opaque objects` as lost.
 - Opaque entries never affect rendering in reach.
 
-## 6. Fidelity
+## 8. Fidelity
 
 A conversion answers with entries `{capability, status, detail,
 source}` where `status` is:
@@ -165,7 +234,7 @@ records the adapter, the source file and its SHA-256, and keeps
 the source bytes in `source` (the native format is the document
 itself and needs no stamp).
 
-## 7. Adapter interface
+## 9. Adapter interface
 
 An adapter is one module registering an object with:
 
@@ -187,7 +256,7 @@ Requirements:
 4. Tests: an entry in the conformance matrix, a fidelity test per
    claimed loss, and a round trip where the format allows one.
 
-## 8. Conformance
+## 10. Conformance
 
 - **Element matrix** — every element kind and both background
   kinds through every writer, checked by kind and geometry; a
@@ -207,9 +276,18 @@ Requirements:
 - **Rulebook drift** — every registered adapter must appear in
   `notes-adapters.md`.
 
-## 9. Limits and versioning
+## 11. Limits and versioning
 
 The format deliberately has no rendering engine, no scripts and no
-remote references. Version 1 admits new optional fields and new
-element fields without a version change; a new element `type`, a
-changed required field, or a changed meaning increments `version`.
+remote references. A version admits new optional fields and new
+element fields without a version change; a new element or block
+`type`, a changed required field, or a changed meaning increments
+`version`.
+
+Version 2 added the `layout`/`blocks` layer, inline `spans`, page
+metadata (`frontmatter`, `cover`, `icon`, `tags`, `ruling`), the
+element kinds `note`, `frame`, `audio`, `video` and `file`, and the
+placement and pen fields (`z`, `layer`, `group`, `pen`, `pressures`,
+`tilts`, `startArrow`, `endArrow`, `label`). A version 1 reader
+rejects a version 2 document rather than dropping what it cannot
+see.

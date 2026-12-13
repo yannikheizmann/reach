@@ -1,4 +1,4 @@
-"""The canonical note document: `.reachnotes` v1.
+"""The canonical note document: `.reachnotes` v2.
 
 The interchange core. Every adapter reads into this model and
 writes from it; nothing vendor specific lives here, and nothing
@@ -18,9 +18,17 @@ a note file is:
                 "elements": [{...}, ...]}],
      "meta": {...}, "conversion": {...}}
 
+A page is a CANVAS (elements with coordinates) or a FLOW document
+(blocks, no coordinates; `layout: "flow"`). Both carry optional
+page metadata: frontmatter, tags, cover, icon, ruling. Blocks are
+the vocabulary of text notes (Obsidian, Notion, markdown, HTML);
+elements are the vocabulary of ink and canvas notes (GoodNotes,
+Xournal++, Excalidraw, tldraw).
+
 An element is one dict in the scene vocabulary (freedraw, path,
-rectangle, ellipse, diamond, line, arrow, text), with ids and the
-fields its kind draws from. Validation is strict about what would
+rectangle, ellipse, diamond, line, arrow, text, image, note,
+frame, audio, video, file), with ids and the fields its kind draws
+from. Validation is strict about what would
 break a renderer and permissive about extra fields, so a richer
 vendor document can ride through a format it predates.
 """
@@ -29,12 +37,18 @@ import json
 import math
 import time
 
-VERSION = 1
+VERSION = 2
 KIND = "reach-notes"
 
 #: the element kinds the renderers draw
 ELEMENT_TYPES = ("freedraw", "path", "rectangle", "diamond",
-                 "ellipse", "line", "arrow", "text", "image")
+                 "ellipse", "line", "arrow", "text", "image",
+                 "note", "frame", "audio", "video", "file")
+
+#: the block kinds a flow page carries
+BLOCK_TYPES = ("heading", "paragraph", "list", "quote", "callout",
+               "code", "table", "math", "divider", "embed",
+               "database", "child-page", "comment", "raw")
 
 #: fields every element needs, and the fields each kind needs
 _REQ = ("id", "type")
@@ -48,6 +62,29 @@ _REQ_BY_TYPE = {
     "line": ("points",),
     "arrow": ("points",),
     "image": ("x", "y", "width", "height", "file"),
+    "note": ("x", "y", "width", "height"),
+    "frame": ("x", "y", "width", "height"),
+    "audio": ("x", "y", "width", "height", "file"),
+    "video": ("x", "y", "width", "height", "file"),
+    "file": ("x", "y", "width", "height", "file"),
+}
+
+#: fields a block kind cannot do without
+_REQ_BY_BLOCK = {
+    "heading": ("spans",),
+    "paragraph": ("spans",),
+    "list": ("items",),
+    "quote": ("spans",),
+    "callout": ("spans",),
+    "code": ("text",),
+    "table": ("rows",),
+    "math": ("text",),
+    "divider": (),
+    "embed": (),
+    "database": ("properties", "rows"),
+    "child-page": ("title",),
+    "comment": ("spans",),
+    "raw": ("format", "text"),
 }
 
 
@@ -113,8 +150,46 @@ def normalize_element(e, where):
     for f in ("strokeColor", "backgroundColor"):
         if f in out:
             _color(out[f], f, where)
-    if out["type"] == "text" and not isinstance(out["text"], str):
+    for f in ("z",):
+        if f in out and out[f] is not None:
+            _num(out[f], f, where)
+    for f in ("layer", "group", "align", "fontFamily", "label"):
+        if f in out and out[f] is not None and \
+                not isinstance(out[f], str):
+            raise NoteError("%s: %s is a string" % (where, f))
+    for f in ("startArrow", "endArrow", "locked", "hidden"):
+        if f in out and out[f] is not None and \
+                not isinstance(out[f], bool):
+            raise NoteError("%s: %s is a boolean" % (where, f))
+    if out.get("text") is not None and \
+            not isinstance(out["text"], str):
+        raise NoteError("%s: text is a string" % where)
+    if out["type"] == "text" and not isinstance(out.get("text"), str):
         raise NoteError("%s: a text element carries text" % where)
+    for f in ("pressures", "tilts"):
+        if out.get(f) is not None:
+            seq = out[f]
+            if not isinstance(seq, list):
+                raise NoteError("%s: %s is a list" % (where, f))
+            out[f] = [_num(v, f, where) for v in seq]
+    if out.get("spans") is not None:
+        out["spans"] = normalize_spans(out["spans"],
+                                       "%s spans" % where)
+    pen = out.get("pen")
+    if pen is not None:
+        if not isinstance(pen, dict):
+            raise NoteError("%s: pen is an object" % where)
+        for f in ("kind", "name", "color"):
+            if pen.get(f) is not None and \
+                    not isinstance(pen[f], str):
+                raise NoteError("%s: pen.%s is a string"
+                                % (where, f))
+        if pen.get("size") is not None:
+            _num(pen["size"], "pen.size", where)
+        if pen.get("highlighter") is not None and \
+                not isinstance(pen["highlighter"], bool):
+            raise NoteError("%s: pen.highlighter is a boolean"
+                            % where)
     if out["type"] == "text" and out.get("runs") is not None:
         runs = out["runs"]
         if not isinstance(runs, list):
@@ -137,6 +212,193 @@ def normalize_element(e, where):
                 raise NoteError("%s: an image element has size"
                                 % where)
     return out
+
+
+def normalize_span(sp, where):
+    """One inline run of a block's text."""
+    if not isinstance(sp, dict):
+        raise NoteError("%s: a span is an object" % where)
+    if not isinstance(sp.get("text"), str):
+        raise NoteError("%s: a span carries text" % where)
+    out = dict(sp)
+    for f in ("bold", "italic", "strike", "underline", "code",
+              "highlight"):
+        if out.get(f) is not None and not isinstance(out[f], bool):
+            raise NoteError("%s: %s is a boolean" % (where, f))
+    for f in ("color", "size"):
+        if out.get(f) is not None:
+            if f == "color":
+                _color(out[f], f, where)
+            else:
+                _num(out[f], f, where)
+    for f in ("link", "wikilink", "tag", "footnote", "math"):
+        if out.get(f) is not None and \
+                not isinstance(out[f], str):
+            raise NoteError("%s: %s is a string" % (where, f))
+    mention = out.get("mention")
+    if mention is not None:
+        if not isinstance(mention, dict) or \
+                not isinstance(mention.get("kind"), str) or \
+                not isinstance(mention.get("target"), str):
+            raise NoteError("%s: a mention is {kind, target}"
+                            % where)
+    return out
+
+
+def normalize_spans(spans, where):
+    if not isinstance(spans, list):
+        raise NoteError("%s: spans is a list" % where)
+    return [normalize_span(sp, "%s span %d" % (where, i))
+            for i, sp in enumerate(spans)]
+
+
+def _spans_or_empty(b, f, where):
+    if b.get(f) is None:
+        b[f] = []
+    else:
+        b[f] = normalize_spans(b[f], "%s.%s" % (where, f))
+
+
+def _strings(b, fields, where):
+    for f in fields:
+        if b.get(f) is not None and not isinstance(b[f], str):
+            raise NoteError("%s: %s is a string" % (where, f))
+
+
+def normalize_block(b, where, depth=0):
+    """One block of a flow page, validated. Blocks nest (lists,
+    callouts), so the recursion is bounded rather than trusted."""
+    if depth > 12:
+        raise NoteError("%s: blocks nest too deeply" % where)
+    if not isinstance(b, dict):
+        raise NoteError("%s: a block is an object" % where)
+    if b.get("type") not in BLOCK_TYPES:
+        raise NoteError("%s: unknown block type %r (use %s)"
+                        % (where, b.get("type"),
+                           ", ".join(BLOCK_TYPES)))
+    if b.get("id") is not None:
+        b = dict(b)
+        b["id"] = str(b["id"])
+    else:
+        b = dict(b)
+    for f in _REQ_BY_BLOCK[b["type"]]:
+        if f not in b:
+            raise NoteError("%s: %s block missing %r"
+                            % (where, b["type"], f))
+    kind = b["type"]
+    if kind == "heading":
+        b["level"] = int(b.get("level", 1))
+        if not 1 <= b["level"] <= 6:
+            raise NoteError("%s: a heading level is 1 to 6" % where)
+        _spans_or_empty(b, "spans", where)
+    elif kind in ("paragraph", "quote", "comment"):
+        _spans_or_empty(b, "spans", where)
+    elif kind == "callout":
+        _spans_or_empty(b, "spans", where)
+        _strings(b, ("icon", "color"), where)
+        for f in ("foldable", "folded"):
+            if b.get(f) is not None and not isinstance(b[f], bool):
+                raise NoteError("%s: %s is a boolean" % (where, f))
+        if b.get("children") is not None:
+            b["children"] = [normalize_block(c, "%s child %d"
+                                             % (where, i), depth + 1)
+                             for i, c in enumerate(b["children"])]
+    elif kind == "list":
+        b["ordered"] = bool(b.get("ordered", False))
+        if b.get("start") is not None:
+            b["start"] = int(b["start"])
+        if not isinstance(b["items"], list):
+            raise NoteError("%s: list items is a list" % where)
+        items = []
+        for i, it in enumerate(b["items"]):
+            w = "%s item %d" % (where, i)
+            if not isinstance(it, dict):
+                raise NoteError("%s: an item is an object" % w)
+            it = dict(it)
+            _spans_or_empty(it, "spans", w)
+            if it.get("checked") is not None and \
+                    not isinstance(it["checked"], bool):
+                raise NoteError("%s: checked is a boolean" % w)
+            if it.get("children") is not None:
+                it["children"] = [normalize_block(c, "%s child %d"
+                                                  % (w, k), depth + 1)
+                                  for k, c in enumerate(it["children"])]
+            items.append(it)
+        b["items"] = items
+    elif kind == "code":
+        _strings(b, ("language", "caption"), where)
+        if not isinstance(b["text"], str):
+            raise NoteError("%s: code text is a string" % where)
+    elif kind == "table":
+        def cells(row, w):
+            if not isinstance(row, list):
+                raise NoteError("%s: a row is a list of cells" % w)
+            return [normalize_spans(c, "%s cell %d" % (w, k))
+                    for k, c in enumerate(row)]
+        if b.get("header") is not None:
+            b["header"] = cells(b["header"], "%s.header" % where)
+        if not isinstance(b["rows"], list):
+            raise NoteError("%s: table rows is a list" % where)
+        b["rows"] = [cells(row, "%s row %d" % (where, i))
+                     for i, row in enumerate(b["rows"])]
+        if b.get("align") is not None:
+            if not isinstance(b["align"], list):
+                raise NoteError("%s: align is a list" % where)
+            for a in b["align"]:
+                if a not in ("left", "center", "right"):
+                    raise NoteError("%s: align is left, center or "
+                                    "right" % where)
+    elif kind == "math":
+        if not isinstance(b["text"], str):
+            raise NoteError("%s: math text is a string" % where)
+    elif kind == "embed":
+        if b.get("kind") not in (None, "link", "image", "audio",
+                                 "video", "pdf", "note", "canvas",
+                                 "bookmark"):
+            raise NoteError("%s: unknown embed kind %r"
+                            % (where, b.get("kind")))
+        _strings(b, ("url", "file", "caption", "title"), where)
+        for f in ("width", "height"):
+            if b.get(f) is not None:
+                _num(b[f], f, where)
+    elif kind == "database":
+        if not isinstance(b["properties"], list):
+            raise NoteError("%s: properties is a list" % where)
+        props = []
+        for i, pr in enumerate(b["properties"]):
+            w = "%s property %d" % (where, i)
+            if not isinstance(pr, dict) or \
+                    not isinstance(pr.get("name"), str) or \
+                    not isinstance(pr.get("type"), str):
+                raise NoteError("%s: {name, type}" % w)
+            props.append(dict(pr))
+        b["properties"] = props
+        if not isinstance(b["rows"], list):
+            raise NoteError("%s: rows is a list" % where)
+        rows = []
+        for i, r in enumerate(b["rows"]):
+            w = "%s row %d" % (where, i)
+            if not isinstance(r, dict):
+                raise NoteError("%s: a row is an object" % w)
+            r = dict(r)
+            if r.get("cells") is not None and \
+                    not isinstance(r["cells"], dict):
+                raise NoteError("%s: cells is an object" % w)
+            rows.append(r)
+        b["rows"] = rows
+        if b.get("views") is not None and \
+                not isinstance(b["views"], list):
+            raise NoteError("%s: views is a list" % where)
+        _strings(b, ("title",), where)
+    elif kind == "child-page":
+        _strings(b, ("title", "key", "page"), where)
+        if b.get("page") is not None:
+            b["page"] = int(b["page"])
+            if b["page"] < 1:
+                raise NoteError("%s: page is 1 or higher" % where)
+    elif kind == "raw":
+        _strings(b, ("format", "text"), where)
+    return b
 
 
 def normalize_page(p, where):
@@ -168,6 +430,15 @@ def normalize_page(p, where):
     els = p.get("elements") or []
     if not isinstance(els, list):
         raise NoteError("%s: elements is a list" % where)
+    blocks = p.get("blocks") or []
+    if not isinstance(blocks, list):
+        raise NoteError("%s: blocks is a list" % where)
+    layout = p.get("layout") or ("flow" if blocks and not els
+                                 else "canvas")
+    if layout not in ("canvas", "flow"):
+        raise NoteError("%s: layout is canvas or flow" % where)
+    if layout == "flow" and not blocks and not els:
+        raise NoteError("%s: a flow page carries blocks" % where)
     opaque = p.get("opaque") or []
     if not isinstance(opaque, list):
         raise NoteError("%s: opaque is a list" % where)
@@ -175,17 +446,45 @@ def normalize_page(p, where):
         if not isinstance(o, dict) or not o.get("vendor"):
             raise NoteError("%s: opaque[%d] names its vendor" % (
                 where, i))
-    return {
+    front = p.get("frontmatter")
+    if front is not None and not isinstance(front, dict):
+        raise NoteError("%s: frontmatter is an object" % where)
+    cover = p.get("cover")
+    if cover is not None:
+        if not isinstance(cover, dict) or \
+                not isinstance(cover.get("file"), str):
+            raise NoteError("%s: cover is {file}" % where)
+    icon = p.get("icon")
+    if icon is not None and not isinstance(icon, str):
+        raise NoteError("%s: icon is a string" % where)
+    tags = p.get("tags") or []
+    if not isinstance(tags, list) or \
+            any(not isinstance(t, str) for t in tags):
+        raise NoteError("%s: tags is a list of strings" % where)
+    ruling = p.get("ruling")
+    if ruling is not None and not isinstance(ruling, str):
+        raise NoteError("%s: ruling is a string" % where)
+    out = dict(p)
+    out.update({
         "page": {"width": w, "height": h},
+        "layout": layout,
         "background": bg,
+        "ruling": ruling,
         "elements": [normalize_element(e, "%s element %d"
                                        % (where, i))
                      for i, e in enumerate(els)],
+        "blocks": [normalize_block(b, "%s block %d" % (where, i))
+                   for i, b in enumerate(blocks)],
+        "frontmatter": front,
+        "cover": cover,
+        "icon": icon,
+        "tags": tags,
         # objects a vendor format holds that the model does not
         # draw: kept verbatim so a same-format round trip is
         # lossless, and reported lost when written elsewhere
         "opaque": opaque,
-    }
+    })
+    return out
 
 
 def validate(doc):
@@ -267,6 +566,7 @@ def blank_page(width=1123, height=1587):
             "background": None, "elements": []}
 
 
-__all__ = ["KIND", "VERSION", "ELEMENT_TYPES", "NoteError",
-           "normalize_element", "normalize_page", "validate",
-           "new_document", "stamp", "blank_page"]
+__all__ = ["KIND", "VERSION", "ELEMENT_TYPES", "BLOCK_TYPES",
+           "NoteError", "normalize_element", "normalize_span",
+           "normalize_spans", "normalize_block", "normalize_page",
+           "validate", "new_document", "stamp", "blank_page"]

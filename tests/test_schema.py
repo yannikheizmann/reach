@@ -15,7 +15,11 @@ SCHEMA = os.path.join(ROOT, "docs", "reachnotes.schema.json")
 SPEC = os.path.join(ROOT, "docs", "reachnotes-spec.md")
 
 ELEMENT_TYPES = {"freedraw", "path", "rectangle", "ellipse",
-                 "diamond", "line", "arrow", "text", "image"}
+                 "diamond", "line", "arrow", "text", "image",
+                 "note", "frame", "audio", "video", "file"}
+BLOCK_TYPES = {"heading", "paragraph", "list", "quote", "callout",
+               "code", "table", "math", "divider", "embed",
+               "database", "child-page", "comment", "raw"}
 COLOUR = re.compile(r"^(transparent|#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6})$")
 
 
@@ -32,12 +36,67 @@ class Schema(unittest.TestCase):
         types = set(self.schema["$defs"]["element"]["properties"]
                     ["type"]["enum"])
         self.assertEqual(types, ELEMENT_TYPES)
+        self.assertEqual(types, set(model.ELEMENT_TYPES))
+        blocks = set(self.schema["$defs"]["block"]["properties"]
+                     ["type"]["enum"])
+        self.assertEqual(blocks, BLOCK_TYPES)
+        self.assertEqual(blocks, set(model.BLOCK_TYPES))
 
     def test_the_specification_table_names_every_element(self):
         with open(SPEC) as f:
             spec = f.read()
         for t in ELEMENT_TYPES:
             self.assertIn("`%s`" % t, spec)
+        for t in BLOCK_TYPES:
+            self.assertIn("`%s`" % t, spec)
+
+    def test_a_flow_document_and_a_canvas_with_blocks_validate(self):
+        flow = model.validate({
+            "type": model.KIND, "version": model.VERSION,
+            "pages": [{"page": {"width": 800, "height": 1000},
+                       "layout": "flow",
+                       "blocks": [
+                           {"type": "heading", "level": 2,
+                            "spans": [{"text": "History"}]},
+                           {"type": "paragraph", "spans": [
+                               {"text": "MPC "},
+                               {"text": "replans", "bold": True},
+                               {"text": " every step",
+                                "wikilink": "Receding horizon"}]},
+                           {"type": "list", "ordered": False,
+                            "items": [
+                                {"spans": [{"text": "one"}],
+                                 "checked": True},
+                                {"spans": [{"text": "two"}],
+                                 "children": [{"type": "paragraph",
+                                               "spans": [
+                                                   {"text": "nested"}]}]}]},
+                           {"type": "table",
+                            "rows": [[[{"text": "x"}],
+                                      [{"text": "y"}]]]},
+                           {"type": "callout", "foldable": True,
+                            "spans": [{"text": "mind the gap"}]},
+                           {"type": "database",
+                            "properties": [{"name": "Status",
+                                            "type": "select"}],
+                            "rows": [{"cells": {"Status": "done"}}]},
+                           {"type": "embed", "kind": "link",
+                            "url": "https://example.org"}]}]})
+        page = flow["pages"][0]
+        self.assertEqual(page["layout"], "flow")
+        self.assertEqual(len(page["blocks"]), 7)
+        self.assertEqual(page["blocks"][2]["items"][1]["children"][0]
+                         ["type"], "paragraph")
+        mixed = model.validate({
+            "type": model.KIND, "version": model.VERSION,
+            "pages": [{"page": {"width": 800, "height": 1000},
+                       "elements": [{"id": "a", "type": "note",
+                                     "x": 10, "y": 20, "width": 200,
+                                     "height": 120,
+                                     "text": "beside the page"}],
+                       "blocks": [{"type": "paragraph",
+                                   "spans": [{"text": "a caption"}]}]}]})
+        self.assertEqual(mixed["pages"][0]["layout"], "canvas")
 
     def test_a_real_document_meets_the_conditional_rules(self):
         doc = conformance.sample_document()
