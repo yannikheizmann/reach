@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from reach.notes import conformance
+from reach.notes import conformance, registry
 
 
 class Kit(unittest.TestCase):
@@ -47,7 +47,9 @@ class Kit(unittest.TestCase):
         reach = os.path.join(self.tmp, "project", "_reach")
         topics = sorted(d for d in os.listdir(reach)
                         if d[0].isdigit())
-        self.assertEqual(len(topics), 6)
+        writers = [a for a in registry.adapters()
+                   if "write" in a.capabilities]
+        self.assertEqual(len(topics), len(writers) + 1)  # + image
         for slug in topics:
             notes_dir = os.path.join(reach, slug, "_notes")
             self.assertTrue(os.path.isfile(os.path.join(
@@ -59,7 +61,8 @@ class Kit(unittest.TestCase):
                 sources = [f for f in os.listdir(notes_dir)
                            if os.path.splitext(f)[1].lower() in (
                                ".pdf", ".jpg", ".goodnotes",
-                               ".reachnotes", ".excalidraw", ".xopp")
+                               ".reachnotes", ".excalidraw", ".xopp",
+                               ".md", ".markdown", ".canvas")
                            and f != "converted.reachnotes"]
                 self.assertGreaterEqual(len(sources), 1, slug)
             with open(os.path.join(notes_dir, "notes.json")) as f:

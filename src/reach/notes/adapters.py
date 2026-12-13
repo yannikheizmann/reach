@@ -20,6 +20,7 @@ class Native(Adapter):
     draws = None                      # every element type, verbatim
     blocks = True
     page_meta = ("frontmatter", "tags", "cover", "icon", "ruling")
+    backgrounds = ("pdf", "image")
 
     def read(self, path):
         with open(path, encoding="utf-8") as f:
@@ -61,6 +62,7 @@ class Image(Adapter):
     draws = ()
     blocks = False
     page_meta = ()
+    backgrounds = ("image",)
     """A photograph as a one-page note: the image is the page's
     background, the page takes the image's pixel size at 96 dpi.
     The source file stays beside the document (the background

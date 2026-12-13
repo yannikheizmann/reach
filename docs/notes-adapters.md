@@ -150,6 +150,76 @@ The independent reference parser reads an archive reach wrote
 with the same pages, strokes, fills, page sizes and paper — the
 cross-check that this is the real format, not a dialect.
 
+### markdown (read, write)
+
+The wide net: Obsidian, Logseq, Joplin, Roam and Notion all export
+Markdown, so one Markdown adapter reaches most of the text-note
+market. A `.md` file becomes one flow page; a folder becomes a
+vault of pages, one per file, in a deterministic walk (hidden
+folders skipped, files sorted).
+
+Reading maps GFM to the block model: YAML frontmatter (scalars,
+inline lists and maps, dash lists) becomes page `frontmatter` and
+`tags`; `#`-headings become `heading` with the level; paragraphs
+become `paragraph`; `-`, `*`, `+` and `1.` lists become `list`
+with `ordered`, nesting as nested `list` blocks and `[ ]`/`[x]`
+as `checked`; `>` becomes `quote`, and `> [!type]±` a `callout`
+with `flavour`, `foldable`, `folded` and its body as children;
+fences become `code` (with `language`), Mermaid fences a `raw`
+block of format `mermaid`; pipe tables become a `table` with a
+header row; `$$…$$` becomes `math`; `---` a `divider`;
+`![[file]]` and `![alt](file)` become `embed` with the kind its
+extension implies (image, pdf, audio, video, canvas, note); block
+comments `%%…%%` become `comment` blocks; footnote definitions are
+collected into a `raw` block of format `footnotes`. Inline text is
+tokenized into `spans`: bold, italic, strike, highlight, inline
+code, links, wikilinks (target and label kept separately), tags,
+inline math and footnote references.
+
+Writing is the reverse and is a fixed point: parse, render, parse
+again yields the same blocks and frontmatter (tested). Several
+pages cannot live in one `.md`, so the first keeps the path and
+the rest are written beside it as `name-02.md`, declared as an
+approximation; a folder document writes one file per page.
+
+Elements a text note can still say are mapped before the policy
+prunes: `text` becomes a `paragraph` (runs become spans), `note` a
+`callout`, `frame` a level-3 `heading` from its label, and
+`image`/`audio`/`video`/`file` an `embed`, in top-to-bottom,
+left-to-right reading order, each declared as a layout
+approximation. Vector ink has no Markdown equivalent: freedraw,
+paths, shapes, lines and arrows are reported `lost`, page
+backgrounds too, and a canvas page's geometry is not fake-rendered
+as text.
+
+What Markdown cannot carry is honest in the report: plugin query
+blocks (Dataview) are read as code and flagged, `.base` files are
+not evaluated, HTML blocks ride as `raw` of format `html`, and
+Notion-specific computed content (views, formulas, rollups) never
+survives a Markdown export at all; the Notion adapter declares
+that when it writes.
+
+### jsoncanvas (read, write)
+
+The open infinite-canvas format (spec 1.0, the one behind
+Obsidian's `.canvas`). A canvas has nodes and edges, no sheet.
+Nodes of type `text` become `note` elements (their Markdown is
+tokenized into spans, so a canvas keeps its styling), `file` nodes
+become the media element their extension implies (image, audio,
+video, pdf), `link` nodes a `text` element whose span carries the
+URL, and `group` nodes a `frame` with its label and background
+colour. Edges become `arrow` elements that remember the two nodes
+they joined (`edgeFrom`, `edgeTo`) plus their label, colour and
+head ends, so they return as edges on the way out. Nodes are
+painted in array order, which is the spec's z-order.
+
+Writing maps back: notes to `text` nodes, media to `file`, frames
+to `group`, a URL text to `link`, and arrows with remembered ends
+to edges. Free ink, shapes and straight lines have no JSON Canvas
+node; they are reported `lost`, as are page backgrounds (the
+format has none). A page's blocks are laid out first as a column
+of nodes (see the flow layout below), declared as an approximation.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
@@ -197,7 +267,11 @@ into a blank page without saying so.
 | pdf | the same ink vocabulary | no | none |
 | image | nothing (the photo is the page) | no | none |
 
-The block layer is where the flow formats live. Until a writer
+The block layer is where the flow formats live. `src/reach/notes/flow.py`
+lays blocks out top to bottom at the page width and answers with
+elements a canvas writer already draws; JSON Canvas uses it today,
+and it is the mapping the ink writers will take next. Until a
+writer calls it,
 grows a flow-to-canvas layout, a block-only document converted to
 one of those targets converts to pages that carry the paper and
 nothing else, and the report says `blocks: N block(s) on page 1: pdf

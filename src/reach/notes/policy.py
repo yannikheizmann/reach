@@ -23,6 +23,7 @@ def prune(doc, adapter, report):
                 else model.ELEMENT_TYPES)
     blocks = bool(getattr(adapter, "blocks", False))
     keeps = set(getattr(adapter, "page_meta", ()))
+    bgs = set(getattr(adapter, "backgrounds", ("pdf", "image")))
     pages = []
     for pi, page in enumerate(doc["pages"], 1):
         page = dict(page)
@@ -37,6 +38,11 @@ def prune(doc, adapter, report):
             report.lost("elements", "%d %s element(s) on page %d: %s "
                         "does not draw them" % (n, kind, pi,
                                                 adapter.name))
+        bg = page.get("background")
+        if bg and bg.get("type") not in bgs:
+            report.lost("background", "page %d: %s cannot carry a %s "
+                        "background" % (pi, adapter.name, bg.get("type")))
+            page["background"] = None
         if page.get("blocks"):
             if blocks:
                 report.exact("blocks", "%d block(s) on page %d"

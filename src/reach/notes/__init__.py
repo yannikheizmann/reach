@@ -7,6 +7,7 @@ report. The mapping rulebook is docs/notes-adapters.md.
 """
 from . import model, fidelity, registry  # noqa: F401
 from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
+                jsoncanvas_adapter, markdown_adapter,
                pdf_adapter, xournal_adapter)  # noqa: F401
 from .fidelity import Report  # noqa: F401
 from .model import NoteError, new_document, validate  # noqa: F401

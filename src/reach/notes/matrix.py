@@ -164,6 +164,8 @@ def _declared_caps(back):
 def _declares(feat, caps):
     """Whether the adapter's report names this feature's loss."""
     t = feat["type"]
+    if "elements" in caps:
+        return True          # the writer declares it draws no elements
     if t == "text":
         if feat.get("runs"):
             return bool(caps & {"text style", "text"})
@@ -445,6 +447,7 @@ def run(outdir):
                 fails = fails + ["backgrounds"]
             info = {"rows": rows, "silent": fails,
                     "backgrounds": bgs,
+                    "background_declared": declared_bg,
                     "destination_app": ("not applicable" if ad.name == "reachnotes"
                                         else "not tested by matrix"),
                     "file": os.path.basename(path)}

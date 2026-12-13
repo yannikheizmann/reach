@@ -295,7 +295,7 @@ def normalize_block(b, where, depth=0):
         _spans_or_empty(b, "spans", where)
     elif kind == "callout":
         _spans_or_empty(b, "spans", where)
-        _strings(b, ("icon", "color"), where)
+        _strings(b, ("icon", "color", "flavour"), where)
         for f in ("foldable", "folded"):
             if b.get(f) is not None and not isinstance(b[f], bool):
                 raise NoteError("%s: %s is a boolean" % (where, f))
@@ -437,8 +437,6 @@ def normalize_page(p, where):
                                  else "canvas")
     if layout not in ("canvas", "flow"):
         raise NoteError("%s: layout is canvas or flow" % where)
-    if layout == "flow" and not blocks and not els:
-        raise NoteError("%s: a flow page carries blocks" % where)
     opaque = p.get("opaque") or []
     if not isinstance(opaque, list):
         raise NoteError("%s: opaque is a list" % where)

@@ -119,13 +119,13 @@ class Blocks(unittest.TestCase):
         self.assertEqual(b["rows"][0]["cells"]["Status"], "open")
         self.assertEqual(b["views"], [{"type": "board"}])
 
-    def test_a_flow_page_that_says_nothing_is_refused(self):
-        with self.assertRaises(model.NoteError):
-            model.validate({"type": model.KIND,
+    def test_an_empty_flow_page_is_a_blank_note(self):
+        d = model.validate({"type": model.KIND,
                             "version": model.VERSION,
                             "pages": [{"page": {"width": 10,
                                                 "height": 10},
                                        "layout": "flow"}]})
+        self.assertEqual(d["pages"][0]["blocks"], [])
 
     def test_a_canvas_page_may_carry_blocks_beside_its_elements(self):
         d = model.validate({"type": model.KIND,

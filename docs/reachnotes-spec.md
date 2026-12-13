@@ -174,7 +174,7 @@ without them).
 | `paragraph` | `spans` | plain text |
 | `list` | `items` | `ordered`, `start`; each item is `{spans, checked?, children?}` |
 | `quote` | `spans` | a quotation |
-| `callout` | `spans` | `icon`, `color`, `foldable`, `folded`, `children` |
+| `callout` | `spans` | `flavour` (note, warning, …), `icon`, `color`, `foldable`, `folded`, `children` |
 | `code` | `text` | `language`, `caption` |
 | `table` | `rows` | `header` (one row of cells), cells are span lists, `align` |
 | `math` | `text` | a display formula |

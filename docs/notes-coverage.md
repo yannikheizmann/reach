@@ -93,6 +93,20 @@ Xournal++, Excalidraw) then need a **flow-to-canvas layout** that
 turns blocks into positioned text elements, declared as an
 approximation (wrapping and font metrics differ).
 
+### Status, 2026-12-13
+
+The Markdown adapter (`src/reach/notes/markdown_adapter.py`) now
+carries every row above except the ones marked impossible: frontmatter,
+the whole block layer, inline spans, lists and checkboxes, nested
+lists, quotes and callouts with flavour and folding, code, tables,
+math (block and inline), dividers, image/audio/video/pdf embeds,
+footnotes, comments, and a vault as many pages. The JSON Canvas
+adapter (`jsoncanvas_adapter.py`) carries `.canvas` boards, and a
+vault read includes them beside the markdown notes. Plugin queries
+(Dataview) and `.base` evaluation remain impossible and are flagged;
+HTML rides as a `raw` block; Mermaid as a `raw` block of format
+`mermaid`.
+
 ## Notion
 
 Notion exports arrive as markdown + CSV (databases as CSV) or as
@@ -126,6 +140,16 @@ Notion's export is lossy by design (it prints markdown/CSV, not a
 document model). Reading the API JSON instead is a separate adapter
 with better fidelity; the file adapter must still be honest about
 what the export itself dropped.
+
+### Status, 2026-12-13
+
+Notion's Markdown/HTML export is readable through the Markdown
+adapter today (headings, blocks, lists, tables, callouts, embeds,
+mentions as spans). A dedicated Notion adapter is next: it will read
+the export's CSV databases and HTML blocks, map the block vocabulary
+(toggles, columns, child pages, bookmarks, equations), and declare
+what the export itself dropped (views, formulas, relations,
+rollups, synced blocks).
 
 ## Xournal++, Excalidraw, PDF, images (already supported)
 

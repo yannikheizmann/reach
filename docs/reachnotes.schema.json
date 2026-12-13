@@ -860,6 +860,9 @@
     },
     "format": {
      "type": "string"
+    },
+    "flavour": {
+     "type": "string"
     }
    }
   }

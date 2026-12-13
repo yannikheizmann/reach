@@ -41,11 +41,10 @@ class Matrix(unittest.TestCase):
 
     def test_backgrounds_survive_or_are_declared(self):
         for name, d in self.report["adapters"].items():
-            stored = all(t != "lost" for t in d["backgrounds"])
-            if not stored:
-                self.assertTrue(name in ("excalidraw",),
-                                "%s lost a background silently"
-                                % name)
+            stored = bool(d["backgrounds"]) and all(
+                t != "lost" for t in d["backgrounds"])
+            self.assertTrue(stored or d.get("background_declared"),
+                            "%s lost a background silently" % name)
 
     def test_a_foreign_xournal_reads_strokes_fills_text(self):
         f = self.report["foreign"]["xournal"]
