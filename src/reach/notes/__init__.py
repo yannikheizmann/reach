@@ -15,6 +15,7 @@ from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 markdown_adapter,
                 notability_adapter, notion_adapter,
                 office_adapter,
+                pencilkit_adapter,
                 remarkable_adapter, saber_adapter,
                 tldraw_adapter,
                pdf_adapter, xournal_adapter)  # noqa: F401

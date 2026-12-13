@@ -49,7 +49,7 @@ exports feed all of them.
 | `.note` | Supernote | raster only, vector in progress | — | — | planned, tier 3 (raster) |
 | `.note` | Onyx Boox | reverse-engineered, documented | **now** | — | **adapter** |
 | `.one` | OneNote | reverse-engineered, documented (MS-ONESTORE) | — | — | planned, tier 2 (read) |
-| `.pkdrawing` | Apple PencilKit | reverse-engineered | — | — | planned, tier 2 (read) |
+| `.pkdrawing` | Apple PencilKit | reverse-engineered | **now** | — | **adapter** |
 | `.nebo` | Nebo / MyScript | BINK codec, partially documented | — | — | tier 3 |
 | InkML | W3C | open standard | — | — | planned, tier 1 |
 | Wacom UIM, MS-ISF | Wacom / Microsoft | documented by Inkterop | — | — | tier 2 |

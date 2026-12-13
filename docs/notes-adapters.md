@@ -411,6 +411,18 @@ reads the content: zip plus `note_info` here, zip plus
 `Session.plist` for Notability, and Supernote's binary signature
 refused with its route.
 
+### pencilkit (read)
+
+Apple PencilKit's serialized canvas (`PKDrawing.dataRepresentation`):
+a magic, a version, then one protobuf message holding inks (RGBA
+colour plus an ink id) and strokes in z-order, each with a path of
+control points. The path declares two channel bitmasks, per-point
+and constant, and the values follow in ascending bit order. reach
+reads location, size.width and force (pressure), keeps the ink's
+colour and per-point widths and pressures, and names the PencilKit
+channels it drops (azimuth, altitude, nib aspect) and the partial
+erase mask it cannot see: a partially erased stroke reads in full.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
