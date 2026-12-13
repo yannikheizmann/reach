@@ -54,7 +54,7 @@ The format, schema, adapters and test harness are in place. Start with
   A reader built on an unverified guess is worse than a clear
   refusal; the landscape doc names each format's public
   documentation and tier.
-- **271 tests** pass (was 181), including schema/model agreement, the
+- **272 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, HTML,
   ENEX, draw.io, tldraw, InkML, SVG, office, EPUB, JEX and chains.
 
@@ -124,7 +124,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **271 tests**; the codec matrix and the conformance kit
+- The suite passes **272 tests**; the codec matrix and the conformance kit
   include all eight writers. Neither result certifies the app's rendering or
   editability.
 
