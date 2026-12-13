@@ -94,6 +94,7 @@ function fixture(fan, depth) {
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const scenarios = [
   { name: 'sparse rim', fan: 2, depth: 2, options: { leafAlign: 'rim' } },
+  { name: 'sparse rim, fans uncapped', fan: 2, depth: 2, options: { leafAlign: 'rim', fanMax: 0 } },
   { name: 'dense depth', fan: 5, depth: 3, options: { leafAlign: 'depth', innerRadius: 90 } },
   { name: 'folded attributes', fan: 3, depth: 3, fold: true, options: { leafAlign: 'depth' } },
   { name: 'world', fan: 3, depth: 3, world: true, options: { leafAlign: 'depth', stagger: false } },
@@ -104,7 +105,10 @@ const scenarios = [
 // Captured from the unoptimized implementations. Each pair covers the
 // complete order map and the complete layout (positions + diagnostics).
 const expected = {
-  'sparse rim': ['2191080ac20bb43563567b7904337c917be32725f318866635d3d14dcbc7f7cb', '3a7442ffab143a229a1df3103da915e4a514888ee4ea3d2bdc743cd2f39c9f1c'],
+  // fanMax closes the deep fans of a sparse graph; fanMax 0 is the
+  // layout as it was before the cap, hash for hash.
+  'sparse rim': ['2191080ac20bb43563567b7904337c917be32725f318866635d3d14dcbc7f7cb', '6742bb17e3eb4303c88c139104ff35fc670c103b2bbbce56e215ee45d99473d9'],
+  'sparse rim, fans uncapped': ['2191080ac20bb43563567b7904337c917be32725f318866635d3d14dcbc7f7cb', '3a7442ffab143a229a1df3103da915e4a514888ee4ea3d2bdc743cd2f39c9f1c'],
   'dense depth': ['ba16d0cac8b5011ed96f87d37aeab1591e71b392d0614d654f1c6618fa99b96d', '1d51cc3fcc90210d256d24ad3e5ce1c19b35232a577c9d7fe0f930d67fc53cb5'],
   'folded attributes': ['528dda81ecf02808e0a671d597584c30d7aeae8be5efa1687e564decd32deb9d', 'cf84da174edb155379aaff795c43ddf15d53d0d74b29732f25eb4706faae38d6'],
   'world': ['528dda81ecf02808e0a671d597584c30d7aeae8be5efa1687e564decd32deb9d', 'ec949e65aedeffc5dba53118a36d554d1d402d9cddb94ffe70aa3f7b5aa82026'],
@@ -128,6 +132,26 @@ for (const scenario of scenarios) test(scenario.name, () => {
   const actual = [hash([...order]), hash(layout)];
   if (process.env.REACH_PRINT_GOLDENS) console.log(scenario.name, JSON.stringify(actual));
   else assert.deepEqual(actual, expected[scenario.name]);
+});
+
+test('a small graph closes its deep fans around their parent', () => {
+  // two strands; one runs root > a > a/x > two leaves, the other root > b > b/y
+  const ids = ['.', './a', './a/x', './a/x/1', './a/x/2', './b', './b/y'];
+  const nodes = ids.map(id => ({ id, kind: id === '.' ? 'root' : 'direction', title: id,
+    parent: id === '.' ? null : id.slice(0, id.lastIndexOf('/')), depth: id.split('/').length - 1, docText: '' }));
+  const model = new GraphModel({ meta: { title: 'Small', root: '.' }, nodes,
+    edges: nodes.filter(n => n.parent).map(n => ({ from: n.parent, to: n.id, type: 'contains' })) });
+  const sizes = new Map(ids.map(id => [id, { w: 160, h: 40 }]));
+  const radial = colorTokens().radial;
+  const layout = fanMax => Layouter.compute(model, { order: computeOrder(model) },
+    { sizes, gap: 12, options: { ...radial, fanMax } }).nodes;
+  const arc = P => { const a = P['./a/x/1'], b = P['./a/x/2']; return Math.abs(a.a - b.a) * a.r; };
+  const open = layout(0), closed = layout(500);
+  assert.ok(arc(open) > 1500, `uncapped leaves sit ${Math.round(arc(open))}px apart`);
+  assert.ok(Math.abs(arc(closed) - 500) < 1, `capped leaves sit ${Math.round(arc(closed))}px apart`);
+  for (const id of ['./a', './b']) assert.equal(closed[id].a, open[id].a, `${id} keeps its place on the first ring`);
+  const mid = (closed['./a/x/1'].a + closed['./a/x/2'].a) / 2;
+  assert.ok(Math.abs(closed['./a/x'].a - mid) < 1e-9, 'the parent stays centered on its fan');
 });
 
 test('text metrics reuse only identical text and font tuples', () => {
