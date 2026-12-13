@@ -17,7 +17,7 @@ import os
 import re
 
 from . import model
-from . import policy
+from . import flow, policy
 from .policy import INK
 from .fidelity import Report
 from .registry import Adapter, register
@@ -172,6 +172,7 @@ class Excalidraw(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = flow.textualize(doc, report, notes_as="text")
         doc = policy.prune(doc, self, report)
         base, ext = os.path.splitext(path)
         written = []

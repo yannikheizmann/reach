@@ -31,6 +31,74 @@ class Units(unittest.TestCase):
                           for r in (b"a", b"bb", b"ccc"))
         self.assertEqual(wire.records(stream), [b"a", b"bb", b"ccc"])
 
+    def _fixture(self, name):
+        src = os.path.join(os.path.dirname(__file__), "fixtures", name)
+        tmp = tempfile.mkdtemp(prefix="reach-gn-fixture-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        dst = os.path.join(tmp, name)
+        shutil.copyfile(src, dst)
+        return dst, tmp
+
+    def test_the_synthetic_fixture_covers_every_written_kind(self):
+        # built by tests/fixtures/make_all_kinds.py (reach's writer,
+        # not the app): strokes with widths, fills and native shapes,
+        # text with runs, a flowing paragraph, an image, a connector
+        path, tmp = self._fixture("all-kinds.goodnotes")
+        doc, report = notes.load(path, "goodnotes")
+        els = doc["pages"][0]["elements"]
+        kinds = [e["type"] for e in els]
+        self.assertGreaterEqual(kinds.count("freedraw"), 2)
+        self.assertEqual(kinds.count("arrow"), 1)
+        # a plain line has no connector form; it comes back as ink
+        self.assertTrue(any(e["type"] == "freedraw"
+                            and len(e["points"]) == 2 for e in els))
+        self.assertIn("text", kinds)
+        self.assertIn("image", kinds)
+        shapes = [e.get("shape") for e in els if e["type"] == "path"]
+        self.assertIn("rectangle", shapes)
+        self.assertIn("ellipse", shapes)
+        self.assertIn("polygon", shapes)                    # diamond
+        ink = next(e for e in els if e["type"] == "freedraw")
+        # per-point widths survive; the canvas scale multiplies them,
+        # so compare the shape of the sequence, not its unit
+        self.assertEqual(len(ink["widths"]), 4)
+        self.assertGreater(ink["widths"][1], ink["widths"][0])
+        self.assertLess(ink["widths"][2], ink["widths"][1])
+        self.assertGreater(ink["widths"][3], ink["widths"][2])
+        runs = [e for e in els if e["type"] == "text" and e.get("runs")]
+        self.assertTrue(any(r.get("bold") for e in runs
+                            for r in e["runs"]))
+        self.assertTrue(any("flow" in e for e in els
+                            if e["type"] == "text"))
+        self.assertTrue([f for f in os.listdir(tmp)
+                         if f.endswith(".png")])
+        self.assertFalse([e for e in report.entries
+                          if e["status"] == "lost"])
+
+    def test_the_mixed_fixture_keeps_its_three_pages(self):
+        path, _tmp = self._fixture("mixed-pages.goodnotes")
+        doc, report = notes.load(path, "goodnotes")
+        self.assertEqual(len(doc["pages"]), 3)
+        self.assertEqual(doc["pages"][2]["elements"], [])
+        self.assertFalse([e for e in report.entries
+                          if e["status"] == "lost"])
+
+    def test_the_unknown_kind_fixture_is_preserved_and_reported(self):
+        path, tmp = self._fixture("unknown-kind.goodnotes")
+        doc, report = notes.load(path, "goodnotes")
+        page = doc["pages"][0]
+        self.assertEqual(page["elements"], [])
+        self.assertEqual(len(page["opaque"]), 1)
+        self.assertEqual(page["opaque"][0]["vendor"], "goodnotes")
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("unmapped objects", "approx"), caps)
+        # and a write-back keeps the object, so the round trip is not
+        # lossy for the one thing the model cannot draw
+        out = os.path.join(tmp, "back.goodnotes")
+        notes.save(doc, out, "goodnotes")
+        back, _ = notes.load(out, "goodnotes")
+        self.assertEqual(len(back["pages"][0]["opaque"]), 1)
+
     def test_an_object_kind_with_no_branch_is_kept_not_dropped(self):
         # a live record whose kind reach has no reader for must
         # survive in opaque, and be counted so the report names it

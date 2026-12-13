@@ -22,7 +22,7 @@ import uuid
 import zipfile
 
 from .. import model
-from .. import policy
+from .. import flow, policy
 from ..policy import INK
 from .._draw import bounds_of
 from ..fidelity import Report
@@ -859,6 +859,7 @@ def _connector_records(p, e, pts):
 
 def write_document(doc, path):
     report = Report("goodnotes")
+    doc = flow.textualize(doc, report, notes_as="text")
     doc = policy.prune(doc, GoodNotes(), report)
     pages = doc["pages"]
     archive_pages = []

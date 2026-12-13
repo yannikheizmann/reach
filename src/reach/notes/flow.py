@@ -86,6 +86,36 @@ def _wrap(text, width, size):
     return lines
 
 
+def textualize(doc, report, notes_as="note"):
+    """A document whose block pages are laid out as elements, so a
+    canvas writer can carry a text note as real text. `notes_as`
+    lets an ink target flatten sticky notes and callouts into plain
+    text boxes (their fill has no place there); that is declared."""
+    out = dict(doc)
+    pages = []
+    flattened = 0
+    for page in doc["pages"]:
+        page = dict(page)
+        if page.get("blocks"):
+            els = list(page.get("elements") or []) \
+                + to_elements(page, report)
+            if notes_as == "text":
+                for e in els:
+                    if e["type"] == "note":
+                        e["type"] = "text"
+                        e.pop("backgroundColor", None)
+                        flattened += 1
+            page["elements"] = els
+            page["blocks"] = []
+        pages.append(page)
+    out["pages"] = pages
+    if flattened and report is not None:
+        report.approx("notes as text", "%d sticky note(s) and "
+                      "callout(s) became plain text boxes; the "
+                      "target has no note object" % flattened)
+    return out
+
+
 def to_elements(page, report=None):
     """The page's blocks as canvas elements, in reading order."""
     width = float(page["page"]["width"]) - 2 * MARGIN

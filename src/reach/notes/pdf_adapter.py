@@ -28,7 +28,7 @@ import struct
 import zlib
 
 from . import model
-from . import policy
+from . import flow, policy
 from .policy import INK
 from .fidelity import Report
 from .registry import Adapter, register
@@ -394,6 +394,7 @@ def _background_elements(paper, page_no, save_dir, prefix):
 def write_pdf(doc, path):
     """Write the document as a PDF; returns a fidelity report."""
     report = Report("pdf")
+    doc = flow.textualize(doc, report, notes_as="text")
     doc = policy.prune(doc, PDFAdapter(), report)
     pdf = _PDF()
     pdf.add(b"<< /Type /Catalog /Pages 2 0 R >>")

@@ -24,7 +24,8 @@ import zipfile
 from . import model, policy
 from .fidelity import Report
 from .markdown_adapter import (dump_frontmatter, parse_markdown,
-                               render_markdown, render_spans)
+                               render_markdown, render_spans,
+                               _as_flow)
 from .registry import Adapter, register
 
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}")
@@ -205,6 +206,7 @@ class Notion(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = _as_flow(doc, report)
         doc = policy.prune(doc, self, report)
         target = path
         tmp = None

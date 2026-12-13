@@ -278,17 +278,27 @@ class WriterPolicy(unittest.TestCase):
         self.assertFalse([e for e in report.entries
                           if e["status"] != "exact"])
 
-    def test_a_block_only_document_to_pdf_reports_lost_blocks(self):
-        d = model.validate(doc({"type": "heading", "level": 1,
-                                "spans": [{"text": "Only text"}]}))
+    def test_a_block_only_document_to_pdf_becomes_real_text(self):
+        # the flow layout lays the blocks out; the PDF carries them
+        # as text and says the layout is reach's own
+        d = model.validate(doc(
+            {"type": "heading", "level": 1,
+             "spans": [{"text": "Only text"}]},
+            {"type": "paragraph",
+             "spans": [{"text": "A sentence on the page."}]}))
         tmp = tempfile.mkdtemp(prefix="reach-policy-")
         self.addCleanup(shutil.rmtree, tmp, True)
         out = os.path.join(tmp, "x.pdf")
         report = notes.save(d, out, "pdf")
         self.assertTrue(os.path.isfile(out))
         self.assertTrue([e for e in report.entries
-                         if e["capability"] == "blocks"
-                         and e["status"] == "lost"])
+                         if e["capability"] == "layout"
+                         and e["status"] == "approx"])
+        back, _ = notes.load(out, "pdf")
+        text = " ".join(e.get("text") or ""
+                        for p in back["pages"] for e in p["elements"])
+        self.assertIn("Only text", text)
+        self.assertIn("A sentence", text)
 
 
 class VersionGate(unittest.TestCase):

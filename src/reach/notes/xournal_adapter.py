@@ -18,7 +18,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from . import model
-from . import policy
+from . import flow, policy
 from .policy import INK
 from .fidelity import Report
 from .registry import Adapter, register
@@ -265,6 +265,7 @@ class Xournal(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = flow.textualize(doc, report, notes_as="text")
         doc = policy.prune(doc, self, report)
         root = ET.Element("xournal",
                           {"creator": "reach",
