@@ -10,7 +10,8 @@ from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 drawio_adapter, enex_adapter, html_adapter,
                 inkml_svg_adapter, jsoncanvas_adapter,
                 markdown_adapter,
-                notion_adapter, tldraw_adapter,
+                notion_adapter, office_adapter,
+                tldraw_adapter,
                pdf_adapter, xournal_adapter)  # noqa: F401
 from .fidelity import Report  # noqa: F401
 from .model import NoteError, new_document, validate  # noqa: F401

@@ -317,6 +317,21 @@ first so a text note is readable. One SVG is one drawing; further
 pages and media without an SVG form are declared. Reading an SVG
 back is not offered: it holds paths, not the note's objects.
 
+### docx, odt, rtf (read)
+
+The office documents people keep notes in, read for their text
+layer: Word's `Heading N` styles as headings, runs with bold,
+italic, underline and strike, numbered paragraphs as a list,
+tables as tables, drawings as images extracted beside the document
+(Word), ODT's `text:h` outline levels, `text:span` styles, lists
+and tables, and RTF's paragraphs, style groups and escapes
+(font/colour/style tables and pictures are skipped). A page
+layout, columns, headers and footers, footnotes and fields have no
+model field; the report names that on every read. Writing office
+files is out of scope on purpose: the blocks are simpler than a
+page layout, and a file that opens in Word but loses the layout is
+not an honest conversion.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
