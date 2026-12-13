@@ -220,6 +220,33 @@ node; they are reported `lost`, as are page backgrounds (the
 format has none). A page's blocks are laid out first as a column
 of nodes (see the flow layout below), declared as an approximation.
 
+### html (read, write)
+
+The format behind Evernote, Notion, Apple Notes and Google Keep
+exports, and the one every app can print to. A file is one flow
+page; a folder of HTML pages is a document. The reader walks the
+DOM with the standard library and maps the tags notes use: h1–h6,
+p/div, ul/ol with nesting and `<input type="checkbox">` items,
+blockquote, `<details>` as a `toggle`, pre/code, tables with
+`th` headers, hr, img/audio/video sources as `embed`s, links
+(including `.md`/`.html` targets as `wikilink`s), and inline
+b/strong, i/em, u, s/del, mark and code as spans. The writer emits
+the same semantics from blocks. Scripts, stylesheets and layout are
+reported as dropped; one file holds one page.
+
+### enex (read, write)
+
+Evernote's published export (ENEX doctype 3/4): one XML file of
+notes, each with an ENML body, tags, timestamps and base64
+resources. reach reads every note as a flow page through the HTML
+reader, extracts each resource beside the document and rewrites
+`en-media` to the file, keeps tags and the created time, and
+declares note attributes it has no field for (author, source URL,
+geo). Writing builds the export by hand so the body really is
+ENML in CDATA, converts each image the note references into a
+resource with its MD5 hash, and writes the tags and timestamps
+back.
+
 ### notion (read, write)
 
 The Notion export, read as what it is: a page tree of Markdown and

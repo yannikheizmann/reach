@@ -70,6 +70,8 @@ and remaining checks.
 | `.md` / `.markdown` | yes | yes | the whole block layer, spans, frontmatter; a folder is a vault |
 | `.canvas` | yes | yes | JSON Canvas: text, file, link and group nodes, edges |
 | Notion export folder / `.zip` | yes | yes | Markdown + CSV: pages, blocks, toggles, callouts, databases, page links |
+| `.html` / `.htm` | yes | yes | semantic tags to blocks and spans; a folder is many pages |
+| `.enex` | yes | yes | Evernote: notes, tags, timestamps, resources extracted and re-embedded |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |
 | `.ntb`, `.one`, `.rm`, `.sdoc` | refused | no | proprietary and undocumented; export to PDF first |
 
