@@ -203,10 +203,13 @@ class CompileAndLink(_Project):
 
     def test_link_and_serve_reuse_a_live_serve(self):
         # a listening socket stands in for the serve: the state
-        # file plus an answering port is all "serving" means
+        # file plus an answering port is all "serving" means.
+        # Nobody accepts, so every liveness probe stays queued:
+        # the backlog must hold all of them (reach_link probes
+        # once, reach_serve once more) — a real serve accepts.
         sock = socket.socket()
         sock.bind(("127.0.0.1", 0))
-        sock.listen(1)
+        sock.listen(8)
         self.addCleanup(sock.close)
         port = sock.getsockname()[1]
         url = "http://127.0.0.1:%d/index.html" % port
