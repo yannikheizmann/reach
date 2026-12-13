@@ -12,8 +12,9 @@ from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 inkml_svg_adapter, jex_adapter,
                 jsoncanvas_adapter,
                 markdown_adapter,
-                notion_adapter, office_adapter,
-                remarkable_adapter,
+                notability_adapter, notion_adapter,
+                office_adapter,
+                remarkable_adapter, saber_adapter,
                 tldraw_adapter,
                pdf_adapter, xournal_adapter)  # noqa: F401
 from .fidelity import Report  # noqa: F401

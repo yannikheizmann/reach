@@ -84,6 +84,8 @@ and remaining checks.
 | `.epub` | yes | no | chapters in spine order, images extracted |
 | `.jex` | yes | yes | Joplin: notes, metadata, resources |
 | `.rm` | yes | no | reMarkable v6: pages, strokes with stored widths, pressure, colours, templates as ruling |
+| `.sbn2`, `.sba` | yes | no | Saber: pages, strokes, pressure, translucent colours, Quill text |
+| `.note` | yes | no | Notability classic archive: strokes, widths, colours; `.ntb` refused with its route |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |
 | `.ntb`, `.one`, `.rm`, `.sdoc` | refused | no | proprietary and undocumented; export to PDF first |
 

@@ -42,10 +42,10 @@ exports feed all of them.
 | `.canvas` | JSON Canvas (Obsidian, and the open spec) | open spec | — | — | planned, tier 1 |
 | `.tldr` | tldraw | JSON, documented shape | — | read | planned, tier 1 |
 | `.rm` | reMarkable v6 / Paper Pro | reverse-engineered, documented | — | — | planned, tier 2 |
-| `.ntb`, `.note` | Notability (modern FlatBuffers, legacy zip) | reverse-engineered, documented | — | — | planned, tier 2 |
+| `.ntb`, `.note` | Notability (modern FlatBuffers, legacy zip) | reverse-engineered, documented | legacy now | — | **adapter** for legacy; `.ntb` planned |
 | `.sdocx` | Samsung Notes | reverse-engineered, documented | — | — | planned, tier 2 |
 | `.noteful` | Noteful | reverse-engineered, documented | — | — | planned, tier 2 |
-| `.sba`, `.sbn2` | Saber | open BSON | — | — | planned, tier 2 |
+| `.sba`, `.sbn2` | Saber | open BSON | **now** | — | **adapter** |
 | `.note` | Supernote | raster only, vector in progress | — | — | planned, tier 3 (raster) |
 | `.note` | Onyx Boox | reverse-engineered, documented | — | — | planned, tier 2 |
 | `.one` | OneNote | reverse-engineered, documented (MS-ONESTORE) | — | — | planned, tier 2 (read) |

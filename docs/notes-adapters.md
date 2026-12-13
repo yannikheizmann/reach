@@ -367,6 +367,31 @@ extent when the page grows). A notebook folder is read through its
 art is declared lost, as are layers and groups, which are flattened
 into paint order.
 
+### saber (read)
+
+Saber's open format: a `.sba` zip holding `main.sbn2`, or a bare
+`.sbn2`, one BSON document. Pages (`z`) carry a size, strokes (`s`)
+and Quill text (`q`). A stroke names its tool (`ty`), pressure flag
+(`pe`), ARGB colour (`c`, translucent for the highlighter), base
+size (`s`) and a binary point array (x, y, pressure). The reader
+keeps tool families, colours, opacity and per-point pressures, and
+places the Quill text at the margin in reading order. Saber's own
+pressure-to-width curve is not reimplemented: strokes draw at their
+base size, declared as an approximation.
+
+### notability (read)
+
+The classic `.note` archive: a zip of `<Document>/Session.plist`, an
+NSKeyedArchiver plist whose `HandwritingObject` holds
+`curvespoints` (float32 x, y), `curvesnumpoints`, `curveswidth`,
+`curvescolors` (RGBA) and `numcurves`. All strokes go on one
+continuous page sized to the ink (Notability scrolls), translucent
+colours become opacity, and the per-point fractional-width blob is
+declared unread because its stroke mapping is not documented; text,
+PDF backgrounds, images and audio are declared not mapped. The
+modern `.ntb` export (FlatBuffers) and Supernote's binary `.note`
+are refused with their route named (export PDF).
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
