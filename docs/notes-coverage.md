@@ -224,7 +224,7 @@ fails when a loss happens with no entry.
 
 ## Adapters today
 
-Twenty-five formats, one canonical document. "read" and "write" are the
+Twenty-six formats, one canonical document. "read" and "write" are the
 capabilities the registry reports; every writer's limits are in
 `notes-adapters.md` and every conversion names them.
 
