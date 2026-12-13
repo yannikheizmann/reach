@@ -224,7 +224,7 @@ fails when a loss happens with no entry.
 
 ## Adapters today
 
-Twenty formats, one canonical document. "read" and "write" are the
+Twenty-five formats, one canonical document. "read" and "write" are the
 capabilities the registry reports; every writer's limits are in
 `notes-adapters.md` and every conversion names them.
 
@@ -246,6 +246,9 @@ capabilities the registry reports; every writer's limits are in
 | inkml | `.inkml` | yes | yes |
 | svg | `.svg` | no | yes |
 | docx, odt, rtf | office documents | yes | no |
+| remarkable | `.rm`, notebook folder | yes | no |
+| saber, notability, boox | ink archives | yes | no |
+| pencilkit | `.pkdrawing` | yes | no |
 | epub | `.epub` | yes | no |
 | jex | `.jex` | yes | yes |
 | remarkable | `.rm`, notebook folder | yes | no |
