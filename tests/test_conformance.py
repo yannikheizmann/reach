@@ -68,7 +68,7 @@ class Kit(unittest.TestCase):
                                ".md", ".markdown", ".canvas",
                                ".zip", ".html", ".enex",
                                ".drawio", ".tldr",
-                               ".inkml", ".svg")
+                               ".inkml", ".svg", ".epub", ".jex")
                            and f != "converted.reachnotes"]
                 self.assertGreaterEqual(len(sources), 1, slug)
             with open(os.path.join(notes_dir, "notes.json")) as f:

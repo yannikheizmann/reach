@@ -77,6 +77,8 @@ and remaining checks.
 | `.inkml` | yes | yes | W3C ink: traces, pressure, one continuous canvas |
 | `.svg` | no | yes | a print target: paths, shapes, text, images, arrow heads |
 | `.docx`, `.odt`, `.rtf` | yes | no | office documents: headings, runs, lists, tables, images (read-only) |
+| `.epub` | yes | no | chapters in spine order, images extracted |
+| `.jex` | yes | yes | Joplin: notes, metadata, resources |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |
 | `.ntb`, `.one`, `.rm`, `.sdoc` | refused | no | proprietary and undocumented; export to PDF first |
 

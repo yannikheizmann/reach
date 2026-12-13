@@ -249,7 +249,8 @@ def build(outdir):
         note_exts = (".pdf", ".png", ".jpg", ".jpeg", ".webp",
                      ".reachnotes", ".excalidraw", ".md",
                      ".markdown", ".canvas", ".zip", ".html",
-                     ".enex", ".drawio", ".tldr", ".inkml", ".svg")
+                     ".enex", ".drawio", ".tldr", ".inkml", ".svg",
+                     ".epub", ".jex")
         src_name = "source" + ext
         shutil.copy2(os.path.join(outdir, src),
                      os.path.join(base, "_notes", src_name))

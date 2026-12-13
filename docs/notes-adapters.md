@@ -332,6 +332,25 @@ files is out of scope on purpose: the blocks are simpler than a
 page layout, and a file that opens in Word but loses the layout is
 not an honest conversion.
 
+### epub (read)
+
+A published book: the zip's container names the OPF package, the
+spine lists the XHTML documents, and each is read by the HTML
+reader, one page per spine document in reading order; images the
+package declares are extracted beside the document. Navigation,
+cover and the book's styling are declared as not note content.
+
+### jex (read, write)
+
+Joplin's export: a tar of Markdown notes and their resources. Each
+note's header (title, `=====`, then `key: value` metadata) supplies
+the title and the timestamps, the body is read as Markdown, and
+`:/<id>.<ext>` references are rewritten to the resources, which are
+extracted to `<name>-resources/` beside the archive. Writing builds
+the tar again: a Joplin header per note (keeping the created time),
+the Markdown body, and every referenced file added under
+`resources/` with its MD5 name.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
