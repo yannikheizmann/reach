@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = "11111111-1111-4111-8111-111111111111"
 SHAPE1 = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
 SHAPE2 = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+SHAPE3 = "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
 
 
 def varint(n):
@@ -59,11 +60,15 @@ def points_blob():
     pts2 = b""
     for x, y, p, t in ((20.0, 60.0, 4095, 0), (120.0, 70.0, 4095, 16)):
         pts2 += struct.pack(">ffBBHI", x, y, 0, 0, p, t)
+    # stroke 3: a pen type reach has no family for
+    pts3 = b""
+    for x, y, p, t in ((200.0, 60.0, 2000, 0), (260.0, 80.0, 2000, 16)):
+        pts3 += struct.pack(">ffBBHI", x, y, 0, 0, p, t)
     header = struct.pack(">I", 1) + PAGE.encode().ljust(36) \
         + b"D".ljust(36)
     body = bytearray(header)
     entries = []
-    for uuid, pts in ((SHAPE1, pts1), (SHAPE2, pts2)):
+    for uuid, pts in ((SHAPE1, pts1), (SHAPE2, pts2), (SHAPE3, pts3)):
         offset = len(body)
         chunk = b"\x00\x00\x00\x00" + pts
         body += chunk
@@ -83,7 +88,8 @@ def shape_zip():
             msg += pb_str(10, text)
         return msg
     inner = pb_msg(1, stroke(SHAPE1, 0xFF000000, 2.0, 2)) \
-        + pb_msg(1, stroke(SHAPE2, 0x65FFFF00, 15.9375, 15))
+        + pb_msg(1, stroke(SHAPE2, 0x65FFFF00, 15.9375, 15)) \
+        + pb_msg(1, stroke(SHAPE3, 0xFF0000FF, 3.0, 99))
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         z.writestr("shapes.pb", inner)
@@ -104,6 +110,7 @@ def main():
         z.writestr("note-1/point/" + PAGE + "/" + PAGE
                    + "#dead#points", points_blob())
         z.writestr("note-1/shape/" + PAGE + "#shape#1.zip", shape_zip())
+        z.writestr("note-1/resource/pb/cover#1", b"image bytes")
     print("wrote", path)
 
 

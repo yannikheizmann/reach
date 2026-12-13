@@ -36,6 +36,8 @@ class Remarkable(unittest.TestCase):
         self.assertIn(("palette", "approx"), caps)
         self.assertIn(("templates", "lost"), caps)
         self.assertIn(("layers", "lost"), caps)
+        # the fixture carries a block kind reach does not read
+        self.assertIn(("objects", "lost"), caps)
 
     def test_a_notebook_folder_keeps_its_order_and_template(self):
         doc, report = notes.load(os.path.join(FIX, "notebook"),

@@ -46,7 +46,9 @@ def crdt(part1, part2):
 
 
 def scene_info(width, height):
-    return block(0x0D, 0, 1, subblock(struct.pack("<II", width, height)))
+    payload = tag(5, 0xC) + struct.pack("<I", 8) \
+        + struct.pack("<II", width, height)
+    return block(0x0D, 0, 1, payload)
 
 
 def line_block(tool, colour, points, rgba=None):
@@ -84,6 +86,8 @@ def page_bytes(paper=(1620, 2160)):
                       rgba=(255, 237, 117, 255))
     out += line_block(14, 7, [(10.0, 10.0, 8, 100),
                               (20.0, 20.0, 8, 100)])   # eraser: skipped
+    # a block of a kind reach does not read (typed text, block type 0x07)
+    out += block(0x07, 1, 1, subblock(b"typed text"))
     return out
 
 

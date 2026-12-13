@@ -181,20 +181,19 @@ def _read_item(r, block_end):
 
 
 def _paper_size(r, block_end):
-    """SceneInfo (0x0D): tag 5 holds (width, height)."""
+    """SceneInfo (0x0D): tag 5 holds a subblock of (width, height)."""
     size = None
     while r.i < block_end:
         try:
             idx, typ = r.tag()
         except (ValueError, EOFError):
             break
-        if idx == 5 and typ == KIND_LEN:
-            end = _subblock(r)
-            size = (r.u32(), r.u32())
-            r.i = end
-        elif typ == KIND_LEN:
-            end = _subblock(r)
-            r.i = end
+        if typ == KIND_LEN:
+            n = r.u32()
+            sub = r.i + n
+            if idx == 5 and n >= 8:
+                size = (r.u32(), r.u32())
+            r.i = sub
         else:
             _skip_value(r, typ)
     return size
@@ -221,6 +220,7 @@ def parse_rm(data):
     r = _Reader(data)
     r.i = len(HEADER)
     lines, paper = [], None
+    skipped = {}
     while r.i + 8 <= len(data):
         start = r.i
         try:
@@ -241,10 +241,12 @@ def parse_rm(data):
                     lines.append(value)
             elif btype == 0x0D:
                 paper = _paper_size(r, end)
+            else:
+                skipped[btype] = skipped.get(btype, 0) + 1
         except (EOFError, ValueError, struct.error):
             pass
         r.i = end
-    return lines, paper
+    return lines, paper, skipped
 
 
 class Remarkable(Adapter):
@@ -318,9 +320,13 @@ class Remarkable(Adapter):
 def _page(rm, template, report):
     data = open(rm, "rb").read()
     try:
-        lines, paper = parse_rm(data)
+        lines, paper, skipped = parse_rm(data)
     except ValueError as e:
         raise model.NoteError("%s: %s" % (os.path.basename(rm), e))
+    if skipped:
+        report.lost("objects", "%d block(s) of kinds not read: %s"
+                    % (sum(skipped.values()),
+                       ", ".join("0x%02X" % k for k in sorted(skipped))))
     elements = []
     for i, line in enumerate(lines, 1):
         if line["tool"] in ERASERS:

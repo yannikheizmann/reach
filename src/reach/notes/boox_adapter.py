@@ -198,6 +198,9 @@ class Boox(Adapter):
             pages = []
             text_boxes = 0
             approx_widths = 0
+            unknown_pens = set()
+            media_files = sum(1 for n in names
+                              if "/media/" in n or "/resource/" in n)
             for pid in page_ids:
                 blob_name = next((n for n in names
                                   if n.startswith(prefix + "point/"
@@ -211,6 +214,8 @@ class Boox(Adapter):
                 for si, (uuid, pts) in enumerate(strokes.items(), 1):
                     shape = shapes.get(uuid, {})
                     pen = _i(shape, 12)
+                    if pen and pen not in PENS:
+                        unknown_pens.add(pen)
                     family = PENS.get(pen, "pen")
                     text = _s(shape, 10)
                     if text and family in ("text", 0):
@@ -284,6 +289,14 @@ class Boox(Adapter):
                 report.approx("text", "%d text box(es) placed at their "
                               "first anchor; rich-text formatting is "
                               "flattened" % text_boxes)
+            if unknown_pens:
+                report.approx("pen types", "pen type(s) with no family "
+                              "read as plain ink: %s"
+                              % ", ".join(str(p) for p in
+                                          sorted(unknown_pens)))
+            if media_files:
+                report.lost("images", "%d media/resource file(s) in the "
+                            "archive are not mapped" % media_files)
             report.lost("templates", "page templates and background "
                         "images are not mapped")
             report.lost("charcoal", "charcoal grain is a device "

@@ -24,7 +24,7 @@ class Boox(unittest.TestCase):
         self.assertEqual(page["page"], {"width": 1860.0,
                                         "height": 2480.0})
         inks = [e for e in page["elements"] if e["type"] == "freedraw"]
-        self.assertEqual(len(inks), 2)
+        self.assertEqual(len(inks), 3)
         pen = inks[0]
         self.assertEqual(pen["pen"]["kind"], "ballpoint")
         self.assertEqual(pen["strokeColor"], "#000000")
@@ -37,6 +37,8 @@ class Boox(unittest.TestCase):
         self.assertAlmostEqual(marker["widths"][0], 15.938, places=2)
         caps = {(e["capability"], e["status"]) for e in report.entries}
         self.assertIn(("templates", "lost"), caps)
+        self.assertIn(("pen types", "approx"), caps)
+        self.assertIn(("images", "lost"), caps)
 
     def test_the_note_extension_dispatches_on_content(self):
         self.assertEqual(notes.registry.detect(self.path).name, "boox")
