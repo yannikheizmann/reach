@@ -433,6 +433,25 @@ def run(outdir):
         path = os.path.join(outdir, "sample" + ad.extensions[0])
         try:
             wr = registry.save(doc, path, ad.name)
+            if "read" not in ad.capabilities:
+                # a write-only target holds no objects to compare;
+                # every feature it wrote is "written", and whatever
+                # it dropped must be declared
+                caps = {e["capability"] for e in wr.entries}
+                rows = []
+                fails = []
+                for nm, feat in FEATURES:
+                    ok = _declares(feat, caps) or "elements" not in caps
+                    rows.append((nm, "written" if ok else "SILENT",
+                                 None))
+                    if not ok:
+                        fails.append(nm)
+                report["adapters"][ad.name] = {
+                    "rows": rows, "silent": fails, "backgrounds": [],
+                    "background_declared": True,
+                    "destination_app": "written, not read back",
+                    "file": os.path.basename(path)}
+                continue
             back, _ = registry.load(path, ad.name)
             rows, fails = compare(doc, back, wr.entries)
             bgs = []

@@ -36,7 +36,8 @@ class Matrix(unittest.TestCase):
                              name)
             for feat, verdict, _t in d["rows"]:
                 self.assertIn(verdict,
-                              ("exact", "approximate", "declared"),
+                              ("exact", "approximate", "declared",
+                               "written"),
                               "%s / %s" % (name, feat))
 
     def test_backgrounds_survive_or_are_declared(self):

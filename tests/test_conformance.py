@@ -50,10 +50,13 @@ class Kit(unittest.TestCase):
         writers = [a for a in registry.adapters()
                    if "write" in a.capabilities]
         self.assertEqual(len(topics), len(writers) + 1)  # + image
+        write_only = {a.name for a in registry.adapters()
+                      if "read" not in a.capabilities}
         for slug in topics:
             notes_dir = os.path.join(reach, slug, "_notes")
-            self.assertTrue(os.path.isfile(os.path.join(
-                notes_dir, "converted.reachnotes")), slug)
+            if slug.split("-")[-1] not in write_only:
+                self.assertTrue(os.path.isfile(os.path.join(
+                    notes_dir, "converted.reachnotes")), slug)
             if slug.endswith("-image"):
                 self.assertTrue(os.path.isfile(os.path.join(
                     notes_dir, "photo.png")), slug)
@@ -64,13 +67,15 @@ class Kit(unittest.TestCase):
                                ".reachnotes", ".excalidraw", ".xopp",
                                ".md", ".markdown", ".canvas",
                                ".zip", ".html", ".enex",
-                               ".drawio", ".tldr")
+                               ".drawio", ".tldr",
+                               ".inkml", ".svg")
                            and f != "converted.reachnotes"]
                 self.assertGreaterEqual(len(sources), 1, slug)
             with open(os.path.join(notes_dir, "notes.json")) as f:
                 entries = json.load(f)
-            self.assertIn("converted",
-                          [e["key"] for e in entries])
+            if slug.split("-")[-1] not in write_only:
+                self.assertIn("converted",
+                              [e["key"] for e in entries])
 
 
 if __name__ == "__main__":

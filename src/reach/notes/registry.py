@@ -108,6 +108,10 @@ def load(path, adapter=None):
             "renders and imports as a page." % (
                 os.path.basename(path),
                 ", ".join(e for a in _ADAPTERS for e in a.extensions)))
+    if "read" not in a.capabilities:
+        raise model.NoteError("%s is a %s file, and %s only writes "
+                             "that format" % (os.path.basename(path),
+                                              a.name, a.name))
     return a.read(path)
 
 

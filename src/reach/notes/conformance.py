@@ -199,7 +199,17 @@ def build(outdir):
         src = os.path.join(inputs, "sample" + ext)
         registry.save(doc, src, ad.name)
         slug = "%02d-%s" % (i, ad.name)
-        note(slug, src, ad.name, doc)
+        if "read" in ad.capabilities:
+            note(slug, src, ad.name, doc)
+        else:
+            # a write-only target: the file is written, there is no
+            # conversion back from it (SVG holds paths, not objects)
+            report.append({
+                "source": os.path.relpath(src, outdir),
+                "adapter": ad.name, "verdict": "written",
+                "fidelity": [], "read": "write-only target",
+                "differences": [], "converted": "",
+            })
         topics.append((slug, ad.name.title(), src))
     # the image input (read only)
     img_slug = "%02d-image" % (len(topics) + 1)
@@ -239,19 +249,23 @@ def build(outdir):
         note_exts = (".pdf", ".png", ".jpg", ".jpeg", ".webp",
                      ".reachnotes", ".excalidraw", ".md",
                      ".markdown", ".canvas", ".zip", ".html",
-                     ".enex", ".drawio", ".tldr")
+                     ".enex", ".drawio", ".tldr", ".inkml", ".svg")
         src_name = "source" + ext
         shutil.copy2(os.path.join(outdir, src),
                      os.path.join(base, "_notes", src_name))
         conv_path = os.path.join(
             outdir, "converted", slug + ".reachnotes")
-        shutil.copy2(conv_path,
-                     os.path.join(base, "_notes", "converted.reachnotes"))
+        if os.path.isfile(conv_path):
+            shutil.copy2(conv_path,
+                         os.path.join(base, "_notes",
+                                      "converted.reachnotes"))
         # the files a conversion references (images, papers) ride
         # beside it
         import json as _json
-        with open(conv_path, encoding="utf-8") as fh:
-            conv_doc = _json.load(fh)
+        conv_doc = {}
+        if os.path.isfile(conv_path):
+            with open(conv_path, encoding="utf-8") as fh:
+                conv_doc = _json.load(fh)
         wanted = set()
         for pg in conv_doc.get("pages") or []:
             bg = pg.get("background") or {}

@@ -45,7 +45,8 @@ class Pairwise(unittest.TestCase):
     def test_every_format_pair_carries_or_declares(self):
         doc = conformance.sample_document()
         writers = [a for a in registry.adapters()
-                   if "write" in a.capabilities]
+                   if "write" in a.capabilities
+                   and "read" in a.capabilities]
         for a in writers:
             for b in writers:
                 if a.name == b.name:

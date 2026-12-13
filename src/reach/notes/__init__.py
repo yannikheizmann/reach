@@ -8,7 +8,7 @@ report. The mapping rulebook is docs/notes-adapters.md.
 from . import model, fidelity, registry  # noqa: F401
 from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 drawio_adapter, enex_adapter, html_adapter,
-                jsoncanvas_adapter,
+                inkml_svg_adapter, jsoncanvas_adapter,
                 markdown_adapter,
                 notion_adapter, tldraw_adapter,
                pdf_adapter, xournal_adapter)  # noqa: F401

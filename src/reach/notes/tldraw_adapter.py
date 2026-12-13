@@ -232,8 +232,20 @@ class Tldraw(Adapter):
             else:
                 unknown.append(t)
         if not elements:
-            raise model.NoteError("the snapshot holds no shape reach "
-                                  "reads")
+            report.lost("shapes", "the snapshot holds no shape reach "
+                        "reads; an empty page is returned so a chain "
+                        "keeps its place")
+            doc = {"type": model.KIND, "version": model.VERSION,
+                   "title": os.path.splitext(
+                       os.path.basename(path))[0],
+                   "pages": [{"page": {"width": 1123,
+                                       "height": 1587},
+                              "layout": "canvas", "background": None,
+                              "elements": []}]}
+            return model.stamp(model.validate(doc), self.name,
+                               os.path.basename(path),
+                               open(path, "rb").read(),
+                               report.as_list()), report
         xs = [e.get("x", 0) for e in elements]
         ys = [e.get("y", 0) for e in elements]
         ws = [e.get("width", 0) for e in elements]

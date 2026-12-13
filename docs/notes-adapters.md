@@ -298,6 +298,25 @@ tldraw snapshot is deliberately not offered: it means carrying the
 schema version and its migrations, which the format does not keep
 stable.
 
+### inkml (read, write)
+
+The W3C ink interchange. `<trace>` elements carry points in the
+channels the file declares (x, y, time, pressure); reach reads each
+trace as a freehand stroke, with pressure driving per-point widths
+when the channel is present, and writes strokes back as traces on
+one continuous canvas (InkML has no pages). Annotations and ink
+semantics are declared as not carried.
+
+### svg (write)
+
+A print target every browser reads: strokes and paths as `<path>`
+with round caps, rectangles, ellipses and diamonds as their native
+shapes, text as `<text>`, images as `<image>`, frames as dashed
+guides, arrow heads as two short lines, and a flow page laid out
+first so a text note is readable. One SVG is one drawing; further
+pages and media without an SVG form are declared. Reading an SVG
+back is not offered: it holds paths, not the note's objects.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every

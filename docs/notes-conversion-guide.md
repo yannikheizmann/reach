@@ -74,6 +74,8 @@ and remaining checks.
 | `.enex` | yes | yes | Evernote: notes, tags, timestamps, resources extracted and re-embedded |
 | `.drawio` | yes | yes | draw.io XML: shapes, text, bound edges, one diagram per page |
 | `.tldr` | yes | no | tldraw snapshots: geo, text, note, frame, arrow, draw, image (read-only by design) |
+| `.inkml` | yes | yes | W3C ink: traces, pressure, one continuous canvas |
+| `.svg` | no | yes | a print target: paths, shapes, text, images, arrow heads |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |
 | `.ntb`, `.one`, `.rm`, `.sdoc` | refused | no | proprietary and undocumented; export to PDF first |
 

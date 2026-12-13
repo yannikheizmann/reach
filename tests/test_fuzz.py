@@ -121,6 +121,9 @@ class Fuzz(unittest.TestCase):
                 path = os.path.join(
                     self.tmp, "case%d.%s" % (case, ad.extensions[0][1:]))
                 wr = notes.save(doc, path, ad.name)
+                if "read" not in ad.capabilities:
+                    self.assertTrue(os.path.isfile(path), ad.name)
+                    continue
                 back, rd = notes.load(path, ad.name)
                 els = [e for p in back["pages"] for e in p["elements"]]
                 declared = matrix._declared_caps(back)
