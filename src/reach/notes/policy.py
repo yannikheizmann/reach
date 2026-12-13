@@ -16,6 +16,59 @@ INK = ("freedraw", "path", "rectangle", "ellipse", "diamond",
        "line", "arrow", "text", "image")
 
 
+def _downcast(elements, draws, report, adapter):
+    """Sticky notes and frames carried into a shape-and-text writer
+    become a rectangle plus a text box, so their words and geometry
+    survive as editable objects rather than being declared lost."""
+    if not ("rectangle" in draws and "text" in draws):
+        return elements
+    out, notes, frames = [], 0, 0
+    for e in elements:
+        if e["type"] == "note" and "note" not in draws:
+            rect = dict(e, type="rectangle",
+                        backgroundColor=e.get("backgroundColor")
+                        or "#fff3bf",
+                        strokeColor=e.get("strokeColor") or "#1e1e1e",
+                        strokeWidth=e.get("strokeWidth") or 1)
+            text = {"id": e["id"] + "-text", "type": "text",
+                    "x": (e.get("x") or 0) + 8,
+                    "y": (e.get("y") or 0) + 8,
+                    "width": max(20, (e.get("width") or 120) - 16),
+                    "height": 24,
+                    "text": e.get("text") or "",
+                    "spans": e.get("spans") or [{"text":
+                                                 e.get("text") or ""}],
+                    "fontSize": 14, "strokeColor": "#1e1e1e",
+                    "opacity": 100}
+            out.append(model.normalize_element(rect, "note as a shape"))
+            out.append(model.normalize_element(text, "note as text"))
+            notes += 1
+        elif e["type"] == "frame" and "frame" not in draws:
+            rect = dict(e, type="rectangle", backgroundColor="transparent",
+                        strokeColor="#9aa0a6", strokeWidth=1)
+            out.append(model.normalize_element(rect, "frame as a shape"))
+            if e.get("label"):
+                out.append(model.normalize_element({
+                    "id": e["id"] + "-label", "type": "text",
+                    "x": (e.get("x") or 0) + 6,
+                    "y": (e.get("y") or 0) + 6, "width": 200,
+                    "height": 20, "text": e["label"],
+                    "spans": [{"text": e["label"]}], "fontSize": 12,
+                    "strokeColor": "#6f5252", "opacity": 100},
+                    "frame label as text"))
+            frames += 1
+        else:
+            out.append(e)
+    if notes:
+        report.approx("notes as shapes", "%d sticky note(s) became a "
+                      "rectangle and a text box" % notes)
+    if frames:
+        report.approx("frames as shapes", "%d frame(s) became an "
+                      "outlined rectangle%s" % (frames,
+                                                " with a label"))
+    return out
+
+
 def prune(doc, adapter, report):
     """The document as this writer can draw it, reporting every
     element kind and every page feature it drops."""
@@ -28,7 +81,8 @@ def prune(doc, adapter, report):
     for pi, page in enumerate(doc["pages"], 1):
         page = dict(page)
         keep, dropped = [], {}
-        for e in page.get("elements") or []:
+        for e in _downcast(page.get("elements") or [], draws, report,
+                           adapter):
             if e["type"] in draws:
                 keep.append(e)
             else:

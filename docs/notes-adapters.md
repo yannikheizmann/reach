@@ -477,6 +477,15 @@ per dropped block page and per dropped page field. A writer never
 meets an element it cannot draw, so no conversion can turn content
 into a blank page without saying so.
 
+Before the filter, two kinds are downcast rather than dropped when
+the target can draw a rectangle and text: a sticky **note** becomes
+a filled rectangle plus a text box holding its words, and a
+**frame** an outlined rectangle plus its label. Both are declared
+`approx`, because the note's and frame's own semantics (folding,
+clipping, colour) do not travel; the geometry and the words do.
+Elements with no ink form at all (audio, video, files) are still
+named `lost`.
+
 | adapter | draws | blocks | page metadata |
 |---|---|---|---|
 | reachnotes | every type, verbatim | yes | all |

@@ -257,14 +257,42 @@ class WriterPolicy(unittest.TestCase):
         pruned = policy.prune(self._doc(), Xournal(), report)
         lost = [e["capability"] for e in report.entries
                 if e["status"] == "lost"]
-        self.assertEqual(pruned["pages"][0]["elements"], [])
-        self.assertIn("elements", lost)
+        # the sticky note survives as a rectangle and a text box;
+        # the audio element has no ink form and is declared
+        kinds = [e["type"] for e in pruned["pages"][0]["elements"]]
+        self.assertEqual(kinds, ["rectangle", "text"])
         self.assertIn("blocks", lost)
         self.assertIn("frontmatter", lost)
         detail = " ".join(e["detail"] for e in report.entries
                           if e["status"] == "lost")
-        self.assertIn("note", detail)
         self.assertIn("audio", detail)
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("notes as shapes", "approx"), caps)
+
+    def test_a_frame_becomes_an_outlined_shape_with_its_label(self):
+        from reach.notes import policy
+        from reach.notes.fidelity import Report
+        from reach.notes.xournal_adapter import Xournal
+
+        d = model.validate({"type": model.KIND,
+                            "version": model.VERSION,
+                            "pages": [{"page": {"width": 100,
+                                                "height": 100},
+                                       "elements": [
+                                           {"id": "f", "type": "frame",
+                                            "x": 5, "y": 5,
+                                            "width": 40, "height": 30,
+                                            "label": "top"}]}]})
+        report = Report("xournal")
+        pruned = policy.prune(d, Xournal(), report)
+        kinds = [e["type"] for e in pruned["pages"][0]["elements"]]
+        self.assertEqual(kinds, ["rectangle", "text"])
+        texts = [e["text"] for e in pruned["pages"][0]["elements"]
+                 if e["type"] == "text"]
+        self.assertEqual(texts, ["top"])
+        self.assertIn(("frames as shapes", "approx"),
+                      {(e["capability"], e["status"])
+                       for e in report.entries})
 
     def test_the_native_writer_keeps_blocks_and_metadata(self):
         from reach.notes import policy
