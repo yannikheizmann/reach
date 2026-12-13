@@ -220,6 +220,29 @@ node; they are reported `lost`, as are page backgrounds (the
 format has none). A page's blocks are laid out first as a column
 of nodes (see the flow layout below), declared as an approximation.
 
+### notion (read, write)
+
+The Notion export, read as what it is: a page tree of Markdown and
+one CSV per database, in a folder or the zip Notion hands you. Each
+`.md` becomes a flow page through the Markdown reader, with Notion's
+dialect understood: `<details>`/`<summary>` becomes a `toggle` block
+with its body as children, a blockquote that starts with an emoji is
+a `callout` with that `icon`, and `[Title](Title.md)` is a page link,
+read as a `wikilink` to that page. A `.csv` beside a page becomes a
+`database` block on it, with the property schema inferred from the
+rows (title, text, number, date, checkbox, select, multi-select) and
+one row per record; a CSV with no page of its own becomes a page
+holding only its database.
+
+Writing is the export Notion imports: one Markdown file per page,
+toggles as `<details>`, callouts as emoji blockquotes, page links as
+`[Title](Title.md)`, each database as a CSV beside its page, and a
+zip when the target ends in `.zip`. The report declares the export's
+own limits, which are Notion's, not reach's: views, formulas,
+rollups, relations and synced blocks are computed server-side and
+exist in no export; covers and icons are dropped by it. Those are
+named on every run, so nobody mistakes an export for a backup.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
@@ -271,10 +294,8 @@ The block layer is where the flow formats live. `src/reach/notes/flow.py`
 lays blocks out top to bottom at the page width and answers with
 elements a canvas writer already draws; JSON Canvas uses it today,
 and it is the mapping the ink writers will take next. Until a
-writer calls it,
-grows a flow-to-canvas layout, a block-only document converted to
-one of those targets converts to pages that carry the paper and
-nothing else, and the report says `blocks: N block(s) on page 1: pdf
+writer calls it, a block-only document converted to one of those
+targets becomes pages that carry the paper and nothing else, and the report says `blocks: N block(s) on page 1: pdf
 has no block model`. That is a declared limitation, not a silent
 loss, and it is the next mapping to build (see the landscape doc's
 tier order).

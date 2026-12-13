@@ -18,7 +18,7 @@ ELEMENT_TYPES = {"freedraw", "path", "rectangle", "ellipse",
                  "diamond", "line", "arrow", "text", "image",
                  "note", "frame", "audio", "video", "file"}
 BLOCK_TYPES = {"heading", "paragraph", "list", "quote", "callout",
-               "code", "table", "math", "divider", "embed",
+               "toggle", "code", "table", "math", "divider", "embed",
                "database", "child-page", "comment", "raw"}
 COLOUR = re.compile(r"^(transparent|#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6})$")
 

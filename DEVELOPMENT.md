@@ -52,6 +52,14 @@ not part of this public handoff.
   saved scene.
 - `src/reach/mcp/tools/note_*.py`: the note tools: list, import,
   new, draw, page.
+- `src/reach/notes/`: the interchange. `model.py` is the canonical
+  document (canvas pages of elements, flow pages of blocks);
+  `policy.py` is what a writer can draw and the report of what it
+  cannot; `flow.py` lays blocks out on a canvas; the adapters are
+  one module each (`markdown_adapter.py`, `jsoncanvas_adapter.py`,
+  `notion_adapter.py`, `xournal_adapter.py`,
+  `excalidraw_adapter.py`, `pdf_adapter.py`, `goodnotes/`), and
+  `matrix.py` and `conformance.py` are the proving kits.
 - `webapp/kernel/session.js`: the viewer's half of the live session:
   probes once, sleeps on static hosting, subscribes to the bridge's
   stream, publishes the reader's view (selection, world, camera, how

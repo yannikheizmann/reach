@@ -143,13 +143,17 @@ what the export itself dropped.
 
 ### Status, 2026-12-13
 
-Notion's Markdown/HTML export is readable through the Markdown
-adapter today (headings, blocks, lists, tables, callouts, embeds,
-mentions as spans). A dedicated Notion adapter is next: it will read
-the export's CSV databases and HTML blocks, map the block vocabulary
-(toggles, columns, child pages, bookmarks, equations), and declare
-what the export itself dropped (views, formulas, relations,
-rollups, synced blocks).
+The Notion adapter (`notion_adapter.py`) reads the export — a
+folder or its zip — into pages: Markdown through the Markdown
+reader, Notion's dialect understood (`<details>` as a `toggle`
+block, an emoji blockquote as a `callout` with its icon, page links
+as `wikilink`s), and every CSV as a `database` block with an
+inferred property schema. It writes the same shape back, one
+Markdown file per page and one CSV per database, and names what no
+export can hold: views, formulas, rollups, relations, synced
+blocks, covers and icons. HTML exports read through the Markdown
+reader as `raw` blocks; not yet mapped: columns, bookmarks and
+mentions beyond text.
 
 ## Xournal++, Excalidraw, PDF, images (already supported)
 

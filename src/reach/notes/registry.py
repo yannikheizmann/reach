@@ -51,7 +51,12 @@ def by_name(name):
 
 def detect(path):
     """The adapter a file belongs to, by extension then content.
-    None when nothing claims it."""
+    None when nothing claims it. A folder is a vault of Markdown, or
+    a Notion export when it carries CSV databases."""
+    if os.path.isdir(path):
+        has_csv = any(f.lower().endswith(".csv")
+                      for _r, _d, fs in os.walk(path) for f in fs)
+        return by_name("notion" if has_csv else "markdown")
     ext = os.path.splitext(path)[1].lower()
     for a in adapters():
         if ext in a.extensions:

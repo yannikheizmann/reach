@@ -62,7 +62,8 @@ class Kit(unittest.TestCase):
                            if os.path.splitext(f)[1].lower() in (
                                ".pdf", ".jpg", ".goodnotes",
                                ".reachnotes", ".excalidraw", ".xopp",
-                               ".md", ".markdown", ".canvas")
+                               ".md", ".markdown", ".canvas",
+                               ".zip")
                            and f != "converted.reachnotes"]
                 self.assertGreaterEqual(len(sources), 1, slug)
             with open(os.path.join(notes_dir, "notes.json")) as f:

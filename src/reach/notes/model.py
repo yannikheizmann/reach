@@ -47,7 +47,7 @@ ELEMENT_TYPES = ("freedraw", "path", "rectangle", "diamond",
 
 #: the block kinds a flow page carries
 BLOCK_TYPES = ("heading", "paragraph", "list", "quote", "callout",
-               "code", "table", "math", "divider", "embed",
+               "toggle", "code", "table", "math", "divider", "embed",
                "database", "child-page", "comment", "raw")
 
 #: fields every element needs, and the fields each kind needs
@@ -76,6 +76,7 @@ _REQ_BY_BLOCK = {
     "list": ("items",),
     "quote": ("spans",),
     "callout": ("spans",),
+    "toggle": ("spans",),
     "code": ("text",),
     "table": ("rows",),
     "math": ("text",),
@@ -297,6 +298,15 @@ def normalize_block(b, where, depth=0):
         _spans_or_empty(b, "spans", where)
         _strings(b, ("icon", "color", "flavour"), where)
         for f in ("foldable", "folded"):
+            if b.get(f) is not None and not isinstance(b[f], bool):
+                raise NoteError("%s: %s is a boolean" % (where, f))
+        if b.get("children") is not None:
+            b["children"] = [normalize_block(c, "%s child %d"
+                                             % (where, i), depth + 1)
+                             for i, c in enumerate(b["children"])]
+    elif kind == "toggle":
+        _spans_or_empty(b, "spans", where)
+        for f in ("open",):
             if b.get(f) is not None and not isinstance(b[f], bool):
                 raise NoteError("%s: %s is a boolean" % (where, f))
         if b.get("children") is not None:

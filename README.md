@@ -360,6 +360,12 @@ Agents that write projects follow the `reach-author` skill in
   report of what the conversion carried). `reach-notes
   conformance <dir>` builds the same note in every format for a
   side-by-side comparison.
+- [The notes format landscape](docs/notes-format-landscape.md):
+  every established note format family, how open it is, and the
+  adapter tiers the interchange grows in.
+- [Component coverage](docs/notes-coverage.md): each vendor
+  component against the canonical model, with what stays
+  impossible and how it is flagged.
 
 ## Contributing
 

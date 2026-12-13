@@ -364,8 +364,34 @@ def parse_markdown(text):
                 i += 1
             push({"type": "table", "header": header, "rows": rows})
             continue
+        if line.lstrip().lower().startswith("<details"):
+            first = line.lstrip()
+            m = re.match(r"<details[^>]*>\s*(?:<summary>(.*?)</summary>)?",
+                         first, re.S | re.I)
+            summary = (m.group(1) or "").strip() if m else ""
+            body, i = [], i + 1
+            while i < len(lines) and "</details>" not in lines[i].lower():
+                body.append(lines[i])
+                i += 1
+            if i < len(lines):
+                tail = re.split(r"</details>", lines[i], flags=re.I)[0]
+                if tail.strip():
+                    body.append(tail)
+                i += 1
+            if not summary:
+                for k, ln in enumerate(body):
+                    sm = re.match(r"\s*<summary>(.*?)</summary>", ln,
+                                  re.I)
+                    if sm:
+                        summary = sm.group(1).strip()
+                        del body[k]
+                        break
+            _f, kids = parse_markdown("\n".join(body))
+            push({"type": "toggle", "spans": parse_spans(summary),
+                  "children": kids})
+            continue
         if line.lstrip().startswith(">"):
-            body, i = [], i
+            body, i = [], i  # noqa: E501 (kept for the quote branch)
             while i < len(lines) and lines[i].lstrip().startswith(">"):
                 body.append(re.sub(r"^\s*>\s?", "", lines[i]))
                 i += 1
@@ -384,8 +410,19 @@ def parse_markdown(text):
                                    for k, t in enumerate(rest)
                                    if t.strip()]})
             else:
-                push({"type": "quote",
-                      "spans": parse_spans(" ".join(body).strip())})
+                spans = parse_spans(" ".join(body).strip())
+                first_text = spans[0].get("text") if spans else ""
+                m = re.match(r"^([\U0001F300-\U0001FAFF\u2600-\u27BF"
+                             r"\u2B00-\u2BFF])\s+(.*)$", first_text,
+                             re.S)
+                if m:
+                    rest = ([{"text": m.group(2)}] + spans[1:])
+                    push({"type": "callout", "flavour": "note",
+                          "icon": m.group(1),
+                          "spans": [sp for sp in rest
+                                    if sp.get("text")]})
+                else:
+                    push({"type": "quote", "spans": spans})
             continue
         m = UL.match(line)
         mo = OL.match(line)
@@ -497,6 +534,13 @@ def render_markdown(page):
         elif t == "quote":
             parts.append("> " + render_spans(b["spans"]))
         elif t == "callout":
+            if b.get("icon"):
+                parts.append("> %s %s" % (
+                    b["icon"],
+                    render_spans(b.get("spans") or [])))
+                for child in b.get("children") or []:
+                    parts.append("> " + render_block_inline(child))
+                continue
             head = "[!%s]%s %s" % (b.get("flavour") or "note",
                                    "-" if b.get("folded") else
                                    "+" if b.get("foldable") else "",
@@ -505,6 +549,16 @@ def render_markdown(page):
             for child in b.get("children") or []:
                 lines.append("> " + render_block_inline(child))
             parts.append("\n".join(lines))
+        elif t == "toggle":
+            inner = "\n\n".join(render_block_inline(c)
+                                 for c in b.get("children") or []
+                                 if c.get("type") != "list")
+            parts.append("<details%s>\n<summary>%s</summary>\n\n%s\n\n"
+                         "</details>" % (" open" if b.get("open")
+                                         else "",
+                                         render_spans(b.get("spans")
+                                                      or []),
+                                         inner))
         elif t == "code":
             fence = "```" + (b.get("language") or "")
             parts.append("%s\n%s\n```" % (fence, b.get("text") or ""))

@@ -175,6 +175,7 @@ without them).
 | `list` | `items` | `ordered`, `start`; each item is `{spans, checked?, children?}` |
 | `quote` | `spans` | a quotation |
 | `callout` | `spans` | `flavour` (note, warning, …), `icon`, `color`, `foldable`, `folded`, `children` |
+| `toggle` | `spans` | `open`, `children` |
 | `code` | `text` | `language`, `caption` |
 | `table` | `rows` | `header` (one row of cells), cells are span lists, `align` |
 | `math` | `text` | a display formula |
