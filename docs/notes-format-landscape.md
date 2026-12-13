@@ -52,7 +52,7 @@ exports feed all of them.
 | `.pkdrawing` | Apple PencilKit | reverse-engineered | **now** | — | **adapter** |
 | `.nebo` | Nebo / MyScript | BINK codec, partially documented | — | — | tier 3 |
 | InkML | W3C | open standard | — | — | planned, tier 1 |
-| Wacom UIM, MS-ISF | Wacom / Microsoft | documented by Inkterop | — | — | tier 2 |
+| Wacom UIM, MS-ISF | Wacom / Microsoft | documented by Inkterop | **UIM now**; ISF pending | — | UIM **adapter** |
 | `.svg` | W3C | open standard | — | yes | planned, tier 1 (write) |
 | `.pdf` | ISO 32000 | open standard | yes | yes | **adapter, tested** |
 

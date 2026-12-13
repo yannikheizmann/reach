@@ -249,6 +249,7 @@ capabilities the registry reports; every writer's limits are in
 | remarkable | `.rm`, notebook folder | yes | no |
 | saber, notability, boox | ink archives | yes | no |
 | pencilkit | `.pkdrawing` | yes | no |
+| uim | `.uim` | yes | no |
 | epub | `.epub` | yes | no |
 | jex | `.jex` | yes | yes |
 | remarkable | `.rm`, notebook folder | yes | no |
@@ -256,6 +257,7 @@ capabilities the registry reports; every writer's limits are in
 | notability | `.note` (classic), `.ntb` refused | yes | no |
 | boox | `.note` (zip + note_info), `.boox` | yes | no |
 | pencilkit | `.pkdrawing` | yes | no |
+| uim | `.uim` | yes | no |
 
 Still refused, with the way in named in the error: Notability's
 modern `.ntb`, OneNote (`.one`), Samsung Notes (`.sdocx`, `.sdoc`),

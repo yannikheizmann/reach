@@ -423,6 +423,22 @@ colour and per-point widths and pressures, and names the PencilKit
 channels it drops (azimuth, altitude, nib aspect) and the partial
 erase mask it cannot see: a partially erased stroke reads in full.
 
+### uim (read)
+
+Wacom's Universal Ink Model, from its Apache-2.0 reference and the
+public spec: a RIFF `UINK` file whose HEAD names the version and
+each following chunk's content type and compression, and whose
+`INKD` chunk is one protobuf `InkData` (v3.0 keeps a single `DATA`
+chunk with an `InkObject`). Strokes carry spline control points as
+plain floats or as zigzag deltas with a per-purpose precision, a
+colour and size either inline per point or by index into a property
+table, and a brush URI. reach reads strokes, points, colours,
+widths, brush families (a brush naming "highlight" is the
+highlighter), alpha as opacity, and a 2D transform when present;
+it declares what it does not map: the ink tree and views, input
+sensor channels, the knowledge graph, and compressed or JSON
+chunks (zlib and LZMA are attempted, then reported).
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
