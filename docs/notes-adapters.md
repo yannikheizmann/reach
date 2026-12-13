@@ -134,8 +134,11 @@ corner points) plus their fill object, arrows as kind-22
 connectors, text with `runs` as a native kind-21 object in an
 uncompressed `bv4-` frame, plain typed text as an RTF text box,
 images as attachments
-with their placement matrix, the paper PDF embedded as page paper,
-and the page list and event log. A connector variant the published
+with their placement matrix, and the paper PDF embedded as page paper.
+Exports include a fresh document UUID in the notebook creation event,
+the schema version, and events and indexes for page and attachment members.
+GoodNotes app import is verified separately from reach's round trip.
+A connector variant the published
 format does not describe stays in the opaque bucket rather than
 being guessed at, so a same-format round trip keeps its bytes. A
 plain line has no connector form (connectors always carry the app's

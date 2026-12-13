@@ -39,6 +39,45 @@ class ArchiveError(ValueError):
     pass
 
 
+def check_export_structure(z):
+    """Check the document and member links used by reach's exports."""
+    schema = wire.first(z.read("schema.pb"), 1)
+    events = [wire.parse(r) for r in wire.records(z.read("index.events.pb"))]
+
+    def event_body(event, kind):
+        body = event.get(kind, [b""])[0]
+        return wire.parse(body)
+
+    if not schema or not events:
+        raise ArchiveError("archive has no schema or event log")
+    creation = event_body(events[0], 30)
+    document_id = creation.get(1, [None])[0]
+    if (not uuid_of(document_id) or events[0].get(1) != [document_id]
+            or creation.get(20) != [schema]):
+        raise ArchiveError("archive has no matching document creation ID")
+    members = set(z.namelist())
+    for namespace, kind, owner_field in (
+            ("notes", 102, 16), ("attachments", 6, 6)):
+        prefix = namespace + "/"
+        indexed = set()
+        registered = set()
+        for event in events:
+            body = event_body(event, kind)
+            if body.get(owner_field) == [document_id]:
+                if body.get(1) != event.get(1):
+                    raise ArchiveError("mismatched %s registration ID" % namespace)
+                registered.add(prefix.encode() + body[1][0])
+        for entry in wire.records(z.read("index.%s.pb" % namespace)):
+            uid = wire.first(entry, 1)
+            path = wire.first(entry, 2)
+            if not uuid_of(uid) or path != prefix.encode() + uid:
+                raise ArchiveError("invalid %s index entry" % namespace)
+            indexed.add(path)
+        actual = {name.encode() for name in members if name.startswith(prefix)}
+        if indexed != actual or registered != actual:
+            raise ArchiveError("unlinked %s archive members" % namespace)
+
+
 def uuid_of(v):
     if isinstance(v, (bytes, bytearray)):
         m = UUID.search(bytes(v))
@@ -79,6 +118,9 @@ def _layer_info(records):
         msg = t[2][0]
         if not layer or not isinstance(msg, (bytes, bytearray)):
             continue
+        # Native layer events carry the layer UUID in f2 of their body.
+        # Older reach exports put it only in the outer record.
+        layer = uuid_of(wire.first(msg, 2)) or layer
         paper = None
         canvas = None
         paper_page = 0
@@ -91,7 +133,10 @@ def _layer_info(records):
                 cf = wire.parse(v)
                 if 1 in cf and 2 in cf:
                     w, h = cf[1][0], cf[2][0]
-                    if 100 < w < 8000 and 100 < h < 8000:
+                    if (isinstance(w, (int, float))
+                            and isinstance(h, (int, float))
+                            and 0 < w < float("inf")
+                            and 0 < h < float("inf")):
                         canvas = (float(w), float(h))
         if canvas or paper:
             info[layer] = (paper, canvas, paper_page)

@@ -111,6 +111,69 @@ class Codec(unittest.TestCase):
     def path(self, name):
         return os.path.join(self.tmp, name)
 
+    def test_export_has_a_document_creation_event_and_member_index(self):
+        import uuid
+        import zipfile
+
+        doc = model.new_document("Import check")
+        doc["pages"].append(model.new_document()["pages"][0])
+        path = self.path("import.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            schema = wire.first(z.read("schema.pb"), 1)
+            events = [wire.parse(r) for r in wire.records(
+                z.read("index.events.pb"))]
+            creation = wire.parse(events[0][30][0])
+            document_id = creation[1][0]
+            uuid.UUID(document_id.decode("ascii"))
+            self.assertEqual(events[0][1][0], document_id)
+            self.assertEqual(wire.first(creation[2][0], 1), b"Import check")
+            self.assertEqual(creation[20][0], schema)
+            pages = [wire.parse(e[54][0]) for e in events if 54 in e]
+            content = {e[1][0]: wire.parse(e[102][0])
+                       for e in events if 102 in e}
+            index = [wire.parse(r) for r in wire.records(
+                z.read("index.notes.pb"))]
+            self.assertEqual(len(index), len(pages))
+            for entry, page in zip(index, pages):
+                self.assertEqual(page[1][0], document_id)
+                member_id = uuid.UUID(entry[1][0].decode("ascii"))
+                self.assertEqual(member_id.int,
+                                 uuid.UUID(page[2][0].decode("ascii")).int + 1)
+                member = entry[2][0].decode("ascii")
+                self.assertEqual(member, "notes/" + entry[1][0].decode())
+                self.assertIn(member, z.namelist())
+                self.assertEqual(content[entry[1][0]][16][0], document_id)
+                self.assertTrue(content[entry[1][0]][11][0])
+
+    def test_filled_rectangle_includes_a_drawable_native_fill(self):
+        import zipfile
+
+        doc = model.new_document()
+        doc["pages"][0]["elements"] = [{
+            "id": "rectangle", "type": "rectangle",
+            "x": 20, "y": 30, "width": 100, "height": 60,
+            "strokeColor": "#111111", "strokeWidth": 2,
+            "backgroundColor": "#770022", "fillOpacity": 40,
+        }]
+        path = self.path("filled.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            member = next(name for name in z.namelist()
+                          if name.startswith("notes/"))
+            objects = {kind: (uid, fields) for kind, uid, fields, *_ in
+                       archive._parse_objects(z.read(member))}
+        stroke_id, stroke = objects[7]
+        _, fill = objects[9]
+        self.assertEqual(fill[5][0].decode(), stroke_id)
+        self.assertEqual(archive._matrix(fill[2][0]),
+                         ((20.0, 30.0), (100.0, 60.0)))
+        geometry = wire.first(fill[4][0], 3)
+        self.assertEqual(geometry, wire.first(stroke[9][0], 3))
+        self.assertEqual(archive.shape_outline(fill[4][0])[0][0],
+                         (20.0, 30.0))
+        self.assertAlmostEqual(archive._rgba(fill[7][0])[3], 0.4)
+
     def test_round_trip_is_exact_for_the_elements_it_carries(self):
         rng = random.Random(3)
         for _ in range(4):

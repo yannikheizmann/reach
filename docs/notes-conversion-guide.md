@@ -27,14 +27,14 @@ The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
 is available on this machine.
 
-## The three guarantees
+## The fidelity contract
 
-1. **Inside one format, nothing is lost.** Objects the model does
-   not draw are kept verbatim in the document's `opaque` bucket
-   and written back byte for byte. Reopening a note in the app that
-   made it keeps its own objects.
-2. **Across formats, everything the target can express is
-   carried.** A target cannot express what it has no concept of:
+1. **Same-format export aims to preserve the source's content and
+   editability.** Adapters keep supported opaque objects for re-export.
+   The original source bytes and a newly written export are separate
+   artifacts.
+2. **Cross-format export reports approximations and losses.** A
+   target cannot express what it has no concept of:
    Xournal++ has one colour per stroke and no shapes, Excalidraw
    has no page backgrounds, a PDF holds paths rather than objects.
    The report names each such downgrade, and the conformance suite
@@ -42,6 +42,16 @@ is available on this machine.
 3. **Every import remembers its source.** The adapter, the source
    name, its SHA-256, its size, and the original bytes (base64)
    ride in the document. A conversion is never one-way.
+
+An exporter is verified for a destination app only after a named
+app version imports the file, opens every page, renders the sample,
+and can edit and save the supported objects. Record that result
+separately from the codec matrix. GoodNotes exports are experimental:
+iPad testing confirmed that the revised export opens and shows
+strokes and filled rectangles in one notebook. Broader rendering
+and editability in GoodNotes still need confirmation. See the
+[interchange handoff](notes-interchange-handoff.md) for the evidence
+and remaining checks.
 
 ## What each format carries
 

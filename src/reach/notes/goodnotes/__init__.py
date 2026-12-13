@@ -17,15 +17,18 @@ import base64
 import os
 import re
 import struct
+import time
 import uuid
 import zipfile
 
 from .. import model
+from .._draw import bounds_of
 from ..fidelity import Report
 from ..registry import Adapter, register
 from . import archive, lz4, tpl, wire
 
 _WIDTH_TO_UNITS = 12.0 / 11.0      # the uniform pen rule, inverted
+_SCHEMA = 24
 
 
 def _hex(rgba):
@@ -267,7 +270,10 @@ def read_document(path):
 
 class _Page:
     def __init__(self):
-        self.uuid = str(uuid.uuid4()).upper()
+        # Native exports use consecutive IDs for page creation and its member.
+        page_id = uuid.uuid4().int & ~1
+        self.event_id = str(uuid.UUID(int=page_id)).upper()
+        self.uuid = str(uuid.UUID(int=page_id + 1)).upper()
         self.layer = str(uuid.uuid4()).upper()
         self.records = []
         self.used = set()
@@ -308,15 +314,12 @@ def _point_msg(x, y):
 
 
 def _shape_geometry(e, pts):
-    """The f9 geometry message of a shape: rect (f3) and ellipse
-    (f4) as centre+size+rotation, a diamond or polygon as its
-    corner points (f1), with the outline width in f15."""
+    """Geometry shared by a shape stroke and its fill."""
     kind = e.get("shape") if e.get("type") == "path" else e.get("type")
     if kind in ("rectangle", "ellipse"):
         if e.get("type") == "path" or not (e.get("width")
                                            and e.get("height")):
             # a hinted path keeps its geometry in its points
-            from .._draw import bounds_of
             x, y, w, h = bounds_of(pts)
         else:
             x = float(e.get("x") or 0)
@@ -338,8 +341,7 @@ def _shape_geometry(e, pts):
         poly = b"".join(wire.field_bytes(1, _point_msg(px, py))
                         for px, py in pts)
         geometry = wire.field_bytes(1, poly)
-    return geometry + wire.field_float(
-        15, float(e.get("strokeWidth") or 1))
+    return geometry
 
 
 def _signed_varint(v):
@@ -759,22 +761,35 @@ def _stroke_records(p, e, pts, width, ws=None):
                   else e.get("type"))
     native = shape_kind in ("rectangle", "ellipse", "diamond",
                             "polygon")
-    body_extra = wire.field_bytes(9, _shape_geometry(e, pts)) \
-        if native else b""
+    geometry = _shape_geometry(e, pts) if native else None
+    body_extra = (wire.field_bytes(9, geometry + wire.field_float(15, width))
+                  if geometry else b"")
     out = [_header(p, oid, cls=24),
            wire.field_bytes(7, body + wire.field_bytes(4, col)
                             + body_extra)]
     if (native or (e["type"] == "path" and e.get("closed"))) \
             and e.get("backgroundColor") not in (None, "transparent"):
+        if geometry is None:
+            # A fill needs a closed contour even when its outline was ink.
+            contour = pts if pts[0] == pts[-1] else [*pts, pts[0]]
+            geometry = _shape_geometry(e, contour)
+        outline = archive.shape_outline(geometry)
+        x, y, w, h = bounds_of(outline[0] if outline else pts)
+        bounds = (wire.field_bytes(1, _point_msg(x, y))
+                  + wire.field_bytes(2, _point_msg(w, h)))
         fid = str(uuid.uuid4()).upper()
         fbody = (wire.field_bytes(1, fid)
+                 + wire.field_bytes(2, bounds)
+                 + wire.field_bytes(4, geometry)
                  + wire.field_bytes(5, oid)
+                 + wire.field_bytes(6, b"")
                  + wire.field_bytes(
                      7, _rgba_msg(
                          e["backgroundColor"],
                          (e.get("fillOpacity")
                           if e.get("fillOpacity") is not None
-                          else 100) / 100.0)))
+                          else 100) / 100.0))
+                 + wire.field_varint(18, _SCHEMA))
         out.append(_header(p, fid))
         out.append(wire.field_bytes(9, fbody))
     return out
@@ -1027,35 +1042,79 @@ def write_document(doc, path):
             z.writestr("attachments/" + pu, data)
 
         # the page list, in order
-        index = b"".join(wire.varint(len(r)) + r for r in [
-            wire.field_bytes(1, p.uuid) for p, _w, _h, _s in archive_pages])
-        z.writestr("index.notes.pb", index)
+        for index_name, prefix, ids in (
+                ("notes", "notes/", [p.uuid for p, _, _, _ in archive_pages]),
+                ("attachments", "attachments/", [
+                    name[len("attachments/"):] for name in z.namelist()
+                    if name.startswith("attachments/")])):
+            entries = [wire.field_bytes(1, uid)
+                       + wire.field_bytes(2, prefix + uid) for uid in ids]
+            z.writestr("index.%s.pb" % index_name, b"".join(
+                wire.varint(len(r)) + r for r in entries))
+        z.writestr("index.search.pb", b"")
 
-        # the event log: create each page on its layer, name the
-        # canvas; the paper is not written (reported below)
+        def versioned(value):
+            return (wire.field_bytes(1, value)
+                    + wire.field_bytes(2, wire.field_varint(1, 1)))
+
+        # GoodNotes gets the notebook identity from the first f30 event.
+        # document.info.pb is empty even in native exports.
+        schema = _SCHEMA
+        doc_id = str(uuid.uuid4()).upper()
+        title = doc.get("title") or os.path.splitext(os.path.basename(path))[0]
+        created = int(time.time() * 1000)
+        identity = wire.field_bytes(1, doc_id)
+        author = uuid.uuid4().int & ((1 << 63) - 1)
         events = []
-        for pos, (p, W, H, page_ref) in enumerate(archive_pages):
-            page_ref = archive_pages[pos][3]
-            versioned = lambda v: (wire.field_bytes(1, v)
-                                   + wire.field_bytes(
-                                       2, wire.field_varint(1, 1)))
-            inner = (wire.field_bytes(2, p.uuid)
+
+        def add_event(kind, entity_id, body, author_field, tick_field,
+                      schema_field):
+            tick = created + len(events)
+            body += (wire.field_double(10, tick)
+                     + wire.field_bytes(11, str(uuid.uuid4()).upper())
+                     + wire.field_varint(author_field, author)
+                     + wire.field_varint(tick_field, tick)
+                     + wire.field_varint(schema_field, schema))
+            events.append(wire.field_bytes(1, entity_id)
+                          + wire.field_bytes(kind, body))
+
+        notebook = (identity + wire.field_bytes(2, versioned(title))
+                    + wire.field_bytes(6, versioned("P"))
+                    + wire.field_bytes(9, "auto")
+                    + wire.field_bytes(17, b"")
+                    + wire.field_bytes(18, b""))
+        add_event(30, doc_id, notebook, 13, 14, 20)
+        for member in z.infolist():
+            if not member.filename.startswith("attachments/"):
+                continue
+            uid = member.filename.split("/", 1)[1]
+            attachment = (wire.field_bytes(1, uid)
+                          + wire.field_bytes(2, uid)
+                          + wire.field_varint(5, member.file_size)
+                          + wire.field_bytes(6, doc_id)
+                          + wire.field_bytes(12, wire.field_varint(1, 1)
+                                             + wire.field_varint(2, 1)))
+            add_event(6, uid, attachment, 14, 15, 16)
+        for pos, (p, W, H, page_ref) in enumerate(archive_pages, 1):
+            inner = (identity + wire.field_bytes(2, p.event_id)
                      + wire.field_bytes(3, versioned(p.layer))
-                     + wire.field_bytes(
-                         4, versioned(("%02d" % (pos + 1)).encode())))
-            events.append(wire.field_bytes(54, inner))
-            canvas = (wire.field_varint(1, int(round(W)))
-                      + wire.field_varint(2, int(round(H))))
-            info = wire.field_bytes(8, canvas)
+                     + wire.field_bytes(4, versioned("%08d" % pos)))
+            layer = (identity + wire.field_bytes(2, p.layer)
+                     + wire.field_bytes(8, _point_msg(W, H)))
             paper = page_paper.get(id(page_ref))
             if paper:
-                info += wire.field_bytes(4, paper[0])
-                info += wire.field_varint(5, paper[1])
-            layer_rec = (wire.field_bytes(1, p.layer)
-                         + wire.field_bytes(2, info))
-            events.append(layer_rec)
+                layer += wire.field_bytes(4, paper[0])
+                layer += wire.field_varint(5, paper[1])
+                layer += wire.field_varint(6, 1)
+            add_event(2, p.layer, layer, 15, 16, 21)
+            add_event(54, p.event_id, inner, 13, 14, 15)
+            # Native exports identify the page member separately from its
+            # creation event, including which document owns the content.
+            content = wire.field_bytes(1, p.uuid) + wire.field_bytes(16, doc_id)
+            add_event(102, p.uuid, content, 13, 14, 15)
         z.writestr("index.events.pb", b"".join(
             wire.varint(len(r)) + r for r in events))
+        z.writestr("schema.pb", wire.field_varint(1, schema))
         z.writestr("document.info.pb", b"")
     foreign = sum(1 for p in pages for o in p.get("opaque") or []
                   if o.get("vendor") != "goodnotes")

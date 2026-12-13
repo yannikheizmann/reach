@@ -25,6 +25,11 @@ class Matrix(unittest.TestCase):
             self.assertEqual(d["silent"], [],
                              "%s: %s" % (name, d["silent"]))
 
+    def test_goodnotes_archive_check_is_separate_from_app_acceptance(self):
+        goodnotes = self.report["adapters"]["goodnotes"]
+        self.assertEqual(goodnotes["archive_structure"], "pass")
+        self.assertEqual(goodnotes["destination_app"], "not tested by matrix")
+
     def test_every_element_row_is_found(self):
         for name, d in self.report["adapters"].items():
             self.assertEqual(len(d["rows"]), len(matrix.FEATURES),

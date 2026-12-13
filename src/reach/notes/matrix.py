@@ -445,20 +445,25 @@ def run(outdir):
                 fails = fails + ["backgrounds"]
             info = {"rows": rows, "silent": fails,
                     "backgrounds": bgs,
+                    "destination_app": ("not applicable" if ad.name == "reachnotes"
+                                        else "not tested by matrix"),
                     "file": os.path.basename(path)}
             if ad.name == "goodnotes":
                 import zipfile
                 from .goodnotes import archive as _gna
                 try:
                     with zipfile.ZipFile(path) as z:
+                        _gna.check_export_structure(z)
                         m = sorted(n for n in z.namelist()
                                    if n.startswith("notes/"))[0]
                         f9 = sum(1 for kind, oid, f, h, b, hf
                                  in _gna._parse_objects(z.read(m))
                                  if kind == 7 and 9 in f)
                     info["f9_shapes"] = f9
-                except Exception:
-                    info["f9_shapes"] = None
+                except (ValueError, KeyError, zipfile.BadZipFile) as exc:
+                    info["archive_structure"] = str(exc)
+                else:
+                    info["archive_structure"] = "pass"
                 hints = [e.get("shape") for p in back["pages"]
                          for e in p["elements"]]
                 info["shape_hints"] = [h for h in hints
@@ -516,6 +521,8 @@ padding:0 18px;color:#2a0000}table{border-collapse:collapse;width:100%%}
 td,th{padding:6px 8px;border-bottom:1px solid rgba(42,0,0,.12);text-align:
 left;vertical-align:top}th{font-weight:600}</style>
 <h1>Every element, every adapter</h1>
+<p>This report checks codecs and selected archive structures. It does not
+verify import, opening, rendering, or editing in a destination app.</p>
 <p>Each row is a model feature; each column an adapter. <strong>exact</strong>:
 same kind and geometry. <strong>approximate</strong>: present, with a declared
 difference. <strong>declared</strong>: absent, reported. <strong>SILENT</strong>:

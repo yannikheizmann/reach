@@ -138,3 +138,7 @@ def field_bytes(no, value):
 
 def field_float(no, value):
     return varint((no << 3) | 5) + struct.pack("<f", float(value))
+
+
+def field_double(no, value):
+    return varint((no << 3) | 1) + struct.pack("<d", float(value))

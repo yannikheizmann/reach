@@ -39,13 +39,17 @@ def main(argv=None):
         with open(os.path.join(target, "report.json"), "w") as f:
             json.dump(rep, f, indent=1)
         for ad, d in rep["adapters"].items():
-            print("%-12s %s" % (ad, "OK" if not d["silent"]
+            print("%-12s %s" % (ad, "codec OK" if not d["silent"]
                                 else "FAIL: " + ", ".join(d["silent"])))
+            if "archive_structure" in d:
+                print("  archive structure: %s" % d["archive_structure"])
         for k, v in rep["foreign"].items():
             print("foreign %-10s %s" % (k, v.get("elements")
                                         or v.get("error")))
         print("report: %s/report.html" % target)
-        return 0
+        print("Destination app import and editing are not tested by this matrix.")
+        return int(any(d["silent"] or d.get("archive_structure", "pass") != "pass"
+                       for d in rep["adapters"].values()))
     if a.source == "conformance":
         from .conformance import build
         target = a.target or "reach-conformance"
