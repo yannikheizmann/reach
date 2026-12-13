@@ -270,6 +270,34 @@ rollups, relations and synced blocks are computed server-side and
 exist in no export; covers and icons are dropped by it. Those are
 named on every run, so nobody mistakes an export for a backup.
 
+### drawio (read, write)
+
+draw.io / diagrams.net: open XML of `mxCell`s, one or more diagrams
+per file (a diagram may be inline XML or the URL-encoded raw
+deflate + base64 form the app exports; both are read). Vertices
+become rectangle, ellipse, diamond or text by their style, with
+fill and stroke colours and the label as spans; edges become
+arrows that keep their source and target ids, their label, their
+head ends and their route points. Writing emits an `mxfile` with
+one diagram per page. draw.io styling with no model field (sketch,
+shadow, containers) is declared as approximated; geometry and the
+two colours are what survive.
+
+### tldraw (read)
+
+A `.tldr` is a JSON snapshot: a `StoreSnapshot` (`store`) or a
+`TldrawFile` (`records`), shapes with page-space props. reach reads
+`geo` shapes (rectangle, ellipse, diamond; triangles and the other
+polygons as closed `path`s with a `polygon` hint), `text`, `note`
+(as a sticky `note`), `frame`, `arrow` (bend flattened), `draw`
+(first segment; the rest declared), `image` (its data URL asset
+extracted beside the note) and `embed`/`bookmark` (as a link text).
+Palette colours are mapped to hex. Shape kinds reach has no element
+for are named `lost`, one entry with the kinds listed. Writing a
+tldraw snapshot is deliberately not offered: it means carrying the
+schema version and its migrations, which the format does not keep
+stable.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
