@@ -351,6 +351,22 @@ the tar again: a Joplin header per note (keeping the created time),
 the Markdown body, and every referenced file added under
 `resources/` with its MD5 name.
 
+### remarkable (read)
+
+reMarkable v6 (`.rm`): one file is one page of length-prefixed
+tagged blocks; strokes are line blocks whose points carry x, y,
+speed, direction, width and pressure. The reader keeps the stored
+width (`point.width / 4` canvas units — the tablet already computed
+it, so no width law is applied), keeps the rgba colour when the
+stroke carries one and otherwise maps the pen-colour enum to the
+public palette, keeps per-point pressures, skips eraser strokes and
+CRDT tombstones, and reads the SceneInfo paper size (or the content
+extent when the page grows). A notebook folder is read through its
+`.content` (page order, template, deleted pages) and `.metadata`
+(visible name); a template becomes the page's ruling name, its drawn
+art is declared lost, as are layers and groups, which are flattened
+into paint order.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every

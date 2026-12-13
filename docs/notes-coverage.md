@@ -248,11 +248,12 @@ capabilities the registry reports; every writer's limits are in
 | docx, odt, rtf | office documents | yes | no |
 | epub | `.epub` | yes | no |
 | jex | `.jex` | yes | yes |
+| remarkable | `.rm`, notebook folder | yes | no |
 
 Still refused, with the way in named in the error: Notability
-(`.ntb`, `.note`), OneNote (`.one`), reMarkable (`.rm`), Samsung
-Notes (`.sdocx`, `.sdoc`), Noteful, Boox, PencilKit, Saber, Nebo
-and Supernote. Their native formats are documented (most publicly,
+(`.ntb`, `.note`), OneNote (`.one`), Samsung Notes (`.sdocx`,
+`.sdoc`), Noteful, Boox, PencilKit, Saber, Nebo and Supernote.
+reMarkable (`.rm`) joined the adapters above. Their native formats are documented (most publicly,
 by reverse engineering) and each is a planned adapter; until one
 exists, the message says to export PDF, which every one of those
 apps can do and the PDF adapter reads every page of.
