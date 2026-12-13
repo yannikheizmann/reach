@@ -974,12 +974,14 @@ def read_flow_text(fields, oid=""):
 
 
 def read_page(data, attachments=None, save_image=None):
-    """(items, opaque, lost images, lost texts) of one page, where
+    """(items, opaque, lost images, lost texts, unknown kinds) of
+    one page, where
     items are `(kind, record)` in paint order (`stroke`, `arrow`,
     `text`, `image`). Images are extracted as files through
     `save_image`; `opaque` holds the raw record pairs of every
     unmodeled object, so a same-format write loses nothing."""
     items, fills, opaque = [], [], []
+    unknown = 0
     flows = []
     lost_images = 0
     texts_lost = 0
@@ -1107,6 +1109,13 @@ def read_page(data, attachments=None, save_image=None):
                 items.append(("arrow", arrow))
             else:
                 opaque.append(_opaque_entry(hraw, braw))
+        else:
+            # a live object whose kind has no branch above: keep the
+            # record whole so a same-format round trip still returns
+            # it, and count it so the read report names it instead
+            # of dropping it silently
+            opaque.append(_opaque_entry(hraw, braw))
+            unknown += 1
     by_id = {s.id: s for kind, s in items if kind == "stroke"}
     for f in fills:
         target = f.get(5, [None])[0]
@@ -1131,7 +1140,7 @@ def read_page(data, attachments=None, save_image=None):
         baseline += meta["pitch"]
         items.append(("text", flow))
     items.reverse()         # the file lists topmost first
-    return items, opaque, lost_images, texts_lost
+    return items, opaque, lost_images, texts_lost, unknown
 
 
 def pdf_page_size(data, index=0):

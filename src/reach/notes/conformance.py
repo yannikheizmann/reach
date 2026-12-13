@@ -182,7 +182,7 @@ def build(outdir):
             "adapter": src_adapter,
             "fidelity": [e for e in rep.entries
                          if e["status"] != "exact"],
-            "summary": rep.summary(),
+            "read": rep.summary(),
             "verdict": verdict,
             "differences": diffs,
             "converted": os.path.relpath(out, outdir),
@@ -323,7 +323,7 @@ def build(outdir):
             "adapter": "goodnotes(real)",
             "fidelity": [e for e in rep_real.entries
                          if e["status"] != "exact"],
-            "summary": rep_real.summary(),
+            "read": rep_real.summary(),
             "verdict": "decoded",
             "differences": [],
             "converted": "real/written-back.goodnotes",
@@ -343,7 +343,7 @@ def _html(report):
             "<tr><td>%s</td><td>%s</td><td><strong>%s</strong></td>"
             "<td>%s</td><td>%s</td></tr>"
             % (r["source"], r["adapter"], r["verdict"],
-               r["summary"].replace("<", "&lt;"),
+               r["read"].replace("<", "&lt;"),
                "<br>".join(d.replace("<", "&lt;")
                            for d in r["differences"]) or "-"))
     return """<!doctype html><meta charset="utf-8">
@@ -358,7 +358,7 @@ rgba(42,0,0,.15)}code{background:#f6f4ee;padding:2px 5px;border-radius:3px}
 <strong>approximate</strong> means the listed differences; the fidelity
 column names what the conversion declared.</p>
 <table><thead><tr><th>source</th><th>adapter</th><th>verdict</th>
-<th>fidelity</th><th>differences</th></tr></thead><tbody>%s
+<th>read report</th><th>round-trip differences</th></tr></thead><tbody>%s
 </tbody></table>
 <p>Served project: <code>project/</code> (topics 01-06). Open each
 topic's notes shelf to compare the source with its conversion.</p>

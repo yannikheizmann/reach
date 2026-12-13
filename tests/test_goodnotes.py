@@ -31,6 +31,24 @@ class Units(unittest.TestCase):
                           for r in (b"a", b"bb", b"ccc"))
         self.assertEqual(wire.records(stream), [b"a", b"bb", b"ccc"])
 
+    def test_an_object_kind_with_no_branch_is_kept_not_dropped(self):
+        # a live record whose kind reach has no reader for must
+        # survive in opaque, and be counted so the report names it
+        def fake(_data):
+            return iter([(99, "u1", {}, b"header", b"body", {})])
+        real = archive._parse_objects
+        archive._parse_objects = fake
+        try:
+            items, opaque, _img, _txt, unknown = archive.read_page(b"")
+        finally:
+            archive._parse_objects = real
+        self.assertEqual(items, [])
+        self.assertEqual(unknown, 1)
+        self.assertEqual(len(opaque), 1)
+        self.assertEqual(opaque[0]["vendor"], "goodnotes")
+        self.assertEqual(opaque[0]["header"], "aGVhZGVy")
+        self.assertEqual(opaque[0]["body"], "Ym9keQ==")
+
     def test_lz4_raw_frame_round_trip(self):
         payload = b"the pen is heavier than the page " * 20
         blob = lz4.compress(payload)

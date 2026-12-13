@@ -56,11 +56,11 @@ def main(argv=None):
         report = build(target)
         print("conformance kit written to %s" % target)
         print("%-24s %-10s %-12s %s" % ("source", "adapter",
-                                        "verdict", "summary"))
+                                        "verdict", "read report"))
         for r in report:
             print("%-24s %-10s %-12s %s"
                   % (r["source"], r["adapter"], r["verdict"],
-                     r["summary"]))
+                     r["read"]))
         print("report: %s/report.html" % target)
         print("serve the project: reach %s/project --serve"
               % target)

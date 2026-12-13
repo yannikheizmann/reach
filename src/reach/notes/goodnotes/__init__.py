@@ -97,7 +97,8 @@ def read_document(path):
                     os.path.abspath(path)), fname), "wb") as f:
                 f.write(blob)
             return fname
-        items, opaque, images_lost, texts_lost = archive.read_page(
+        (items, opaque, images_lost, texts_lost,
+         unknown_kinds) = archive.read_page(
             data, attachments, save_image)
         lost_text += texts_lost
         lost_images += images_lost
@@ -260,6 +261,11 @@ def read_document(path):
     if lost_images:
         report.lost("images", "%d image(s) are not mapped yet"
                     % lost_images)
+    if unknown_kinds:
+        report.approx("unmapped objects", "%d object(s) of a kind "
+                      "reach has no branch for are kept verbatim; "
+                      "they survive a GoodNotes round trip and are "
+                      "lost in any other target" % unknown_kinds)
     report.exact("source", "the archive is kept in the lossless "
                  "bucket")
     doc["conversion"]["report"] = report.as_list()
