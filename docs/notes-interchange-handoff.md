@@ -44,8 +44,17 @@ The format, schema, adapters and test harness are in place. Start with
   all eight writers in a row (the words survive each step), ink across
   the canvas formats, ink through Markdown and back to GoodNotes, and a
   flow note onto a JSON Canvas board and back.
-- **233 tests** pass (was 181), including schema/model agreement, the
-  block layer, writer policy, canvas/flow, Markdown, Notion and chains.
+- **Twenty adapters**: the eight above plus HTML, Evernote ENEX,
+  draw.io, tldraw (read), InkML, SVG (write), DOCX/ODT/RTF (read),
+  EPUB (read) and Joplin JEX. The remaining native ink formats
+  (Notability, OneNote, reMarkable, Samsung, Noteful, Boox,
+  PencilKit, Saber, Nebo, Supernote) stay refused with the way in
+  named, because a reader built on an unverified guess is worse than
+  a clear refusal; the landscape doc names their public format
+  documentation and the tier they belong to.
+- **254 tests** pass (was 181), including schema/model agreement, the
+  block layer, writer policy, canvas/flow, Markdown, Notion, HTML,
+  ENEX, draw.io, tldraw, InkML, SVG, office, EPUB, JEX and chains.
 
 What the guarantee covers: **every component inventoried in
 `docs/notes-coverage.md` is either represented and mapped, or reported

@@ -221,3 +221,38 @@ is met, never left to be discovered. This is the contract the
 These strings are what a caller sees in `conversion.report` and in
 the `reach-notes` output; a test in `tests/test_notes_format.py`
 fails when a loss happens with no entry.
+
+## Adapters today
+
+Twenty formats, one canonical document. "read" and "write" are the
+capabilities the registry reports; every writer's limits are in
+`notes-adapters.md` and every conversion names them.
+
+| adapter | extensions | read | write |
+|---|---|---|---|
+| reachnotes | `.reachnotes` | yes | yes |
+| image | `.png`, `.jpg`, `.jpeg`, `.webp` | yes | no |
+| pdf | `.pdf` | yes | yes |
+| goodnotes | `.goodnotes` | yes | yes |
+| xournal | `.xopp`, `.xoj` | yes | yes |
+| excalidraw | `.excalidraw` | yes | yes |
+| markdown | `.md`, `.markdown` | yes | yes |
+| jsoncanvas | `.canvas` | yes | yes |
+| notion | `.zip` (export folder or zip) | yes | yes |
+| html | `.html`, `.htm` | yes | yes |
+| enex | `.enex` | yes | yes |
+| drawio | `.drawio` | yes | yes |
+| tldraw | `.tldr` | yes | no |
+| inkml | `.inkml` | yes | yes |
+| svg | `.svg` | no | yes |
+| docx, odt, rtf | office documents | yes | no |
+| epub | `.epub` | yes | no |
+| jex | `.jex` | yes | yes |
+
+Still refused, with the way in named in the error: Notability
+(`.ntb`, `.note`), OneNote (`.one`), reMarkable (`.rm`), Samsung
+Notes (`.sdocx`, `.sdoc`), Noteful, Boox, PencilKit, Saber, Nebo
+and Supernote. Their native formats are documented (most publicly,
+by reverse engineering) and each is a planned adapter; until one
+exists, the message says to export PDF, which every one of those
+apps can do and the PDF adapter reads every page of.

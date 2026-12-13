@@ -30,7 +30,11 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
-is available on this machine.
+is available on this machine: twenty formats today, from ink
+archives (GoodNotes, Xournal++, Xournal, Excalidraw) and canvases
+(JSON Canvas, draw.io, tldraw, SVG, PDF) to text notes (Markdown,
+HTML, Evernote, Joplin, Notion, Obsidian) and documents (DOCX, ODT,
+RTF, EPUB).
 
 ## The fidelity contract
 
