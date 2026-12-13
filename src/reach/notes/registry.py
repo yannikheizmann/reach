@@ -58,15 +58,26 @@ def detect(path):
                       for _r, _d, fs in os.walk(path) for f in fs)
         return by_name("notion" if has_csv else "markdown")
     ext = os.path.splitext(path)[1].lower()
-    for a in adapters():
-        if ext in a.extensions:
-            return a
-    with open(path, "rb") as f:
-        head = f.read(4096)
-    for a in adapters():
-        probe = getattr(a, "detect", None)
-        if probe and probe(head, path):
-            return a
+    cands = [a for a in adapters() if ext in a.extensions]
+    head = None
+    try:
+        with open(path, "rb") as f:
+            head = f.read(4096)
+    except OSError:
+        pass
+    # `.note` is three formats in one extension: let the content decide
+    if head is not None:
+        for a in cands:
+            probe = getattr(a, "detect", None)
+            if probe and probe(head, path):
+                return a
+    if cands:
+        return cands[0]
+    if head is not None:
+        for a in adapters():
+            probe = getattr(a, "detect", None)
+            if probe and probe(head, path):
+                return a
     return None
 
 

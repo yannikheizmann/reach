@@ -392,6 +392,25 @@ PDF backgrounds, images and audio are declared not mapped. The
 modern `.ntb` export (FlatBuffers) and Supernote's binary `.note`
 are refused with their route named (export PDF).
 
+### boox (read)
+
+Onyx Boox Notes: a zip rooted at `<noteId>/` with `note_info`
+(protobuf: title, page order, page size), `pageModel` entries,
+`point/<pageId>/...points` (all page strokes, each a 16-byte
+big-endian record with x, y, tilt, pressure and a cumulative time,
+indexed by a trailing table) and `shape/...zip` (nested zips of
+protobuf stroke metadata: UUID, ARGB colour, thickness, pen type,
+text). The reader follows the document's page order, keeps pressure
+and colour, maps the pen families, draws constant pens at their
+stored thickness, applies the published fits to fountain and marker
+(declared approximated), turns text boxes into text, and names what
+it does not map: page templates and background images (not in the
+file's reach), charcoal grain, and rich-text formatting. The `.note`
+extension is shared with Notability and Supernote, so detection
+reads the content: zip plus `note_info` here, zip plus
+`Session.plist` for Notability, and Supernote's binary signature
+refused with its route.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every

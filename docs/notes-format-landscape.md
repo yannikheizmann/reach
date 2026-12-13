@@ -47,7 +47,7 @@ exports feed all of them.
 | `.noteful` | Noteful | reverse-engineered, documented | — | — | planned, tier 2 |
 | `.sba`, `.sbn2` | Saber | open BSON | **now** | — | **adapter** |
 | `.note` | Supernote | raster only, vector in progress | — | — | planned, tier 3 (raster) |
-| `.note` | Onyx Boox | reverse-engineered, documented | — | — | planned, tier 2 |
+| `.note` | Onyx Boox | reverse-engineered, documented | **now** | — | **adapter** |
 | `.one` | OneNote | reverse-engineered, documented (MS-ONESTORE) | — | — | planned, tier 2 (read) |
 | `.pkdrawing` | Apple PencilKit | reverse-engineered | — | — | planned, tier 2 (read) |
 | `.nebo` | Nebo / MyScript | BINK codec, partially documented | — | — | tier 3 |

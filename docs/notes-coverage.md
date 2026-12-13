@@ -251,12 +251,13 @@ capabilities the registry reports; every writer's limits are in
 | remarkable | `.rm`, notebook folder | yes | no |
 | saber | `.sbn2`, `.sba` | yes | no |
 | notability | `.note` (classic), `.ntb` refused | yes | no |
+| boox | `.note` (zip + note_info), `.boox` | yes | no |
 
 Still refused, with the way in named in the error: Notability's
 modern `.ntb`, OneNote (`.one`), Samsung Notes (`.sdocx`, `.sdoc`),
-Noteful, Boox, PencilKit, Nebo and Supernote (whose `.note` is a
-different binary from Notability's). reMarkable, Saber and classic
-Notability joined the adapters above. Their native formats are documented (most publicly,
+Noteful, PencilKit, Nebo and Supernote (whose `.note` is a raster
+container read only through supernotelib today). reMarkable, Saber,
+classic Notability and Boox joined the adapters above. Their native formats are documented (most publicly,
 by reverse engineering) and each is a planned adapter; until one
 exists, the message says to export PDF, which every one of those
 apps can do and the PDF adapter reads every page of.

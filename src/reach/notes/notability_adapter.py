@@ -46,7 +46,8 @@ class Notability(Adapter):
 
     @staticmethod
     def detect(head, path):
-        return head.startswith(b"PK\x03\x04")
+        return head.startswith(b"PK\x03\x04") \
+            and b"Session.plist" in head
 
     def read(self, path):
         report = Report(self.name)
