@@ -44,17 +44,17 @@ The format, schema, adapters and test harness are in place. Start with
   all eight writers in a row (the words survive each step), ink across
   the canvas formats, ink through Markdown and back to GoodNotes, and a
   flow note onto a JSON Canvas board and back.
-- **Twenty-six adapters**: the eight first ones plus HTML, Evernote
+- **Twenty-seven adapters**: the eight first ones plus HTML, Evernote
   ENEX, draw.io, tldraw (read), InkML, SVG (write), DOCX/ODT/RTF
   (read), EPUB (read), Joplin JEX, reMarkable v6 (read), Saber
   (read), classic Notability (read), Onyx Boox (read) and Apple
-  PencilKit (read) and Wacom UIM (read). Still refused with the way in named: the modern
+  PencilKit (read), Wacom UIM (read) and modern Notability `.ntb` (read). Still refused with the way in named: the modern
   Notability `.ntb` (FlatBuffers), OneNote (`.one`), Samsung Notes
   (`.sdocx`), Noteful, Nebo and Supernote's raster container.
   A reader built on an unverified guess is worse than a clear
   refusal; the landscape doc names each format's public
   documentation and tier.
-- **272 tests** pass (was 181), including schema/model agreement, the
+- **275 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, HTML,
   ENEX, draw.io, tldraw, InkML, SVG, office, EPUB, JEX and chains.
 
@@ -124,7 +124,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **272 tests**; the codec matrix and the conformance kit
+- The suite passes **275 tests**; the codec matrix and the conformance kit
   include all eight writers. Neither result certifies the app's rendering or
   editability.
 

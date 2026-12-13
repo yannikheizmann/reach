@@ -25,6 +25,7 @@ INK_CASES = [
     ("boox/note.note", "boox"),
     ("pencilkit/ink.pkdrawing", "pencilkit"),
     ("uim/ink.uim", "uim"),
+    ("ntb/note.ntb", "ntb"),
 ]
 
 TEXT_CASES = [

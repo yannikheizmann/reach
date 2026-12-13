@@ -440,6 +440,22 @@ it declares what it does not map: the ink tree and views, input
 sensor channels, the knowledge graph, and compressed or JSON
 chunks (zlib and LZMA are attempted, then reported).
 
+### ntb (read)
+
+The modern Notability export: a stored zip whose `noteBundle` is a
+FlatBuffers op log. The reader walks the bundle without a schema
+(vtable field offsets, forward uoffsets, length-prefixed strings and
+vectors): operation tables name their type, type 15 adds a stroke,
+and a stroke table carries its tool, colour, base width and a point
+blob of fitted cubic Bézier chains with per-segment width
+multipliers, coordinates as f16 or f32. reach flattens each cubic at
+four samples per segment, keeps colour, widths and opacity, reads
+the title and page size when the document-metadata op is present,
+and declares what it does not map: op types with no reader (counted
+and named), text, images, PDF backgrounds, audio, and partial-erase
+masks. Control points are read as relative to each segment's start,
+which the report states as an inference.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every

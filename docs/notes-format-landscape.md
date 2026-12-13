@@ -42,7 +42,7 @@ exports feed all of them.
 | `.canvas` | JSON Canvas (Obsidian, and the open spec) | open spec | — | — | planned, tier 1 |
 | `.tldr` | tldraw | JSON, documented shape | — | read | planned, tier 1 |
 | `.rm` | reMarkable v6 / Paper Pro | reverse-engineered, documented | — | — | planned, tier 2 |
-| `.ntb`, `.note` | Notability (modern FlatBuffers, legacy zip) | reverse-engineered, documented | legacy now | — | **adapter** for legacy; `.ntb` planned |
+| `.ntb`, `.note` | Notability (modern FlatBuffers, legacy zip) | reverse-engineered, documented | **both now** | — | **adapters** |
 | `.sdocx` | Samsung Notes | reverse-engineered, documented | — | — | planned, tier 2 |
 | `.noteful` | Noteful | reverse-engineered, documented | — | — | planned, tier 2 |
 | `.sba`, `.sbn2` | Saber | open BSON | **now** | — | **adapter** |

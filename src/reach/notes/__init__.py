@@ -14,7 +14,7 @@ from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 jsoncanvas_adapter,
                 markdown_adapter,
                 notability_adapter, notion_adapter,
-                office_adapter,
+                ntb_adapter, office_adapter,
                 pencilkit_adapter,
                 remarkable_adapter, saber_adapter,
                 uim_adapter,

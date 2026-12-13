@@ -322,7 +322,7 @@ def _strip_groups(text):
 
 
 def _rtf(path, report):
-    """A small RTF reader: groups that are definitions are dropped,
+    r"""A small RTF reader: groups that are definitions are dropped,
     escapes and \'hh bytes decoded, then the text is split on \par
     and styled by the control words in effect."""
     raw = open(path, "rb").read().decode("latin-1")

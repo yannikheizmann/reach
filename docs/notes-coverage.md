@@ -224,7 +224,7 @@ fails when a loss happens with no entry.
 
 ## Adapters today
 
-Twenty-six formats, one canonical document. "read" and "write" are the
+Twenty-seven formats, one canonical document. "read" and "write" are the
 capabilities the registry reports; every writer's limits are in
 `notes-adapters.md` and every conversion names them.
 
@@ -254,15 +254,16 @@ capabilities the registry reports; every writer's limits are in
 | jex | `.jex` | yes | yes |
 | remarkable | `.rm`, notebook folder | yes | no |
 | saber | `.sbn2`, `.sba` | yes | no |
-| notability | `.note` (classic), `.ntb` refused | yes | no |
+| notability | `.note` (classic) | yes | no |
+| ntb | `.ntb` (modern Notability) | yes | no |
 | boox | `.note` (zip + note_info), `.boox` | yes | no |
 | pencilkit | `.pkdrawing` | yes | no |
 | uim | `.uim` | yes | no |
 
-Still refused, with the way in named in the error: Notability's
-modern `.ntb`, OneNote (`.one`), Samsung Notes (`.sdocx`, `.sdoc`),
-Noteful, Nebo and Supernote (whose `.note` is a raster container read
-only through supernotelib today). reMarkable, Saber, classic
+Still refused, with the way in named in the error: OneNote
+(`.one`), Samsung Notes (`.sdocx`, `.sdoc`), Noteful, Nebo and
+Supernote (whose `.note` is a raster container read only through
+supernotelib today). reMarkable, Saber, classic
 Notability, Boox and PencilKit joined the adapters above. Their native formats are documented (most publicly,
 by reverse engineering) and each is a planned adapter; until one
 exists, the message says to export PDF, which every one of those
