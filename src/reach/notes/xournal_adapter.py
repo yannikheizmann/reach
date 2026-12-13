@@ -18,6 +18,8 @@ import re
 import xml.etree.ElementTree as ET
 
 from . import model
+from . import policy
+from .policy import INK
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -88,6 +90,9 @@ class Xournal(Adapter):
     name = "xournal"
     extensions = (".xopp", ".xoj")
     capabilities = ("read", "write")
+    draws = INK
+    blocks = False
+    page_meta = ()
 
     @staticmethod
     def detect(head, path):
@@ -260,6 +265,7 @@ class Xournal(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = policy.prune(doc, self, report)
         root = ET.Element("xournal",
                           {"creator": "reach",
                            "fileversion": "4"})

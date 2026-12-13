@@ -17,6 +17,8 @@ import os
 import re
 
 from . import model
+from . import policy
+from .policy import INK
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -28,6 +30,9 @@ class Excalidraw(Adapter):
     name = "excalidraw"
     extensions = (".excalidraw",)
     capabilities = ("read", "write")
+    draws = INK
+    blocks = False
+    page_meta = ()
 
     @staticmethod
     def detect(head, path):
@@ -167,6 +172,7 @@ class Excalidraw(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = policy.prune(doc, self, report)
         base, ext = os.path.splitext(path)
         written = []
         for pno, page in enumerate(doc["pages"], 1):

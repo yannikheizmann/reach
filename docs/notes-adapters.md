@@ -172,6 +172,44 @@ PDF, and the PDF adapter imports it. A vendor adapter is a module
 of its own when a format is documented and its objects are worth
 carrying exactly.
 
+## Where a writer cannot follow
+
+Every adapter declares what it can draw, and `src/reach/notes/policy.py`
+enforces it before the writer sees the document:
+
+- `draws`: the element types the writer emits.
+- `blocks`: whether it has a block model.
+- `page_meta`: the page fields it keeps (`frontmatter`, `tags`,
+  `cover`, `icon`, `ruling`).
+
+`prune(doc, adapter, report)` returns the document the writer can
+actually draw and adds one `lost` entry per dropped element kind,
+per dropped block page and per dropped page field. A writer never
+meets an element it cannot draw, so no conversion can turn content
+into a blank page without saying so.
+
+| adapter | draws | blocks | page metadata |
+|---|---|---|---|
+| reachnotes | every type, verbatim | yes | all |
+| goodnotes | freedraw, path, rectangle, ellipse, diamond, line, arrow, text, image | no | none |
+| xournal | the same ink vocabulary | no | none |
+| excalidraw | the same ink vocabulary | no | none |
+| pdf | the same ink vocabulary | no | none |
+| image | nothing (the photo is the page) | no | none |
+
+The block layer is where the flow formats live. Until a writer
+grows a flow-to-canvas layout, a block-only document converted to
+one of those targets converts to pages that carry the paper and
+nothing else, and the report says `blocks: N block(s) on page 1: pdf
+has no block model`. That is a declared limitation, not a silent
+loss, and it is the next mapping to build (see the landscape doc's
+tier order).
+
+Foreign elements are handled in the same place: a writer that has
+the concept maps to it, one that has a near concept maps and
+declares the approximation, and one without either drops it by
+name. The mapping table below is the record of which is which.
+
 ## The completeness contract
 
 A universal format is judged by what it never loses. reachnotes

@@ -8,6 +8,7 @@ import json
 import os
 
 from . import model
+from . import policy
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -16,6 +17,9 @@ class Native(Adapter):
     name = "reachnotes"
     extensions = (".reachnotes",)
     capabilities = ("read", "write")
+    draws = None                      # every element type, verbatim
+    blocks = True
+    page_meta = ("frontmatter", "tags", "cover", "icon", "ruling")
 
     def read(self, path):
         with open(path, encoding="utf-8") as f:
@@ -39,6 +43,8 @@ class Native(Adapter):
 
     def write(self, doc, path):
         doc = model.validate(doc)
+        report = Report(self.name)
+        doc = policy.prune(doc, self, report)
         tmp = path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(doc, f, separators=(",", ":"))
@@ -52,6 +58,9 @@ register(Native())
 
 
 class Image(Adapter):
+    draws = ()
+    blocks = False
+    page_meta = ()
     """A photograph as a one-page note: the image is the page's
     background, the page takes the image's pixel size at 96 dpi.
     The source file stays beside the document (the background

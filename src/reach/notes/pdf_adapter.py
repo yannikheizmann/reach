@@ -28,6 +28,8 @@ import struct
 import zlib
 
 from . import model
+from . import policy
+from .policy import INK
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -392,6 +394,7 @@ def _background_elements(paper, page_no, save_dir, prefix):
 def write_pdf(doc, path):
     """Write the document as a PDF; returns a fidelity report."""
     report = Report("pdf")
+    doc = policy.prune(doc, PDFAdapter(), report)
     pdf = _PDF()
     pdf.add(b"<< /Type /Catalog /Pages 2 0 R >>")
     pages_obj = pdf.add(b"")          # patched below
@@ -1058,6 +1061,9 @@ class PDFAdapter(Adapter):
     name = "pdf"
     extensions = (".pdf",)
     capabilities = ("read", "write", "roundtrip-comments")
+    draws = INK
+    blocks = False
+    page_meta = ()
 
     def read(self, path):
         report = Report(self.name)

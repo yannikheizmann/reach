@@ -36,7 +36,7 @@ that consumes it; "writer" is what a write emits.
 | 21 | styled text run | yes | yes | now |
 | 1 | image / attachment | yes | yes | now |
 | 22 | connector (straight, elbow) | yes | yes | now |
-| other live kinds | anything the app writes that the reader has no branch for | **no** | no | **silent drop — must become opaque + reported** |
+| other live kinds | anything the app writes that the reader has no branch for | kept in `opaque` and counted | no | **fixed**: preserved and reported |
 | page paper | PDF paper per page | yes | yes | now |
 | document index, event log | open/import registration | yes | yes | now |
 | document id, page ids | uuid graph | yes | yes | now |

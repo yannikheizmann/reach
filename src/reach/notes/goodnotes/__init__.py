@@ -22,6 +22,8 @@ import uuid
 import zipfile
 
 from .. import model
+from .. import policy
+from ..policy import INK
 from .._draw import bounds_of
 from ..fidelity import Report
 from ..registry import Adapter, register
@@ -857,6 +859,7 @@ def _connector_records(p, e, pts):
 
 def write_document(doc, path):
     report = Report("goodnotes")
+    doc = policy.prune(doc, GoodNotes(), report)
     pages = doc["pages"]
     archive_pages = []
     lost_text = lost_paper = 0
@@ -1192,6 +1195,9 @@ class GoodNotes(Adapter):
     name = "goodnotes"
     extensions = (".goodnotes",)
     capabilities = ("read", "write")
+    draws = INK
+    blocks = False
+    page_meta = ()
 
     @staticmethod
     def detect(head, path):

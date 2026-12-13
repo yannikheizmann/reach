@@ -232,6 +232,65 @@ class Media(unittest.TestCase):
                                        "elements": [el(pen={"kind": 3})]}]})
 
 
+class WriterPolicy(unittest.TestCase):
+    """A target that cannot hold something says so, and the writer
+    never meets it: no blank page, no silent loss."""
+
+    def _doc(self):
+        return model.validate({
+            "type": model.KIND, "version": model.VERSION,
+            "pages": [{
+                "page": {"width": 800, "height": 1000},
+                "elements": [el(), el(id="a1", type="audio",
+                                      file="voice.m4a")],
+                "blocks": [{"type": "paragraph",
+                            "spans": [{"text": "a caption"}]}],
+                "frontmatter": {"course": "RCI"}, "tags": ["mpc"],
+                "ruling": "grid"}]})
+
+    def test_an_ink_writer_reports_what_it_cannot_draw(self):
+        from reach.notes import policy
+        from reach.notes.fidelity import Report
+        from reach.notes.xournal_adapter import Xournal
+
+        report = Report("xournal")
+        pruned = policy.prune(self._doc(), Xournal(), report)
+        lost = [e["capability"] for e in report.entries
+                if e["status"] == "lost"]
+        self.assertEqual(pruned["pages"][0]["elements"], [])
+        self.assertIn("elements", lost)
+        self.assertIn("blocks", lost)
+        self.assertIn("frontmatter", lost)
+        detail = " ".join(e["detail"] for e in report.entries
+                          if e["status"] == "lost")
+        self.assertIn("note", detail)
+        self.assertIn("audio", detail)
+
+    def test_the_native_writer_keeps_blocks_and_metadata(self):
+        from reach.notes import policy
+        from reach.notes.adapters import Native
+        from reach.notes.fidelity import Report
+
+        report = Report("reachnotes")
+        kept = policy.prune(self._doc(), Native(), report)
+        self.assertEqual(len(kept["pages"][0]["blocks"]), 1)
+        self.assertEqual(kept["pages"][0]["tags"], ["mpc"])
+        self.assertFalse([e for e in report.entries
+                          if e["status"] != "exact"])
+
+    def test_a_block_only_document_to_pdf_reports_lost_blocks(self):
+        d = model.validate(doc({"type": "heading", "level": 1,
+                                "spans": [{"text": "Only text"}]}))
+        tmp = tempfile.mkdtemp(prefix="reach-policy-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        out = os.path.join(tmp, "x.pdf")
+        report = notes.save(d, out, "pdf")
+        self.assertTrue(os.path.isfile(out))
+        self.assertTrue([e for e in report.entries
+                         if e["capability"] == "blocks"
+                         and e["status"] == "lost"])
+
+
 class VersionGate(unittest.TestCase):
     def test_a_version_one_document_is_refused(self):
         with self.assertRaises(model.NoteError) as ctx:
