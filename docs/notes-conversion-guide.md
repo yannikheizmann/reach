@@ -21,6 +21,11 @@ reach-notes "Lecture 3.reachnotes" "Lecture 3.xopp"
 
 # a chain works like any other conversion
 reach-notes "Lecture 3.goodnotes" "Lecture 3.pdf"
+
+# the text-note side
+reach-notes "My vault" my-vault.reachnotes      # a folder of .md
+reach-notes "Notion Export.zip" notion.reachnotes
+reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 ```
 
 The target's extension chooses the writer. `--to` and `--from`
@@ -62,12 +67,34 @@ and remaining checks.
 | `.pdf` | yes | yes | every page; images and text; reach's own PDFs round-trip exactly |
 | `.xopp` / `.xoj` | yes | yes | strokes, text, images; no shapes or arrows of its own |
 | `.excalidraw` | yes | yes | shapes, arrows, text, images, opacity; one canvas |
+| `.md` / `.markdown` | yes | yes | the whole block layer, spans, frontmatter; a folder is a vault |
+| `.canvas` | yes | yes | JSON Canvas: text, file, link and group nodes, edges |
+| Notion export folder / `.zip` | yes | yes | Markdown + CSV: pages, blocks, toggles, callouts, databases, page links |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |
 | `.ntb`, `.one`, `.rm`, `.sdoc` | refused | no | proprietary and undocumented; export to PDF first |
 
-GoodNotes pencil grain is flattened to ink, and an imported
-flowing paragraph is laid out by reach's own simple rules. Those
-are declared in the report, not hidden.
+What crosses families:
+
+- **A text note becomes a canvas note.** Blocks are laid out top to
+  bottom at the page width (`src/reach/notes/flow.py`) and written
+  as real text elements, so a Markdown note reached through
+  GoodNotes, Xournal++, Excalidraw, PDF or JSON Canvas still reads.
+  Wrapping and font metrics are reach's own, declared as an
+  approximation.
+- **A canvas note becomes text.** Text boxes become paragraphs,
+  sticky notes callouts, frames headings, images and media embeds,
+  in reading order; vector ink has no text equivalent and is
+  reported lost, never silently dropped.
+- **Notion is an export.** Views, formulas, rollups, relations and
+  synced blocks are computed by Notion and exist in no export;
+  covers and icons are dropped by it. Every Notion conversion says
+  so on the report.
+
+GoodNotes pencil grain is flattened to ink, a bodyless GoodNotes
+line is written as its stroke (connectors always carry the app's
+arrowhead), and an imported flowing paragraph is laid out by
+reach's own simple rules. Those are declared in the report, not
+hidden.
 
 ## Verifying a conversion
 
@@ -106,7 +133,10 @@ adapter registers a name, extensions, capabilities and `read` /
 - a row in the element matrix (`src/reach/notes/matrix.py`),
 - a fidelity test for every loss it claims,
 - a same-format round trip where the format allows one,
-- its section in the rulebook.
+- its section in the rulebook,
+- its `draws`, `blocks`, `page_meta` and `backgrounds` declarations,
+  which `policy.prune` enforces before the writer runs,
+- a chain test in `tests/test_chains.py` when it crosses families.
 
 The machine-readable document shape is
 [reachnotes.schema.json](reachnotes.schema.json). The test suite

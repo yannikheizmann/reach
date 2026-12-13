@@ -176,6 +176,12 @@ class Notion(Adapter):
                     "layout": "flow", "blocks": [db],
                     "tags": [], "frontmatter": None,
                     "metaSource": os.path.relpath(f, root)})
+        htmls = [os.path.join(b, n)
+                 for b, _d, ns in os.walk(root) for n in ns
+                 if n.lower().endswith((".html", ".htm"))]
+        if not pages and htmls:
+            raise model.NoteError("this is an HTML export; export again "
+                                  "as Markdown and CSV")
         if not pages:
             raise model.NoteError("the export holds no Markdown or CSV")
         with_csv = sum(1 for p in pages for b in p["blocks"]
@@ -188,6 +194,10 @@ class Notion(Adapter):
                       "not in any export")
         report.lost("covers and icons", "the Markdown/CSV export drops "
                     "page covers and icons")
+        if htmls:
+            report.approx("html pages", "%d HTML file(s) in the export "
+                          "are not read; the Markdown and CSV export "
+                          "carries the same pages" % len(htmls))
         doc = {"type": model.KIND, "version": model.VERSION,
                "title": os.path.basename(
                    os.path.normpath(path)).replace(".zip", "")

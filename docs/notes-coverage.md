@@ -191,3 +191,33 @@ relations, rollups, formulas, backlinks, plugin queries, Obsidian
 `.base` evaluation. Each gets one fidelity entry (`lost` or
 `approx` with a named capability) and keeps its source bytes in the
 lossless bucket, so a conversion always says what it could not do.
+
+## Conversion-time flags
+
+Every limitation below is reported with a named capability when it
+is met, never left to be discovered. This is the contract the
+`lost`/`approx` vocabulary carries.
+
+| limitation | where it is flagged |
+|---|---|
+| GoodNotes app state: starred pages, study sets | app-owned, not in the archive; nothing to flag |
+| a GoodNotes object kind the model has no branch for | `unmapped objects` (`approx`): kept verbatim, counted, survives a GoodNotes round trip, lost in other targets |
+| a GoodNotes line (no connector form) | `lines` (`approx`) on write: written as its stroke |
+| imports from another app that a text target cannot draw | `elements` (`lost`) per kind, per page |
+| blocks a canvas target cannot carry before layout | `layout` (`approx`): laid out as text boxes |
+| sticky notes and callouts on a plain text target | `notes as text` (`approx`): fill and icon lost |
+| page metadata a target has no field for | `frontmatter`, `tags`, `cover`, `icon`, `ruling` (`lost`) |
+| page backgrounds a target cannot embed | `background` (`lost`) |
+| Notion views, formulas, rollups, relations, synced blocks | `notion export` (`approx`) on read; `database` (`approx`) on write: "Notion's views do not survive" |
+| Notion covers and icons | `covers and icons` (`lost`) |
+| an HTML Notion export read as Markdown | `html pages` (`approx`) or a refusal naming the way in |
+| Obsidian `.base` files, plugin queries, other attachments | `attachments` (`approx`): left beside the notes, not evaluated |
+| a plain line or vector ink entering Markdown | `elements` (`lost`) |
+| PDF as a reading source | geometry is reconstructed, ids and pressure inferred (`approx`) |
+| GoodNotes pencil grain | `pencils`/`strokes` (`approx`): flat ink |
+| flowing paragraphs laid out by reach | `flow text` (`approx`): wrap is ours |
+| a text note written as sibling files (multi-page `.md`) | `pages` (`approx`): named files beside the first |
+
+These strings are what a caller sees in `conversion.report` and in
+the `reach-notes` output; a test in `tests/test_notes_format.py`
+fails when a loss happens with no entry.

@@ -680,6 +680,14 @@ class Markdown(Adapter):
                         files.append(os.path.join(root, name))
                     elif name.lower().endswith(".canvas"):
                         boards.append(os.path.join(root, name))
+            others = []
+            for base, dirs, names in os.walk(path):
+                dirs[:] = sorted(d for d in dirs
+                                 if not d.startswith("."))
+                for name in sorted(names):
+                    if not name.lower().endswith(
+                            (".md", ".markdown", ".canvas")):
+                        others.append(os.path.join(base, name))
             for f in files:
                 with open(f, encoding="utf-8", errors="replace") as fh:
                     text = fh.read()
@@ -711,6 +719,11 @@ class Markdown(Adapter):
             report.exact("pages", "%d note(s): %d markdown as flow "
                          "pages, %d canvas board(s) as canvas pages"
                          % (len(pages), len(files), len(boards)))
+            if others:
+                report.approx("attachments", "%d other file(s) stay "
+                              "beside the notes: images and papers are "
+                              "referenced by name; .base and plugin "
+                              "files are not evaluated" % len(others))
             report.approx("page size", "flow pages carry no sheet; "
                           "a canvas target lays them out")
             return model.stamp(model.validate(doc), self.name,
