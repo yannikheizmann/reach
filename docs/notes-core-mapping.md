@@ -123,11 +123,11 @@ Page: `layout` (`canvas` or `flow`), `page` size, `background`
 
 | vendor object | canonical | writer behaviour |
 |---|---|---|
-| line block | `freedraw` with stored widths, pressure, colour | writer goal |
-| SceneInfo paper | page size, `ruling` | writer goal |
-| layers/groups | `layer`, `z`, `group` | flattened on read; payload |
-| template art | `background`/`ruling` | declared lost; payload |
-| block kinds with no reader | `opaque`/payload | counted |
+| line block | `freedraw` with stored widths, pressure, colour | writer implemented |
+| SceneInfo paper | page size, `ruling` | writer implemented |
+| layers/groups | `layer`, `z`, `group` | flattened on read; sidecar keeps the document |
+| template art | `background`/`ruling` | ruling written; art declared lost, sidecar keeps the document |
+| block kinds with no reader | `opaque` | counted; sidecar keeps the document |
 
 ### Onyx Boox
 
@@ -293,7 +293,8 @@ page-scoped canonical JSON; the reader restores it by id.
 | classic Notability | sidecar | implemented |
 | modern Notability `.ntb` | sidecar | implemented |
 | Samsung Notes `.sdocx` | sidecar | implemented |
-| reMarkable, Boox, PencilKit | sidecar | writer goal; sidecar immediately |
+| reMarkable v6 | sidecar | implemented |
+| Boox, PencilKit | sidecar | writer goal; sidecar immediately |
 
 The fallback is implemented in `registry.save`: if a writer cannot
 embed the payload, `<output>.reachmeta.json` records the dropped
@@ -303,9 +304,9 @@ it is reliable when the pair travels together.
 
 ## 6. Gaps this inventory names
 
-- Four core formats have no writer: image, reMarkable, Boox,
-  PencilKit. Both Notability formats and Samsung Notes now write and
-  ask for the sidecar when their visible form is partial.
+- Three core formats have no writer: image, Boox, PencilKit. Both
+  Notability formats, Samsung Notes and reMarkable now write and ask
+  for the sidecar when their visible form is partial.
 - Four core formats have no reader and no writer: OneNote,
   Supernote, Nebo, Noteful.
 - Every core writer now has a payload path: Markdown and SVG embed,

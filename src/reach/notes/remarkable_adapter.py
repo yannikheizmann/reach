@@ -18,8 +18,10 @@ palette when a stroke only names a pen colour.
 import json
 import os
 import struct
+import uuid
 
-from . import model
+from . import model, policy
+from ._draw import arrow_head_strokes, outline
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -252,15 +254,76 @@ def parse_rm(data):
 class Remarkable(Adapter):
     name = "remarkable"
     extensions = (".rm",)
-    capabilities = ("read",)
-    draws = ()
+    capabilities = ("read", "write")
+    draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
+             "line", "arrow")
     blocks = False
-    page_meta = ()
+    page_meta = ("ruling",)
     backgrounds = ()
 
     @staticmethod
     def detect(head, path):
         return head.startswith(HEADER)
+
+    def write(self, doc, path):
+        report = Report(self.name)
+        doc = policy.prune(doc, self, report)
+        pages = doc["pages"]
+        title = doc.get("title") or "reach notebook"
+        if os.path.isdir(path) or not path.lower().endswith(".rm"):
+            os.makedirs(path, exist_ok=True)
+            ids = []
+            for pi, page in enumerate(pages, 1):
+                pid = str(uuid.uuid4())
+                ids.append((pid, page))
+                with open(os.path.join(path, pid + ".rm"), "wb") as f:
+                    f.write(_rm_page_bytes(page))
+            content = {
+                "visibleName": title,
+                "cPages": {"pages": [
+                    {"id": pid,
+                     "template": {"value": _template(page)}}
+                    for pid, page in ids]},
+            }
+            with open(os.path.join(path, ".content"), "w",
+                      encoding="utf-8") as f:
+                json.dump(content, f)
+            with open(os.path.join(path, ".metadata"), "w",
+                      encoding="utf-8") as f:
+                json.dump({"visibleName": title,
+                           "type": "DocumentType"}, f)
+        else:
+            with open(path, "wb") as f:
+                f.write(_rm_page_bytes(pages[0]))
+            if len(pages) > 1:
+                report.lost("pages", "%d page(s) beyond the first: one "
+                            ".rm file is one page" % (len(pages) - 1))
+                report.needs_sidecar = True
+        strokes = sum(len([e for e in p["elements"]
+                           if e["type"] in ("freedraw", "path",
+                                            "rectangle", "ellipse",
+                                            "diamond", "line", "arrow")])
+                      for p in pages)
+        report.exact("pages", "%d page(s), %d stroke(s)" % (len(pages),
+                                                           strokes))
+        report.approx("palette", "a stroke carries rgba, so the colour "
+                      "is exact; the pen enum is a family name")
+        if any(p.get("ruling") for p in pages):
+            report.exact("ruling", "%d page template(s) written as "
+                         "the notebook template" % len(
+                             [p for p in pages if p.get("ruling")]))
+        channels = any(e.get("widths") or e.get("pressures")
+                       or e.get("tilts") for p in pages
+                       for e in p["elements"])
+        shaped = any(e["type"] not in ("freedraw", "path")
+                     or e.get("closed") for p in pages
+                     for e in p["elements"])
+        if channels or shaped:
+            report.needs_sidecar = True
+            report.approx("channels", "the point record stores width "
+                          "and pressure; exact channels and shape types "
+                          "ride in the sidecar")
+        return report
 
     def read(self, path):
         report = Report(self.name)
@@ -380,5 +443,117 @@ def _page(rm, template, report):
             "layout": "canvas", "background": None,
             "ruling": ruling, "elements": elements}
 
+
+def _varuint(n):
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        out.append(b | (0x80 if n else 0))
+        if not n:
+            return bytes(out)
+
+
+def _tag(index, kind):
+    return _varuint(index << 4 | kind)
+
+
+def _block(kind, minv, cur, payload):
+    return struct.pack("<I", len(payload)) + bytes([0, minv, cur, kind]) \
+        + payload
+
+
+def _crdt(part1, part2):
+    return bytes([part1]) + _varuint(part2)
+
+
+def _scene_info(width, height):
+    payload = _tag(5, 0xC) + struct.pack("<I", 8) \
+        + struct.pack("<II", int(width), int(height))
+    return _block(0x0D, 0, 1, payload)
+
+
+def _line_block(tool, colour, points, rgba):
+    payload = _tag(1, 0xF) + _crdt(0, 1)
+    payload += _tag(2, 0xF) + _crdt(1, 2)
+    payload += _tag(3, 0xF) + _crdt(0, 0)
+    payload += _tag(4, 0xF) + _crdt(0, 0)
+    payload += _tag(5, 0x4) + struct.pack("<I", 0)
+    inner = bytes([0x03])
+    inner += _tag(1, 0x4) + struct.pack("<I", tool)
+    inner += _tag(2, 0x4) + struct.pack("<I", colour)
+    inner += _tag(3, 0x8) + struct.pack("<d", 2.0)
+    inner += _tag(4, 0x4) + struct.pack("<f", 0.0)
+    pts = b"".join(struct.pack("<ffHHBB", x, y, 0, w, 0, p)
+                   for x, y, w, p in points)
+    inner += _tag(5, 0xC) + struct.pack("<I", len(pts)) + pts
+    inner += _tag(6, 0xF) + _crdt(0, 1)
+    if rgba is not None:
+        r, g, b, a = rgba
+        packed = (a << 24) | (r << 16) | (g << 8) | b
+        inner += _tag(8, 0x4) + struct.pack("<I", packed)
+    payload += _tag(6, 0xC) + struct.pack("<I", len(inner)) + inner
+    return _block(0x05, 2, 2, payload)
+
+
+def _hex_rgba(value):
+    if not (isinstance(value, str) and value.startswith("#")
+            and len(value) == 7):
+        return None
+    try:
+        return (int(value[1:3], 16), int(value[3:5], 16),
+                int(value[5:7], 16), 255)
+    except ValueError:
+        return None
+
+
+def _tool(e):
+    kind = ((e.get("pen") or {}).get("kind") or "").lower()
+    if "highlighter" in kind:
+        return 4
+    return {"paintbrush": 0, "pencil": 2, "fineliner": 6,
+            "ballpoint": 8, "marker": 10,
+            "mechanical-pencil": 12}.get(kind, 6)
+
+
+def _line_for(e, pts):
+    rgba = _hex_rgba(e.get("strokeColor"))
+    colour = 0
+    points = []
+    widths = e.get("widths") or []
+    pressures = e.get("pressures") or []
+    base = float(e.get("strokeWidth") or 2.0)
+    for i, (x, y) in enumerate(pts):
+        w = widths[i] if i < len(widths) else base
+        p = pressures[i] if i < len(pressures) else 0.5
+        points.append((float(x), float(y),
+                       max(0, min(65535, int(round(w * 4)))),
+                       max(0, min(255, int(round(p * 255))))))
+    return _line_block(_tool(e), colour, points, rgba)
+
+
+def _rm_page_bytes(page):
+    out = HEADER
+    out += _scene_info(page["page"]["width"], page["page"]["height"])
+    for e in page["elements"]:
+        pts = outline(e)
+        if len(pts) >= 2:
+            out += _line_for(e, pts)
+        if e["type"] == "arrow":
+            for head in arrow_head_strokes(pts, e.get("strokeWidth")):
+                if len(head) >= 2:
+                    out += _line_for(e, head)
+    return out
+
+
+def _template(page):
+    ruling = (page.get("ruling") or "").lower()
+    if "dot" in ruling:
+        return "P Dots S"
+    if "line" in ruling or "rule" in ruling:
+        return "P Lines"
+    if "grid" in ruling or "graph" in ruling:
+        return "P Grid"
+    return "P Blank"
 
 register(Remarkable())

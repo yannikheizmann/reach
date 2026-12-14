@@ -31,12 +31,12 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
 is available on this machine: seventeen core adapters today, all 17
-read and 13 write. They cover ink archives (GoodNotes, Xournal++,
+read and 14 write. They cover ink archives (GoodNotes, Xournal++,
 Xournal, Excalidraw), canvases (JSON Canvas, PDF, SVG), text notes
 (Markdown, Evernote, Notion, Obsidian) and e-ink or tablet formats
 (Notability, Samsung, reMarkable, Boox, PencilKit).
 
-Not every format is a target. Four core adapters are read-only. The
+Not every format is a target. Three core adapters are read-only. The
 element matrix in `notes-coverage.md` states which object reaches
 which writer: every element kind now reaches every core writer in
 some form, with text and images carried as blocks or embeds by the
@@ -88,7 +88,7 @@ and remaining checks.
 | Notion export folder / `.zip` | yes | yes | Markdown + CSV: pages, blocks, toggles, callouts, databases, page links |
 | `.enex` | yes | yes | Evernote: notes, tags, timestamps, resources extracted and re-embedded |
 | `.svg` | yes | yes | a print target: paths, shapes, text, images, arrow heads; reach's own SVG round-trips exactly through embedded metadata, foreign SVG reads approximately |
-| `.rm` | yes | no | reMarkable v6: pages, strokes with stored widths, pressure, colours, templates as ruling |
+| `.rm` | yes | yes | reMarkable v6: pages, strokes with stored widths, pressure, colours, templates as ruling; partial visible form asks for the sidecar |
 | Notability classic `.note` | yes | yes | zip + Session.plist: strokes, widths, colours; a partial visible form asks for the sidecar |
 | Onyx Boox `.note` | yes | no | zip + note_info: strokes, widths, colours |
 | `.ntb` | yes | yes | modern Notability: FlatBuffers op log, Bézier strokes; partial visible form asks for the sidecar |

@@ -38,12 +38,12 @@ and [the core mapping inventory](notes-core-mapping.md).
   elements, and placement and pen channels (z, layer, group, pen,
   pressures, tilts, arrowheads, labels). A v1 document is refused by
   name.
-- **Thirteen writers**: `.reachnotes`, GoodNotes, Xournal++,
+- **Fourteen writers**: `.reachnotes`, GoodNotes, Xournal++,
   Excalidraw, PDF, Markdown, JSON Canvas, Notion (export folder or
   zip), Evernote ENEX, SVG, classic Notability, modern Notability
-  `.ntb` and Samsung Notes `.sdocx`. The other four core adapters are
-  read-only. SVG reads its own output exactly through embedded
-  metadata and foreign SVG approximately.
+  `.ntb`, Samsung Notes `.sdocx` and reMarkable v6. The other three
+  core adapters are read-only. SVG reads its own output exactly
+  through embedded metadata and foreign SVG approximately.
 - **Nothing drops silently.** Every writer declares `draws`, `blocks`,
   `page_meta` and `backgrounds`; `policy.prune` hands it a document
   without the rest and adds one entry per dropped kind, block page,
@@ -64,7 +64,7 @@ and [the core mapping inventory](notes-core-mapping.md).
   (the words survive each step), ink across the canvas formats, ink
   through Markdown and back to GoodNotes, and a flow note onto a JSON
   Canvas board and back.
-- **Seventeen core adapters**, 17 readers and 13 writers. The
+- **Seventeen core adapters**, 17 readers and 14 writers. The
   readers are `.reachnotes`, image, PDF, GoodNotes, Xournal++/
   Xournal, Excalidraw, Markdown, JSON Canvas, Notion, Evernote
   ENEX, SVG, reMarkable v6, classic Notability, modern Notability
@@ -74,7 +74,7 @@ and [the core mapping inventory](notes-core-mapping.md).
   older Samsung `.sdoc`. A reader built on an unverified guess is
   worse than a clear refusal; the landscape doc names each format's
   public documentation and tier.
-- **269 tests** pass (was 181), including schema/model agreement, the
+- **271 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
   JSON Canvas, SVG and chains.
 
@@ -88,9 +88,9 @@ blocks), and destination-app import/editing for the other vendors.
 ### What crosses, and what does not
 
 The guarantee is fidelity reporting, not universal conversion. Of the
-17 core adapters, 17 read and 13 write; four formats cannot be a
+17 core adapters, 17 read and 14 write; three formats cannot be a
 target yet. The element matrix (`reach-notes matrix`) writes fourteen
-canvas features through the thirteen writers that can read back. Every
+canvas features through the fourteen writers that can read back. Every
 element kind now reaches every writer in some form: strokes, shapes,
 lines, arrows and opacity are 10/10; text and images are 7/10 as
 elements and 10/10 once the block writers carry them as paragraphs or
@@ -193,7 +193,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **269 tests**; the codec matrix and the conformance kit
+- The suite passes **271 tests**; the codec matrix and the conformance kit
   include all fourteen writers. Neither result certifies the app's rendering or
   editability.
 

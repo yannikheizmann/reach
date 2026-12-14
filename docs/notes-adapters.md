@@ -283,7 +283,7 @@ applied as a bounding box, and CSS or unsupported elements are
 declared. One SVG is one drawing; further pages and media without an
 SVG form are declared.
 
-### remarkable (read)
+### remarkable (read, write)
 
 reMarkable v6 (`.rm`): one file is one page of length-prefixed
 tagged blocks; strokes are line blocks whose points carry x, y,
@@ -299,6 +299,14 @@ read into an `objects` loss. A notebook folder is read through its
 (visible name); a template becomes the page's ruling name, its drawn
 art is declared lost, as are layers and groups, which are flattened
 into paint order.
+
+Writing produces a v6 notebook folder: a `.content` page order with
+the ruling template, `.metadata`, and one `<uuid>.rm` page per
+canonical page. A stroke is a line block with per-point width and
+pressure, rgba colour, pen family and stored widths; shapes become
+their outlines, arrow heads two short curves. A single `.rm` path
+holds one page and asks for the sidecar; exact channels, shape types,
+text, images, metadata and extra pages ride there.
 
 ### notability (read, write)
 
@@ -466,6 +474,7 @@ named `lost`.
 | notability | freedraw, path, rectangle, ellipse, diamond, line, arrow as curves | no | none | none |
 | ntb | freedraw, path, rectangle, ellipse, diamond, line, arrow as curves | no | none | none |
 | sdocx | freedraw, path, rectangle, ellipse, diamond, line, arrow as strokes | no | none | none |
+| remarkable | freedraw, path, rectangle, ellipse, diamond, line, arrow as v6 lines | no | none | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`
