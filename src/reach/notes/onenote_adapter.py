@@ -100,6 +100,11 @@ def _magic_ext(data):
     return ".bin"
 
 
+
+def _guid(identity):
+    match = re.search(r"\(([^,]+),", identity or "")
+    return match.group(1).strip() if match else ""
+
 class OneNote(Adapter):
     name = "onenote"
     extensions = (".one",)
@@ -130,93 +135,111 @@ class OneNote(Adapter):
                 "%s: OneNote reader failed: %s. The section may use "
                 "a store shape this reader does not cover; export it "
                 "as PDF from OneNote." % (os.path.basename(path), exc))
-        title = os.path.splitext(os.path.basename(path))[0]
+        groups = {}
+        page_guids = []
+        section_title = ""
         for obj in props:
-            if obj.get("type") == "jcidPageMetaData":
-                got = _decode(_props(obj).get("CachedTitleString"))
-                if got:
-                    title = got
-                    break
-        blocks = []
-        images = 0
-        embedded = 0
-        tables = 0
-        seen = set()
-        for obj in props:
+            guid = _guid(obj.get("identity"))
+            groups.setdefault(guid, []).append(obj)
             kind = obj.get("type")
-            if kind in TEXT_TYPES:
-                p = _props(obj)
-                if "RichEditTextUnicode" in p:
-                    text = _decode(p.get("RichEditTextUnicode"))
-                else:
-                    text = _decode(p.get("TextExtendedAscii"), True)
-                if not text or text in seen:
-                    continue
-                seen.add(text)
-                blocks.append({"id": "onenote-text-%d" % (len(blocks) + 1),
-                               "type": "paragraph",
-                               "spans": [{"text": text}]})
-            elif kind in IMAGE_TYPES:
-                p = _props(obj)
-                data = p.get("PictureContainer")
-                if isinstance(data, list):
-                    for ref in data:
-                        entry = files.get(str(ref)) or {}
-                        data = entry.get("content")
-                        if data:
-                            break
-                if isinstance(data, bytes) and data:
-                    ext = _magic_ext(data)
-                    name = "%s-image%d%s" % (
-                        os.path.splitext(os.path.basename(path))[0],
-                        images + 1, ext)
-                    with open(os.path.join(
-                            os.path.dirname(os.path.abspath(path)),
-                            name), "wb") as f:
-                        f.write(data)
-                    images += 1
+            if kind == "jcidPageNode" and guid not in page_guids:
+                page_guids.append(guid)
+            if kind == "jcidSectionMetaData":
+                section_title = _decode(
+                    _props(obj).get("SectionDisplayName"))
+        if not page_guids:
+            page_guids = [None]
+        pages = []
+        images = embedded = tables = 0
+        text_count = 0
+        for number, guid in enumerate(page_guids, 1):
+            objs = groups.get(guid, []) if guid else list(props)
+            meta = next((o for o in objs
+                         if o.get("type") == "jcidPageMetaData"), None)
+            page_title = _decode(
+                _props(meta).get("CachedTitleString")) if meta else ""
+            blocks = []
+            seen = set()
+            for obj in objs:
+                kind = obj.get("type")
+                if kind in TEXT_TYPES:
+                    p = _props(obj)
+                    if "RichEditTextUnicode" in p:
+                        text = _decode(p.get("RichEditTextUnicode"))
+                    else:
+                        text = _decode(p.get("TextExtendedAscii"), True)
+                    if not text or text in seen:
+                        continue
+                    seen.add(text)
+                    text_count += 1
                     blocks.append({
-                        "id": "onenote-image-%d" % images,
-                        "type": "embed", "kind": "image",
-                        "file": name,
-                        "caption": _decode(p.get("ImageAltText"))})
-            elif kind in FILE_TYPES:
-                p = _props(obj)
-                data = p.get("EmbeddedFileContainer")
-                if isinstance(data, bytes) and data:
-                    name = _decode(p.get("EmbeddedFileName")) \
-                        or "onenote-file-%d.bin" % (embedded + 1)
-                    if os.path.basename(name) != name:
-                        name = "onenote-file-%d.bin" % (embedded + 1)
-                    with open(os.path.join(
-                            os.path.dirname(os.path.abspath(path)),
-                            name), "wb") as f:
-                        f.write(data)
-                    embedded += 1
-                    blocks.append({
-                        "id": "onenote-file-%d" % embedded,
-                        "type": "embed", "kind": "file",
-                        "file": name})
-            elif kind == "jcidTableNode":
-                tables += 1
-        if not blocks:
+                        "id": "onenote-text-%d-%d" % (number,
+                                                      len(blocks) + 1),
+                        "type": "paragraph",
+                        "spans": [{"text": text}]})
+                elif kind in IMAGE_TYPES:
+                    p = _props(obj)
+                    data = p.get("PictureContainer")
+                    if isinstance(data, list):
+                        for ref in data:
+                            entry = files.get(str(ref)) or {}
+                            data = entry.get("content")
+                            if data:
+                                break
+                    if isinstance(data, bytes) and data:
+                        ext = _magic_ext(data)
+                        name = "%s-p%d-image%d%s" % (
+                            os.path.splitext(os.path.basename(path))[0],
+                            number, images + 1, ext)
+                        with open(os.path.join(
+                                os.path.dirname(os.path.abspath(path)),
+                                name), "wb") as f:
+                            f.write(data)
+                        images += 1
+                        blocks.append({
+                            "id": "onenote-image-%d" % images,
+                            "type": "embed", "kind": "image",
+                            "file": name,
+                            "caption": _decode(p.get("ImageAltText"))})
+                elif kind in FILE_TYPES:
+                    p = _props(obj)
+                    data = p.get("EmbeddedFileContainer")
+                    if isinstance(data, bytes) and data:
+                        name = _decode(p.get("EmbeddedFileName")) \
+                            or "onenote-file-%d.bin" % (embedded + 1)
+                        if os.path.basename(name) != name:
+                            name = "onenote-file-%d.bin" % (embedded + 1)
+                        with open(os.path.join(
+                                os.path.dirname(os.path.abspath(path)),
+                                name), "wb") as f:
+                            f.write(data)
+                        embedded += 1
+                        blocks.append({
+                            "id": "onenote-file-%d" % embedded,
+                            "type": "embed", "kind": "file",
+                            "file": name})
+                elif kind == "jcidTableNode":
+                    tables += 1
+            pages.append({
+                "page": {"width": 612, "height": 792},
+                "layout": "flow", "blocks": blocks,
+                "frontmatter": {"oneNoteTitle": page_title} if page_title
+                else {"oneNoteTitle": "Untitled"}})
+        if not any(p["blocks"] for p in pages):
             raise model.NoteError("the section holds no text or images "
                                   "this reader maps")
-        page = {"page": {"width": 612, "height": 792},
-                "layout": "flow", "blocks": blocks,
-                "frontmatter": {"oneNoteType":
-                                "section" if props else "unknown"}}
+        title = section_title or (
+            pages[0].get("frontmatter") or {}).get("oneNoteTitle") \
+            or os.path.splitext(os.path.basename(path))[0]
         doc = {"type": model.KIND, "version": model.VERSION,
-               "title": title, "pages": [page]}
-        report.exact("text", "%d paragraph(s)" % (
-            sum(1 for b in blocks if b["type"] == "paragraph")))
+               "title": title, "pages": pages}
+        report.exact("pages", "%d page(s)" % len(pages))
+        report.exact("text", "%d paragraph(s)" % text_count)
         if images:
             report.exact("images", "%d image(s) extracted" % images)
         if embedded:
             report.exact("files", "%d embedded file(s) extracted"
                          % embedded)
-        report.lost("page structure", "pages are read as one flow "
-                    "document; the OneNote page graph is not mapped")
         report.lost("ink", "OneNote ISF ink is not mapped yet")
         if tables:
             report.lost("tables", "%d table(s) are not mapped" % tables)
@@ -225,7 +248,6 @@ class OneNote(Adapter):
         return model.stamp(model.validate(doc), self.name,
                            os.path.basename(path), raw,
                            report.as_list()), report
-
     def write(self, doc, path):
         report = Report(self.name)
         conv = doc.get("conversion") or {}

@@ -281,7 +281,7 @@ do not show.
 | image node | embed block and extracted file | reader implemented |
 | embedded-file node | embed block and extracted file | reader implemented |
 | table node | table block | declared unread |
-| page graph, page metadata | page order and titles | read as one flow document; the graph is not mapped |
+| page graph, page metadata | page order and titles | grouped by page node GUID; titles kept in `frontmatter` |
 | ISF ink | strokes | declared unread |
 | other property sets | `opaque`/payload | counted and reported |
 

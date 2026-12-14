@@ -19,6 +19,12 @@ class OneNote(unittest.TestCase):
 
     def test_text_and_title_from_a_real_section(self):
         doc, report = notes.load(self.path, "onenote")
+        self.assertEqual(len(doc["pages"]), 2)
+        self.assertEqual(doc["title"], "Note 1")
+        self.assertEqual(doc["pages"][0]["frontmatter"]["oneNoteTitle"],
+                         "Note 1")
+        self.assertEqual(doc["pages"][1]["frontmatter"]["oneNoteTitle"],
+                         "Note 2")
         blocks = doc["pages"][0]["blocks"]
         self.assertTrue(blocks)
         text = " ".join(sp.get("text", "") for b in blocks
@@ -27,7 +33,7 @@ class OneNote(unittest.TestCase):
         self.assertIn("Note 1", text)
         caps = {(e["capability"], e["status"]) for e in report.entries}
         self.assertIn(("text", "exact"), caps)
-        self.assertIn(("page structure", "lost"), caps)
+        self.assertIn(("pages", "exact"), caps)
         self.assertIn(("ink", "lost"), caps)
 
     def test_detection_is_the_section_guid(self):
