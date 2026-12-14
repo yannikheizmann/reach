@@ -90,3 +90,12 @@ them, and the report names them. No owner-app acceptance is claimed.
 Same-format input for all nine formats now re-emits the original bytes
 exactly when the document still carries its source. That is the
 metadata guarantee for every remaining unread vendor object.
+
+## Owner-app acceptance
+
+Format conformance and owner-app acceptance are separate claims. The
+first is tested here; the second needs the real application. The current
+results are in `notes-app-acceptance.md`: PencilKit is accepted by
+Apple's framework after an encoder fix, GoodNotes had a concrete missing
+archive member that is now written, and OneNote for Mac does not open a
+local `.one` section at all.

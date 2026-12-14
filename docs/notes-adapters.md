@@ -143,8 +143,11 @@ uncompressed `bv4-` frame, plain typed text as an RTF text box,
 images as attachments
 with their placement matrix, and the paper PDF embedded as page paper.
 Exports include a fresh document UUID in the notebook creation event,
-the schema version, and events and indexes for page and attachment members.
-GoodNotes app import is verified separately from reach's round trip.
+the schema version, events and indexes for page and attachment members,
+a per-page `search/<pageId>` record, `index.search.pb` and a
+`thumbnail.jpg`, which the app importer looks up. The first import
+attempt failed on a missing member; the current result is recorded in
+`notes-app-acceptance.md`.
 A connector variant the published
 format does not describe stays in the opaque bucket rather than
 being guessed at, so a same-format round trip keeps its bytes. A
@@ -383,10 +386,16 @@ see: a partially erased stroke reads in full.
 
 Writing builds a drawing with one ink per colour and opacity, then
 one stroke per element whose path carries location, force, azimuth
-and altitude per point plus a constant width. Shapes become outline
-strokes and arrow heads two short curves. Exact per-point widths,
-shape types, text, images and extra pages ask for the sidecar;
-same-format input re-emits the original bytes.
+and altitude per point plus a constant width. Every one of the eleven
+channels is assigned exactly once, either per point or in the constant
+block, with native defaults for the ones reach has no value for. Stroke
+and drawing CRDT envelopes, replica and clock fields, and the render
+bounds message are written too; Apple's own `PKDrawing` rejects the
+archive without them. Shapes become outline strokes and arrow heads
+two short curves. Exact per-point widths, shape types, text, images
+and extra pages ask for the sidecar; same-format input re-emits the
+original bytes. `tests/tools/pkaccept` loads the result with Apple's
+framework; see `notes-app-acceptance.md`.
 
 ### ntb (read, write)
 

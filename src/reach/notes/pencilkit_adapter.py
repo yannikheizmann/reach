@@ -287,21 +287,17 @@ class PencilKit(Adapter):
                 continue
             inks.append(_ink_msg(e))
             strokes.append(_stroke_msg(
-                pts, e, len(inks) - 1))
+                pts, e, len(inks) - 1, len(strokes)))
             if e["type"] == "arrow":
                 for head in arrow_head_strokes(
                         pts, e.get("strokeWidth")):
                     if len(head) >= 2:
                         inks.append(_ink_msg(e))
                         strokes.append(_stroke_msg(
-                            head, e, len(inks) - 1))
+                            head, e, len(inks) - 1, len(strokes)))
         if not strokes:
             raise model.NoteError("PencilKit needs at least one stroke")
-        top = _pb_var(1, 0)
-        for ink in inks:
-            top += _pb_bytes(4, ink)
-        for stroke in strokes:
-            top += _pb_bytes(5, stroke)
+        top = _drawing(inks, strokes)
         with open(path, "wb") as f:
             f.write(MAGIC + struct.pack("<H", 1) + top)
         report.exact("strokes", "%d stroke(s), ink colour, width and "
@@ -377,42 +373,144 @@ def _ink_msg(e):
         ink = "com.apple.ink.marker"
     else:
         ink = "com.apple.ink.pen"
-    return _pb_bytes(1, colour) + _pb_bytes(2, ink.encode("ascii"))
+    return _pb_bytes(1, colour) + _pb_bytes(2, ink.encode("ascii")) \
+        + _pb_var(3, 3) + _pb_f64(8, 0.0)
 
 
-def _stroke_msg(points, e, ink_index):
+_PI = 3.141592653589793
+_HALF_PI = _PI / 2.0
+_REPLICA = bytes.fromhex("e1e54bb660024494b114961294bd0c84")
+
+
+def _force_u16(value):
+    return max(0, min(65535, int(float(value) * 1000)))
+
+
+def _az_u16(value):
+    return max(0, min(65535, int(round(
+        (float(value) + _PI) / (2 * _PI) * 65535))))
+
+
+def _alt_u16(value):
+    return max(0, min(65535, int(round(
+        (1 - float(value) / _HALF_PI) * 65535))))
+
+
+def _path_msg(points, e):
+    """A path message whose channel masks cover all eleven channels.
+
+    PencilKit requires ``per | const == 0x7FF`` and ``per & const == 0``;
+    a drawing that leaves a channel unassigned is rejected as malformed.
+    Location and time are always per point, force joins them when it
+    varies, and azimuth/altitude join when the element carries them.
+    Every other channel is written once in the constant block.
+    """
     width = max(0.1, float(e.get("strokeWidth") or 1.0))
-    forces = e.get("pressures") or []
-    azimuths = e.get("azimuths") or []
-    altitudes = e.get("tilts") or []
-    has_tilt = len(azimuths) == len(points) and \
-        len(altitudes) == len(points)
-    per = (1 << 0) | (1 << 5)
-    if has_tilt:
-        per |= (1 << 6) | (1 << 7)
-    const = (1 << 2) | (1 << 8)
+    n = len(points)
+    forces = list(e.get("pressures") or [])
+    azimuths = list(e.get("azimuths") or [])
+    altitudes = list(e.get("tilts") or [])
+    have_tilt = len(azimuths) == n and len(altitudes) == n
+    per_force = len(forces) == n and \
+        (max(forces) - min(forces)) > 1e-6
+
+    per_bits = [0, 1]
+    if per_force:
+        per_bits.append(5)
+    if have_tilt:
+        per_bits.extend((6, 7))
+    per = 0
+    for bit in per_bits:
+        per |= 1 << bit
+    const = 0x7FF & ~per
+
+    consts = b""
+    for bit in range(11):
+        if not (const >> bit) & 1:
+            continue
+        if bit == 0:
+            consts += struct.pack("<ff", float(points[0][0]),
+                                  float(points[0][1]))
+        elif bit == 1:
+            consts += struct.pack("<f", 0.0)
+        elif bit == 2:
+            consts += struct.pack("<f", width)
+        elif bit == 3:
+            consts += struct.pack("<H", 1000)
+        elif bit == 4:
+            consts += struct.pack("<H", 0)
+        elif bit == 5:
+            consts += struct.pack("<H", _force_u16(
+                forces[0] if forces else 0.5))
+        elif bit == 6:
+            consts += struct.pack("<H", 32767)
+        elif bit == 7:
+            consts += struct.pack("<H", 0)
+        elif bit == 8:
+            consts += struct.pack("<H", 32767)
+        elif bit == 9:
+            consts += struct.pack("<f", width)
+        elif bit == 10:
+            consts += struct.pack("<H", 0)
+
     pts = b""
     for i, (x, y) in enumerate(points):
-        force = forces[i] if i < len(forces) else 0.5
-        pts += struct.pack("<ff", float(x), float(y)) + struct.pack(
-            "<H", max(0, min(1000, int(round(float(force) * 1000)))))
-        if has_tilt:
-            az = max(0, min(65535, int(round(
-                (azimuths[i] + 3.141592653589793) /
-                (2 * 3.141592653589793) * 65535))))
-            alt = max(0, min(65535, int(round(
-                (1 - altitudes[i] / (3.141592653589793 / 2)) * 65535))))
-            pts += struct.pack("<HH", az, alt)
-    consts = struct.pack("<f", width) + struct.pack("<H", 65535)
-    path = _pb_bytes(1, b"P" * 16) + _pb_f64(2, 0.0) \
-        + _pb_var(3, len(points)) + _pb_var(4, per) \
-        + _pb_var(5, const) + _pb_bytes(6, consts) \
-        + _pb_bytes(7, pts)
-    bounds = struct.pack("<4f", min(p[0] for p in points),
-                         min(p[1] for p in points),
-                         max(p[0] for p in points),
-                         max(p[1] for p in points))
-    return _pb_bytes(1, b"S" * 16) + _pb_var(4, ink_index) \
-        + _pb_bytes(5, path) + _pb_bytes(6, bounds)
+        rec = b""
+        for bit in range(11):
+            if not (per >> bit) & 1:
+                continue
+            if bit == 0:
+                rec += struct.pack("<ff", float(x), float(y))
+            elif bit == 1:
+                rec += struct.pack("<f", i * 0.01)
+            elif bit == 5:
+                rec += struct.pack("<H", _force_u16(forces[i]))
+            elif bit == 6:
+                rec += struct.pack("<H", _az_u16(azimuths[i]))
+            elif bit == 7:
+                rec += struct.pack("<H", _alt_u16(altitudes[i]))
+        pts += rec
+
+    return (_pb_bytes(1, os.urandom(16)) + _pb_f64(2, 800000000.0)
+            + _pb_var(3, n) + _pb_var(4, per) + _pb_var(5, const)
+            + _pb_bytes(6, consts) + _pb_bytes(7, pts))
+
+
+def _stroke_msg(points, e, ink_index, seq):
+    width = max(0.1, float(e.get("strokeWidth") or 1.0))
+    path = _path_msg(points, e)
+    min_x = min(p[0] for p in points)
+    min_y = min(p[1] for p in points)
+    max_x = max(p[0] for p in points)
+    max_y = max(p[1] for p in points)
+    outset = max(1.0, width * 0.8)
+    bounds = (_pb_f32(1, min_x - outset) + _pb_f32(2, min_y - outset)
+              + _pb_f32(3, (max_x - min_x) + 2 * outset)
+              + _pb_f32(4, (max_y - min_y) + 2 * outset))
+    return (_pb_bytes(1, os.urandom(16))
+            + _pb_bytes(2, _pb_var(1, seq) + _pb_var(2, 1)
+                        + _pb_var(3, seq + 1))
+            + _pb_bytes(3, _pb_var(1, 0) + _pb_var(2, 1)
+                        + _pb_var(3, 0))
+            + _pb_var(4, ink_index) + _pb_bytes(5, path)
+            + _pb_bytes(6, bounds))
+
+
+def _drawing(inks, strokes):
+    """The top-level message: replica table, clocks, inks, strokes, id."""
+    top = _pb_var(1, 0)
+    top += _pb_bytes(2, b"\x00" * 16)
+    top += _pb_bytes(2, _REPLICA)
+    top += _pb_bytes(3, _pb_var(1, 0) + _pb_var(2, 0) + _pb_var(3, 0))
+    top += _pb_bytes(3, _pb_var(1, len(strokes)) + _pb_var(2, 1)
+                     + _pb_var(3, len(strokes)))
+    for ink in inks:
+        top += _pb_bytes(4, ink)
+    for stroke in strokes:
+        top += _pb_bytes(5, stroke)
+    top += _pb_bytes(7, _pb_var(1, 0) + _pb_var(2, 0) + _pb_var(3, 0))
+    top += _pb_bytes(8, os.urandom(16))
+    return top
+
 
 register(PencilKit())

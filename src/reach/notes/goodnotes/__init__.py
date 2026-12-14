@@ -32,6 +32,12 @@ from . import archive, lz4, tpl, wire
 _WIDTH_TO_UNITS = 12.0 / 11.0      # the uniform pen rule, inverted
 _SCHEMA = 24
 
+# A native export always carries thumbnail.jpg. GoodNotes regenerates it
+# on open, but its importer looks the member up while importing, so a
+# minimal valid JPEG keeps the archive self-contained.
+_THUMBNAIL = base64.b64decode(
+    "/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAQKADAAQAAAABAAAAQAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAQABAAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAgICAgICAwICAwUDAwMFBgUFBQUGCAYGBgYGCAoICAgICAgKCgoKCgoKCgwMDAwMDA4ODg4ODw8PDw8PDw8PD//bAEMBAgICBAQEBwQEBxALCQsQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEP/dAAQABP/aAAwDAQACEQMRAD8A/fyiiigAooooAKKKKACiiigD/9D9/KKKKACiiigAooooAKKKKAP/0f38ooooAKKKKACiiigAooooA//S/fyiiigAooooAKKKKACiiigD/9k=")
+
 
 def _hex(rgba):
     r, g, b = [max(0, min(255, round(c * 255))) for c in rgba[:3]]
@@ -1061,7 +1067,16 @@ def write_document(doc, path):
                        + wire.field_bytes(2, prefix + uid) for uid in ids]
             z.writestr("index.%s.pb" % index_name, b"".join(
                 wire.varint(len(r)) + r for r in entries))
-        z.writestr("index.search.pb", b"")
+        search_records = []
+        for p, _, _, _ in archive_pages:
+            rec = wire.field_varint(2, 1) + wire.field_bytes(3, b"")
+            z.writestr("search/" + p.uuid, wire.varint(len(rec)) + rec)
+            search_records.append(
+                wire.field_bytes(1, p.uuid)
+                + wire.field_bytes(2, "search/" + p.uuid))
+        z.writestr("index.search.pb", b"".join(
+            wire.varint(len(r)) + r for r in search_records))
+        z.writestr("thumbnail.jpg", _THUMBNAIL)
 
         def versioned(value):
             return (wire.field_bytes(1, value)

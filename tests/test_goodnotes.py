@@ -232,6 +232,31 @@ class Codec(unittest.TestCase):
                 self.assertEqual(content[entry[1][0]][16][0], document_id)
                 self.assertTrue(content[entry[1][0]][11][0])
 
+    def test_search_members_and_thumbnail_match_a_native_export(self):
+        import zipfile
+
+        doc = model.new_document("Search check")
+        doc["pages"].append(model.new_document()["pages"][0])
+        path = self.path("search.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            search_index = [wire.parse(r) for r in wire.records(
+                z.read("index.search.pb"))]
+            note_index = [wire.parse(r) for r in wire.records(
+                z.read("index.notes.pb"))]
+            self.assertEqual(len(search_index), len(note_index))
+            for entry in search_index:
+                member = entry[2][0].decode("ascii")
+                self.assertEqual(member,
+                                 "search/" + entry[1][0].decode())
+                self.assertIn(member, names)
+                record = wire.parse(wire.records(z.read(member))[0])
+                self.assertEqual(record[2][0], 1)
+            thumbnail = z.read("thumbnail.jpg")
+            self.assertTrue(thumbnail.startswith(b"\xff\xd8"))
+            self.assertGreater(len(thumbnail), 100)
+
     def test_filled_rectangle_includes_a_drawable_native_fill(self):
         import zipfile
 
