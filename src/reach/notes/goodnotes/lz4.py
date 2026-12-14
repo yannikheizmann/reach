@@ -6,8 +6,10 @@ A frame is a sequence of chunks:
     bv4- + u32 raw_size + raw bytes
     bv4$ end marker
 
-reversi writes raw (`bv4-`) chunks only: every consumer of the
-format accepts them, and the payloads here are small.
+The writer emits compressed (`bv41`) chunks, matching a native export.
+The block is literal-only, so no bytes are saved, but the frame shape,
+the two length words and the absence of an end marker are the ones the
+app writes and reads.
 """
 import struct
 
@@ -80,11 +82,28 @@ def decompress(blob):
     return bytes(out)
 
 
+def block_compress_literal(payload):
+    """One valid LZ4 block holding the payload as literals only."""
+    n = len(payload)
+    out = bytearray()
+    out.append(min(n, 15) << 4)
+    if n >= 15:
+        extra = n - 15
+        while extra >= 255:
+            out.append(255)
+            extra -= 255
+        out.append(extra)
+    out += payload
+    return bytes(out)
+
+
 def compress(payload):
-    """An Apple frame that any libcompression reader accepts: the
-    payload in one raw chunk. No bytes are saved, nothing is lost."""
-    return (MAGIC_RAW + struct.pack("<I", len(payload)) + payload
-            + MAGIC_END)
+    """A native-shaped Apple frame: one compressed chunk, no end marker.
+    The block is literals only, so nothing is lost and the frame is the
+    same shape the app itself writes."""
+    block = block_compress_literal(payload)
+    return (MAGIC_COMPRESSED + struct.pack("<II", len(payload), len(block))
+            + block)
 
 
 def is_framed(blob):

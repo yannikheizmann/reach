@@ -257,6 +257,70 @@ class Codec(unittest.TestCase):
             self.assertTrue(thumbnail.startswith(b"\xff\xd8"))
             self.assertGreater(len(thumbnail), 100)
 
+    def test_every_page_gets_a_paper_and_a_native_envelope(self):
+        import zipfile
+
+        doc = model.new_document("Paper check")
+        doc["pages"].append(model.new_document()["pages"][0])
+        path = self.path("paper.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            papers = [n for n in z.namelist()
+                      if n.startswith("attachments/")]
+            self.assertEqual(len(papers), 2)
+            for member in papers:
+                self.assertTrue(z.read(member).startswith(b"%PDF"))
+            events = [wire.parse(r) for r in wire.records(
+                z.read("index.events.pb"))]
+            layers = [wire.parse(e[2][0]) for e in events if 2 in e]
+            pages = [wire.parse(e[54][0]) for e in events if 54 in e]
+            self.assertEqual(len(layers), 2)
+            self.assertEqual(len(pages), 2)
+            for layer in layers:
+                for field in (4, 5, 6, 7, 8, 12, 13, 17, 19):
+                    self.assertIn(field, layer)
+                self.assertEqual(layer[5][0], 1)
+                self.assertEqual(layer[6][0], 1)
+            for page in pages:
+                self.assertIn(17, page)
+                self.assertIn(3, page)
+            notebook = wire.parse(
+                next(e[30][0] for e in events if 30 in e))
+            self.assertIn(19, notebook)
+            self.assertIn(2, wire.parse(notebook[2][0]))
+
+    def test_written_records_use_the_native_header_and_bv41_frame(self):
+        import zipfile
+
+        doc = model.new_document("Frame check")
+        doc["pages"][0]["elements"] = [
+            {"id": "s", "type": "freedraw", "x": 0, "y": 0,
+             "width": 0, "height": 0, "angle": 0,
+             "strokeColor": "#c0392b", "backgroundColor": "transparent",
+             "strokeWidth": 4, "opacity": 100,
+             "points": [[10, 20], [80, 90], [160, 60]],
+             "pressures": [0.2, 0.6, 0.9]}]
+        path = self.path("frame.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            member = [n for n in z.namelist()
+                      if n.startswith("notes/")][0]
+            records = [wire.parse(r) for r in wire.records(
+                z.read(member))]
+            headers = [r for r in records if 1 in r and 16 in r]
+            self.assertTrue(headers)
+            for header in headers:
+                for field in (2, 8, 9, 14, 16):
+                    self.assertIn(field, header)
+                inner = wire.parse(header[2][0])
+                self.assertEqual(inner[1][0], 2)
+                self.assertIn(2, inner)
+            ink = [r for r in records if 7 in r][0]
+            body = wire.parse(ink[7][0])
+            frame = body[2][0]
+            self.assertTrue(frame.startswith(b"bv41"))
+            self.assertGreater(len(frame), 12)
+
     def test_filled_rectangle_includes_a_drawable_native_fill(self):
         import zipfile
 

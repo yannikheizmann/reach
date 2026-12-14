@@ -88,7 +88,7 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   acceptance is not yet claimed for those three. A reader built on an
   unverified guess is worse than a clear refusal; the landscape doc
   names each format's public documentation and tier.
-- **310 tests** pass (was 181), including schema/model agreement, the
+- **312 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
   JSON Canvas, SVG and chains. The vendor-gap closure is recorded in
   `docs/notes-vendor-gaps.md`; every remaining unread object is a named
@@ -211,7 +211,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **310 tests**. `reach-notes matrix` reports 21 writers
+- The suite passes **312 tests**. `reach-notes matrix` reports 21 writers
   with no silent loss, and `reach-notes conformance` reports 19 exact
   and 3 approximate conversions. Neither result certifies the app's
   rendering or editability.

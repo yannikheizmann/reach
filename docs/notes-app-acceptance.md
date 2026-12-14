@@ -81,11 +81,23 @@ the importer expects and our writer omitted:
 - `thumbnail.jpg`, a real JPEG.
 
 The writer now emits all three, and the `cannotFindItemInZip` error is
-gone. The import then reached `[Router] Import Document` with no logged
-error, but the app did not surface a document: the library document
-counts stayed at zero and the temporary import copies were left
-untouched in `Data/tmp/Imports/`. So the concrete missing-member defect
-is fixed, and full import acceptance is not yet proven.
+gone. Import then reached the app and produced a real document: the
+projection database has the document, a page with our canvas size and a
+template. The page was still not editable, because the template pointed
+at a paper attachment the archive did not contain.
+
+A native page always has a paper attachment, including a plain page. The
+writer now synthesizes a one-page blank PDF at the canvas size for every
+page that has no background, references it from the layer event (paper id,
+page number, paper flag), and writes the native layer, page and notebook
+envelope with CRDT clocks. With that file the user could import the
+document and draw on the page.
+
+Content still did not appear. The app's own processed notes kept our
+stroke record, but the stroke body was in reach's old `bv4-` raw frame.
+The writer now emits the native `bv41` compressed frame. The app imported
+the `bv41` file and kept both the ink and text records; visual rendering
+of that file is the current check.
 
 Two environment notes for whoever repeats this:
 

@@ -138,14 +138,18 @@ Writing maps the same model back: strokes as `tpl` paths at their
 real widths (the pressure layout when widths vary), shapes as `f9`
 geometry (rectangle centre and size, ellipse semi-axes, polygon
 corner points) plus their fill object, arrows as kind-22
-connectors, text with `runs` as a native kind-21 object in an
-uncompressed `bv4-` frame, plain typed text as an RTF text box,
-images as attachments
-with their placement matrix, and the paper PDF embedded as page paper.
+connectors, text with `runs` as a native kind-21 object in an Apple
+LZ4 frame of the shape a native export writes, plain typed text as an
+RTF text box, images as attachments with their placement matrix, and
+the paper PDF embedded as page paper. Every page gets a paper: a page
+with no canonical background receives a synthesized blank PDF at the
+canvas size, because a template with no attachment leaves the app page
+non-editable.
 Exports include a fresh document UUID in the notebook creation event,
 the schema version, events and indexes for page and attachment members,
-a per-page `search/<pageId>` record, `index.search.pb` and a
-`thumbnail.jpg`, which the app importer looks up. The first import
+a per-page `search/<pageId>` record, `index.search.pb`, a
+`thumbnail.jpg`, the native layer/page/notebook envelope with CRDT
+clocks, and `bv41` ink frames. The first import
 attempt failed on a missing member; the current result is recorded in
 `notes-app-acceptance.md`.
 A connector variant the published

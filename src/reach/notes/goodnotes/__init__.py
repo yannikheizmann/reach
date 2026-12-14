@@ -282,6 +282,34 @@ def read_document(path):
 
 # ------------------------------------------------------------- writing
 
+def _blank_paper_pdf(width, height):
+    """A one-page white PDF the size of the canvas. Every GoodNotes page
+    has a paper attachment, and a page without one has no drawing
+    surface, so a page with no canonical background gets this."""
+    w = float(width)
+    h = float(height)
+    objs = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        ("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %g %g] "
+         "/Contents 4 0 R /Resources << >> >>" % (w, h)).encode("ascii"),
+        b"<< /Length 0 >>\nstream\n\nendstream",
+    ]
+    out = bytearray(b"%PDF-1.4\n%\x80\x80\x80\x80\n")
+    offsets = []
+    for i, body in enumerate(objs, 1):
+        offsets.append(len(out))
+        out += ("%d 0 obj\n" % i).encode("ascii") + body + b"\nendobj\n"
+    xref = len(out)
+    out += ("xref\n0 %d\n" % (len(objs) + 1)).encode("ascii")
+    out += b"0000000000 65535 f \n"
+    for off in offsets:
+        out += ("%010d 00000 n \n" % off).encode("ascii")
+    out += ("trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n"
+            % (len(objs) + 1, xref)).encode("ascii")
+    return bytes(out)
+
+
 class _Page:
     def __init__(self):
         # Native exports use consecutive IDs for page creation and its member.
@@ -292,10 +320,16 @@ class _Page:
         self.records = []
         self.used = set()
         self.seq = 0
+        self.author = 0
+        self.local = 5381
 
     def next_seq(self):
         self.seq += 1
-        return self.seq
+        return 40000 + self.seq
+
+    def next_clock(self):
+        return (int(time.time() * 1000) + self.seq
+                + len(self.records)) & 0x7FFFFFFF
 
 
 _UUID_ID = re.compile(r"^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-"
@@ -316,10 +350,15 @@ def _oid(page, e):
 
 
 def _header(page, oid, cls=24):
+    """The record header a native export writes for every object:
+    identity, the object clock, the author, a sequence number, the
+    local actor and the schema class."""
     return (wire.field_bytes(1, oid)
-            + wire.field_bytes(2, wire.field_varint(1, 1)
-                               + wire.field_varint(2, 0))
+            + wire.field_bytes(2, wire.field_varint(1, 2)
+                               + wire.field_varint(2, page.next_clock()))
+            + wire.field_varint(8, page.author)
             + wire.field_varint(9, page.next_seq())
+            + wire.field_varint(14, page.local)
             + wire.field_varint(16, cls))
 
 
@@ -674,8 +713,8 @@ def _textbox_body(oid, e, numbers=None, definitions=None):
 
 
 def _rich_text_body(oid, e):
-    """A kind-21 text object: the runs in an Apple LZ4 raw frame
-    (bv4-, no compression needed), with the placement in f20, the
+    """A kind-21 text object: the runs in an Apple LZ4 frame of the
+    same shape a native export writes, with the placement in f20, the
     content size in f32.f2, the defaults in f32.f5 and a zero
     inset."""
     runs = []
@@ -692,8 +731,7 @@ def _rich_text_body(oid, e):
     raw = b"".join(runs)
     if not raw:
         return None
-    frame = (b"bv4-" + struct.pack("<I", len(raw)) + raw
-             + b"bv4$")
+    frame = lz4.compress(raw)
     first = (e.get("runs") or [{}])[0]
     size = float(first.get("size") or e.get("fontSize") or 18.0)
     text = "".join(str(r.get("text") or "") for r in e["runs"])
@@ -778,9 +816,20 @@ def _stroke_records(p, e, pts, width, ws=None):
     geometry = _shape_geometry(e, pts) if native else None
     body_extra = (wire.field_bytes(9, geometry + wire.field_float(15, width))
                   if geometry else b"")
-    out = [_header(p, oid, cls=24),
-           wire.field_bytes(7, body + wire.field_bytes(4, col)
-                            + body_extra)]
+    header = _header(p, oid, cls=24)
+    seq = p.seq
+    clock = p.next_clock()
+    body = (body + wire.field_bytes(4, col) + body_extra
+            + wire.field_bytes(6, b"")
+            + wire.field_bytes(7, wire.field_bytes(
+                1, wire.field_varint(1, seq)
+                + wire.field_varint(2, p.next_clock())))
+            + wire.field_bytes(9, b"")
+            + wire.field_bytes(15, wire.field_varint(1, 2)
+                               + wire.field_varint(2, clock))
+            + wire.field_bytes(20, b"")
+            + wire.field_varint(21, 24))
+    out = [header, wire.field_bytes(7, body)]
     if (native or (e["type"] == "path" and e.get("closed"))) \
             and e.get("backgroundColor") not in (None, "transparent"):
         if geometry is None:
@@ -876,6 +925,7 @@ def write_document(doc, path):
     rich_written = plain_written = flow_written = box_written = 0
     papers = {}            # paper uuid -> pdf bytes
     page_paper = {}        # page uuid -> (paper uuid, page)
+    author = uuid.uuid4().int & ((1 << 63) - 1)
     base_dir = os.path.dirname(os.path.abspath(path))
     for page in pages:
         bg = page.get("background")
@@ -912,11 +962,19 @@ def write_document(doc, path):
                         os.unlink(tmp_pdf)
                 continue
             lost_paper += 1
+    for page in pages:
+        if id(page) in page_paper:
+            continue
+        pu = str(uuid.uuid4()).upper()
+        papers[pu] = _blank_paper_pdf(page["page"]["width"],
+                                      page["page"]["height"])
+        page_paper[id(page)] = (pu, 1)
     numbering = _list_numbering(pages)
     definitions = _list_definitions(pages)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for pi, page in enumerate(pages):
             p = _Page()
+            p.author = author
             W, H = page["page"]["width"], page["page"]["height"]
             records = []
             import base64
@@ -1078,9 +1136,25 @@ def write_document(doc, path):
             wire.varint(len(r)) + r for r in search_records))
         z.writestr("thumbnail.jpg", _THUMBNAIL)
 
-        def versioned(value):
+        def stamp(clock):
+            return (wire.field_varint(1, 1)
+                    + wire.field_varint(2, clock))
+
+        def versioned(value, clock):
             return (wire.field_bytes(1, value)
-                    + wire.field_bytes(2, wire.field_varint(1, 1)))
+                    + wire.field_bytes(2, stamp(clock)))
+
+        def floats4(values):
+            return b"".join(wire.field_float(i, v)
+                            for i, v in enumerate(values, 1))
+
+        def page_view(clock):
+            a = floats4((0.8660254, 0.8660254, 0.8660254, 1.0))
+            b = floats4((1.0, 1.0, 1.0, 1.0))
+            return (wire.field_bytes(1, wire.field_bytes(
+                        2, wire.field_bytes(1, a)
+                        + wire.field_bytes(2, b)))
+                    + wire.field_bytes(2, stamp(clock)))
 
         # GoodNotes gets the notebook identity from the first f30 event.
         # document.info.pb is empty even in native exports.
@@ -1089,8 +1163,10 @@ def write_document(doc, path):
         title = doc.get("title") or os.path.splitext(os.path.basename(path))[0]
         created = int(time.time() * 1000)
         identity = wire.field_bytes(1, doc_id)
-        author = uuid.uuid4().int & ((1 << 63) - 1)
         events = []
+
+        def next_clock():
+            return (created + len(events)) & 0x7FFFFFFF
 
         def add_event(kind, entity_id, body, author_field, tick_field,
                       schema_field):
@@ -1103,11 +1179,14 @@ def write_document(doc, path):
             events.append(wire.field_bytes(1, entity_id)
                           + wire.field_bytes(kind, body))
 
-        notebook = (identity + wire.field_bytes(2, versioned(title))
-                    + wire.field_bytes(6, versioned("P"))
+        notebook = (identity
+                    + wire.field_bytes(2, versioned(title, next_clock()))
+                    + wire.field_bytes(6, versioned("P", next_clock()))
                     + wire.field_bytes(9, "auto")
                     + wire.field_bytes(17, b"")
-                    + wire.field_bytes(18, b""))
+                    + wire.field_bytes(18, b"")
+                    + wire.field_bytes(
+                        19, wire.field_bytes(2, stamp(next_clock()))))
         add_event(30, doc_id, notebook, 13, 14, 20)
         for member in z.infolist():
             if not member.filename.startswith("attachments/"):
@@ -1122,15 +1201,30 @@ def write_document(doc, path):
             add_event(6, uid, attachment, 14, 15, 16)
         for pos, (p, W, H, page_ref) in enumerate(archive_pages, 1):
             inner = (identity + wire.field_bytes(2, p.event_id)
-                     + wire.field_bytes(3, versioned(p.layer))
-                     + wire.field_bytes(4, versioned("%08d" % pos)))
+                     + wire.field_bytes(3, versioned(
+                         p.layer, next_clock()))
+                     + wire.field_bytes(4, versioned(
+                         "%08d" % pos, next_clock()))
+                     + wire.field_bytes(17, page_view(next_clock())))
             layer = (identity + wire.field_bytes(2, p.layer)
+                     + wire.field_double(7, 29.333333333333332)
                      + wire.field_bytes(8, _point_msg(W, H)))
             paper = page_paper.get(id(page_ref))
             if paper:
                 layer += wire.field_bytes(4, paper[0])
                 layer += wire.field_varint(5, paper[1])
                 layer += wire.field_varint(6, 1)
+            layer += wire.field_bytes(
+                12, wire.field_double(1, 29.333333333333332)
+                + wire.field_bytes(2, stamp(next_clock())))
+            layer += wire.field_bytes(
+                13, wire.field_varint(1, 1)
+                + wire.field_bytes(2, stamp(next_clock())))
+            layer += wire.field_bytes(
+                17, wire.field_varint(1, 1)
+                + wire.field_bytes(2, stamp(next_clock())))
+            layer += wire.field_bytes(
+                19, wire.field_bytes(2, stamp(next_clock())))
             add_event(2, p.layer, layer, 15, 16, 21)
             add_event(54, p.event_id, inner, 13, 14, 15)
             # Native exports identify the page member separately from its
