@@ -1,0 +1,58 @@
+"""OneNote .one: app-authored section, text reader, same-format write."""
+import os
+import shutil
+import tempfile
+import unittest
+
+from reach import notes
+from reach.notes import model
+
+FIX = os.path.join(os.path.dirname(__file__), "fixtures", "onenote")
+
+
+class OneNote(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="reach-one-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.path = os.path.join(self.tmp, "sample.one")
+        shutil.copyfile(os.path.join(FIX, "sample.one"), self.path)
+
+    def test_text_and_title_from_a_real_section(self):
+        doc, report = notes.load(self.path, "onenote")
+        blocks = doc["pages"][0]["blocks"]
+        self.assertTrue(blocks)
+        text = " ".join(sp.get("text", "") for b in blocks
+                        for sp in b.get("spans") or [])
+        self.assertIn("Maecenas mollis", text)
+        self.assertIn("Note 1", text)
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("text", "exact"), caps)
+        self.assertIn(("page structure", "lost"), caps)
+        self.assertIn(("ink", "lost"), caps)
+
+    def test_detection_is_the_section_guid(self):
+        self.assertEqual(notes.registry.detect(self.path).name,
+                         "onenote")
+
+    def test_the_original_section_writes_back_exactly(self):
+        doc, _ = notes.load(self.path, "onenote")
+        out = os.path.join(self.tmp, "back.one")
+        notes.save(doc, out, "onenote")
+        self.assertEqual(open(out, "rb").read(),
+                         open(self.path, "rb").read())
+
+    def test_writing_from_another_format_is_refused_with_a_route(self):
+        doc = model.new_document("other")
+        doc["pages"][0]["elements"] = [
+            {"id": "s", "type": "freedraw", "x": 0, "y": 0,
+             "width": 0, "height": 0, "angle": 0,
+             "strokeColor": "#1e1e1e",
+             "backgroundColor": "transparent", "strokeWidth": 2,
+             "opacity": 100, "points": [[0, 0], [10, 10]]}]
+        with self.assertRaises(model.NoteError) as ctx:
+            notes.save(doc, os.path.join(self.tmp, "x.one"), "onenote")
+        self.assertIn("PDF", str(ctx.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,247 @@
+"""OneNote `.one`: a text and image reader for MS-ONESTORE.
+
+A `.one` section is a revision store. reach uses the vendored
+pyOneNote parser (Apache 2.0, `_pyonenote/`) to walk the object space
+and read the property sets. Text nodes become paragraph blocks;
+image and embedded-file nodes become image/file elements with their
+payloads extracted beside the note. Tables, ink/ISF, page groupings
+and the full page graph are declared unread.
+
+Writing is currently a same-format round trip: if the document came
+from a `.one` and still carries its source bytes, the original
+section is written back exactly. Writing a `.one` from another
+format needs the revision-store writer and is not implemented yet;
+the adapter says so instead of pretending.
+"""
+import base64
+import os
+import re
+import struct
+
+from . import model
+from .fidelity import Report
+from .registry import Adapter, register
+
+SECTION_GUID = bytes.fromhex("e4525c7b8cd8a74daeb15378d02996d3")
+TEXT_TYPES = ("jcidRichTextOENode",)
+IMAGE_TYPES = ("jcidImageNode",)
+FILE_TYPES = ("jcidEmbeddedFileNode",)
+
+
+def _vendored():
+    try:
+        from ._pyonenote.OneDocument import OneDocment
+    except Exception as exc:  # pragma: no cover - vendored import guard
+        raise model.NoteError("the vendored OneNote parser is "
+                              "unavailable: %s" % exc)
+    return OneDocment
+
+
+def _clean(text):
+    if not isinstance(text, str):
+        return ""
+    return (text.replace("\x00", "").replace("\x0b", "")
+            .replace("\ufffd", "").replace("\u202f", " ").strip())
+
+
+def _looks_garbled(text):
+    if not text:
+        return False
+    non_ascii = sum(1 for c in text if ord(c) > 0xFF)
+    return len(text) > 2 and non_ascii / len(text) > 0.3
+
+
+def _decode(value, ascii_mode=False):
+    if isinstance(value, bytes):
+        try:
+            return _clean(value.decode("utf-16-le" if not ascii_mode
+                                       else "ascii", "replace")
+                          .rstrip("\x00"))
+        except UnicodeDecodeError:
+            return _clean(value.decode("latin-1", "replace"))
+    if not isinstance(value, str):
+        return _clean(str(value)) if value is not None else ""
+    text = value.strip()
+    if not text:
+        return ""
+    if all(c in "0123456789abcdefABCDEF" for c in text):
+        try:
+            raw = bytes.fromhex(text)
+            return _clean(raw.decode(
+                "utf-16-le" if not ascii_mode else "ascii",
+                "replace").rstrip("\x00"))
+        except (ValueError, UnicodeDecodeError):
+            pass
+    if ascii_mode and _looks_garbled(text):
+        try:
+            raw = text.encode("utf-16-le")
+            return _clean(raw.decode("ascii", "replace").rstrip("\x00"))
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+    return _clean(text)
+
+
+def _props(obj):
+    value = obj.get("val") or {}
+    return value if isinstance(value, dict) else {}
+
+
+def _magic_ext(data):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        return ".gif"
+    if data.startswith(b"BM"):
+        return ".bmp"
+    if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+        return ".webp"
+    return ".bin"
+
+
+class OneNote(Adapter):
+    name = "onenote"
+    extensions = (".one",)
+    capabilities = ("read",)
+    draws = ()
+    blocks = True
+    page_meta = ()
+    backgrounds = ()
+
+    @staticmethod
+    def detect(head, path):
+        return head.startswith(SECTION_GUID)
+
+    def read(self, path):
+        report = Report(self.name)
+        with open(path, "rb") as f:
+            raw = f.read()
+        if not raw.startswith(SECTION_GUID):
+            raise model.NoteError("%s is not a OneNote section file"
+                                  % os.path.basename(path))
+        try:
+            with open(path, "rb") as f:
+                parser = _vendored()(f)
+                props = parser.get_properties()
+                files = parser.get_files()
+        except Exception as exc:
+            raise model.NoteError(
+                "%s: OneNote reader failed: %s. The section may use "
+                "a store shape this reader does not cover; export it "
+                "as PDF from OneNote." % (os.path.basename(path), exc))
+        title = os.path.splitext(os.path.basename(path))[0]
+        for obj in props:
+            if obj.get("type") == "jcidPageMetaData":
+                got = _decode(_props(obj).get("CachedTitleString"))
+                if got:
+                    title = got
+                    break
+        blocks = []
+        images = 0
+        embedded = 0
+        tables = 0
+        seen = set()
+        for obj in props:
+            kind = obj.get("type")
+            if kind in TEXT_TYPES:
+                p = _props(obj)
+                if "RichEditTextUnicode" in p:
+                    text = _decode(p.get("RichEditTextUnicode"))
+                else:
+                    text = _decode(p.get("TextExtendedAscii"), True)
+                if not text or text in seen:
+                    continue
+                seen.add(text)
+                blocks.append({"id": "onenote-text-%d" % (len(blocks) + 1),
+                               "type": "paragraph",
+                               "spans": [{"text": text}]})
+            elif kind in IMAGE_TYPES:
+                p = _props(obj)
+                data = p.get("PictureContainer")
+                if isinstance(data, list):
+                    for ref in data:
+                        entry = files.get(str(ref)) or {}
+                        data = entry.get("content")
+                        if data:
+                            break
+                if isinstance(data, bytes) and data:
+                    ext = _magic_ext(data)
+                    name = "%s-image%d%s" % (
+                        os.path.splitext(os.path.basename(path))[0],
+                        images + 1, ext)
+                    with open(os.path.join(
+                            os.path.dirname(os.path.abspath(path)),
+                            name), "wb") as f:
+                        f.write(data)
+                    images += 1
+                    blocks.append({
+                        "id": "onenote-image-%d" % images,
+                        "type": "embed", "kind": "image",
+                        "file": name,
+                        "caption": _decode(p.get("ImageAltText"))})
+            elif kind in FILE_TYPES:
+                p = _props(obj)
+                data = p.get("EmbeddedFileContainer")
+                if isinstance(data, bytes) and data:
+                    name = _decode(p.get("EmbeddedFileName")) \
+                        or "onenote-file-%d.bin" % (embedded + 1)
+                    if os.path.basename(name) != name:
+                        name = "onenote-file-%d.bin" % (embedded + 1)
+                    with open(os.path.join(
+                            os.path.dirname(os.path.abspath(path)),
+                            name), "wb") as f:
+                        f.write(data)
+                    embedded += 1
+                    blocks.append({
+                        "id": "onenote-file-%d" % embedded,
+                        "type": "embed", "kind": "file",
+                        "file": name})
+            elif kind == "jcidTableNode":
+                tables += 1
+        if not blocks:
+            raise model.NoteError("the section holds no text or images "
+                                  "this reader maps")
+        page = {"page": {"width": 612, "height": 792},
+                "layout": "flow", "blocks": blocks,
+                "frontmatter": {"oneNoteType":
+                                "section" if props else "unknown"}}
+        doc = {"type": model.KIND, "version": model.VERSION,
+               "title": title, "pages": [page]}
+        report.exact("text", "%d paragraph(s)" % (
+            sum(1 for b in blocks if b["type"] == "paragraph")))
+        if images:
+            report.exact("images", "%d image(s) extracted" % images)
+        if embedded:
+            report.exact("files", "%d embedded file(s) extracted"
+                         % embedded)
+        report.lost("page structure", "pages are read as one flow "
+                    "document; the OneNote page graph is not mapped")
+        report.lost("ink", "OneNote ISF ink is not mapped yet")
+        if tables:
+            report.lost("tables", "%d table(s) are not mapped" % tables)
+        report.approx("page size", "OneNote pages are unbounded; the "
+                      "reader uses a 612x792 sheet")
+        return model.stamp(model.validate(doc), self.name,
+                           os.path.basename(path), raw,
+                           report.as_list()), report
+
+    def write(self, doc, path):
+        report = Report(self.name)
+        conv = doc.get("conversion") or {}
+        source = doc.get("source") or {}
+        if conv.get("adapter") != self.name or not source.get("bytes"):
+            raise model.NoteError(
+                "writing OneNote from another format is not implemented "
+                "yet: the revision-store writer is still to be ported. "
+                "Export the source as PDF and import that, or keep the "
+                "original .one and use it unchanged.")
+        data = base64.b64decode(source["bytes"])
+        with open(path, "wb") as f:
+            f.write(data)
+        report.exact("section", "the original OneNote bytes (%d bytes)"
+                     % len(data))
+        return report
+
+
+register(OneNote())

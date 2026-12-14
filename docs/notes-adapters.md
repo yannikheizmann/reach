@@ -448,6 +448,22 @@ full document in each PNG payload. A reach round trip restores
 everything; the visible layer is the rendered page. Device acceptance
 of a rebuilt notebook is not yet verified.
 
+### onenote (read)
+
+A `.one` section is an MS-ONESTORE revision store. reach uses the
+vendored pyOneNote parser (Apache 2.0, `src/reach/notes/_pyonenote/`)
+to walk the object space and read property sets. Rich-text nodes
+become paragraph blocks; image and embedded-file nodes become embed
+blocks with their payloads extracted beside the note. Tables, the
+OneNote page graph and ISF ink are declared unread, and the report
+names them. Detection is the section file-type GUID.
+
+The adapter is read-only in the registry. It can re-emit the original
+`.one` bytes when the document still carries its OneNote source, so a
+same-format round trip is exact; writing a `.one` from another format
+needs the revision-store writer and is refused with a teaching
+message until that port lands.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
@@ -463,13 +479,12 @@ approximate or lossy, and every declared fidelity entry.
 
 ### Formats without an open reader
 
-OneNote (`.one`), Noteful, Nebo/BINK, MS-ISF, Supernote's raster
-`.note` container and the older Samsung `.sdoc` are refused with a
-teaching message that names the way in: every note app exports PDF,
-and the PDF adapter imports it. A vendor adapter is a module of its
-own when a format is documented and its objects are worth carrying
-exactly. reMarkable, modern Notability and Samsung `.sdocx` now have
-readers, so they are not in this list.
+Noteful, Nebo/BINK, MS-ISF and the older Samsung `.sdoc` are refused
+with a teaching message that names the way in: every note app exports
+PDF, and the PDF adapter imports it. A vendor adapter is a module of
+its own when a format is documented and its objects are worth carrying
+exactly. reMarkable, modern Notability, Samsung `.sdocx` and OneNote
+now have readers; OneNote is read-only for cross-format work.
 
 ## Where a writer cannot follow
 
@@ -518,6 +533,7 @@ named `lost`.
 | remarkable | freedraw, path, rectangle, ellipse, diamond, line, arrow as v6 lines | no | none | none |
 | boox | freedraw, path, rectangle, ellipse, diamond, line, arrow as point blobs; text | no | none | none |
 | pencilkit | freedraw, path, rectangle, ellipse, diamond, line, arrow as strokes | no | none | none |
+| onenote | nothing (read-only) | yes | none | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`

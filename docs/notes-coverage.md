@@ -73,7 +73,7 @@ and what the goal is judged on:
 | Onyx Boox | read, write | e-ink pages |
 | Apple PencilKit | read, write | iPad pages |
 | images | read, write | scans and screenshots; writing rasterizes the page and embeds the document |
-| OneNote | refused | handwritten pages; reader and writer are goal work |
+| OneNote | read; original bytes re-emitted | handwritten pages; cross-format writer is goal work |
 | Supernote | read, write | e-ink pages; PNG layers with the payload, RATTA_RLE declared |
 | Nebo, Noteful | refused | handwritten pages; reader and writer are goal work |
 
@@ -84,10 +84,11 @@ inventory, fixtures and the preservation commit.
 
 ## Is every object transferable to every format?
 
-Today: 18 core adapters, all 18 read and all 18 write. Every core
-format that has an adapter is a target. The refused core formats
-(OneNote, Nebo, Noteful) still need readers and writers; they are not
-targets yet.
+Today: 19 core adapters, all 19 read and 18 write. Every core
+format with a writer is a target. OneNote reads and can re-emit its
+original bytes, but writing a `.one` from another format needs the
+revision-store writer. Nebo and Noteful still need readers and
+writers; they are not targets yet.
 
 SVG reads and writes. Markdown, SVG, image and Supernote carry the
 fragments their visible format cannot show in an embedded payload;
@@ -103,7 +104,7 @@ eighteen core writers that can read back and marks each cell `exact`,
 survive as that element and the fidelity report names it. No cell is
 `SILENT`.
 
-Every element kind now reaches every core writer in some form:
+Every element kind now reaches every core writer in some form; OneNote is read-only for cross-format work:
 
 | feature | element carriers | count |
 |---|---|---|
@@ -371,7 +372,7 @@ fails when a loss happens with no entry.
 
 ## Adapters today
 
-Eighteen core adapters, one canonical document. "read" and "write"
+Nineteen core adapters, one canonical document. "read" and "write"
 are the capabilities the registry reports.
 
 | adapter | extensions | read | write |
@@ -394,8 +395,10 @@ are the capabilities the registry reports.
 | boox | `.note` (zip plus `note_info`), `.boox` | yes | yes |
 | pencilkit | `.pkdrawing` | yes | yes |
 | supernote | `.note` (SN_FILE_VER signature) | yes | yes |
+| onenote | `.one` | yes | no (same-format bytes only) |
 
-Still refused, with the way in named in the error: OneNote (`.one`),
-Noteful, Nebo/BINK, MS-ISF and the older Samsung `.sdoc`. Each note app exports PDF, and the PDF
+Still refused, with the way in named in the error: Noteful,
+Nebo/BINK, MS-ISF and the older Samsung `.sdoc`. OneNote is read-only
+for cross-format conversion. Each note app exports PDF, and the PDF
 adapter reads every page. A vendor adapter is a module of its own when
 a format is documented and its objects are worth carrying exactly.

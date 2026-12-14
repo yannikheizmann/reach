@@ -272,6 +272,24 @@ do not show.
 | `TOTALPATH` vector strokes | `freedraw`/shapes | not decoded yet; declared |
 | recognition text, keywords, links | text/blocks | not decoded yet; sidecar keeps the document |
 
+### OneNote `.one`
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| section and object space | title and flow page | reader implemented through the vendored pyOneNote parser |
+| rich-text node | paragraph block with spans | reader implemented |
+| image node | embed block and extracted file | reader implemented |
+| embedded-file node | embed block and extracted file | reader implemented |
+| table node | table block | declared unread |
+| page graph, page metadata | page order and titles | read as one flow document; the graph is not mapped |
+| ISF ink | strokes | declared unread |
+| other property sets | `opaque`/payload | counted and reported |
+
+Writing a `.one` from another format needs the revision-store writer
+(OfficeIMO's MIT graph serializer is the reference). The adapter can
+re-emit the original section bytes for a same-format round trip; it
+does not claim a cross-format OneNote export.
+
 ## 4. Refused core formats
 
 These are not yet adapters. Their object vocabulary is known enough
@@ -279,7 +297,6 @@ to plan, not enough to claim a reader:
 
 | format | objects to map | route today |
 |---|---|---|
-| OneNote `.one` | section/file nodes, pages, text, images, tables, tags, ISF ink, embedded files | export PDF |
 | Nebo / BINK | strokes, text, shapes, math, diagrams | export PDF |
 | Noteful | PDF-backed notebooks, strokes, text, shapes, images | export PDF |
 | Samsung `.sdoc` | older page/object container | export PDF |
@@ -318,8 +335,9 @@ it is reliable when the pair travels together.
 
 ## 6. Gaps this inventory names
 
-- Every core adapter now has a writer. The three refused core
-  formats (OneNote, Nebo, Noteful) still need readers and writers.
+- Every core adapter except OneNote has a writer. OneNote reads and
+  re-emits original bytes; Nebo and Noteful still need readers and
+  writers.
 - Every core writer now has a payload path: Markdown, SVG, image and
   Supernote embed; the rest write a sidecar. Embedding into the native
   archives is still goal work, but the data survives a reach round

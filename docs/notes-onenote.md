@@ -1,7 +1,8 @@
 # OneNote `.one` port plan
 
-Status: refused. No adapter yet. This is the concrete port plan for
-the next implementation step.
+Status: text/image reader implemented; cross-format writer pending.
+The section store is read through the vendored pyOneNote parser. This
+is the concrete port plan for the remaining writer work.
 
 ## What the format is
 
@@ -20,6 +21,14 @@ with object IDs and references, and a section/page/content graph.
 Text, images, tables, embedded files and ink are separate object
 types. The writer must also produce the revision IDs, CRC fields and
 transaction state that OneNote expects.
+
+## Vendored reader
+
+`src/reach/notes/_pyonenote/` is a copy of DissectMalware/pyOneNote
+(Apache License 2.0). The only change is the import path: the modules
+use relative imports inside the vendored package. The license text is
+in `src/reach/notes/_pyonenote/LICENSE`. The reader extracts rich text,
+images and embedded files; it does not write.
 
 ## References with usable licenses
 

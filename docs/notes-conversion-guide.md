@@ -30,13 +30,14 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
-is available on this machine: seventeen core adapters today, all 17
+is available on this machine: nineteen core adapters today, all 19
 read and 18 write. They cover ink archives (GoodNotes, Xournal++,
 Xournal, Excalidraw), canvases (JSON Canvas, PDF, SVG), text notes
 (Markdown, Evernote, Notion, Obsidian) and e-ink or tablet formats
 (Notability, Samsung, reMarkable, Boox, PencilKit).
 
-Every core adapter is a target. The image writer emits PNG; the
+Every core adapter except OneNote is a target; OneNote reads and
+re-emits its original bytes. The image writer emits PNG; the
 element matrix in `notes-coverage.md` states which object reaches
 which writer: every element kind now reaches every core writer in
 some form, with text and images carried as blocks or embeds by the
@@ -95,7 +96,8 @@ and remaining checks.
 | `.sdocx` | yes | yes | Samsung Notes: pages, layers, strokes, colours, pen sizes; partial visible form asks for the sidecar |
 | `.pkdrawing` | yes | yes | PencilKit: inks, strokes, per-point widths and pressure; partial visible form asks for the sidecar |
 | images (`.png`, `.jpg`, `.webp`) | yes | yes (`.png`) | read as a one-page note; written as a raster page with the document in a PNG text chunk |
-| `.one`, `.noteful`, `.nebo`, `.sdoc` | refused | no | no reader; export to PDF first (`.sdocx` from Samsung Notes is read) |
+| `.one` | yes | no (same-format bytes only) | OneNote section: text and images read; cross-format writing needs the revision-store port |
+| `.noteful`, `.nebo`, `.sdoc` | refused | no | no reader; export to PDF first (`.sdocx` from Samsung Notes is read) |
 | Supernote `.note` | yes | yes | SN_FILE_VER container: PNG layers with the document payload; RATTA_RLE and TOTALPATH declared |
 
 What crosses families:

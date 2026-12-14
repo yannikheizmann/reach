@@ -12,6 +12,7 @@ from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 markdown_adapter,
                 notability_adapter, notion_adapter,
                 ntb_adapter,
+                onenote_adapter,
                 pencilkit_adapter,
                 remarkable_adapter,
                 sdocx_adapter,
