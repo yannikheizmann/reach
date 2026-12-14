@@ -17,7 +17,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 import zlib
 
-from . import model, policy
+from . import flow, model, policy
 from .fidelity import Report
 from .registry import Adapter, register
 from .markdown_adapter import parse_spans
@@ -197,6 +197,7 @@ class Drawio(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = flow.textualize(doc, report, notes_as="text")
         doc = policy.prune(doc, self, report)
         root = ET.Element("mxfile", {"host": "reach"})
         for pi, page in enumerate(doc["pages"], 1):

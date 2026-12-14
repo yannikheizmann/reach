@@ -296,6 +296,38 @@ class Rulebook(unittest.TestCase):
             self.assertIn(name, text,
                           "docs/notes-adapters.md misses %r" % name)
 
+    def test_every_writer_declares_its_backgrounds(self):
+        for a in registry.adapters():
+            if "write" in a.capabilities:
+                self.assertTrue(hasattr(a, "backgrounds"),
+                                "%s does not declare backgrounds"
+                                % a.name)
+
+    def test_the_coverage_table_matches_the_registry(self):
+        with open(os.path.join(
+                os.path.dirname(__file__), "..", "docs",
+                "notes-coverage.md"), encoding="utf-8") as f:
+            text = f.read()
+        caps = registry.capabilities()
+        self.assertIn("Twenty-eight adapters", text)
+        section = text.split("## Adapters today", 1)[1] \
+            .split("Still refused", 1)[0]
+        rows = {}
+        for line in section.splitlines():
+            if not line.startswith("| ") or line.startswith("| adapter"):
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) != 4:
+                continue
+            name, _ext, read, write = cells
+            if name in caps:
+                rows[name] = (read, write)
+        self.assertEqual(set(rows), set(caps),
+                         "coverage table and registry disagree")
+        for name, (read, write) in rows.items():
+            self.assertEqual(read == "yes", "read" in caps[name], name)
+            self.assertEqual(write == "yes", "write" in caps[name], name)
+
 
 if __name__ == "__main__":
     unittest.main()

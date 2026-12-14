@@ -1199,6 +1199,7 @@ class GoodNotes(Adapter):
     draws = INK
     blocks = False
     page_meta = ()
+    backgrounds = ("pdf", "image")
 
     @staticmethod
     def detect(head, path):

@@ -16,7 +16,7 @@ import uuid
 
 from . import model, policy
 from .fidelity import Report
-from .markdown_adapter import parse_markdown, render_markdown
+from .markdown_adapter import as_flow, parse_markdown, render_markdown
 from .registry import Adapter, register
 
 HEADER = re.compile(r"^(?P<title>.*)\n=+\n\n(?P<meta>(?:[\w-]+:.*\n)*)"
@@ -113,6 +113,7 @@ class Jex(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = as_flow(doc, report)
         doc = policy.prune(doc, self, report)
         base = os.path.dirname(os.path.abspath(path))
         with tarfile.open(path, "w") as tar:

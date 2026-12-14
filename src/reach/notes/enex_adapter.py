@@ -16,6 +16,7 @@ import xml.etree.ElementTree as ET
 from . import model, policy
 from .fidelity import Report
 from .html_adapter import html_to_blocks, render_blocks_html
+from .markdown_adapter import as_flow
 from .registry import Adapter, register
 
 MIME_EXT = {"image/png": ".png", "image/jpeg": ".jpg",
@@ -139,6 +140,7 @@ class Enex(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = as_flow(doc, report)
         doc = policy.prune(doc, self, report)
         base = os.path.dirname(os.path.abspath(path))
         parts = ['<?xml version="1.0" encoding="UTF-8"?>',

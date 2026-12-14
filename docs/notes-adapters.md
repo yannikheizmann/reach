@@ -182,13 +182,14 @@ pages cannot live in one `.md`, so the first keeps the path and
 the rest are written beside it as `name-02.md`, declared as an
 approximation; a folder document writes one file per page.
 
-Elements a text note can still say are mapped before the policy
-prunes: `text` becomes a `paragraph` (runs become spans), `note` a
-`callout`, `frame` a level-3 `heading` from its label, and
-`image`/`audio`/`video`/`file` an `embed`, in top-to-bottom,
-left-to-right reading order, each declared as a layout
-approximation. Vector ink has no Markdown equivalent: freedraw,
-paths, shapes, lines and arrows are reported `lost`, page
+All five block writers (Markdown, HTML, ENEX, JEX and Notion) call
+`markdown_adapter.as_flow` before the policy prunes. Elements a text
+note can still say become blocks: `text` becomes a `paragraph` (runs
+become spans), `note` a `callout`, `frame` a level-3 `heading` from
+its label, and `image`/`audio`/`video`/`file` an `embed`, in
+top-to-bottom, left-to-right reading order, each declared as a
+layout approximation. Vector ink has no Markdown equivalent:
+freedraw, paths, shapes, lines and arrows are reported `lost`, page
 backgrounds too, and a canvas page's geometry is not fake-rendered
 as text.
 
@@ -390,8 +391,8 @@ continuous page sized to the ink (Notability scrolls), translucent
 colours become opacity, and the per-point fractional-width blob is
 declared unread because its stroke mapping is not documented; text,
 PDF backgrounds, images and audio are declared not mapped. The
-modern `.ntb` export (FlatBuffers) and Supernote's binary `.note`
-are refused with their route named (export PDF).
+modern `.ntb` export has its own adapter (`ntb`). Supernote's binary
+`.note` is refused with its route named (export PDF).
 
 ### boox (read)
 
@@ -488,12 +489,13 @@ approximate or lossy, and every declared fidelity entry.
 
 ### Formats without an open reader
 
-Notability (`.ntb`), OneNote (`.one`), reMarkable (`.rm`) and
-Samsung Notes (`.sdoc`) are proprietary and are refused with a
-teaching message that names the way in: every note app exports
-PDF, and the PDF adapter imports it. A vendor adapter is a module
-of its own when a format is documented and its objects are worth
-carrying exactly.
+OneNote (`.one`), Noteful, Nebo/BINK, MS-ISF, Supernote's raster
+`.note` container and the older Samsung `.sdoc` are refused with a
+teaching message that names the way in: every note app exports PDF,
+and the PDF adapter imports it. A vendor adapter is a module of its
+own when a format is documented and its objects are worth carrying
+exactly. reMarkable, modern Notability and Samsung `.sdocx` now have
+readers, so they are not in this list.
 
 ## Where a writer cannot follow
 
@@ -504,10 +506,13 @@ enforces it before the writer sees the document:
 - `blocks`: whether it has a block model.
 - `page_meta`: the page fields it keeps (`frontmatter`, `tags`,
   `cover`, `icon`, `ruling`).
+- `backgrounds`: the page background types it can embed (`pdf`,
+  `image`), or an empty tuple when it has no page-background concept.
 
 `prune(doc, adapter, report)` returns the document the writer can
 actually draw and adds one `lost` entry per dropped element kind,
-per dropped block page and per dropped page field. A writer never
+per dropped block page, per dropped page field and per dropped
+background. A writer never
 meets an element it cannot draw, so no conversion can turn content
 into a blank page without saying so.
 
@@ -520,24 +525,30 @@ clipping, colour) do not travel; the geometry and the words do.
 Elements with no ink form at all (audio, video, files) are still
 named `lost`.
 
-| adapter | draws | blocks | page metadata |
-|---|---|---|---|
-| reachnotes | every type, verbatim | yes | all |
-| goodnotes | freedraw, path, rectangle, ellipse, diamond, line, arrow, text, image | no | none |
-| xournal | the same ink vocabulary | no | none |
-| excalidraw | the same ink vocabulary | no | none |
-| pdf | the same ink vocabulary | no | none |
-| image | nothing (the photo is the page) | no | none |
+| adapter | draws | blocks | page metadata | backgrounds |
+|---|---|---|---|---|
+| reachnotes | every type, verbatim | yes | all | pdf, image |
+| goodnotes | freedraw, path, rectangle, ellipse, diamond, line, arrow, text, image | no | none | pdf, image |
+| xournal | the same ink vocabulary | no | none | pdf, image |
+| excalidraw | the same ink vocabulary | no | none | none |
+| pdf | the same ink vocabulary | no | none | pdf, image |
+| markdown | none (blocks only) | yes | all | none |
+| html | none (blocks only) | yes | all | none |
+| enex | none (blocks only) | yes | all | none |
+| jex | none (blocks only) | yes | frontmatter, tags | none |
+| notion | none (blocks only) | yes | all | none |
+| jsoncanvas | note, frame, image, audio, video, file, arrow, text | no | none | none |
+| drawio | rectangle, ellipse, diamond, text, arrow, line | no | none | none |
+| inkml | freedraw | no | none | none |
+| svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`
 lays blocks out top to bottom at the page width and answers with
-elements a canvas writer already draws; JSON Canvas uses it today,
-and it is the mapping the ink writers will take next. Until a
-writer calls it, a block-only document converted to one of those
-targets becomes pages that carry the paper and nothing else, and the report says `blocks: N block(s) on page 1: pdf
-has no block model`. That is a declared limitation, not a silent
-loss, and it is the next mapping to build (see the landscape doc's
-tier order).
+elements a canvas writer already draws. GoodNotes, Xournal++,
+Excalidraw, PDF, draw.io and SVG call it before pruning. JSON Canvas
+maps blocks to note nodes. InkML has no text concept, so a block
+document converted to InkML reports its blocks lost. That is a
+declared limitation, not a silent loss.
 
 Foreign elements are handled in the same place: a writer that has
 the concept maps to it, one that has a near concept maps and

@@ -1065,6 +1065,7 @@ class PDFAdapter(Adapter):
     draws = INK
     blocks = False
     page_meta = ()
+    backgrounds = ("pdf", "image")
 
     def read(self, path):
         report = Report(self.name)

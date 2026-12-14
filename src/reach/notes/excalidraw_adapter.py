@@ -33,6 +33,7 @@ class Excalidraw(Adapter):
     draws = INK
     blocks = False
     page_meta = ()
+    backgrounds = ()
 
     @staticmethod
     def detect(head, path):

@@ -30,11 +30,17 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
-is available on this machine: twenty-six formats today, from ink
-archives (GoodNotes, Xournal++, Xournal, Excalidraw) and canvases
-(JSON Canvas, draw.io, tldraw, SVG, PDF) to text notes (Markdown,
-HTML, Evernote, Joplin, Notion, Obsidian) and documents (DOCX, ODT,
-RTF, EPUB).
+is available on this machine: twenty-eight adapters today, 27 that
+read and 14 that write. They cover ink archives (GoodNotes,
+Xournal++, Xournal, Excalidraw), canvases (JSON Canvas, draw.io,
+tldraw, SVG, PDF), text notes (Markdown, HTML, Evernote, Joplin,
+Notion, Obsidian) and documents (DOCX, ODT, RTF, EPUB).
+
+Not every format is a target. Fourteen adapters are read-only, and
+no single element kind is carried by every writable format. The
+element matrix in `notes-coverage.md` states which object reaches
+which writer, and every conversion report names what it could not
+carry.
 
 ## The fidelity contract
 
@@ -91,7 +97,8 @@ and remaining checks.
 | `.pkdrawing` | yes | no | PencilKit: inks, strokes, per-point widths and pressure |
 | `.uim` | yes | no | Wacom UIM: RIFF + protobuf strokes, colours, brushes, per-point sizes |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |
-| `.ntb`, `.one`, `.rm`, `.sdoc` | refused | no | proprietary and undocumented; export to PDF first |
+| `.one`, `.noteful`, `.nebo`, `.sdoc` | refused | no | no reader; export to PDF first (`.sdocx` from Samsung Notes is read) |
+| Supernote `.note` | refused | no | raster container; export to PDF first |
 
 What crosses families:
 
@@ -101,10 +108,11 @@ What crosses families:
   GoodNotes, Xournal++, Excalidraw, PDF or JSON Canvas still reads.
   Wrapping and font metrics are reach's own, declared as an
   approximation.
-- **A canvas note becomes text.** Text boxes become paragraphs,
-  sticky notes callouts, frames headings, images and media embeds,
-  in reading order; vector ink has no text equivalent and is
-  reported lost, never silently dropped.
+- **A canvas note becomes text in Markdown, HTML, ENEX, JEX and
+  Notion.** Text boxes become paragraphs, sticky notes callouts,
+  frames headings, images and media embeds, in reading order. Vector
+  ink has no text equivalent and is reported lost, never silently
+  dropped.
 - **Notion is an export.** Views, formulas, rollups, relations and
   synced blocks are computed by Notion and exist in no export;
   covers and icons are dropped by it. Every Notion conversion says
@@ -113,8 +121,10 @@ What crosses families:
 GoodNotes pencil grain is flattened to ink, a bodyless GoodNotes
 line is written as its stroke (connectors always carry the app's
 arrowhead), and an imported flowing paragraph is laid out by
-reach's own simple rules. Those are declared in the report, not
-hidden.
+reach's own simple rules. Xournal++ flattens shapes, lines and
+arrows to its stroke model and writes text in one style. Excalidraw
+flattens a closed path and text runs. Those are declared in the
+report, not hidden.
 
 ## Verifying a conversion
 
@@ -128,8 +138,11 @@ reach-notes conformance reach-conformance
 #   reach-conformance/report.html and report.json
 ```
 
-`matrix` writes every element kind through every writer and marks
-each cell `exact`, `approximate` or `declared`. `SILENT` means an
+`matrix` writes every canvas element kind through every writer and
+marks each cell `exact`, `approximate` or `declared`. A text writer
+that turns a text element into a paragraph block is marked
+`declared`, because the element kind did not survive as an element;
+the words are checked by the chain tests. `SILENT` means an
 element vanished and the report did not mention it; that is a
 failure, not a warning. The matrix also reads files each format
 produced on its own (a PDF with text and an image, an Excalidraw

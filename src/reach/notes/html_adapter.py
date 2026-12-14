@@ -16,6 +16,7 @@ from html.parser import HTMLParser
 
 from . import model, policy
 from .fidelity import Report
+from .markdown_adapter import as_flow
 from .registry import Adapter, register
 
 VOID = {"br", "hr", "img", "input", "meta", "link", "base", "area",
@@ -492,6 +493,7 @@ class Html(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        doc = as_flow(doc, report)
         doc = policy.prune(doc, self, report)
         pages = doc["pages"]
         title = doc.get("title") or "note"

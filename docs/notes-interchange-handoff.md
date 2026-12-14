@@ -1,6 +1,6 @@
 # Notes interchange handoff
 
-Status as of 2026-12-13, branch `notes`.
+Status as of 2026-12-14, branch `notes`.
 
 ## What works, and what remains unverified
 
@@ -23,9 +23,10 @@ The format, schema, adapters and test harness are in place. Start with
   elements, and placement and pen channels (z, layer, group, pen,
   pressures, tilts, arrowheads, labels). A v1 document is refused by
   name.
-- **Eight writers** now: `.reachnotes`, GoodNotes, Xournal++,
-  Excalidraw, PDF, Markdown, JSON Canvas and Notion (export folder or
-  zip); raster images read.
+- **Fourteen writers**: `.reachnotes`, GoodNotes, Xournal++,
+  Excalidraw, PDF, Markdown, JSON Canvas, Notion (export folder or
+  zip), HTML, Evernote ENEX, draw.io, InkML, Joplin JEX and SVG.
+  SVG is write-only. The other fourteen adapters are read-only.
 - **Nothing drops silently.** Every writer declares `draws`, `blocks`,
   `page_meta` and `backgrounds`; `policy.prune` hands it a document
   without the rest and adds one entry per dropped kind, block page,
@@ -41,20 +42,22 @@ The format, schema, adapters and test harness are in place. Start with
   kept in opaque, counted, reported, survives a write-back). Their
   generators sit beside them.
 - **Chains are tested**: `tests/test_chains.py` runs a text note through
-  all eight writers in a row (the words survive each step), ink across
-  the canvas formats, ink through Markdown and back to GoodNotes, and a
-  flow note onto a JSON Canvas board and back.
-- **Twenty-eight adapters**: the eight first ones plus HTML, Evernote
-  ENEX, draw.io, tldraw (read), InkML, SVG (write), DOCX/ODT/RTF
-  (read), EPUB (read), Joplin JEX, reMarkable v6 (read), Saber
-  (read), classic Notability (read), Onyx Boox (read) and Apple
-  PencilKit (read), Wacom UIM (read) modern Notability `.ntb` (read) and Samsung Notes `.sdocx` (read). Still refused with the way in named: the modern
-  Notability `.ntb` (FlatBuffers), OneNote (`.one`), Samsung Notes
-  (`.sdocx`), Noteful, Nebo and Supernote's raster container.
-  A reader built on an unverified guess is worse than a clear
-  refusal; the landscape doc names each format's public
-  documentation and tier.
-- **277 tests** pass (was 181), including schema/model agreement, the
+  the eight writers that cover the block and canvas families in a row
+  (the words survive each step), ink across the canvas formats, ink
+  through Markdown and back to GoodNotes, and a flow note onto a JSON
+  Canvas board and back.
+- **Twenty-eight adapters**, 27 readers and 14 writers. The readers
+  are `.reachnotes`, image, PDF, GoodNotes, Xournal++/Xournal,
+  Excalidraw, Markdown, JSON Canvas, Notion, HTML, Evernote ENEX,
+  draw.io, tldraw, InkML, DOCX/ODT/RTF, EPUB, Joplin JEX, reMarkable
+  v6, Saber, classic Notability, Onyx Boox, Apple PencilKit, Wacom
+  UIM, modern Notability `.ntb` and Samsung Notes `.sdocx`. SVG is a
+  write-only target. Still refused with the way in named: OneNote
+  (`.one`), Noteful, Nebo/BINK, MS-ISF, Supernote's raster `.note`
+  container and the older Samsung `.sdoc`. A reader built on an
+  unverified guess is worse than a clear refusal; the landscape doc
+  names each format's public documentation and tier.
+- **281 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, HTML,
   ENEX, draw.io, tldraw, InkML, SVG, office, EPUB, JEX and chains.
 
@@ -64,6 +67,25 @@ with a named capability on conversion.** What it does not cover: app
 acceptance of a rebuilt native file (GoodNotes below), Notion's
 server-side features (views, formulas, rollups, relations, synced
 blocks), and destination-app import/editing for the other vendors.
+
+### What crosses, and what does not
+
+The guarantee is fidelity reporting, not universal conversion. Of the
+28 adapters, 27 read and 14 write; fourteen formats cannot be a target
+at all. The element matrix (`reach-notes matrix`) writes fourteen
+canvas features through the thirteen writers that can read back: no
+element kind is carried by all thirteen. Freedraw reaches six,
+rectangles, ellipses and diamonds six, text seven, images six. The
+text writers carry text and blocks but report vector ink lost. The
+full table, including notes, frames, media, page metadata, backgrounds
+and opaque objects, is in `notes-coverage.md`.
+
+The blockers are concrete: fourteen read-only formats, writers that
+declare only a subset of element kinds, block pages that only some
+canvas writers lay out, and foreign `opaque` objects that survive a
+same-format round trip but not a cross-format one. Genuine format
+limits (a PDF is a print target, Markdown has no vector ink, Notion
+views and formulas are server-side) are flagged rather than hidden.
 
 Still unverified or unmapped, named rather than hidden:
 
@@ -124,8 +146,8 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **277 tests**; the codec matrix and the conformance kit
-  include all eight writers. Neither result certifies the app's rendering or
+- The suite passes **281 tests**; the codec matrix and the conformance kit
+  include all fourteen writers. Neither result certifies the app's rendering or
   editability.
 
 ## Transfer the checkout

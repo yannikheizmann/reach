@@ -1,202 +1,288 @@
-# Notes coverage: every vendor component against the canonical model
+# Notes coverage: vendor components and what crosses
 
-Working inventory for the universal interchange goal (2026-12-13).
-It answers one question per row: can `.reachnotes` hold this object
-today, and can a writer put it back where it came from?
+Status as of 2026-12-14, branch `notes`, HEAD `8767d74`.
+
+This file answers two questions, component by component:
+
+1. Can `.reachnotes` hold this object today?
+2. Which writers can put it into another format, and what does the
+   conversion report declare?
+
+The answer to the second question is not "every object into every
+format". The sections below state exactly what crosses and what does
+not. The adapter rulebook (`notes-adapters.md`) has the per-format
+detail; the handoff (`notes-interchange-handoff.md`) separates
+verified behaviour from unverified claims.
 
 Statuses:
 
-- **now** — the canonical model holds it and the named writer emits it.
-- **model** — the canonical model cannot hold it yet; a model
-  addition is required (phase `canonical`).
-- **lossy** — representable, but the target's shape differs; the
-  writer must declare it in the fidelity report.
-- **impossible** — no faithful representation exists in the target;
-  it must be flagged on conversion and kept in the lossless bucket.
-- **audit** — believed handled, not verified; a fixture must decide.
+- **now**: the canonical model holds it and at least one writer emits
+  it.
+- **lossy**: representable, but a target changes its shape; the
+  writer declares the change in the fidelity report.
+- **impossible**: no faithful representation exists in the target; the
+  conversion reports it and keeps the source bytes in the document's
+  `source` bucket.
+- **unverified**: claimed by a reader or writer but not yet proven by
+  an app-authored fixture or a destination-app check.
 
-The model today (v1) has nine element kinds (`freedraw`, `path`,
-`rectangle`, `diamond`, `ellipse`, `line`, `arrow`, `text`,
-`image`), page backgrounds (`pdf`, `image`), a per-page `opaque`
-list for verbatim vendor objects, and a document-level lossless
-`source` bucket. Everything below is measured against that.
+## The canonical model (v2)
+
+A document has pages. A page is either `canvas` (positioned elements)
+or `flow` (blocks with a width, laid out at write time).
+
+- Element kinds: `freedraw`, `path`, `rectangle`, `diamond`,
+  `ellipse`, `line`, `arrow`, `text`, `image`, `note`, `frame`,
+  `audio`, `video`, `file`.
+- Block kinds: `heading`, `paragraph`, `list`, `quote`, `callout`,
+  `toggle`, `code`, `table`, `math`, `divider`, `embed`, `database`,
+  `child-page`, `comment`, `raw`.
+- Inline spans carry text, style, links, wikilinks, tags, mentions,
+  math and footnote references.
+- Page metadata: `frontmatter`, `tags`, `cover`, `icon`, `ruling`,
+  `columns`, `background`.
+- Placement and pen channels: `z`, `layer`, `group`, `pen`, `widths`,
+  `pressures`, `tilts`, `arrowheads`, `label`.
+- `opaque` holds vendor objects a reader does not model; `source`
+  holds the original file bytes.
+
+A v1 document is refused by name.
+
+## Is every object transferable to every format?
+
+No. Of the 28 registered adapters, 27 read and 14 write. Fourteen
+formats therefore cannot be a target at all:
+
+| read-only format | adapter | why it has no writer today |
+|---|---|---|
+| raster image | `image` | a one-page note; writing a picture is not a note export |
+| tldraw | `tldraw` | snapshot reader; a writer needs the record schema and app acceptance |
+| Word, OpenDocument, RTF | `docx`, `odt`, `rtf` | office writers are not implemented |
+| EPUB | `epub` | a writer is not implemented |
+| reMarkable | `remarkable` | v6 reader; a writer needs the scene format and device acceptance |
+| Saber | `saber` | BSON reader; a writer is not implemented |
+| classic Notability | `notability` | archive reader; a writer is not implemented |
+| Onyx Boox | `boox` | protobuf reader; a writer is not implemented |
+| PencilKit | `pencilkit` | protobuf reader; a writer needs the drawing model |
+| Wacom UIM | `uim` | RIFF/protobuf reader; a writer is not implemented |
+| modern Notability | `ntb` | FlatBuffers reader; a writer needs the op log |
+| Samsung Notes | `sdocx` | page reader; a writer needs the object tree and hashes |
+
+SVG has a writer but no reader, so it can be a destination but not a
+source in a chain.
+
+### The element matrix
+
+`reach-notes matrix` writes fourteen canvas features through every
+writer that can read back and marks each cell `exact`, `approximate`
+or `declared`. `declared` means the element did not survive as that
+element and the fidelity report names it. No cell is `SILENT`.
+
+Across the thirteen round-trip writers, no element kind is carried by
+all of them:
+
+| feature | carried by | count |
+|---|---|---|
+| freedraw, constant width | GoodNotes, Xournal++, Excalidraw, InkML, PDF, reachnotes | 6/13 |
+| freedraw, per-point widths | GoodNotes, Xournal++, Excalidraw, InkML, PDF, reachnotes | 6/13 |
+| closed path with fill | GoodNotes, Xournal++, Excalidraw, PDF, reachnotes | 5/13 |
+| rectangle, ellipse, diamond | GoodNotes, Xournal++, Excalidraw, PDF, draw.io, reachnotes | 6/13 |
+| line | GoodNotes, Xournal++, Excalidraw, PDF, reachnotes | 5/13 |
+| arrow | GoodNotes, Xournal++, Excalidraw, PDF, reachnotes | 5/13 |
+| text (plain, styled, unicode) | GoodNotes, Xournal++, Excalidraw, PDF, draw.io, JSON Canvas, reachnotes | 7/13 |
+| opacity below 100 | GoodNotes, Xournal++, Excalidraw, InkML, PDF, reachnotes | 6/13 |
+| image | GoodNotes, Xournal++, Excalidraw, PDF, JSON Canvas, reachnotes | 6/13 |
+| one-point stroke | GoodNotes, Xournal++, Excalidraw, InkML, PDF, reachnotes | 6/13 |
+
+The matrix checks the element kind, so a text writer that turns a
+text element into a paragraph block is marked `declared` even though
+the words survive; the chain tests check the words.
+
+The text writers (Markdown, HTML, ENEX, JEX, Notion) carry text and
+blocks, but not vector ink or shapes. They report each dropped
+element kind. All five also turn canvas text elements into
+paragraphs, notes into callouts, frames into headings and media into
+embeds before writing, so a canvas note's words are not lost when it
+enters a text format.
+
+### What crosses outside the element matrix
+
+| construct | native to | approximated or carried elsewhere | not carried |
+|---|---|---|---|
+| blocks | reachnotes, Markdown, HTML, ENEX, JEX, Notion | GoodNotes, Xournal++, Excalidraw, PDF, draw.io and SVG lay blocks out as text elements; JSON Canvas makes note nodes | InkML does not lay blocks out; the blocks are declared lost |
+| notes and frames | reachnotes, JSON Canvas, SVG | GoodNotes, Xournal++, Excalidraw, PDF and draw.io downcast to a rectangle plus a text box; Markdown, HTML, ENEX, JEX and Notion make a callout or heading block | InkML reports them lost |
+| audio, video, file | reachnotes, JSON Canvas | Markdown, HTML, ENEX, JEX and Notion write an embed block | every other writer reports them lost |
+| page metadata | reachnotes, Markdown, HTML, ENEX, Notion | JEX keeps frontmatter and tags only | the ink, canvas and office writers report the fields lost |
+| PDF or image page background | reachnotes, GoodNotes, PDF, Xournal++ | none | every other writer reports it lost |
+| an opaque vendor object from another format | the format's own adapter on a same-format round trip | none | every other writer reports the foreign object lost |
+
+So the honest statement is: every inventoried component is either
+represented and mapped, or reported with a named capability. That is
+the fidelity contract. It is not a guarantee that every object can be
+written into every supported format.
 
 ## GoodNotes
 
 Object kinds are the numbers the archive's live records carry
-(`src/reach/notes/goodnotes/archive.py`). "Reader" is the branch
-that consumes it; "writer" is what a write emits.
+(`src/reach/notes/goodnotes/archive.py`). "Reader" is the branch that
+consumes it; "writer" is what a write emits.
 
 | kind | object | reader | writer | status |
 |---|---|---|---|---|
 | 7 | stroke, pencil, shape (f9 geometry), filled shape | yes | yes | now |
 | 8 | RTF text box, lists, alignment | yes | yes | now |
-| 9 | shape/other marked record | partial | partial | audit |
+| 9 | shape/other marked record | partial | partial | unverified |
 | 12 | flowing paragraph (kind-12 text) | yes | yes | now |
 | 21 | styled text run | yes | yes | now |
 | 1 | image / attachment | yes | yes | now |
 | 22 | connector (straight, elbow) | yes | yes | now |
-| other live kinds | anything the app writes that the reader has no branch for | kept in `opaque` and counted | no | **fixed**: preserved and reported |
-| page paper | PDF paper per page | yes | yes | now |
+| other live kinds | an object the reader has no branch for | kept in `opaque`, counted | same-format re-emit | now, same format only |
+| page paper | PDF or image paper per page | yes | yes | now |
 | document index, event log | open/import registration | yes | yes | now |
 | document id, page ids | uuid graph | yes | yes | now |
-| document title, folder, cover | notebook metadata | partial | partial | model |
+| document title | notebook metadata | yes | yes | now |
+| folder, cover | notebook metadata | partial | partial | unverified |
 | starred pages, last-opened | app state | no | no | impossible in a file, app-owned |
-| layers / z-order groups | stacking above paint order | partial | partial | audit |
-| tape, highlighter, stickers | decorative objects | audit | audit | audit |
-| audio recording per stroke | time-indexed audio track | no | no | **model** (media track on a page) |
-| study sets, flashcards | app feature, stored in the document | no | no | impossible; flag |
-| handwriting recognition text | OCR layer beside strokes | audit | audit | audit |
-| shapes with text inside | shape + child text | partial | partial | audit |
+| layers / z-order groups | stacking above paint order | partial | partial | unverified |
+| tape, highlighter, stickers | decorative objects | partial | partial | unverified |
+| audio recording per stroke | time-indexed audio track | no | no | the model has a page `audio` element, but this adapter does not map the recording |
+| study sets, flashcards | app feature, stored in the document | no | no | impossible; flagged |
+| handwriting recognition text | OCR layer beside strokes | no | no | unverified |
+| shapes with text inside | shape plus child text | partial | partial | unverified |
 
-The reader's gap is the one the handoff already names: `read_page()`
-has explicit branches for 7, 8, 9, 12, 21, 1 and 22 and no
-catch-all, so an unhandled live kind disappears without an entry.
-That contradicts rule 2 of the spec (lossless same-format round
-trips) and is the first safety fix.
+The reader has a catch-all: an unknown live object kind is kept
+verbatim in `opaque`, counted, and the read report names it. A
+same-format write-back keeps it. Foreign opaque objects are not
+carried into other formats and are declared lost.
 
 ## Obsidian
 
 An Obsidian note is a folder of markdown files plus attachments,
 `.canvas` files and `.base` files. One note is one page; a vault is
-many pages in one document, or many documents.
+many pages in one document.
 
 | construct | canonical today | status |
 |---|---|---|
-| frontmatter (YAML) | nothing | **model**: page-level `frontmatter` map |
-| headings h1–h6, paragraphs | text element only, no structure | **model**: block layer |
-| bold, italic, strike, highlight, inline code | `text.runs` holds text only | **model**: run styles |
-| links `[a](b)`, wikilinks `[[a]]`, aliases, block refs | nothing | **model**: inline link/wikilink spans |
-| tags `#a/b`, nested tags | nothing | **model**: tags |
-| unordered, ordered, nested lists | nothing | **model**: list blocks with nesting |
-| task lists `- [ ]`, `- [x]` | nothing | **model**: checkbox state |
-| blockquotes, callouts `> [!note]` | nothing | **model**: quote/callout blocks with kind + fold |
-| code fences with language | nothing | **model**: code block |
-| tables (pipe) | nothing | **model**: table block |
-| `$$…$$`, `$…$` | nothing | **model**: math block and inline math |
-| horizontal rule | nothing | **model**: divider |
-| images, audio, video, PDF embeds | `image` only (raster) | **model** for non-image media; image now |
-| `![[file.canvas]]` | nothing | **model**: embed block |
-| footnote references and definitions | nothing | **model** |
-| comments `%%…%%` | nothing | **model** (carry, hidden) |
-| HTML in markdown | nothing | **lossy**: keep raw HTML in a block's `raw` |
-| Dataview / plugin query blocks | nothing | **impossible** to evaluate; carry as code + flag |
-| `.canvas` (JSON nodes text/file/link/group + edges) | nothing | **model**: canvas page (nodes as elements, edges as arrows) |
-| `.base` (YAML views over vault data) | nothing | **impossible** to reproduce; carry verbatim + flag |
-| vault structure, folder tree | nothing | **model**: document-level `meta.vault` |
-| mermaid diagrams | nothing | **lossy**: code block with language |
+| frontmatter (YAML) | page `frontmatter` | now |
+| headings h1 to h6, paragraphs | block layer | now |
+| bold, italic, strike, highlight, inline code | inline spans | now |
+| links, wikilinks, aliases, block refs | inline spans | now |
+| tags, nested tags | page `tags` and spans | now |
+| unordered, ordered, nested lists | list blocks with nesting | now |
+| task lists | checkbox state on list items | now |
+| blockquotes, callouts | quote and callout blocks with flavour and fold | now |
+| code fences with language | code block | now |
+| tables (pipe) | table block | now |
+| `$$...$$`, `$...$` | math block and inline math | now |
+| horizontal rule | divider | now |
+| images, audio, video, PDF embeds | embed block and media elements | now |
+| `![[file.canvas]]` | embed block; a vault read includes the board | now |
+| footnote references and definitions | span and block data | now |
+| comments `%%...%%` | comment block | now |
+| HTML in markdown | `raw` block | lossy |
+| Dataview / plugin query blocks | carried as code or raw text | impossible to evaluate; flagged |
+| `.canvas` | JSON Canvas page | now |
+| `.base` (YAML views over vault data) | carried verbatim | impossible to reproduce; flagged |
+| vault structure, folder tree | document and page names | now |
+| mermaid diagrams | `raw` block of format `mermaid` | lossy |
 
-Obsidian has no fixed page size; a page is a flow document. The
-canonical model needs a **flow page**: blocks with a width, no
-coordinates, laid out at render time. Canvas targets (GoodNotes,
-Xournal++, Excalidraw) then need a **flow-to-canvas layout** that
-turns blocks into positioned text elements, declared as an
-approximation (wrapping and font metrics differ).
-
-### Status, 2026-12-13
-
-The Markdown adapter (`src/reach/notes/markdown_adapter.py`) now
-carries every row above except the ones marked impossible: frontmatter,
-the whole block layer, inline spans, lists and checkboxes, nested
-lists, quotes and callouts with flavour and folding, code, tables,
-math (block and inline), dividers, image/audio/video/pdf embeds,
-footnotes, comments, and a vault as many pages. The JSON Canvas
-adapter (`jsoncanvas_adapter.py`) carries `.canvas` boards, and a
-vault read includes them beside the markdown notes. Plugin queries
-(Dataview) and `.base` evaluation remain impossible and are flagged;
-HTML rides as a `raw` block; Mermaid as a `raw` block of format
-`mermaid`.
+Obsidian has no fixed page size; a page is a flow document. Canvas
+targets lay blocks out with reach's own wrapping and font metrics,
+declared as an approximation.
 
 ## Notion
 
-Notion exports arrive as markdown + CSV (databases as CSV) or as
-HTML. The block vocabulary is larger than markdown's.
+Notion exports arrive as markdown plus CSV (databases) or as HTML.
+The export itself is lossy by design: it prints markdown and CSV, not
+Notion's block model.
 
 | construct | canonical today | status |
 |---|---|---|
-| page, child page, sub-page tree | nothing | **model**: nested page blocks |
-| paragraph, headings h1–h3 | nothing | **model**: block layer |
-| bulleted, numbered, to-do lists (nesting, indent) | nothing | **model** |
-| toggle details | nothing | **model**: foldable block |
-| quote, callout (emoji, colour) | nothing | **model** |
-| divider | nothing | **model** |
-| code (language, caption) | nothing | **model** |
-| equation (block and inline) | nothing | **model** |
-| table, table row, column headers | nothing | **model** |
-| column list / columns | nothing | **model**: page-level columns |
-| synced block, its copies | nothing | **impossible** to keep synced; carry + flag |
-| bookmark, embed, link preview | nothing | **model** as link/embed block |
-| image, video, audio, file, PDF | `image` only | **model** for the rest |
-| database (inline or full page) with properties | nothing | **model**: database block + property schema |
-| database views (table, board, calendar, gallery, timeline) | nothing | **impossible** to reproduce views; carry view config + flag |
-| formulas, relations, rollups | nothing | **impossible** to evaluate; carry the formula + last value + flag |
-| mentions (person, page, date) | nothing | **model**: user/page/date mention spans |
-| comments | nothing | **model** (annotations) |
-| page icon, cover | nothing | **model**: page `cover`, `icon` |
-| breadcrumb, table of contents, template button | nothing | **lossy**: derived blocks, regenerate on read |
-| backlinks, synced databases | nothing | **impossible** in a file |
+| page, child page, sub-page tree | one page per exported markdown file | now |
+| paragraph, headings h1 to h3 | block layer | now |
+| bulleted, numbered, to-do lists | list blocks with nesting and checkbox state | now |
+| toggle details | toggle block | now |
+| quote, callout (emoji, colour) | quote and callout blocks | now |
+| divider | divider block | now |
+| code (language, caption) | code block | now |
+| equation (block and inline) | math block and span | now |
+| table, table row, column headers | table block | now |
+| column list / columns | not mapped | unverified; lost |
+| synced block, its copies | carried as content | impossible to keep synced; flagged |
+| bookmark, embed, link preview | link or embed block | partial; unverified |
+| image, video, audio, file, PDF | image element and embed blocks | now |
+| database (inline or full page) with properties | database block plus inferred schema | now |
+| database views (table, board, calendar, gallery, timeline) | view config carried | impossible to reproduce; flagged |
+| formulas, relations, rollups | expression and last value carried | impossible to evaluate; flagged |
+| mentions (person, page, date) | mention spans | text mentions now; other kinds unverified |
+| comments | annotations | now |
+| page icon, cover | page `icon` and `cover` | the export drops them; flagged lost |
+| breadcrumb, table of contents, template button | derived blocks | lossy; regenerated on read |
+| backlinks, synced databases | nothing | impossible in a file |
 
-Notion's export is lossy by design (it prints markdown/CSV, not a
-document model). Reading the API JSON instead is a separate adapter
-with better fidelity; the file adapter must still be honest about
-what the export itself dropped.
-
-### Status, 2026-12-13
-
-The Notion adapter (`notion_adapter.py`) reads the export — a
-folder or its zip — into pages: Markdown through the Markdown
-reader, Notion's dialect understood (`<details>` as a `toggle`
-block, an emoji blockquote as a `callout` with its icon, page links
-as `wikilink`s), and every CSV as a `database` block with an
-inferred property schema. It writes the same shape back, one
-Markdown file per page and one CSV per database, and names what no
-export can hold: views, formulas, rollups, relations, synced
+The Notion adapter reads a folder or its zip into pages, understands
+Notion's markdown dialect (`<details>` as a toggle, an emoji
+blockquote as a callout, page links as wikilinks), and turns every
+CSV into a database block with an inferred property schema. It writes
+one markdown file per page and one CSV per database, and names what
+no export can hold: views, formulas, rollups, relations, synced
 blocks, covers and icons. HTML exports read through the Markdown
-reader as `raw` blocks; not yet mapped: columns, bookmarks and
-mentions beyond text.
+reader as `raw` blocks.
 
-## Xournal++, Excalidraw, PDF, images (already supported)
+## Xournal++, Excalidraw, PDF and images
 
 Known and declared approximations, kept here so the table is whole:
 
-- **Xournal++**: shapes flatten to `freedraw`; a round trip of the
-  conformance sample turns 10 elements into 12, and the report does
-  not say which. **Audit** the writer's splits and name each.
-- **Excalidraw**: `path` becomes `freedraw`; declared.
+- **Xournal++**: shapes, lines and arrows flatten to `freedraw`
+  outlines. The writer names shapes and lines/arrows in the report.
+  Fills use the stroke colour because Xournal has no separate
+  interior colour. Styled text is written in one style.
+- **Excalidraw**: a closed path becomes `freedraw`, and text runs lose
+  per-run styling. Declared.
 - **PDF**: a print target. Reading it back reconstructs geometry, not
-  editing intent; text boxes are approximation, never exact.
+  editing intent; text boxes are an approximation. reach's own PDFs
+  round-trip exactly only through the private page comment.
 - **Raster images**: read-only, one page per image.
 
-## Cross-cutting model additions this inventory forces
+## Readers added after the inventory
 
-1. **A block layer** (`blocks`: heading, paragraph, list, todo,
-   quote, callout, code, table, math, divider, embed, database,
-   child-page) with page `layout: "flow" | "canvas"`.
-2. **Inline spans** richer than `text.runs`: styles, links,
-   wikilinks, tags, mentions, math, footnotes.
-3. **Media beyond raster images**: audio, video, PDF attachments.
-4. **Page metadata**: frontmatter, cover, icon, tags, columns.
-5. **Document metadata**: vault/project structure for folder-based
-   formats.
-6. **A flow-layout engine** so a block page can be written to a
-   canvas vendor, with the approximation declared.
-7. **Opaque safety net everywhere**: any object no branch handles is
-   kept and reported, never dropped.
+| adapter | reads | declares unread or lost |
+|---|---|---|
+| `html` | semantic tags to blocks and spans, tables, toggles, callouts, media embeds | scripts and styles; non-semantic layout |
+| `enex` | notes, tags, timestamps, resources extracted and re-embedded | Evernote-specific attributes with no block equivalent |
+| `drawio` | shapes, text, bound edges, one diagram per page | unbound edge semantics and draw.io style details |
+| `tldraw` | geo, text, note, frame, arrow, draw and image records | embed, bookmark and other record types; CRDT tombstones |
+| `inkml` | traces, pressure, one continuous canvas | brush semantics beyond the trace |
+| `docx`, `odt`, `rtf` | headings, runs, lists, tables, images | styles, notes and page layout beyond the block model |
+| `epub` | chapters in spine order, images extracted | publisher CSS and fixed layout |
+| `jex` | notes, metadata, resources | Joplin plugin data |
+| `remarkable` | v6 pages, strokes, stored widths, pressure, colours, templates as ruling | block kinds with no reader are counted; layers and groups are flattened |
+| `saber` | pages, strokes, pressure, translucent colours, Quill text | Saber's pressure-to-width curve is not reimplemented; strokes draw at their base size |
+| `notability` | classic archive strokes, widths, colours | the fractional-width blob, text, PDF backgrounds, images and audio |
+| `boox` | protobuf pages, strokes, pressure, colours, pen families, text | page templates, background images, charcoal grain, rich text; media and resource files are counted |
+| `pencilkit` | inks, strokes, per-point widths, pressure | azimuth, altitude, nib aspect, and the partial-erase mask |
+| `uim` | RIFF and protobuf strokes, colours, brushes, per-point sizes | channels the reference does not map |
+| `ntb` | FlatBuffers op log, cubic Bezier strokes, title and page size | unknown op types are counted; text, images, PDF backgrounds, audio and erase masks |
+| `sdocx` | pages, layers, stroke events, colours, pen sizes, pressure | non-stroke object types are counted; the string registry, page templates and backgrounds |
 
-## What will stay impossible, and how it is flagged
+## What stays impossible, and how it is flagged
 
 Anything app-owned or server-owned cannot travel in a file: GoodNotes
-starred/app state and study sets, Notion views, synced blocks,
-relations, rollups, formulas, backlinks, plugin queries, Obsidian
-`.base` evaluation. Each gets one fidelity entry (`lost` or
-`approx` with a named capability) and keeps its source bytes in the
-lossless bucket, so a conversion always says what it could not do.
+starred pages and study sets, Notion views, synced blocks, relations,
+rollups, formulas, backlinks, Obsidian Dataview and `.base`
+evaluation. Each gets one fidelity entry (`lost` or `approx` with a
+named capability) and keeps its source bytes in the lossless bucket.
+
+A print target is also a real limit: a PDF holds paths and text, not
+an app's editable objects. Reading it back reconstructs geometry and
+declares the inference. A plain text format cannot hold vector ink;
+the ink is reported lost rather than turned into an unreadable blob
+without saying so.
 
 ## Conversion-time flags
 
-Every limitation below is reported with a named capability when it
-is met, never left to be discovered. This is the contract the
-`lost`/`approx` vocabulary carries.
+Every limitation below is reported with a named capability when it is
+met, never left to be discovered.
 
 | limitation | where it is flagged |
 |---|---|
@@ -204,11 +290,14 @@ is met, never left to be discovered. This is the contract the
 | a GoodNotes object kind the model has no branch for | `unmapped objects` (`approx`): kept verbatim, counted, survives a GoodNotes round trip, lost in other targets |
 | a GoodNotes line (no connector form) | `lines` (`approx`) on write: written as its stroke |
 | imports from another app that a text target cannot draw | `elements` (`lost`) per kind, per page |
-| blocks a canvas target cannot carry before layout | `layout` (`approx`): laid out as text boxes |
-| sticky notes and callouts on a plain text target | `notes as text` (`approx`): fill and icon lost |
+| blocks a canvas target cannot carry before layout | `layout` (`approx`) when the writer lays them out; `blocks` (`lost`) when it has no block model |
+| sticky notes and callouts on a plain ink target | `notes as text` (`approx`): fill and icon lost |
+| sticky notes and frames on a shape-and-text target | `notes as shapes`, `frames as shapes` (`approx`): rectangle plus text |
 | page metadata a target has no field for | `frontmatter`, `tags`, `cover`, `icon`, `ruling` (`lost`) |
 | page backgrounds a target cannot embed | `background` (`lost`) |
-| Notion views, formulas, rollups, relations, synced blocks | `notion export` (`approx`) on read; `database` (`approx`) on write: "Notion's views do not survive" |
+| a foreign opaque object in another format | `opaque objects` (`lost`) |
+| a format with no writer | the conversion refuses and names the writable alternative |
+| Notion views, formulas, rollups, relations, synced blocks | `notion export` (`approx`) on read; `database` (`approx`) on write |
 | Notion covers and icons | `covers and icons` (`lost`) |
 | an HTML Notion export read as Markdown | `html pages` (`approx`) or a refusal naming the way in |
 | Obsidian `.base` files, plugin queries, other attachments | `attachments` (`approx`): left beside the notes, not evaluated |
@@ -217,6 +306,8 @@ is met, never left to be discovered. This is the contract the
 | GoodNotes pencil grain | `pencils`/`strokes` (`approx`): flat ink |
 | flowing paragraphs laid out by reach | `flow text` (`approx`): wrap is ours |
 | a text note written as sibling files (multi-page `.md`) | `pages` (`approx`): named files beside the first |
+| an unknown ntb op type | `operations` (`lost`): counted and named |
+| an object type sdocx does not map | `objects` (`lost`): counted and named |
 
 These strings are what a caller sees in `conversion.report` and in
 the `reach-notes` output; a test in `tests/test_notes_format.py`
@@ -224,9 +315,8 @@ fails when a loss happens with no entry.
 
 ## Adapters today
 
-Twenty-eight formats, one canonical document. "read" and "write" are the
-capabilities the registry reports; every writer's limits are in
-`notes-adapters.md` and every conversion names them.
+Twenty-eight adapters, one canonical document. "read" and "write" are
+the capabilities the registry reports.
 
 | adapter | extensions | read | write |
 |---|---|---|---|
@@ -238,18 +328,16 @@ capabilities the registry reports; every writer's limits are in
 | excalidraw | `.excalidraw` | yes | yes |
 | markdown | `.md`, `.markdown` | yes | yes |
 | jsoncanvas | `.canvas` | yes | yes |
-| notion | `.zip` (export folder or zip) | yes | yes |
+| notion | export folder or `.zip` | yes | yes |
 | html | `.html`, `.htm` | yes | yes |
 | enex | `.enex` | yes | yes |
 | drawio | `.drawio` | yes | yes |
 | tldraw | `.tldr` | yes | no |
 | inkml | `.inkml` | yes | yes |
 | svg | `.svg` | no | yes |
-| docx, odt, rtf | office documents | yes | no |
-| remarkable | `.rm`, notebook folder | yes | no |
-| saber, notability, boox | ink archives | yes | no |
-| pencilkit | `.pkdrawing` | yes | no |
-| uim | `.uim` | yes | no |
+| docx | `.docx` | yes | no |
+| odt | `.odt` | yes | no |
+| rtf | `.rtf` | yes | no |
 | epub | `.epub` | yes | no |
 | jex | `.jex` | yes | yes |
 | remarkable | `.rm`, notebook folder | yes | no |
@@ -257,14 +345,12 @@ capabilities the registry reports; every writer's limits are in
 | notability | `.note` (classic) | yes | no |
 | ntb | `.ntb` (modern Notability) | yes | no |
 | sdocx | `.sdocx` | yes | no |
-| boox | `.note` (zip + note_info), `.boox` | yes | no |
+| boox | `.note` (zip plus `note_info`), `.boox` | yes | no |
 | pencilkit | `.pkdrawing` | yes | no |
 | uim | `.uim` | yes | no |
 
-Still refused, with the way in named in the error: OneNote
-(`.one`), Noteful, Nebo, MS-ISF and Supernote (whose `.note` is a
-raster container read only through supernotelib today). reMarkable, Saber, classic
-Notability, Boox and PencilKit joined the adapters above. Their native formats are documented (most publicly,
-by reverse engineering) and each is a planned adapter; until one
-exists, the message says to export PDF, which every one of those
-apps can do and the PDF adapter reads every page of.
+Still refused, with the way in named in the error: OneNote (`.one`),
+Noteful, Nebo/BINK, MS-ISF, Supernote's raster `.note` container, and
+the older Samsung `.sdoc`. Each note app exports PDF, and the PDF
+adapter reads every page. A vendor adapter is a module of its own when
+a format is documented and its objects are worth carrying exactly.

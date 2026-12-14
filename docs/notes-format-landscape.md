@@ -1,18 +1,18 @@
 # The note format landscape
 
-Research note for the universal interchange goal (2026-12-13). It maps
-every established note format we could find, says how open it is, and
-sets the adapter tiers `.reachnotes` grows in. Nothing here is a
-promise until the adapter exists and has a fixture; the status column
-says where each format stands.
+Research note for the universal interchange goal, updated 2026-12-14
+against the adapters registered in `src/reach/notes/`. It maps every
+established note format we could find, says how open it is, and says
+where each format stands. Nothing here is a promise until the adapter
+exists and has a fixture; the status column is the current state.
 
 Sources: the JSON Canvas specification, Inkterop's public format
 documentation (MIT code, CC BY docs, reverse-engineered and validated
 against the apps' own exports), Evernote's published ENEX doctype,
-the tldraw file format documentation, the Xournal++, Excalidraw,
-InkML and Xournal++ specifications, and the apps' own export help.
-Claims about proprietary formats are marked **inferred** where they
-come from third-party reverse engineering rather than the vendor.
+the tldraw file format documentation, the Xournal++, Excalidraw and
+InkML specifications, and the apps' own export help. Claims about
+proprietary formats are marked **inferred** where they come from
+third-party reverse engineering rather than the vendor.
 
 ## 1. How to read this
 
@@ -27,88 +27,104 @@ canonical model differently:
 | **Document** | print/office page layout | pages, styles, tables, images |
 | **App export** | a vendor's own archive | everything above, plus provenance |
 
-`reachnotes` must hold all five. Ink and canvas are the canvas page;
-flow text is the flow page; document formats map to either; app
-exports feed all of them.
+`reachnotes` holds all five. Ink and canvas are the canvas page; flow
+text is the flow page; document formats map to either; app exports
+feed all of them.
+
+Status vocabulary:
+
+- **adapter**: registered, read and write.
+- **read adapter**: registered, reads; no writer yet.
+- **write adapter**: registered, writes; no reader yet.
+- **refused**: no reader; the conversion error names the route
+  (usually export PDF).
+- **not implemented**: no adapter; the format is research only.
 
 ## 2. Ink formats
 
 | format | vendor | openness | read | write | status in reach |
 |---|---|---|---|---|---|
-| `.goodnotes` | GoodNotes 5/6 | reverse-engineered, documented publicly | yes | yes | **adapter, tested** |
-| `.xopp` | Xournal++ | open, XML + gzip | yes | yes | **adapter, tested** |
-| `.xoj` | Xournal | open, XML | — | — | planned |
-| `.excalidraw` | Excalidraw | open JSON | yes | yes | **adapter, tested** |
-| `.canvas` | JSON Canvas (Obsidian, and the open spec) | open spec | — | — | planned, tier 1 |
-| `.tldr` | tldraw | JSON, documented shape | — | read | planned, tier 1 |
-| `.rm` | reMarkable v6 / Paper Pro | reverse-engineered, documented | — | — | planned, tier 2 |
-| `.ntb`, `.note` | Notability (modern FlatBuffers, legacy zip) | reverse-engineered, documented | **both now** | — | **adapters** |
-| `.sdocx` | Samsung Notes | reverse-engineered, documented | **now** | — | **adapter** |
-| `.noteful` | Noteful | reverse-engineered, documented | — | — | planned, tier 2 |
-| `.sba`, `.sbn2` | Saber | open BSON | **now** | — | **adapter** |
-| `.note` | Supernote | raster only, vector in progress | — | — | planned, tier 3 (raster) |
-| `.note` | Onyx Boox | reverse-engineered, documented | **now** | — | **adapter** |
-| `.one` | OneNote | reverse-engineered, documented (MS-ONESTORE) | — | — | planned, tier 2 (read) |
-| `.pkdrawing` | Apple PencilKit | reverse-engineered | **now** | — | **adapter** |
-| `.nebo` | Nebo / MyScript | BINK codec, partially documented | — | — | tier 3 |
-| InkML | W3C | open standard | — | — | planned, tier 1 |
-| Wacom UIM, MS-ISF | Wacom / Microsoft | documented by Inkterop | **UIM now**; ISF pending | — | UIM **adapter** |
-| `.svg` | W3C | open standard | — | yes | planned, tier 1 (write) |
-| `.pdf` | ISO 32000 | open standard | yes | yes | **adapter, tested** |
+| `.goodnotes` | GoodNotes 5/6 | reverse-engineered, documented publicly | yes | yes | **adapter** |
+| `.xopp` | Xournal++ | open, XML + gzip | yes | yes | **adapter** |
+| `.xoj` | Xournal | open, XML | yes | yes | **adapter** |
+| `.excalidraw` | Excalidraw | open JSON | yes | yes | **adapter** |
+| `.canvas` | JSON Canvas (Obsidian, open spec) | open spec | yes | yes | **adapter** |
+| `.tldr` | tldraw | JSON, documented shape | yes | no | **read adapter** |
+| `.rm` | reMarkable v6 / Paper Pro | reverse-engineered, documented | yes | no | **read adapter** |
+| `.ntb` | Notability modern | reverse-engineered, documented | yes | no | **read adapter** |
+| `.note` | Notability classic | reverse-engineered, documented | yes | no | **read adapter** |
+| `.sdocx` | Samsung Notes | reverse-engineered, documented | yes | no | **read adapter** |
+| `.noteful` | Noteful | reverse-engineered, documented | no | no | **refused** |
+| `.sba`, `.sbn2` | Saber | open BSON | yes | no | **read adapter** |
+| `.note` | Supernote | raster only, vector in progress | no | no | **refused** (raster) |
+| `.note` | Onyx Boox | reverse-engineered, documented | yes | no | **read adapter** |
+| `.one` | OneNote | reverse-engineered, documented (MS-ONESTORE) | no | no | **refused** |
+| `.pkdrawing` | Apple PencilKit | reverse-engineered | yes | no | **read adapter** |
+| `.nebo` | Nebo / MyScript | BINK codec, partially documented | no | no | **refused** |
+| InkML | W3C | open standard | yes | yes | **adapter** |
+| `.uim` | Wacom UIM | documented by Inkterop | yes | no | **read adapter** |
+| MS-ISF | Microsoft | documented by Inkterop | no | no | **refused** |
+| `.svg` | W3C | open standard | no | yes | **write adapter** |
+| `.pdf` | ISO 32000 | open standard | yes | yes | **adapter** |
 
 Notes that matter for design:
 
-- **Layers and z-order.** GoodNotes, Notability, Samsung, and
-  Xournal++ all have layers or stacking; tldraw and JSON Canvas
-  order by array index. The canonical page needs explicit `z` and
-  a `layer` name, not only paint order.
+- **Layers and z-order.** GoodNotes, Notability, Samsung and
+  Xournal++ all have layers or stacking; tldraw and JSON Canvas order
+  by array index. The canonical page has explicit `z` and a `layer`
+  name, not only paint order. GoodNotes layers are read partially and
+  are still unverified.
 - **Pressure and width per point.** Most ink formats store per-point
-  width, some pressure and tilt. The model keeps `widths`; it needs
-  optional `pressures` and `tilts`, and a `pen` descriptor (kind,
-  colour, size, highlighter flag).
+  width, some pressure and tilt. The model keeps `widths`, optional
+  `pressures` and `tilts`, and a `pen` descriptor (kind, colour, size,
+  highlighter flag). Not every adapter reads every channel; each
+  reader names what it drops.
 - **Text inside shapes.** Notability, OneNote and Samsung allow a
-  label bound to a shape. The model must express this, not flatten
-  it: a shape element with `text` and `spans`.
+  label bound to a shape. The model can express a shape with `text`
+  and `spans`, but the adapters that read those formats are partial.
 - **Ruled paper.** reMarkable, Supernote, Boox and Notability carry a
-  page template (lined, dotted, grid, staff). Add `ruling` beside
-  `background`.
+  page template (lined, dotted, grid, staff). The model has `ruling`
+  beside `background`.
 - **Groups.** tldraw, Excalidraw, JSON Canvas and GoodNotes 6 have
-  groups; add `group` membership plus an optional group element.
+  groups; the model has `group` membership and a frame element.
 
 ## 3. Canvas formats
 
-| format | openness | read | write | notes |
+| format | openness | read | write | status and notes |
 |---|---|---|---|---|
-| JSON Canvas `.canvas` | open spec (2024) | planned | planned | nodes: text, file, link, group; edges with sides, ends, colours |
-| Excalidraw `.excalidraw` | open JSON | yes | yes | done |
-| tldraw `.tldr` | documented JSON snapshot | planned | read | records-based; shapes: geo, text, note, frame, arrow, draw, image, embed, bookmark |
-| draw.io / diagrams.net `.drawio` | open XML | planned | planned | mxGraph model; very expressive shapes |
-| Mermaid `.mmd` | open text DSL | — | write | diagrams as code; a lossy render target |
-| Apple Freeform | proprietary | — | — | export PDF/SVG only; **no native adapter** |
-| Miro, Mural, FigJam | proprietary | — | — | export SVG/PDF; **no native adapter** |
-| Concepts, Milanote, Scrintal, Kosmik | proprietary | — | — | export PDF/SVG only |
+| JSON Canvas `.canvas` | open spec (2024) | yes | yes | **adapter**: text, file, link and group nodes; edges with sides, ends and colours |
+| Excalidraw `.excalidraw` | open JSON | yes | yes | **adapter** |
+| tldraw `.tldr` | documented JSON snapshot | yes | no | **read adapter**: geo, text, note, frame, arrow, draw, image; embed and bookmark are declared unread |
+| draw.io / diagrams.net `.drawio` | open XML | yes | yes | **adapter**: mxGraph shapes, text and bound edges, one diagram per page |
+| Mermaid `.mmd` | open text DSL | no | no | **not implemented**; a diagram source, not a note target |
+| Apple Freeform | proprietary | no | no | export PDF/SVG only; no native adapter |
+| Miro, Mural, FigJam | proprietary | no | no | export SVG/PDF; no native adapter |
+| Concepts, Milanote, Scrintal, Kosmik | proprietary | no | no | export PDF/SVG only |
 
-Canvas specifics the model needs: **frames** (a labelled container
-that clips), **sticky notes**, **embeds** (iframe/video), **bookmarks**
+Canvas specifics the model has: **frames** (a labelled container that
+clips), **sticky notes**, **embeds** (iframe/video), **bookmarks**
 (link cards), **connector labels and arrowheads**, and **groups**.
 
 ## 4. Flow-text formats
 
-| format | openness | read | write | notes |
+| format | openness | read | write | status and notes |
 |---|---|---|---|---|
-| Markdown (CommonMark, GFM) | open | planned | planned | the base of Obsidian, Logseq, Joplin, Roam exports, Notion export |
-| MDX | open | — | — | markdown plus JSX; carry JSX as raw |
-| Djot | open | — | — | markdown successor syntax |
-| Org mode | open | — | — | Emacs; lists, tables, drawers, babel blocks |
-| AsciiDoc | open | — | — | docbook-ish blocks and attributes |
-| reStructuredText | open | — | — | Sphinx directives |
-| HTML | open | — | — | the lowest common denominator, and Notion's other export |
-| LaTeX, Typst | open | — | — | typesetting; blocks map to sections and math |
-| DOCX, ODT, RTF | ISO / OASIS / MS | — | — | office documents; page layout, styles |
-| EPUB | open | — | — | published books |
+| Markdown (CommonMark, GFM) | open | yes | yes | **adapter**: the base of Obsidian, Logseq, Joplin and Roam exports, and Notion's markdown export |
+| HTML | open | yes | yes | **adapter**: semantic tags to blocks and spans; Notion's other export |
+| DOCX | ISO | yes | no | **read adapter**: headings, runs, lists, tables, images |
+| ODT | OASIS | yes | no | **read adapter** |
+| RTF | Microsoft | yes | no | **read adapter** |
+| EPUB | open | yes | no | **read adapter**: chapters in spine order, images extracted |
+| JEX | open tar | yes | yes | **adapter**: Joplin notes, metadata, resources |
+| MDX | open | no | no | **not implemented**; markdown plus JSX, carry JSX as raw |
+| Djot | open | no | no | **not implemented**; markdown successor syntax |
+| Org mode | open | no | no | **not implemented**; Emacs lists, tables, drawers, babel blocks |
+| AsciiDoc | open | no | no | **not implemented** |
+| reStructuredText | open | no | no | **not implemented** |
+| LaTeX, Typst | open | no | no | **not implemented**; typesetting, blocks map to sections and math |
 
 The flow forms matter because most note apps export **to** one of
-them, so a good markdown/HTML reader is the widest net in the
+them, so a good markdown and HTML reader is the widest net in the
 landscape: Obsidian, Logseq, Roam, Joplin, Notion, Bear, Craft,
 Heptabase, AnyType, Capacities and Tana all export markdown or HTML.
 
@@ -116,54 +132,68 @@ Heptabase, AnyType, Capacities and Tana all export markdown or HTML.
 
 | app | native | export we can read | status |
 |---|---|---|---|
-| Obsidian | markdown vault + `.canvas` + `.base` | the vault itself | planned, tier 1 |
-| Notion | server-side blocks | markdown + CSV, HTML | planned, tier 1 |
-| Evernote | proprietary | ENEX (published DTD), HTML | planned, tier 1 |
-| Joplin | SQLite + resources | JEX (tar), markdown, RAW | planned, tier 1 (JEX) |
-| Logseq | markdown / EDN | the graph folder | planned, tier 2 |
-| Roam Research | server-side | JSON, markdown | planned, tier 2 |
-| Bear | SQLite | `.bear2bk` (SQLite/zip), markdown | tier 3 |
-| Apple Notes | protobuf, undocumented | PDF, HTML, markdown via Shortcuts | tier 3 (export only) |
-| Google Keep | server-side | Takeout HTML/JSON | planned, tier 3 |
-| OneNote | `.one` sections | `.one` files, PDF | tier 2 (read) |
-| AnyType, AFFiNE, AppFlowy, Trilium | local DBs | markdown / JSON export | tier 3 (export only) |
-| Tana, Capacities | server-side | JSON / markdown | tier 3 (export) |
-| Confluence, Coda, Google Docs | server-side | HTML/XML, DOCX | tier 3 (export) |
+| Obsidian | markdown vault + `.canvas` + `.base` | the vault itself | **adapter** through Markdown and JSON Canvas; `.base` is carried, not evaluated |
+| Notion | server-side blocks | markdown + CSV, HTML | **adapter** |
+| Evernote | proprietary | ENEX (published DTD), HTML | **adapter** through ENEX and HTML |
+| Joplin | SQLite + resources | JEX (tar), markdown, RAW | **adapter** through JEX and Markdown |
+| Logseq | markdown / EDN | the graph folder | **not implemented** as a dedicated adapter; a markdown vault reads through Markdown |
+| Roam Research | server-side | JSON, markdown | **not implemented** |
+| Bear | SQLite | `.bear2bk` (SQLite/zip), markdown | **not implemented** |
+| Apple Notes | protobuf, undocumented | PDF, HTML, markdown via Shortcuts | **not implemented**; export only |
+| Google Keep | server-side | Takeout HTML/JSON | **not implemented** |
+| OneNote | `.one` sections | `.one` files, PDF | **refused**; export PDF |
+| AnyType, AFFiNE, AppFlowy, Trilium | local DBs | markdown / JSON export | **not implemented**; export only |
+| Tana, Capacities | server-side | JSON / markdown | **not implemented** |
+| Confluence, Coda, Google Docs | server-side | HTML/XML, DOCX | **not implemented**; export only |
 
 ## 6. What is genuinely impossible, and why
 
-App state and server state cannot travel in a file. The list is
-short, and each item gets a named fidelity entry and keeps its source
-bytes in the lossless bucket:
+App state and server state cannot travel in a file. The list is short,
+and each item gets a named fidelity entry and keeps its source bytes
+in the lossless bucket:
 
 - **Views over data.** Notion database views, Tana queries, Obsidian
   Dataview. The data can travel; the query engine cannot.
 - **Formulas and computed properties.** Notion formulas, rollups,
   relations; carry the expression and the last computed value.
-- **Synced blocks and transclusion.** One source, many renderings;
-  a copy is not a sync.
-- **Backlinks and graph indexes.** Derivable from the content, but
-  the index belongs to the app.
+- **Synced blocks and transclusion.** One source, many renderings; a
+  copy is not a sync.
+- **Backlinks and graph indexes.** Derivable from the content, but the
+  index belongs to the app.
 - **App-owned state.** GoodNotes starred pages and study sets,
   Notability's recording bindings, reMarkable's cloud state.
-- **Plugin behaviour.** Obsidian plugins, Excalidraw libraries,
-  Notion integrations: the data is carried, the behaviour is not.
-- **Live collaboration and comments threads with authors' identities**
+- **Plugin behaviour.** Obsidian plugins, Excalidraw libraries, Notion
+  integrations: the data is carried, the behaviour is not.
+- **Live collaboration and comment threads with authors' identities**
   where the export drops them.
+- **A print target's editability.** A PDF holds paths and text, not
+  editable vendor objects; reading it reconstructs geometry.
+
+A file format can also be a real limit: plain Markdown has no vector
+ink, so ink entering Markdown is reported lost rather than silently
+turned into a blob. That is a declared loss, not a hidden one.
 
 ## 7. Adapter tiers
 
 Tier 1 is open or published, and covers most of the market through
-exports: **JSON Canvas, tldraw (read), draw.io, Markdown/HTML,
-ENEX, JEX, InkML, SVG, DOCX/ODT/RTF, EPUB**. Tier 2 is documented
-reverse engineering with per-format specs, where a file changes hands
-as a native archive: **reMarkable, Notability, Samsung, Noteful,
-Saber, Boox, OneNote (read), PencilKit (read), Wacom UIM, MS-ISF,
-Xournal, Nebo (read)**. Tier 3 is export-only: **Apple Notes,
-Freeform, Miro, Mural, FigJam, Supernote (raster), Bear, Google Keep,
-AnyType/AFFiNE/AppFlowy/Trilium, Tana, Capacities, Coda, Confluence**.
+exports: **JSON Canvas, tldraw (read), draw.io, Markdown/HTML, ENEX,
+JEX, InkML, SVG, DOCX/ODT/RTF, EPUB**. All of these are adapters now,
+except that tldraw is read-only and SVG is write-only.
+
+Tier 2 is documented reverse engineering with per-format specs, where
+a file changes hands as a native archive: **reMarkable, Notability
+(classic and modern), Samsung, Saber, Boox, PencilKit, Wacom UIM,
+Xournal, GoodNotes**. These are read adapters except GoodNotes and
+Xournal++, which also write. Noteful, OneNote, MS-ISF and Nebo remain
+refused.
+
+Tier 3 is export-only: **Apple Notes, Freeform, Miro, Mural, FigJam,
+Supernote (raster), Bear, Google Keep, AnyType/AFFiNE/AppFlowy/
+Trilium, Tana, Capacities, Coda, Confluence**. They are not adapters;
+the way in is an export, usually PDF or markdown.
 
 The order of work is tier 1, because each tier-1 adapter also serves
 every app whose export is that format. GoodNotes, Xournal++,
-Excalidraw, PDF and raster images are already done; the model and
-safety phases come first, then the tier-1 adapters, then tier 2.
+Excalidraw, PDF and raster images are done; the canonical model,
+fidelity policy and the adapter set above are in place. The remaining
+work is named per format, not implied.

@@ -751,7 +751,7 @@ class Markdown(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
-        doc = _as_flow(doc, report)
+        doc = as_flow(doc, report)
         doc = policy.prune(doc, self, report)
         pages = doc["pages"]
         if len(pages) > 1 and not path.lower().endswith(
@@ -810,10 +810,16 @@ def _spans_of_element(e):
     return [{"text": text or ""}]
 
 
-def _as_flow(doc, report):
+def as_flow(doc, report):
     """The elements a text note can still say, as blocks: text boxes
     become paragraphs, sticky notes callouts, frames headings,
-    media embeds. Reading order is top-to-bottom, left-to-right."""
+    media embeds. Reading order is top-to-bottom, left-to-right.
+
+    This is the element-to-block counterpart of `flow.textualize`.
+    Block writers call it before `policy.prune`, so a canvas note's
+    words survive as paragraphs instead of being reported as dropped
+    text elements.
+    """
     out = dict(doc)
     pages, moved = [], {}
     for page in doc["pages"]:
