@@ -70,7 +70,7 @@ and what the goal is judged on:
 | Samsung Notes `.sdocx` | read, write | handwritten pages |
 | reMarkable | read, write | e-ink pages |
 | Onyx Boox | read, write | e-ink pages |
-| Apple PencilKit | read | iPad pages |
+| Apple PencilKit | read, write | iPad pages |
 | images | read | scans and screenshots |
 | OneNote | refused | handwritten pages; reader and writer are goal work |
 | Supernote | refused | e-ink pages; reader and writer are goal work |
@@ -83,13 +83,12 @@ inventory, fixtures and the preservation commit.
 
 ## Is every object transferable to every format?
 
-Today: 17 core adapters, all 17 read and 15 write. Two core
-formats are read-only and cannot be a target yet:
+Today: 17 core adapters, all 17 read and 16 write. One core
+format is read-only and cannot be a target yet:
 
 | read-only format | adapter | why it has no writer today |
 |---|---|---|
 | raster image | `image` | a writer means rasterizing a page; goal work |
-| PencilKit | `pencilkit` | drawing writer is goal work |
 
 The refused core formats (OneNote, Supernote, Nebo, Noteful) are
 reader and writer work, not targets yet.
@@ -103,7 +102,7 @@ is to give every core writer a payload or a sidecar.
 ### The element matrix
 
 `reach-notes matrix` writes fourteen canvas features through the
-fifteen core writers that can read back and marks each cell `exact`,
+sixteen core writers that can read back and marks each cell `exact`,
 `approximate` or `declared`. `declared` means the element did not
 survive as that element and the fidelity report names it. No cell is
 `SILENT`.
@@ -112,20 +111,20 @@ Every element kind now reaches every core writer in some form:
 
 | feature | element carriers | count |
 |---|---|---|
-| freedraw, constant width | all fifteen | 15/15 |
-| freedraw, per-point widths | all fifteen | 15/15 |
-| closed path with fill | all fifteen | 15/15 |
-| rectangle, ellipse, diamond | all fifteen | 15/15 |
-| line | all fifteen | 15/15 |
-| arrow | all fifteen | 15/15 |
-| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox; Markdown carries the words as blocks | 15/15 in some form |
-| opacity below 100 | all fifteen | 15/15 |
-| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox; Markdown carries it as an embed | 15/15 in some form |
-| one-point stroke | all fifteen | 15/15 |
+| freedraw, constant width | all sixteen | 16/16 |
+| freedraw, per-point widths | all sixteen | 16/16 |
+| closed path with fill | all sixteen | 16/16 |
+| rectangle, ellipse, diamond | all sixteen | 16/16 |
+| line | all sixteen | 16/16 |
+| arrow | all sixteen | 16/16 |
+| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit; Markdown carries the words as blocks | 16/16 in some form |
+| opacity below 100 | all sixteen | 16/16 |
+| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit; Markdown carries it as an embed | 16/16 in some form |
+| one-point stroke | all sixteen | 16/16 |
 
 The matrix reads each file back through its adapter, so an element
 restored from a round-trip payload counts as carried. The element
-rows for text and image show fourteen because Markdown carries those two
+rows for text and image show fifteen because Markdown carries those two
 as blocks or embeds, not as elements; a later canvas write lays the
 blocks out again. There is no silent loss.
 
@@ -397,7 +396,7 @@ are the capabilities the registry reports.
 | ntb | `.ntb` (modern Notability) | yes | yes |
 | sdocx | `.sdocx` | yes | yes |
 | boox | `.note` (zip plus `note_info`), `.boox` | yes | yes |
-| pencilkit | `.pkdrawing` | yes | no |
+| pencilkit | `.pkdrawing` | yes | yes |
 
 Still refused, with the way in named in the error: OneNote (`.one`),
 Noteful, Nebo/BINK, MS-ISF, Supernote's raster `.note` container, and

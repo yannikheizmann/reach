@@ -69,7 +69,7 @@ Status vocabulary:
 | `.note` | Supernote | raster only, vector in progress | no | no | **refused** (raster) |
 | `.note` | Onyx Boox | reverse-engineered, documented | yes | yes | **adapter** |
 | `.one` | OneNote | reverse-engineered, documented (MS-ONESTORE) | no | no | **refused** |
-| `.pkdrawing` | Apple PencilKit | reverse-engineered | yes | no | **read adapter** |
+| `.pkdrawing` | Apple PencilKit | reverse-engineered | yes | yes | **adapter** |
 | `.nebo` | Nebo / MyScript | BINK codec, partially documented | no | no | **refused** |
 | InkML | W3C | open standard | no | no | **archived** |
 | `.uim` | Wacom UIM | documented by Inkterop | no | no | **archived** |
@@ -195,8 +195,8 @@ a file changes hands as a native archive: **GoodNotes, Xournal++,
 Excalidraw, PDF, Notability (classic and modern), Samsung, reMarkable,
 Boox, PencilKit**. These are core adapters; GoodNotes, Xournal++,
 Excalidraw, PDF, both Notability formats, Samsung Notes,
-reMarkable and Boox write, the rest read. Noteful, OneNote, Supernote,
-MS-ISF and Nebo remain refused or goal work.
+reMarkable, Boox and PencilKit write, the rest read. Noteful,
+OneNote, Supernote, MS-ISF and Nebo remain refused or goal work.
 
 The archived tier-1 and tier-2 adapters (tldraw, draw.io, HTML, JEX,
 InkML, DOCX/ODT/RTF, EPUB, Wacom UIM, Saber) live on
@@ -208,8 +208,9 @@ Trilium, Tana, Capacities, Coda, Confluence**. They are not adapters;
 the way in is an export, usually PDF or markdown.
 
 The order of work is the core set: GoodNotes, PDF, Xournal++,
-Excalidraw, both Notability formats, Samsung Notes, reMarkable and
-Boox already read and write; PencilKit reads and needs a writer;
-OneNote, Supernote, Nebo and Noteful need readers and writers. The
+Excalidraw, both Notability formats, Samsung Notes, reMarkable,
+Boox and PencilKit already read and write; raster images are the
+one core reader without a writer; OneNote, Supernote, Nebo and
+Noteful need readers and writers. The
 canonical model, fidelity policy and the round-trip payload are in
 place. The remaining work is named per format, not implied.

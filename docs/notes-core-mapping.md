@@ -145,10 +145,10 @@ Page: `layout` (`canvas` or `flow`), `page` size, `background`
 
 | vendor object | canonical | writer behaviour |
 |---|---|---|
-| ink | `pen` colour and kind | writer goal |
-| stroke path | `freedraw` with per-point widths and force | writer goal |
-| other channels | `tilts` or payload | declared; payload |
-| partial erase | mask | declared; payload |
+| ink | `pen` colour and kind | writer implemented |
+| stroke path | `freedraw` with per-point widths and force | writer implemented |
+| other channels | `tilts` or payload | declared; sidecar keeps the document |
+| partial erase | mask | declared; sidecar keeps the document |
 
 ### PDF
 
@@ -295,7 +295,7 @@ page-scoped canonical JSON; the reader restores it by id.
 | Samsung Notes `.sdocx` | sidecar | implemented |
 | reMarkable v6 | sidecar | implemented |
 | Boox | sidecar | implemented |
-| PencilKit | sidecar | writer goal; sidecar immediately |
+| PencilKit | sidecar | implemented |
 
 The fallback is implemented in `registry.save`: if a writer cannot
 embed the payload, `<output>.reachmeta.json` records the dropped
@@ -305,9 +305,9 @@ it is reliable when the pair travels together.
 
 ## 6. Gaps this inventory names
 
-- Two core formats have no writer: image and PencilKit. Both
-  Notability formats, Samsung Notes, reMarkable and Boox now write
-  and ask for the sidecar when their visible form is partial.
+- One core format has no writer: the raster image reader. Every
+  other core format now writes and asks for the sidecar when its
+  visible form is partial.
 - Four core formats have no reader and no writer: OneNote,
   Supernote, Nebo, Noteful.
 - Every core writer now has a payload path: Markdown and SVG embed,

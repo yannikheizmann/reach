@@ -18,7 +18,8 @@ partial-erase masks).
 import os
 import struct
 
-from . import model
+from . import model, policy
+from ._draw import arrow_head_strokes, outline
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -109,8 +110,9 @@ def _read_block(buf, i, mask, out):
 class PencilKit(Adapter):
     name = "pencilkit"
     extensions = (".pkdrawing",)
-    capabilities = ("read",)
-    draws = ()
+    capabilities = ("read", "write")
+    draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
+             "line", "arrow")
     blocks = False
     page_meta = ()
     backgrounds = ()
@@ -243,5 +245,129 @@ class PencilKit(Adapter):
                            os.path.basename(path), raw,
                            report.as_list()), report
 
+
+    def write(self, doc, path):
+        report = Report(self.name)
+        doc = policy.prune(doc, self, report)
+        pages = doc["pages"]
+        page = pages[0]
+        inks = []
+        strokes = []
+        for e in page["elements"]:
+            pts = outline(e)
+            if len(pts) < 2:
+                continue
+            inks.append(_ink_msg(e))
+            strokes.append(_stroke_msg(
+                pts, e, len(inks) - 1))
+            if e["type"] == "arrow":
+                for head in arrow_head_strokes(
+                        pts, e.get("strokeWidth")):
+                    if len(head) >= 2:
+                        inks.append(_ink_msg(e))
+                        strokes.append(_stroke_msg(
+                            head, e, len(inks) - 1))
+        if not strokes:
+            raise model.NoteError("PencilKit needs at least one stroke")
+        top = _pb_var(1, 0)
+        for ink in inks:
+            top += _pb_bytes(4, ink)
+        for stroke in strokes:
+            top += _pb_bytes(5, stroke)
+        with open(path, "wb") as f:
+            f.write(MAGIC + struct.pack("<H", 1) + top)
+        report.exact("strokes", "%d stroke(s), ink colour, width and "
+                     "pressure" % len(strokes))
+        if len(pages) > 1:
+            report.lost("pages", "%d page(s) beyond the first: one "
+                        "drawing is one canvas" % (len(pages) - 1))
+            report.needs_sidecar = True
+        channels = any(e.get("widths") or e.get("pressures")
+                       or e.get("tilts") for e in page["elements"])
+        shaped = any(e["type"] not in ("freedraw", "path")
+                     or e.get("closed") for e in page["elements"])
+        if channels or shaped:
+            report.needs_sidecar = True
+            report.approx("channels", "the path stores one width and "
+                          "force per point at the format's precision; "
+                          "exact channels and shape types ride in the "
+                          "sidecar")
+        return report
+
+
+def _varint(n):
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        out.append(b | (0x80 if n else 0))
+        if not n:
+            return bytes(out)
+
+
+def _tag(field, wire):
+    return _varint(field << 3 | wire)
+
+
+def _pb_var(field, value):
+    return _tag(field, 0) + _varint(int(value))
+
+
+def _pb_bytes(field, data):
+    return _tag(field, 2) + _varint(len(data)) + data
+
+
+def _pb_f32(field, value):
+    return _tag(field, 5) + struct.pack("<f", float(value))
+
+
+def _pb_f64(field, value):
+    return _tag(field, 1) + struct.pack("<d", float(value))
+
+
+def _ink_msg(e):
+    value = e.get("strokeColor") or "#1e1e1e"
+    if not (isinstance(value, str) and value.startswith("#")
+            and len(value) == 7):
+        value = "#1e1e1e"
+    try:
+        r, g, b = (int(value[i:i + 2], 16) / 255.0
+                   for i in (1, 3, 5))
+    except ValueError:
+        r = g = b = 0.12
+    a = max(0.0, min(1.0, float(e.get("opacity", 100)) / 100.0))
+    colour = _pb_f32(1, r) + _pb_f32(2, g) + _pb_f32(3, b) \
+        + _pb_f32(4, a)
+    kind = ((e.get("pen") or {}).get("kind") or "").lower()
+    if "pencil" in kind:
+        ink = "com.apple.ink.pencil"
+    elif "marker" in kind or "highlighter" in kind:
+        ink = "com.apple.ink.marker"
+    else:
+        ink = "com.apple.ink.pen"
+    return _pb_bytes(1, colour) + _pb_bytes(2, ink.encode("ascii"))
+
+
+def _stroke_msg(points, e, ink_index):
+    width = max(0.1, float(e.get("strokeWidth") or 1.0))
+    forces = e.get("pressures") or []
+    per = (1 << 0) | (1 << 5)
+    const = (1 << 2) | (1 << 8)
+    pts = b""
+    for i, (x, y) in enumerate(points):
+        force = forces[i] if i < len(forces) else 0.5
+        pts += struct.pack("<ff", float(x), float(y)) + struct.pack(
+            "<H", max(0, min(1000, int(round(float(force) * 1000)))))
+    consts = struct.pack("<f", width) + struct.pack("<H", 65535)
+    path = _pb_bytes(1, b"P" * 16) + _pb_f64(2, 0.0) \
+        + _pb_var(3, len(points)) + _pb_var(4, per) \
+        + _pb_var(5, const) + _pb_bytes(6, consts) \
+        + _pb_bytes(7, pts)
+    bounds = struct.pack("<4f", min(p[0] for p in points),
+                         min(p[1] for p in points),
+                         max(p[0] for p in points),
+                         max(p[1] for p in points))
+    return _pb_bytes(1, b"S" * 16) + _pb_var(4, ink_index) \
+        + _pb_bytes(5, path) + _pb_bytes(6, bounds)
 
 register(PencilKit())

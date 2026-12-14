@@ -356,7 +356,7 @@ type and text. Shapes become outline strokes and arrow heads two
 short curves. Exact widths, runs, shape types and page metadata ask
 for the sidecar; a reach round trip restores them exactly.
 
-### pencilkit (read)
+### pencilkit (read, write)
 
 Apple PencilKit's serialized canvas (`PKDrawing.dataRepresentation`):
 a magic, a version, then one protobuf message holding inks (RGBA
@@ -367,6 +367,13 @@ reads location, size.width and force (pressure), keeps the ink's
 colour and per-point widths and pressures, and names the PencilKit
 channels it drops (azimuth, altitude, nib aspect) and the partial
 erase mask it cannot see: a partially erased stroke reads in full.
+
+Writing builds a drawing with one ink per colour and opacity, then
+one stroke per element whose path carries location and force per
+point plus a constant width. Shapes become outline strokes and arrow
+heads two short curves. Exact per-point widths, shape types, text,
+images and extra pages ask for the sidecar; a reach round trip
+restores them exactly.
 
 ### ntb (read, write)
 
@@ -483,6 +490,7 @@ named `lost`.
 | sdocx | freedraw, path, rectangle, ellipse, diamond, line, arrow as strokes | no | none | none |
 | remarkable | freedraw, path, rectangle, ellipse, diamond, line, arrow as v6 lines | no | none | none |
 | boox | freedraw, path, rectangle, ellipse, diamond, line, arrow as point blobs; text | no | none | none |
+| pencilkit | freedraw, path, rectangle, ellipse, diamond, line, arrow as strokes | no | none | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`

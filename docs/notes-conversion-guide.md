@@ -31,12 +31,12 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
 is available on this machine: seventeen core adapters today, all 17
-read and 15 write. They cover ink archives (GoodNotes, Xournal++,
+read and 16 write. They cover ink archives (GoodNotes, Xournal++,
 Xournal, Excalidraw), canvases (JSON Canvas, PDF, SVG), text notes
 (Markdown, Evernote, Notion, Obsidian) and e-ink or tablet formats
 (Notability, Samsung, reMarkable, Boox, PencilKit).
 
-Not every format is a target. Two core adapters are read-only. The
+Not every format is a target. One core adapter is read-only. The
 element matrix in `notes-coverage.md` states which object reaches
 which writer: every element kind now reaches every core writer in
 some form, with text and images carried as blocks or embeds by the
@@ -93,7 +93,7 @@ and remaining checks.
 | Onyx Boox `.note` | yes | yes | zip + note_info: strokes, widths, colours; partial visible form asks for the sidecar |
 | `.ntb` | yes | yes | modern Notability: FlatBuffers op log, Bézier strokes; partial visible form asks for the sidecar |
 | `.sdocx` | yes | yes | Samsung Notes: pages, layers, strokes, colours, pen sizes; partial visible form asks for the sidecar |
-| `.pkdrawing` | yes | no | PencilKit: inks, strokes, per-point widths and pressure |
+| `.pkdrawing` | yes | yes | PencilKit: inks, strokes, per-point widths and pressure; partial visible form asks for the sidecar |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |
 | `.one`, `.noteful`, `.nebo`, `.sdoc` | refused | no | no reader; export to PDF first (`.sdocx` from Samsung Notes is read) |
 | Supernote `.note` | refused | no | raster container; export to PDF first |
