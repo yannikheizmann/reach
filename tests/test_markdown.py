@@ -217,34 +217,33 @@ class ElementsToBlocks(unittest.TestCase):
                                        {"id": "v", "type": "freedraw",
                                         "points": [[0, 0], [1, 1]]}]}]})
 
-    def test_text_note_and_media_become_blocks_and_ink_is_lost(self):
+    def test_text_note_and_media_become_blocks_and_ink_is_rendered(self):
         out = os.path.join(self.tmp, "x.md")
         report = notes.save(self._doc(), out, "markdown")
         text = open(out, encoding="utf-8").read()
         self.assertIn("a caption", text)
         self.assertIn("![[voice.m4a]]", text)
-        lost = [e["detail"] for e in report.entries
-                if e["status"] == "lost"]
-        self.assertTrue(any("freedraw" in d for d in lost))
+        self.assertIn("canvas-01.png", text)
+        self.assertTrue(os.path.isfile(os.path.join(self.tmp,
+                                                    "canvas-01.png")))
         approx = [e["detail"] for e in report.entries
                   if e["status"] == "approx"]
+        self.assertTrue(any("rendered image" in d for d in approx))
         self.assertTrue(any("reading order" in d for d in approx))
 
-    def test_dropped_ink_rides_in_metadata_and_comes_back(self):
+    def test_rendered_ink_rides_in_the_sidecar_and_comes_back(self):
         out = os.path.join(self.tmp, "round.md")
         notes.save(self._doc(), out, "markdown")
-        text = open(out, encoding="utf-8").read()
-        self.assertIn("reach-roundtrip:", text)
+        self.assertTrue(os.path.isfile(out + ".reachmeta.json"))
         back, report = notes.load(out, "markdown")
         kinds = [e["type"] for p in back["pages"]
                  for e in p.get("elements") or []]
         self.assertIn("freedraw", kinds)
         self.assertIn("a caption", " ".join(
-            sp["text"] for p in back["pages"]
-            for b in p.get("blocks") or []
-            for sp in b.get("spans") or []))
+            e.get("text") or "" for p in back["pages"]
+            for e in p.get("elements") or []))
         caps = {(e["capability"], e["status"]) for e in report.entries}
-        self.assertIn(("round-trip metadata", "exact"), caps)
+        self.assertIn(("sidecar", "exact"), caps)
 
 
 if __name__ == "__main__":

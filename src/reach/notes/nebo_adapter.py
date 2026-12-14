@@ -34,6 +34,7 @@ import uuid
 import zipfile
 
 from . import model
+from ._draw import outline
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -187,7 +188,26 @@ def _style_of(css):
     match = _SENSITIVITY_RE.search(css or "")
     if match:
         out["sensitivity"] = float(match.group(1))
+    match = re.search(r"font-size:\s*([\d.]+)", css or "")
+    if match:
+        try:
+            out["font_size"] = float(match.group(1))
+        except ValueError:
+            pass
     return out
+
+
+def _diagram(tags):
+    for tag in tags:
+        if tag["name"] != "DIAGRAM" or not tag["text"]:
+            continue
+        try:
+            value = json.loads(tag["text"])
+        except (ValueError, TypeError):
+            continue
+        if isinstance(value, dict):
+            return value
+    return None
 
 
 def _stroke_to_element(stroke, tags, number):
@@ -207,14 +227,63 @@ def _stroke_to_element(stroke, tags, number):
         width_mm = 5.0 if highlighter else 0.25
     points = [[round(x * MM_TO_PT, 2), round(y * MM_TO_PT, 2)]
               for x, y in zip(stroke["x"], stroke["y"])]
+    diagram = _diagram(tags)
+    shape = str(diagram.get("DWShape") or "") if diagram else ""
+    colour = style.get("color", "#000000")
+    opacity = max(0, min(100, round(style.get("alpha", 1.0) * 100)))
+    if shape == "text" and str(diagram.get("DWLabel") or "").strip():
+        label = str(diagram.get("DWLabel")).strip()
+        frame = diagram.get("DWFrame")
+        if isinstance(frame, (list, tuple)) and len(frame) == 4:
+            x, y, w, h = (float(value) for value in frame)
+        else:
+            xs = [point[0] for point in points]
+            ys = [point[1] for point in points]
+            x, y = min(xs), min(ys)
+            w, h = max(xs) - x, max(ys) - y
+        size = float(diagram.get("DWFontSize")
+                     or style.get("font_size") or max(10.0, h * 0.7))
+        return {
+            "id": "nebo-text-%d" % number, "type": "text",
+            "x": round(x, 2), "y": round(y, 2),
+            "width": round(max(20.0, w), 2),
+            "height": round(max(12.0, h), 2), "angle": 0,
+            "strokeColor": colour, "backgroundColor": "transparent",
+            "text": label, "fontSize": round(max(4.0, min(200.0, size)), 2),
+            "opacity": opacity,
+            "runs": [{"text": label, "size": round(
+                max(4.0, min(200.0, size)), 2), "color": colour}],
+            "vendor": {"name": FORMAT_ID, "recognized": True,
+                       "tags": names, "t0_us": stroke["stamp"]}}
+    if shape in ("rectangle", "ellipse", "diamond"):
+        xs = [point[0] for point in points]
+        ys = [point[1] for point in points]
+        return {
+            "id": "nebo-shape-%d" % number, "type": shape,
+            "x": round(min(xs), 2), "y": round(min(ys), 2),
+            "width": round(max(xs) - min(xs), 2),
+            "height": round(max(ys) - min(ys), 2), "angle": 0,
+            "strokeColor": colour, "backgroundColor": "transparent",
+            "strokeWidth": max(0.2, round(width_mm * MM_TO_PT, 3)),
+            "opacity": opacity,
+            "vendor": {"name": FORMAT_ID, "shape": shape,
+                       "tags": names, "t0_us": stroke["stamp"]}}
+    if shape in ("line", "arrow"):
+        return {
+            "id": "nebo-shape-%d" % number, "type": shape,
+            "x": 0, "y": 0, "width": 0, "height": 0, "angle": 0,
+            "strokeColor": colour, "backgroundColor": "transparent",
+            "strokeWidth": max(0.2, round(width_mm * MM_TO_PT, 3)),
+            "opacity": opacity, "points": points,
+            "vendor": {"name": FORMAT_ID, "shape": shape,
+                       "tags": names, "t0_us": stroke["stamp"]}}
     element = {
         "id": "nebo-ink-%d" % number, "type": "freedraw",
         "x": 0, "y": 0, "width": 0, "height": 0, "angle": 0,
-        "strokeColor": style.get("color", "#000000"),
+        "strokeColor": colour,
         "backgroundColor": "transparent",
         "strokeWidth": max(0.2, round(width_mm * MM_TO_PT, 3)),
-        "opacity": max(0, min(100, round(
-            style.get("alpha", 1.0) * 100))),
+        "opacity": opacity,
         "points": points,
         "pressures": [round(value / 255.0, 3)
                       for value in stroke["force"]],
@@ -251,7 +320,7 @@ def _page_from_zip(archive, page_id, number, report):
     for index, stroke in enumerate(ink["strokes"]):
         tags = by_stroke.get(stroke.get("record", index), [])
         element = _stroke_to_element(stroke, tags, len(elements) + 1)
-        if element["points"]:
+        if element:
             elements.append(element)
     page = {
         "page": {"width": round(width, 2), "height": round(height, 2)},
@@ -329,6 +398,9 @@ def _write_bink(strokes):
             stroke["colour"].lstrip("#"), round(stroke["alpha"] * 255))
         tags.append((".STYLE", index, index, css))
         tags.append((stroke["brush"], index, index, ""))
+        if stroke.get("diagram"):
+            tags.append(("DIAGRAM", index, index, json.dumps(
+                stroke["diagram"], ensure_ascii=False)))
     out += struct.pack("<IIB", 0, len(tags), 0)
     for index, (name, first, last, value) in enumerate(tags):
         if index > 0:
@@ -345,14 +417,36 @@ def _write_bink(strokes):
 
 
 def _element_stroke(element):
-    points = element.get("points") or []
-    if len(points) < 2:
-        return None
+    kind = element.get("type")
+    diagram = None
+    if kind == "text":
+        text = element.get("text")
+        if text is None:
+            text = "".join(span.get("text") or ""
+                           for span in element.get("spans") or [])
+        text = (text or "").strip()
+        if not text:
+            return None
+        x = float(element.get("x") or 0)
+        y = float(element.get("y") or 0)
+        points = [(x, y)]
+        pressures = [1.0]
+        diagram = {
+            "DWShape": "text", "DWLabel": text,
+            "DWFrame": [x, y, float(element.get("width") or 0),
+                        float(element.get("height") or 0)],
+            "DWFontSize": float(element.get("fontSize") or 16)}
+    else:
+        points = outline(element)
+        if len(points) < 2:
+            return None
+        pressures = element.get("pressures") or []
+        if len(pressures) != len(points):
+            pressures = [1.0] * len(points)
+        if kind in ("rectangle", "ellipse", "diamond", "line", "arrow"):
+            diagram = {"DWShape": kind}
     xs = [float(x) / MM_TO_PT for x, _y in points]
     ys = [float(y) / MM_TO_PT for _x, y in points]
-    pressures = element.get("pressures") or []
-    if len(pressures) != len(points):
-        pressures = [1.0] * len(points)
     force = [max(0, min(255, round(float(p) * 255)))
              for p in pressures]
     colour = element.get("strokeColor") or "#000000"
@@ -374,7 +468,7 @@ def _element_stroke(element):
             "colour": colour,
             "alpha": max(0.0, min(1.0, float(
                 element.get("opacity", 100)) / 100.0)),
-            "brush": brush}
+            "brush": brush, "diagram": diagram}
 
 
 def _minimal_bdom(title, page_id):
@@ -388,7 +482,7 @@ class Nebo(Adapter):
     extensions = (".nebo",)
     capabilities = ("read", "write")
     draws = ("freedraw", "path", "line", "arrow", "rectangle",
-             "ellipse", "diamond")
+             "ellipse", "diamond", "text")
     blocks = True
     page_meta = ()
     backgrounds = ()
@@ -455,15 +549,21 @@ class Nebo(Adapter):
         doc = {"type": model.KIND, "version": model.VERSION,
                "title": title, "pages": pages}
         report.exact("pages", "%d page(s)" % len(pages))
-        strokes = sum(len(p.get("elements") or []) for p in pages)
-        report.exact("ink", "%d stroke(s) as freedraw elements" % strokes)
+        texts = sum(1 for page in pages for e in page.get("elements") or []
+                    if e.get("type") == "text")
+        inks = sum(1 for page in pages for e in page.get("elements") or []
+                   if e.get("type") != "text")
+        if inks:
+            report.exact("ink", "%d stroke or shape element(s)" % inks)
+        if texts:
+            report.exact("text", "%d recognized text element(s)" % texts)
         if skipped:
             report.approx("container members", "%d unmapped zip member(s) "
                           "kept as opaque objects" % len(skipped))
-        report.lost("recognition", "Nebo recognition tags are not mapped; "
-                    "stroke geometry and styling are")
+        report.approx("recognition", "recognized text labels and shape tags "
+                      "are mapped; other recognition metadata is declared")
         report.approx("page structure", "page.bdom and index.bdom are not "
-                      "interpreted; BINK ink and page meta are")
+                      "interpreted; BINK ink, text tags and page meta are")
         with open(path, "rb") as handle:
             source = handle.read()
         return model.stamp(model.validate(doc), self.name,

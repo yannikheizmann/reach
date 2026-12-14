@@ -61,8 +61,7 @@ register(Native())
 
 
 class Image(Adapter):
-    draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
-             "line", "arrow")
+    draws = None
     blocks = False
     page_meta = ()
     backgrounds = ("image",)
@@ -129,17 +128,20 @@ class Image(Adapter):
         doc = policy.prune(original, self, report)
         pages = doc["pages"]
         page = pages[0] if pages else model.blank_page()
-        w, h, pixels, scale = render_page(page)
+        w, h, pixels, scale = render_page(
+            page, base_dir=os.path.dirname(os.path.abspath(path)))
         payload = roundtrip.encode({"version": 1,
                                     "document": original})
         raw = png_bytes(w, h, pixels, payload)
         with open(path, "wb") as f:
             f.write(raw)
         report.payload_embedded = True
-        report.exact("image", "%dx%d PNG with the visible strokes "
-                     "and shapes" % (w, h))
-        report.approx("raster", "the pixels show strokes and shapes; "
-                      "text, media and paper are not drawn")
+        report.exact("image", "%dx%d PNG with the visible page"
+                     % (w, h))
+        report.approx("raster", "text uses a 5x7 font, images are "
+                      "decoded from PNG, and notes, frames and media "
+                      "draw as labelled boxes; other image codecs and "
+                      "paper render as declared placeholders")
         report.exact("round-trip metadata", "the full document is in "
                      "the PNG text chunk for reach")
         if len(pages) > 1:

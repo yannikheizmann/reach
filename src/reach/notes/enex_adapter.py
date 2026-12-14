@@ -140,9 +140,9 @@ class Enex(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
-        doc = as_flow(doc, report)
-        doc = policy.prune(doc, self, report)
         base = os.path.dirname(os.path.abspath(path))
+        doc = as_flow(doc, report, base)
+        doc = policy.prune(doc, self, report)
         parts = ['<?xml version="1.0" encoding="UTF-8"?>',
                  '<!DOCTYPE en-export SYSTEM '
                  '"http://xml.evernote.com/pub/evernote-export3.dtd">',

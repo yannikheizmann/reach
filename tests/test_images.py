@@ -9,6 +9,7 @@ import zlib
 
 from reach import notes
 from reach.notes import model
+from reach.notes.png import render_page
 
 
 def _png(w=120, h=80):
@@ -85,6 +86,25 @@ class Images(unittest.TestCase):
         self.assertIn(("round-trip metadata", "exact"), caps)
         caps = {(e["capability"], e["status"]) for e in read.entries}
         self.assertIn(("round-trip metadata", "exact"), caps)
+
+    def test_raster_shows_text_images_and_media(self):
+        page = {"page": {"width": 400, "height": 300},
+                "background": None,
+                "elements": [
+                    {"id": "t", "type": "text", "x": 20, "y": 20,
+                     "width": 300, "height": 40, "text": "Hello 123",
+                     "fontSize": 24, "strokeColor": "#000000"},
+                    {"id": "i", "type": "image", "x": 20, "y": 80,
+                     "width": 120, "height": 80, "file": "pic.png"},
+                    {"id": "a", "type": "audio", "x": 20, "y": 200,
+                     "width": 120, "height": 40,
+                     "file": "voice.m4a"}]}
+        width, height, pixels, _scale = render_page(
+            page, base_dir=self.tmp)
+        self.assertGreater(width, 0)
+        nonwhite = sum(1 for i in range(0, len(pixels), 3)
+                       if pixels[i:i + 3] != b"\xff\xff\xff")
+        self.assertGreater(nonwhite, 100)
 
     def test_the_image_writer_requires_a_png_target(self):
         with self.assertRaises(model.NoteError):

@@ -183,9 +183,9 @@ self-contained archive, use `.reachnotes`.
 |---|---|---|---|
 | blocks | reachnotes, Markdown, ENEX, Notion | GoodNotes, Xournal++, Excalidraw, PDF and SVG lay blocks out as text elements; JSON Canvas makes note nodes | none of the core writers |
 | notes and frames | reachnotes, JSON Canvas, SVG | GoodNotes, Xournal++, Excalidraw and PDF downcast to a rectangle plus a text box; Markdown, ENEX and Notion make a callout or heading block | none of the core writers |
-| audio, video, file | reachnotes, JSON Canvas | Markdown, ENEX and Notion write an embed block; SVG restores them from its payload | the ink writers report them lost |
-| page metadata | reachnotes, Markdown, ENEX, Notion, SVG* | none | the ink writers report the fields lost |
-| PDF or image page background | reachnotes, GoodNotes, PDF, Xournal++, SVG* | none | Excalidraw and the text writers report it lost |
+| audio, video, file | reachnotes, JSON Canvas | Markdown, ENEX and Notion write an embed block; every writer that cannot carry the media object draws a labelled rectangle and keeps the original in the sidecar | nothing is dropped; the visible form is a labelled box |
+| page metadata | reachnotes, Markdown, ENEX, Notion, SVG* | the sidecar keeps fields a target cannot show | nothing is dropped on a reach round trip |
+| PDF or image page background | reachnotes, GoodNotes, PDF, Xournal++, SVG* | image and Supernote render an image background; text writers keep it in the sidecar | nothing is dropped on a reach round trip |
 | an opaque vendor object from another format | the format's own adapter on a same-format round trip; reachnotes | Markdown* and SVG* carry it in the round-trip payload; every other core writer keeps it in the sidecar | no core writer drops it |
 
 `*` again means the round-trip payload. So the honest statement is:

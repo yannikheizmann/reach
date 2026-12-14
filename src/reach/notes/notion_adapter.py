@@ -216,14 +216,14 @@ class Notion(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
-        doc = as_flow(doc, report)
-        doc = policy.prune(doc, self, report)
         target = path
         tmp = None
         if path.lower().endswith(".zip"):
             tmp = tempfile.mkdtemp(prefix="reach-notion-out-")
             target = tmp
         os.makedirs(target, exist_ok=True)
+        doc = as_flow(doc, report, target)
+        doc = policy.prune(doc, self, report)
         for i, page in enumerate(doc["pages"], 1):
             name = _page_name(page, i)
             blocks = page.get("blocks") or []

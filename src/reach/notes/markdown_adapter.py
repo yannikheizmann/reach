@@ -785,7 +785,10 @@ class Markdown(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
-        doc = as_flow(doc, report)
+        base_dir = path if not path.lower().endswith(
+            (".md", ".markdown")) else os.path.dirname(
+                os.path.abspath(path))
+        doc = as_flow(doc, report, base_dir)
         doc = policy.prune(doc, self, report)
         roundtrip.drop_opaque(doc, report, self.name)
         pages = doc["pages"]
@@ -848,7 +851,7 @@ def _spans_of_element(e):
     return [{"text": text or ""}]
 
 
-def as_flow(doc, report):
+def as_flow(doc, report, base_dir=None):
     """The elements a text note can still say, as blocks: text boxes
     become paragraphs, sticky notes callouts, frames headings,
     media embeds. Reading order is top-to-bottom, left-to-right.
@@ -891,8 +894,27 @@ def as_flow(doc, report):
                                "type": "paragraph",
                                "spans": _spans_of_element(e)})
         page["blocks"] = blocks
-        page["elements"] = [e for e in page.get("elements") or []
-                            if e["type"] not in _AS_BLOCK]
+        remaining = [e for e in page.get("elements") or []
+                     if e["type"] not in _AS_BLOCK]
+        if remaining and base_dir:
+            from .png import png_bytes, render_page
+            os.makedirs(base_dir, exist_ok=True)
+            name = "canvas-%02d.png" % (len(pages) + 1)
+            w, h, pixels, _scale = render_page(
+                {"page": page["page"], "background": None,
+                 "elements": remaining}, base_dir=base_dir)
+            with open(os.path.join(base_dir, name), "wb") as handle:
+                handle.write(png_bytes(w, h, pixels))
+            blocks.append({"id": "canvas-%02d" % (len(pages) + 1),
+                           "type": "embed", "kind": "image",
+                           "file": name,
+                           "caption": "vector canvas (rendered)"})
+            report.approx("vector canvas", "page %d's ink and shapes "
+                          "are a rendered image; the sidecar keeps the "
+                          "vectors" % (len(pages) + 1))
+            report.needs_sidecar = True
+            remaining = []
+        page["elements"] = remaining
         pages.append(page)
     out["pages"] = pages
     for kind, n in sorted(moved.items()):

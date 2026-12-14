@@ -162,6 +162,8 @@ class JsonCanvas(Adapter):
     def write(self, doc, path):
         report = Report(self.name)
         doc = _with_flow(doc, report)
+        doc = _render_vectors(doc, report,
+                              os.path.dirname(os.path.abspath(path)))
         doc = policy.prune(doc, self, report)
         nodes, edges = [], []
         dropped_arrows = 0
@@ -237,6 +239,47 @@ class JsonCanvas(Adapter):
         report.exact("nodes", "%d node(s), %d edge(s)"
                      % (len(nodes), len(edges)))
         return report
+
+
+_VECTOR = ("freedraw", "path", "rectangle", "ellipse", "diamond",
+           "line", "arrow")
+
+
+def _render_vectors(doc, report, base_dir):
+    """Add a rendered image node for ink the canvas has no node for."""
+    out = dict(doc)
+    pages = []
+    for number, page in enumerate(doc["pages"], 1):
+        page = dict(page)
+        elements = list(page.get("elements") or [])
+        remaining = [e for e in elements
+                     if e.get("type") in _VECTOR and not (
+                         e.get("type") == "arrow" and
+                         e.get("edgeFrom") and e.get("edgeTo"))]
+        if remaining and base_dir:
+            from .png import png_bytes, render_page
+            os.makedirs(base_dir, exist_ok=True)
+            name = "canvas-%02d.png" % number
+            width = float((page.get("page") or {}).get("width") or 900)
+            height = float((page.get("page") or {}).get("height") or 700)
+            w, h, pixels, _scale = render_page(
+                {"page": {"width": width, "height": height},
+                 "background": None, "elements": remaining},
+                base_dir=base_dir)
+            with open(os.path.join(base_dir, name), "wb") as handle:
+                handle.write(png_bytes(w, h, pixels))
+            elements.append({
+                "id": "canvas-%02d-image" % number, "type": "image",
+                "x": 0, "y": 0, "width": width, "height": height,
+                "angle": 0, "opacity": 100, "file": name,
+                "caption": "vector canvas (rendered)"})
+            report.approx("vector canvas", "page %d's ink and shapes are "
+                          "a rendered image node" % number)
+            report.needs_sidecar = True
+        page["elements"] = elements
+        pages.append(page)
+    out["pages"] = pages
+    return out
 
 
 def _with_flow(doc, report):

@@ -149,8 +149,8 @@ class Chain(unittest.TestCase):
                         "Markdown did not restore the stroke from its "
                         "round-trip payload")
         self.assertTrue([e for e in report.entries
-                         if e["capability"] == "elements"
-                         and e["status"] == "lost"])
+                         if e["capability"] == "vector canvas"
+                         and e["status"] == "approx"])
         doc, report, _ = self.step(doc, "goodnotes", "ink-md-gn")
         kinds = [e["type"] for p in doc["pages"]
                  for e in p.get("elements") or []]

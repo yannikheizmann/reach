@@ -25,6 +25,7 @@ whose FORMAT.md documents the format from real notebooks checked
 against the app.
 """
 import base64
+import math
 import os
 import struct
 import time
@@ -116,10 +117,11 @@ def _layer_record(blob, elements=()):
                                  [e[1] for e in elements]))])
 
 
-def _page_record(page_id, layer_id, template, position):
+def _page_record(page_id, layer_id, template, position, files=()):
     return Record([
         _s(1, page_id),
-        _rec(2, [_s(0, layer_id), _field(2, 0x05, [], array=True),
+        _rec(2, [_s(0, layer_id),
+                 _field(2, 0x05, list(files), array=True),
                  _field(3, 0x05, [], array=True)]),
         _rec(4, [_field(0, 0x11, 2),
                  _field(1, 0x21, PAGE_SIZE), _u8(2, 0),
@@ -212,6 +214,53 @@ def _stroke_element(stroke, number):
     return out
 
 
+def _place(frame, local):
+    cx, cy, w, h, rotation = frame
+    c, s = math.cos(rotation), math.sin(rotation)
+    out = []
+    for x, y in local:
+        dx, dy = x - w / 2, y - h / 2
+        out.append((cx + dx * c - dy * s, cy + dx * s + dy * c))
+    return out
+
+
+def _magic_ext(data):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if data.startswith(b"GIF87a") or data.startswith(b"GIF89a"):
+        return ".gif"
+    if data.startswith(b"BM"):
+        return ".bmp"
+    if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+        return ".webp"
+    return ".bin"
+
+
+def _image_element(file_id, x, y, width, height, angle, pixel_size):
+    now = _now_us()
+    eid = _uuid()
+    return eid, Record([
+        _s(1, eid),
+        _rec(2, [_field(1, 0x20, [x + width / 2, y + height / 2,
+                                  width, height,
+                                  math.radians(angle) if angle else 0.0],
+                       array=True)], clock=True),
+        _u32(4, 0, clock=True),
+        _i64(5, now, clock=True),
+        _rec(6, [
+            _i64(22, 288), _i64(1, 1),
+            _field(2, 0x21, (width, height), clock=True),
+            _s(10, file_id), _i64(24, 1),
+            _field(11, 0x21, (float(pixel_size[0]),
+                              float(pixel_size[1])))], clock=True),
+        _s(7, "", clock=True),
+        _field(8, 0x20, 1.0, clock=True),
+        _field(9, 0x11, 0, clock=True),
+        _i64(10, now)])
+
+
 def _read_strokes(blob):
     strokes, opaque = [], []
     for item in nink.decode(blob):
@@ -257,6 +306,7 @@ class Noteful(Adapter):
         records = {record.get(1): record
                    for record in (page_list.get(0) or [])}
         pages = []
+        images = []
         consumed = {"n:" + doc_id, "d:" + doc_id}
         cover = info.get(7) or Record([])
         if cover.get(1):
@@ -277,7 +327,8 @@ class Noteful(Adapter):
             for layer_id in layer_ids:
                 if layer_id not in container.objects:
                     continue
-                blob = container.record(layer_id).get(2)
+                layer = container.record(layer_id)
+                blob = layer.get(2)
                 if not isinstance(blob, bytes):
                     continue
                 strokes, raw = _read_strokes(blob)
@@ -285,6 +336,104 @@ class Noteful(Adapter):
                     elements.extend(_stroke_element(stroke, len(elements)
                                                     + 1))
                 opaque.extend(raw)
+                element_set = layer.get(5)
+                for item in (element_set.get(0) if element_set else []) or []:
+                    body = item.get(6)
+                    frame = item.get(2).get(1) if item.get(2) else None
+                    item_kind = body.get(1) if body else None
+                    if item_kind == 1 and body and body.get(10):
+                        data = container.objects.get(body.get(10))
+                        if isinstance(data, bytes) and data:
+                            ext = _magic_ext(data)
+                            name = "%s-p%d-img%d%s" % (
+                                os.path.splitext(os.path.basename(path))[0],
+                                number, len(images) + 1, ext)
+                            with open(os.path.join(
+                                    os.path.dirname(os.path.abspath(path)),
+                                    name), "wb") as handle:
+                                handle.write(data)
+                            images.append(name)
+                            cx, cy, w, h, rotation = frame
+                            elements.append({
+                                "id": "noteful-image-%d" % len(images),
+                                "type": "image",
+                                "x": round((cx - w / 2) / PAGE_SCALE, 2),
+                                "y": round((cy - h / 2) / PAGE_SCALE, 2),
+                                "width": round(w / PAGE_SCALE, 2),
+                                "height": round(h / PAGE_SCALE, 2),
+                                "angle": round(math.degrees(rotation), 2)
+                                if rotation else 0,
+                                "opacity": 100, "file": name,
+                                "vendor": {"name": FORMAT_ID,
+                                           "kind": "image"}})
+                            continue
+                    if item_kind == 20 and frame and body.get(13):
+                        raw_points = body.get(13).get(1) or []
+                        local = list(zip(raw_points[::2],
+                                         raw_points[1::2]))
+                        page_points = _place(frame, local)
+                        look = body.get(7) or Record([])
+                        colour = look.get(0) if look.get(0) else None
+                        width = look.get(2) or 1.0
+                        opacity = 100
+                        if colour and len(colour) == 4:
+                            opacity = round(colour[3] * 100)
+                            colour = _hex_colour(colour)
+                        else:
+                            colour = "#000000"
+                        if len(page_points) == 2:
+                            element = {
+                                "id": "noteful-shape-%d" % len(elements),
+                                "type": "line", "x": 0, "y": 0,
+                                "width": 0, "height": 0, "angle": 0,
+                                "strokeColor": colour,
+                                "backgroundColor": "transparent",
+                                "strokeWidth": round(
+                                    max(0.2, width / PAGE_SCALE), 3),
+                                "opacity": opacity,
+                                "points": [[round(x / PAGE_SCALE, 2),
+                                            round(y / PAGE_SCALE, 2)]
+                                           for x, y in page_points],
+                                "vendor": {"name": FORMAT_ID,
+                                           "kind": "shape"}}
+                        else:
+                            element = {
+                                "id": "noteful-shape-%d" % len(elements),
+                                "type": "freedraw", "x": 0, "y": 0,
+                                "width": 0, "height": 0, "angle": 0,
+                                "strokeColor": colour,
+                                "backgroundColor": "transparent",
+                                "strokeWidth": round(
+                                    max(0.2, width / PAGE_SCALE), 3),
+                                "opacity": opacity,
+                                "points": [[round(x / PAGE_SCALE, 2),
+                                            round(y / PAGE_SCALE, 2)]
+                                           for x, y in page_points],
+                                "vendor": {"name": FORMAT_ID,
+                                           "kind": "shape"}}
+                        elements.append(element)
+                        continue
+                    if item_kind == 3 and frame:
+                        cx, cy, w, h, _rotation = frame
+                        tap = body.get(5) or Record([])
+                        fill = tap.get(1).get(0) if tap.get(1) else None
+                        colour = _hex_colour(fill) if fill else "#f5c2c2"
+                        opacity = round(fill[3] * 100) if fill else 100
+                        elements.append({
+                            "id": "noteful-tape-%d" % len(elements),
+                            "type": "rectangle",
+                            "x": round((cx - w / 2) / PAGE_SCALE, 2),
+                            "y": round((cy - h / 2) / PAGE_SCALE, 2),
+                            "width": round(w / PAGE_SCALE, 2),
+                            "height": round(h / PAGE_SCALE, 2),
+                            "angle": 0, "strokeColor": colour,
+                            "backgroundColor": colour,
+                            "strokeWidth": 1, "opacity": opacity,
+                            "vendor": {"name": FORMAT_ID, "kind": "tape"}})
+                        continue
+                    if item:
+                        opaque.append(base64.b64encode(
+                            _serialize(item)).decode("ascii"))
             page = {
                 "page": {"width": round(float(size[0]) / PAGE_SCALE, 2),
                          "height": round(float(size[1]) / PAGE_SCALE, 2)},
@@ -319,14 +468,19 @@ class Noteful(Adapter):
         doc = {"type": model.KIND, "version": model.VERSION,
                "title": title, "pages": pages}
         report.exact("pages", "%d page(s)" % len(pages))
-        strokes = sum(len(p.get("elements") or []) for p in pages)
-        report.exact("ink", "%d stroke run(s) as freedraw elements"
-                     % strokes)
+        inks = sum(1 for page in pages for e in page.get("elements") or []
+                   if e.get("type") != "image")
+        if inks:
+            report.exact("ink", "%d stroke or shape element(s)" % inks)
+        if images:
+            report.exact("images", "%d image element(s) extracted"
+                         % len(images))
         if leftovers:
             report.approx("objects", "%d extra container object(s) kept "
                           "as opaque" % len(leftovers))
-        report.lost("text and images", "Noteful text boxes, images and "
-                    "PDF backgrounds are declared; ink and paper map")
+        report.lost("text and PDF backgrounds", "Noteful text boxes and "
+                    "PDF backgrounds are declared; images, shapes, tapes "
+                    "and ink map")
         with open(path, "rb") as handle:
             source = handle.read()
         return model.stamp(model.validate(doc), self.name,
@@ -345,7 +499,35 @@ class Noteful(Adapter):
         for number, page in enumerate(doc["pages"], 1):
             layer_id = _uuid()
             strokes = []
+            elements = []
+            page_files = []
             for element in page.get("elements") or []:
+                if element.get("type") == "image":
+                    filename = element.get("file")
+                    source = os.path.join(
+                        os.path.dirname(os.path.abspath(path)),
+                        filename or "")
+                    if not filename or not os.path.isfile(source):
+                        report.lost("images", "%s is not beside the "
+                                    "output" % (filename or "image"))
+                        continue
+                    with open(source, "rb") as handle:
+                        data = handle.read()
+                    file_id = _uuid()
+                    objects[file_id] = data
+                    file_ids.append(file_id)
+                    page_files.append(file_id)
+                    width = float(element.get("width") or 1)
+                    height = float(element.get("height") or 1)
+                    eid, record = _image_element(
+                        file_id,
+                        float(element.get("x") or 0) * PAGE_SCALE,
+                        float(element.get("y") or 0) * PAGE_SCALE,
+                        width * PAGE_SCALE, height * PAGE_SCALE,
+                        float(element.get("angle") or 0),
+                        (round(width), round(height)))
+                    elements.append((eid, record))
+                    continue
                 if element.get("type") not in self.draws:
                     continue
                 points = element.get("points") or []
@@ -371,13 +553,14 @@ class Noteful(Adapter):
                     style=(nink.STYLE_HIGHLIGHTER if highlighter
                            else nink.STYLE_PEN)))
             objects[layer_id] = _serialize(_layer_record(
-                nink.encode(strokes)))
+                nink.encode(strokes), elements))
             record_ids.append(layer_id)
             template = page.get("ruling") or "dot"
             templates.append(template)
             page_records.append(_page_record(
                 _uuid(), layer_id, template,
-                _positions(len(doc["pages"]))[number - 1]))
+                _positions(len(doc["pages"]))[number - 1],
+                page_files))
         first_thumb = page_records[0].get(6) if page_records else ""
         body_size = sum(len(value) for value in objects.values())
         objects["n:" + doc_id] = _serialize(_info_record(
@@ -415,7 +598,11 @@ class Noteful(Adapter):
                      % len(page_records))
         strokes = sum(1 for p in doc["pages"] for e in p.get("elements") or []
                       if e.get("type") in self.draws)
+        images = sum(1 for p in doc["pages"] for e in p.get("elements") or []
+                     if e.get("type") == "image")
         report.exact("ink", "%d stroke(s) as Noteful ink" % strokes)
+        if images:
+            report.exact("images", "%d image element(s)" % images)
         report.needs_sidecar = True
         report.approx("sidecar", "text, images, PDF backgrounds, page "
                       "fields and foreign objects ride in the sidecar")

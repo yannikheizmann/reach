@@ -278,8 +278,8 @@ def save(doc, path, adapter=None):
     report = a.write(doc, path)
     if a.name != "reachnotes":
         _record_opaque(doc, a, report)
-        if (report.dropped or report.needs_sidecar) and \
-                not report.payload_embedded:
+        if report.needs_sidecar or (report.dropped and
+                                    not report.payload_embedded):
             _write_sidecar(path, a, report, doc)
     return report
 

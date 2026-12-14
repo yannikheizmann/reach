@@ -28,12 +28,11 @@ class Nebo(unittest.TestCase):
                                         "height": 841.89})
         elements = page["elements"]
         self.assertEqual(len(elements), 2)
-        pen, highlighter = elements
-        self.assertEqual(pen["strokeColor"], "#000000")
-        self.assertAlmostEqual(pen["strokeWidth"], 0.709, places=3)
-        self.assertEqual(pen["opacity"], 100)
-        self.assertEqual(len(pen["points"]), 280)
-        self.assertFalse(pen["pen"]["highlighter"])
+        text, highlighter = elements
+        self.assertEqual(text["type"], "text")
+        self.assertEqual(text["text"], "W")
+        self.assertEqual(text["strokeColor"], "#000000")
+        self.assertAlmostEqual(text["fontSize"], 36.92, places=2)
         self.assertEqual(highlighter["strokeColor"], "#ffdd33")
         self.assertAlmostEqual(highlighter["strokeWidth"], 14.173,
                                places=3)
@@ -43,6 +42,7 @@ class Nebo(unittest.TestCase):
         caps = {(entry["capability"], entry["status"])
                 for entry in report.entries}
         self.assertIn(("ink", "exact"), caps)
+        self.assertIn(("text", "exact"), caps)
 
     def test_a_reach_document_round_trips_through_the_writer(self):
         doc = model.new_document("nebo writer")

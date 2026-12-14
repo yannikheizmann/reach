@@ -566,14 +566,21 @@ background. A writer never
 meets an element it cannot draw, so no conversion can turn content
 into a blank page without saying so.
 
-Before the filter, two kinds are downcast rather than dropped when
-the target can draw a rectangle and text: a sticky **note** becomes
-a filled rectangle plus a text box holding its words, and a
-**frame** an outlined rectangle plus its label. Both are declared
-`approx`, because the note's and frame's own semantics (folding,
-clipping, colour) do not travel; the geometry and the words do.
-Elements with no ink form at all (audio, video, files) are still
-named `lost`.
+Before the filter, shapes the target has no native object for are
+downcast rather than dropped. A sticky **note** becomes a filled
+rectangle plus a text box holding its words; a **frame** becomes an
+outlined rectangle plus its label; an **image** becomes a rectangle
+plus a filename label when the target cannot place images; and
+**audio**, **video** and **file** become a rectangle plus a label.
+The original object is recorded for the sidecar, so the exact element
+survives a reach round trip. Each downcast is declared `approx`.
+
+If the target draws freedraw but has no text object, text becomes
+glyph strokes from the shared 5x7 font. That is a visible choice, not
+a silent loss: the sidecar still restores the original text. Text
+writers (Markdown, ENEX, Notion) render leftover ink and shapes to a
+PNG and add it as an image block. The image and Supernote writers
+rasterize text, images, notes, frames and labelled media boxes.
 
 | adapter | draws | blocks | page metadata | backgrounds |
 |---|---|---|---|---|

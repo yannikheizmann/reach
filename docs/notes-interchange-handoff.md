@@ -49,9 +49,12 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   writer emits PNG. SVG reads its own output exactly through embedded metadata and
   foreign SVG approximately.
 - **Nothing drops silently.** Every writer declares `draws`, `blocks`,
-  `page_meta` and `backgrounds`; `policy.prune` hands it a document
-  without the rest and adds one entry per dropped kind, block page,
-  page field and background.
+  `page_meta` and `backgrounds`; `policy.prune` downcasts notes,
+  frames, images and media to labelled shapes, renders text as glyph
+  strokes where a target has no text object, and adds one entry per
+  dropped kind, block page, page field and background. Text writers
+  render leftover vector ink to an image block. The sidecar keeps the
+  original object.
 - **Text crosses to canvas and back.** `flow.textualize` lays blocks
   out and the ink writers carry them as real text; the Markdown,
   ENEX and Notion writers map text, notes, frames and media back to
@@ -85,7 +88,7 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   acceptance is not yet claimed for those three. A reader built on an
   unverified guess is worse than a clear refusal; the landscape doc
   names each format's public documentation and tier.
-- **300 tests** pass (was 181), including schema/model agreement, the
+- **301 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
   JSON Canvas, SVG and chains.
 
@@ -203,9 +206,9 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **300 tests**. `reach-notes matrix` reports 21 writers
-  with no silent loss, and `reach-notes conformance` reports 18 exact
-  and 4 approximate conversions. Neither result certifies the app's
+- The suite passes **301 tests**. `reach-notes matrix` reports 21 writers
+  with no silent loss, and `reach-notes conformance` reports 19 exact
+  and 3 approximate conversions. Neither result certifies the app's
   rendering or editability.
 
 ## Transfer the checkout
