@@ -66,7 +66,7 @@ Status vocabulary:
 | `.sdocx` | Samsung Notes | reverse-engineered, documented | yes | yes | **adapter** |
 | `.noteful` | Noteful | reverse-engineered, documented | no | no | **refused** |
 | `.sba`, `.sbn2` | Saber | open BSON | no | no | **archived** |
-| `.note` | Supernote | raster only, vector in progress | no | no | **refused** (raster) |
+| `.note` | Supernote | footer-first container, PNG layers | yes | yes | **adapter**: PNG layers; RATTA_RLE and TOTALPATH declared |
 | `.note` | Onyx Boox | reverse-engineered, documented | yes | yes | **adapter** |
 | `.one` | OneNote | reverse-engineered, documented (MS-ONESTORE) | no | no | **refused** |
 | `.pkdrawing` | Apple PencilKit | reverse-engineered | yes | yes | **adapter** |
@@ -196,21 +196,21 @@ a file changes hands as a native archive: **GoodNotes, Xournal++,
 Excalidraw, PDF, Notability (classic and modern), Samsung, reMarkable,
 Boox, PencilKit**. These are core adapters; GoodNotes, Xournal++,
 Excalidraw, PDF, both Notability formats, Samsung Notes,
-reMarkable, Boox and PencilKit write, the rest read. Noteful,
-OneNote, Supernote, MS-ISF and Nebo remain refused or goal work.
+reMarkable, Boox, PencilKit and Supernote write, the rest read.
+Noteful, OneNote, MS-ISF and Nebo remain refused or goal work.
 
 The archived tier-1 and tier-2 adapters (tldraw, draw.io, HTML, JEX,
 InkML, DOCX/ODT/RTF, EPUB, Wacom UIM, Saber) live on
 `notes-extended`.
 
 Tier 3 is export-only: **Apple Notes, Freeform, Miro, Mural, FigJam,
-Supernote (raster), Bear, Google Keep, AnyType/AFFiNE/AppFlowy/
-Trilium, Tana, Capacities, Coda, Confluence**. They are not adapters;
-the way in is an export, usually PDF or markdown.
+Bear, Google Keep, AnyType/AFFiNE/AppFlowy/Trilium, Tana,
+Capacities, Coda, Confluence**. They are not adapters; the way in is
+an export, usually PDF or markdown.
 
 The order of work is the core set: GoodNotes, PDF, Xournal++,
 Excalidraw, both Notability formats, Samsung Notes, reMarkable,
-Boox, PencilKit and raster images already read and write. OneNote,
-Supernote, Nebo and Noteful need readers and writers. The
+Boox, PencilKit, raster images and Supernote already read and
+write. OneNote, Nebo and Noteful need readers and writers. The
 canonical model, fidelity policy and the round-trip payload are in
 place. The remaining work is named per format, not implied.

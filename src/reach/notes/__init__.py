@@ -15,6 +15,7 @@ from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 pencilkit_adapter,
                 remarkable_adapter,
                 sdocx_adapter,
+                supernote_adapter,
                 svg_adapter,
                 pdf_adapter, xournal_adapter)  # noqa: F401
 from .fidelity import Report  # noqa: F401

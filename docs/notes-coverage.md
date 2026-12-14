@@ -73,7 +73,7 @@ and what the goal is judged on:
 | Apple PencilKit | read, write | iPad pages |
 | images | read, write | scans and screenshots; writing rasterizes the page and embeds the document |
 | OneNote | refused | handwritten pages; reader and writer are goal work |
-| Supernote | refused | e-ink pages; reader and writer are goal work |
+| Supernote | read, write | e-ink pages; PNG layers with the payload, RATTA_RLE declared |
 | Nebo, Noteful | refused | handwritten pages; reader and writer are goal work |
 
 Extended coverage was removed from this branch and preserved on
@@ -83,21 +83,21 @@ inventory, fixtures and the preservation commit.
 
 ## Is every object transferable to every format?
 
-Today: 17 core adapters, all 17 read and all 17 write. Every core
+Today: 18 core adapters, all 18 read and all 18 write. Every core
 format that has an adapter is a target. The refused core formats
-(OneNote, Supernote, Nebo, Noteful) still need readers and writers;
-they are not targets yet.
+(OneNote, Nebo, Noteful) still need readers and writers; they are not
+targets yet.
 
-SVG reads and writes. Markdown and SVG carry the fragments their
-visible format cannot show in an embedded round-trip payload; every
-other core writer writes a full-document sidecar, so a reach round
-trip through any core writer keeps everything reach can model. The
-report still says what the visible target does not show.
+SVG reads and writes. Markdown, SVG, image and Supernote carry the
+fragments their visible format cannot show in an embedded payload;
+every other core writer writes a full-document sidecar, so a reach
+round trip through any core writer keeps everything reach can model.
+The report still says what the visible target does not show.
 
 ### The element matrix
 
 `reach-notes matrix` writes fourteen canvas features through the
-seventeen core writers that can read back and marks each cell `exact`,
+eighteen core writers that can read back and marks each cell `exact`,
 `approximate` or `declared`. `declared` means the element did not
 survive as that element and the fidelity report names it. No cell is
 `SILENT`.
@@ -106,20 +106,20 @@ Every element kind now reaches every core writer in some form:
 
 | feature | element carriers | count |
 |---|---|---|
-| freedraw, constant width | all seventeen | 17/17 |
-| freedraw, per-point widths | all seventeen | 17/17 |
-| closed path with fill | all seventeen | 17/17 |
-| rectangle, ellipse, diamond | all seventeen | 17/17 |
-| line | all seventeen | 17/17 |
-| arrow | all seventeen | 17/17 |
-| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image; Markdown carries the words as blocks | 17/17 in some form |
-| opacity below 100 | all seventeen | 17/17 |
-| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image; Markdown carries it as an embed | 17/17 in some form |
-| one-point stroke | all seventeen | 17/17 |
+| freedraw, constant width | all eighteen | 18/18 |
+| freedraw, per-point widths | all eighteen | 18/18 |
+| closed path with fill | all eighteen | 18/18 |
+| rectangle, ellipse, diamond | all eighteen | 18/18 |
+| line | all eighteen | 18/18 |
+| arrow | all eighteen | 18/18 |
+| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote; Markdown carries the words as blocks | 18/18 in some form |
+| opacity below 100 | all eighteen | 18/18 |
+| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote; Markdown carries it as an embed | 18/18 in some form |
+| one-point stroke | all eighteen | 18/18 |
 
 The matrix reads each file back through its adapter, so an element
 restored from a round-trip payload counts as carried. The element
-rows for text and image show sixteen because Markdown carries those two
+rows for text and image show seventeen because Markdown carries those two
 as blocks or embeds, not as elements; a later canvas write lays the
 blocks out again. There is no silent loss.
 
@@ -179,10 +179,9 @@ self-contained archive, use `.reachnotes`.
 
 `*` again means the round-trip payload. So the honest statement is:
 every component is represented, carried in a round-trip payload, or
-reported with a named capability. A reach round trip through
-Markdown, SVG or `.reachnotes` preserves everything reach models;
-the remaining core writers still have declared losses. The goal is
-to remove those losses for the core set.
+reported with a named capability. A reach round trip through any
+core writer preserves everything reach models; the report still names
+what the visible target does not show.
 
 ## GoodNotes
 
@@ -306,7 +305,8 @@ Known and declared approximations, kept here so the table is whole:
 - **PDF**: a print target. Reading it back reconstructs geometry, not
   editing intent; text boxes are an approximation. reach's own PDFs
   round-trip exactly only through the private page comment.
-- **Raster images**: read-only, one page per image.
+- **Raster images**: read as a one-page note; written as a PNG
+  with the full document in a text chunk.
 
 ## Core readers
 
@@ -370,7 +370,7 @@ fails when a loss happens with no entry.
 
 ## Adapters today
 
-Seventeen core adapters, one canonical document. "read" and "write"
+Eighteen core adapters, one canonical document. "read" and "write"
 are the capabilities the registry reports.
 
 | adapter | extensions | read | write |
@@ -392,9 +392,9 @@ are the capabilities the registry reports.
 | sdocx | `.sdocx` | yes | yes |
 | boox | `.note` (zip plus `note_info`), `.boox` | yes | yes |
 | pencilkit | `.pkdrawing` | yes | yes |
+| supernote | `.note` (SN_FILE_VER signature) | yes | yes |
 
 Still refused, with the way in named in the error: OneNote (`.one`),
-Noteful, Nebo/BINK, MS-ISF, Supernote's raster `.note` container, and
-the older Samsung `.sdoc`. Each note app exports PDF, and the PDF
+Noteful, Nebo/BINK, MS-ISF and the older Samsung `.sdoc`. Each note app exports PDF, and the PDF
 adapter reads every page. A vendor adapter is a module of its own when
 a format is documented and its objects are worth carrying exactly.

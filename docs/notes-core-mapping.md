@@ -261,6 +261,17 @@ full document in a `tEXt` chunk named `reach-roundtrip`; reading it
 restores text, media, metadata and every other component the pixels
 do not show.
 
+### Supernote
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| footer index, header | page order and page size | writer implemented |
+| page metadata | page, ruling slot and ids | writer implemented |
+| PNG layer | a raster page image | writer implemented: page-sized PNG with the full document payload |
+| RATTA_RLE layer | raster page | not decoded yet; declared |
+| `TOTALPATH` vector strokes | `freedraw`/shapes | not decoded yet; declared |
+| recognition text, keywords, links | text/blocks | not decoded yet; sidecar keeps the document |
+
 ## 4. Refused core formats
 
 These are not yet adapters. Their object vocabulary is known enough
@@ -269,7 +280,6 @@ to plan, not enough to claim a reader:
 | format | objects to map | route today |
 |---|---|---|
 | OneNote `.one` | section/file nodes, pages, text, images, tables, tags, ISF ink, embedded files | export PDF |
-| Supernote `.note` | raster pages, layers, titles, keywords, links, vector paths | export PDF |
 | Nebo / BINK | strokes, text, shapes, math, diagrams | export PDF |
 | Noteful | PDF-backed notebooks, strokes, text, shapes, images | export PDF |
 | Samsung `.sdoc` | older page/object container | export PDF |
@@ -291,7 +301,8 @@ page-scoped canonical JSON; the reader restores it by id.
 | JSON Canvas | sidecar | implemented; top-level field later |
 | Notion export | `.reachmeta.json` beside the export | implemented |
 | ENEX | sidecar | implemented; element later |
-| image | PNG `tEXt` or JPEG comment | writer goal; sidecar immediately |
+| image | PNG `tEXt` | implemented |
+| Supernote | PNG layer payload | implemented |
 | classic Notability | sidecar | implemented |
 | modern Notability `.ntb` | sidecar | implemented |
 | Samsung Notes `.sdocx` | sidecar | implemented |
@@ -307,13 +318,12 @@ it is reliable when the pair travels together.
 
 ## 6. Gaps this inventory names
 
-- Every core adapter now has a writer. The four refused core formats
-  (OneNote, Supernote, Nebo, Noteful) still need readers and writers.
-- Four core formats have no reader and no writer: OneNote,
-  Supernote, Nebo, Noteful.
-- Every core writer now has a payload path: Markdown and SVG embed,
-  the rest write a sidecar. Embedding into the native archives is
-  still goal work, but the data survives a reach round trip today.
+- Every core adapter now has a writer. The three refused core
+  formats (OneNote, Nebo, Noteful) still need readers and writers.
+- Every core writer now has a payload path: Markdown, SVG, image and
+  Supernote embed; the rest write a sidecar. Embedding into the native
+  archives is still goal work, but the data survives a reach round
+  trip today.
 - The matrix tests canvas elements; it does not yet test blocks,
   media, page metadata, backgrounds or opaque objects as a matrix.
 - The fixtures cover GoodNotes, the ink archives and the text sources,

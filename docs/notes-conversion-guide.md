@@ -31,7 +31,7 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
 is available on this machine: seventeen core adapters today, all 17
-read and 17 write. They cover ink archives (GoodNotes, Xournal++,
+read and 18 write. They cover ink archives (GoodNotes, Xournal++,
 Xournal, Excalidraw), canvases (JSON Canvas, PDF, SVG), text notes
 (Markdown, Evernote, Notion, Obsidian) and e-ink or tablet formats
 (Notability, Samsung, reMarkable, Boox, PencilKit).
@@ -96,7 +96,7 @@ and remaining checks.
 | `.pkdrawing` | yes | yes | PencilKit: inks, strokes, per-point widths and pressure; partial visible form asks for the sidecar |
 | images (`.png`, `.jpg`, `.webp`) | yes | yes (`.png`) | read as a one-page note; written as a raster page with the document in a PNG text chunk |
 | `.one`, `.noteful`, `.nebo`, `.sdoc` | refused | no | no reader; export to PDF first (`.sdocx` from Samsung Notes is read) |
-| Supernote `.note` | refused | no | raster container; export to PDF first |
+| Supernote `.note` | yes | yes | SN_FILE_VER container: PNG layers with the document payload; RATTA_RLE and TOTALPATH declared |
 
 What crosses families:
 

@@ -430,6 +430,24 @@ shows the canonical width. Exact widths, shape types, text, images,
 page metadata and backgrounds ask for the sidecar; a reach round trip
 restores them exactly.
 
+### supernote (read, write)
+
+A Supernote notebook starts with `note` and a `SN_FILE_VER_...`
+signature. Blocks are `[uint32 length][payload]`; the payload is
+`<KEY:VALUE>` metadata or a binary bitmap. The footer is found from
+the trailing `tail` and a final uint32 offset; it indexes the header,
+pages and styles. A page points at a layer; a layer names its
+protocol and bitmap. reach reads PNG layers exactly when they carry
+the reach payload, and treats a plain PNG layer as a page image.
+RATTA_RLE bitmaps, `TOTALPATH` vectors and recognition text are
+declared unread.
+
+Writing emits a latest-signature container with one page-sized PNG
+layer per page, the page and layer metadata that point at it, and the
+full document in each PNG payload. A reach round trip restores
+everything; the visible layer is the rendered page. Device acceptance
+of a rebuilt notebook is not yet verified.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
@@ -485,6 +503,7 @@ named `lost`.
 |---|---|---|---|---|
 | reachnotes | every type, verbatim | yes | all | pdf, image |
 | image | freedraw, path, rectangle, ellipse, diamond, line, arrow as pixels | no | none | image |
+| supernote | freedraw, path, rectangle, ellipse, diamond, line, arrow as a PNG layer | no | none | none |
 | goodnotes | freedraw, path, rectangle, ellipse, diamond, line, arrow, text, image | no | none | pdf, image |
 | xournal | the same ink vocabulary | no | none | pdf, image |
 | excalidraw | the same ink vocabulary | no | none | none |
