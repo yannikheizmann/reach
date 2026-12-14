@@ -14,6 +14,7 @@ kind-22 connectors, text as RTF boxes, images as attachments and
 the paper PDF as page paper.
 """
 import base64
+import io
 import os
 import re
 import struct
@@ -286,6 +287,30 @@ _POSITION_ALPHABET = ("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
                       "abcdefghijklmnopqrstuvwxyz")
 _WHITE_TEMPLATE = ("9FE8F365-4BEE-5057-8573-1A56C77CAC19"
                    "_a3_1_2 - White")
+
+
+def _member_rank(name):
+    if name == "document.info.pb":
+        return 0
+    if name == "index.search.pb":
+        return 1
+    if name == "index.notes.pb":
+        return 2
+    if name.startswith("search/"):
+        return 3
+    if name.startswith("notes/"):
+        return 4
+    if name == "index.events.pb":
+        return 5
+    if name == "thumbnail.jpg":
+        return 6
+    if name == "index.attachments.pb":
+        return 7
+    if name.startswith("attachments/"):
+        return 8
+    if name == "schema.pb":
+        return 9
+    return 10
 
 
 def _short_position():
@@ -988,7 +1013,8 @@ def write_document(doc, path):
         page_paper[id(page)] = (pu, 1)
     numbering = _list_numbering(pages)
     definitions = _list_definitions(pages)
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for pi, page in enumerate(pages):
             p = _Page()
             p.author = author
@@ -1303,6 +1329,16 @@ def write_document(doc, path):
             wire.varint(len(r)) + r for r in events))
         z.writestr("schema.pb", wire.field_varint(1, schema))
         z.writestr("document.info.pb", b"")
+    # Native archives put document.info.pb first, then the indexes, the
+    # search and notes members, the event log, thumbnail, attachments
+    # index and members, and schema.pb last. Match that order because
+    # the importer reads the members in stream order.
+    with zipfile.ZipFile(buf) as src:
+        members = [(name, src.read(name)) for name in src.namelist()]
+    members.sort(key=lambda item: (_member_rank(item[0]), item[0]))
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as out:
+        for name, data in members:
+            out.writestr(name, data)
     foreign = sum(1 for p in pages for o in p.get("opaque") or []
                   if o.get("vendor") != "goodnotes")
     if foreign:
