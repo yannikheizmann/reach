@@ -30,8 +30,8 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
-is available on this machine: twenty-eight adapters today, 27 that
-read and 14 that write. They cover ink archives (GoodNotes,
+is available on this machine: twenty-eight adapters today, all 28
+read and 14 write. They cover ink archives (GoodNotes,
 Xournal++, Xournal, Excalidraw), canvases (JSON Canvas, draw.io,
 tldraw, SVG, PDF), text notes (Markdown, HTML, Evernote, Joplin,
 Notion, Obsidian) and documents (DOCX, ODT, RTF, EPUB).
@@ -53,7 +53,10 @@ carry.
    Xournal++ has one colour per stroke and no shapes, Excalidraw
    has no page backgrounds, a PDF holds paths rather than objects.
    The report names each such downgrade, and the conformance suite
-   fails on an undeclared loss.
+   fails on an undeclared loss. Markdown and SVG additionally keep
+   the dropped fragments in a round-trip payload, so reach can
+   restore them on the way back even though the visible target does
+   not show them.
 3. **Every import remembers its source.** The adapter, the source
    name, its SHA-256, its size, and the original bytes (base64)
    ride in the document. A conversion is never one-way.
@@ -77,7 +80,7 @@ and remaining checks.
 | `.pdf` | yes | yes | every page; images and text; reach's own PDFs round-trip exactly |
 | `.xopp` / `.xoj` | yes | yes | strokes, text, images; no shapes or arrows of its own |
 | `.excalidraw` | yes | yes | shapes, arrows, text, images, opacity; one canvas |
-| `.md` / `.markdown` | yes | yes | the whole block layer, spans, frontmatter; a folder is a vault |
+| `.md` / `.markdown` | yes | yes | the whole block layer, spans, frontmatter; a folder is a vault; ink and shapes ride in a round-trip comment for reach |
 | `.canvas` | yes | yes | JSON Canvas: text, file, link and group nodes, edges |
 | Notion export folder / `.zip` | yes | yes | Markdown + CSV: pages, blocks, toggles, callouts, databases, page links |
 | `.html` / `.htm` | yes | yes | semantic tags to blocks and spans; a folder is many pages |
@@ -85,7 +88,7 @@ and remaining checks.
 | `.drawio` | yes | yes | draw.io XML: shapes, text, bound edges, one diagram per page |
 | `.tldr` | yes | no | tldraw snapshots: geo, text, note, frame, arrow, draw, image (read-only by design) |
 | `.inkml` | yes | yes | W3C ink: traces, pressure, one continuous canvas |
-| `.svg` | no | yes | a print target: paths, shapes, text, images, arrow heads |
+| `.svg` | yes | yes | a print target: paths, shapes, text, images, arrow heads; reach's own SVG round-trips exactly through embedded metadata, foreign SVG reads approximately |
 | `.docx`, `.odt`, `.rtf` | yes | no | office documents: headings, runs, lists, tables, images (read-only) |
 | `.epub` | yes | no | chapters in spine order, images extracted |
 | `.jex` | yes | yes | Joplin: notes, metadata, resources |
@@ -111,8 +114,9 @@ What crosses families:
 - **A canvas note becomes text in Markdown, HTML, ENEX, JEX and
   Notion.** Text boxes become paragraphs, sticky notes callouts,
   frames headings, images and media embeds, in reading order. Vector
-  ink has no text equivalent and is reported lost, never silently
-  dropped.
+  ink has no visible text equivalent. Markdown keeps it in a
+  round-trip comment for reach; the other text writers report it
+  lost, never silently dropped.
 - **Notion is an export.** Views, formulas, rollups, relations and
   synced blocks are computed by Notion and exist in no export;
   covers and icons are dropped by it. Every Notion conversion says
@@ -125,6 +129,24 @@ reach's own simple rules. Xournal++ flattens shapes, lines and
 arrows to its stroke model and writes text in one style. Excalidraw
 flattens a closed path and text runs. Those are declared in the
 report, not hidden.
+
+## Round-trip metadata
+
+Markdown and SVG carry a page-scoped payload of exactly the elements,
+backgrounds, page fields and opaque vendor objects the visible format
+cannot show. Markdown appends an HTML comment
+(`<!-- reach-roundtrip: ... -->`) that Obsidian and other Markdown
+tools ignore. SVG writes the same payload in
+`<metadata id="reach-roundtrip">` and tags each visible element with
+`data-reach` so its exact type and channels survive. On read, reach
+restores the fragments by id; visible content stays authoritative.
+
+This is how a GoodNotes notebook can go to Markdown and back without
+losing its strokes, or a foreign opaque object can survive a detour
+through a text format. It is best effort: an app that strips HTML
+comments or SVG metadata removes the payload, and edits made in the
+target app are respected. Use `.reachnotes` when the archive itself
+must be self-contained.
 
 ## Verifying a conversion
 

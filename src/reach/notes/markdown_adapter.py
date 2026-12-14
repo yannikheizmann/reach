@@ -13,7 +13,7 @@ an app computes. Those are reported, not guessed.
 import os
 import re
 
-from . import model, policy
+from . import model, policy, roundtrip
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -691,7 +691,8 @@ class Markdown(Adapter):
             for f in files:
                 with open(f, encoding="utf-8", errors="replace") as fh:
                     text = fh.read()
-                front, blocks = parse_markdown(text)
+                visible, payloads = roundtrip.split_markdown(text)
+                front, blocks = parse_markdown(visible)
                 rel = os.path.relpath(f, path)
                 title = os.path.splitext(os.path.basename(f))[0]
                 page = {"page": {"width": 800, "height": 1000},
@@ -700,6 +701,8 @@ class Markdown(Adapter):
                 if front and isinstance(front.get("tags"), list):
                     page["tags"] = [str(t) for t in front["tags"]]
                 page["metaSource"] = rel
+                for payload in payloads:
+                    roundtrip.restore_page(page, payload, report)
                 pages.append(page)
             if boards:
                 from .registry import by_name
@@ -732,13 +735,16 @@ class Markdown(Adapter):
                                report.as_list()), report
         with open(path, encoding="utf-8", errors="replace") as f:
             text = f.read()
-        front, blocks = parse_markdown(text)
+        visible, payloads = roundtrip.split_markdown(text)
+        front, blocks = parse_markdown(visible)
         title = os.path.splitext(os.path.basename(path))[0]
         page = {"page": {"width": 800, "height": 1000},
                 "layout": "flow", "blocks": blocks,
                 "tags": [], "frontmatter": front}
         if front and isinstance(front.get("tags"), list):
             page["tags"] = [str(t) for t in front["tags"]]
+        for payload in payloads:
+            roundtrip.restore_page(page, payload, report)
         doc = {"type": model.KIND, "version": model.VERSION,
                "title": title, "pages": [page]}
         report.exact("blocks", "%d block(s)" % len(blocks))
@@ -753,16 +759,22 @@ class Markdown(Adapter):
         report = Report(self.name)
         doc = as_flow(doc, report)
         doc = policy.prune(doc, self, report)
+        roundtrip.drop_opaque(doc, report, self.name)
         pages = doc["pages"]
+        if report.dropped:
+            report.exact(
+                "round-trip metadata",
+                "%d dropped item(s) kept in the Markdown comment for "
+                "reach; a Markdown viewer does not show them"
+                % len(report.dropped))
         if len(pages) > 1 and not path.lower().endswith(
                 (".md", ".markdown")):
             # a folder path: one file per page, named by its title
             os.makedirs(path, exist_ok=True)
             for i, page in enumerate(pages, 1):
                 base = _page_name(page, i)
-                with open(os.path.join(path, base + ".md"), "w",
-                          encoding="utf-8") as f:
-                    f.write(render_markdown(page))
+                _write_page(os.path.join(path, base + ".md"), page, i,
+                            report.dropped)
             report.exact("pages", "%d note(s) written into the folder"
                          % len(pages))
             return report
@@ -774,18 +786,15 @@ class Markdown(Adapter):
             for i, page in enumerate(pages, 1):
                 target = path if i == 1 else "%s-%02d%s" % (
                     stem, i, ext or ".md")
-                with open(target, "w", encoding="utf-8") as f:
-                    f.write(render_markdown(page))
+                _write_page(target, page, i, report.dropped)
             report.approx("pages", "%d pages written as sibling files "
                           "beside the first" % len(pages))
             return report
         page = pages[0]
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(render_markdown(page))
+        _write_page(path, page, 1, report.dropped)
         report.exact("blocks", "%d block(s) as markdown"
                      % len(page.get("blocks") or []))
         return report
-
 
 #: element kinds a text note can carry, and the block each becomes
 _AS_BLOCK = {"text": "paragraph", "note": "callout",
@@ -861,6 +870,15 @@ def as_flow(doc, report):
         report.approx("layout", "%d %s element(s) placed as flow "
                       "blocks in reading order" % (n, kind))
     return out
+
+
+def _write_page(target, page, page_no, dropped):
+    """Render a page and, when the writer dropped something, append
+    the round-trip comment the reader will look for."""
+    text = render_markdown(page)
+    text = roundtrip.markdown_with_payload(text, page_no, dropped)
+    with open(target, "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 def _page_name(page, i):

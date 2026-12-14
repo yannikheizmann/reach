@@ -188,10 +188,17 @@ note can still say become blocks: `text` becomes a `paragraph` (runs
 become spans), `note` a `callout`, `frame` a level-3 `heading` from
 its label, and `image`/`audio`/`video`/`file` an `embed`, in
 top-to-bottom, left-to-right reading order, each declared as a
-layout approximation. Vector ink has no Markdown equivalent:
-freedraw, paths, shapes, lines and arrows are reported `lost`, page
-backgrounds too, and a canvas page's geometry is not fake-rendered
-as text.
+layout approximation. Vector ink has no visible Markdown
+equivalent: freedraw, paths, shapes, lines and arrows are reported
+`lost`, page backgrounds too, and a canvas page's geometry is not
+fake-rendered as text.
+
+Markdown also appends a `reach-roundtrip` HTML comment containing
+the elements, backgrounds, page fields and foreign opaque objects
+it had to drop. The reader restores them by id, so a GoodNotes
+notebook survives a Markdown round trip even though a Markdown
+viewer shows only the text. An app that strips HTML comments removes
+the payload; the report says so when the payload is present.
 
 What Markdown cannot carry is honest in the report: plugin query
 blocks (Dataview) are read as code and flagged, `.base` files are
@@ -308,15 +315,24 @@ when the channel is present, and writes strokes back as traces on
 one continuous canvas (InkML has no pages). Annotations and ink
 semantics are declared as not carried.
 
-### svg (write)
+### svg (read, write)
 
 A print target every browser reads: strokes and paths as `<path>`
 with round caps, rectangles, ellipses and diamonds as their native
 shapes, text as `<text>`, images as `<image>`, frames as dashed
 guides, arrow heads as two short lines, and a flow page laid out
-first so a text note is readable. One SVG is one drawing; further
-pages and media without an SVG form are declared. Reading an SVG
-back is not offered: it holds paths, not the note's objects.
+first so a text note is readable.
+
+The writer tags each visible element with `data-reach` (the element
+as base64 JSON) and puts the fragments it could not draw in
+`<metadata id="reach-roundtrip">`. Reading reach's own SVG therefore
+restores every element exactly. Foreign SVG is read from visible
+geometry: path commands and curves, rect, ellipse, circle, polygon,
+polyline, line, text, image, groups and basic transforms. Curves are
+flattened, text is measured with reach's own metrics, transforms are
+applied as a bounding box, and CSS or unsupported elements are
+declared. One SVG is one drawing; further pages and media without an
+SVG form are declared.
 
 ### docx, odt, rtf (read)
 
@@ -477,9 +493,9 @@ page templates and backgrounds.
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
-format (native, PDF, GoodNotes, image), converts each back to
-`.reachnotes`, compares the canonical documents, and builds a
-reach project whose topics pair every source with its conversion
+writable format, converts each back to `.reachnotes`, compares the
+canonical documents, and builds a reach project whose topics pair
+every source with its conversion
 (one numbered topic per adapter, plus a real
 GoodNotes notebook as `05-real` when `REACH_CONFORMANCE_GOODNOTES`
 points at one). `real/written-back.goodnotes` is the archive reach
@@ -554,6 +570,21 @@ Foreign elements are handled in the same place: a writer that has
 the concept maps to it, one that has a near concept maps and
 declares the approximation, and one without either drops it by
 name. The mapping table below is the record of which is which.
+
+### Round-trip metadata
+
+Markdown and SVG are the two writers that keep what they cannot show.
+`policy.prune` records every dropped element, background, page field,
+block and foreign opaque object on the report; the writer packs those
+fragments into a page-scoped base64 JSON payload. Markdown puts it in
+an HTML comment, SVG in `<metadata id="reach-roundtrip">`. The reader
+decodes the payload and restores the fragments by id, leaving the
+visible file authoritative for anything it does carry. The payload is
+also how a vendor opaque object crosses a text format.
+
+The limit is the target app: an editor that strips comments or
+metadata removes the payload, and a different app's edits to the
+visible file are respected rather than overwritten.
 
 ## The completeness contract
 

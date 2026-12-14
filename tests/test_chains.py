@@ -141,17 +141,43 @@ class Chain(unittest.TestCase):
             self.assertTrue(any(k in ("freedraw", "path")
                                 for k in kinds), adapter)
 
-    def test_ink_to_text_to_ink_keeps_the_label_and_declares_the_ink(self):
+    def test_ink_to_text_keeps_the_ink_and_returns_it_to_goodnotes(self):
         doc = ink_document()
         doc, report, _ = self.step(doc, "markdown", "ink-md")
+        kinds = [e["type"] for p in doc["pages"]
+                 for e in p.get("elements") or []]
+        self.assertTrue(any(k in ("freedraw", "path") for k in kinds),
+                        "Markdown did not restore the stroke from its "
+                        "round-trip payload")
         self.assertTrue([e for e in report.entries
                          if e["capability"] == "elements"
                          and e["status"] == "lost"])
         doc, report, _ = self.step(doc, "goodnotes", "ink-md-gn")
+        kinds = [e["type"] for p in doc["pages"]
+                 for e in p.get("elements") or []]
+        self.assertTrue(any(k in ("freedraw", "path") for k in kinds),
+                        "the stroke did not return to GoodNotes")
         text = all_text(doc) + " ".join(
             stre.get("text") or "" for p in doc["pages"]
             for e in p["elements"] for stre in e.get("spans") or [])
         self.assertIn("a label on the ink", text)
+
+    def test_an_opaque_vendor_object_survives_a_markdown_detour(self):
+        src = os.path.join(os.path.dirname(__file__), "fixtures",
+                           "unknown-kind.goodnotes")
+        doc, _ = notes.load(src, "goodnotes")
+        before = sum(len(p.get("opaque") or []) for p in doc["pages"])
+        self.assertGreater(before, 0)
+        md = os.path.join(self.tmp, "opaque.md")
+        notes.save(doc, md, "markdown")
+        doc, report, _ = self.step(doc, "markdown", "opaque-md")
+        after = sum(len(p.get("opaque") or []) for p in doc["pages"])
+        self.assertEqual(after, before)
+        out = os.path.join(self.tmp, "opaque.goodnotes")
+        notes.save(doc, out, "goodnotes")
+        back, _ = notes.load(out, "goodnotes")
+        self.assertEqual(sum(len(p.get("opaque") or [])
+                             for p in back["pages"]), before)
 
     def test_canvas_text_becomes_blocks_in_html_enex_and_jex(self):
         doc = ink_document()

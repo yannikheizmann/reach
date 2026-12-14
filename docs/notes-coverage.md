@@ -1,6 +1,6 @@
 # Notes coverage: vendor components and what crosses
 
-Status as of 2026-12-14, branch `notes`, HEAD `8767d74`.
+Status as of 2026-12-14, branch `notes`.
 
 This file answers two questions, component by component:
 
@@ -48,10 +48,40 @@ or `flow` (blocks with a width, laid out at write time).
 
 A v1 document is refused by name.
 
+## Core notes set and extended coverage
+
+Most notes people actually keep live in a small set of page-based
+formats. The core set this project is judged on:
+
+| core format | status | role |
+|---|---|---|
+| GoodNotes | read, write | handwritten pages |
+| PDF | read, write | universal export and import; print target |
+| Xournal++ / Xournal | read, write | open handwritten pages |
+| Excalidraw | read, write | handwritten and diagram canvas |
+| Notability (classic `.note`, modern `.ntb`) | read | handwritten pages |
+| OneNote | refused | handwritten pages; export PDF |
+| Samsung Notes `.sdocx` | read | handwritten pages |
+| reMarkable | read | e-ink pages |
+| Supernote | refused | e-ink pages; export PDF |
+| Onyx Boox | read | e-ink pages |
+| Apple PencilKit | read | iPad pages |
+| Nebo, Noteful | refused | handwritten pages; export PDF |
+| images | read | scans and screenshots |
+| Markdown / Obsidian | read, write | text notes and vaults |
+| Notion | read, write | text and database notes |
+| Evernote | read, write | text notes through ENEX |
+
+Extended coverage, useful but not the current focus: DOCX, ODT, RTF,
+EPUB, HTML, JEX, draw.io, tldraw, JSON Canvas, InkML, SVG, Wacom UIM
+and Saber. They remain registered because they are cheap to keep and
+they widen the import net, but a "real notes format" question should
+start with the core table above.
+
 ## Is every object transferable to every format?
 
-No. Of the 28 registered adapters, 27 read and 14 write. Fourteen
-formats therefore cannot be a target at all:
+Today: 28 adapters, 28 read and 14 write. Fourteen formats are
+read-only and cannot be a target at all:
 
 | read-only format | adapter | why it has no writer today |
 |---|---|---|
@@ -68,58 +98,93 @@ formats therefore cannot be a target at all:
 | modern Notability | `ntb` | FlatBuffers reader; a writer needs the op log |
 | Samsung Notes | `sdocx` | page reader; a writer needs the object tree and hashes |
 
-SVG has a writer but no reader, so it can be a destination but not a
-source in a chain.
+SVG reads and writes. Markdown and SVG can also carry the fragments
+their visible format cannot show in an embedded round-trip payload,
+so a reach round trip through either of them keeps everything reach
+can model. Other writers still report those fragments lost.
 
 ### The element matrix
 
-`reach-notes matrix` writes fourteen canvas features through every
-writer that can read back and marks each cell `exact`, `approximate`
-or `declared`. `declared` means the element did not survive as that
-element and the fidelity report names it. No cell is `SILENT`.
+`reach-notes matrix` writes fourteen canvas features through the
+fourteen writers that can read back and marks each cell `exact`,
+`approximate` or `declared`. `declared` means the element did not
+survive as that element and the fidelity report names it. No cell is
+`SILENT`.
 
-Across the thirteen round-trip writers, no element kind is carried by
-all of them:
+No element kind is carried by all fourteen writers:
 
 | feature | carried by | count |
 |---|---|---|
-| freedraw, constant width | GoodNotes, Xournal++, Excalidraw, InkML, PDF, reachnotes | 6/13 |
-| freedraw, per-point widths | GoodNotes, Xournal++, Excalidraw, InkML, PDF, reachnotes | 6/13 |
-| closed path with fill | GoodNotes, Xournal++, Excalidraw, PDF, reachnotes | 5/13 |
-| rectangle, ellipse, diamond | GoodNotes, Xournal++, Excalidraw, PDF, draw.io, reachnotes | 6/13 |
-| line | GoodNotes, Xournal++, Excalidraw, PDF, reachnotes | 5/13 |
-| arrow | GoodNotes, Xournal++, Excalidraw, PDF, reachnotes | 5/13 |
-| text (plain, styled, unicode) | GoodNotes, Xournal++, Excalidraw, PDF, draw.io, JSON Canvas, reachnotes | 7/13 |
-| opacity below 100 | GoodNotes, Xournal++, Excalidraw, InkML, PDF, reachnotes | 6/13 |
-| image | GoodNotes, Xournal++, Excalidraw, PDF, JSON Canvas, reachnotes | 6/13 |
-| one-point stroke | GoodNotes, Xournal++, Excalidraw, InkML, PDF, reachnotes | 6/13 |
+| freedraw, constant width | Excalidraw, GoodNotes, InkML, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 8/14 |
+| freedraw, per-point widths | Excalidraw, GoodNotes, InkML, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 8/14 |
+| closed path with fill | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/14 |
+| rectangle, ellipse, diamond | draw.io, Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 8/14 |
+| line | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/14 |
+| arrow | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/14 |
+| text (plain, styled, unicode) | draw.io, Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG*, Xournal++ | 8/14 |
+| opacity below 100 | Excalidraw, GoodNotes, InkML, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 8/14 |
+| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG*, Xournal++ | 7/14 |
+| one-point stroke | Excalidraw, GoodNotes, InkML, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 8/14 |
 
-The matrix checks the element kind, so a text writer that turns a
-text element into a paragraph block is marked `declared` even though
-the words survive; the chain tests check the words.
+`*` means the element is restored from a round-trip payload rather
+than read from the visible target. Without the payload, Markdown
+reports the ink lost and SVG reads visible paths approximately. The
+matrix checks the element kind, so a text writer that turns a text
+element into a paragraph block is marked `declared` even though the
+words survive; Markdown also carries text as blocks and images as
+embeds, which is why those two rows do not list it.
 
 The text writers (Markdown, HTML, ENEX, JEX, Notion) carry text and
-blocks, but not vector ink or shapes. They report each dropped
-element kind. All five also turn canvas text elements into
+blocks, but not vector ink or shapes in their visible form. Markdown
+embeds the dropped ink and shapes in its payload; the other four
+report them lost. All five turn canvas text elements into
 paragraphs, notes into callouts, frames into headings and media into
 embeds before writing, so a canvas note's words are not lost when it
 enters a text format.
 
+### Round-trip metadata
+
+Markdown and SVG carry a page-scoped payload of exactly the fragments
+`policy.prune` dropped:
+
+- Markdown appends one HTML comment
+  `<!-- reach-roundtrip: <base64 JSON> -->`. Obsidian, Joplin and
+  other Markdown tools ignore it; reach reads it and restores the
+  fragments by id.
+- SVG writes the same payload in
+  `<metadata id="reach-roundtrip">`, and wraps each visible element
+  in a `<g data-reach="<base64 JSON>">` so an element's exact type,
+  id and channels survive even when the visible drawing does not
+  distinguish an arrow from a path.
+
+The payload includes dropped elements, backgrounds, page metadata
+and foreign `opaque` objects. On read, visible content stays
+authoritative: an element with the same id is not duplicated, and a
+page field the visible file carries is not overwritten. A GoodNotes
+opaque object can therefore survive GoodNotes to Markdown to
+GoodNotes, even though Markdown cannot display it.
+
+This is a best-effort carrier, not a guarantee: an app that strips
+HTML comments or SVG metadata removes the payload, and a different
+app's edits to the visible file are respected rather than replaced.
+For a fully self-contained archive, use `.reachnotes`.
+
 ### What crosses outside the element matrix
 
-| construct | native to | approximated or carried elsewhere | not carried |
+| construct | native to | carried or approximated elsewhere | not carried |
 |---|---|---|---|
 | blocks | reachnotes, Markdown, HTML, ENEX, JEX, Notion | GoodNotes, Xournal++, Excalidraw, PDF, draw.io and SVG lay blocks out as text elements; JSON Canvas makes note nodes | InkML does not lay blocks out; the blocks are declared lost |
 | notes and frames | reachnotes, JSON Canvas, SVG | GoodNotes, Xournal++, Excalidraw, PDF and draw.io downcast to a rectangle plus a text box; Markdown, HTML, ENEX, JEX and Notion make a callout or heading block | InkML reports them lost |
-| audio, video, file | reachnotes, JSON Canvas | Markdown, HTML, ENEX, JEX and Notion write an embed block | every other writer reports them lost |
-| page metadata | reachnotes, Markdown, HTML, ENEX, Notion | JEX keeps frontmatter and tags only | the ink, canvas and office writers report the fields lost |
-| PDF or image page background | reachnotes, GoodNotes, PDF, Xournal++ | none | every other writer reports it lost |
-| an opaque vendor object from another format | the format's own adapter on a same-format round trip | none | every other writer reports the foreign object lost |
+| audio, video, file | reachnotes, JSON Canvas | Markdown, HTML, ENEX, JEX and Notion write an embed block; SVG restores them from its payload | the other writers report them lost |
+| page metadata | reachnotes, Markdown, HTML, ENEX, Notion, SVG* | JEX keeps frontmatter and tags only | the other writers report the fields lost |
+| PDF or image page background | reachnotes, GoodNotes, PDF, Xournal++, SVG* | none | the other writers report it lost |
+| an opaque vendor object from another format | the format's own adapter on a same-format round trip; reachnotes | Markdown* and SVG* carry it in the round-trip payload | every other writer reports the foreign object lost |
 
-So the honest statement is: every inventoried component is either
-represented and mapped, or reported with a named capability. That is
-the fidelity contract. It is not a guarantee that every object can be
-written into every supported format.
+`*` again means the round-trip payload. So the honest statement is:
+every component is represented, carried in a round-trip payload, or
+reported with a named capability. A reach round trip through
+Markdown, SVG or `.reachnotes` preserves everything reach models;
+conversion into every other writer still has declared losses.
 
 ## GoodNotes
 
@@ -152,8 +217,9 @@ consumes it; "writer" is what a write emits.
 
 The reader has a catch-all: an unknown live object kind is kept
 verbatim in `opaque`, counted, and the read report names it. A
-same-format write-back keeps it. Foreign opaque objects are not
-carried into other formats and are declared lost.
+same-format write-back keeps it. A foreign opaque object is reported
+lost by writers that cannot carry it; Markdown and SVG keep it in
+their round-trip payload, and `.reachnotes` keeps it verbatim.
 
 ## Obsidian
 
@@ -334,7 +400,7 @@ the capabilities the registry reports.
 | drawio | `.drawio` | yes | yes |
 | tldraw | `.tldr` | yes | no |
 | inkml | `.inkml` | yes | yes |
-| svg | `.svg` | no | yes |
+| svg | `.svg` | yes | yes |
 | docx | `.docx` | yes | no |
 | odt | `.odt` | yes | no |
 | rtf | `.rtf` | yes | no |

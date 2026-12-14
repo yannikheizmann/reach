@@ -31,6 +31,12 @@ canonical model differently:
 text is the flow page; document formats map to either; app exports
 feed all of them.
 
+The core set is the page-based notes people actually use: GoodNotes,
+PDF, Xournal++, Excalidraw, Notability, OneNote, Samsung Notes,
+reMarkable, Supernote, Boox, PencilKit, Nebo/Noteful, images, and the
+text side Markdown/Obsidian, Notion and Evernote. The rest of this
+file is extended coverage or research.
+
 Status vocabulary:
 
 - **adapter**: registered, read and write.
@@ -64,7 +70,7 @@ Status vocabulary:
 | InkML | W3C | open standard | yes | yes | **adapter** |
 | `.uim` | Wacom UIM | documented by Inkterop | yes | no | **read adapter** |
 | MS-ISF | Microsoft | documented by Inkterop | no | no | **refused** |
-| `.svg` | W3C | open standard | no | yes | **write adapter** |
+| `.svg` | W3C | open standard | yes | yes | **adapter**: exact for reach-written SVG via its payload; foreign SVG is read approximately |
 | `.pdf` | ISO 32000 | open standard | yes | yes | **adapter** |
 
 Notes that matter for design:
@@ -109,7 +115,7 @@ clips), **sticky notes**, **embeds** (iframe/video), **bookmarks**
 
 | format | openness | read | write | status and notes |
 |---|---|---|---|---|
-| Markdown (CommonMark, GFM) | open | yes | yes | **adapter**: the base of Obsidian, Logseq, Joplin and Roam exports, and Notion's markdown export |
+| Markdown (CommonMark, GFM) | open | yes | yes | **adapter**: the base of Obsidian, Logseq, Joplin and Roam exports, and Notion's markdown export; ink and shapes ride in a round-trip comment for reach |
 | HTML | open | yes | yes | **adapter**: semantic tags to blocks and spans; Notion's other export |
 | DOCX | ISO | yes | no | **read adapter**: headings, runs, lists, tables, images |
 | ODT | OASIS | yes | no | **read adapter** |
@@ -177,8 +183,9 @@ turned into a blob. That is a declared loss, not a hidden one.
 
 Tier 1 is open or published, and covers most of the market through
 exports: **JSON Canvas, tldraw (read), draw.io, Markdown/HTML, ENEX,
-JEX, InkML, SVG, DOCX/ODT/RTF, EPUB**. All of these are adapters now,
-except that tldraw is read-only and SVG is write-only.
+JEX, InkML, SVG, DOCX/ODT/RTF, EPUB**. All of these are adapters now;
+tldraw is read-only, and SVG reads its own output exactly through
+embedded metadata and foreign SVG approximately.
 
 Tier 2 is documented reverse engineering with per-format specs, where
 a file changes hands as a native archive: **reMarkable, Notability

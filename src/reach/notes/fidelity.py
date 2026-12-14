@@ -26,6 +26,9 @@ class Report:
     def __init__(self, adapter):
         self.adapter = adapter
         self.entries = []
+        # structured fragments a writer could not carry, so a format
+        # that can hold a round-trip payload can keep them for reach
+        self.dropped = []
 
     def add(self, capability, status, detail="", source=None):
         if status not in _STATUS:
@@ -46,6 +49,16 @@ class Report:
 
     def lost(self, capability, detail=""):
         return self.add(capability, LOST, detail)
+
+    def drop(self, page, kind, value, field=None):
+        """Remember one fragment the writer cannot carry. Writers that
+        embed a round-trip payload use it to restore the fragment on
+        the way back; other writers leave it unused."""
+        item = {"page": int(page), "kind": str(kind), "value": value}
+        if field is not None:
+            item["field"] = str(field)
+        self.dropped.append(item)
+        return self
 
     @property
     def losses(self):

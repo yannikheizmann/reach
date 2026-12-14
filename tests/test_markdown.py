@@ -230,6 +230,22 @@ class ElementsToBlocks(unittest.TestCase):
                   if e["status"] == "approx"]
         self.assertTrue(any("reading order" in d for d in approx))
 
+    def test_dropped_ink_rides_in_metadata_and_comes_back(self):
+        out = os.path.join(self.tmp, "round.md")
+        notes.save(self._doc(), out, "markdown")
+        text = open(out, encoding="utf-8").read()
+        self.assertIn("reach-roundtrip:", text)
+        back, report = notes.load(out, "markdown")
+        kinds = [e["type"] for p in back["pages"]
+                 for e in p.get("elements") or []]
+        self.assertIn("freedraw", kinds)
+        self.assertIn("a caption", " ".join(
+            sp["text"] for p in back["pages"]
+            for b in p.get("blocks") or []
+            for sp in b.get("spans") or []))
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("round-trip metadata", "exact"), caps)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -71,7 +71,12 @@ def _downcast(elements, draws, report, adapter):
 
 def prune(doc, adapter, report):
     """The document as this writer can draw it, reporting every
-    element kind and every page feature it drops."""
+    element kind and every page feature it drops.
+
+    Dropped fragments are also recorded on the report, so a writer
+    that can embed a round-trip payload (Markdown, SVG) can keep
+    them for reach without showing them to the target app.
+    """
     draws = set(adapter.draws if adapter.draws is not None
                 else model.ELEMENT_TYPES)
     blocks = bool(getattr(adapter, "blocks", False))
@@ -87,6 +92,8 @@ def prune(doc, adapter, report):
                 keep.append(e)
             else:
                 dropped[e["type"]] = dropped.get(e["type"], 0) + 1
+                if report is not None:
+                    report.drop(pi, "element", e)
         page["elements"] = keep
         for kind, n in sorted(dropped.items()):
             report.lost("elements", "%d %s element(s) on page %d: %s "
@@ -96,6 +103,8 @@ def prune(doc, adapter, report):
         if bg and bg.get("type") not in bgs:
             report.lost("background", "page %d: %s cannot carry a %s "
                         "background" % (pi, adapter.name, bg.get("type")))
+            if report is not None:
+                report.drop(pi, "background", bg)
             page["background"] = None
         if page.get("blocks"):
             if blocks:
@@ -105,6 +114,9 @@ def prune(doc, adapter, report):
                 report.lost("blocks", "%d block(s) on page %d: %s has "
                             "no block model" % (len(page["blocks"]),
                                                 pi, adapter.name))
+                if report is not None:
+                    for b in page["blocks"]:
+                        report.drop(pi, "block", b)
                 page["blocks"] = []
         for field, label in (("frontmatter", "frontmatter"),
                              ("tags", "tags"),
@@ -114,6 +126,8 @@ def prune(doc, adapter, report):
             if page.get(field) and field not in keeps:
                 report.lost(label, "page %d: the target has no place "
                             "for it" % pi)
+                if report is not None:
+                    report.drop(pi, "page_meta", page[field], field=field)
         pages.append(page)
     out = dict(doc)
     out["pages"] = pages
