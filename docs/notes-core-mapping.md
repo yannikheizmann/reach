@@ -277,7 +277,7 @@ do not show.
 | vendor object | canonical | writer behaviour |
 |---|---|---|
 | section and object space | title and flow page | reader implemented through the vendored pyOneNote parser |
-| rich-text node | paragraph block with spans | reader implemented |
+| rich-text node | paragraph or heading block with spans | reader implemented |
 | image node | embed block and extracted file | reader implemented |
 | embedded-file node | embed block and extracted file | reader implemented |
 | table node | table block with rows and cell spans | reader implemented |

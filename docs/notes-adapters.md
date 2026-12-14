@@ -454,7 +454,8 @@ A `.one` section is an MS-ONESTORE revision store. reach uses the
 vendored pyOneNote parser (Apache 2.0, `src/reach/notes/_pyonenote/`)
 to walk the object space and read property sets. Page nodes group
 their content by page GUID, title metadata names each page, rich-text
-nodes become paragraph blocks, table nodes become table blocks, and
+nodes become paragraph or heading blocks from their paragraph
+style, table nodes become table blocks, and
 image and embedded-file nodes become embed blocks with their payloads
 extracted beside the note. ISF ink and revision history are declared
 unread, and the report names them. Detection is the section file-type

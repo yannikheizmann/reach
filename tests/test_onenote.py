@@ -31,6 +31,9 @@ class OneNote(unittest.TestCase):
                         for sp in b.get("spans") or [])
         self.assertIn("Maecenas mollis", text)
         self.assertIn("Note 1", text)
+        headings = [b for b in blocks if b["type"] == "heading"]
+        self.assertTrue(any(b["spans"][0]["text"] == "Note 1"
+                            for b in headings))
         caps = {(e["capability"], e["status"]) for e in report.entries}
         self.assertIn(("text", "exact"), caps)
         self.assertIn(("pages", "exact"), caps)

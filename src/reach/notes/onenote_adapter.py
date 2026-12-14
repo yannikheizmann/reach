@@ -181,6 +181,37 @@ def _table(objs, start):
     return {"id": "onenote-table-%d" % start, "type": "table",
             "rows": rows}, i
 
+
+def _paragraph_styles(path, parser):
+    """CompactID -> style id from ReadOnly paragraph-style objects."""
+    from ._pyonenote.FileNode import ObjectSpaceObjectPropSet
+    nodes = []
+    parser.__class__.traverse_nodes(parser.root_file_node_list, nodes, [])
+    styles = {}
+    for node in nodes:
+        data = getattr(node, "data", None)
+        if data is None:
+            continue
+        if type(data).__name__ != \
+                "ReadOnlyObjectDeclaration2RefCountFND":
+            continue
+        base = data.base
+        ref = base.ref
+        if ref.stp == 0 or ref.cb == 0:
+            continue
+        try:
+            with open(path, "rb") as f:
+                f.seek(ref.stp)
+                props = dict(ObjectSpaceObjectPropSet(
+                    f, parser).body.get_properties())
+        except Exception:
+            continue
+        style = props.get("ParagraphStyleId", "")
+        if style:
+            styles[str(base.body.oid)] = style.replace(
+                "\x00", "").strip()
+    return styles
+
 class OneNote(Adapter):
     name = "onenote"
     extensions = (".one",)
@@ -206,6 +237,7 @@ class OneNote(Adapter):
                 parser = _vendored()(f)
                 props = parser.get_properties()
                 files = parser.get_files()
+                styles = _paragraph_styles(path, parser)
         except Exception as exc:
             raise model.NoteError(
                 "%s: OneNote reader failed: %s. The section may use "
@@ -258,11 +290,26 @@ class OneNote(Adapter):
                         continue
                     seen.add(text)
                     text_count += 1
-                    blocks.append({
-                        "id": "onenote-text-%d-%d" % (number,
-                                                      len(blocks) + 1),
-                        "type": "paragraph",
-                        "spans": [{"text": text}]})
+                    refs = p.get("ParagraphStyle") or []
+                    style = styles.get(str(refs[0]), "") if refs else ""
+                    level = 0
+                    if style == "PageTitle":
+                        level = 1
+                    elif len(style) == 2 and style[0] in "hH" \
+                            and style[1].isdigit():
+                        level = max(1, min(6, int(style[1])))
+                    if level:
+                        blocks.append({
+                            "id": "onenote-text-%d-%d" % (
+                                number, len(blocks) + 1),
+                            "type": "heading", "level": level,
+                            "spans": [{"text": text}]})
+                    else:
+                        blocks.append({
+                            "id": "onenote-text-%d-%d" % (
+                                number, len(blocks) + 1),
+                            "type": "paragraph",
+                            "spans": [{"text": text}]})
                 elif kind in IMAGE_TYPES:
                     p = _props(obj)
                     data = p.get("PictureContainer")

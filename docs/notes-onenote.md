@@ -61,7 +61,8 @@ dependency; the writer needs a port of the OfficeIMO graph serializer.
    metadata and the content object list. Page nodes group content by
    page GUID; revision history is not yet separated.
 4. **Content.** Text runs and formatting, lists, tables, images,
-   embedded files, tags, links. Text, tables and images are read.
+   embedded files, tags, links. Text with paragraph styles, tables and
+   images are read.
 5. **Ink.** The ISF stream: Huffman tables, bit packing, stroke
    points, pressure and colour.
 6. **Report.** Every object kind that is not mapped is counted and
