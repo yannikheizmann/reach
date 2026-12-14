@@ -93,43 +93,36 @@ page number, paper flag), and writes the native layer, page and notebook
 envelope with CRDT clocks. With that file the user could import the
 document and draw on the page.
 
-Content still did not appear. The app's own processed notes kept our
-stroke record, but the stroke body was in reach's old `bv4-` raw frame.
-The writer now emits the native `bv41` compressed frame, the version-2
-`tpl` layout, and the kind-105 and kind-104 content events. The app
-stores the objects with the same descriptor, item and `tpl` geometry as
-a native export.
+Content still did not appear. The app's processed notes kept our
+stroke record; the writer now emits the native `bv41` compressed frame,
+the version-2 `tpl` layout, the kind-105 and kind-104 content events and
+the kind-103 paper registration. Every stored object was compared with
+a native object that renders:
 
-The remaining failure is not in the archive. Importing the app's **own
-native GoodNotes export** into the same app also produces empty pages,
-with the same log line for each page:
+| field | native | reach |
+|---|---|---|
+| descriptor fields | 1,2,6,8,9,14,16 | same |
+| descriptor version | `{1:2, clock}` | same |
+| item fields | 1,2,4,6,7,9,15,20,21 | same |
+| item version (f15) | equals descriptor clock | equals descriptor clock |
+| tpl signature | `vuA(v)A(S(uu))A(S(uuuu))vA(f)` | same |
+| tpl version | 2 | 2 |
+| frame | `bv41`, compressed, no end marker | same |
+| page position | short key | short key |
+| template library id | real white template | real white template |
+| text area | populated | populated |
+| events | 2,6,30,54,102,103,104,105 | same |
 
-```
-[GraphRender] Sending pending page 815F4AD0-... graphIds []
-[GraphRender] Sending pending page C50E2A25-... graphIds []
-```
+The app still renders the page as blank paper, while importing its own
+native export into the same app shows all ink. The remaining difference
+is not observable in the archive, the stored descriptors, the stored
+items, the `tpl` payload or the event log. It is an app-side condition
+that this black-box comparison cannot reach, so no further writer change
+is justified without GoodNotes internals or support input.
 
-Every page of the native export gets an empty render graph, exactly as
-reach's pages do, and every imported page keeps `needs_index = 1` with
-`indexed_version = 0`. So this GoodNotes 7.2.0 install on macOS 26.2
-does not build a render graph for imported ink at all. The writer work
-above is structure-identical to the native export and to the app's own
-stored objects; the empty pages are an app-side limit in this
-environment, not a reach format defect.
-
-Repeating the check on a clean install, another machine, or after a
-reboot is the way to separate the two. Do not claim GoodNotes ink
-rendering until a native export also renders on that setup.
-
-Two environment notes for whoever repeats this:
-
-- GoodNotes is stateful about its library. Do not force-kill it or run a
-  second instance with `open -n`; it will refuse the library afterwards
-  until a clean relaunch.
-- The library UI is a canvas with no accessibility text, so the only
-  observable signals are the app log and whether a document actually
-  persists. Screen recording permission was not granted, so screenshots
-  were not available.
+A practical next step is to pair a reach archive with the native export
+in a GoodNotes support report, since the native one renders and the
+reach one does not despite matching stored objects.
 
 ## OneNote
 

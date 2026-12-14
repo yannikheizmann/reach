@@ -82,26 +82,71 @@ def decompress(blob):
     return bytes(out)
 
 
-def block_compress_literal(payload):
-    """One valid LZ4 block holding the payload as literals only."""
+def block_compress(payload):
+    """One standard LZ4 block, greedy hash matching. The output is
+    smaller than the payload for real stroke data, the way a native
+    frame is, and decodes with any LZ4 block decoder."""
     n = len(payload)
     out = bytearray()
-    out.append(min(n, 15) << 4)
-    if n >= 15:
-        extra = n - 15
-        while extra >= 255:
-            out.append(255)
-            extra -= 255
-        out.append(extra)
-    out += payload
+    table = {}
+    i = anchor = 0
+
+    def literals(start, end):
+        lit = end - start
+        out.append((min(lit, 15) << 4))
+        if lit >= 15:
+            rem = lit - 15
+            while rem >= 255:
+                out.append(255)
+                rem -= 255
+            out.append(rem)
+        out.extend(payload[start:end])
+
+    while i + 4 <= n:
+        key = payload[i:i + 4]
+        ref = table.get(key)
+        table[key] = i
+        if ref is not None and 0 < i - ref <= 65535:
+            m = i
+            r = ref
+            while m < n and payload[m] == payload[r] and (m - r) < 65535:
+                m += 1
+                r += 1
+            ml = m - i
+            if ml >= 4:
+                lit = i - anchor
+                ml_code = ml - 4
+                out.append((min(lit, 15) << 4) | min(ml_code, 15))
+                if lit >= 15:
+                    rem = lit - 15
+                    while rem >= 255:
+                        out.append(255)
+                        rem -= 255
+                    out.append(rem)
+                out.extend(payload[anchor:i])
+                off = i - ref
+                out.append(off & 0xFF)
+                out.append((off >> 8) & 0xFF)
+                if ml_code >= 15:
+                    rem = ml_code - 15
+                    while rem >= 255:
+                        out.append(255)
+                        rem -= 255
+                    out.append(rem)
+                i = m
+                anchor = m
+                continue
+        i += 1
+
+    literals(anchor, n)
     return bytes(out)
 
 
 def compress(payload):
     """A native-shaped Apple frame: one compressed chunk, no end marker.
-    The block is literals only, so nothing is lost and the frame is the
-    same shape the app itself writes."""
-    block = block_compress_literal(payload)
+    The block is real LZ4, so the frame has the same shape and size
+    relationship as the app's own frames."""
+    block = block_compress(payload)
     return (MAGIC_COMPRESSED + struct.pack("<II", len(payload), len(block))
             + block)
 
