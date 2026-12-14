@@ -216,10 +216,10 @@ class Excalidraw(Adapter):
                         "type": e["shape"], "id": e["id"],
                         "x": bx, "y": by, "width": bw, "height": bh,
                         "angle": e.get("angle", 0),
-                        "strokeColor": e["strokeColor"],
+                        "strokeColor": e.get("strokeColor") or "#1e1e1e",
                         "backgroundColor": e.get(
                             "backgroundColor", "transparent"),
-                        "strokeWidth": e["strokeWidth"],
+                        "strokeWidth": e.get("strokeWidth", 1),
                         "opacity": e.get("opacity", 100),
                         "fillStyle": "solid"})
                     continue
@@ -229,10 +229,10 @@ class Excalidraw(Adapter):
                            "width": e.get("width", 0),
                            "height": e.get("height", 0),
                            "angle": e.get("angle", 0),
-                           "strokeColor": e["strokeColor"],
+                           "strokeColor": e.get("strokeColor") or "#1e1e1e",
                            "backgroundColor": e.get("backgroundColor",
                                                     "transparent"),
-                           "strokeWidth": e["strokeWidth"],
+                           "strokeWidth": e.get("strokeWidth", 1),
                            "opacity": e.get("opacity", 100),
                            "points": e["points"],
                            "pressures": e.get("pressures") or []}
@@ -242,7 +242,7 @@ class Excalidraw(Adapter):
                            "width": e.get("width", 0),
                            "height": e.get("height", 0),
                            "angle": e.get("angle", 0),
-                           "strokeColor": e["strokeColor"],
+                           "strokeColor": e.get("strokeColor") or "#1e1e1e",
                            "backgroundColor": "transparent",
                            "strokeWidth": 1,
                            "opacity": e.get("opacity", 100),
@@ -254,7 +254,7 @@ class Excalidraw(Adapter):
                            "width": e.get("width", 0),
                            "height": e.get("height", 0),
                            "angle": e.get("angle", 0),
-                           "strokeColor": e["strokeColor"],
+                           "strokeColor": e.get("strokeColor") or "#1e1e1e",
                            "backgroundColor": e.get("backgroundColor",
                                                     "transparent"),
                            "strokeWidth": e.get("strokeWidth", 1),

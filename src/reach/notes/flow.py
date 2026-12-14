@@ -19,7 +19,8 @@ SIZES = {"heading": {1: 34, 2: 28, 3: 24, 4: 20, 5: 18, 6: 16},
 
 def _text(block):
     t = block.get("type")
-    if t in ("heading", "paragraph", "quote", "callout", "comment"):
+    if t in ("heading", "paragraph", "quote", "callout", "toggle",
+             "comment"):
         return "".join(sp.get("text") or ""
                        for sp in block.get("spans") or [])
     if t == "code":
@@ -50,7 +51,9 @@ def _text(block):
         props = [p.get("name") for p in block.get("properties") or []]
         rows = [" | ".join(props)]
         for r in block.get("rows") or []:
-            cells = r.get("cells") or {}
+            cells = r.get("cells") if isinstance(r, dict) else {}
+            if not cells and isinstance(r, dict):
+                cells = {p: r.get(p, "") for p in props}
             rows.append(" | ".join(str(cells.get(p, "")) for p in props))
         return "\n".join(rows)
     return ""
@@ -59,7 +62,8 @@ def _text(block):
 def _spans(block):
     """A block's inline content as spans, so a canvas keeps styling."""
     t = block.get("type")
-    if t in ("heading", "paragraph", "quote", "callout", "comment"):
+    if t in ("heading", "paragraph", "quote", "callout", "toggle",
+             "comment"):
         return list(block.get("spans") or [])
     if t == "list":
         return [sp for item in block.get("items") or []
@@ -153,6 +157,7 @@ def to_elements(page, report=None):
                 elements.append({"id": eid, "type": "note",
                                  "x": MARGIN, "y": y, "width": width,
                                  "height": LINE * 2, "text": text,
+                                 "strokeColor": "#1e1e1e",
                                  "backgroundColor": "#f1f3f5",
                                  "spans": [{"text": text,
                                             "link": block.get("url")}

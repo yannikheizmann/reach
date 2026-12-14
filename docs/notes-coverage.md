@@ -119,6 +119,11 @@ Every element kind now reaches every core writer in some form; OneNote is read-o
 | image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote; Markdown carries it as an embed | 18/18 in some form |
 | one-point stroke | all eighteen | 18/18 |
 
+The all-pairs gate (`tests/test_all_pairs.py`) extends this from
+canvas features to notes and frames, audio/video/files, every block
+kind, page metadata, a background and a foreign opaque object across
+all 18 x 18 writer pairs.
+
 The matrix reads each file back through its adapter, so an element
 restored from a round-trip payload counts as carried. The element
 rows for text and image show seventeen because Markdown carries those two

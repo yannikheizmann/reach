@@ -25,7 +25,7 @@ TASK = re.compile(r"^\[([ xX])\]\s*(.*)$")
 CALLOUT = re.compile(r"^\[!([\w-]+)\]([+-]?)\s*(.*)$")
 HR = re.compile(r"^\s*([-*_])(?:\s*\1){2,}\s*$")
 TABLE_SEP = re.compile(
-    r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$")
+    r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 WIKI = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 MDLINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
 EMBED = re.compile(r"^!\[\[([^\]]+)\]\]$")
@@ -508,6 +508,9 @@ def parse_markdown(text):
         if body:
             push({"type": "paragraph",
                   "spans": parse_spans(" ".join(body))})
+        else:
+            # A line no branch consumed would otherwise spin forever.
+            i += 1
     for c in comments:
         blocks.append({"id": "c%d" % (len(blocks) + 1),
                        "type": "comment",
@@ -628,7 +631,9 @@ def render_markdown(page):
             sep = "|" + "|".join([" --- "] * max(1, len(props))) + "|"
             rows = []
             for r in b.get("rows") or []:
-                cells = r.get("cells") or {}
+                cells = r.get("cells") if isinstance(r, dict) else {}
+                if not cells and isinstance(r, dict):
+                    cells = {p: r.get(p, "") for p in props}
                 rows.append("| " + " | ".join(
                     str(cells.get(p, "")) for p in props) + " |")
             parts.append("\n".join([head, sep] + rows))

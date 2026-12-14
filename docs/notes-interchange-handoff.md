@@ -68,8 +68,9 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   (the words survive each step), ink across the canvas formats, ink
   through Markdown and back to GoodNotes, and a flow note onto a JSON
   Canvas board and back. `tests/test_all_pairs.py` runs every ordered
-  pair of the eighteen writers and checks text, an image, blocks, an
-  audio embed, page metadata, a background and an opaque object.
+  pair of the eighteen writers and checks text, an image, notes and
+  frames, audio/video/files, every block kind, page metadata, a
+  background and an opaque object.
 - **Nineteen core adapters**, 19 readers and 18 writers. The
   readers are `.reachnotes`, image, PDF, GoodNotes, Xournal++/
   Xournal, Excalidraw, Markdown, JSON Canvas, Notion, Evernote
