@@ -674,7 +674,8 @@ The suite in `tests/test_notes_format.py` enforces the mapping:
   declares whatever either step could not carry; `tests/test_all_pairs.py`
   runs all 18 x 18 writer pairs with text, an image, notes and frames,
   every block kind, audio/video/files, page metadata, a background and
-  an opaque object;
+  an opaque object; `tests/test_fuzz_flow.py` randomises the block,
+  media and metadata mix through every writer;
 - the schema, the specification table and the model name the same
   element vocabulary;
 - every claimed loss must appear in the report and the test names

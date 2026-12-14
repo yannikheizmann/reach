@@ -122,7 +122,8 @@ Every element kind now reaches every core writer in some form; OneNote is read-o
 The all-pairs gate (`tests/test_all_pairs.py`) extends this from
 canvas features to notes and frames, audio/video/files, every block
 kind, page metadata, a background and a foreign opaque object across
-all 18 x 18 writer pairs.
+all 18 x 18 writer pairs. `tests/test_fuzz_flow.py` repeats that mix
+with seeded random block and media combinations for every writer.
 
 The matrix reads each file back through its adapter, so an element
 restored from a round-trip payload counts as carried. The element
