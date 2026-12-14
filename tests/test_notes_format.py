@@ -325,8 +325,10 @@ class Rulebook(unittest.TestCase):
         self.assertEqual(set(rows), set(caps),
                          "coverage table and registry disagree")
         for name, (read, write) in rows.items():
-            self.assertEqual(read == "yes", "read" in caps[name], name)
-            self.assertEqual(write == "yes", "write" in caps[name], name)
+            self.assertEqual(read.startswith("yes"),
+                             "read" in caps[name], name)
+            self.assertEqual(write.startswith("yes"),
+                             "write" in caps[name], name)
 
 
 if __name__ == "__main__":

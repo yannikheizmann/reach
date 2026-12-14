@@ -34,9 +34,11 @@ class Kit(unittest.TestCase):
         gn = [r for r in report if r["adapter"] == "goodnotes"][0]
         self.assertTrue(gn["differences"])
         # every adapter's source and conversion are on a shelf
+        # one topic per writer plus the read-only photo page; the
+        # image writer also has a topic of its own
         self.assertEqual(len([r for r in report
                               if r["verdict"] != "decoded"]),
-                         len(verdicts))
+                         len(verdicts) + 1)
         self.assertTrue(os.path.isfile(
             os.path.join(self.tmp, "report.html")))
         with open(os.path.join(self.tmp, "report.json")) as f:

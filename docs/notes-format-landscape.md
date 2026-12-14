@@ -76,6 +76,7 @@ Status vocabulary:
 | MS-ISF | Microsoft | documented by Inkterop | no | no | **refused** |
 | `.svg` | W3C | open standard | yes | yes | **adapter**: exact for reach-written SVG via its payload; foreign SVG is read approximately |
 | `.pdf` | ISO 32000 | open standard | yes | yes | **adapter** |
+| PNG, JPEG, WebP | raster images | open | yes | yes (PNG) | **adapter**: read a page; write a raster page with the document in a PNG text chunk |
 
 Notes that matter for design:
 
@@ -209,8 +210,7 @@ the way in is an export, usually PDF or markdown.
 
 The order of work is the core set: GoodNotes, PDF, Xournal++,
 Excalidraw, both Notability formats, Samsung Notes, reMarkable,
-Boox and PencilKit already read and write; raster images are the
-one core reader without a writer; OneNote, Supernote, Nebo and
-Noteful need readers and writers. The
+Boox, PencilKit and raster images already read and write. OneNote,
+Supernote, Nebo and Noteful need readers and writers. The
 canonical model, fidelity policy and the round-trip payload are in
 place. The remaining work is named per format, not implied.

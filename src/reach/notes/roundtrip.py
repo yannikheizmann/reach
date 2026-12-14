@@ -30,6 +30,8 @@ def encode(payload):
 def decode(text):
     """The dict in a base64 payload, or None when it is not ours."""
     try:
+        if isinstance(text, bytes):
+            text = text.decode("ascii")
         raw = base64.b64decode("".join(str(text).split()),
                                validate=True)
         got = json.loads(raw.decode("utf-8"))

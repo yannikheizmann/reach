@@ -71,6 +71,26 @@ class Images(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(
                 self.tmp, e["file"])), ad)
 
+    def test_a_canvas_writes_a_png_with_the_embedded_document(self):
+        out = os.path.join(self.tmp, "page.png")
+        report = notes.save(self.doc(), out, "image")
+        raw = open(out, "rb").read()
+        self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertIn(b"reach-roundtrip", raw)
+        back, read = notes.load(out, "image")
+        self.assertEqual([e["type"] for e in back["pages"][0]
+                          ["elements"]],
+                         ["image", "freedraw"])
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("round-trip metadata", "exact"), caps)
+        caps = {(e["capability"], e["status"]) for e in read.entries}
+        self.assertIn(("round-trip metadata", "exact"), caps)
+
+    def test_the_image_writer_requires_a_png_target(self):
+        with self.assertRaises(model.NoteError):
+            notes.save(self.doc(), os.path.join(self.tmp, "page.jpg"),
+                       "image")
+
     def test_an_image_round_trips_natively_exactly(self):
         p = os.path.join(self.tmp, "n.reachnotes")
         notes.save(self.doc(), p, "reachnotes")

@@ -41,12 +41,19 @@ The native format. Reading validates; writing validates. The
 report is always exact. Unknown extra fields on elements ride
 through untouched.
 
-### image (read)
+### image (read, write)
 
 A photograph becomes a one-page note whose background is the
 image, sized at its pixel dimensions (approximately 96 dpi; the
 viewer scales the sheet). The image file stays beside the
 document, referenced by name.
+
+Writing rasterizes the visible strokes and shapes into a PNG at the
+page's pixel size (capped at 4000 px on the long edge) and embeds the
+full canonical document in a `tEXt` chunk named `reach-roundtrip`.
+Reading that PNG restores the document exactly, including text,
+media and page metadata the pixels do not show. A non-PNG target is
+refused with a teaching message.
 
 ### pdf (read, write, roundtrip-comments)
 
@@ -477,6 +484,7 @@ named `lost`.
 | adapter | draws | blocks | page metadata | backgrounds |
 |---|---|---|---|---|
 | reachnotes | every type, verbatim | yes | all | pdf, image |
+| image | freedraw, path, rectangle, ellipse, diamond, line, arrow as pixels | no | none | image |
 | goodnotes | freedraw, path, rectangle, ellipse, diamond, line, arrow, text, image | no | none | pdf, image |
 | xournal | the same ink vocabulary | no | none | pdf, image |
 | excalidraw | the same ink vocabulary | no | none | none |

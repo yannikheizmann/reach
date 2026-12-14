@@ -256,8 +256,10 @@ intent. The report says so.
 ### Images
 
 Read: one page, the image is the page background/element. Write:
-rasterize the page and attach the payload in a PNG `tEXt` chunk or a
-JPEG comment; goal work.
+rasterize the visible strokes and shapes into a PNG and embed the
+full document in a `tEXt` chunk named `reach-roundtrip`; reading it
+restores text, media, metadata and every other component the pixels
+do not show.
 
 ## 4. Refused core formats
 
@@ -305,9 +307,8 @@ it is reliable when the pair travels together.
 
 ## 6. Gaps this inventory names
 
-- One core format has no writer: the raster image reader. Every
-  other core format now writes and asks for the sidecar when its
-  visible form is partial.
+- Every core adapter now has a writer. The four refused core formats
+  (OneNote, Supernote, Nebo, Noteful) still need readers and writers.
 - Four core formats have no reader and no writer: OneNote,
   Supernote, Nebo, Noteful.
 - Every core writer now has a payload path: Markdown and SVG embed,

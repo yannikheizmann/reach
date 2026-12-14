@@ -71,7 +71,7 @@ and what the goal is judged on:
 | reMarkable | read, write | e-ink pages |
 | Onyx Boox | read, write | e-ink pages |
 | Apple PencilKit | read, write | iPad pages |
-| images | read | scans and screenshots |
+| images | read, write | scans and screenshots; writing rasterizes the page and embeds the document |
 | OneNote | refused | handwritten pages; reader and writer are goal work |
 | Supernote | refused | e-ink pages; reader and writer are goal work |
 | Nebo, Noteful | refused | handwritten pages; reader and writer are goal work |
@@ -83,26 +83,21 @@ inventory, fixtures and the preservation commit.
 
 ## Is every object transferable to every format?
 
-Today: 17 core adapters, all 17 read and 16 write. One core
-format is read-only and cannot be a target yet:
-
-| read-only format | adapter | why it has no writer today |
-|---|---|---|
-| raster image | `image` | a writer means rasterizing a page; goal work |
-
-The refused core formats (OneNote, Supernote, Nebo, Noteful) are
-reader and writer work, not targets yet.
+Today: 17 core adapters, all 17 read and all 17 write. Every core
+format that has an adapter is a target. The refused core formats
+(OneNote, Supernote, Nebo, Noteful) still need readers and writers;
+they are not targets yet.
 
 SVG reads and writes. Markdown and SVG carry the fragments their
-visible format cannot show in an embedded round-trip payload, so a
-reach round trip through either of them keeps everything reach can
-model. The other writers still report those fragments lost; the goal
-is to give every core writer a payload or a sidecar.
+visible format cannot show in an embedded round-trip payload; every
+other core writer writes a full-document sidecar, so a reach round
+trip through any core writer keeps everything reach can model. The
+report still says what the visible target does not show.
 
 ### The element matrix
 
 `reach-notes matrix` writes fourteen canvas features through the
-sixteen core writers that can read back and marks each cell `exact`,
+seventeen core writers that can read back and marks each cell `exact`,
 `approximate` or `declared`. `declared` means the element did not
 survive as that element and the fidelity report names it. No cell is
 `SILENT`.
@@ -111,20 +106,20 @@ Every element kind now reaches every core writer in some form:
 
 | feature | element carriers | count |
 |---|---|---|
-| freedraw, constant width | all sixteen | 16/16 |
-| freedraw, per-point widths | all sixteen | 16/16 |
-| closed path with fill | all sixteen | 16/16 |
-| rectangle, ellipse, diamond | all sixteen | 16/16 |
-| line | all sixteen | 16/16 |
-| arrow | all sixteen | 16/16 |
-| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit; Markdown carries the words as blocks | 16/16 in some form |
-| opacity below 100 | all sixteen | 16/16 |
-| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit; Markdown carries it as an embed | 16/16 in some form |
-| one-point stroke | all sixteen | 16/16 |
+| freedraw, constant width | all seventeen | 17/17 |
+| freedraw, per-point widths | all seventeen | 17/17 |
+| closed path with fill | all seventeen | 17/17 |
+| rectangle, ellipse, diamond | all seventeen | 17/17 |
+| line | all seventeen | 17/17 |
+| arrow | all seventeen | 17/17 |
+| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image; Markdown carries the words as blocks | 17/17 in some form |
+| opacity below 100 | all seventeen | 17/17 |
+| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image; Markdown carries it as an embed | 17/17 in some form |
+| one-point stroke | all seventeen | 17/17 |
 
 The matrix reads each file back through its adapter, so an element
 restored from a round-trip payload counts as carried. The element
-rows for text and image show fifteen because Markdown carries those two
+rows for text and image show sixteen because Markdown carries those two
 as blocks or embeds, not as elements; a later canvas write lays the
 blocks out again. There is no silent loss.
 
@@ -381,7 +376,7 @@ are the capabilities the registry reports.
 | adapter | extensions | read | write |
 |---|---|---|---|
 | reachnotes | `.reachnotes` | yes | yes |
-| image | `.png`, `.jpg`, `.jpeg`, `.webp` | yes | no |
+| image | `.png`, `.jpg`, `.jpeg`, `.webp` | yes | yes (`.png` output) |
 | pdf | `.pdf` | yes | yes |
 | goodnotes | `.goodnotes` | yes | yes |
 | xournal | `.xopp`, `.xoj` | yes | yes |
