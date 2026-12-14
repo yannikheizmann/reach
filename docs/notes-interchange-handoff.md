@@ -67,7 +67,9 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   the eight writers that cover the block and canvas families in a row
   (the words survive each step), ink across the canvas formats, ink
   through Markdown and back to GoodNotes, and a flow note onto a JSON
-  Canvas board and back.
+  Canvas board and back. `tests/test_all_pairs.py` runs every ordered
+  pair of the eighteen writers and checks text, an image, blocks, an
+  audio embed, page metadata, a background and an opaque object.
 - **Nineteen core adapters**, 19 readers and 18 writers. The
   readers are `.reachnotes`, image, PDF, GoodNotes, Xournal++/
   Xournal, Excalidraw, Markdown, JSON Canvas, Notion, Evernote
@@ -78,7 +80,7 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   but cross-format writing needs the revision-store port. A reader built on an unverified guess is
   worse than a clear refusal; the landscape doc names each format's
   public documentation and tier.
-- **284 tests** pass (was 181), including schema/model agreement, the
+- **287 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
   JSON Canvas, SVG and chains.
 
@@ -196,7 +198,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **284 tests**; the codec matrix and the conformance kit
+- The suite passes **287 tests**; the codec matrix and the conformance kit
   include all fourteen writers. Neither result certifies the app's rendering or
   editability.
 

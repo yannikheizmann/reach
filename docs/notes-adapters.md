@@ -670,7 +670,9 @@ The suite in `tests/test_notes_format.py` enforces the mapping:
 - seeded random documents run through every writer and must lose
   nothing silently; a second conversion is a fixed point;
 - every ordered pair of formats carries a note A -> B -> A and
-  declares whatever either step could not carry;
+  declares whatever either step could not carry; `tests/test_all_pairs.py`
+  runs all 18 x 18 writer pairs with text, an image, blocks, media,
+  page metadata, a background and an opaque object;
 - the schema, the specification table and the model name the same
   element vocabulary;
 - every claimed loss must appear in the report and the test names

@@ -521,8 +521,33 @@ def parse_markdown(text):
     return front, blocks
 
 
+def _page_meta_from_front(page, front):
+    if not front:
+        return
+    if isinstance(front.get("tags"), list):
+        page["tags"] = [str(t) for t in front["tags"]]
+    cover = front.get("cover")
+    if isinstance(cover, dict) and isinstance(cover.get("file"), str):
+        page["cover"] = {"file": cover["file"]}
+    if isinstance(front.get("icon"), str):
+        page["icon"] = front["icon"]
+    if isinstance(front.get("ruling"), str):
+        page["ruling"] = front["ruling"]
+    for key in ("tags", "cover", "icon", "ruling"):
+        front.pop(key, None)
+
+
 def render_markdown(page):
-    parts = [dump_frontmatter(page.get("frontmatter")).rstrip("\n")]
+    front = dict(page.get("frontmatter") or {})
+    if page.get("tags"):
+        front.setdefault("tags", page["tags"])
+    if page.get("cover"):
+        front.setdefault("cover", page["cover"])
+    if page.get("icon"):
+        front.setdefault("icon", page["icon"])
+    if page.get("ruling"):
+        front.setdefault("ruling", page["ruling"])
+    parts = [dump_frontmatter(front).rstrip("\n")]
     parts = [p for p in parts if p.strip()]
     for b in page.get("blocks") or []:
         t = b["type"]
@@ -698,8 +723,7 @@ class Markdown(Adapter):
                 page = {"page": {"width": 800, "height": 1000},
                         "layout": "flow", "blocks": blocks,
                         "tags": [], "frontmatter": front}
-                if front and isinstance(front.get("tags"), list):
-                    page["tags"] = [str(t) for t in front["tags"]]
+                _page_meta_from_front(page, front)
                 page["metaSource"] = rel
                 for payload in payloads:
                     roundtrip.restore_page(page, payload, report)
@@ -741,8 +765,7 @@ class Markdown(Adapter):
         page = {"page": {"width": 800, "height": 1000},
                 "layout": "flow", "blocks": blocks,
                 "tags": [], "frontmatter": front}
-        if front and isinstance(front.get("tags"), list):
-            page["tags"] = [str(t) for t in front["tags"]]
+        _page_meta_from_front(page, front)
         for payload in payloads:
             roundtrip.restore_page(page, payload, report)
         doc = {"type": model.KIND, "version": model.VERSION,
