@@ -27,10 +27,27 @@ class OneNote(unittest.TestCase):
                          "Note 2")
         blocks = doc["pages"][0]["blocks"]
         self.assertTrue(blocks)
-        text = " ".join(sp.get("text", "") for b in blocks
-                        for sp in b.get("spans") or [])
+
+        def block_text(b):
+            out = [sp.get("text", "") for sp in b.get("spans") or []]
+            for item in b.get("items") or []:
+                out.extend(sp.get("text", "")
+                           for sp in item.get("spans") or [])
+            for row in ([b.get("header")] if b.get("header") else []) \
+                    + (b.get("rows") or []):
+                for cell in row:
+                    out.extend(sp.get("text", "") for sp in cell)
+            out.append(b.get("text") or "")
+            return out
+
+        text = " ".join(t for b in blocks for t in block_text(b))
         self.assertIn("Maecenas mollis", text)
         self.assertIn("Note 1", text)
+        lists = [b for b in blocks if b["type"] == "list"]
+        self.assertTrue(lists)
+        self.assertTrue(any("Maecenas mollis" in
+                            item["spans"][0]["text"]
+                            for b in lists for item in b["items"]))
         headings = [b for b in blocks if b["type"] == "heading"]
         self.assertTrue(any(b["spans"][0]["text"] == "Note 1"
                             for b in headings))

@@ -44,8 +44,8 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   zip), Evernote ENEX, SVG, classic Notability, modern Notability
   `.ntb`, Samsung Notes `.sdocx`, reMarkable v6, Onyx Boox, Apple
   PencilKit, raster images and Supernote. OneNote is a read-only
-  reader for pages, text, tables and images that can re-emit its
-  original bytes; the image writer emits
+  reader for pages, text, headings, lists, tables and images that can
+  re-emit its original bytes; the image writer emits
   PNG. SVG reads its own output exactly through embedded metadata and
   foreign SVG approximately.
 - **Nothing drops silently.** Every writer declares `draws`, `blocks`,

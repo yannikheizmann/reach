@@ -268,8 +268,67 @@ class OneNote(Adapter):
                 _props(meta).get("CachedTitleString")) if meta else ""
             blocks = []
             seen = set()
+            list_nodes = {
+                str(o.get("identity")): _props(o) for o in objs
+                if o.get("type") == "jcidNumberListNode"}
+            list_at = {}
+            consumed = set()
+            current_list = None
+            for idx, o in enumerate(objs):
+                if idx in consumed:
+                    continue
+                if o.get("type") == "jcidOutlineElementNode":
+                    refs = _props(o).get("ListNodes")
+                    if refs:
+                        node = list_nodes.get(str(refs[0]), {})
+                        fmt = str(node.get("NumberListFormat") or "")
+                        ordered = bool(fmt) and ord(fmt[0]) == 0x03
+                        j, texts = idx + 1, []
+                        while j < len(objs):
+                            nk = objs[j].get("type")
+                            if nk in ("jcidOutlineElementNode",
+                                      "jcidOutlineNode",
+                                      "jcidTableNode",
+                                      "jcidTableRowNode",
+                                      "jcidTableCellNode"):
+                                break
+                            if nk in TEXT_TYPES:
+                                p = _props(objs[j])
+                                text = _decode(p.get("RichEditTextUnicode")) \
+                                    if "RichEditTextUnicode" in p \
+                                    else _decode(p.get("TextExtendedAscii"),
+                                                 True)
+                                if text and text not in seen:
+                                    texts.append(text)
+                                    seen.add(text)
+                            j += 1
+                        if texts:
+                            if current_list is None or \
+                                    current_list["ordered"] != ordered:
+                                current_list = {
+                                    "id": "onenote-list-%d-%d" % (
+                                        number, idx),
+                                    "type": "list",
+                                    "ordered": ordered, "items": []}
+                                list_at[idx] = current_list
+                            current_list["items"].append({
+                                "spans": [{"text": " ".join(texts)}]})
+                            consumed.update(range(idx + 1, j))
+                            text_count += len(texts)
+                        continue
+                if o.get("type") not in ("jcidOutlineNode",
+                                         "jcidNumberListNode",
+                                         "jcidOutlineElementNode"):
+                    current_list = None
             i = 0
             while i < len(objs):
+                if i in list_at:
+                    blocks.append(list_at[i])
+                    i += 1
+                    continue
+                if i in consumed:
+                    i += 1
+                    continue
                 obj = objs[i]
                 kind = obj.get("type")
                 if kind == "jcidTableNode":

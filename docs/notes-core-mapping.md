@@ -278,6 +278,7 @@ do not show.
 |---|---|---|
 | section and object space | title and flow page | reader implemented through the vendored pyOneNote parser |
 | rich-text node | paragraph or heading block with spans | reader implemented |
+| list outline element | list block with items | reader implemented; nesting flattened |
 | image node | embed block and extracted file | reader implemented |
 | embedded-file node | embed block and extracted file | reader implemented |
 | table node | table block with rows and cell spans | reader implemented |

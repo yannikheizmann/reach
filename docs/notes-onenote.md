@@ -28,8 +28,9 @@ transaction state that OneNote expects.
 `src/reach/notes/_pyonenote/` is a copy of DissectMalware/pyOneNote
 (Apache License 2.0). The only change is the import path: the modules
 use relative imports inside the vendored package. The license text is
-in `src/reach/notes/_pyonenote/LICENSE`. The reader extracts pages, rich text, tables, images and embedded
-files; it does not write.
+in `src/reach/notes/_pyonenote/LICENSE`. The reader extracts pages,
+rich text, headings, lists, tables, images and embedded files; it does
+not write.
 
 ## References with usable licenses
 
