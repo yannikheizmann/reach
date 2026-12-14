@@ -280,7 +280,7 @@ do not show.
 | rich-text node | paragraph block with spans | reader implemented |
 | image node | embed block and extracted file | reader implemented |
 | embedded-file node | embed block and extracted file | reader implemented |
-| table node | table block | declared unread |
+| table node | table block with rows and cell spans | reader implemented |
 | page graph, page metadata | page order and titles | grouped by page node GUID; titles kept in `frontmatter` |
 | ISF ink | strokes | declared unread |
 | other property sets | `opaque`/payload | counted and reported |

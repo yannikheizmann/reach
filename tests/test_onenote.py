@@ -36,6 +36,27 @@ class OneNote(unittest.TestCase):
         self.assertIn(("pages", "exact"), caps)
         self.assertIn(("ink", "lost"), caps)
 
+    def test_tables_and_images_from_a_real_section(self):
+        path = os.path.join(self.tmp, "section2.one")
+        shutil.copyfile(os.path.join(FIX, "section2.one"), path)
+        doc, report = notes.load(path, "onenote")
+        self.assertEqual(len(doc["pages"]), 3)
+        tables = [b for p in doc["pages"] for b in p["blocks"]
+                  if b["type"] == "table"]
+        self.assertEqual(len(tables), 1)
+        rows = tables[0]["rows"]
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[3][3][0]["text"], "Row 3 Column 4")
+        images = [b for p in doc["pages"] for b in p["blocks"]
+                  if b.get("kind") == "image"]
+        self.assertEqual(len(images), 2)
+        for image in images:
+            self.assertTrue(os.path.isfile(os.path.join(
+                self.tmp, image["file"])))
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("tables", "exact"), caps)
+        self.assertIn(("images", "exact"), caps)
+
     def test_detection_is_the_section_guid(self):
         self.assertEqual(notes.registry.detect(self.path).name,
                          "onenote")

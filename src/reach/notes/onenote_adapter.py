@@ -30,6 +30,8 @@ FILE_TYPES = ("jcidEmbeddedFileNode",)
 
 def _vendored():
     try:
+        from ._pyonenote.patch import apply as _apply
+        _apply()
         from ._pyonenote.OneDocument import OneDocment
     except Exception as exc:  # pragma: no cover - vendored import guard
         raise model.NoteError("the vendored OneNote parser is "
@@ -105,6 +107,80 @@ def _guid(identity):
     match = re.search(r"\(([^,]+),", identity or "")
     return match.group(1).strip() if match else ""
 
+
+def _int(value):
+    if isinstance(value, int):
+        return value
+    if isinstance(value, bytes):
+        return int.from_bytes(value[:4].ljust(4, b"\x00"), "little")
+    if isinstance(value, str):
+        match = re.search(r"\d+", value)
+        if match:
+            return int(match.group())
+    return 0
+
+
+def _table(objs, start):
+    """(table block, next index) of a TableNode and its row/cell trail."""
+    props = _props(objs[start])
+    row_count = _int(props.get("RowCount"))
+    col_count = _int(props.get("ColumnCount"))
+    if row_count < 1 or col_count < 1:
+        return None, start + 1
+    rows = []
+    row = None
+    i = start + 1
+    while i < len(objs) and len(rows) < row_count:
+        obj = objs[i]
+        kind = obj.get("type")
+        if kind == "jcidTableRowNode":
+            if row is not None:
+                rows.append(row)
+            row = []
+            i += 1
+            continue
+        if kind == "jcidTableCellNode":
+            if row is None:
+                break
+            cell_text = []
+            refs = _props(obj).get("ElementChildNodesOfVersionHistory")
+            max_outlines = len(refs) if isinstance(refs, list) else 1
+            outlines = 0
+            out_of_line = set()
+            i += 1
+            while i < len(objs):
+                inner = objs[i]
+                ik = inner.get("type")
+                if ik in ("jcidTableCellNode", "jcidTableRowNode",
+                          "jcidTableNode"):
+                    break
+                if ik == "jcidOutlineElementNode":
+                    outlines += 1
+                    if outlines > max_outlines:
+                        break
+                if ik in TEXT_TYPES:
+                    p = _props(inner)
+                    text = _decode(p.get("RichEditTextUnicode")) \
+                        if "RichEditTextUnicode" in p \
+                        else _decode(p.get("TextExtendedAscii"), True)
+                    if text:
+                        cell_text.append(text)
+                i += 1
+            if row is not None:
+                row.append([{"text": " ".join(cell_text)}])
+            continue
+        if kind in ("jcidOutlineNode", "jcidOutlineElementNode",
+                    "jcidNumberListNode"):
+            i += 1
+            continue
+        break
+    if row is not None:
+        rows.append(row)
+    rows = [list(reversed(r)) for r in reversed(rows)]
+    rows = [r[:col_count] for r in rows[:row_count]]
+    return {"id": "onenote-table-%d" % start, "type": "table",
+            "rows": rows}, i
+
 class OneNote(Adapter):
     name = "onenote"
     extensions = (".one",)
@@ -160,8 +236,18 @@ class OneNote(Adapter):
                 _props(meta).get("CachedTitleString")) if meta else ""
             blocks = []
             seen = set()
-            for obj in objs:
+            i = 0
+            while i < len(objs):
+                obj = objs[i]
                 kind = obj.get("type")
+                if kind == "jcidTableNode":
+                    table, next_i = _table(objs, i)
+                    if table:
+                        blocks.append(table)
+                        tables += 1
+                    i = max(i + 1, next_i - 1)
+                    continue
+                i += 1
                 if kind in TEXT_TYPES:
                     p = _props(obj)
                     if "RichEditTextUnicode" in p:
@@ -181,16 +267,29 @@ class OneNote(Adapter):
                     p = _props(obj)
                     data = p.get("PictureContainer")
                     if isinstance(data, list):
+                        by_identity = {
+                            entry.get("identity"): entry.get("content")
+                            for entry in files.values()
+                            if isinstance(entry, dict)
+                            and entry.get("identity")}
                         for ref in data:
-                            entry = files.get(str(ref)) or {}
-                            data = entry.get("content")
+                            data = by_identity.get(str(ref))
                             if data:
                                 break
                     if isinstance(data, bytes) and data:
                         ext = _magic_ext(data)
-                        name = "%s-p%d-image%d%s" % (
+                        name = _decode(p.get("ImageFilename")) \
+                            or "image%d%s" % (images + 1, ext)
+                        name = os.path.basename(name)
+                        if not name:
+                            name = "image%d%s" % (images + 1, ext)
+                        if not name.lower().endswith(
+                                (".png", ".jpg", ".jpeg", ".gif",
+                                 ".bmp", ".webp")):
+                            name += ext
+                        name = "%s-p%d-%s" % (
                             os.path.splitext(os.path.basename(path))[0],
-                            number, images + 1, ext)
+                            number, name)
                         with open(os.path.join(
                                 os.path.dirname(os.path.abspath(path)),
                                 name), "wb") as f:
@@ -218,8 +317,6 @@ class OneNote(Adapter):
                             "id": "onenote-file-%d" % embedded,
                             "type": "embed", "kind": "file",
                             "file": name})
-                elif kind == "jcidTableNode":
-                    tables += 1
             pages.append({
                 "page": {"width": 612, "height": 792},
                 "layout": "flow", "blocks": blocks,
@@ -242,7 +339,8 @@ class OneNote(Adapter):
                          % embedded)
         report.lost("ink", "OneNote ISF ink is not mapped yet")
         if tables:
-            report.lost("tables", "%d table(s) are not mapped" % tables)
+            report.exact("tables", "%d table(s) as table blocks"
+                         % tables)
         report.approx("page size", "OneNote pages are unbounded; the "
                       "reader uses a 612x792 sheet")
         return model.stamp(model.validate(doc), self.name,
