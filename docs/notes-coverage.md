@@ -51,7 +51,8 @@ A v1 document is refused by name.
 ## Core notes set
 
 The per-format object inventory and mapping decisions are in
-`notes-core-mapping.md`. The core set is what this branch supports
+`notes-core-mapping.md`; the OneNote port plan is in
+`notes-onenote.md`. The core set is what this branch supports
 and what the goal is judged on:
 
 | core format | status | role |

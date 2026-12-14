@@ -28,7 +28,8 @@ The format, schema, adapters and test harness are in place. Start with
 [the specification](reachnotes-spec.md), [JSON Schema](reachnotes.schema.json),
 [adapter rulebook](notes-adapters.md), [conversion guide](notes-conversion-guide.md),
 [the format landscape](notes-format-landscape.md), [component coverage](notes-coverage.md)
-and [the core mapping inventory](notes-core-mapping.md).
+and [the core mapping inventory](notes-core-mapping.md). The
+OneNote port plan is in [notes-onenote.md](notes-onenote.md).
 
 **Since the first handoff (2026-12-13, later the same day):**
 

@@ -1,0 +1,94 @@
+# OneNote `.one` port plan
+
+Status: refused. No adapter yet. This is the concrete port plan for
+the next implementation step.
+
+## What the format is
+
+A `.one` section is an MS-ONESTORE revision store. The published
+specifications are:
+
+- [MS-ONESTORE] OneNote Revision Store File Format, `.one` and
+  `.onetoc2`
+- [MS-ONE] OneNote file format, the higher-level section/page/content
+  model
+- [MS-ISF] Ink Serialized Format, the ink layer inside OneNote
+
+The store has a file header with GUIDs, a transaction log as an
+embedded CAB, an object space of typed objects, a revision store
+with object IDs and references, and a section/page/content graph.
+Text, images, tables, embedded files and ink are separate object
+types. The writer must also produce the revision IDs, CRC fields and
+transaction state that OneNote expects.
+
+## References with usable licenses
+
+- **OfficeIMO.OneNote** (MIT): a C# reader and writer for desktop
+  `.one`, FSSHTTP packages and `.onetoc2`. The writer is the closest
+  complete reference; the relevant code is under
+  `Sources/OfficeIMO.OneNote/Internal/Writing` and
+  `Internal/OneStore`.
+- **pyOneNote** (Apache 2.0): a Python reader for MS-ONESTORE. It
+  gives the object-space and section parser shape; it does not write.
+- **onenote.rs** (MIT): a Rust reader for the same format.
+- **onenote-exporter** (MIT): an app-sample-driven parser with real
+  `.one` files under `tests/test_data/Example-NoteBook-1`; useful as
+  an app-authored reader corpus, with attribution, not as a
+  synthetic fixture.
+
+The repository has no runtime dependencies today. A reader can either
+port the pyOneNote object-space walk or add it as an optional
+dependency; the writer needs a port of the OfficeIMO graph serializer.
+
+## Reader milestones
+
+1. **Header and detection.** The 16-byte file-type GUID, file GUID,
+   format GUID, version fields and the transaction-log pointer.
+2. **Transaction log and object space.** The embedded CAB, object
+   space manifest, object IDs and the revision store's reference
+   tables.
+3. **Section/page graph.** Section properties, page series, page
+   metadata and the content object list.
+4. **Content.** Text runs and formatting, lists, tables, images,
+   embedded files, tags, links.
+5. **Ink.** The ISF stream: Huffman tables, bit packing, stroke
+   points, pressure and colour.
+6. **Report.** Every object kind that is not mapped is counted and
+   named; the original bytes stay in `source`.
+
+## Writer milestones
+
+1. **A minimal section store.** One section, one page, one outline and
+   one paragraph, with the required GUIDs, transaction state and
+   object graph. Validate by reading it back with our reader.
+2. **Text and lists.** Paragraphs, runs, bullets, numbering and basic
+   styles.
+3. **Images and tables.** File-data objects and table structures.
+4. **Ink.** A minimal ISF stream for strokes.
+5. **Payload.** A custom object or a companion sidecar for content the
+   visible section cannot carry, so a reach round trip restores every
+   component.
+6. **App acceptance.** Open the rebuilt section in OneNote, edit and
+   save, and record the version and result separately from the codec
+   test.
+
+Until step 6 passes, the writer is a structural round trip, not a
+verified OneNote export. The docs must say that.
+
+## Test plan
+
+- Reader: the MIT `onenote-exporter` sample section, read page titles,
+  text, images and table cells; compare with the exporter's Markdown.
+- Writer: our synthetic minimal section, read back by our reader and
+  by an independent parser if one is available.
+- Round trip: `.one` -> `.reachnotes` -> `.one` with the payload, then
+  compare all canonical components.
+- App: a named OneNote version opens the rebuilt section, edits it,
+  saves it and reopens it; record the result in the handoff.
+
+## Why it is not done yet
+
+This is a revision-store implementation, not a single-page parser. The
+reader alone needs the object-space and transaction-log work; the
+writer needs the graph serializer and the app acceptance loop. The
+other core formats are done; this is the next multi-step port.
