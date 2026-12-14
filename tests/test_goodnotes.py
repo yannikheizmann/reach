@@ -251,8 +251,14 @@ class Codec(unittest.TestCase):
                 self.assertEqual(member,
                                  "search/" + entry[1][0].decode())
                 self.assertIn(member, names)
-                record = wire.parse(wire.records(z.read(member))[0])
-                self.assertEqual(record[2][0], 1)
+                record = wire.parse(z.read(member))
+                self.assertIn(5, record)
+                self.assertIn(12, record)
+                self.assertEqual(record[13][0], b"auto")
+                import uuid as _uuid
+                self.assertEqual(
+                    _uuid.UUID(record[5][0].decode()).int + 1,
+                    _uuid.UUID(entry[1][0].decode()).int)
             thumbnail = z.read("thumbnail.jpg")
             self.assertTrue(thumbnail.startswith(b"\xff\xd8"))
             self.assertGreater(len(thumbnail), 100)

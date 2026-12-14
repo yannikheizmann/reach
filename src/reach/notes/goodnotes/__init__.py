@@ -1142,10 +1142,20 @@ def write_document(doc, path):
                        + wire.field_bytes(2, prefix + uid) for uid in ids]
             z.writestr("index.%s.pb" % index_name, b"".join(
                 wire.varint(len(r)) + r for r in entries))
+        # A page search member is a protobuf index, not the 5-byte
+        # record an attachment uses. It carries the page id and the
+        # content id that links the page to its notes bundle.
+        content_ids = {p.uuid: uuid.uuid4().int & ((1 << 63) - 1)
+                       for p, _, _, _ in archive_pages}
         search_records = []
         for p, _, _, _ in archive_pages:
-            rec = wire.field_varint(2, 1) + wire.field_bytes(3, b"")
-            z.writestr("search/" + p.uuid, wire.varint(len(rec)) + rec)
+            search_doc = (wire.field_bytes(5, p.event_id)
+                          + wire.field_varint(12, content_ids[p.uuid])
+                          + wire.field_bytes(13, "auto")
+                          + wire.field_float(14, 5.0)
+                          + wire.field_varint(15, 26)
+                          + wire.field_varint(16, 1))
+            z.writestr("search/" + p.uuid, search_doc)
             search_records.append(
                 wire.field_bytes(1, p.uuid)
                 + wire.field_bytes(2, "search/" + p.uuid))
@@ -1276,7 +1286,7 @@ def write_document(doc, path):
             # Native pages also announce their content bundle and then
             # activate it. Without these two events the renderer builds
             # an empty object graph for the page.
-            content_id = uuid.uuid4().int & ((1 << 63) - 1)
+            content_id = content_ids[p.uuid]
             bundle = (wire.field_varint(1, 1)
                       + wire.field_bytes(2, doc_id)
                       + wire.field_bytes(4, p.uuid)
