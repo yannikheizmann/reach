@@ -449,7 +449,7 @@ full document in each PNG payload. A reach round trip restores
 everything; the visible layer is the rendered page. Device acceptance
 of a rebuilt notebook is not yet verified.
 
-### onenote (read)
+### onenote (read, write)
 
 A `.one` section is an MS-ONESTORE revision store. reach uses the
 vendored pyOneNote parser (Apache 2.0, `src/reach/notes/_pyonenote/`)

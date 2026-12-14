@@ -99,25 +99,25 @@ The report still says what the visible target does not show.
 ### The element matrix
 
 `reach-notes matrix` writes fourteen canvas features through the
-eighteen core writers that can read back and marks each cell `exact`,
+nineteen core writers that can read back and marks each cell `exact`,
 `approximate` or `declared`. `declared` means the element did not
 survive as that element and the fidelity report names it. No cell is
 `SILENT`.
 
-Every element kind now reaches every core writer in some form; OneNote is read-only for cross-format work:
+Every element kind now reaches every core writer in some form:
 
 | feature | element carriers | count |
 |---|---|---|
-| freedraw, constant width | all eighteen | 18/18 |
-| freedraw, per-point widths | all eighteen | 18/18 |
-| closed path with fill | all eighteen | 18/18 |
-| rectangle, ellipse, diamond | all eighteen | 18/18 |
-| line | all eighteen | 18/18 |
-| arrow | all eighteen | 18/18 |
-| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote; Markdown carries the words as blocks | 18/18 in some form |
-| opacity below 100 | all eighteen | 18/18 |
-| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote; Markdown carries it as an embed | 18/18 in some form |
-| one-point stroke | all eighteen | 18/18 |
+| freedraw, constant width | all nineteen | 19/19 |
+| freedraw, per-point widths | all nineteen | 19/19 |
+| closed path with fill | all nineteen | 19/19 |
+| rectangle, ellipse, diamond | all nineteen | 19/19 |
+| line | all nineteen | 19/19 |
+| arrow | all nineteen | 19/19 |
+| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote, OneNote; Markdown carries the words as blocks | 19/19 in some form |
+| opacity below 100 | all nineteen | 19/19 |
+| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote, OneNote; Markdown carries it as an embed | 19/19 in some form |
+| one-point stroke | all nineteen | 19/19 |
 
 The all-pairs gate (`tests/test_all_pairs.py`) extends this from
 canvas features to notes and frames, audio/video/files, every block

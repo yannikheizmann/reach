@@ -98,12 +98,12 @@ blocks), and destination-app import/editing for the other vendors.
 ### What crosses, and what does not
 
 The guarantee is fidelity reporting, not universal conversion. Of the
-19 core adapters, all 19 read and 18 write. The element matrix (`reach-notes matrix`) writes fourteen
-canvas features through the nineteen writers that can read back. Every
-element kind now reaches every writer in some form: strokes, shapes,
-lines, arrows and opacity are 10/10; text and images are 7/10 as
-elements and 10/10 once the block writers carry them as paragraphs or
-embeds. No cell is silent. The full table, including notes, frames,
+19 core adapters, all 19 read and 19 write. The element matrix
+(`reach-notes matrix`) writes fourteen canvas features through the
+nineteen writers that can read back. Every element kind reaches every
+writer in some form, through a visible object or a payload: strokes,
+shapes, lines, arrows, text, images and opacity are 19/19. No cell is
+silent. The full table, including notes, frames,
 media, page metadata, backgrounds and opaque objects, is in
 `notes-coverage.md`.
 
