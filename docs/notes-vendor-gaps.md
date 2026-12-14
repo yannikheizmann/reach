@@ -83,7 +83,7 @@ them, and the report names them. No owner-app acceptance is claimed.
 | Boox | pageModel layer names, template JSON ruling, cover/background images, PDF paper, audio/video/file resources, text, strokes | charcoal grain is device texture; rich-text HTML is flattened to plain text |
 | PencilKit | strokes, widths, pressure, azimuth and altitude, ink colours | nib aspect and partial-erase masks have no sample/spec; extra pages ride in the sidecar |
 | Supernote | PNG payload layers and RATTA_RLE raster pages | `TOTALPATH` vectors and recognition text are opaque even in the public supernotelib work |
-| OneNote | text formatting runs, hyperlinks, note tags, tables, images, files, ink, page titles; revision history excluded | app acceptance of the writer is not claimed |
+| OneNote | text formatting runs, hyperlinks, note tags, tables, images, files, ink, page titles; revision history excluded | multiple formatting objects collapse to the first style in the visible text (sidecar keeps every run); app acceptance of the writer is not claimed |
 | Noteful | images, shapes, tapes, PDF paper, ink, ruling; opaque container/element records | text-box and sticker record layouts have no public sample/field map; unknown element records are opaque |
 | Nebo | BINK strokes, recognized DIAGRAM text and shape labels, page extent | typed BDOM text, recognition beyond labels and math semantics have no public field model; page.bdom/index.bdom are opaque and same-format input re-emits the original bytes |
 
