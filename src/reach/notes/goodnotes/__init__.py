@@ -313,9 +313,15 @@ def _member_rank(name):
     return 10
 
 
-def _short_position():
-    """The short page position key a native export uses, not an index."""
-    return "".join(_POSITION_ALPHABET[b % 62] for b in os.urandom(5))
+def _page_position(index):
+    """A fixed-width base-62 key that preserves document order."""
+    digits = []
+    for _ in range(5):
+        index, digit = divmod(index, len(_POSITION_ALPHABET))
+        digits.append(_POSITION_ALPHABET[digit])
+    if index:
+        raise model.NoteError("too many GoodNotes pages")
+    return "".join(reversed(digits))
 
 
 def _blank_paper_pdf(width, height):
@@ -1266,7 +1272,7 @@ def write_document(doc, path):
                      + wire.field_bytes(3, versioned(
                          p.layer, next_clock()))
                      + wire.field_bytes(4, versioned(
-                         _short_position(), next_clock()))
+                         _page_position(pos), next_clock()))
                      + wire.field_bytes(17, page_view(next_clock())))
             layer = (identity + wire.field_bytes(2, p.layer)
                      + wire.field_double(7, 29.333333333333332)
@@ -1331,8 +1337,7 @@ def write_document(doc, path):
         z.writestr("document.info.pb", b"")
     # Native archives put document.info.pb first, then the indexes, the
     # search and notes members, the event log, thumbnail, attachments
-    # index and members, and schema.pb last. Match that order because
-    # the importer reads the members in stream order.
+    # index and members, and schema.pb last.
     with zipfile.ZipFile(buf) as src:
         members = [(name, src.read(name)) for name in src.namelist()]
     members.sort(key=lambda item: (_member_rank(item[0]), item[0]))

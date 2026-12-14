@@ -75,8 +75,10 @@ First import raised:
 A native app-exported document in the same account showed the members
 the importer expects and our writer omitted:
 
-- `search/<pageId>` per page, a length-prefixed record with field 2 = 1
-  and field 3 empty;
+- `search/<pageId>` for a page with a search index. In the native sample
+  this is a protobuf with the page entity ID and recognition metadata.
+  The five-byte length-prefixed record observed elsewhere in the same
+  archive was for the PDF attachment, not a page;
 - `index.search.pb` as records of `(1: page id, 2: "search/<pageId>")`;
 - `thumbnail.jpg`, a real JPEG.
 
@@ -93,36 +95,19 @@ page number, paper flag), and writes the native layer, page and notebook
 envelope with CRDT clocks. With that file the user could import the
 document and draw on the page.
 
-Content still did not appear. The app's processed notes kept our
-stroke record; the writer now emits the native `bv41` compressed frame,
-the version-2 `tpl` layout, the kind-105 and kind-104 content events and
-the kind-103 paper registration. Every stored object was compared with
-a native object that renders:
+GoodNotes retained the stroke record but displayed blank paper in the
+earlier reach imports. The native control rendered in the same app.
+Matching protobuf field numbers and finding the stroke in the store did
+not establish that GoodNotes could decode its geometry.
 
-| field | native | reach |
-|---|---|---|
-| descriptor fields | 1,2,6,8,9,14,16 | same |
-| descriptor version | `{1:2, clock}` | same |
-| item fields | 1,2,4,6,7,9,15,20,21 | same |
-| item version (f15) | equals descriptor clock | equals descriptor clock |
-| tpl signature | `vuA(v)A(S(uu))A(S(uuuu))vA(f)` | same |
-| tpl version | 2 | 2 |
-| frame | `bv41`, compressed, no end marker | same |
-| page position | short key | short key |
-| template library id | real white template | real white template |
-| text area | populated | populated |
-| events | 2,6,30,54,102,103,104,105 | same |
-
-The app still renders the page as blank paper, while importing its own
-native export into the same app shows all ink. The remaining difference
-is not observable in the archive, the stored descriptors, the stored
-items, the `tpl` payload or the event log. It is an app-side condition
-that this black-box comparison cannot reach, so no further writer change
-is justified without GoodNotes internals or support input.
-
-A practical next step is to pair a reach archive with the native export
-in a GoodNotes support report, since the native one renders and the
-reach one does not despite matching stored objects.
+A native one-page Mac export terminates its LZ4 streams with `bv4$`.
+Apple's `compression_decode_buffer` returned zero bytes for the stroke
+in the failed `reach-gn-order` import. Adding just `bv4$` made it decode
+all 126 geometry bytes. The writer now terminates the stream and obeys
+the LZ4 block-end constraints. Reach still reads its older unterminated
+streams. This verifies a writer-side geometry decoding failure and its
+repair. GoodNotes canvas rendering of the repaired output remains
+unverified.
 
 ## OneNote
 

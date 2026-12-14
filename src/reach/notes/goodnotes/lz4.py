@@ -6,10 +6,8 @@ A frame is a sequence of chunks:
     bv4- + u32 raw_size + raw bytes
     bv4$ end marker
 
-The writer emits compressed (`bv41`) chunks, matching a native export.
-The block is literal-only, so no bytes are saved, but the frame shape,
-the two length words and the absence of an end marker are the ones the
-app writes and reads.
+Apple's decoder requires the end marker, even for a single chunk.
+The reader also accepts older reach frames without it.
 """
 import struct
 
@@ -102,14 +100,16 @@ def block_compress(payload):
             out.append(rem)
         out.extend(payload[start:end])
 
-    while i + 4 <= n:
+    # LZ4 leaves five final literals and starts the last match at
+    # least twelve bytes before the end of the block.
+    while i + 12 <= n:
         key = payload[i:i + 4]
         ref = table.get(key)
         table[key] = i
         if ref is not None and 0 < i - ref <= 65535:
             m = i
             r = ref
-            while m < n and payload[m] == payload[r] and (m - r) < 65535:
+            while m < n - 5 and payload[m] == payload[r]:
                 m += 1
                 r += 1
             ml = m - i
@@ -143,12 +143,18 @@ def block_compress(payload):
 
 
 def compress(payload):
-    """A native-shaped Apple frame: one compressed chunk, no end marker.
-    The block is real LZ4, so the frame has the same shape and size
-    relationship as the app's own frames."""
-    block = block_compress(payload)
-    return (MAGIC_COMPRESSED + struct.pack("<II", len(payload), len(block))
-            + block)
+    """Encode an Apple LZ4 stream, retaining raw chunks when smaller."""
+    chunks = []
+    for offset in range(0, len(payload), 65536):
+        chunk = payload[offset:offset + 65536]
+        block = block_compress(chunk)
+        if len(block) + 4 < len(chunk):
+            chunks.append(MAGIC_COMPRESSED
+                          + struct.pack("<II", len(chunk), len(block))
+                          + block)
+        else:
+            chunks.append(MAGIC_RAW + struct.pack("<I", len(chunk)) + chunk)
+    return b"".join(chunks) + MAGIC_END
 
 
 def is_framed(blob):

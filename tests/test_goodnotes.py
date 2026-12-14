@@ -117,11 +117,13 @@ class Units(unittest.TestCase):
         self.assertEqual(opaque[0]["header"], "aGVhZGVy")
         self.assertEqual(opaque[0]["body"], "Ym9keQ==")
 
-    def test_lz4_raw_frame_round_trip(self):
-        payload = b"the pen is heavier than the page " * 20
-        blob = lz4.compress(payload)
-        self.assertTrue(lz4.is_framed(blob))
-        self.assertEqual(lz4.decompress(blob), payload)
+    def test_lz4_frames_round_trip(self):
+        for payload in (b"ink", b"the pen is heavier than the page " * 4096):
+            with self.subTest(size=len(payload)):
+                blob = lz4.compress(payload)
+                self.assertTrue(lz4.is_framed(blob))
+                self.assertTrue(blob.endswith(lz4.MAGIC_END))
+                self.assertEqual(lz4.decompress(blob), payload)
 
     def test_rtf_control_words_do_not_eat_words(self):
         rtf = (b"{\\rtf1\\pard\\sl-400 hello"
@@ -216,6 +218,8 @@ class Codec(unittest.TestCase):
             self.assertEqual(wire.first(creation[2][0], 1), b"Import check")
             self.assertEqual(creation[20][0], schema)
             pages = [wire.parse(e[54][0]) for e in events if 54 in e]
+            positions = [wire.first(page[4][0], 1) for page in pages]
+            self.assertEqual(positions, sorted(set(positions)))
             content = {e[1][0]: wire.parse(e[102][0])
                        for e in events if 102 in e}
             index = [wire.parse(r) for r in wire.records(
@@ -299,6 +303,8 @@ class Codec(unittest.TestCase):
             self.assertEqual(kinds.count(105), 2)
 
     def test_written_records_use_the_native_header_and_bv41_frame(self):
+        import ctypes
+        import sys
         import zipfile
 
         doc = model.new_document("Frame check")
@@ -328,7 +334,24 @@ class Codec(unittest.TestCase):
             body = wire.parse(ink[7][0])
             frame = body[2][0]
             self.assertTrue(frame.startswith(b"bv41"))
-            self.assertGreater(len(frame), 12)
+            self.assertTrue(frame.endswith(lz4.MAGIC_END))
+            if sys.platform == "darwin":
+                # Reach's decoder accepts legacy unterminated frames;
+                # Apple rejects them, so round-tripping alone misses this.
+                library = ctypes.CDLL("/usr/lib/libcompression.dylib")
+                decode = library.compression_decode_buffer
+                decode.argtypes = [
+                    ctypes.c_void_p, ctypes.c_size_t,
+                    ctypes.c_void_p, ctypes.c_size_t,
+                    ctypes.c_void_p, ctypes.c_int]
+                decode.restype = ctypes.c_size_t
+                expected = lz4.decompress(frame)
+                buffer = ctypes.create_string_buffer(len(expected) + 1)
+                compression_lz4 = 0x100
+                size = decode(buffer, len(buffer), frame, len(frame),
+                              None, compression_lz4)
+                self.assertEqual(size, len(expected))
+                self.assertEqual(buffer.raw[:size], expected)
 
     def test_filled_rectangle_includes_a_drawable_native_fill(self):
         import zipfile
