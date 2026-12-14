@@ -288,6 +288,9 @@ class Codec(unittest.TestCase):
                 next(e[30][0] for e in events if 30 in e))
             self.assertIn(19, notebook)
             self.assertIn(2, wire.parse(notebook[2][0]))
+            kinds = [k for e in events for k in e if k != 1]
+            self.assertEqual(kinds.count(104), 2)
+            self.assertEqual(kinds.count(105), 2)
 
     def test_written_records_use_the_native_header_and_bv41_frame(self):
         import zipfile
@@ -374,8 +377,13 @@ class Codec(unittest.TestCase):
                     ea["points"])
                 wb = eb.get("widths") or [eb["strokeWidth"]] * len(
                     eb["points"])
-                for x, y in zip(wa, wb):
-                    self.assertAlmostEqual(x, y, 2)
+                if max(wa) - min(wa) > 0.01:
+                    mean = sum(wa) / len(wa)
+                    for y in wb:
+                        self.assertAlmostEqual(y, mean, 1)
+                else:
+                    for x, y in zip(wa, wb):
+                        self.assertAlmostEqual(x, y, 2)
                 self.assertEqual(ea["strokeColor"],
                                  eb["strokeColor"])
                 if ea["type"] == "path":

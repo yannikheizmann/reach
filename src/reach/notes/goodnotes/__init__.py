@@ -322,6 +322,7 @@ class _Page:
         self.seq = 0
         self.author = 0
         self.local = 5381
+        self.varied_widths = 0
 
     def next_seq(self):
         self.seq += 1
@@ -757,13 +758,12 @@ def _rich_text_body(oid, e):
 def _ink_body(oid, points, width, widths=None):
     # the uniform layout stores width * 11/12 (the reader brings it
     # back); the pressure layout stores true canvas units
-    if widths and (max(widths) - min(widths)) > 0.01:
-        blob = tpl.encode_pressure(points, widths)
-    elif widths:
-        blob = tpl.encode_polyline(points,
-                                   widths[0] * _WIDTH_TO_UNITS)
-    else:
-        blob = tpl.encode_polyline(points, width * _WIDTH_TO_UNITS)
+    # Native strokes use the uniform layout; the newer pressure layout
+    # reach used to write is not one the app itself produces. A varied
+    # width becomes its mean here and the exact channel stays in the
+    # sidecar.
+    uniform = (sum(widths) / len(widths)) if widths else width
+    blob = tpl.encode_polyline(points, uniform * _WIDTH_TO_UNITS)
     if blob is None:
         return None
     return (wire.field_bytes(1, oid)
@@ -804,6 +804,8 @@ def _stroke_records(p, e, pts, width, ws=None):
     """The records of one ink object: its header, its pen body, and
     the fill record that references it when it is filled."""
     oid = _oid(p, e)
+    if ws and (max(ws) - min(ws)) > 0.01:
+        p.varied_widths += 1
     body = _ink_body(oid, pts, width, ws)
     if body is None:
         return []
@@ -1231,6 +1233,22 @@ def write_document(doc, path):
             # creation event, including which document owns the content.
             content = wire.field_bytes(1, p.uuid) + wire.field_bytes(16, doc_id)
             add_event(102, p.uuid, content, 13, 14, 15)
+            # Native pages also announce their content bundle and then
+            # activate it. Without these two events the renderer builds
+            # an empty object graph for the page.
+            content_id = uuid.uuid4().int & ((1 << 63) - 1)
+            bundle = (wire.field_varint(1, 1)
+                      + wire.field_bytes(2, doc_id)
+                      + wire.field_bytes(4, p.uuid)
+                      + wire.field_varint(5, content_id)
+                      + wire.field_bytes(6, "auto"))
+            add_event(105, p.uuid, bundle, 13, 14, 15)
+            active = (identity + wire.field_bytes(2, p.uuid)
+                      + wire.field_varint(12, content_id)
+                      + wire.field_bytes(13, "auto")
+                      + wire.field_varint(14, 1)
+                      + wire.field_bytes(15, str(uuid.uuid4()).upper()))
+            add_event(104, p.uuid, active, 17, 18, 19)
         z.writestr("index.events.pb", b"".join(
             wire.varint(len(r)) + r for r in events))
         z.writestr("schema.pb", wire.field_varint(1, schema))
@@ -1273,6 +1291,12 @@ def write_document(doc, path):
                       % len(papers))
     report.exact("images", "embedded as attachments with their "
                  "placement")
+    varied = sum(getattr(p, "varied_widths", 0)
+                 for p, _, _, _ in archive_pages)
+    if varied:
+        report.approx("widths", "%d stroke(s) with per-point widths are "
+                      "drawn at their mean; the exact widths ride in the "
+                      "sidecar" % varied)
     report.exact("strokes", "written as uniform-width paths")
     diamonds = sum(1 for p in pages for e in p["elements"]
                    if e.get("type") == "diamond"

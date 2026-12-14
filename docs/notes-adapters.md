@@ -149,7 +149,8 @@ Exports include a fresh document UUID in the notebook creation event,
 the schema version, events and indexes for page and attachment members,
 a per-page `search/<pageId>` record, `index.search.pb`, a
 `thumbnail.jpg`, the native layer/page/notebook envelope with CRDT
-clocks, and `bv41` ink frames. The first import
+clocks, `bv41` ink frames, and the kind-105/104 content-bundle events
+a native page carries. The first import
 attempt failed on a missing member; the current result is recorded in
 `notes-app-acceptance.md`.
 A connector variant the published

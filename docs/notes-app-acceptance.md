@@ -95,9 +95,31 @@ document and draw on the page.
 
 Content still did not appear. The app's own processed notes kept our
 stroke record, but the stroke body was in reach's old `bv4-` raw frame.
-The writer now emits the native `bv41` compressed frame. The app imported
-the `bv41` file and kept both the ink and text records; visual rendering
-of that file is the current check.
+The writer now emits the native `bv41` compressed frame, the version-2
+`tpl` layout, and the kind-105 and kind-104 content events. The app
+stores the objects with the same descriptor, item and `tpl` geometry as
+a native export.
+
+The remaining failure is not in the archive. Importing the app's **own
+native GoodNotes export** into the same app also produces empty pages,
+with the same log line for each page:
+
+```
+[GraphRender] Sending pending page 815F4AD0-... graphIds []
+[GraphRender] Sending pending page C50E2A25-... graphIds []
+```
+
+Every page of the native export gets an empty render graph, exactly as
+reach's pages do, and every imported page keeps `needs_index = 1` with
+`indexed_version = 0`. So this GoodNotes 7.2.0 install on macOS 26.2
+does not build a render graph for imported ink at all. The writer work
+above is structure-identical to the native export and to the app's own
+stored objects; the empty pages are an app-side limit in this
+environment, not a reach format defect.
+
+Repeating the check on a clean install, another machine, or after a
+reboot is the way to separate the two. Do not claim GoodNotes ink
+rendering until a native export also renders on that setup.
 
 Two environment notes for whoever repeats this:
 

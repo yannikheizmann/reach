@@ -189,7 +189,7 @@ def decode(raw):
 
 # ------------------------------------------------------------- writing
 
-_UNIFORM_SIG = "vuA(v)A(S(uu))A(S(uuuu))"
+_UNIFORM_SIG = "vuA(v)A(S(uu))A(S(uuuu))vA(f)"
 _PRESSURE_SIG = "vA(v)A(u)A(u)A(v)A(v)A(u)A(u)A(u)A(u)A(v)"
 
 
@@ -239,7 +239,7 @@ def encode_polyline(points, width):
         quads.append((cur[0], cur[1], nxt[0], nxt[1]))
         cur = nxt
     body = bytearray()
-    body += struct.pack("<H", 1)                 # v
+    body += struct.pack("<H", 2)                 # v (native strokes use 2)
     body += struct.pack("<f", float(width))
     body += struct.pack("<I", len(flags))
     for f in flags:
@@ -250,6 +250,9 @@ def encode_polyline(points, width):
     body += struct.pack("<I", len(quads))
     for cx, cy, ex, ey in quads:
         body += struct.pack("<ffff", cx, cy, ex, ey)
+    # native strokes always end with v=1 and an empty float array
+    body += struct.pack("<H", 1)
+    body += struct.pack("<I", 0)
     sig = _UNIFORM_SIG.encode("ascii")
     head = b"tpl\0" + struct.pack("<I", 8 + len(sig) + 1 + len(body))
     return head + sig + b"\0" + bytes(body)
