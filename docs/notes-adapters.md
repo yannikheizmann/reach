@@ -376,7 +376,7 @@ stroke, an arrow head two short strokes. Per-point channels, shape
 types, text, images, backgrounds and extra pages ask for the
 sidecar; a reach round trip restores them exactly.
 
-### sdocx (read)
+### sdocx (read, write)
 
 Samsung Notes: a zip with one `<uuid>.page` member per page. A page
 is a header (size, origin, flags, version) that ends at a declared
@@ -392,6 +392,14 @@ declared approximated. It names what it does not map: non-stroke
 object types (counted and listed), the document's string registry
 (so a highlighter is drawn as a pen of its colour and size), and
 page templates and backgrounds.
+
+Writing builds the same page tree: one `<page>.page` member per
+canonical page, a framed layer, and one stroke object per element.
+Shapes become their outlines, arrow heads two short curves, colours
+BGRA, and the pen size is chosen so the reference's pressure clamp
+shows the canonical width. Exact widths, shape types, text, images,
+page metadata and backgrounds ask for the sidecar; a reach round trip
+restores them exactly.
 
 ### The conformance kit
 
@@ -457,6 +465,7 @@ named `lost`.
 | jsoncanvas | note, frame, image, audio, video, file, arrow, text | no | none | none |
 | notability | freedraw, path, rectangle, ellipse, diamond, line, arrow as curves | no | none | none |
 | ntb | freedraw, path, rectangle, ellipse, diamond, line, arrow as curves | no | none | none |
+| sdocx | freedraw, path, rectangle, ellipse, diamond, line, arrow as strokes | no | none | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`

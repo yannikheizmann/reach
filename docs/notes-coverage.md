@@ -67,7 +67,7 @@ and what the goal is judged on:
 | SVG | read, write | print/export target and round-trip carrier |
 | Notability classic `.note` | read, write | handwritten pages |
 | Notability modern `.ntb` | read, write | handwritten pages |
-| Samsung Notes `.sdocx` | read | handwritten pages |
+| Samsung Notes `.sdocx` | read, write | handwritten pages |
 | reMarkable | read | e-ink pages |
 | Onyx Boox | read | e-ink pages |
 | Apple PencilKit | read | iPad pages |
@@ -83,13 +83,12 @@ inventory, fixtures and the preservation commit.
 
 ## Is every object transferable to every format?
 
-Today: 17 core adapters, all 17 read and 12 write. Five core
+Today: 17 core adapters, all 17 read and 13 write. Four core
 formats are read-only and cannot be a target yet:
 
 | read-only format | adapter | why it has no writer today |
 |---|---|---|
 | raster image | `image` | a writer means rasterizing a page; goal work |
-| Samsung Notes | `sdocx` | object tree and hashes writer is goal work |
 | reMarkable | `remarkable` | v6 scene writer is goal work |
 | Onyx Boox | `boox` | protobuf archive writer is goal work |
 | PencilKit | `pencilkit` | drawing writer is goal work |
@@ -106,7 +105,7 @@ is to give every core writer a payload or a sidecar.
 ### The element matrix
 
 `reach-notes matrix` writes fourteen canvas features through the
-twelve core writers that can read back and marks each cell `exact`,
+thirteen core writers that can read back and marks each cell `exact`,
 `approximate` or `declared`. `declared` means the element did not
 survive as that element and the fidelity report names it. No cell is
 `SILENT`.
@@ -115,20 +114,20 @@ Every element kind now reaches every core writer in some form:
 
 | feature | element carriers | count |
 |---|---|---|
-| freedraw, constant width | all twelve | 12/12 |
-| freedraw, per-point widths | all twelve | 12/12 |
-| closed path with fill | all twelve | 12/12 |
-| rectangle, ellipse, diamond | all twelve | 12/12 |
-| line | all twelve | 12/12 |
-| arrow | all twelve | 12/12 |
-| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability; Markdown carries the words as blocks | 12/12 in some form |
-| opacity below 100 | all twelve | 12/12 |
-| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability; Markdown carries it as an embed | 12/12 in some form |
-| one-point stroke | all twelve | 12/12 |
+| freedraw, constant width | all thirteen | 13/13 |
+| freedraw, per-point widths | all thirteen | 13/13 |
+| closed path with fill | all thirteen | 13/13 |
+| rectangle, ellipse, diamond | all thirteen | 13/13 |
+| line | all thirteen | 13/13 |
+| arrow | all thirteen | 13/13 |
+| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes; Markdown carries the words as blocks | 13/13 in some form |
+| opacity below 100 | all thirteen | 13/13 |
+| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes; Markdown carries it as an embed | 13/13 in some form |
+| one-point stroke | all thirteen | 13/13 |
 
 The matrix reads each file back through its adapter, so an element
 restored from a round-trip payload counts as carried. The element
-rows for text and image show eleven because Markdown carries those two
+rows for text and image show twelve because Markdown carries those two
 as blocks or embeds, not as elements; a later canvas write lays the
 blocks out again. There is no silent loss.
 
@@ -398,7 +397,7 @@ are the capabilities the registry reports.
 | remarkable | `.rm`, notebook folder | yes | no |
 | notability | `.note` (classic) | yes | yes |
 | ntb | `.ntb` (modern Notability) | yes | yes |
-| sdocx | `.sdocx` | yes | no |
+| sdocx | `.sdocx` | yes | yes |
 | boox | `.note` (zip plus `note_info`), `.boox` | yes | no |
 | pencilkit | `.pkdrawing` | yes | no |
 

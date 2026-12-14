@@ -63,7 +63,7 @@ Status vocabulary:
 | `.rm` | reMarkable v6 / Paper Pro | reverse-engineered, documented | yes | no | **read adapter** |
 | `.ntb` | Notability modern | reverse-engineered, documented | yes | yes | **adapter** |
 | `.note` | Notability classic | reverse-engineered, documented | yes | yes | **adapter** |
-| `.sdocx` | Samsung Notes | reverse-engineered, documented | yes | no | **read adapter** |
+| `.sdocx` | Samsung Notes | reverse-engineered, documented | yes | yes | **adapter** |
 | `.noteful` | Noteful | reverse-engineered, documented | no | no | **refused** |
 | `.sba`, `.sbn2` | Saber | open BSON | no | no | **archived** |
 | `.note` | Supernote | raster only, vector in progress | no | no | **refused** (raster) |
@@ -194,9 +194,9 @@ Tier 2 is documented reverse engineering with per-format specs, where
 a file changes hands as a native archive: **GoodNotes, Xournal++,
 Excalidraw, PDF, Notability (classic and modern), Samsung, reMarkable,
 Boox, PencilKit**. These are core adapters; GoodNotes, Xournal++,
-Excalidraw, PDF and both Notability formats write, the rest read.
-Noteful, OneNote, Supernote, MS-ISF and Nebo remain refused or goal
-work.
+Excalidraw, PDF, both Notability formats and Samsung Notes write,
+the rest read. Noteful, OneNote, Supernote, MS-ISF and Nebo remain
+refused or goal work.
 
 The archived tier-1 and tier-2 adapters (tldraw, draw.io, HTML, JEX,
 InkML, DOCX/ODT/RTF, EPUB, Wacom UIM, Saber) live on
@@ -208,8 +208,8 @@ Trilium, Tana, Capacities, Coda, Confluence**. They are not adapters;
 the way in is an export, usually PDF or markdown.
 
 The order of work is the core set: GoodNotes, PDF, Xournal++,
-Excalidraw and both Notability formats already read and write;
-Samsung, reMarkable, Boox and PencilKit read and need writers;
-OneNote, Supernote, Nebo and Noteful need readers and writers. The canonical model, fidelity
-policy and the round-trip payload are in place. The remaining work is
-named per format, not implied.
+Excalidraw, both Notability formats and Samsung Notes already read
+and write; reMarkable, Boox and PencilKit read and need writers;
+OneNote, Supernote, Nebo and Noteful need readers and writers. The
+canonical model, fidelity policy and the round-trip payload are in
+place. The remaining work is named per format, not implied.

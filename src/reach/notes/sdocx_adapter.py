@@ -20,7 +20,8 @@ import os
 import struct
 import zipfile
 
-from . import model
+from . import model, policy
+from ._draw import arrow_head_strokes, outline
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -141,8 +142,9 @@ def _events(b, i, count, compressed, tilt):
 class Sdocx(Adapter):
     name = "sdocx"
     extensions = (".sdocx", ".sdoc")
-    capabilities = ("read",)
-    draws = ()
+    capabilities = ("read", "write")
+    draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
+             "line", "arrow")
     blocks = False
     page_meta = ()
     backgrounds = ()
@@ -334,5 +336,150 @@ class Sdocx(Adapter):
                 "pen": {"kind": "pen" if tool != 4 else "eraser",
                         "highlighter": False}}
 
+
+    def write(self, doc, path):
+        report = Report(self.name)
+        doc = policy.prune(doc, self, report)
+        pages = doc["pages"]
+        members = []
+        total = 0
+        for pi, page in enumerate(pages, 1):
+            objects = []
+            for e in page["elements"]:
+                pts = outline(e)
+                if len(pts) < 2:
+                    continue
+                objects.append(_stroke_object(pts, e))
+                total += 1
+                if e["type"] == "arrow":
+                    for head in arrow_head_strokes(
+                            pts, e.get("strokeWidth")):
+                        if len(head) >= 2:
+                            objects.append(_stroke_object(head, e))
+                            total += 1
+            members.append(("page-%04d.page" % pi,
+                            _page_bytes(page["page"]["width"],
+                                        page["page"]["height"],
+                                        objects)))
+        if not total:
+            raise model.NoteError("Samsung Notes needs at least one "
+                                  "stroke")
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            for name, data in members:
+                z.writestr(name, data)
+            z.writestr("note.note", b"")
+            z.writestr("end_tag.bin", b"Document for S-Pen SDK")
+        report.exact("pages", "%d page(s), %d stroke object(s)"
+                     % (len(pages), total))
+        report.approx("width", "the visible stroke uses the reference's "
+                      "pressure clamp on the pen size")
+        channels = any(e.get("widths") or e.get("pressures")
+                       or e.get("tilts") for p in pages
+                       for e in p["elements"])
+        shaped = any(e["type"] not in ("freedraw", "path")
+                     or e.get("closed") for p in pages
+                     for e in p["elements"])
+        if channels or shaped:
+            report.needs_sidecar = True
+            report.approx("channels", "the page stores one pen size and "
+                          "pressure events; exact widths and shape types "
+                          "ride in the sidecar")
+        return report
+
+
+def _u16b(v):
+    return struct.pack("<H", int(v))
+
+
+def _u32b(v):
+    return struct.pack("<I", int(v))
+
+
+def _bfb(v=0):
+    if not v:
+        return b"\x00"
+    n = (v.bit_length() + 7) // 8
+    return bytes([n]) + v.to_bytes(n, "little")
+
+
+def _s8b(text):
+    raw = text.encode("utf-8")
+    return _u16b(len(raw)) + raw
+
+
+def _s16b(text):
+    raw = text.encode("utf-16-le")
+    return _u16b(len(raw) // 2) + raw
+
+
+def _base_frame():
+    fixed = _u32b(1) + _s8b("reach-base") + struct.pack("<q", 0)
+    fixed += struct.pack("<dddd", 0, 0, 20, 20)
+    fixed += _u32b(0) + b"\x00"
+    block = _u32b(0) + _bfb() + _bfb()
+    payload = _u16b(0) + block + fixed
+    return _u32b(len(payload) + 4) + payload
+
+
+def _stroke_frame(points, colour, pen_size):
+    fixed = _u16b(len(points))
+    for x, y in points:
+        fixed += struct.pack("<dd", float(x), float(y))
+    for _ in points:
+        fixed += struct.pack("<f", 0.5)
+    for k in range(len(points)):
+        fixed += _u32b(k * 16)
+    fixed += _u16b(2)              # S-Pen
+    flags = _bfb((1 << 2) | (1 << 3))
+    flex_offset = len(_u16b(1)) + 4 + len(_bfb()) + len(flags) \
+        + len(fixed)
+    flex = bytes([colour[2], colour[1], colour[0], 255]) \
+        + struct.pack("<f", float(pen_size))
+    block = _u32b(flex_offset) + _bfb() + flags
+    payload = _u16b(1) + block + fixed + flex
+    return _u32b(len(payload) + 4) + payload
+
+
+def _stroke_object(points, e):
+    payload = _base_frame() + _stroke_frame(
+        points, _rgb(e.get("strokeColor")), _pen_size(e))
+    return bytes([1]) + _u16b(0) + _u32b(len(payload) + 32) \
+        + payload + b"\x00" * 32
+
+
+def _rgb(value):
+    if not (isinstance(value, str) and value.startswith("#")
+            and len(value) == 7):
+        return (30, 30, 30)
+    try:
+        return tuple(int(value[i:i + 2], 16) for i in (1, 3, 5))
+    except ValueError:
+        return (30, 30, 30)
+
+
+def _pen_size(e):
+    # the reader computes width = pen_size * clamp(pressure, .4, .7);
+    # pressure is .5, so this pen size yields the visible width
+    return max(1.0, float(e.get("strokeWidth") or 2.0) / 0.5)
+
+
+def _layer_bytes(objects):
+    header = _u32b(0) + _bfb() + _bfb() + _u32b(1)
+    frame = _u32b(len(header) + 4) + header
+    return frame + _u32b(len(objects)) + b"".join(objects) \
+        + b"\x00" * 32
+
+
+def _page_bytes(width, height, objects):
+    header = _u32b(0) + _u32b(0) + _bfb() + _bfb()
+    header += _u32b(0) + _u32b(round(float(width))) \
+        + _u32b(round(float(height))) + _u32b(0) + _u32b(0)
+    header += _s16b("reach-page") + struct.pack("<q", 0) \
+        + _u32b(1) + _u32b(1)
+    page_end = len(header)
+    header = _u32b(page_end) + header[4:]
+    body = _layer_bytes(objects)
+    return header + _u16b(1) + _u16b(0) + body + b"\x00" * 32 \
+        + PAGE_END
 
 register(Sdocx())

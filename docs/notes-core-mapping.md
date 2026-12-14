@@ -110,14 +110,14 @@ Page: `layout` (`canvas` or `flow`), `page` size, `background`
 
 | vendor object | canonical | writer behaviour |
 |---|---|---|
-| page header | page size and ids | writer goal |
-| layer | `layer`, `z` | writer goal |
-| stroke object | `freedraw` with events, pressure, colour, pen size | writer goal |
-| compressed events | the same after fixed-point decoding | writer goal |
-| tool type | `pen.kind` | writer goal |
-| other object types | `opaque` | counted; payload |
-| string registry | pen names/highlighter identity | not read; payload |
-| page templates/backgrounds | `ruling`/`background` | not read; payload |
+| page header | page size and ids | writer implemented |
+| layer | `layer`, `z` | writer implemented: one layer per page |
+| stroke object | `freedraw` with events, pressure, colour, pen size | writer implemented |
+| compressed events | the same after fixed-point decoding | read; writer emits uncompressed |
+| tool type | `pen.kind` | writer implemented |
+| other object types | `opaque` | counted; sidecar restores |
+| string registry | pen names/highlighter identity | not read; sidecar keeps the document |
+| page templates/backgrounds | `ruling`/`background` | not read; sidecar keeps them |
 
 ### reMarkable v6
 
@@ -292,7 +292,8 @@ page-scoped canonical JSON; the reader restores it by id.
 | image | PNG `tEXt` or JPEG comment | writer goal; sidecar immediately |
 | classic Notability | sidecar | implemented |
 | modern Notability `.ntb` | sidecar | implemented |
-| Samsung, reMarkable, Boox, PencilKit | sidecar | writer goal; sidecar immediately |
+| Samsung Notes `.sdocx` | sidecar | implemented |
+| reMarkable, Boox, PencilKit | sidecar | writer goal; sidecar immediately |
 
 The fallback is implemented in `registry.save`: if a writer cannot
 embed the payload, `<output>.reachmeta.json` records the dropped
@@ -302,9 +303,9 @@ it is reliable when the pair travels together.
 
 ## 6. Gaps this inventory names
 
-- Five core formats have no writer: image, Samsung, reMarkable,
-  Boox, PencilKit. Both Notability formats now write and ask for the
-  sidecar when their visible form is partial.
+- Four core formats have no writer: image, reMarkable, Boox,
+  PencilKit. Both Notability formats and Samsung Notes now write and
+  ask for the sidecar when their visible form is partial.
 - Four core formats have no reader and no writer: OneNote,
   Supernote, Nebo, Noteful.
 - Every core writer now has a payload path: Markdown and SVG embed,
