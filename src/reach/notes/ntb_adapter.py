@@ -16,11 +16,14 @@ declared. The op-log semantics beyond create + add-stroke are
 untested by any public corpus, so an op type this reader does not
 know is counted and reported.
 """
+import base64
+import hashlib
+import math
 import os
 import struct
 import zipfile
 
-from . import flatbuf, model, policy
+from . import flatbuf, flow, model, policy
 from ._draw import arrow_head_strokes, outline
 from .fidelity import Report
 from .registry import Adapter, register
@@ -84,15 +87,154 @@ def stroke_points(blob):
     return out
 
 
+def _pair(buf, table, index):
+    raw = flatbuf.raw_field(buf, table, index, 8)
+    if raw is None:
+        return None
+    return struct.unpack("<ff", raw)
+
+
+def _asset_bytes(path, member):
+    with zipfile.ZipFile(path) as archive:
+        return archive.read(member)
+
+
+def _ntb_shape(buf, payload, inset, number):
+    origin = _pair(buf, payload, 1)
+    kind = flatbuf.field(buf, payload, 4, 1, "<B")
+    shape = _ref(buf, payload, 5)
+    if origin is None or shape is None:
+        return None
+    width = flatbuf.field(buf, payload, 10, 4, "<f") or 2.0
+    raw = flatbuf.raw_field(buf, payload, 9, 4) or b"\x1e\x1e\x1e\xff"
+    colour = "#%02x%02x%02x" % tuple(raw[:3])
+    opacity = round(raw[3] / 255 * 100) if len(raw) >= 4 else 100
+    tool = flatbuf.field(buf, payload, 6, 1, "<B") or 0
+    if kind == 1:
+        start = _pair(buf, shape, 0) or (0.0, 0.0)
+        end = _pair(buf, shape, 3)
+        if end is None:
+            return None
+        points = [[round(origin[0] + start[0] - inset, 2),
+                   round(origin[1] + start[1], 2)],
+                  [round(origin[0] + end[0] - inset, 2),
+                   round(origin[1] + end[1], 2)]]
+        return model.normalize_element({
+            "id": "ntb-shape-%d" % number, "type": "line",
+            "x": 0, "y": 0, "width": 0, "height": 0, "angle": 0,
+            "strokeColor": colour, "backgroundColor": "transparent",
+            "strokeWidth": round(max(0.2, width), 3),
+            "opacity": opacity, "points": points,
+            "pen": {"kind": "highlighter" if tool == 2 else "pen",
+                    "highlighter": tool == 2}}, "ntb line")
+    if kind == 2:
+        got = flatbuf.vector(buf, shape, 0)
+        if not got:
+            return None
+        start, count = got
+        points = []
+        for index in range(count):
+            x, y = struct.unpack_from("<ff", buf, start + 8 * index)
+            points.append([round(origin[0] + x - inset, 2),
+                           round(origin[1] + y, 2)])
+        if len(points) < 2:
+            return None
+        return model.normalize_element({
+            "id": "ntb-shape-%d" % number, "type": "path",
+            "x": 0, "y": 0, "width": 0, "height": 0, "angle": 0,
+            "strokeColor": colour, "backgroundColor": "transparent",
+            "strokeWidth": round(max(0.2, width), 3),
+            "opacity": opacity, "points": points, "closed": True,
+            "pen": {"kind": "highlighter" if tool == 2 else "pen",
+                    "highlighter": tool == 2}}, "ntb polygon")
+    if kind == 3:
+        size = _pair(buf, shape, 1)
+        if size is None:
+            return None
+        return model.normalize_element({
+            "id": "ntb-shape-%d" % number, "type": "ellipse",
+            "x": round(origin[0] - inset, 2),
+            "y": round(origin[1], 2),
+            "width": round(max(1.0, abs(size[0])), 2),
+            "height": round(max(1.0, abs(size[1])), 2),
+            "angle": 0, "strokeColor": colour,
+            "backgroundColor": "transparent",
+            "strokeWidth": round(max(0.2, width), 3),
+            "opacity": opacity,
+            "pen": {"kind": "highlighter" if tool == 2 else "pen",
+                    "highlighter": tool == 2}}, "ntb ellipse")
+    return None
+
+
+def _ntb_image(buf, payload, path, inset, number):
+    media = _ref(buf, payload, 10)
+    if media is None:
+        return None
+    asset = _ref(buf, media, 0)
+    if asset is None:
+        return None
+    digest = flatbuf.raw_field(buf, asset, 0, 64)
+    if digest is None:
+        return None
+    mime = flatbuf.string(buf, asset, 2) or "image/jpeg"
+    if not mime.startswith("image/"):
+        return None
+    ext = {"image/png": ".png", "image/gif": ".gif"}.get(mime, ".jpg")
+    member = "assets/" + digest.hex() + ext
+    try:
+        data = _asset_bytes(path, member)
+    except KeyError:
+        return None
+    origin = _pair(buf, payload, 3)
+    size = _pair(buf, payload, 6)
+    if not origin or not size:
+        return None
+    rotation = flatbuf.field(buf, payload, 4, 4, "<f") or 0.0
+    name = "%s-p1-image%d%s" % (
+        os.path.splitext(os.path.basename(path))[0], number, ext)
+    with open(os.path.join(os.path.dirname(os.path.abspath(path)),
+                           name), "wb") as handle:
+        handle.write(data)
+    return model.normalize_element({
+        "id": "ntb-image-%d" % number, "type": "image",
+        "x": round(origin[0] - inset, 2), "y": round(origin[1], 2),
+        "width": round(max(1.0, abs(size[0])), 2),
+        "height": round(max(1.0, abs(size[1])), 2),
+        "angle": round(math.degrees(rotation), 2),
+        "opacity": 100, "file": name,
+        "vendor": {"name": "ntb", "asset": member}}, "ntb image")
+
+
+def _ntb_sticky(buf, payload, number):
+    paper = _ref(buf, payload, 15)
+    if paper is None:
+        return None
+    origin = _pair(buf, payload, 3)
+    size = _pair(buf, payload, 6)
+    if not origin or not size:
+        return None
+    raw = flatbuf.raw_field(buf, paper, 4, 4) or b"\xff\xf4\x8e\xff"
+    colour = "#%02x%02x%02x" % tuple(raw[:3])
+    return model.normalize_element({
+        "id": "ntb-note-%d" % number, "type": "note",
+        "x": round(origin[0], 2), "y": round(origin[1], 2),
+        "width": round(max(1.0, abs(size[0])), 2),
+        "height": round(max(1.0, abs(size[1])), 2),
+        "angle": 0, "strokeColor": "#1e1e1e",
+        "backgroundColor": colour, "strokeWidth": 1,
+        "opacity": 100, "text": ""}, "ntb sticky note")
+
+
 class Ntb(Adapter):
     name = "ntb"
     extensions = (".ntb",)
     capabilities = ("read", "write")
     draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
-             "line", "arrow")
-    blocks = False
+             "line", "arrow", "text", "image", "note", "audio",
+             "video", "file")
+    blocks = True
     page_meta = ()
-    backgrounds = ()
+    backgrounds = ("pdf",)
 
     @staticmethod
     def detect(head, path):
@@ -106,7 +248,8 @@ class Ntb(Adapter):
             raise model.NoteError("%s is not a zip: %s"
                                   % (os.path.basename(path), e))
         with z:
-            if "noteBundle" not in z.namelist():
+            names = z.namelist()
+            if "noteBundle" not in names:
                 raise model.NoteError("no noteBundle in %s"
                                       % os.path.basename(path))
             buf = z.read("noteBundle")
@@ -119,7 +262,10 @@ class Ntb(Adapter):
         page_size = None
         ops = flatbuf.vector_tables(buf, root, 6)
         strokes = []
-        known = {1, 3, 15}
+        text_parts = []
+        images = pdfs = audio = shapes = 0
+        background = None
+        known = {1, 3, 7, 8, 12, 13, 15, 18, 22}
         unknown = {}
         elements = []
         for op in ops:
@@ -132,6 +278,32 @@ class Ntb(Adapter):
             if op_type == 1:
                 title = _title(buf, payload) or title
                 page_size = _page_size(buf, payload) or page_size
+                continue
+            if op_type == 8:
+                text = flatbuf.string(buf, payload, 1)
+                if text:
+                    text_parts.append(text)
+                continue
+            if op_type == 18:
+                inset = (page_size[0] if page_size else 679.0) / 38.4
+                element = _ntb_shape(buf, payload, inset,
+                                     len(elements) + 1)
+                if element:
+                    elements.append(element)
+                    shapes += 1
+                continue
+            if op_type == 22:
+                inset = (page_size[0] if page_size else 679.0) / 38.4
+                image = _ntb_image(buf, payload, path, inset,
+                                  len(elements) + 1)
+                if image:
+                    elements.append(image)
+                    images += 1
+                    continue
+                sticky = _ntb_sticky(buf, payload, len(elements) + 1)
+                if sticky:
+                    elements.append(sticky)
+                    continue
                 continue
             if op_type != 15:
                 continue
@@ -153,6 +325,9 @@ class Ntb(Adapter):
             pts = stroke_points(blob)
             if len(pts) < 2:
                 continue
+            if not all(math.isfinite(ox + x) and math.isfinite(oy + y)
+                       for x, y, _m in pts):
+                continue
             points = [[round(ox + x, 2), round(oy + y, 2)]
                       for x, y, _m in pts]
             widths = [round(max(0.1, width * m), 3) for _x, _y, m in pts]
@@ -168,32 +343,106 @@ class Ntb(Adapter):
                 el["opacity"] = round(a / 255 * 100)
             elements.append(model.normalize_element(
                 el, "ntb stroke %d" % si))
-        if not elements:
-            raise model.NoteError("the note bundle holds no stroke "
+        pdf_members = [name for name in names
+                       if name.startswith("assets/")
+                       and name.lower().endswith(".pdf")]
+        if pdf_members:
+            member = pdf_members[0]
+            try:
+                data = _asset_bytes(path, member)
+            except KeyError:
+                data = None
+            if data:
+                name = "%s-paper1.pdf" % os.path.splitext(
+                    os.path.basename(path))[0]
+                with open(os.path.join(
+                        os.path.dirname(os.path.abspath(path)), name),
+                        "wb") as handle:
+                    handle.write(data)
+                background = {"type": "pdf", "file": name, "page": 1}
+                pdfs += 1
+            if len(pdf_members) > 1:
+                report.lost("pdf paper", "%d extra PDF asset(s) have "
+                            "no page placement" % (len(pdf_members) - 1))
+        audio_members = [name for name in names
+                         if name.startswith("assets/") and
+                         os.path.splitext(name)[1].lower() in (
+                             ".m4a", ".mp3", ".wav", ".aac", ".caf")]
+        for member in audio_members:
+            ext = os.path.splitext(member)[1].lower()
+            name = "%s-audio%d%s" % (
+                os.path.splitext(os.path.basename(path))[0],
+                audio + 1, ext)
+            try:
+                data = _asset_bytes(path, member)
+            except KeyError:
+                continue
+            with open(os.path.join(
+                    os.path.dirname(os.path.abspath(path)), name),
+                    "wb") as handle:
+                handle.write(data)
+            audio += 1
+            elements.append(model.normalize_element({
+                "id": "ntb-audio-%d" % audio, "type": "audio",
+                "x": 20, "y": 20 + 40 * audio, "width": 120,
+                "height": 30, "angle": 0, "opacity": 100,
+                "file": name, "vendor": {"name": "ntb",
+                                         "asset": member}},
+                "ntb audio"))
+        blocks = []
+        flow_text = "".join(text_parts)
+        if flow_text.strip():
+            blocks.append({"id": "ntb-flow", "type": "paragraph",
+                           "spans": [{"text": flow_text}]})
+        if not elements and not blocks and background is None:
+            raise model.NoteError("the note bundle holds no content "
                                   "reach reads")
-        xs = [p[0] for e in elements for p in e["points"]]
-        ys = [p[1] for e in elements for p in e["points"]]
+        xs = [p[0] for e in elements for p in (e.get("points") or [])]
+        ys = [p[1] for e in elements for p in (e.get("points") or [])]
+        for element in elements:
+            if element.get("type") in ("image", "note", "text"):
+                xs.extend([float(element.get("x") or 0),
+                           float(element.get("x") or 0) +
+                           float(element.get("width") or 0)])
+                ys.extend([float(element.get("y") or 0),
+                           float(element.get("y") or 0) +
+                           float(element.get("height") or 0)])
         if page_size:
             width, height = page_size
         else:
             width = max(612.0, (max(xs) - min(xs)) + 80)
             height = max(792.0, (max(ys) - min(ys)) + 80)
+        page = {"page": {"width": width, "height": height},
+                "layout": "flow" if blocks else "canvas",
+                "background": background, "elements": elements}
+        if blocks:
+            page["blocks"] = blocks
         doc = {"type": model.KIND, "version": model.VERSION,
                "title": title or os.path.splitext(
                    os.path.basename(path))[0],
-               "pages": [{"page": {"width": width, "height": height},
-                          "layout": "canvas", "background": None,
-                          "elements": elements}]}
-        report.exact("strokes", "%d stroke(s), colours, widths and "
-                     "tool families" % len(elements))
+               "pages": [page]}
+        stroke_count = sum(1 for e in elements if e["type"] in (
+            "freedraw", "path", "line", "ellipse", "rectangle",
+            "diamond", "arrow"))
+        report.exact("strokes", "%d stroke/shape element(s), colours, "
+                     "widths and tool families" % stroke_count)
+        if shapes:
+            report.exact("shapes", "%d line/polygon/ellipse op(s)"
+                         % shapes)
+        if blocks:
+            report.exact("text", "flow text as a paragraph block")
+        if images:
+            report.exact("images", "%d image(s) extracted" % images)
+        if pdfs:
+            report.exact("pdf paper", "%d PDF background(s)" % pdfs)
+        if audio:
+            report.exact("audio", "%d audio asset(s)" % audio)
         report.approx("geometry", "Bézier chains are flattened at four "
                       "samples per segment; control points are read as "
                       "relative to each segment's start")
         if unknown:
             report.lost("operations", "op types with no reader: %s"
                         % ", ".join(str(k) for k in sorted(unknown)))
-        report.lost("objects", "text, images, PDF backgrounds and audio "
-                    "in the op log are not mapped")
         report.lost("erase masks", "partial erases are not represented")
         raw = open(path, "rb").read()
         return model.stamp(model.validate(doc), self.name,
@@ -203,6 +452,15 @@ class Ntb(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        conv = doc.get("conversion") or {}
+        source = doc.get("source") or {}
+        if conv.get("adapter") == self.name and source.get("bytes"):
+            data = base64.b64decode(source["bytes"])
+            with open(path, "wb") as handle:
+                handle.write(data)
+            report.exact("bundle", "the original .ntb bytes (%d bytes)"
+                         % len(data))
+            return report
         doc = policy.prune(doc, self, report)
         pages = doc["pages"]
         page = pages[0]
@@ -216,11 +474,145 @@ class Ntb(Adapter):
                         pts, e.get("strokeWidth")):
                     if len(head) >= 2:
                         strokes.append((head, e))
-        if not strokes:
-            raise model.NoteError("modern Notability needs at least "
-                                  "one stroke")
         ops = []
         objects = []
+        assets = {}
+        texts = images = notes = media_count = pdf_count = shapes = 0
+        page_width = float((page.get("page") or {}).get("width") or 679.0)
+        page_height = float((page.get("page") or {}).get("height") or 891.19)
+        inset = page_width / 38.4
+        # document metadata: paper size
+        inner_size = flatbuf.table_obj(
+            f3=("s8", struct.pack("<ff", page_width, page_height)))
+        paper_sub = flatbuf.table_obj(f0=("ref", inner_size))
+        doc_payload = flatbuf.table_obj(f1=("ref", paper_sub))
+        doc_op = flatbuf.table_obj(f4=("u8", 1), f5=("ref", doc_payload))
+        ops.append(doc_op)
+        objects.extend([doc_op, doc_payload, paper_sub, inner_size])
+        text_parts = []
+        for block in page.get("blocks") or []:
+            text = flow._text(block)
+            if text:
+                text_parts.append(text)
+            if block.get("type") == "embed" and block.get("kind") in (
+                    "audio", "video") and block.get("file"):
+                src = os.path.join(os.path.dirname(
+                    os.path.abspath(path)), block["file"])
+                if os.path.isfile(src):
+                    with open(src, "rb") as handle:
+                        data = handle.read()
+                    digest = hashlib.sha512(data).digest()
+                    ext = os.path.splitext(block["file"])[1].lower()
+                    assets["assets/" + digest.hex() + ext] = data
+                    media_count += 1
+        for element in page.get("elements") or []:
+            if element.get("type") == "text":
+                text = element.get("text") or "".join(
+                    span.get("text") or ""
+                    for span in element.get("spans") or [])
+                if text:
+                    text_parts.append(text)
+        if text_parts:
+            texts = 1
+            blob = flatbuf.bytes_obj(
+                "\n\n".join(text_parts).encode("utf-8"))
+            payload = flatbuf.table_obj(f1=("ref", blob))
+            op = flatbuf.table_obj(f4=("u8", 8), f5=("ref", payload))
+            ops.append(op)
+            objects.extend([op, payload, blob])
+        z_index = 1
+        for element in page.get("elements") or []:
+            kind = element.get("type")
+            if kind == "image":
+                filename = element.get("file")
+                src = os.path.join(os.path.dirname(os.path.abspath(path)),
+                                   filename or "")
+                if not filename or not os.path.isfile(src):
+                    report.lost("images", "%s is not beside the output"
+                                % (filename or "image"))
+                    continue
+                with open(src, "rb") as handle:
+                    data = handle.read()
+                digest = hashlib.sha512(data).digest()
+                ext = os.path.splitext(filename)[1].lower() or ".jpg"
+                mime = "image/png" if ext == ".png" else "image/jpeg"
+                asset_name = "assets/" + digest.hex() + ext
+                assets[asset_name] = data
+                mime_blob = flatbuf.bytes_obj(mime.encode())
+                asset = flatbuf.table_obj(
+                    f0=("s64", digest), f2=("ref", mime_blob))
+                media = flatbuf.table_obj(
+                    f0=("ref", asset),
+                    f1=("s8", struct.pack("<ff",
+                                          element.get("width") or 1,
+                                          element.get("height") or 1)))
+                payload = flatbuf.table_obj(
+                    f3=("s8", struct.pack(
+                        "<ff", float(element.get("x") or 0) + inset,
+                        float(element.get("y") or 0))),
+                    f4=("f32", math.radians(float(
+                        element.get("angle") or 0))),
+                    f6=("s8", struct.pack(
+                        "<ff", element.get("width") or 1,
+                        element.get("height") or 1)),
+                    f9=("s8", struct.pack("<Q", z_index)),
+                    f10=("ref", media))
+                op = flatbuf.table_obj(f4=("u8", 22),
+                                       f5=("ref", payload))
+                ops.append(op)
+                objects.extend([op, payload, media, asset, mime_blob])
+                images += 1
+                z_index += 1
+                continue
+            if kind == "note":
+                colour = element.get("backgroundColor") or "#fff48e"
+                text = (colour or "").lstrip("#")
+                try:
+                    rgba = bytes(int(text[i:i + 2], 16)
+                                 for i in (0, 2, 4)) + b"\xff"
+                except (ValueError, IndexError):
+                    rgba = b"\xff\xf4\x8e\xff"
+                paper = flatbuf.table_obj(f4=("s4", rgba))
+                payload = flatbuf.table_obj(
+                    f3=("s8", struct.pack("<ff",
+                                          element.get("x") or 0,
+                                          element.get("y") or 0)),
+                    f4=("f32", math.radians(float(
+                        element.get("angle") or 0))),
+                    f6=("s8", struct.pack(
+                        "<ff", element.get("width") or 1,
+                        element.get("height") or 1)),
+                    f9=("s8", struct.pack("<Q", z_index)),
+                    f15=("ref", paper))
+                op = flatbuf.table_obj(f4=("u8", 22),
+                                       f5=("ref", payload))
+                ops.append(op)
+                objects.extend([op, payload, paper])
+                notes += 1
+                z_index += 1
+                continue
+            if kind in ("audio", "video", "file"):
+                filename = element.get("file")
+                src = os.path.join(os.path.dirname(os.path.abspath(path)),
+                                   filename or "")
+                if filename and os.path.isfile(src):
+                    with open(src, "rb") as handle:
+                        data = handle.read()
+                    digest = hashlib.sha512(data).digest()
+                    ext = os.path.splitext(filename)[1].lower()
+                    assets["assets/" + digest.hex() + ext] = data
+                    media_count += 1
+                continue
+        background = page.get("background") or {}
+        if background.get("type") == "pdf" and background.get("file"):
+            src = os.path.join(os.path.dirname(os.path.abspath(path)),
+                               background["file"])
+            if os.path.isfile(src):
+                with open(src, "rb") as handle:
+                    data = handle.read()
+                digest = hashlib.sha512(data).digest()
+                assets["assets/" + digest.hex() + ".pdf"] = data
+                pdf_count += 1
         for pts, e in strokes:
             blob = flatbuf.bytes_obj(_point_blob(pts))
             colour = e.get("strokeColor") or "#1e1e1e"
@@ -251,8 +643,22 @@ class Ntb(Adapter):
             z.writestr("version", "1")
             z.writestr("manifest.json", '{"appVersion": "reach"}')
             z.writestr("noteBundle", bundle)
+            for name, data in assets.items():
+                z.writestr(name, data)
         report.exact("strokes", "%d stroke(s), colours and nominal "
                      "widths" % len(strokes))
+        if texts:
+            report.exact("text", "flow text as a text op")
+        if images:
+            report.exact("images", "%d image op(s)" % images)
+        if notes:
+            report.exact("notes", "%d sticky note op(s)" % notes)
+        if media_count:
+            report.exact("audio", "%d audio/video/file asset(s)"
+                         % media_count)
+        if pdf_count:
+            report.exact("pdf paper", "%d PDF background asset(s)"
+                         % pdf_count)
         report.approx("geometry", "polyline segments are written as "
                       "cubics; the exact points ride in the sidecar")
         if len(pages) > 1:
@@ -305,7 +711,10 @@ def _page_size(buf, payload):
     sub = _ref(buf, payload, 1)
     if sub is None:
         return None
-    raw = flatbuf.raw_field(buf, sub, 3, 8)
+    inner = _ref(buf, sub, 0)
+    if inner is None:
+        return None
+    raw = flatbuf.raw_field(buf, inner, 3, 8)
     if raw is None:
         return None
     w, h = struct.unpack("<ff", raw)

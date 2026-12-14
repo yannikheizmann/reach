@@ -27,6 +27,12 @@ def _text(block):
         return block.get("text") or ""
     if t == "math":
         return block.get("text") or ""
+    if t == "child-page":
+        return block.get("title") or ""
+    if t == "raw":
+        return block.get("text") or ""
+    if t == "embed":
+        return block.get("caption") or block.get("file") or ""
     if t == "list":
         out = []
         for item in block.get("items") or []:

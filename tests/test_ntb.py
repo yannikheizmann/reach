@@ -31,8 +31,31 @@ class Ntb(unittest.TestCase):
         self.assertEqual(ink["points"][-1][1], 100.0)
         caps = {(e["capability"], e["status"]) for e in report.entries}
         self.assertIn(("operations", "lost"), caps)
-        self.assertIn(("objects", "lost"), caps)
+        self.assertIn(("erase masks", "lost"), caps)
         self.assertIn(("geometry", "approx"), caps)
+
+    def test_text_images_notes_audio_and_pdf_paper(self):
+        path = os.path.join(self.tmp, "media.ntb")
+        shutil.copyfile(os.path.join(FIX, "media.ntb"), path)
+        doc, report = notes.load(path, "ntb")
+        page = doc["pages"][0]
+        self.assertEqual(page["background"]["type"], "pdf")
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, page["background"]["file"])))
+        self.assertIn("modern flow text",
+                      page["blocks"][0]["spans"][0]["text"])
+        kinds = {e["type"]: e for e in page["elements"]}
+        self.assertIn("image", kinds)
+        self.assertIn("note", kinds)
+        self.assertIn("audio", kinds)
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, kinds["image"]["file"])))
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, kinds["audio"]["file"])))
+        caps = {(entry["capability"], entry["status"])
+                for entry in report.entries}
+        for capability in ("text", "images", "pdf paper", "audio"):
+            self.assertIn((capability, "exact"), caps)
 
     def _doc(self):
         return model.validate({

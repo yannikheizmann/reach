@@ -138,6 +138,8 @@ def build(objects, root_obj):
                     size += _pad(size, 4) + 4
                 elif kind == "s8":
                     size += _pad(size, 4) + 8
+                elif kind == "s64":
+                    size += _pad(size, 4) + 64
             o.size = size + _pad(size, 4)
         elif o.kind == "vector":
             o.size = 4 + 4 * len(o.refs)
@@ -184,6 +186,8 @@ def build(objects, root_obj):
                     buf[o.pos + off:o.pos + off + 4] = value
                 elif kind == "s8":
                     buf[o.pos + off:o.pos + off + 8] = value
+                elif kind == "s64":
+                    buf[o.pos + off:o.pos + off + 64] = value
                 elif kind == "u16":
                     struct.pack_into("<H", buf, o.pos + off, value)
                 elif kind == "u32":
@@ -194,7 +198,7 @@ def build(objects, root_obj):
                     target = value
                     struct.pack_into("<I", buf, o.pos + off,
                                      target.pos - (o.pos + off))
-                off += align
+                off += 64 if kind == "s64" else align
     for o in ordered:
         if o.kind == "vector":
             buf[o.pos:o.pos + 4] = struct.pack("<I", len(o.refs))

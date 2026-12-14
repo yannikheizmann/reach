@@ -17,6 +17,11 @@ class Notability(unittest.TestCase):
         self.path = os.path.join(self.tmp, "archive.note")
         shutil.copyfile(os.path.join(FIX, "notability", "archive.note"),
                         self.path)
+        for name in ("photo.png", "paper.pdf"):
+            shutil.copyfile(os.path.join(FIX, name),
+                            os.path.join(self.tmp, name))
+        with open(os.path.join(self.tmp, "voice.m4a"), "wb") as handle:
+            handle.write(b"reach audio fixture")
 
     def _doc(self):
         return model.validate({
@@ -60,7 +65,58 @@ class Notability(unittest.TestCase):
         back, _ = notes.load(out, "notability")
         kinds = [e["type"] for e in back["pages"][0]["elements"]]
         self.assertTrue(kinds)
-        self.assertTrue(all(k == "freedraw" for k in kinds))
+        self.assertIn("freedraw", kinds)
+        self.assertIn("text", kinds)
+
+    def test_text_images_notes_audio_and_pdf_paper(self):
+        path = os.path.join(self.tmp, "media.note")
+        shutil.copyfile(os.path.join(FIX, "notability", "media.note"),
+                        path)
+        doc, report = notes.load(path, "notability")
+        page = doc["pages"][0]
+        self.assertEqual(page["background"]["type"], "pdf")
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, page["background"]["file"])))
+        self.assertEqual(page["blocks"][0]["spans"][0]["text"],
+                         "typed flow text")
+        kinds = {e["type"]: e for e in page["elements"]}
+        self.assertEqual(kinds["text"]["text"], "a text box")
+        self.assertEqual(kinds["note"]["backgroundColor"], "#fff48e")
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, kinds["image"]["file"])))
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, kinds["audio"]["file"])))
+        caps = {(entry["capability"], entry["status"])
+                for entry in report.entries}
+        for capability in ("text", "images", "pdf paper", "audio"):
+            self.assertIn((capability, "exact"), caps)
+
+    def test_a_reach_document_writes_text_images_notes_audio_and_paper(self):
+        doc = self._doc()
+        page = doc["pages"][0]
+        page["elements"].extend([
+            {"id": "i", "type": "image", "x": 40, "y": 300,
+             "width": 40, "height": 30, "file": "photo.png"},
+            {"id": "n", "type": "note", "x": 100, "y": 300,
+             "width": 80, "height": 40, "backgroundColor": "#fff48e",
+             "text": ""},
+            {"id": "a", "type": "audio", "x": 200, "y": 300,
+             "width": 80, "height": 30, "file": "voice.m4a"}])
+        page["background"] = {"type": "pdf", "file": "paper.pdf",
+                              "page": 1}
+        doc = model.validate(doc)
+        out = os.path.join(self.tmp, "objects.note")
+        notes.save(doc, out, "notability")
+        back, report = notes.load(out, "notability")
+        page = back["pages"][0]
+        kinds = {e["type"]: e for e in page["elements"]}
+        self.assertEqual(kinds["text"]["text"], "a note")
+        self.assertEqual(kinds["note"]["backgroundColor"], "#fff48e")
+        self.assertEqual(page["background"]["type"], "pdf")
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, kinds["image"]["file"])))
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, kinds["audio"]["file"])))
 
     def test_strokes_widths_and_translucent_colour(self):
         doc, report = notes.load(self.path, "notability")
@@ -72,8 +128,8 @@ class Notability(unittest.TestCase):
         self.assertEqual(els[1]["opacity"], 39)
         self.assertTrue(els[1]["pen"]["highlighter"])
         caps = {(e["capability"], e["status"]) for e in report.entries}
-        self.assertIn(("fractional widths", "lost"), caps)
-        self.assertIn(("objects", "lost"), caps)
+        self.assertIn(("fractional widths", "approx"), caps)
+        self.assertIn(("opaque channels", "approx"), caps)
 
 
 if __name__ == "__main__":
