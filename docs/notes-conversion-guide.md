@@ -90,17 +90,17 @@ and remaining checks.
 | Notion export folder / `.zip` | yes | yes | Markdown + CSV: pages, blocks, toggles, callouts, databases, page links |
 | `.enex` | yes | yes | Evernote: notes, tags, timestamps, resources extracted and re-embedded |
 | `.svg` | yes | yes | a print target: paths, shapes, text, images, arrow heads; reach's own SVG round-trips exactly through embedded metadata, foreign SVG reads approximately |
-| `.rm` | yes | yes | reMarkable v6: pages, strokes with stored widths, pressure, colours, templates as ruling; partial visible form asks for the sidecar |
-| Notability classic `.note` | yes | yes | zip + Session.plist: strokes, widths, colours; a partial visible form asks for the sidecar |
-| Onyx Boox `.note` | yes | yes | zip + note_info: strokes, widths, colours; partial visible form asks for the sidecar |
-| `.ntb` | yes | yes | modern Notability: FlatBuffers op log, Bézier strokes; partial visible form asks for the sidecar |
+| `.rm` | yes | yes | reMarkable v6: every page, strokes, root text, stored widths/pressure/colours, templates as ruling; layer labels are a named Meta limit |
+| Notability classic `.note` | yes | yes | zip + Session.plist: flow text, text boxes, images, sticky notes, audio, PDF paper, ink; fractional-width blob is Meta |
+| Onyx Boox `.note` | yes | yes | zip + note_info: layers, templates, cover/background/PDF/media resources, text and ink; charcoal/grain is Meta |
+| `.ntb` | yes | yes | modern Notability: text, images, sticky notes, audio, PDF paper, shapes and Bézier strokes; text-box positions/erase masks are Meta |
 | `.sdocx` | yes | yes | Samsung Notes: pages, layers, strokes, colours, pen sizes; partial visible form asks for the sidecar |
-| `.pkdrawing` | yes | yes | PencilKit: inks, strokes, per-point widths and pressure; partial visible form asks for the sidecar |
+| `.pkdrawing` | yes | yes | PencilKit: inks, strokes, per-point widths, pressure, azimuth and altitude; nib aspect/erase masks are Meta |
 | images (`.png`, `.jpg`, `.webp`) | yes | yes (`.png`) | read as a one-page note; written as a raster page with the document in a PNG text chunk |
-| `.one` | yes | yes | OneNote section: text, lists, tables, images, files and ink read; the writer emits a reach object-space subset plus a sidecar |
-| `.noteful`, `.nebo` | yes | yes | Noteful TLV ink and Nebo BINK v5 ink; text and the rest ride in the sidecar |
+| `.one` | yes | yes | OneNote section: formatting runs, links, note tags, lists, tables, images, files and ink; history separated; writer emits object-space subset plus sidecar |
+| `.noteful`, `.nebo` | yes | yes | Noteful ink/images/shapes/tapes/PDF paper and Nebo BINK ink/text/shape labels; unread records are Meta and same-format source re-emits exactly |
 | `.sdoc` | refused | no | the older Samsung format has no reader; export to PDF first (`.sdocx` is read) |
-| Supernote `.note` | yes | yes | SN_FILE_VER container: PNG layers with the document payload; RATTA_RLE and TOTALPATH declared |
+| Supernote `.note` | yes | yes | SN_FILE_VER container: PNG layers with the document payload; RATTA_RLE decoded; TOTALPATH/recognition are Meta with source preservation |
 
 What crosses families:
 

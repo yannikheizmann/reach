@@ -132,6 +132,23 @@ def _page_record(page_id, layer_id, template, position, files=()):
         _u8(9, 0, clock=True)])
 
 
+def _page_record_pdf(page_id, layer_id, pdf_id, pdf_page, position,
+                    files=()):
+    return Record([
+        _s(1, page_id),
+        _rec(2, [_s(0, layer_id),
+                 _field(2, 0x05, list(files), array=True),
+                 _field(3, 0x05, [], array=True)]),
+        _rec(4, [_field(0, 0x11, 1),
+                 _field(1, 0x21, PAGE_SIZE), _u8(2, 0),
+                 _i64(3, int(pdf_page)), _s(4, pdf_id),
+                 _i64(5, 0)], clock=True),
+        _s(5, position, clock=True),
+        _s(6, _uuid()),
+        _u8(7, 0, clock=True),
+        _u8(9, 0, clock=True)])
+
+
 def _document_record(doc_id, pages):
     layers = _ordered([], [])
     layers.fields[0] = _field(1, 0x12, [0], array=True)
@@ -307,6 +324,7 @@ class Noteful(Adapter):
                    for record in (page_list.get(0) or [])}
         pages = []
         images = []
+        pdfs = 0
         consumed = {"n:" + doc_id, "d:" + doc_id}
         cover = info.get(7) or Record([])
         if cover.get(1):
@@ -323,6 +341,34 @@ class Noteful(Adapter):
             kind = style.get(0) if style else 2
             size = style.get(1) if style else PAGE_SIZE
             template = style.get(6) if kind != 1 else None
+            background = None
+            if kind == 1:
+                pdf_id = style.get(4)
+                data = container.objects.get(pdf_id) if pdf_id else None
+                if isinstance(data, bytes) and data:
+                    name = "%s-p%d-paper.pdf" % (
+                        os.path.splitext(os.path.basename(path))[0],
+                        number)
+                    with open(os.path.join(
+                            os.path.dirname(os.path.abspath(path)),
+                            name), "wb") as handle:
+                        handle.write(data)
+                    background = {"type": "pdf", "file": name,
+                                  "page": int(style.get(3) or 0) + 1}
+                    pdfs += 1
+            elif kind == 2 and style.get(3):
+                image_id = style.get(3)
+                data = container.objects.get(image_id)
+                if isinstance(data, bytes) and data:
+                    ext = _magic_ext(data)
+                    name = "%s-p%d-paper%s" % (
+                        os.path.splitext(os.path.basename(path))[0],
+                        number, ext)
+                    with open(os.path.join(
+                            os.path.dirname(os.path.abspath(path)),
+                            name), "wb") as handle:
+                        handle.write(data)
+                    background = {"type": "image", "file": name}
             elements, opaque = [], []
             for layer_id in layer_ids:
                 if layer_id not in container.objects:
@@ -437,7 +483,8 @@ class Noteful(Adapter):
             page = {
                 "page": {"width": round(float(size[0]) / PAGE_SCALE, 2),
                          "height": round(float(size[1]) / PAGE_SCALE, 2)},
-                "layout": "canvas", "elements": elements,
+                "layout": "canvas", "background": background,
+                "elements": elements,
                 "frontmatter": {"notefulTitle": title}}
             if template in ("dot", "grid", "ruled", "blank"):
                 page["ruling"] = template
@@ -447,9 +494,9 @@ class Noteful(Adapter):
                      "blob": base64.b64encode(raw).decode("ascii")}
                     for raw in opaque]
             pages.append(page)
-            if kind == 1:
-                report.lost("pdf background", "page %d: Noteful PDF "
-                            "backgrounds are not rendered" % number)
+            if kind == 1 and background is None:
+                report.lost("pdf background", "page %d: the PDF "
+                            "background file is missing" % number)
         # Keep container objects this reader did not consume.
         leftovers = []
         for name, data in container.objects.items():
@@ -475,6 +522,8 @@ class Noteful(Adapter):
         if images:
             report.exact("images", "%d image element(s) extracted"
                          % len(images))
+        if pdfs:
+            report.exact("pdf paper", "%d PDF background(s)" % pdfs)
         if leftovers:
             report.approx("objects", "%d extra container object(s) kept "
                           "as opaque" % len(leftovers))
@@ -489,6 +538,15 @@ class Noteful(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        conv = doc.get("conversion") or {}
+        source = doc.get("source") or {}
+        if conv.get("adapter") == self.name and source.get("bytes"):
+            data = base64.b64decode(source["bytes"])
+            with open(path, "wb") as handle:
+                handle.write(data)
+            report.exact("container", "the original Noteful bytes "
+                         "(%d bytes)" % len(data))
+            return report
         doc_id = _uuid()
         cover_id = _uuid()
         objects = {}
@@ -496,6 +554,7 @@ class Noteful(Adapter):
         record_ids = []
         page_records = []
         templates = []
+        pdf_written = 0
         for number, page in enumerate(doc["pages"], 1):
             layer_id = _uuid()
             strokes = []
@@ -557,10 +616,24 @@ class Noteful(Adapter):
             record_ids.append(layer_id)
             template = page.get("ruling") or "dot"
             templates.append(template)
+            bg = page.get("background") or {}
+            position = _positions(len(doc["pages"]))[number - 1]
+            if bg.get("type") == "pdf" and bg.get("file"):
+                src = os.path.join(os.path.dirname(
+                    os.path.abspath(path)), bg["file"])
+                if os.path.isfile(src):
+                    pdf_id = _uuid()
+                    with open(src, "rb") as handle:
+                        objects[pdf_id] = handle.read()
+                    file_ids.append(pdf_id)
+                    page_records.append(_page_record_pdf(
+                        _uuid(), layer_id, pdf_id,
+                        max(0, int(bg.get("page") or 1) - 1),
+                        position, page_files))
+                    pdf_written += 1
+                    continue
             page_records.append(_page_record(
-                _uuid(), layer_id, template,
-                _positions(len(doc["pages"]))[number - 1],
-                page_files))
+                _uuid(), layer_id, template, position, page_files))
         first_thumb = page_records[0].get(6) if page_records else ""
         body_size = sum(len(value) for value in objects.values())
         objects["n:" + doc_id] = _serialize(_info_record(
@@ -603,6 +676,9 @@ class Noteful(Adapter):
         report.exact("ink", "%d stroke(s) as Noteful ink" % strokes)
         if images:
             report.exact("images", "%d image element(s)" % images)
+        if pdf_written:
+            report.exact("pdf paper", "%d PDF background(s)"
+                         % pdf_written)
         report.needs_sidecar = True
         report.approx("sidecar", "text, images, PDF backgrounds, page "
                       "fields and foreign objects ride in the sidecar")

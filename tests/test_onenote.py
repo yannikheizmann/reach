@@ -159,6 +159,31 @@ class OneNote(unittest.TestCase):
         self.assertIn(("ink", "exact"), caps)
         self.assertIn(("text", "exact"), caps)
 
+    def test_formatting_links_and_tags_round_trip(self):
+        doc = model.new_document("formatted")
+        page = doc["pages"][0]
+        page["layout"] = "flow"
+        page["tags"] = ["important"]
+        page["blocks"] = [{
+            "id": "p", "type": "paragraph",
+            "spans": [{"text": "bold link", "bold": True,
+                       "italic": True, "size": 18,
+                       "color": "#c0392b", "font": "Arial",
+                       "link": "https://example.com"}]}]
+        path = os.path.join(self.tmp, "formatted.one")
+        notes.save(model.validate(doc), path, "onenote")
+        os.remove(path + ".reachmeta.json")
+        back, report = notes.load(path, "onenote")
+        page = back["pages"][0]
+        self.assertEqual(page["tags"], ["important"])
+        span = page["blocks"][0]["spans"][0]
+        self.assertTrue(span["bold"])
+        self.assertTrue(span["italic"])
+        self.assertEqual(span["size"], 18.0)
+        self.assertEqual(span["color"], "#c0392b")
+        self.assertEqual(span["font"], "Arial")
+        self.assertEqual(span["link"], "https://example.com")
+
     def test_capabilities_now_include_a_writer(self):
         self.assertIn("write", notes.capabilities()["onenote"])
 

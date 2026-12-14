@@ -398,10 +398,11 @@ all-pairs matrix and fixtures.
 ## 7. Remaining vendor-reader mapping contract
 
 This is the object-level contract for the gaps named in
-`notes-vendor-gaps.md`. A row is not a claim that the reader exists
-yet; it is the decision the implementation must reach. "Meta" means
-the exact object is kept as `opaque`/`source` because the visible
-canonical model has no truthful element for it.
+`notes-vendor-gaps.md`. The closure status table there records what is
+now implemented and what remains a Meta limit. "Meta" means the exact
+object is kept as `opaque`/`source` because the visible canonical model
+has no truthful element for it, and same-format input re-emits the
+original bytes.
 
 ### Classic Notability `.note`
 

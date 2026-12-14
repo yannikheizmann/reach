@@ -61,6 +61,14 @@ def apply():
         return
     JCID._jcid_name_mapping.update(INK_JCIDS)
     PropertyID._property_id_name_mapping.update(INK_PROPERTIES)
+
+    def property_name(self):
+        value = self.value
+        if (value >> 31) & 1:
+            value &= 0x7FFFFFFF
+        return PropertyID._property_id_name_mapping.get(value, "Unknown")
+
+    PropertyID.get_property_name = property_name
     original_read = ObjectSpaceObjectStreamOfIDs.read
 
     def read(self):

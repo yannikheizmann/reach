@@ -15,6 +15,7 @@ background images, charcoal grain, rich-text formatting). Width for
 the constant pens is the stored thickness; the two variable pens use
 the published fits, declared approximated.
 """
+import base64
 import io
 import json
 import os
@@ -458,6 +459,15 @@ class Boox(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        conv = doc.get("conversion") or {}
+        source = doc.get("source") or {}
+        if conv.get("adapter") == self.name and source.get("bytes"):
+            data = base64.b64decode(source["bytes"])
+            with open(path, "wb") as handle:
+                handle.write(data)
+            report.exact("archive", "the original Boox bytes (%d bytes)"
+                         % len(data))
+            return report
         doc = policy.prune(doc, self, report)
         pages = doc["pages"]
         page_ids = [str(_uuid.uuid4()) for _ in pages]

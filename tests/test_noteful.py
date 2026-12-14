@@ -71,6 +71,29 @@ class Noteful(unittest.TestCase):
                 for entry in report.entries}
         self.assertIn(("ink", "exact"), caps)
 
+    def test_pdf_paper_round_trips_without_the_sidecar(self):
+        shutil.copyfile(os.path.join(
+            os.path.dirname(FIX), "paper.pdf"),
+            os.path.join(self.tmp, "paper.pdf"))
+        doc = model.new_document("Noteful PDF")
+        page = doc["pages"][0]
+        page["background"] = {"type": "pdf", "file": "paper.pdf",
+                              "page": 1}
+        page["elements"] = [
+            {"id": "s", "type": "freedraw", "x": 0, "y": 0,
+             "width": 0, "height": 0, "strokeColor": "#1e1e1e",
+             "backgroundColor": "transparent", "strokeWidth": 2,
+             "opacity": 100, "points": [[10, 10], [80, 80]]}]
+        out = os.path.join(self.tmp, "paper.noteful")
+        notes.save(model.validate(doc), out, "noteful")
+        os.remove(out + ".reachmeta.json")
+        back, report = notes.load(out, "noteful")
+        self.assertEqual(back["pages"][0]["background"]["type"], "pdf")
+        self.assertEqual(back["pages"][0]["background"]["page"], 1)
+        caps = {(entry["capability"], entry["status"])
+                for entry in report.entries}
+        self.assertIn(("pdf paper", "exact"), caps)
+
     def test_detection_is_the_container_magic(self):
         self.assertEqual(notes.registry.detect(self.path).name,
                          "noteful")

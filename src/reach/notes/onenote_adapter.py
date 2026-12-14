@@ -30,6 +30,8 @@ SECTION_GUID = bytes.fromhex("e4525c7b8cd8a74daeb15378d02996d3")
 TEXT_TYPES = ("jcidRichTextOENode",)
 IMAGE_TYPES = ("jcidImageNode",)
 FILE_TYPES = ("jcidEmbeddedFileNode",)
+REVISION_TYPES = ("jcidVersionHistoryContent", "jcidVersionHistoryMetaData",
+                  "jcidRevisionMetaData", "jcidVersionProxy")
 
 #: JCIDs and property ids used by the writer (MS-ONE / MS-ONESTORE).
 PAGE_NODE = 0x0006000B
@@ -58,6 +60,18 @@ INK_TRANSPARENCY = 0x0C003414
 INK_PEN_TIP = 0x0C003412
 INK_RASTER_OPERATION = 0x0C003413
 RICH_TEXT = 0x1C001C22
+TEXT_RUN_FORMATTING = 0x24001E13
+PARAGRAPH_STYLE_OBJECT = 0x0012004D
+BOLD = 0x08001C04
+ITALIC = 0x08001C05
+UNDERLINE = 0x08001C06
+STRIKETHROUGH = 0x08001C07
+FONT = 0x1C001C0A
+FONT_SIZE = 0x10001C0B
+FONT_COLOR = 0x14001C0C
+WZ_HYPERLINK_URL = 0x1C001E20
+NOTE_TAG = 0x00120043
+NOTE_TAG_LABEL = 0x1C003468
 
 X_GUID = _onenote_ink.X_GUID
 Y_GUID = _onenote_ink.Y_GUID
@@ -90,6 +104,8 @@ def _looks_garbled(text):
 
 
 def _decode(value, ascii_mode=False):
+    if isinstance(value, bool):
+        return ""
     if isinstance(value, bytes):
         try:
             return _clean(value.decode("utf-16-le" if not ascii_mode
@@ -277,6 +293,51 @@ def _title_of(page_id, order, objects, formatted):
             stack.extend(reversed(_references(
                 objects.get(current, {}).get("props") or {})))
     return ""
+
+
+def _uint(value):
+    if isinstance(value, int):
+        return value
+    if isinstance(value, bytes):
+        return int.from_bytes(value[:4].ljust(4, b"\x00"), "little")
+    return 0
+
+
+def _colour(value):
+    raw = _uint(value) & 0xFFFFFF
+    return "#%02x%02x%02x" % (raw & 0xFF, (raw >> 8) & 0xFF,
+                              (raw >> 16) & 0xFF)
+
+
+def _spans_for(obj, text, objects):
+    """One text node's formatting as canonical spans."""
+    refs = _props(obj).get("TextRunFormatting") or []
+    if not refs:
+        return [{"text": text}]
+    styled = objects.get(str(refs[0])) or {}
+    props = styled.get("props") or {}
+    span = {"text": text}
+    if props.get("Bold") is True:
+        span["bold"] = True
+    if props.get("Italic") is True:
+        span["italic"] = True
+    if props.get("Underline") is True:
+        span["underline"] = True
+    if props.get("Strikethrough") is True:
+        span["strike"] = True
+    size = _uint(props.get("FontSize"))
+    if size:
+        span["size"] = float(size)
+    colour = _uint(props.get("FontColor"))
+    if colour:
+        span["color"] = _colour(props.get("FontColor"))
+    font = _decode(props.get("Font"))
+    if font:
+        span["font"] = font
+    link = _decode(props.get("WzHyperlinkUrl"))
+    if link:
+        span["link"] = link
+    return [span]
 
 
 def _table(objs, start):
@@ -487,8 +548,31 @@ def _write_ink(writer, element):
         (INK_DATA, data)])
 
 
-def _write_text(writer, text):
-    return writer.add(RICH_TEXT_NODE, [(RICH_TEXT, _utf16(text))])
+def _write_text(writer, text, span=None):
+    props = [(RICH_TEXT, _utf16(text))]
+    if isinstance(span, dict) and len(span) > 1:
+        style = []
+        if span.get("bold"):
+            style.append((BOLD, True))
+        if span.get("italic"):
+            style.append((ITALIC, True))
+        if span.get("underline"):
+            style.append((UNDERLINE, True))
+        if span.get("strike"):
+            style.append((STRIKETHROUGH, True))
+        if span.get("size"):
+            style.append((FONT_SIZE, int(round(float(span["size"])))))
+        if span.get("color"):
+            style.append((FONT_COLOR, _colour_ref(span["color"])))
+        if span.get("font"):
+            style.append((FONT, _utf16(span["font"])))
+        if span.get("link"):
+            style.append((WZ_HYPERLINK_URL, _utf16(span["link"])))
+        if style:
+            ref = writer.add(PARAGRAPH_STYLE_OBJECT, style)
+            props.append((TEXT_RUN_FORMATTING,
+                          _onenote_store.Refs([ref])))
+    return writer.add(RICH_TEXT_NODE, props)
 
 
 def _write_page(section, writer, page, number, report, counters,
@@ -503,7 +587,9 @@ def _write_page(section, writer, page, number, report, counters,
                 text = "".join(span.get("text") or ""
                                for span in element.get("spans") or [])
             if text:
-                content.append(_write_text(writer, text))
+                content.append(_write_text(
+                    writer, text,
+                    (element.get("spans") or [None])[0]))
                 counters["text"] += 1
             continue
         if kind in ("freedraw", "path", "line", "arrow",
@@ -528,6 +614,8 @@ def _write_page(section, writer, page, number, report, counters,
         or (default_title if number == 1 else "") \
         or "Page %d" % number
     writer.add(PAGE_META, [(CACHED_TITLE, _utf16(title))])
+    for tag in page.get("tags") or []:
+        writer.add(NOTE_TAG, [(NOTE_TAG_LABEL, _utf16(tag))])
 
 
 def _write_section(doc, path, report):
@@ -549,7 +637,7 @@ class OneNote(Adapter):
     draws = ("freedraw", "path", "line", "arrow", "rectangle",
              "ellipse", "diamond", "text", "note")
     blocks = True
-    page_meta = ()
+    page_meta = ("tags",)
     backgrounds = ()
 
     @staticmethod
@@ -578,10 +666,15 @@ class OneNote(Adapter):
         formatted = {obj.get("identity"): obj for obj in props}
         page_ids = []
         section_title = ""
+        tag_labels = []
         for obj in props:
             if obj.get("type") == "jcidSectionMetaData":
                 section_title = _decode(
                     _props(obj).get("SectionDisplayName"))
+            if obj.get("type") == "jcidNoteTagSharedDefinitionContainer":
+                label = _decode(_props(obj).get("NoteTagLabel"))
+                if label and label not in tag_labels:
+                    tag_labels.append(label)
         for identity, obj in objects.items():
             if obj.get("type") == "jcidPageNode" and \
                     identity not in page_ids:
@@ -595,7 +688,8 @@ class OneNote(Adapter):
             if page_id:
                 _dfs, visited = _page_order(page_id, objects)
                 objs = [obj for obj in props
-                        if obj.get("identity") in visited]
+                        if obj.get("identity") in visited
+                        and obj.get("type") not in REVISION_TYPES]
                 order = [obj.get("identity") for obj in objs]
             else:
                 order, objs = list(objects), list(props)
@@ -705,13 +799,13 @@ class OneNote(Adapter):
                             "id": "onenote-text-%d-%d" % (
                                 number, len(blocks) + 1),
                             "type": "heading", "level": level,
-                            "spans": [{"text": text}]})
+                            "spans": _spans_for(obj, text, objects)})
                     else:
                         blocks.append({
                             "id": "onenote-text-%d-%d" % (
                                 number, len(blocks) + 1),
                             "type": "paragraph",
-                            "spans": [{"text": text}]})
+                            "spans": _spans_for(obj, text, objects)})
                 elif kind in IMAGE_TYPES:
                     p = _props(obj)
                     data = p.get("PictureContainer")
@@ -783,6 +877,8 @@ class OneNote(Adapter):
                 else {"oneNoteTitle": "Untitled"}}
             if ink_elements:
                 page["elements"] = ink_elements
+            if tag_labels:
+                page["tags"] = list(tag_labels)
             pages.append(page)
         if not any(p["blocks"] or p.get("elements") for p in pages):
             report.lost("content", "the section holds no text, images "
@@ -811,6 +907,11 @@ class OneNote(Adapter):
         if tables:
             report.exact("tables", "%d table(s) as table blocks"
                          % tables)
+        if tag_labels:
+            report.exact("note tags", "%d note tag label(s)"
+                         % len(tag_labels))
+        report.exact("revision history", "historical objects are "
+                     "excluded from current page content")
         page_size = any(
             _half_inches(((objects.get(identity) or {}).get("props")
                           or {}).get("PageWidth"), 0.0)

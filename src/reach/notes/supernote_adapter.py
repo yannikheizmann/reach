@@ -15,6 +15,7 @@ Writing emits a latest-signature container with one PNG layer per
 page, the page metadata that points at it, and the full document in
 the PNG payload.
 """
+import base64
 import os
 import re
 import struct
@@ -256,6 +257,15 @@ class Supernote(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        conv = doc.get("conversion") or {}
+        source = doc.get("source") or {}
+        if conv.get("adapter") == self.name and source.get("bytes"):
+            data = base64.b64decode(source["bytes"])
+            with open(path, "wb") as handle:
+                handle.write(data)
+            report.exact("notebook", "the original Supernote bytes "
+                         "(%d bytes)" % len(data))
+            return report
         original = model.validate(doc)
         doc = policy.prune(original, self, report)
         pages = doc["pages"]

@@ -67,3 +67,26 @@ lands. The initial choices are:
   opaque object.
 - The all-pairs, matrix, conformance and fuzz gates run after each
   format lands.
+
+## Closure status
+
+The inventory above is now implemented for the object kinds that have a
+truthful canonical target. The remaining entries are explicit Meta
+limits: the source bytes, opaque records or the full sidecar preserve
+them, and the report names them. No owner-app acceptance is claimed.
+
+| format | mapped now | Meta limits |
+|---|---|---|
+| classic Notability | flow text, text boxes, images, CanvasMediaObject sticky notes, Recordings audio, PDF paper, ink, style/force/altitude blobs | fractional-width blob has no per-stroke index in the sample; raw blob kept in `opaque` and re-emitted |
+| Notability `.ntb` | text ops, text boxes as flow text, image ops, sticky-note media, audio assets, PDF assets, line/polygon/ellipse shapes, ink | positioned text boxes lose their box in the visible bundle (sidecar keeps them); erase masks and op types 3/20 are named limits |
+| reMarkable v6 | root text, every `.content` page, SceneInfo, lines, known block types | named layer/group hierarchy has no sample; unknown block kinds are counted and source-preserved |
+| Boox | pageModel layer names, template JSON ruling, cover/background images, PDF paper, audio/video/file resources, text, strokes | charcoal grain is device texture; rich-text HTML is flattened to plain text |
+| PencilKit | strokes, widths, pressure, azimuth and altitude, ink colours | nib aspect and partial-erase masks have no sample/spec; extra pages ride in the sidecar |
+| Supernote | PNG payload layers and RATTA_RLE raster pages | `TOTALPATH` vectors and recognition text are opaque even in the public supernotelib work |
+| OneNote | text formatting runs, hyperlinks, note tags, tables, images, files, ink, page titles; revision history excluded | app acceptance of the writer is not claimed |
+| Noteful | images, shapes, tapes, PDF paper, ink, ruling; opaque container/element records | text-box and sticker record layouts have no public sample/field map; unknown element records are opaque |
+| Nebo | BINK strokes, recognized DIAGRAM text and shape labels, page extent | typed BDOM text, recognition beyond labels and math semantics have no public field model; page.bdom/index.bdom are opaque and same-format input re-emits the original bytes |
+
+Same-format input for all nine formats now re-emits the original bytes
+exactly when the document still carries its source. That is the
+metadata guarantee for every remaining unread vendor object.

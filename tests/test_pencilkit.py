@@ -30,7 +30,7 @@ class PencilKit(unittest.TestCase):
         self.assertEqual(ink["strokeColor"], "#000000")
         self.assertEqual(ink["pen"]["kind"], "pen")
         caps = {(e["capability"], e["status"]) for e in report.entries}
-        self.assertIn(("tilt channels", "lost"), caps)
+        self.assertIn(("nib aspect", "approx"), caps)
         self.assertIn(("erase masks", "lost"), caps)
 
     def _doc(self):
@@ -78,6 +78,28 @@ class PencilKit(unittest.TestCase):
         kinds = [e["type"] for e in back["pages"][0]["elements"]]
         self.assertTrue(kinds)
         self.assertTrue(all(k == "freedraw" for k in kinds))
+
+    def test_tilt_channels_round_trip_without_the_sidecar(self):
+        doc = model.new_document("tilt")
+        page = doc["pages"][0]
+        page["elements"] = [{
+            "id": "s", "type": "freedraw", "x": 0, "y": 0,
+            "width": 0, "height": 0, "strokeColor": "#123456",
+            "backgroundColor": "transparent", "strokeWidth": 2,
+            "opacity": 100,
+            "points": [[10, 20], [40, 50], [80, 30]],
+            "pressures": [0.2, 0.5, 0.8],
+            "azimuths": [0.1, -0.4, 0.7],
+            "tilts": [0.8, 0.4, 0.1]}]
+        out = os.path.join(self.tmp, "tilt.pkdrawing")
+        notes.save(model.validate(doc), out, "pencilkit")
+        os.remove(out + ".reachmeta.json")
+        back, report = notes.load(out, "pencilkit")
+        ink = back["pages"][0]["elements"][0]
+        self.assertEqual(ink["azimuths"], [0.1, -0.4, 0.7])
+        self.assertEqual(ink["tilts"], [0.8, 0.4, 0.1])
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("tilt channels", "exact"), caps)
 
     def test_detection_is_the_magic(self):
         self.assertEqual(notes.registry.detect(self.path).name,

@@ -300,20 +300,22 @@ it, so no width law is applied), keeps the rgba colour when the
 stroke carries one and otherwise maps the pen-colour enum to the
 public palette, keeps per-point pressures, skips eraser strokes and
 CRDT tombstones, reads the SceneInfo paper size (or the content
-extent when the page grows), and counts any block kind it does not
-read into an `objects` loss. A notebook folder is read through its
-`.content` (page order, template, deleted pages) and `.metadata`
-(visible name); a template becomes the page's ruling name, its drawn
-art is declared lost, as are layers and groups, which are flattened
-into paint order.
+extent when the page grows), maps root-text blocks to text, and
+counts any block kind it does not read by type. A notebook folder is
+read through its `.content` (page order, template, deleted pages) and
+`.metadata` (visible name); a template becomes the page's ruling
+name. Named layer/group labels have no sample; the reader preserves
+the source bytes and declares the flattening.
 
 Writing produces a v6 notebook folder: a `.content` page order with
 the ruling template, `.metadata`, and one `<uuid>.rm` page per
 canonical page. A stroke is a line block with per-point width and
 pressure, rgba colour, pen family and stored widths; shapes become
 their outlines, arrow heads two short curves. A single `.rm` path
-holds one page and asks for the sidecar; exact channels, shape types,
-text, images, metadata and extra pages ride there.
+holds one page and asks for the sidecar for exact channels, shape
+types, media and extra pages. Root text is written as a native
+root-text block; same-format `.rm` input re-emits the original
+bytes.
 
 ### notability (read, write)
 
@@ -322,20 +324,21 @@ NSKeyedArchiver plist whose `HandwritingObject` holds
 `curvespoints` (float32 x, y), `curvesnumpoints`, `curveswidth`,
 `curvescolors` (RGBA) and `numcurves`. All strokes go on one
 continuous page sized to the ink (Notability scrolls), translucent
-colours become opacity, and the per-point fractional-width blob is
-declared unread because its stroke mapping is not documented; text,
-PDF backgrounds, images and audio are declared not mapped. The
-modern `.ntb` export has its own adapter (`ntb`). Supernote's binary
-`.note` is refused with its route named (export PDF).
+colours become opacity. Flow text and text boxes become paragraph or
+text elements, ImageMediaObject and CanvasMediaObject become images or
+sticky notes, PDF files become page paper, and Recordings files become
+audio. The fractional-width blob has no per-stroke index in the
+sample; its raw bytes and the force/altitude/azimuth/style blobs are
+kept in `opaque` and re-emitted. The modern `.ntb` export has its own
+adapter (`ntb`). Supernote's binary `.note` is refused with its route
+named (export PDF).
 
 Writing builds the same archive: a title folder, a binary
 `Session.plist` with one curve per stroke (shapes as their outlines,
-an arrow head as two short curves), `metadata.plist`, and one
-continuous session. Per-point widths, pressure, shape types, text,
-images, page metadata and extra pages cannot be shown in the visible
-archive, so the writer asks for the full-document sidecar; a reach
-round trip restores them exactly. Without the sidecar the archive
-still reads as the visible strokes.
+an arrow head as two short curves), richText for flow text, media
+objects for text boxes/sticky notes/images, PDF paper and Recordings
+audio, plus `metadata.plist`. Exact per-point channels and extra pages
+ask for the sidecar; same-format input re-emits the original bytes.
 
 ### boox (read, write)
 
@@ -349,19 +352,22 @@ text). The reader follows the document's page order, keeps pressure
 and colour, maps the pen families, draws constant pens at their
 stored thickness, applies the published fits to fountain and marker
 (declared approximated), turns text boxes into text, and names what
-it does not map: page templates and background images (not in the
-file's reach), charcoal grain, and rich-text formatting. The `.note`
+it maps pageModel layer names, template JSON as ruling, resource
+cover/background images, PDF paper, audio/video/file resources and
+text. Charcoal grain is device texture and rich-text HTML is
+flattened, both declared. The `.note`
 extension is shared with Notability and Supernote, so detection
 reads the content: zip plus `note_info` here, zip plus
 `Session.plist` for Notability, and Supernote's binary signature
 refused with its route.
 
 Writing builds the same archive at the root: `note/pb/note_info`
-with title, page order and page size, one big-endian `#points` blob
-per page, and a nested shape zip with UUID, colour, thickness, pen
-type and text. Shapes become outline strokes and arrow heads two
-short curves. Exact widths, runs, shape types and page metadata ask
-for the sidecar; a reach round trip restores them exactly.
+with title, page order and page size, pageModel and template members,
+resource cover/background/paper/media files, one big-endian `#points`
+blob per page, and a nested shape zip with UUID, colour, thickness,
+pen type and text. Shapes become outline strokes and arrow heads two
+short curves. Exact widths, runs, shape types and extra metadata ask
+for the sidecar; same-format input re-emits the original bytes.
 
 ### pencilkit (read, write)
 
@@ -371,16 +377,16 @@ colour plus an ink id) and strokes in z-order, each with a path of
 control points. The path declares two channel bitmasks, per-point
 and constant, and the values follow in ascending bit order. reach
 reads location, size.width and force (pressure), keeps the ink's
-colour and per-point widths and pressures, and names the PencilKit
-channels it drops (azimuth, altitude, nib aspect) and the partial
-erase mask it cannot see: a partially erased stroke reads in full.
+colour and per-point widths and pressures, maps azimuth and altitude to `azimuths`
+and `tilts`, and names the nib aspect and partial-erase mask it cannot
+see: a partially erased stroke reads in full.
 
 Writing builds a drawing with one ink per colour and opacity, then
-one stroke per element whose path carries location and force per
-point plus a constant width. Shapes become outline strokes and arrow
-heads two short curves. Exact per-point widths, shape types, text,
-images and extra pages ask for the sidecar; a reach round trip
-restores them exactly.
+one stroke per element whose path carries location, force, azimuth
+and altitude per point plus a constant width. Shapes become outline
+strokes and arrow heads two short curves. Exact per-point widths,
+shape types, text, images and extra pages ask for the sidecar;
+same-format input re-emits the original bytes.
 
 ### ntb (read, write)
 
@@ -393,17 +399,19 @@ blob of fitted cubic Bézier chains with per-segment width
 multipliers, coordinates as f16 or f32. reach flattens each cubic at
 four samples per segment, keeps colour, widths and opacity, reads
 the title and page size when the document-metadata op is present,
-and declares what it does not map: op types with no reader (counted
-and named), text, images, PDF backgrounds, audio, and partial-erase
-masks. Control points are read as relative to each segment's start,
-which the report states as an inference.
+and maps text ops, text boxes as flow text, image ops, sticky-note
+media, audio and PDF assets, and line/polygon/ellipse shape ops.
+Unknown op types (3 and 20 in the sample) are counted and named;
+partial-erase masks and positioned text-box geometry are declared,
+with the source/sidecar preserving them. Control points are read as
+relative to each segment's start, which the report states as an
+inference.
 
-Writing builds the same op log with reach's FlatBuffers builder: one
-type-15 operation per stroke, a cubic point blob per polyline, tool,
-RGBA colour, width and origin. A free shape becomes its outline
-stroke, an arrow head two short strokes. Per-point channels, shape
-types, text, images, backgrounds and extra pages ask for the
-sidecar; a reach round trip restores them exactly.
+Writing builds the same op log with reach's FlatBuffers builder:
+document paper, text ops, image/sticky media ops, audio/PDF assets,
+type-15 stroke ops and shape ops. Per-point channels, positioned text
+boxes and extra pages ask for the sidecar; same-format input re-emits
+the original bytes.
 
 ### sdocx (read, write)
 
@@ -441,7 +449,8 @@ protocol and bitmap. reach reads PNG layers exactly when they carry
 the reach payload, treats a plain PNG layer as a page image, and
 decodes RATTA_RLE bitmaps into a page image (short and extended runs,
 the palette, and X2 grayscale). `TOTALPATH` vectors and recognition
-text are declared unread.
+text have no public decoder or sample; the source bytes are preserved
+and the report names them.
 
 Writing emits a latest-signature container with one page-sized PNG
 layer per page, the page and layer metadata that point at it, and the
@@ -470,17 +479,19 @@ codec is the ISF multibyte encoding with first-order deltas, stored
 dimension-major. A stroke becomes a `freedraw` element with pressure
 samples where the file carries them. Nested containers recurse with
 their parent offsets, and a path that cannot be read is counted and
-declared. Revision history is still replayed as content rather than
-separated, and that choice is declared. Detection is the section
-file-type GUID.
+declared. Rich-text formatting objects become spans with bold, italic,
+underline, strike, size, colour, font and hyperlink; note-tag
+containers become page tags. Revision-history objects are excluded
+from current page content. Detection is the section file-type GUID.
 
 The writer re-emits the original `.one` bytes when the document still
 carries its OneNote source, so a same-format round trip is exact.
 From another format it writes a reach object-space section: one page
 node per canonical page, a title metadata object, rich-text objects
-for text, and the InkContainer/InkDataNode/InkStrokeNode graph for
-freedraw and shaped strokes, with pressure, colour, width, opacity,
-pen tip and raster operation. The full canonical document rides in
+with formatting-run style objects and hyperlinks, note-tag objects,
+and the InkContainer/InkDataNode/InkStrokeNode graph for freedraw and
+shaped strokes, with pressure, colour, width, opacity, pen tip and
+raster operation. The full canonical document rides in
 the sidecar, because the visible section cannot carry every block,
 media object, page field or foreign opaque object. The writer targets
 the public object-space subset; opening it in the OneNote application
@@ -495,13 +506,17 @@ page holding `ink.bink`, `page.bdom`, `meta.json` and `style.css`.
 tag table naming brushes, `.STYLE` CSS and recognition spans. reach
 maps BINK strokes to `freedraw`: millimetres to points, force to
 pressure, the brush tag to width and `.STYLE` to colour, opacity and
-highlighter state. Page extent is millimetres. Unmapped zip members
-are kept as opaque page objects.
+highlighter state, and recognized DIAGRAM text/shape labels to text
+and shape elements. Page extent is millimetres. `page.bdom` and
+`index.bdom` and recognition/math data without a public field model
+are kept as opaque members; same-format input re-emits the original
+bytes.
 
-Writing emits BINK v5 with X/Y/F/T channels and a style tag per
-stroke. `page.bdom` and `index.bdom` are minimal reach-authored
-shells, not app-accepted documents. Text, images, blocks, page
-metadata, recognition and foreign objects ride in the sidecar.
+Writing emits BINK v5 with X/Y/F/T channels, a style tag per stroke
+and DIAGRAM tags for text and shapes. `page.bdom` and `index.bdom`
+are minimal reach-authored shells, not app-accepted documents. Other
+text, images, blocks, page metadata and foreign objects ride in the
+sidecar.
 Format facts are adapted from the MIT-licensed inkterop Nebo reader;
 the fixture is CC0.
 
@@ -513,12 +528,16 @@ points at pages; each page points at a layer whose ink stream is
 `f1 01` strokes and `f1 02` colour changes. reach maps strokes to
 `freedraw` (page units to points, RGBA and opacity, width,
 highlighter style), splits partial eraser masks into visible runs,
-maps paper templates to page ruling, and keeps unknown ink records
-and container objects as opaque page objects.
+maps paper templates to page ruling, image/shape/tape element records
+to images/shapes/rectangles, and PDF page records to a PDF background.
+Unknown element records, text boxes and stickers without a public
+field map are kept opaque; same-format input re-emits the original
+bytes.
 
-Writing emits a paper-template notebook with one layer per page and
-the same ink stream. Text, images, PDF backgrounds, arbitrary page
-fields and foreign objects ride in the sidecar. The container, TLV
+Writing emits a paper or PDF-page notebook with one layer per page,
+the same ink stream, image elements, PDF paper and opaque objects.
+Text boxes, stickers, arbitrary page fields and foreign objects ride
+in the sidecar. The container, TLV
 and ink codecs are vendored from the MIT-licensed
 `openninoor/noteful-mcp` project (`src/reach/notes/_noteful/`,
 license beside it); its `FORMAT.md` documents the format checked

@@ -15,6 +15,7 @@ declares what it does not carry: layer structure, group anchors,
 the template's drawn art (the ruling name is kept), and the exact
 palette when a stroke only names a pen colour.
 """
+import base64
 import json
 import os
 import struct
@@ -370,6 +371,16 @@ class Remarkable(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        conv = doc.get("conversion") or {}
+        source = doc.get("source") or {}
+        if conv.get("adapter") == self.name and source.get("bytes") and \
+                not os.path.isdir(path):
+            data = base64.b64decode(source["bytes"])
+            with open(path, "wb") as handle:
+                handle.write(data)
+            report.exact("page", "the original reMarkable bytes (%d bytes)"
+                         % len(data))
+            return report
         doc = policy.prune(doc, self, report)
         pages = doc["pages"]
         title = doc.get("title") or "reach notebook"

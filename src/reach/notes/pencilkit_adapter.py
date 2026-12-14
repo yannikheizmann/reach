@@ -15,6 +15,7 @@ size.width and force (pressure), keeps per-point widths and
 pressures, and declares what it drops (tilt channels, nib aspect,
 partial-erase masks).
 """
+import base64
 import os
 import struct
 
@@ -94,6 +95,11 @@ def _channel_value(name, raw):
         return value / 1000.0
     if name == "opacity":
         return value * 2 / 65535.0
+    if name == "azimuth":
+        return (2 * value / 65535.0) * 3.141592653589793 - \
+            3.141592653589793
+    if name == "altitude":
+        return (1 - value / 65535.0) * 3.141592653589793 / 2
     return value
 
 
@@ -183,6 +189,7 @@ class PencilKit(Adapter):
                         name, const_block[j:j + size])
                     j += size
             pts, widths, pressures = [], [], []
+            azimuths, altitudes = [], []
             k = 0
             per = {bit for bit in range(11) if per_mask >> bit & 1}
             stride = sum(CHANNELS[bit][1] for bit in per)
@@ -198,6 +205,12 @@ class PencilKit(Adapter):
                 force = values.get("force", constant.get("force"))
                 if force is not None:
                     pressures.append(round(float(force), 3))
+                azimuth = values.get("azimuth", constant.get("azimuth"))
+                if azimuth is not None:
+                    azimuths.append(round(float(azimuth), 4))
+                altitude = values.get("altitude", constant.get("altitude"))
+                if altitude is not None:
+                    altitudes.append(round(float(altitude), 4))
             if len(pts) < 1:
                 continue
             el = {"id": "pk-%d" % si, "type": "freedraw", "x": 0,
@@ -215,6 +228,10 @@ class PencilKit(Adapter):
                 el["widths"] = widths
             if len(pressures) == len(pts):
                 el["pressures"] = pressures
+            if len(azimuths) == len(pts):
+                el["azimuths"] = azimuths
+            if len(altitudes) == len(pts):
+                el["tilts"] = altitudes
             if per_mask & (1 << 0):
                 approx += 1
             elements.append(model.normalize_element(
@@ -234,9 +251,11 @@ class PencilKit(Adapter):
                           "elements": elements}]}
         report.exact("strokes", "%d stroke(s), ink colours, per-point "
                      "widths and pressure" % len(elements))
-        report.lost("tilt channels", "azimuth, altitude and the nib "
-                    "aspect are PencilKit-only; the ink keeps its "
-                    "geometry, width and pressure")
+        if any(e.get("tilts") or e.get("azimuths") for e in elements):
+            report.exact("tilt channels", "azimuth and altitude are "
+                         "kept as azimuths/tilts arrays")
+        report.approx("nib aspect", "the nib aspect channel is "
+                      "PencilKit-only and is not mapped")
         report.lost("erase masks", "PencilKit keeps a partial erase as a "
                     "per-stroke mask; a partially erased stroke would "
                     "read in full")
@@ -248,6 +267,15 @@ class PencilKit(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        conv = doc.get("conversion") or {}
+        source = doc.get("source") or {}
+        if conv.get("adapter") == self.name and source.get("bytes"):
+            data = base64.b64decode(source["bytes"])
+            with open(path, "wb") as handle:
+                handle.write(data)
+            report.exact("drawing", "the original PencilKit bytes "
+                         "(%d bytes)" % len(data))
+            return report
         doc = policy.prune(doc, self, report)
         pages = doc["pages"]
         page = pages[0]
@@ -278,6 +306,10 @@ class PencilKit(Adapter):
             f.write(MAGIC + struct.pack("<H", 1) + top)
         report.exact("strokes", "%d stroke(s), ink colour, width and "
                      "pressure" % len(strokes))
+        if any(e.get("tilts") and e.get("azimuths")
+               for e in page["elements"]):
+            report.exact("tilt channels", "azimuth and altitude arrays "
+                         "written per point")
         if len(pages) > 1:
             report.lost("pages", "%d page(s) beyond the first: one "
                         "drawing is one canvas" % (len(pages) - 1))
@@ -351,13 +383,26 @@ def _ink_msg(e):
 def _stroke_msg(points, e, ink_index):
     width = max(0.1, float(e.get("strokeWidth") or 1.0))
     forces = e.get("pressures") or []
+    azimuths = e.get("azimuths") or []
+    altitudes = e.get("tilts") or []
+    has_tilt = len(azimuths) == len(points) and \
+        len(altitudes) == len(points)
     per = (1 << 0) | (1 << 5)
+    if has_tilt:
+        per |= (1 << 6) | (1 << 7)
     const = (1 << 2) | (1 << 8)
     pts = b""
     for i, (x, y) in enumerate(points):
         force = forces[i] if i < len(forces) else 0.5
         pts += struct.pack("<ff", float(x), float(y)) + struct.pack(
             "<H", max(0, min(1000, int(round(float(force) * 1000)))))
+        if has_tilt:
+            az = max(0, min(65535, int(round(
+                (azimuths[i] + 3.141592653589793) /
+                (2 * 3.141592653589793) * 65535))))
+            alt = max(0, min(65535, int(round(
+                (1 - altitudes[i] / (3.141592653589793 / 2)) * 65535))))
+            pts += struct.pack("<HH", az, alt)
     consts = struct.pack("<f", width) + struct.pack("<H", 65535)
     path = _pb_bytes(1, b"P" * 16) + _pb_f64(2, 0.0) \
         + _pb_var(3, len(points)) + _pb_var(4, per) \

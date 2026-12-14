@@ -671,7 +671,9 @@ class PropertySet:
                             propertyVal = self.rgData[i].Data.hex()
                 else:
                     property_name_lower =  propertyName.lower()
-                    if 'time' in property_name_lower:
+                    if isinstance(self.rgData[i], bool):
+                        propertyVal = self.rgData[i]
+                    elif 'time' in property_name_lower:
                         if len(self.rgData[i]) == 8:
                             timestamp_in_nano, = struct.unpack('<Q', self.rgData[i])
                             propertyVal = str(PropertySet.parse_filetime(timestamp_in_nano))

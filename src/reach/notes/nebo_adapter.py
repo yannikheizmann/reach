@@ -572,6 +572,15 @@ class Nebo(Adapter):
 
     def write(self, doc, path):
         report = Report(self.name)
+        conv = doc.get("conversion") or {}
+        source = doc.get("source") or {}
+        if conv.get("adapter") == self.name and source.get("bytes"):
+            data = base64.b64decode(source["bytes"])
+            with open(path, "wb") as handle:
+                handle.write(data)
+            report.exact("container", "the original Nebo bytes (%d bytes)"
+                         % len(data))
+            return report
         pages = doc["pages"]
         page_ids = []
         objects = {}

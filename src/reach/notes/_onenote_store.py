@@ -95,11 +95,14 @@ def _property_set(properties):
     for item in references:
         out += _compact_id(item)
     out += struct.pack("<H", len(properties))
-    for property_id, _value in properties:
+    for property_id, value in properties:
+        kind = (property_id >> 26) & 0x1F
+        if kind == 2 and value:
+            property_id |= 0x80000000
         out += struct.pack("<I", property_id)
     for property_id, value in properties:
         kind = (property_id >> 26) & 0x1F
-        if kind == 1:
+        if kind in (1, 2):
             continue
         if kind in (8, 9):
             if kind == 9:
