@@ -72,6 +72,57 @@ def _page_keys(params):
     return sorted(pages)
 
 
+
+RLE_COLOURS = {
+    0x61: (0, 0, 0), 0x62: (255, 255, 255),
+    0x63: (157, 157, 157), 0x64: (201, 201, 201),
+    0x65: (255, 255, 255), 0x66: (0, 0, 0),
+    0x67: (157, 157, 157), 0x68: (201, 201, 201),
+}
+
+
+def _ratta_rle(data, width, height, x2=False):
+    """Decode a RATTA_RLE bitmap to RGB bytes."""
+    total = width * height
+    runs = []
+    i, held = 0, None
+    while i + 1 < len(data):
+        colour, length = data[i], data[i + 1]
+        i += 2
+        if length == 0xFF:
+            runs.append((colour, 16384))
+            held = None
+        elif length & 0x80:
+            if held is not None and held[0] == colour:
+                n = 1 + (length & 0x7F) \
+                    + (((held[1] & 0x7F) + 1) << 7)
+                runs.append((colour, n))
+                held = None
+            else:
+                if held is not None:
+                    runs.append((held[0],
+                                 ((held[1] & 0x7F) + 1) << 7))
+                held = (colour, length)
+        else:
+            if held is not None:
+                runs.append((held[0], ((held[1] & 0x7F) + 1) << 7))
+                held = None
+            runs.append((colour, length + 1))
+    if held is not None:
+        runs.append((held[0], ((held[1] & 0x7F) + 1) << 7))
+    out = bytearray(b"\xff" * (total * 3))
+    pos = 0
+    for colour, n in runs:
+        if pos >= total:
+            break
+        n = min(n, total - pos)
+        rgb = RLE_COLOURS.get(colour)
+        if rgb is None:
+            rgb = (colour, colour, colour) if x2 else (255, 255, 255)
+        out[pos * 3:(pos + n) * 3] = bytes(rgb) * n
+        pos += n
+    return bytes(out)
+
 class Supernote(Adapter):
     name = "supernote"
     extensions = (".note",)
@@ -110,9 +161,18 @@ class Supernote(Adapter):
             raise model.NoteError("unreadable footer in %s"
                                   % os.path.basename(path))
         fparams = _params(foot)
+        header_off = int(_first(fparams, "FILE_FEATURE", "0") or 0)
+        header = _read_block(raw, header_off) if header_off else None
+        hparams = _params(header) if header else {}
+        equipment = _first(hparams, "APPLY_EQUIPMENT", "")
+        width, height = ((1920, 2560) if equipment == "N5"
+                         else (1404, 1872))
+        signature = raw[4:24].decode("ascii", "replace")
+        x2 = signature >= "SN_FILE_VER_20230015"
         pages = []
         for number, off in _page_keys(fparams):
-            page = self._page(raw, off, number, path, report)
+            page = self._page(raw, off, number, path, report,
+                              width, height, x2)
             if page:
                 pages.append(page)
         if not pages:
@@ -126,14 +186,15 @@ class Supernote(Adapter):
                            os.path.basename(path), raw,
                            report.as_list()), report
 
-    def _page(self, raw, off, number, path, report):
+    def _page(self, raw, off, number, path, report,
+              width=1404, height=1872, x2=False):
         block = _read_block(raw, off)
         if block is None:
             return None
         params = _params(block)
         layer_off = int(_first(params, "MAINLAYER", "0") or 0)
         if not layer_off:
-            return {"page": {"width": 1404, "height": 1872},
+            return {"page": {"width": width, "height": height},
                     "layout": "canvas", "background": None,
                     "elements": []}
         layer = _read_block(raw, layer_off)
@@ -172,10 +233,24 @@ class Supernote(Adapter):
             return {"page": {"width": 1404, "height": 1872},
                     "layout": "canvas", "background": None,
                     "elements": []}
+        if protocol.upper() == "RATTA_RLE" or (bitmap and not
+                                               bitmap.startswith(b"\x89PNG")):
+            pixels = _ratta_rle(bitmap or b"", width, height, x2)
+            name = "%s-p%d-rle.png" % (
+                os.path.splitext(os.path.basename(path))[0], number)
+            with open(os.path.join(
+                    os.path.dirname(os.path.abspath(path)), name), "wb") as f:
+                f.write(png_bytes(width, height, pixels))
+            report.exact("raster", "page %d RATTA_RLE bitmap decoded"
+                         % number)
+            return {"page": {"width": width, "height": height},
+                    "layout": "canvas",
+                    "background": {"type": "image", "file": name},
+                    "elements": []}
         report.lost("layers", "page %d layer protocol %r is not read"
                     % (number, protocol or "unknown"))
         report.lost("vector", "page %d TOTALPATH is not read" % number)
-        return {"page": {"width": 1404, "height": 1872},
+        return {"page": {"width": width, "height": height},
                 "layout": "canvas", "background": None,
                 "elements": []}
 

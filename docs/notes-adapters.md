@@ -438,9 +438,10 @@ signature. Blocks are `[uint32 length][payload]`; the payload is
 the trailing `tail` and a final uint32 offset; it indexes the header,
 pages and styles. A page points at a layer; a layer names its
 protocol and bitmap. reach reads PNG layers exactly when they carry
-the reach payload, and treats a plain PNG layer as a page image.
-RATTA_RLE bitmaps, `TOTALPATH` vectors and recognition text are
-declared unread.
+the reach payload, treats a plain PNG layer as a page image, and
+decodes RATTA_RLE bitmaps into a page image (short and extended runs,
+the palette, and X2 grayscale). `TOTALPATH` vectors and recognition
+text are declared unread.
 
 Writing emits a latest-signature container with one page-sized PNG
 layer per page, the page and layer metadata that point at it, and the

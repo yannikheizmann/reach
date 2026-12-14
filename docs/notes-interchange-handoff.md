@@ -82,7 +82,7 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   but cross-format writing needs the revision-store port. A reader built on an unverified guess is
   worse than a clear refusal; the landscape doc names each format's
   public documentation and tier.
-- **288 tests** pass (was 181), including schema/model agreement, the
+- **290 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
   JSON Canvas, SVG and chains.
 
@@ -200,7 +200,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **288 tests**; the codec matrix and the conformance kit
+- The suite passes **290 tests**; the codec matrix and the conformance kit
   include all fourteen writers. Neither result certifies the app's rendering or
   editability.
 

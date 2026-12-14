@@ -5,6 +5,7 @@ import unittest
 
 from reach import notes
 from reach.notes import model
+from reach.notes import supernote_adapter as sn
 
 
 class Supernote(unittest.TestCase):
@@ -52,6 +53,52 @@ class Supernote(unittest.TestCase):
         self.assertIn(("round-trip metadata", "exact"), caps)
         caps = {(e["capability"], e["status"]) for e in read.entries}
         self.assertIn(("round-trip metadata", "exact"), caps)
+
+    def test_ratta_rle_short_runs_decode(self):
+        rgb = sn._ratta_rle(bytes([0x61, 2, 0x62, 5]), 8, 1)
+        self.assertEqual(len(rgb), 24)
+        self.assertEqual(rgb[:9], b"\x00" * 9)
+        self.assertEqual(rgb[9:], b"\xff" * 15)
+
+    def test_a_ratta_rle_layer_becomes_a_page_image(self):
+        width, height = 1404, 1872
+        rle = bytes([0x61, 9]) + bytes([0x62, 0xFF]) * 160
+        header = sn._encode([
+            ("FILE_TYPE", "NOTE"), ("APPLY_EQUIPMENT", "N6"),
+            ("FILE_ID", "reach-rle")])
+        out = bytearray(sn.PREFIX + sn.SIGNATURE)
+        out += sn._block(header)
+        bitmap_off = len(out)
+        out += sn._block(rle)
+        layer = sn._encode([
+            ("LAYERTYPE", "NOTE"), ("LAYERPROTOCOL", "RATTA_RLE"),
+            ("LAYERNAME", "MAINLAYER"), ("LAYERPATH", "0"),
+            ("LAYERBITMAP", str(bitmap_off))])
+        layer_off = len(out)
+        out += sn._block(layer)
+        page = sn._encode([
+            ("PAGEID", "rle-page"), ("MAINLAYER", str(layer_off))])
+        page_off = len(out)
+        out += sn._block(page)
+        footer = sn._encode([("FILE_FEATURE", str(sn.HEADER_OFF)),
+                             ("PAGE1", str(page_off))])
+        footer_off = len(out)
+        out += sn._block(footer) + b"tail" + bytes(
+            footer_off.to_bytes(4, "little"))
+        path = os.path.join(self.tmp, "rle.note")
+        with open(path, "wb") as f:
+            f.write(bytes(out))
+        doc, report = notes.load(path, "supernote")
+        page = doc["pages"][0]
+        self.assertEqual(page["page"], {"width": width, "height": height})
+        self.assertTrue(page["background"])
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.tmp, page["background"]["file"])))
+        raw = open(os.path.join(self.tmp, page["background"]["file"]),
+                   "rb").read()
+        self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"))
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("raster", "exact"), caps)
 
     def test_detection_reads_the_signature(self):
         out = os.path.join(self.tmp, "note.note")

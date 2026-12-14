@@ -268,7 +268,7 @@ do not show.
 | footer index, header | page order and page size | writer implemented |
 | page metadata | page, ruling slot and ids | writer implemented |
 | PNG layer | a raster page image | writer implemented: page-sized PNG with the full document payload |
-| RATTA_RLE layer | raster page | not decoded yet; declared |
+| RATTA_RLE layer | raster page | reader implemented (palette, short/extended runs, X2 grayscale) |
 | `TOTALPATH` vector strokes | `freedraw`/shapes | not decoded yet; declared |
 | recognition text, keywords, links | text/blocks | not decoded yet; sidecar keeps the document |
 
