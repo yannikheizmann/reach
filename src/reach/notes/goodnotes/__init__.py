@@ -14,7 +14,9 @@ kind-22 connectors, text as RTF boxes, images as attachments and
 the paper PDF as page paper.
 """
 import base64
+import hashlib
 import io
+import json
 import os
 import re
 import struct
@@ -31,6 +33,7 @@ from ..registry import Adapter, register
 from . import archive, lz4, tpl, wire
 
 _WIDTH_TO_UNITS = 12.0 / 11.0      # the uniform pen rule, inverted
+_PDF_TO_CANVAS = 11.0 / 6.0
 _SCHEMA = 24
 
 # A native export always carries thumbnail.jpg. GoodNotes regenerates it
@@ -61,6 +64,42 @@ def _paper_size(attachments, meta):
     return archive.pdf_page_size(data, meta.paper_page)
 
 
+def _canonical_digest(doc):
+    """Identify changes to the document independently of conversion logs."""
+    content = {k: v for k, v in doc.items() if k not in ("conversion", "source")}
+    raw = json.dumps(content, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _asset_digest(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(65536), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _native_archive(doc, path):
+    conversion = doc.get("conversion") or {}
+    native = conversion.get("goodnotes_native")
+    source = doc.get("source")
+    if (not isinstance(native, dict) or not isinstance(source, dict)
+            or conversion.get("adapter") != "goodnotes"):
+        return None
+    base = os.path.dirname(os.path.abspath(path))
+    try:
+        for name, digest in native["assets"].items():
+            asset = os.path.join(base, name)
+            if os.path.isfile(asset) and _asset_digest(asset) != digest:
+                return None
+        archive_bytes = base64.b64decode(source["bytes"], validate=True)
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        return None
+    if hashlib.sha256(archive_bytes).hexdigest() == conversion.get("source_sha256"):
+        return archive_bytes
+    return None
+
+
 def read_document(path):
     report = Report("goodnotes")
     z = archive.open_archive(path)
@@ -79,10 +118,14 @@ def read_document(path):
     attachments = {n.split("/")[-1]: z.read(n)
                    for n in names if n.startswith("attachments/")}
     pages, lost_text, lost_images, arrows_read = [], 0, 0, 0
+    native_pages = []
     texts_read = 0
     rich_read = 0
     flow_read = 0
     paper_files = {}
+    paper_names = {}
+    asset_digests = {}
+    image_counter = 0
     with open(path, "rb") as f:
         source = f.read()
     base = os.path.splitext(os.path.basename(path))[0]
@@ -93,15 +136,16 @@ def read_document(path):
             data = z.read(m.member)
         except KeyError:
             continue
-        img_counter = [0]
         base_out = os.path.splitext(os.path.basename(path))[0]
 
         def save_image(blob):
+            nonlocal image_counter
             ext = (".png" if blob[:8].startswith(b"\x89PNG")
                    else ".jpg" if blob[:2] == b"\xff\xd8"
                    else ".bin")
-            img_counter[0] += 1
-            fname = "%s-img%d%s" % (base_out, img_counter[0], ext)
+            image_counter += 1
+            fname = "%s-img%d%s" % (base_out, image_counter, ext)
+            asset_digests[fname] = hashlib.sha256(blob).hexdigest()
             with open(os.path.join(os.path.dirname(
                     os.path.abspath(path)), fname), "wb") as f:
                 f.write(blob)
@@ -125,8 +169,13 @@ def read_document(path):
         bg = None
         if m.paper and m.paper in attachments \
                 and attachments[m.paper].startswith(b"%PDF"):
-            fname = base + "-paper.pdf"
-            paper_files[fname] = attachments[m.paper]
+            fname = paper_names.get(m.paper)
+            if fname is None:
+                suffix = "-paper" if not paper_names else "-paper%d" % (
+                    len(paper_names) + 1)
+                fname = base + suffix + ".pdf"
+                paper_names[m.paper] = fname
+                paper_files[fname] = attachments[m.paper]
             bg = {"type": "pdf", "file": fname,
                   "page": m.paper_page + 1}
         elements = []
@@ -156,6 +205,9 @@ def read_document(path):
                         "points": pts,
                         "widths": widths,
                     }
+                    if s.kind != "pen":
+                        el["pen"] = {"kind": s.kind,
+                                     "highlighter": s.kind == "highlighter"}
                     hint = getattr(s, "shape", None)
                     if hint == "rect":
                         el["shape"] = "rectangle"
@@ -193,7 +245,10 @@ def read_document(path):
                                       2),
                 })
                 if tr.get("runs"):
-                    elements[-1]["runs"] = tr["runs"]
+                    elements[-1]["runs"] = [
+                        dict(run, size=round(run["size"] * scale, 3))
+                        if run.get("size") is not None else run
+                        for run in tr["runs"]]
                 if tr.get("flow"):
                     elements[-1]["flow"] = tr["flow"]
                 if tr.get("textBox"):
@@ -231,14 +286,21 @@ def read_document(path):
                                "height": round(size[1], 2)},
                       "background": bg, "elements": elements,
                       "opaque": opaque})
+        native_pages.append({"member": m.member, "count": len(elements),
+                             "blocks": 0,
+                             "canvas": list(canvas or size)})
     if not pages:
         raise archive.ArchiveError("the archive holds no pages")
-    doc = model.stamp({"type": model.KIND, "version": model.VERSION,
-                       "pages": pages}, "goodnotes",
+    document = {"type": model.KIND, "version": model.VERSION, "pages": pages}
+    title = archive.document_title(events)
+    if title:
+        document["title"] = title
+    doc = model.stamp(document, "goodnotes",
                       os.path.basename(path), source,
                       report.as_list())
     # the paper PDFs ride beside the document
     for fname, data in paper_files.items():
+        asset_digests[fname] = hashlib.sha256(data).hexdigest()
         with open(os.path.join(os.path.dirname(
                 os.path.abspath(path)), fname), "wb") as f:
             f.write(data)
@@ -278,6 +340,13 @@ def read_document(path):
     report.exact("source", "the archive is kept in the lossless "
                  "bucket")
     doc["conversion"]["report"] = report.as_list()
+    # App-authored schema-25 journals can carry objects we cannot rebuild.
+    # Record enough provenance to return the source when nothing changed.
+    if "schema.pb" in names and wire.first(z.read("schema.pb"), 1) == 25:
+        doc["conversion"]["goodnotes_native"] = {
+            "document": _canonical_digest(doc), "assets": asset_digests,
+            "pages": native_pages,
+        }
     return doc, report
 
 
@@ -413,6 +482,25 @@ def _point_msg(x, y):
     return wire.field_float(1, float(x)) + wire.field_float(2, float(y))
 
 
+def _scale_canvas_element(element, scale):
+    if scale == 1.0:
+        return element
+    out = dict(element)
+    for field in ("x", "y", "width", "height", "strokeWidth", "fontSize"):
+        if out.get(field) is not None:
+            out[field] *= scale
+    if out.get("points"):
+        out["points"] = [[x * scale, y * scale] for x, y in out["points"]]
+    if out.get("widths"):
+        out["widths"] = [w * scale for w in out["widths"]]
+    for field in ("runs", "spans"):
+        if out.get(field):
+            out[field] = [dict(r, size=r["size"] * scale)
+                          if r.get("size") is not None else r
+                          for r in out[field]]
+    return out
+
+
 def _shape_geometry(e, pts):
     """Geometry shared by a shape stroke and its fill."""
     kind = e.get("shape") if e.get("type") == "path" else e.get("type")
@@ -442,46 +530,6 @@ def _shape_geometry(e, pts):
                         for px, py in pts)
         geometry = wire.field_bytes(1, poly)
     return geometry
-
-
-def _signed_varint(v):
-    return int(v) & ((1 << 64) - 1)
-
-
-def _char_attrs(run):
-    """One run's character attributes: colour, size, font, weight
-    (bold at -30, regular at -60), italic, underline and strike."""
-    out = wire.field_bytes(3, _rgba_msg(run.get("color") or "#111111",
-                                       1.0))
-    size = run.get("size")
-    if size:
-        out += wire.field_float(40, float(size))
-    font = run.get("font")
-    if font:
-        out += wire.field_bytes(30, str(font).encode("utf-8"))
-    if run.get("italic"):
-        out += wire.field_varint(50, 1)
-    if run.get("underline"):
-        out += wire.field_varint(2, 1)
-    if run.get("strike"):
-        out += wire.field_varint(1, 1)
-    weight = -30 if run.get("bold") else -60
-    return out + wire.field_varint(60, _signed_varint(weight))
-
-
-def _paragraph_attrs(run):
-    """The run's paragraph style: list kind and alignment, when it
-    is the run that starts the paragraph."""
-    out = b""
-    kind = run.get("list")
-    if kind == "numbered":
-        out += wire.field_bytes(3, wire.field_varint(1, 1))
-    elif kind == "bullet":
-        out += wire.field_bytes(3, b"")
-    align = {"center": 2, "right": 3}.get(run.get("align"))
-    if align:
-        out += wire.field_varint(4, align)
-    return out
 
 
 def _rgb_parts(color):
@@ -562,7 +610,7 @@ def _flow_rtf(e, runs):
             + "".join(groups) + "\\par}")
 
 
-def _flow_body(oid, e):
+def _flow_records(page, oid, e):
     """A kind-12 flowing paragraph: the RTF in f3, its index in f13
     and its indent in f27, with no geometry."""
     runs = e.get("runs") or []
@@ -578,14 +626,18 @@ def _flow_body(oid, e):
         return None
     index = int(flow.get("index") or 0)
     indent = int(flow.get("indent") or 0)
-    return (wire.field_bytes(1, oid)
+    header = _header(page, oid) + wire.field_varint(10, 1)
+    version = wire.first(header, 2)
+    body = (wire.field_bytes(1, oid)
             + wire.field_bytes(2, b"")
             + wire.field_bytes(3, data)
             + wire.field_bytes(13, wire.field_bytes(
                 1, wire.field_varint(1, index)))
+            + wire.field_bytes(15, version)
             + wire.field_varint(25, 1)
             + wire.field_bytes(27, wire.field_varint(1, indent))
-            + wire.field_varint(28, 24))
+            + wire.field_varint(28, _SCHEMA))
+    return header, wire.field_bytes(12, body)
 
 
 def _marker_number(marker):
@@ -727,89 +779,65 @@ def _textbox_rtf(e, runs, lists, numbers=None):
         "\\red%d\\green%d\\blue%d;" % rgb
         for rgb in (colors or [(0, 0, 0)])) + "}"
     return ("{\\rtf1\\ansi\\ansicpg1252\\cocoartf2908"
+            "\\cocoatextscaling1\\cocoaplatform1"
             "{\\fonttbl" + font_table + "}" + color_table
             + "".join(lists or []) + "".join(parts) + "\\par}")
 
 
-def _textbox_body(oid, e, numbers=None, definitions=None):
-    """A kind-8 text box: placement matrix in f2 and its RTF in f3."""
-    runs = e.get("runs") or []
-    if not runs:
-        return None
+def _textbox_records(page, oid, e, numbers, definitions):
+    """A kind-8 text box with outer and padded text bounds."""
+    runs = e.get("runs") or e.get("spans") or [{
+        "text": e.get("text") or "", "size": e.get("fontSize") or 14,
+        "color": e.get("strokeColor") or "#111111",
+    }]
+    runs = [dict({"size": e.get("fontSize") or 14,
+                  "color": e.get("strokeColor") or "#111111"}, **run)
+            for run in runs]
     lists = _textbox_lists(e, definitions or {})
     rtf = _textbox_rtf(e, runs, lists, numbers)
-    if not rtf:
-        return None
     text = "".join(run.get("text") or "" for run in runs)
     size = float(runs[0].get("size") or e.get("fontSize") or 18.0)
     width = float(e.get("width") or 0) or \
         max(60.0, len(text) * size * 0.55)
     height = float(e.get("height") or 0) or \
         max(size, (text.count("\n") + 1) * size * 1.3)
-    matrix = (wire.field_bytes(
-        1, _point_msg(float(e.get("x") or 0),
-                      float(e.get("y") or 0)))
-        + wire.field_bytes(2, _point_msg(width, height)))
-    try:
-        data = rtf.encode("cp1252", "replace")
-    except UnicodeEncodeError:
-        return None
-    return (wire.field_bytes(1, oid)
-            + wire.field_bytes(2, matrix)
-            + wire.field_bytes(3, data))
+    x, y = e["x"], e["y"]
+    padding = max(0.0, min(10.0, (min(width, height) - 1) / 2))
+    bounds = (wire.field_bytes(1, _point_msg(x, y))
+              + wire.field_bytes(2, _point_msg(width, height)))
+    inner = (wire.field_bytes(1, _point_msg(x + padding, y + padding))
+             + wire.field_bytes(2, _point_msg(width - 2 * padding,
+                                             height - 2 * padding)))
+    header = _header(page, oid)
+    version = wire.first(header, 2)
+    identity = wire.field_float(1, 1.0) + wire.field_float(4, 1.0)
+    white = b"".join(wire.field_float(i, 1.0) for i in (1, 2, 3))
+    # Text-box defaults observed in native exports Test5–Test7.
+    body = (wire.field_bytes(1, oid)
+            + wire.field_bytes(2, bounds)
+            + wire.field_bytes(3, inner)
+            + wire.field_bytes(4, identity)
+            + wire.field_bytes(5, wire.field_bytes(1, version))
+            + wire.field_bytes(6, rtf.encode("cp1252", "replace"))
+            + wire.field_bytes(7, white)
+            + wire.field_bytes(9, white)
+            + wire.field_float(10, padding)
+            + wire.field_bytes(15, version)
+            + wire.field_bytes(18, wire.field_float(2, 5.0))
+            + wire.field_bytes(19, wire.field_float(4, 0.2))
+            + wire.field_bytes(20, ".tb-0")
+            + wire.field_bytes(21, b"")
+            + wire.field_varint(27, _SCHEMA))
+    return header, wire.field_bytes(8, body)
 
 
-def _rich_text_body(oid, e):
-    """A kind-21 text object: the runs in an Apple LZ4 frame of the
-    same shape a native export writes, with the placement in f20, the
-    content size in f32.f2, the defaults in f32.f5 and a zero
-    inset."""
-    runs = []
-    for run in e.get("runs") or []:
-        text = run.get("text")
-        if text is None:
-            continue
-        msg = (wire.field_bytes(1, str(text).encode("utf-8"))
-               + wire.field_bytes(2, _char_attrs(run)))
-        para = _paragraph_attrs(run)
-        if para:
-            msg += wire.field_bytes(3, para)
-        runs.append(wire.field_bytes(1, msg))
-    raw = b"".join(runs)
-    if not raw:
-        return None
-    frame = lz4.compress(raw)
-    first = (e.get("runs") or [{}])[0]
-    size = float(first.get("size") or e.get("fontSize") or 18.0)
-    text = "".join(str(r.get("text") or "") for r in e["runs"])
-    width = float(e.get("width") or 0) or \
-        max(60.0, len(text) * size * 0.55)
-    height = float(e.get("height") or 0) or \
-        max(size, (text.count("\n") + 1) * size * 1.3)
-    content = (wire.field_bytes(1, wire.field_bytes(2, frame))
-               + wire.field_bytes(2, _point_msg(width, height))
-               + wire.field_bytes(5, wire.field_bytes(
-                   1, _char_attrs(first)))
-               + wire.field_bytes(10, wire.field_float(1, 0.0)
-                                  + wire.field_float(2, 0.0)
-                                  + wire.field_float(3, 0.0)
-                                  + wire.field_float(4, 0.0)))
-    return (wire.field_bytes(1, oid)
-            + wire.field_bytes(20, wire.field_bytes(
-                1, _point_msg(float(e.get("x") or 0),
-                              float(e.get("y") or 0))))
-            + wire.field_bytes(32, content))
-
-
-def _ink_body(oid, points, width, widths=None):
-    # the uniform layout stores width * 11/12 (the reader brings it
-    # back); the pressure layout stores true canvas units
-    # Native strokes use the uniform layout; the newer pressure layout
-    # reach used to write is not one the app itself produces. A varied
-    # width becomes its mean here and the exact channel stays in the
-    # sidecar.
-    uniform = (sum(widths) / len(widths)) if widths else width
-    blob = tpl.encode_polyline(points, uniform * _WIDTH_TO_UNITS)
+def _ink_body(oid, points, width, widths=None, pencil=None):
+    # The reader applies the inverse of this width conversion.
+    if pencil is not None:
+        blob = tpl.encode_pencil(points, width, **pencil)
+    else:
+        uniform = (sum(widths) / len(widths)) if widths else width
+        blob = tpl.encode_polyline(points, uniform * _WIDTH_TO_UNITS)
     if blob is None:
         return None
     return (wire.field_bytes(1, oid)
@@ -850,29 +878,42 @@ def _stroke_records(p, e, pts, width, ws=None):
     """The records of one ink object: its header, its pen body, and
     the fill record that references it when it is filled."""
     oid = _oid(p, e)
+    pen = e.get("pen") or {}
+    kind = str(pen.get("kind") or "pen").lower()
+    highlighter = bool(pen.get("highlighter")) or kind == "highlighter"
+    style = b""
+    if highlighter:
+        style += wire.field_varint(5, 1)
+    elif kind == "pencil":
+        style += wire.field_varint(3, 5)
+    pencil = None
+    if kind == "pencil" and not highlighter:
+        pencil = {"azimuths": e.get("azimuths"),
+                  "altitudes": e.get("tilts"),
+                  "pressures": e.get("pressures")}
     if ws and (max(ws) - min(ws)) > 0.01:
         p.varied_widths += 1
-    body = _ink_body(oid, pts, width, ws)
+    body = _ink_body(oid, pts, width, ws, pencil=pencil)
     if body is None:
         return []
+    opacity = e.get("opacity")
     col = _rgba_msg(e.get("strokeColor") or "#111111",
-                    (e.get("opacity") or 100) / 100.0)
+                    (100 if opacity is None else opacity) / 100.0)
     shape_kind = (e.get("shape") if e.get("type") == "path"
                   else e.get("type"))
     native = shape_kind in ("rectangle", "ellipse", "diamond",
                             "polygon")
     geometry = _shape_geometry(e, pts) if native else None
-    body_extra = (wire.field_bytes(9, geometry + wire.field_float(15, width))
-                  if geometry else b"")
+    shape_body = geometry + wire.field_float(15, width) if geometry else b""
     header = _header(p, oid, cls=24)
     seq = p.seq
     clock = p.last_clock
-    body = (body + wire.field_bytes(4, col) + body_extra
+    body = (body + style + wire.field_bytes(4, col)
             + wire.field_bytes(6, b"")
             + wire.field_bytes(7, wire.field_bytes(
                 1, wire.field_varint(1, seq)
                 + wire.field_varint(2, p.next_clock())))
-            + wire.field_bytes(9, b"")
+            + wire.field_bytes(9, shape_body)
             + wire.field_bytes(15, wire.field_varint(1, 2)
                                + wire.field_varint(2, clock))
             + wire.field_bytes(20, b"")
@@ -904,6 +945,38 @@ def _stroke_records(p, e, pts, width, ws=None):
         out.append(_header(p, fid))
         out.append(wire.field_bytes(9, fbody))
     return out
+
+
+def _composed_stroke(p, element, points, width, widths):
+    """Use editable, constant-width ink pieces for an unverified tool."""
+    pen = (element.get("pen") or {}).get("kind")
+    pressure_tool = pen in ("marker", "brush", "fountain")
+    varied = widths and max(widths) - min(widths) > 0.01
+    if (element["type"] not in ("freedraw", "path") or element.get("closed")
+            or element.get("shape") or not (pressure_tool or varied)
+            or pen == "pencil"):
+        return None
+    fallback = dict(element, type="freedraw")
+    if pressure_tool:
+        fallback["pen"] = {"kind": "pen"}
+    if not varied:
+        return _stroke_records(p, fallback, points,
+                               widths[0] if widths else width)
+    pieces = []
+    for i, (a, b) in enumerate(zip(points, points[1:])):
+        if a == b:
+            continue
+        w0, w1 = widths[i:i + 2]
+        steps = 4 if abs(w1 - w0) > 0.25 else 1
+        for j in range(steps):
+            start, end = j / steps, (j + 1) / steps
+            segment = [[a[k] + (b[k] - a[k]) * t for k in (0, 1)]
+                       for t in (start, end)]
+            nib = w0 + (w1 - w0) * (start + end) / 2
+            pieces.append(_stroke_records(p, fallback, segment, nib))
+    if not pieces:
+        return _stroke_records(p, fallback, points[:2], width)
+    return [record for piece in reversed(pieces) for record in piece]
 
 
 def _elbow_of(pts):
@@ -960,7 +1033,8 @@ def _connector_records(p, e, pts):
     return out
 
 
-def write_document(doc, path):
+def write_document(doc, path, *, output_buffer=None, native_state=None,
+                   page_scales=None):
     report = Report("goodnotes")
     doc = flow.textualize(doc, report, notes_as="text")
     doc = policy.prune(doc, GoodNotes(), report)
@@ -968,12 +1042,17 @@ def write_document(doc, path):
     archive_pages = []
     lost_text = lost_paper = 0
     split_arrows = 0
-    lost_image_files = 0
+    expanded_dots = 0
+    image_placeholders = 0
     written_attachments = set()
-    rich_written = plain_written = flow_written = box_written = 0
+    plain_written = flow_written = box_written = 0
+    rich_as_box = 0
+    composed_ink = 0
     papers = {}            # paper uuid -> pdf bytes
     page_paper = {}        # page uuid -> (paper uuid, page)
-    author = uuid.uuid4().int & ((1 << 63) - 1)
+    blank_papers = set()
+    author = (native_state.author if native_state
+              else uuid.uuid4().int & ((1 << 63) - 1))
     base_dir = os.path.dirname(os.path.abspath(path))
     for page in pages:
         bg = page.get("background")
@@ -1017,6 +1096,7 @@ def write_document(doc, path):
         papers[pu] = _blank_paper_pdf(page["page"]["width"],
                                       page["page"]["height"])
         page_paper[id(page)] = (pu, 1)
+        blank_papers.add(pu)
     numbering = _list_numbering(pages)
     definitions = _list_definitions(pages)
     buf = io.BytesIO()
@@ -1024,7 +1104,13 @@ def write_document(doc, path):
         for pi, page in enumerate(pages):
             p = _Page()
             p.author = author
-            W, H = page["page"]["width"], page["page"]["height"]
+            if native_state:
+                p.used = native_state.used
+                p.seq = native_state.seq
+            paper_id, _ = page_paper[id(page)]
+            scale = (page_scales[pi] if page_scales is not None
+                     else 1.0 if paper_id in blank_papers else _PDF_TO_CANVAS)
+            W, H = (page["page"][axis] * scale for axis in ("width", "height"))
             records = []
             import base64
             for o in page.get("opaque") or []:
@@ -1050,90 +1136,69 @@ def write_document(doc, path):
             # the file lists objects topmost first; the reader
             # reverses to paint order, so write ours reversed
             for ei in reversed(range(len(page["elements"]))):
-                e = page["elements"][ei]
+                e = _scale_canvas_element(page["elements"][ei], scale)
                 if e.get("type") == "text":
                     oid = _oid(p, e)
                     if isinstance(e.get("flow"), dict):
-                        body = _flow_body(oid, e)
-                        if body is not None:
-                            records.append(_header(p, oid, cls=24))
-                            records.append(wire.field_bytes(12, body))
+                        paragraph = _flow_records(p, oid, e)
+                        if paragraph is not None:
+                            records.extend(paragraph)
                             flow_written += 1
                             continue
-                    if e.get("textBox"):
-                        body = _textbox_body(
-                            oid, e, numbering.get((pi, ei)),
-                            definitions)
-                        if body is not None:
-                            records.append(_header(p, oid, cls=24))
-                            records.append(wire.field_bytes(8, body))
-                            box_written += 1
-                            continue
-                    if e.get("runs"):
-                        native = _rich_text_body(oid, e)
-                        if native is not None:
-                            records.append(_header(p, oid, cls=35))
-                            records.append(wire.field_bytes(21, native))
-                            rich_written += 1
-                            continue
-                    plain_written += 1
-                    txt = e.get("text") or ""
-                    size = float(e.get("fontSize") or 14)
-                    color = e.get("strokeColor") or "#111111"
-                    c = color.lstrip("#")
-                    if len(c) == 3:
-                        c = "".join(ch * 2 for ch in c)
-                    r_, g_, b_ = (int(c[i:i + 2], 16)
-                                  for i in (0, 2, 4))
-                    body_rtf = (txt.replace("\\", "\\\\")
-                                .replace("{", "\\{")
-                                .replace("}", "\\}")
-                                .replace("\n", "\\par "))
-                    rtf = ("{\\rtf1\\ansi\\ansicpg1252\\deff0"
-                           "{\\fonttbl{\\f0\\fnil Helvetica;}}"
-                           "{\\colortbl;\\red%d\\green%d\\blue%d;}"
-                           "\\f0\\fs%d\\cf1 %s\\par}"
-                           % (r_, g_, b_, int(round(size * 2)),
-                              body_rtf)).encode("cp1252", "replace")
-                    point = lambda x, y: (wire.field_float(1, x)
-                                          + wire.field_float(2, y))
-                    width = float(e.get("width") or 0) or \
-                        max(40.0, len(txt) * size * 0.55)
-                    height = float(e.get("height") or 0) or \
-                        max(size, (txt.count("\n") + 1) * size * 1.3)
-                    matrix = (wire.field_bytes(
-                        1, point(float(e.get("x") or 0),
-                                 float(e.get("y") or 0)))
-                        + wire.field_bytes(2, point(width, height)))
-                    body = (wire.field_bytes(1, oid)
-                            + wire.field_bytes(2, matrix)
-                            + wire.field_bytes(3, rtf))
-                    records.append(_header(p, oid, cls=35))
-                    records.append(wire.field_bytes(8, body))
+                    records.extend(_textbox_records(
+                        p, oid, e, numbering.get((pi, ei)), definitions))
+                    if e.get("runs") or e.get("spans"):
+                        box_written += 1
+                        if not e.get("textBox"):
+                            rich_as_box += 1
+                            if any(run.get("list") for run in
+                                   e.get("runs") or e.get("spans") or []):
+                                report.needs_sidecar = True
+                    else:
+                        plain_written += 1
                     continue
                 if e.get("type") == "image":
                     src = os.path.join(base_dir, e.get("file") or "")
-                    if not os.path.isfile(src):
-                        lost_image_files += 1
-                    if os.path.isfile(src):
+                    try:
                         with open(src, "rb") as f:
                             blob = f.read()
+                    except OSError:
+                        blob = b""
+                    if not blob.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8",
+                                            b"%PDF-")):
+                        card = dict(e, type="rectangle", strokeWidth=1,
+                                    strokeColor="#626977",
+                                    backgroundColor="#f3f4f6")
+                        text = dict(e, id=e["id"] + "-label",
+                                    text="Image unavailable: " + os.path.basename(src),
+                                    strokeColor="#202124", fontSize=12 * scale)
+                        records.extend(_textbox_records(
+                            p, _oid(p, text), text, None, None))
+                        records.extend(_stroke_records(
+                            p, card, _element_points(card), 1))
+                        report.needs_sidecar = True
+                        image_placeholders += 1
+                    else:
                         au = str(uuid.uuid4()).upper()
                         z.writestr("attachments/" + au, blob)
                         oid = _oid(p, e)
                         header = (_header(p, oid)
                                   + wire.field_bytes(4, au))
-                        point = lambda x, y: (
-                            wire.field_float(1, x)
-                            + wire.field_float(2, y))
-                        matrix = (wire.field_bytes(
-                            1, point(float(e.get("x") or 0),
-                                     float(e.get("y") or 0)))
-                            + wire.field_bytes(
-                                2, point(float(e.get("width") or 1),
-                                         float(e.get("height") or 1))))
+                        x, y = e["x"], e["y"]
+                        w, h = e["width"], e["height"]
+                        size = wire.field_bytes(2, _point_msg(w, h))
+                        rect = wire.field_bytes(1, _point_msg(x, y)) + size
+                        centered = wire.field_bytes(
+                            1, _point_msg(x + w / 2, y + h / 2)) + size
+                        version = wire.first(header, 2)
                         body = (wire.field_bytes(1, oid)
-                                + wire.field_bytes(2, matrix))
+                                + wire.field_bytes(2, rect)
+                                + wire.field_bytes(3, centered)
+                                + wire.field_bytes(4, au)
+                                + wire.field_bytes(5, wire.field_bytes(
+                                    1, wire.field_varint(2, p.last_clock)))
+                                + wire.field_bytes(15, version)
+                                + wire.field_varint(18, _SCHEMA))
                         records.append(header)
                         records.append(wire.field_bytes(1, body))
                     continue
@@ -1148,6 +1213,7 @@ def write_document(doc, path):
                 if not pts:
                     continue
                 if len(pts) == 1:
+                    expanded_dots += 1
                     pts = [pts[0], [pts[0][0] + 0.01,
                                     pts[0][1] + 0.01]]
                 width = float(e.get("strokeWidth") or 1)
@@ -1156,9 +1222,17 @@ def write_document(doc, path):
                     ws = [max(0.05, float(w)) for w in e["widths"]]
                     if len(ws) != len(pts):
                         ws = None
-                records.extend(_stroke_records(p, e, pts, width, ws))
+                composed = _composed_stroke(p, e, pts, width, ws)
+                if composed is None:
+                    records.extend(_stroke_records(p, e, pts, width, ws))
+                else:
+                    records.extend(composed)
+                    composed_ink += 1
+                    report.needs_sidecar = True
             data = b"".join(
                 wire.varint(len(r)) + r for r in records)
+            if native_state:
+                native_state.seq = p.seq
             z.writestr("notes/" + p.uuid, data)
             archive_pages.append((p, W, H, page))
         for pu, data in papers.items():
@@ -1276,13 +1350,14 @@ def write_document(doc, path):
                      + wire.field_bytes(17, page_view(next_clock())))
             layer = (identity + wire.field_bytes(2, p.layer)
                      + wire.field_double(7, 29.333333333333332)
-                     + wire.field_bytes(8, _point_msg(W, H))
-                     + wire.field_bytes(9, _WHITE_TEMPLATE))
+                     + wire.field_bytes(8, _point_msg(W, H)))
             paper = page_paper.get(id(page_ref))
             if paper:
                 layer += wire.field_bytes(4, paper[0])
                 layer += wire.field_varint(5, paper[1])
                 layer += wire.field_varint(6, 1)
+                if paper[0] in blank_papers:
+                    layer += wire.field_bytes(9, _WHITE_TEMPLATE)
             layer += wire.field_bytes(
                 12, wire.field_double(1, 29.333333333333332)
                 + wire.field_bytes(2, stamp(next_clock())))
@@ -1341,7 +1416,9 @@ def write_document(doc, path):
     with zipfile.ZipFile(buf) as src:
         members = [(name, src.read(name)) for name in src.namelist()]
     members.sort(key=lambda item: (_member_rank(item[0]), item[0]))
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as out:
+    with zipfile.ZipFile(
+            output_buffer if output_buffer is not None else path,
+            "w", zipfile.ZIP_DEFLATED) as out:
         for name, data in members:
             out.writestr(name, data)
     foreign = sum(1 for p in pages for o in p.get("opaque") or []
@@ -1357,16 +1434,18 @@ def write_document(doc, path):
     if lost_text:
         report.lost("text", "%d unmapped text object(s) remain in "
                     "the opaque bucket" % lost_text)
-    if lost_image_files:
-        report.lost("images", "%d image file(s) were not beside the "
-                    "document" % lost_image_files)
-    if rich_written or box_written:
-        report.exact("text style", "%d text object(s) written as "
-                     "native styled text (%d run objects, %d text "
-                     "boxes) with bold, italic, underline, strike, "
-                     "per-run colour, size, font, list and alignment"
-                     % (rich_written + box_written, rich_written,
-                        box_written))
+    if image_placeholders:
+        report.approx("image placeholders", "%d image(s) were missing or "
+                      "unsupported and are shown as labelled boxes"
+                      % image_placeholders)
+    if box_written:
+        report.exact("text style", "%d styled RTF text box(es) with "
+                     "bold, italic, underline, strike, per-run colour, "
+                     "size and font" % box_written)
+    if rich_as_box:
+        report.approx("rich text layout", "%d rich text object(s) written "
+                      "as RTF text boxes; original rich list metadata "
+                      "is preserved in the sidecar when present" % rich_as_box)
     if plain_written:
         report.approx("text", "%d text element(s) written as Cocoa "
                       "RTF text boxes" % plain_written)
@@ -1385,14 +1464,20 @@ def write_document(doc, path):
     varied = sum(getattr(p, "varied_widths", 0)
                  for p, _, _, _ in archive_pages)
     if varied:
+        report.needs_sidecar = True
         report.approx("widths", "%d stroke(s) with per-point widths are "
                       "drawn at their mean; the exact widths ride in the "
                       "sidecar" % varied)
-    report.exact("strokes", "written as uniform-width paths")
+    if composed_ink:
+        report.approx("ink composition", "%d stroke(s) use ordinary ink "
+                      "pieces to represent their tool or width changes; the "
+                      "sidecar preserves the original strokes" % composed_ink)
+    report.exact("stroke paths", "written as GoodNotes ink geometry")
     diamonds = sum(1 for p in pages for e in p["elements"]
                    if e.get("type") == "diamond"
                    or e.get("shape") == "diamond")
     if diamonds:
+        report.needs_sidecar = True
         report.approx("shapes", "rectangles and ellipses as f9 "
                       "geometry; %d diamond(s) as polygon corner "
                       "points (the format has no diamond field)"
@@ -1400,9 +1485,12 @@ def write_document(doc, path):
     else:
         report.exact("shapes", "rectangles and ellipses as f9 "
                      "geometry, polygons as corner points")
-    report.approx("dots", "a one-point stroke is written as a "
-                  "hundredth-of-a-point segment")
+    if expanded_dots:
+        report.needs_sidecar = True
+        report.approx("dots", "%d one-point stroke(s) written as "
+                      "hundredth-of-a-point segments" % expanded_dots)
     if split_arrows:
+        report.needs_sidecar = True
         report.approx("arrows", "straight and elbow arrows as native "
                       "connectors; %d polyline arrow(s) keep their "
                       "leading legs as ink and their last as a "
@@ -1410,9 +1498,139 @@ def write_document(doc, path):
     else:
         report.exact("arrows", "arrows as native connectors (straight "
                      "or elbow) with the app's own head")
-    report.approx("lines", "a plain line is written as its stroke; a "
-                  "connector always carries the app's arrowhead")
+    if any(e["type"] == "line" for p in pages for e in p["elements"]):
+        report.needs_sidecar = True
+        report.approx("lines", "a plain line is written as its stroke; a "
+                      "connector always carries the app's arrowhead")
     report.exact("document", "index and event log written")
+    return report
+
+
+def _append_native_objects(doc, native, source, path):
+    """Encode additions through the normal writer, leaving source records intact."""
+    anchors = native.get("pages")
+    if not isinstance(anchors, list) or len(anchors) != len(doc["pages"]):
+        return None
+    original_pages, overlay_pages, scales = [], [], []
+    for page, anchor in zip(doc["pages"], anchors):
+        if not isinstance(anchor, dict):
+            return None
+        count, blocks = anchor.get("count"), anchor.get("blocks", 0)
+        canvas = anchor.get("canvas")
+        if (type(count) is not int or not 0 <= count <= len(page["elements"])
+                or type(blocks) is not int or not 0 <= blocks <= len(page["blocks"])
+                or not isinstance(canvas, list) or len(canvas) != 2
+                or not all(isinstance(v, (int, float)) and 0 < v < float("inf")
+                           for v in canvas)):
+            return None
+        original_pages.append(dict(page, elements=page["elements"][:count],
+                                   blocks=page["blocks"][:blocks]))
+        overlay_pages.append(dict(page=page["page"],
+                                  elements=page["elements"][count:],
+                                  blocks=page["blocks"][blocks:]))
+        scales.append(canvas[0] / page["page"]["width"])
+    if (_canonical_digest(dict(doc, pages=original_pages)) != native["document"]
+            or not any(p["elements"] or p["blocks"] for p in overlay_pages)):
+        return None
+    with zipfile.ZipFile(io.BytesIO(source)) as z:
+        names = z.namelist()
+        if len(set(names)) != len(names) or "index.events.pb" not in names:
+            return None
+        journal = z.read("index.events.pb")
+        events = wire.records(journal)
+        creation = next((wire.first(r, 30) for r in events
+                         if wire.first(r, 30)), b"")
+        author, owner = wire.first(creation, 13), wire.first(creation, 1)
+        if not isinstance(author, int) or not archive.uuid_of(owner):
+            return None
+        state = _Page()
+        state.author = author
+        for name in names:
+            if not name.startswith("notes/"):
+                continue
+            for record in wire.records(z.read(name)):
+                header = wire.parse(record)
+                uid = archive.uuid_of(header.get(1, [None])[0])
+                if uid:
+                    state.used.add(uid)
+                seq = header.get(9, [None])[0]
+                if isinstance(seq, int):
+                    state.seq = max(state.seq, seq - 40000)
+
+        staged = io.BytesIO()
+        report = write_document(model.new_document(pages=overlay_pages), path,
+                                output_buffer=staged, native_state=state,
+                                page_scales=scales)
+        updates, assets = {}, {}
+        with zipfile.ZipFile(staged) as additions:
+            note_paths = [wire.first(r, 2).decode("ascii") for r in wire.records(
+                additions.read("index.notes.pb"))]
+            if len(note_paths) != len(anchors):
+                return None
+            referenced = set()
+            for anchor, note_path in zip(anchors, note_paths):
+                payload = additions.read(note_path)
+                if not payload:
+                    continue
+                member = anchor.get("member")
+                if (not isinstance(member, str) or not member.startswith("notes/")
+                        or member not in names or member in updates):
+                    return None
+                updates[member] = payload + z.read(member)
+                for kind, _, body, _, _, _ in archive._parse_objects(payload):
+                    if kind == 1:
+                        uid = archive.uuid_of(body.get(4, [None])[0])
+                        if not uid:
+                            return None
+                        referenced.add(uid)
+            if referenced:
+                attachment_index = bytearray(z.read("index.attachments.pb")
+                                             if "index.attachments.pb" in names else b"")
+                for uid in sorted(referenced):
+                    member = "attachments/" + uid
+                    if member in names:
+                        return None
+                    blob = additions.read(member)
+                    assets[member] = blob
+                    entry = wire.field_bytes(1, uid) + wire.field_bytes(2, member)
+                    attachment_index += wire.varint(len(entry)) + entry
+                    # Register the new attachment against the source notebook,
+                    # rather than against the temporary encoder's notebook.
+                    stamp = int(time.time() * 1000)
+                    body = (wire.field_bytes(1, uid) + wire.field_bytes(2, uid)
+                            + wire.field_varint(5, len(blob))
+                            + wire.field_bytes(6, owner)
+                            + wire.field_double(10, stamp)
+                            + wire.field_bytes(11, str(uuid.uuid4()).upper())
+                            + wire.field_bytes(12, b"")
+                            + wire.field_varint(14, author)
+                            + wire.field_varint(15, stamp)
+                            + wire.field_varint(16, _SCHEMA))
+                    event = wire.field_bytes(1, uid) + wire.field_bytes(6, body)
+                    journal += wire.varint(len(event)) + event
+                updates["index.events.pb"] = journal
+                if "index.attachments.pb" in names:
+                    updates["index.attachments.pb"] = attachment_index
+                else:
+                    assets["index.attachments.pb"] = attachment_index
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as output:
+            output.comment = z.comment
+            for entry in z.infolist():
+                name = entry.filename
+                output.writestr(entry, updates[name] if name in updates
+                                 else z.read(entry))
+            for name, data in assets.items():
+                output.writestr(name, data)
+    # The staging report describes only the additions, not its dummy paper.
+    report.entries = [entry for entry in report.entries
+                      if entry["capability"] not in ("paper", "document")]
+    report.exact("source records", "original page, event and attachment "
+                 "records preserved; additions encoded on existing pages")
+    # Staging fragments use the staging page layout. Preserve the full
+    # edited canonical document when mappings need exact metadata.
+    if report.dropped:
+        report.dropped.clear()
+        report.needs_sidecar = True
     return report
 
 
@@ -1434,7 +1652,26 @@ class GoodNotes(Adapter):
         return read_document(path)
 
     def write(self, doc, path):
-        return write_document(model.validate(doc), path)
+        doc = model.validate(doc)
+        original = _native_archive(doc, path)
+        native = (doc.get("conversion") or {}).get("goodnotes_native")
+        if original is not None and native["document"] == _canonical_digest(doc):
+            with open(path, "wb") as handle:
+                handle.write(original)
+            report = Report(self.name)
+            report.exact("source archive", "original GoodNotes archive "
+                         "preserved byte-for-byte")
+            return report
+        if original is not None:
+            overlay = _append_native_objects(doc, native, original, path)
+            if overlay is not None:
+                return overlay
+        report = write_document(doc, path)
+        if native:
+            report.approx("native archive rebuild",
+                          "the document or its assets changed; the export "
+                          "does not preserve every native record verbatim")
+        return report
 
 
 register(GoodNotes())

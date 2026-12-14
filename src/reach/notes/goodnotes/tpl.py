@@ -14,6 +14,7 @@ Four layouts occur; this module reads all of them and writes the
 uniform one (`vuA(v)A(S(uu))A(S(uuuu))`), which every reader
 understands and which carries a constant width per stroke.
 """
+import math
 import struct
 
 UNIFORM_WIDTH_FACTOR = 11.0 / 12.0
@@ -191,6 +192,42 @@ def decode(raw):
 
 _UNIFORM_SIG = "vuA(v)A(S(uu))A(S(uuuu))vA(f)"
 _PRESSURE_SIG = "vA(v)A(u)A(u)A(v)A(v)A(u)A(u)A(u)A(u)A(v)"
+_PENCIL_SIG = ("vuA(v)A(S(uuuuu))A(S(uuuuuuuuuuu))"
+               "A(S(uu))A(v)A(S(uu))A(S(uuuu))A(u)")
+
+
+def encode_pencil(points, width, azimuths=None, altitudes=None,
+                  pressures=None):
+    """The pencil layout: a 5-float anchor and 11-float segment pairs
+    carrying x, y, azimuth, altitude and pressure per point."""
+    pts = [(float(x), float(y)) for x, y in points]
+    n = len(pts)
+    if n < 2:
+        return None
+    az = azimuths if azimuths and len(azimuths) == n else [0.0] * n
+    alt = altitudes if altitudes and len(altitudes) == n else [math.pi / 2] * n
+    pr = pressures if pressures and len(pressures) == n else [0.5] * n
+    flags = [0] + [1] * (n - 1)
+    body = bytearray()
+    body += struct.pack("<Hf", 1, float(width) / UNIFORM_WIDTH_FACTOR)
+    body += struct.pack("<I", len(flags))
+    for f in flags:
+        body += struct.pack("<H", f)
+    body += struct.pack("<I", 1)
+    body += struct.pack("<fffff", pts[0][0], pts[0][1],
+                        float(az[0]), float(alt[0]), float(pr[0]))
+    body += struct.pack("<I", n - 1)
+    for i in range(n - 1):
+        x0, y0 = pts[i]
+        x1, y1 = pts[i + 1]
+        body += struct.pack("<fffffffffff", 0.0, x0, y0,
+                            float(az[i]), float(alt[i]), float(pr[i]),
+                            x1, y1, float(az[i + 1]),
+                            float(alt[i + 1]), float(pr[i + 1]))
+    body += struct.pack("<5I", 0, 0, 0, 0, 0)
+    sig = _PENCIL_SIG.encode("ascii")
+    head = b"tpl\0" + struct.pack("<I", 8 + len(sig) + 1 + len(body))
+    return head + sig + b"\0" + bytes(body)
 
 
 def encode_pressure(points, widths):
@@ -203,7 +240,7 @@ def encode_pressure(points, widths):
         return None
     flags = [0] + [1] * (len(pts) - 1)
     body = bytearray()
-    body += struct.pack("<H", 1)                 # v
+    body += struct.pack("<H", 2)                 # v
     body += struct.pack("<I", len(flags))
     for f in flags:
         body += struct.pack("<H", f)
@@ -217,8 +254,41 @@ def encode_pressure(points, widths):
         body += struct.pack("<ffffff", cur[0], cur[1], wc / 2.0,
                             nxt[0], nxt[1], we / 2.0)
         cur = nxt
-    for _ in range(7):                 # the signature's other arrays
-        body += struct.pack("<I", 0)
+    # Native pressure strokes store outline commands per segment as
+    # well as the editable centreline. The shortest observed sequence
+    # is five commands, with two quadratic edges of three points each.
+    left, right = [], []
+    for i, ((x, y), w) in enumerate(zip(pts, ws)):
+        before = pts[max(0, i - 1)]
+        after = pts[min(i + 1, len(pts) - 1)]
+        dx, dy = after[0] - before[0], after[1] - before[1]
+        angle = math.atan2(dy, dx)
+        nx, ny = -math.sin(angle) * w / 2, math.cos(angle) * w / 2
+        left.append((x + nx, y + ny))
+        right.append((x - nx, y - ny))
+    edges, dynamics = bytearray(), bytearray()
+    for i in range(len(pts) - 1):
+        for start, end in ((left[i], left[i + 1]),
+                           (right[i + 1], right[i])):
+            cx = (start[0] + end[0]) / 2
+            cy = (start[1] + end[1]) / 2
+            edges += struct.pack("<6f", *start, cx, cy, *end)
+        x0, y0 = pts[i]
+        x1, y1 = pts[i + 1]
+        direction = math.atan2(y1 - y0, x1 - x0)
+        for x, y, width in ((x0, y0, ws[i]), (x1, y1, ws[i + 1])):
+            dynamics += struct.pack("<5f", x, y, width / 2,
+                                    direction, direction)
+    count = len(pts) - 1
+    body += struct.pack("<I", count) + struct.pack("<H", 5) * count
+    body += struct.pack("<I", 5 * count) + struct.pack("<5H", 0, 2, 3, 2, 3) * count
+    body += struct.pack("<I", 2 * count)
+    for x, y in pts[1:]:
+        body += struct.pack("<2f", x, y)
+    body += struct.pack("<I", 0)  # unused array 7
+    body += struct.pack("<I", 12 * count) + edges
+    body += struct.pack("<I", 10 * count) + dynamics
+    body += struct.pack("<I", 2 * count) + struct.pack("<H", 1) * (2 * count)
     sig = _PRESSURE_SIG.encode("ascii")
     head = b"tpl\0" + struct.pack("<I", 8 + len(sig) + 1 + len(body))
     return head + sig + b"\0" + bytes(body)

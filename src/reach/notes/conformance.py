@@ -173,7 +173,11 @@ def build(outdir):
     report = []
 
     def note(name, src_path, src_adapter, doc_in):
-        doc_out, rep = registry.load(src_path, src_adapter)
+        if src_adapter == "goodnotes":
+            # Compare the archive GoodNotes opens, not reach's sidecar.
+            doc_out, rep = registry.by_name("goodnotes").read(src_path)
+        else:
+            doc_out, rep = registry.load(src_path, src_adapter)
         out = os.path.join(converted, name + ".reachnotes")
         registry.save(doc_out, out, "reachnotes")
         verdict, diffs = _compare(doc_in, doc_out)

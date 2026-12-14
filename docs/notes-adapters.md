@@ -109,6 +109,36 @@ outline).
 
 ### goodnotes (read, write)
 
+The exporter uses these representations for added reachnotes elements.
+The same writer encodes additions to supported native archives:
+
+| reachnotes content | GoodNotes representation |
+|---|---|
+| `freedraw` | Native ink; pen, highlighter and pencil have rendered in the app. Added marker, brush and fountain strokes use ordinary ink, and changing widths use editable constant-width segments. The sidecar retains the original pen and widths. Imported native pressure records remain intact on the additive path. |
+| `line`, open `path` | Native ink following the path. |
+| Closed `path`, `rectangle`, `ellipse`, `diamond` | Native outline and, when filled, a linked fill object. Diamonds use polygon corners. |
+| `arrow` | Native connector for straight and elbow routes; longer routes add ink legs before the final connector. |
+| `text` | RTF text box with available formatting from `runs` or `spans`. Native text editability of generated boxes is not yet verified. |
+| `image` | PNG, JPEG or PDF placed attachment with matching object version. This has rendered in the app for a PNG. A missing or unsupported file produces a labelled box, not a blank spot. |
+| `note` | Filled outline plus a text box. |
+| `frame` | Outlined rectangle and, if named, a text box for its label. |
+| `audio`, `video`, `file` | Outlined card and a text box with the media kind and filename. The card is visible content, not a playable or embedded media object. |
+| Flow blocks | Layout into canvas ink, text and image elements where applicable, followed by the same object mapping. |
+| PDF or image paper | Embedded PDF template; image paper is first wrapped in a PDF. |
+
+The sidecar keeps exact canonical objects for declared downcasts. It does
+not supply the visible content in GoodNotes. Media references still need
+their external files. Hidden states, grouping, and exact vendor-specific
+ink and text behavior are not established by these mappings.
+
+With a native schema-25 source archive retained in `.reachnotes`, adding
+elements or blocks to existing pages can preserve every old record and
+attachment. The exporter adds records to the selected pages and extends
+the attachment journal and index when needed. It uses this path only
+when the original canonical page prefixes and available assets match
+the import. Removing or changing old content, changing the page list,
+or losing source metadata takes the ordinary rebuild path.
+
 The archive is a ZIP whose pages are protobuf record streams with
 Apple-LZ4 stroke blobs; the event log holds page order, size, paper
 and the paper's page. reach reads and writes it with its own code:
@@ -138,9 +168,8 @@ Writing maps the same model back: strokes as `tpl` paths at their
 real widths (the pressure layout when widths vary), shapes as `f9`
 geometry (rectangle centre and size, ellipse semi-axes, polygon
 corner points) plus their fill object, arrows as kind-22
-connectors, text with `runs` as a native kind-21 object in an Apple
-LZ4 frame of the shape a native export writes, plain typed text as an
-RTF text box, images as attachments with their placement matrix, and
+connectors, plain and styled text as native RTF text boxes,
+images as attachments with their placement matrix, and
 the paper PDF embedded as page paper. Every page gets a paper: a page
 with no canonical background receives a synthesized blank PDF at the
 canvas size, because a template with no attachment leaves the app page

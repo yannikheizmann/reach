@@ -199,6 +199,66 @@ class Codec(unittest.TestCase):
     def path(self, name):
         return os.path.join(self.tmp, name)
 
+    def test_schema25_source_archive_is_reused_only_if_unchanged(self):
+        import zipfile
+        from pathlib import Path
+
+        doc = model.new_document("Native source")
+        seed = self.path("seed.goodnotes")
+        notes.save(doc, seed, "goodnotes")
+        source = self.path("native.goodnotes")
+        with zipfile.ZipFile(seed) as src, zipfile.ZipFile(source, "w") as dst:
+            for name in src.namelist():
+                data = (wire.field_varint(1, 25) if name == "schema.pb"
+                        else src.read(name))
+                dst.writestr(name, data)
+            dst.writestr("vendor-only.dat", b"opaque notebook data")
+
+        checkpoint = self.path("checkpoint.reachnotes")
+        read, _ = notes.load(source, "goodnotes")
+        notes.save(read, checkpoint, "reachnotes")
+        imported, _ = notes.load(checkpoint, "reachnotes")
+        saved = self.path("unchanged.goodnotes")
+        notes.save(imported, saved, "goodnotes")
+        self.assertEqual(Path(saved).read_bytes(), Path(source).read_bytes())
+
+        imported["pages"][0]["elements"].append({
+            "id": "new", "type": "freedraw", "x": 0, "y": 0,
+            "width": 0, "height": 0, "points": [[10, 10], [40, 30]],
+        })
+        imported["pages"][0]["elements"].extend([
+            {"id": "note", "type": "note", "x": 60, "y": 20,
+             "width": 140, "height": 70, "text": "Added sticky note"},
+            {"id": "image", "type": "image", "x": 240, "y": 20,
+             "width": 100, "height": 70, "file": "added.png"},
+        ])
+        shutil.copyfile(os.path.join(os.path.dirname(__file__), "fixtures",
+                                     "photo.png"), self.path("added.png"))
+        edited = self.path("edited.goodnotes")
+        report = notes.save(imported, edited, "goodnotes")
+        self.assertIn(("source records", "exact"),
+                      [(entry["capability"], entry["status"])
+                       for entry in report.entries])
+        with zipfile.ZipFile(source) as native, zipfile.ZipFile(edited) as archive_file:
+            name = next(n for n in archive_file.namelist()
+                        if n.startswith("notes/"))
+            for member in native.namelist():
+                if member in (name, "index.events.pb", "index.attachments.pb"):
+                    continue
+                self.assertEqual(archive_file.read(member), native.read(member))
+            for member in ("index.events.pb", "index.attachments.pb"):
+                self.assertTrue(archive_file.read(member).startswith(
+                    native.read(member)))
+            objects = archive._parse_objects(archive_file.read(name))
+            self.assertEqual(sorted(item[0] for item in objects), [1, 7, 7, 8, 9])
+            self.assertEqual(len(set(archive_file.namelist()) -
+                                 set(native.namelist())), 1)
+        imported["title"] = "Different title"
+        rebuilt = notes.save(imported, edited, "goodnotes")
+        self.assertIn(("native archive rebuild", "approx"),
+                      [(entry["capability"], entry["status"])
+                       for entry in rebuilt.entries])
+
     def test_export_has_a_document_creation_event_and_member_index(self):
         import uuid
         import zipfile
@@ -235,6 +295,55 @@ class Codec(unittest.TestCase):
                 self.assertIn(member, z.namelist())
                 self.assertEqual(content[entry[1][0]][16][0], document_id)
                 self.assertTrue(content[entry[1][0]][11][0])
+        back, _ = notes.load(path, "goodnotes")
+        self.assertEqual(back["title"], "Import check")
+
+    def test_all_canvas_kinds_write_visible_goodnotes_records(self):
+        import zipfile
+
+        photo = os.path.join(os.path.dirname(__file__), "fixtures", "photo.png")
+        shutil.copyfile(photo, self.path("img.png"))
+        representations = {
+            "freedraw": {7}, "path": {7}, "rectangle": {7, 9},
+            "ellipse": {7, 9}, "diamond": {7, 9}, "line": {7},
+            "arrow": {22}, "text": {8}, "image": {1}, "note": {7, 8, 9},
+            "frame": {7, 8}, "audio": {7, 8, 9}, "video": {7, 8, 9},
+            "file": {7, 8, 9},
+        }
+        self.assertEqual(set(representations), set(model.ELEMENT_TYPES))
+        pages = []
+        for kind in representations:
+            page = model.blank_page()
+            page["elements"] = [{
+                "id": kind, "type": kind, "x": 40, "y": 40,
+                "width": 160, "height": 80, "points": [[40, 40], [200, 120]],
+                "text": "Example", "label": "Example", "file": "img.png",
+                "backgroundColor": "#ffe8a0", "strokeColor": "#212121",
+            }]
+            pages.append(page)
+        path = self.path("all-canvas-kinds.goodnotes")
+        notes.save(model.new_document(pages=pages), path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            members = [wire.first(r, 2).decode()
+                       for r in wire.records(z.read("index.notes.pb"))]
+            self.assertEqual(len(members), len(representations))
+            for member, (kind, expected) in zip(members, representations.items()):
+                with self.subTest(kind=kind):
+                    objects = archive._parse_objects(z.read(member))
+                    self.assertTrue(expected <= {obj[0] for obj in objects})
+
+    def test_page_positions_override_event_creation_order(self):
+        first = "00000000-0000-4000-8000-001122330000"
+        second = "00000000-0000-4000-8000-004455660000"
+        members = ["notes/" + uid[:-1] + "1" for uid in (first, second)]
+        events = []
+        for uid, key in ((first, "00002"), (second, "00001")):
+            body = (wire.field_bytes(2, uid)
+                    + wire.field_bytes(4, wire.field_bytes(1, key)))
+            event = wire.field_bytes(54, body)
+            events.append(wire.varint(len(event)) + event)
+        pages = archive._page_metas(b"".join(events), members)
+        self.assertEqual([page.member for page in pages], members[::-1])
 
     def test_search_members_and_thumbnail_match_a_native_export(self):
         import zipfile
@@ -372,6 +481,7 @@ class Codec(unittest.TestCase):
                        archive._parse_objects(z.read(member))}
         stroke_id, stroke = objects[7]
         _, fill = objects[9]
+        self.assertEqual(len(stroke[9]), 1)
         self.assertEqual(fill[5][0].decode(), stroke_id)
         self.assertEqual(archive._matrix(fill[2][0]),
                          ((20.0, 30.0), (100.0, 60.0)))
@@ -380,6 +490,42 @@ class Codec(unittest.TestCase):
         self.assertEqual(archive.shape_outline(fill[4][0])[0][0],
                          (20.0, 30.0))
         self.assertAlmostEqual(archive._rgba(fill[7][0])[3], 0.4)
+
+    def test_pen_styles_use_matching_geometry_and_single_tool_fields(self):
+        import zipfile
+
+        doc = model.new_document()
+        kinds = ("pen", "highlighter", "marker", "pencil", "fountain")
+        for index, kind in enumerate(kinds):
+            doc["pages"][0]["elements"].append({
+                "id": kind, "type": "freedraw", "x": 0, "y": 0,
+                "width": 0, "height": 0, "strokeWidth": 4,
+                "points": [[10, 20 + index], [40, 50 + index]],
+                "pen": {"kind": kind},
+            })
+        path = self.path("pens.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            name = next(n for n in z.namelist() if n.startswith("notes/"))
+            objects = list(reversed(archive._parse_objects(z.read(name))))
+        expected = [(None, None, b"", "vuA"), (None, 1, b"", "vuA"),
+                    (None, None, b"", "vuA"), (5, None, b"", "vuA"),
+                    (None, None, b"", "vuA")]
+        for (_, _, stroke, _, _, _), (style, highlight, tool, prefix) in zip(
+                objects, expected):
+            self.assertEqual(stroke.get(3, [None]), [style])
+            self.assertEqual(stroke.get(5, [None]), [highlight])
+            self.assertEqual(stroke[20], [tool])
+            signature, values = tpl.read_template(lz4.decompress(stroke[2][0]))
+            self.assertTrue(signature.startswith(prefix + "("))
+            if style == 5:
+                self.assertEqual(values[0], 1)
+                self.assertEqual(values[5:], [[], [], [], [], []])
+        self.assertEqual(len(objects), len(expected))
+        back, _ = notes.load(path, "goodnotes")
+        self.assertEqual(
+            [e.get("pen", {}).get("kind", "pen")
+             for e in back["pages"][0]["elements"]], list(kinds))
 
     def test_round_trip_is_exact_for_the_elements_it_carries(self):
         rng = random.Random(3)
@@ -406,13 +552,8 @@ class Codec(unittest.TestCase):
                     ea["points"])
                 wb = eb.get("widths") or [eb["strokeWidth"]] * len(
                     eb["points"])
-                if max(wa) - min(wa) > 0.01:
-                    mean = sum(wa) / len(wa)
-                    for y in wb:
-                        self.assertAlmostEqual(y, mean, 1)
-                else:
-                    for x, y in zip(wa, wb):
-                        self.assertAlmostEqual(x, y, 2)
+                for x, y in zip(wa, wb):
+                    self.assertAlmostEqual(x, y, 2)
                 self.assertEqual(ea["strokeColor"],
                                  eb["strokeColor"])
                 if ea["type"] == "path":
@@ -420,6 +561,45 @@ class Codec(unittest.TestCase):
                                      eb["backgroundColor"])
                     self.assertAlmostEqual(ea["fillOpacity"],
                                            eb["fillOpacity"], 1)
+
+    def test_variable_width_ink_is_visible_as_native_segments(self):
+        doc = model.new_document()
+        doc["pages"][0]["elements"] = [{
+            "id": "variable", "type": "freedraw", "x": 0, "y": 0,
+            "width": 0, "height": 0, "strokeWidth": 3, "strokeColor": "#aa3300",
+            "points": [[10, 20], [90, 20]], "widths": [2, 10],
+            "pen": {"kind": "fountain"},
+        }]
+        path = self.path("segments.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        visible, _ = notes.registry.by_name("goodnotes").read(path)
+        strokes = visible["pages"][0]["elements"]
+        self.assertEqual([stroke["points"] for stroke in strokes], [
+            [[10, 20], [30, 20]], [[30, 20], [50, 20]],
+            [[50, 20], [70, 20]], [[70, 20], [90, 20]],
+        ])
+        self.assertEqual([stroke["strokeWidth"] for stroke in strokes],
+                         [3, 5, 7, 9])
+        restored, _ = notes.load(path, "goodnotes")
+        self.assertEqual(restored["pages"][0]["elements"][0]["widths"],
+                         [2, 10])
+
+    def test_missing_image_still_writes_a_labelled_box(self):
+        doc = model.new_document()
+        doc["pages"][0]["elements"] = [{
+            "id": "missing", "type": "image", "file": "lost.png",
+            "x": 20, "y": 30, "width": 180, "height": 80,
+        }]
+        path = self.path("placeholder.goodnotes")
+        report = notes.save(doc, path, "goodnotes")
+        self.assertIn("image placeholders",
+                      [entry["capability"] for entry in report.approximations])
+        visible, _ = notes.registry.by_name("goodnotes").read(path)
+        elements = visible["pages"][0]["elements"]
+        self.assertEqual([e["type"] for e in elements], ["path", "text"])
+        self.assertEqual(elements[1]["text"], "Image unavailable: lost.png")
+        restored, _ = notes.load(path, "goodnotes")
+        self.assertEqual(restored["pages"][0]["elements"][0]["file"], "lost.png")
 
     def test_ids_from_the_format_survive_a_same_format_write(self):
         uid = "EA8811F8-C39B-47E7-B294-211136726BBB"
@@ -562,6 +742,14 @@ class Codec(unittest.TestCase):
                 run.get("align") or "left", run.get("marker") or "",
                 int(run.get("listId") or 0), int(run.get("level") or 0))
 
+    def _assert_rtf_runs(self, runs, expected):
+        actual = [self._run_key(run) for run in runs]
+        self.assertEqual(len(actual), len(expected))
+        for got, want in zip(actual, expected):
+            self.assertEqual(got[:6] + got[7:], want[:6] + want[7:])
+            # RTF stores sizes in half-points before page scaling.
+            self.assertAlmostEqual(got[6], want[6], delta=0.2)
+
     def _inject_rtf_text(self, path, oid):
         rtf = (b"{\\rtf1\\ansi\\deff0{\\fonttbl"
                b"{\\f0\\fswiss Helvetica;}{\\f1 Georgia;}}"
@@ -615,8 +803,7 @@ class Codec(unittest.TestCase):
         again, _ = notes.load(q, "goodnotes")
         texts2 = [e for e in again["pages"][0]["elements"]
                   if e["type"] == "text" and "plain" in (e.get("text") or "")]
-        self.assertEqual([self._run_key(r)
-                          for r in texts2[0]["runs"]], before)
+        self._assert_rtf_runs(texts2[0]["runs"], before)
 
     def _inject_list_textbox(self, path, oid):
         rtf = (b"{\\rtf1\\ansi\\ansicpg1252{\\fonttbl"
@@ -670,11 +857,10 @@ class Codec(unittest.TestCase):
         again, _ = notes.load(q, "goodnotes")
         texts2 = [e for e in again["pages"][0]["elements"]
                   if e["type"] == "text" and e.get("textBox")]
-        self.assertEqual([self._run_key(r) for r in texts2[0]["runs"]],
-                         before)
+        self._assert_rtf_runs(texts2[0]["runs"], before)
         self.assertEqual(texts2[0].get("rtfLists"), t.get("rtfLists"))
 
-    def test_rich_runs_are_written_as_native_text(self):
+    def test_rich_runs_are_written_as_rtf_text_boxes(self):
         import zipfile
         doc = _sample_doc(random.Random(4))
         p = self.path("a.goodnotes")
@@ -705,7 +891,8 @@ class Codec(unittest.TestCase):
                           if n.startswith("notes/"))[0]
             kinds = [k for k, oid2, f, h, b, hf
                      in archive._parse_objects(z.read(page))]
-        self.assertIn(21, kinds)
+        self.assertIn(8, kinds)
+        self.assertNotIn(21, kinds)
         again, _ = notes.load(q, "goodnotes")
         texts2 = [e for e in again["pages"][0]["elements"]
                   if e["type"] == "text" and e.get("runs")]
@@ -750,8 +937,11 @@ class Codec(unittest.TestCase):
         with zipfile.ZipFile(q) as z:
             page = sorted(n for n in z.namelist()
                           if n.startswith("notes/"))[0]
-            kinds = [k for k, oid2, f, h, b, hf
-                     in archive._parse_objects(z.read(page))]
+            objects = archive._parse_objects(z.read(page))
+            kinds = [obj[0] for obj in objects]
+            paragraph = next(obj for obj in objects if obj[0] == 12)
+            self.assertEqual(paragraph[2][15], paragraph[5][2])
+            self.assertEqual(paragraph[5][10], [1])
         self.assertIn(12, kinds)       # native flow, not a box
         self.assertNotIn(21, kinds)
         again, _ = notes.load(q, "goodnotes")
@@ -797,10 +987,14 @@ class Codec(unittest.TestCase):
         with zipfile.ZipFile(p) as z:
             page = sorted(n for n in z.namelist()
                           if n.startswith("notes/"))[0]
-            rtfs = [bytes(f[3][0]).decode("cp1252", "replace")
-                    for kind, oid, f, h, b, hf
-                    in archive._parse_objects(z.read(page))
-                    if kind == 8]
+            boxes = [o for o in archive._parse_objects(z.read(page))
+                     if o[0] == 8]
+            rtfs = []
+            for _, _, body, _, _, header in boxes:
+                self.assertIsNotNone(archive._matrix(body[3][0]))
+                self.assertEqual(body[15], header[2])
+                self.assertEqual(body[27], [24])
+                rtfs.append(body[6][0].decode("cp1252", "replace"))
         self.assertEqual(len(rtfs), 3)
         for text, marker in (("first", "1."), ("second", "2."),
                              ("third", "3.")):
@@ -849,6 +1043,8 @@ class Codec(unittest.TestCase):
 
     def test_paper_is_embedded_and_read_back(self):
         # a paper PDF beside the document becomes the page's paper
+        import zipfile
+
         from reach.notes import registry
         base = self.path("paper-src")
         os.makedirs(base)
@@ -872,18 +1068,74 @@ class Codec(unittest.TestCase):
         self.assertEqual(
             [e["status"] for e in r.entries
              if e["capability"] == "paper"], ["approx"])
+        with zipfile.ZipFile(p) as z:
+            layer = next(wire.first(r, 2) for r in wire.records(
+                z.read("index.events.pb")) if wire.first(r, 2))
+            dimensions = wire.parse(wire.first(layer, 8))
+            self.assertAlmostEqual(dimensions[1][0], 841.89 * 11 / 6, 3)
+            self.assertAlmostEqual(dimensions[2][0], 1190.55 * 11 / 6, 3)
         back, _ = notes.load(p, "goodnotes")
         bg = back["pages"][0]["background"]
         self.assertEqual(bg["type"], "pdf")
         self.assertEqual(bg["page"], 1)
         self.assertEqual(back["pages"][0]["page"],
                          {"width": 841.89, "height": 1190.55})
+        self.assertEqual(back["pages"][0]["elements"][0]["points"],
+                         [[10, 10], [30, 40]])
+
+    def test_distinct_pdf_pages_keep_their_attachments(self):
+        import zipfile
+        from pathlib import Path
+
+        doc = model.new_document("Distinct papers")
+        doc["pages"].append(model.new_document()["pages"][0])
+        expected = []
+        for i, page in enumerate(doc["pages"], 1):
+            paper = f"source{i}.pdf"
+            paper_doc = model.new_document()
+            paper_doc["pages"][0]["page"]["width"] = 500 + i
+            notes.save(paper_doc, self.path(paper), "pdf")
+            expected.append(Path(self.path(paper)).read_bytes())
+            page["background"] = {"type": "pdf", "file": paper, "page": 1}
+        path = self.path("different.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            layers = [wire.first(r, 2) for r in wire.records(
+                z.read("index.events.pb")) if wire.first(r, 2)]
+            self.assertEqual(len(layers), 2)
+            self.assertTrue(all(wire.first(layer, 9) is None for layer in layers))
+        back, _ = notes.load(path, "goodnotes")
+        self.assertEqual([
+            Path(self.path(p["background"]["file"])).read_bytes()
+            for p in back["pages"]], expected)
+
+    def test_image_body_links_attachment_and_echoes_version(self):
+        import zipfile
+
+        photo = os.path.join(os.path.dirname(__file__), "fixtures", "photo.png")
+        shutil.copyfile(photo, self.path("img.png"))
+        doc = model.new_document()
+        doc["pages"][0]["elements"] = [{
+            "id": "image", "type": "image", "file": "img.png",
+            "x": 20, "y": 40, "width": 60, "height": 80,
+        }]
+        path = self.path("image.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        with zipfile.ZipFile(path) as z:
+            page = next(n for n in z.namelist() if n.startswith("notes/"))
+            [(kind, _, item, _, _, header)] = archive._parse_objects(z.read(page))
+            self.assertEqual(kind, 1)
+            self.assertEqual(item[4], header[4])
+            self.assertIn("attachments/" + item[4][0].decode(), z.namelist())
+            self.assertEqual(item[15], header[2])
+            self.assertEqual(archive._matrix(item[2][0]), ((20, 40), (60, 80)))
+            self.assertEqual(archive._matrix(item[3][0]), ((50, 80), (60, 80)))
 
     def test_the_source_rides_in_the_lossless_bucket(self):
         doc = _sample_doc(random.Random(9))
         p = self.path("d.goodnotes")
         notes.save(doc, p, "goodnotes")
-        back, _ = notes.load(p, "goodnotes")
+        back, _ = notes.registry.by_name("goodnotes").read(p)
         self.assertEqual(back["conversion"]["adapter"], "goodnotes")
         self.assertEqual(back["conversion"]["source_size"],
                          os.path.getsize(p))

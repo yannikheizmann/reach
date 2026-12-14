@@ -176,7 +176,7 @@ def _page_metas(events, members):
             else:
                 assign(position, page, body.get(3, [None])[0])
     out = []
-    for page in created:
+    for page in sorted(created, key=lambda uid: position.get(uid, (0, b""))[1]):
         m = PageMeta()
         m.member = prefix.get(page[:32])
         lay = uuid_of(layer[page][1]) if page in layer else None
@@ -184,10 +184,7 @@ def _page_metas(events, members):
         if lay and lay in layers:
             m.paper, m.canvas, m.paper_page = layers[lay]
         out.append(m)
-    keyed = sorted(out, key=lambda p: position.get(
-        p.member[-36:][:32] if p.member else "",
-        (0, b""))[1])
-    return keyed
+    return out
 
 
 def _deleted_pages(events):
@@ -200,6 +197,17 @@ def _deleted_pages(events):
         if 56 in t:
             out.add(bytes(f1).decode("ascii", "ignore").strip()[:32])
     return out
+
+
+def document_title(events):
+    """Read the notebook title from its versioned creation record."""
+    for record in wire.records(events):
+        body = wire.first(record, 30)
+        if isinstance(body, bytes):
+            title = _versioned(wire.first(body, 2))
+            if title:
+                return title[1].decode("utf-8", "replace")
+    return None
 
 
 def open_archive(path):
@@ -1027,9 +1035,17 @@ def read_page(data, attachments=None, save_image=None):
                 dy = of.get(2, [0.0])[0] or 0.0
             paths = [[(x + dx, y + dy, w) for x, y, w in path]
                      for path in paths]
-            items.append(("stroke", Stroke(
-                oid, paths, color,
-                kind="pencil" if pencil else "pen")))
+            pen_style = f.get(3, [0])[0]
+            if f.get(5, [0])[0] == 1:
+                pen_kind = "highlighter"
+            elif pen_style == 5 or pencil:
+                pen_kind = "pencil"
+            elif pen_style == 1:
+                pen_kind = ("marker" if f.get(20, [b""])[0]
+                            == b"\n\x00" else "fountain")
+            else:
+                pen_kind = "pen"
+            items.append(("stroke", Stroke(oid, paths, color, kind=pen_kind)))
         elif kind == 9:
             fills.append(f)
         elif kind == 8:

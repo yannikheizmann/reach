@@ -223,7 +223,7 @@ def _ops_for_page(page, H, gstates, images, elem_images=None):
     bg = page.get("background")
     if bg and bg.get("type") == "image" and images.get(bg["file"]):
         name = images[bg["file"]][0]
-        ops.append("q %s 0 0 %s 0 0 cm /%s Do Q"
+        ops.append("%s 0 0 %s 0 0 cm /%s Do"
                    % (page["page"]["width"], page["page"]["height"],
                       name))
 
@@ -354,7 +354,8 @@ def _ops_for_page(page, H, gstates, images, elem_images=None):
                           size, col[0], col[1], col[2],
                           e["x"], y(e["y"] + size),
                           _pdf_escape(e.get("text") or "")))
-    return ops
+    # A drawing's alpha and image transform must not affect later items.
+    return ["q " + op + " Q" for op in ops]
 
 
 def _background_elements(paper, page_no, save_dir, prefix):
@@ -503,7 +504,7 @@ def write_pdf(doc, path):
             gs = " ".join("/%s << /ca %.3f /CA %.3f >>"
                           % (n, k, k) for k, n in gstates.items())
             xres += "/ExtGState << %s >> " % gs
-        if image_names:
+        if image_names or elem_images:
             im = " ".join("/%s %s" % (n, pdf.ref(o))
                           for n, o in image_objs.items())
             xres += "/XObject << %s >> " % im

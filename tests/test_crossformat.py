@@ -114,12 +114,15 @@ class ArrowHeads(Workspace):
         r = notes.save(model.validate(doc), p, "goodnotes")
         caps = {e["capability"]: e["status"] for e in r.entries}
         self.assertEqual(caps.get("arrows"), "approx")
-        back, _ = notes.load(p, "goodnotes")
+        back, _ = notes.registry.by_name("goodnotes").read(p)
         els = back["pages"][0]["elements"]
         self.assertEqual(len([e for e in els if e["type"] == "arrow"]),
                          1)
         self.assertGreaterEqual(
             len([e for e in els if e["type"] == "freedraw"]), 2)
+        restored, _ = notes.load(p, "goodnotes")
+        self.assertEqual(restored["pages"][0]["elements"][0]["points"],
+                         doc["pages"][0]["elements"][0]["points"])
 
     def test_xournal_writes_heads_as_strokes(self):
         p = self.path("a.xopp")
@@ -161,6 +164,25 @@ class PDFImages(unittest.TestCase):
         w, h, px = self._rgb(_png_of(0, 2, 1, [[10, 200]]))
         self.assertEqual((w, h), (2, 1))
         self.assertEqual(px, [(10, 10, 10), (200, 200, 200)])
+
+    def test_placed_image_has_resources_and_does_not_transform_later_text(self):
+        with tempfile.TemporaryDirectory() as directory:
+            image = os.path.join(directory, "standalone.png")
+            with open(image, "wb") as handle:
+                handle.write(_png_of(0, 2, 1, [[10, 200]]))
+            doc = model.new_document()
+            doc["pages"][0]["elements"] = [
+                {"id": "picture", "type": "image", "file": "standalone.png",
+                 "x": 10, "y": 10, "width": 100, "height": 50},
+                {"id": "label", "type": "text", "text": "Untransformed",
+                 "x": 20, "y": 100, "width": 200, "height": 50},
+            ]
+            path = os.path.join(directory, "out.pdf")
+            notes.save(doc, path, "pdf")
+            with open(path, "rb") as handle:
+                raw = handle.read()
+            self.assertRegex(raw, rb"/XObject << /Ei1 \d+ 0 R >>")
+            self.assertRegex(raw, rb"q [^\r\n]+ cm /Ei1 Do Q\r?\nq BT")
 
     def test_palette_png_with_transparency(self):
         plte = bytes((255, 0, 0, 0, 255, 0))
@@ -226,7 +248,7 @@ class NativeGoodNotesShapes(Workspace):
         ]
         p = self.path("s.goodnotes")
         notes.save(model.validate(doc), p, "goodnotes")
-        back, _ = notes.load(p, "goodnotes")
+        back, _ = notes.registry.by_name("goodnotes").read(p)
         kinds = sorted(e.get("shape")
                        for e in back["pages"][0]["elements"])
         self.assertEqual(kinds, ["ellipse", "polygon", "rectangle"])
