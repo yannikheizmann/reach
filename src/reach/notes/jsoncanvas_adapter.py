@@ -164,7 +164,8 @@ class JsonCanvas(Adapter):
         doc = _with_flow(doc, report)
         doc = policy.prune(doc, self, report)
         nodes, edges = [], []
-        for page in doc["pages"]:
+        dropped_arrows = 0
+        for pi, page in enumerate(doc["pages"], 1):
             for e in page["elements"]:
                 t = e["type"]
                 if t == "note":
@@ -221,6 +222,15 @@ class JsonCanvas(Adapter):
                     if e.get("label"):
                         edge["label"] = e["label"]
                     edges.append(edge)
+                elif t == "arrow":
+                    # a free arrow has no JSON Canvas edge form; keep
+                    # it for reach instead of dropping it silently
+                    report.drop(pi, "element", e)
+                    dropped_arrows += 1
+        if dropped_arrows:
+            report.lost("arrows", "%d free arrow(s) have no JSON "
+                        "Canvas edge; kept in the round-trip payload"
+                        % dropped_arrows)
         scene = {"nodes": nodes, "edges": edges}
         with open(path, "w", encoding="utf-8") as f:
             json.dump(scene, f, indent=1, ensure_ascii=False)

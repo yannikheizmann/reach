@@ -21,7 +21,8 @@ import plistlib
 import struct
 import zipfile
 
-from . import model
+from . import model, policy
+from ._draw import arrow_head_strokes, outline
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -38,8 +39,9 @@ def _objects(plist):
 class Notability(Adapter):
     name = "notability"
     extensions = (".note", ".ntb")
-    capabilities = ("read",)
-    draws = ()
+    capabilities = ("read", "write")
+    draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
+             "line", "arrow")
     blocks = False
     page_meta = ()
     backgrounds = ()
@@ -160,5 +162,90 @@ class Notability(Adapter):
                            os.path.basename(path), raw,
                            report.as_list()), report
 
+
+    def write(self, doc, path):
+        report = Report(self.name)
+        doc = policy.prune(doc, self, report)
+        pages = doc["pages"]
+        page = pages[0]
+        curves = []
+        for e in page["elements"]:
+            pts = outline(e)
+            if len(pts) >= 2:
+                curves.append((pts, e))
+            if e["type"] == "arrow":
+                for head in arrow_head_strokes(
+                        pts, e.get("strokeWidth")):
+                    if len(head) >= 2:
+                        curves.append((head, e))
+        if not curves:
+            raise model.NoteError("classic Notability needs at least "
+                                  "one stroke")
+        points, counts, widths, colours = [], [], [], []
+        for pts, e in curves:
+            counts.append(len(pts))
+            points.extend(float(v) for p in pts for v in p[:2])
+            widths.append(float(e.get("strokeWidth") or 2.0))
+            colour = e.get("strokeColor") or "#1e1e1e"
+            if not (isinstance(colour, str) and colour.startswith("#")
+                    and len(colour) == 7):
+                colour = "#1e1e1e"
+            try:
+                rgb = [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+            except ValueError:
+                rgb = [30, 30, 30]
+            alpha = int(round(max(0, min(100, float(
+                e.get("opacity", 100)))) / 100.0 * 255))
+            colours.extend(rgb + [alpha])
+        session = {
+            "$archiver": "GLKeyedArchiver",
+            "$objects": [{
+                "curvescolors": bytes(colours),
+                "curvesnumpoints": struct.pack("<%di" % len(counts),
+                                               *counts),
+                "curvespoints": struct.pack("<%df" % len(points),
+                                            *points),
+                "curveswidth": struct.pack("<%df" % len(widths),
+                                           *widths),
+                "numcurves": len(counts),
+                "numpoints": sum(counts),
+            }],
+            "$top": {"root": 0},
+            "$version": 100000,
+        }
+        title = doc.get("title") or "reach note"
+        folder = _safe_name(title)
+        metadata = {"title": title}
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr(folder + "/Session.plist",
+                       plistlib.dumps(session,
+                                      fmt=plistlib.FMT_BINARY))
+            z.writestr(folder + "/metadata.plist",
+                       plistlib.dumps(metadata,
+                                      fmt=plistlib.FMT_BINARY))
+        report.exact("strokes", "%d curve(s), colours and nominal "
+                     "widths" % len(curves))
+        report.approx("page", "classic Notability scrolls; the page "
+                      "is sized to the ink")
+        if len(pages) > 1:
+            report.lost("pages", "%d page(s) beyond the first: classic "
+                        "Notability is one continuous session"
+                        % (len(pages) - 1))
+        channels = any(e.get("widths") or e.get("pressures")
+                       or e.get("tilts") for e in page["elements"])
+        shaped = any(e["type"] not in ("freedraw", "path")
+                     or e.get("closed") for e in page["elements"])
+        if channels or shaped:
+            report.needs_sidecar = True
+            report.approx("channels", "the archive stores one width per "
+                          "stroke; the exact points, widths and shape "
+                          "types ride in the sidecar")
+        return report
+
+
+def _safe_name(title):
+    name = "".join(c if c.isalnum() or c in " ._-" else "_"
+                   for c in str(title)).strip()
+    return name or "Document"
 
 register(Notability())

@@ -34,6 +34,7 @@ class Excalidraw(Adapter):
     blocks = False
     page_meta = ()
     backgrounds = ()
+    keeps_opaque = True
 
     @staticmethod
     def detect(head, path):

@@ -50,8 +50,9 @@ A v1 document is refused by name.
 
 ## Core notes set
 
-The core set is what this branch supports and what the goal is judged
-on:
+The per-format object inventory and mapping decisions are in
+`notes-core-mapping.md`. The core set is what this branch supports
+and what the goal is judged on:
 
 | core format | status | role |
 |---|---|---|
@@ -64,7 +65,8 @@ on:
 | Notion | read, write | text and database notes |
 | Evernote | read, write | text notes through ENEX |
 | SVG | read, write | print/export target and round-trip carrier |
-| Notability (classic `.note`, modern `.ntb`) | read | handwritten pages |
+| Notability classic `.note` | read, write | handwritten pages |
+| Notability modern `.ntb` | read | handwritten pages |
 | Samsung Notes `.sdocx` | read | handwritten pages |
 | reMarkable | read | e-ink pages |
 | Onyx Boox | read | e-ink pages |
@@ -81,13 +83,12 @@ inventory, fixtures and the preservation commit.
 
 ## Is every object transferable to every format?
 
-Today: 17 core adapters, all 17 read and 10 write. Seven core
+Today: 17 core adapters, all 17 read and 11 write. Six core
 formats are read-only and cannot be a target yet:
 
 | read-only format | adapter | why it has no writer today |
 |---|---|---|
 | raster image | `image` | a writer means rasterizing a page; goal work |
-| classic Notability | `notability` | archive writer is goal work |
 | modern Notability | `ntb` | FlatBuffers op-log writer is goal work |
 | Samsung Notes | `sdocx` | object tree and hashes writer is goal work |
 | reMarkable | `remarkable` | v6 scene writer is goal work |
@@ -105,42 +106,40 @@ is to give every core writer a payload or a sidecar.
 
 ### The element matrix
 
-`reach-notes matrix` writes fourteen canvas features through the ten
-core writers that can read back and marks each cell `exact`,
+`reach-notes matrix` writes fourteen canvas features through the
+eleven core writers that can read back and marks each cell `exact`,
 `approximate` or `declared`. `declared` means the element did not
 survive as that element and the fidelity report names it. No cell is
 `SILENT`.
 
-No element kind is carried by all ten writers:
+Every element kind now reaches every core writer in some form:
 
-| feature | carried by | count |
+| feature | element carriers | count |
 |---|---|---|
-| freedraw, constant width | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| freedraw, per-point widths | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| closed path with fill | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| rectangle, ellipse, diamond | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| line | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| arrow | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| opacity below 100 | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
-| one-point stroke | Excalidraw, GoodNotes, Markdown*, PDF, reachnotes, SVG*, Xournal++ | 7/10 |
+| freedraw, constant width | all eleven | 11/11 |
+| freedraw, per-point widths | all eleven | 11/11 |
+| closed path with fill | all eleven | 11/11 |
+| rectangle, ellipse, diamond | all eleven | 11/11 |
+| line | all eleven | 11/11 |
+| arrow | all eleven | 11/11 |
+| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability; Markdown carries the words as blocks | 11/11 in some form |
+| opacity below 100 | all eleven | 11/11 |
+| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability; Markdown carries it as an embed | 11/11 in some form |
+| one-point stroke | all eleven | 11/11 |
 
-`*` means the element is restored from a round-trip payload rather
-than read from the visible target. Without the payload, Markdown
-reports the ink lost and SVG reads visible paths approximately. The
-matrix checks the element kind, so a text writer that turns a text
-element into a paragraph block is marked `declared` even though the
-words survive; Markdown also carries text as blocks and images as
-embeds, which is why those rows do not list it.
+The matrix reads each file back through its adapter, so an element
+restored from a round-trip payload counts as carried. The element
+rows for text and image show ten because Markdown carries those two
+as blocks or embeds, not as elements; a later canvas write lays the
+blocks out again. There is no silent loss.
 
-The block writers (Markdown, ENEX and Notion) carry text and blocks,
-but not vector ink or shapes in their visible form. Markdown embeds
-the dropped ink and shapes in its payload; ENEX and Notion report
-them lost. All three turn canvas text elements into paragraphs,
-notes into callouts, frames into headings and media into embeds
-before writing, so a canvas note's words are not lost when it enters
-a text format.
+The block writers (Markdown, ENEX and Notion) carry text and blocks.
+All three turn canvas text elements into paragraphs, notes into
+callouts, frames into headings and media into embeds before writing,
+so a canvas note's words are not lost when it enters a text format.
+Markdown embeds the dropped ink and shapes; ENEX and Notion keep them
+in the sidecar, which the reader restores. The other writers carry the
+elements natively or in the sidecar.
 
 ### Round-trip metadata
 
@@ -164,10 +163,18 @@ page field the visible file carries is not overwritten. A GoodNotes
 opaque object can therefore survive GoodNotes to Markdown to
 GoodNotes, even though Markdown cannot display it.
 
-This is a best-effort carrier, not a guarantee: an app that strips
-HTML comments or SVG metadata removes the payload, and a different
-app's edits to the visible file are respected rather than replaced.
-For a fully self-contained archive, use `.reachnotes`.
+Every other core writer gets a sidecar. `reach-notes` writes
+`<output>.reachmeta.json` beside the output, records the same dropped
+fragments and a SHA-256 of the output, and restores them only when
+the output still matches. That is how a foreign opaque object can
+survive Xournal++ and how a PDF can keep page metadata it cannot
+print.
+
+The embedded carrier is best effort: an app that strips HTML comments
+or SVG metadata removes the payload, and a different app's edits to
+the visible file are respected rather than replaced. The sidecar is
+reliable only while it travels with the output. For a fully
+self-contained archive, use `.reachnotes`.
 
 ### What crosses outside the element matrix
 
@@ -178,7 +185,7 @@ For a fully self-contained archive, use `.reachnotes`.
 | audio, video, file | reachnotes, JSON Canvas | Markdown, ENEX and Notion write an embed block; SVG restores them from its payload | the ink writers report them lost |
 | page metadata | reachnotes, Markdown, ENEX, Notion, SVG* | none | the ink writers report the fields lost |
 | PDF or image page background | reachnotes, GoodNotes, PDF, Xournal++, SVG* | none | Excalidraw and the text writers report it lost |
-| an opaque vendor object from another format | the format's own adapter on a same-format round trip; reachnotes | Markdown* and SVG* carry it in the round-trip payload | every other core writer reports the foreign object lost |
+| an opaque vendor object from another format | the format's own adapter on a same-format round trip; reachnotes | Markdown* and SVG* carry it in the round-trip payload; every other core writer keeps it in the sidecar | no core writer drops it |
 
 `*` again means the round-trip payload. So the honest statement is:
 every component is represented, carried in a round-trip payload, or
@@ -390,7 +397,7 @@ are the capabilities the registry reports.
 | enex | `.enex` | yes | yes |
 | svg | `.svg` | yes | yes |
 | remarkable | `.rm`, notebook folder | yes | no |
-| notability | `.note` (classic) | yes | no |
+| notability | `.note` (classic) | yes | yes |
 | ntb | `.ntb` (modern Notability) | yes | no |
 | sdocx | `.sdocx` | yes | no |
 | boox | `.note` (zip plus `note_info`), `.boox` | yes | no |

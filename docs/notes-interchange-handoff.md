@@ -27,7 +27,8 @@ possible, but does not prove that a rebuilt export is lossless.
 The format, schema, adapters and test harness are in place. Start with
 [the specification](reachnotes-spec.md), [JSON Schema](reachnotes.schema.json),
 [adapter rulebook](notes-adapters.md), [conversion guide](notes-conversion-guide.md),
-[the format landscape](notes-format-landscape.md) and [component coverage](notes-coverage.md).
+[the format landscape](notes-format-landscape.md), [component coverage](notes-coverage.md)
+and [the core mapping inventory](notes-core-mapping.md).
 
 **Since the first handoff (2026-12-13, later the same day):**
 
@@ -37,11 +38,11 @@ The format, schema, adapters and test harness are in place. Start with
   elements, and placement and pen channels (z, layer, group, pen,
   pressures, tilts, arrowheads, labels). A v1 document is refused by
   name.
-- **Ten writers**: `.reachnotes`, GoodNotes, Xournal++,
+- **Eleven writers**: `.reachnotes`, GoodNotes, Xournal++,
   Excalidraw, PDF, Markdown, JSON Canvas, Notion (export folder or
-  zip), Evernote ENEX and SVG. The other seven core adapters are
-  read-only. SVG reads its own output exactly through embedded
-  metadata and foreign SVG approximately.
+  zip), Evernote ENEX, SVG and classic Notability. The other six core
+  adapters are read-only. SVG reads its own output exactly through
+  embedded metadata and foreign SVG approximately.
 - **Nothing drops silently.** Every writer declares `draws`, `blocks`,
   `page_meta` and `backgrounds`; `policy.prune` hands it a document
   without the rest and adds one entry per dropped kind, block page,
@@ -62,7 +63,7 @@ The format, schema, adapters and test harness are in place. Start with
   (the words survive each step), ink across the canvas formats, ink
   through Markdown and back to GoodNotes, and a flow note onto a JSON
   Canvas board and back.
-- **Seventeen core adapters**, 17 readers and 10 writers. The
+- **Seventeen core adapters**, 17 readers and 11 writers. The
   readers are `.reachnotes`, image, PDF, GoodNotes, Xournal++/
   Xournal, Excalidraw, Markdown, JSON Canvas, Notion, Evernote
   ENEX, SVG, reMarkable v6, classic Notability, modern Notability
@@ -72,7 +73,7 @@ The format, schema, adapters and test harness are in place. Start with
   older Samsung `.sdoc`. A reader built on an unverified guess is
   worse than a clear refusal; the landscape doc names each format's
   public documentation and tier.
-- **260 tests** pass (was 181), including schema/model agreement, the
+- **265 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
   JSON Canvas, SVG and chains.
 
@@ -86,25 +87,29 @@ blocks), and destination-app import/editing for the other vendors.
 ### What crosses, and what does not
 
 The guarantee is fidelity reporting, not universal conversion. Of the
-17 core adapters, 17 read and 10 write; seven formats cannot be a
+17 core adapters, 17 read and 11 write; six formats cannot be a
 target yet. The element matrix (`reach-notes matrix`) writes fourteen
-canvas features through the ten writers that can read back: no element
-kind is carried by all ten. Freedraw reaches seven, rectangles,
-ellipses and diamonds seven, text seven, images seven. The text
-writers carry text and blocks; vector ink is visible only in the ink
-formats. The full table, including notes, frames, media, page
-metadata, backgrounds and opaque objects, is in `notes-coverage.md`.
+canvas features through the eleven writers that can read back. Every
+element kind now reaches every writer in some form: strokes, shapes,
+lines, arrows and opacity are 10/10; text and images are 7/10 as
+elements and 10/10 once the block writers carry them as paragraphs or
+embeds. No cell is silent. The full table, including notes, frames,
+media, page metadata, backgrounds and opaque objects, is in
+`notes-coverage.md`.
 
 Markdown and SVG change the round-trip story: their writers embed the
 fragments they cannot show in a page-scoped payload, and their readers
 restore them. A GoodNotes notebook can therefore go to Markdown and
 back with its strokes, and a foreign `opaque` object survives the same
-detour. The payload is best effort because a target app can strip an
-HTML comment or SVG metadata; `.reachnotes` remains the self-contained
-archive. Other writers still report what they cannot carry. Genuine
-format limits (a PDF is a print target, Markdown has no visible vector
-ink, Notion views and formulas are server-side) are flagged rather
-than hidden.
+detour. Every other core writer writes `<output>.reachmeta.json` with
+the same fragments and a SHA-256 of the output; the sidecar is
+restored when the output still matches. The embedded payload is best
+effort because a target app can strip an HTML comment or SVG
+metadata; the sidecar is reliable while it travels with the output.
+`.reachnotes` remains the self-contained archive. Genuine format
+limits (a PDF is a print target, Markdown has no visible vector ink,
+Notion views and formulas are server-side) are flagged rather than
+hidden.
 
 ### Round-trip payloads
 
@@ -117,10 +122,16 @@ The reader decodes the payload and restores the fragments by id. The
 visible file stays authoritative for anything it does carry, so an
 edit made in the target app is not overwritten by stale metadata.
 
-This makes Markdown and SVG lossless carriers for a reach round trip,
-not visual carriers: a Markdown viewer still does not draw the
-strokes. The limit is the app: a tool that strips comments or
-metadata removes the payload.
+Every other core writer writes a sidecar, `<output>.reachmeta.json`,
+with the same fragments and a SHA-256 of the output. It is restored
+only while the output matches; a changed file leaves the stale
+payload reported and untouched.
+
+This makes Markdown, SVG, the sidecar pair and `.reachnotes` lossless
+carriers for a reach round trip, not visual carriers: a Markdown
+viewer still does not draw the strokes. The embedded limit is the
+app: a tool that strips comments or metadata removes the payload. The
+sidecar limit is transport: it must travel with the output.
 
 Still unverified or unmapped, named rather than hidden:
 
@@ -181,7 +192,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **260 tests**; the codec matrix and the conformance kit
+- The suite passes **265 tests**; the codec matrix and the conformance kit
   include all fourteen writers. Neither result certifies the app's rendering or
   editability.
 

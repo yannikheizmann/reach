@@ -762,6 +762,7 @@ class Markdown(Adapter):
         roundtrip.drop_opaque(doc, report, self.name)
         pages = doc["pages"]
         if report.dropped:
+            report.payload_embedded = True
             report.exact(
                 "round-trip metadata",
                 "%d dropped item(s) kept in the Markdown comment for "

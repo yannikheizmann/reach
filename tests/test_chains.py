@@ -178,6 +178,63 @@ class Chain(unittest.TestCase):
         self.assertEqual(sum(len(p.get("opaque") or [])
                              for p in back["pages"]), before)
 
+    def test_a_sidecar_carries_a_foreign_opaque_object(self):
+        src = os.path.join(os.path.dirname(__file__), "fixtures",
+                           "unknown-kind.goodnotes")
+        doc, _ = notes.load(src, "goodnotes")
+        before = sum(len(p.get("opaque") or []) for p in doc["pages"])
+        out = os.path.join(self.tmp, "opaque.xopp")
+        notes.save(doc, out, "xournal")
+        self.assertTrue(os.path.isfile(out + ".reachmeta.json"))
+        back, report = notes.load(out, "xournal")
+        after = sum(len(p.get("opaque") or []) for p in back["pages"])
+        self.assertEqual(after, before)
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("sidecar", "exact"), caps)
+
+    def test_a_sidecar_carries_media_into_goodnotes(self):
+        doc = model.new_document("sidecar media")
+        doc["pages"][0]["layout"] = "canvas"
+        doc["pages"][0]["tags"] = ["mpc"]
+        doc["pages"][0]["elements"] = [
+            {"id": "s", "type": "freedraw", "x": 0, "y": 0,
+             "width": 0, "height": 0, "angle": 0,
+             "strokeColor": "#1e1e1e",
+             "backgroundColor": "transparent", "strokeWidth": 2,
+             "opacity": 100, "points": [[10, 10], [40, 40]]},
+            {"id": "a", "type": "audio", "x": 20, "y": 100,
+             "width": 100, "height": 30, "file": "voice.m4a"}]
+        out = os.path.join(self.tmp, "media.goodnotes")
+        notes.save(doc, out, "goodnotes")
+        back, report = notes.load(out, "goodnotes")
+        self.assertEqual(back["pages"][0].get("tags"), ["mpc"])
+        self.assertIn("audio", [e["type"] for e in back["pages"][0]
+                                ["elements"]])
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("sidecar", "exact"), caps)
+
+    def test_a_stale_sidecar_is_not_applied(self):
+        doc = model.new_document("stale sidecar")
+        doc["pages"][0]["layout"] = "canvas"
+        doc["pages"][0]["elements"] = [
+            {"id": "s", "type": "freedraw", "x": 0, "y": 0,
+             "width": 0, "height": 0, "angle": 0,
+             "strokeColor": "#1e1e1e",
+             "backgroundColor": "transparent", "strokeWidth": 2,
+             "opacity": 100, "points": [[10, 10], [40, 40]]},
+            {"id": "a", "type": "audio", "x": 20, "y": 100,
+             "width": 100, "height": 30, "file": "voice.m4a"}]
+        out = os.path.join(self.tmp, "stale.excalidraw")
+        notes.save(doc, out, "excalidraw")
+        self.assertTrue(os.path.isfile(out + ".reachmeta.json"))
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(" ")
+        back, report = notes.load(out, "excalidraw")
+        self.assertNotIn("audio", [e["type"] for e in
+                                   back["pages"][0]["elements"]])
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("sidecar", "approx"), caps)
+
     def test_canvas_text_becomes_blocks_in_enex(self):
         doc = ink_document()
         back, report, _ = self.step(doc, "enex", "canvas-enex")

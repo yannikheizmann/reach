@@ -1,0 +1,319 @@
+# Core format mapping inventory
+
+Status as of 2026-12-14, branch `notes`.
+
+This is the working map behind the core-only goal: every object kind
+of every core format, the canonical representation it becomes, the
+choice made when semantics differ, and where the round-trip payload
+keeps what a visible target cannot show.
+
+The canonical vocabulary is in `reachnotes-spec.md` and
+`reachnotes.schema.json`. This file does not replace them; it records
+the per-vendor decisions the spec leaves open.
+
+## 1. The canonical target
+
+Elements: `freedraw`, `path`, `rectangle`, `diamond`, `ellipse`,
+`line`, `arrow`, `text`, `image`, `note`, `frame`, `audio`, `video`,
+`file`.
+
+Blocks: `heading`, `paragraph`, `list`, `quote`, `callout`, `toggle`,
+`code`, `table`, `math`, `divider`, `embed`, `database`,
+`child-page`, `comment`, `raw`.
+
+Channels: `pen` (kind, name, colour, size, highlighter), `widths`,
+`pressures`, `tilts`, `z`, `layer`, `group`, `arrowheads`, `label`,
+`spans`, `runs`.
+
+Page: `layout` (`canvas` or `flow`), `page` size, `background`
+(`pdf` or `image`), `ruling`, `frontmatter`, `tags`, `cover`, `icon`,
+`columns`, `opaque`.
+
+## 2. Universal mapping rules
+
+1. **A stroke becomes `freedraw`.** Keep points, per-point widths,
+   pressures, tilts, colour, opacity and a pen descriptor. A source
+   that stores a shape as strokes is read as strokes unless its own
+   object type says otherwise.
+2. **A shape becomes its shape kind.** Rectangle, ellipse, diamond,
+   line and arrow map directly. A closed polygon with no better kind
+   becomes `path` with `closed: true`. A shape with a label becomes
+   the shape plus `text`/`spans`, never a flattened picture.
+3. **A connector becomes `arrow`.** Straight and elbow connectors map
+   to `arrow` with points, start/end arrowheads and a label. A line
+   without a head becomes `line`.
+4. **A text box becomes `text`.** Runs and spans keep style. A flowing
+   paragraph becomes a `text` element with `flow` metadata, or a
+   `paragraph` block when the page is flow.
+5. **A page image becomes `image`.** Audio, video and arbitrary files
+   become `audio`, `video` and `file`.
+6. **A sticky note becomes `note`; a frame or group becomes `frame`
+   (or a `group` field when the target only groups).** A writer that
+   cannot draw notes or frames downcasts to a rectangle plus a text
+   box and reports the approximation.
+7. **Layers become `layer` plus `z`.** A target without layers keeps
+   paint order and reports the loss of the layer names.
+8. **Page paper becomes `background` (pdf/image) or `ruling`.** A
+   target without paper keeps the page and reports the paper.
+9. **Unknown vendor objects become `opaque`.** They are counted,
+   named in the report, and carried in the round-trip payload.
+10. **App and server state is not invented.** Starred pages, study
+    sets, views, formulas, synced blocks and query engines are
+    reported impossible; their source bytes stay in `source` or the
+    payload.
+
+## 3. Per-format inventory
+
+### GoodNotes
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| kind 7 stroke | `freedraw` with widths, pressure, colour, pen | native stroke; pencil grain flattened and declared |
+| kind 7 shape (f9) | `rectangle`, `ellipse`, `diamond`, `path` | native shape and fill; a bodyless line becomes a stroke |
+| kind 8 RTF text box | `text` with `runs`, list data, alignment | native RTF box |
+| kind 9 marked record | partial | opaque if no branch; payload |
+| kind 12 flowing paragraph | `text` with flow metadata | native flowing text |
+| kind 21 styled run | `text` with `runs` | native styled run |
+| kind 1 image | `image` | native image/attachment |
+| kind 22 connector | `arrow` with label and heads | native connector |
+| paper | `background` pdf/image | native paper |
+| document index/event log | registration metadata | native |
+| document and page ids | ids | native |
+| unknown live kind | `opaque` | same-format re-emit; payload elsewhere |
+| layers | `layer`, `z` | partial; unverified |
+| audio per stroke | `audio` element on the page | not read yet; payload |
+| study sets, starred pages | impossible | reported |
+
+### Notability classic `.note`
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| `HandwritingObject` curves | `freedraw` with widths and colour | writer implemented: one curve per stroke |
+| translucent highlighter | `freedraw` with `pen.highlighter`, opacity | writer implemented: alpha in `curvescolors` |
+| fractional width blob | per-point widths | currently read as base width; sidecar keeps the exact widths |
+| text | `text`/blocks | dropped by the visible archive; sidecar restores |
+| PDF background | `background` pdf | dropped; sidecar restores |
+| images, audio | `image`, `audio` | dropped; sidecar restores |
+
+### Notability modern `.ntb`
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| type-15 stroke op | `freedraw` with cubic flattening, widths, colour | writer goal |
+| tool, colour, base width | `pen`, `strokeColor`, `widths` | writer goal |
+| title, page size | document title, page size | writer goal |
+| text, images, PDF, audio | elements/blocks | declared unread; payload |
+| partial erase | erase mask | declared unread; payload |
+| unknown op types | `opaque`/payload | counted |
+
+### Samsung Notes `.sdocx`
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| page header | page size and ids | writer goal |
+| layer | `layer`, `z` | writer goal |
+| stroke object | `freedraw` with events, pressure, colour, pen size | writer goal |
+| compressed events | the same after fixed-point decoding | writer goal |
+| tool type | `pen.kind` | writer goal |
+| other object types | `opaque` | counted; payload |
+| string registry | pen names/highlighter identity | not read; payload |
+| page templates/backgrounds | `ruling`/`background` | not read; payload |
+
+### reMarkable v6
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| line block | `freedraw` with stored widths, pressure, colour | writer goal |
+| SceneInfo paper | page size, `ruling` | writer goal |
+| layers/groups | `layer`, `z`, `group` | flattened on read; payload |
+| template art | `background`/`ruling` | declared lost; payload |
+| block kinds with no reader | `opaque`/payload | counted |
+
+### Onyx Boox
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| `note_info` protobuf | title, page order, page size | writer goal |
+| point files | `freedraw` with pressure, colour, pen family | writer goal |
+| shape zips | `freedraw`/text/shape metadata | writer goal |
+| pen types | `pen.kind`, highlighter | writer goal |
+| templates/backgrounds | `ruling`/`background` | not read; payload |
+| charcoal/rich text | texture/runs | declared |
+| media/resources | `image`/`file` | counted; payload |
+
+### Apple PencilKit
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| ink | `pen` colour and kind | writer goal |
+| stroke path | `freedraw` with per-point widths and force | writer goal |
+| other channels | `tilts` or payload | declared; payload |
+| partial erase | mask | declared; payload |
+
+### PDF
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| content paths | `freedraw`, `path`, shapes, lines | native PDF drawing |
+| text operators | `text` | native text |
+| images | `image` | native image |
+| page tree | pages and page sizes | native |
+| annotations/forms | `opaque`/payload | reported |
+| reach private comment | full page documents | exact reach round trip |
+
+PDF is a print target: reading reconstructs geometry, not editing
+intent. The report says so.
+
+### Xournal++
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| stroke | `freedraw` with per-point widths, pressure, fill | native stroke |
+| text | `text` | native text |
+| image | `image` | native image |
+| pdf background | `background` pdf | native background |
+| ruled/graph/dotted page | `ruling` | reported, not modelled |
+| layers | `layer`, `z` | native layers |
+| shapes/lines/arrows | outline strokes | flattened and declared |
+| audio | `audio` | not read; payload |
+
+### Excalidraw
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| rectangle/ellipse/diamond | same | native |
+| line/arrow | same | native |
+| freedraw | `freedraw` | native |
+| text | `text` | native, runs approximated |
+| image | `image` | native |
+| frame/embed/bookmark | `frame`/`file`/`text` | partial; payload |
+| unknown element | `opaque` | same-format re-emit; payload |
+| page background | none | reported |
+
+### Markdown / Obsidian
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| headings, paragraphs, lists, quotes, callouts, toggles, code, tables, math, dividers | blocks | native |
+| bold/italic/strike/highlight/code/link/wikilink/tag/mention/math/footnote | spans | native |
+| frontmatter/tags | page metadata | native |
+| image/audio/video/pdf embed | embed block or media element | native |
+| canvas board | JSON Canvas page | native through JSON Canvas |
+| raw HTML/plugin query | `raw` block | carried, flagged |
+| vector ink, shapes, page background | elements | payload; visible Markdown reports lost |
+| `.base` evaluation | impossible | flagged |
+
+### JSON Canvas
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| text node | `note` with spans | native |
+| file node | image/audio/video/pdf/file | native |
+| link node | `text` with link span | native |
+| group node | `frame` | native |
+| edge | `arrow` with endpoints | native |
+| free ink, shapes, lines | elements | payload; visible canvas reports lost |
+| page background | none | payload |
+
+### Notion export
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| markdown page | flow page and blocks | native |
+| CSV database | `database` block with schema/rows | native, views approximated |
+| toggle/details | `toggle` | native |
+| callout | `callout` | native |
+| page link | `wikilink` | native |
+| image/video/audio/file/PDF | media elements/embeds | native |
+| columns, bookmarks, non-text mentions | partial | reported |
+| views, formulas, rollups, relations, synced blocks, covers, icons | impossible/app-owned | flagged |
+| canvas/ink | elements | payload |
+
+### Evernote ENEX
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| note | page | native |
+| tags, created time | page metadata | native |
+| ENML body | blocks and spans | native |
+| resource | image/file/audio/video | native |
+| en-media reference | resolved to the file | native |
+| note attributes | frontmatter | carried |
+| ink/canvas | elements | payload |
+
+### SVG
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| path/line/arrow | `freedraw`, `path`, `line`, `arrow` | native path; data-reach for exact type |
+| rect/ellipse/circle/polygon | shapes/path | native |
+| text | `text` | native |
+| image | `image` | native |
+| group/transform | geometry | approximate on foreign SVG |
+| metadata | payload | native |
+| CSS/unsupported element | reported | payload |
+
+### Images
+
+Read: one page, the image is the page background/element. Write:
+rasterize the page and attach the payload in a PNG `tEXt` chunk or a
+JPEG comment; goal work.
+
+## 4. Refused core formats
+
+These are not yet adapters. Their object vocabulary is known enough
+to plan, not enough to claim a reader:
+
+| format | objects to map | route today |
+|---|---|---|
+| OneNote `.one` | section/file nodes, pages, text, images, tables, tags, ISF ink, embedded files | export PDF |
+| Supernote `.note` | raster pages, layers, titles, keywords, links, vector paths | export PDF |
+| Nebo / BINK | strokes, text, shapes, math, diagrams | export PDF |
+| Noteful | PDF-backed notebooks, strokes, text, shapes, images | export PDF |
+| Samsung `.sdoc` | older page/object container | export PDF |
+
+## 5. Round-trip payload matrix
+
+Every core writer must preserve what it cannot show. The payload is
+page-scoped canonical JSON; the reader restores it by id.
+
+| writer | payload location | status |
+|---|---|---|
+| reachnotes | the document itself | native |
+| Markdown | HTML comment | implemented |
+| SVG | `<metadata>` plus `data-reach` | implemented |
+| PDF | private page comment plus sidecar | implemented |
+| GoodNotes | sidecar | implemented; archive member later |
+| Xournal++ | sidecar | implemented; page element later |
+| Excalidraw | sidecar | implemented; `customData` later |
+| JSON Canvas | sidecar | implemented; top-level field later |
+| Notion export | `.reachmeta.json` beside the export | implemented |
+| ENEX | sidecar | implemented; element later |
+| image | PNG `tEXt` or JPEG comment | writer goal; sidecar immediately |
+| classic Notability | sidecar | implemented |
+| `.ntb`, Samsung, reMarkable, Boox, PencilKit | sidecar | writer goal; sidecar immediately |
+
+The fallback is implemented in `registry.save`: if a writer cannot
+embed the payload, `<output>.reachmeta.json` records the dropped
+fragments and a SHA-256 of the output. `registry.load` restores it
+only while the output matches. The sidecar is not self-contained, but
+it is reliable when the pair travels together.
+
+## 6. Gaps this inventory names
+
+- Six core formats have no writer: image, Notability modern,
+  Samsung, reMarkable, Boox, PencilKit. Classic Notability now
+  writes and asks for the sidecar when its visible form is partial.
+- Four core formats have no reader and no writer: OneNote,
+  Supernote, Nebo, Noteful.
+- Every core writer now has a payload path: Markdown and SVG embed,
+  the rest write a sidecar. Embedding into the native archives is
+  still goal work, but the data survives a reach round trip today.
+- The matrix tests canvas elements; it does not yet test blocks,
+  media, page metadata, backgrounds or opaque objects as a matrix.
+- The fixtures cover GoodNotes, the ink archives and the text sources,
+  but not every object kind of every core vendor.
+
+The next implementation order is the seven writers, then the four
+refused readers/writers, then the payload on every writer, then the
+all-pairs matrix and fixtures.

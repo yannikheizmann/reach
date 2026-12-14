@@ -1200,6 +1200,7 @@ class GoodNotes(Adapter):
     blocks = False
     page_meta = ()
     backgrounds = ("pdf", "image")
+    keeps_opaque = True
 
     @staticmethod
     def detect(head, path):

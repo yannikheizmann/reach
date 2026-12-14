@@ -21,6 +21,7 @@ class Native(Adapter):
     blocks = True
     page_meta = ("frontmatter", "tags", "cover", "icon", "ruling")
     backgrounds = ("pdf", "image")
+    keeps_opaque = True
 
     def read(self, path):
         with open(path, encoding="utf-8") as f:

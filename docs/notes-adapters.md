@@ -300,7 +300,7 @@ read into an `objects` loss. A notebook folder is read through its
 art is declared lost, as are layers and groups, which are flattened
 into paint order.
 
-### notability (read)
+### notability (read, write)
 
 The classic `.note` archive: a zip of `<Document>/Session.plist`, an
 NSKeyedArchiver plist whose `HandwritingObject` holds
@@ -312,6 +312,15 @@ declared unread because its stroke mapping is not documented; text,
 PDF backgrounds, images and audio are declared not mapped. The
 modern `.ntb` export has its own adapter (`ntb`). Supernote's binary
 `.note` is refused with its route named (export PDF).
+
+Writing builds the same archive: a title folder, a binary
+`Session.plist` with one curve per stroke (shapes as their outlines,
+an arrow head as two short curves), `metadata.plist`, and one
+continuous session. Per-point widths, pressure, shape types, text,
+images, page metadata and extra pages cannot be shown in the visible
+archive, so the writer asks for the full-document sidecar; a reach
+round trip restores them exactly. Without the sidecar the archive
+still reads as the visible strokes.
 
 ### boox (read)
 
@@ -439,6 +448,7 @@ named `lost`.
 | enex | none (blocks only) | yes | all | none |
 | notion | none (blocks only) | yes | all | none |
 | jsoncanvas | note, frame, image, audio, video, file, arrow, text | no | none | none |
+| notability | freedraw, path, rectangle, ellipse, diamond, line, arrow as curves | no | none | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`
@@ -454,18 +464,22 @@ name. The mapping table below is the record of which is which.
 
 ### Round-trip metadata
 
-Markdown and SVG are the two writers that keep what they cannot show.
 `policy.prune` records every dropped element, background, page field,
-block and foreign opaque object on the report; the writer packs those
-fragments into a page-scoped base64 JSON payload. Markdown puts it in
-an HTML comment, SVG in `<metadata id="reach-roundtrip">`. The reader
+block and foreign opaque object on the report. Markdown and SVG pack
+those fragments into a page-scoped base64 JSON payload: Markdown in an
+HTML comment, SVG in `<metadata id="reach-roundtrip">`. The reader
 decodes the payload and restores the fragments by id, leaving the
-visible file authoritative for anything it does carry. The payload is
-also how a vendor opaque object crosses a text format.
+visible file authoritative for anything it does carry.
 
-The limit is the target app: an editor that strips comments or
-metadata removes the payload, and a different app's edits to the
-visible file are respected rather than overwritten.
+Every other core writer gets a sidecar, `<output>.reachmeta.json`,
+written by `registry.save`. It holds the same fragments plus a
+SHA-256 of the output and is restored only while the output matches.
+That is how a foreign opaque object crosses Xournal++ or a PDF keeps
+page metadata it cannot print.
+
+The limits: an editor that strips comments or metadata removes the
+embedded payload; a sidecar must travel with its output; and a
+changed visible file is respected rather than overwritten.
 
 ## The completeness contract
 

@@ -29,6 +29,12 @@ class Report:
         # structured fragments a writer could not carry, so a format
         # that can hold a round-trip payload can keep them for reach
         self.dropped = []
+        # True when the writer embedded the payload itself; registry
+        # then does not add a sidecar
+        self.payload_embedded = False
+        # True when the writer approximated a channel but dropped no
+        # element: the sidecar still carries the exact document
+        self.needs_sidecar = False
 
     def add(self, capability, status, detail="", source=None):
         if status not in _STATUS:

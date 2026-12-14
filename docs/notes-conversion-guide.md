@@ -31,16 +31,18 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
 is available on this machine: seventeen core adapters today, all 17
-read and 10 write. They cover ink archives (GoodNotes, Xournal++,
+read and 11 write. They cover ink archives (GoodNotes, Xournal++,
 Xournal, Excalidraw), canvases (JSON Canvas, PDF, SVG), text notes
 (Markdown, Evernote, Notion, Obsidian) and e-ink or tablet formats
 (Notability, Samsung, reMarkable, Boox, PencilKit).
 
-Not every format is a target. Seven core adapters are read-only, and
-no single element kind is carried by every writable format. The
+Not every format is a target. Six core adapters are read-only. The
 element matrix in `notes-coverage.md` states which object reaches
-which writer, and every conversion report names what it could not
-carry. The extended adapters are archived on `notes-extended`; see
+which writer: every element kind now reaches every core writer in
+some form, with text and images carried as blocks or embeds by the
+text writers. Every conversion report names what it could not show,
+and the round-trip payload or sidecar keeps it for reach. The
+extended adapters are archived on `notes-extended`; see
 `notes-extended-coverage.md`.
 
 ## The fidelity contract
@@ -87,7 +89,8 @@ and remaining checks.
 | `.enex` | yes | yes | Evernote: notes, tags, timestamps, resources extracted and re-embedded |
 | `.svg` | yes | yes | a print target: paths, shapes, text, images, arrow heads; reach's own SVG round-trips exactly through embedded metadata, foreign SVG reads approximately |
 | `.rm` | yes | no | reMarkable v6: pages, strokes with stored widths, pressure, colours, templates as ruling |
-| `.note` | yes | no | Notability classic archive (zip + Session.plist) or Onyx Boox (zip + note_info): strokes, widths, colours |
+| Notability classic `.note` | yes | yes | zip + Session.plist: strokes, widths, colours; a partial visible form asks for the sidecar |
+| Onyx Boox `.note` | yes | no | zip + note_info: strokes, widths, colours |
 | `.ntb` | yes | no | modern Notability: FlatBuffers op log, Bézier strokes |
 | `.sdocx` | yes | no | Samsung Notes: pages, layers, strokes, colours, pen sizes |
 | `.pkdrawing` | yes | no | PencilKit: inks, strokes, per-point widths and pressure |
@@ -132,11 +135,18 @@ tools ignore. SVG writes the same payload in
 `data-reach` so its exact type and channels survive. On read, reach
 restores the fragments by id; visible content stays authoritative.
 
-This is how a GoodNotes notebook can go to Markdown and back without
-losing its strokes, or a foreign opaque object can survive a detour
-through a text format. It is best effort: an app that strips HTML
-comments or SVG metadata removes the payload, and edits made in the
-target app are respected. Use `.reachnotes` when the archive itself
+Every other core writer gets a sidecar: when it cannot embed the
+payload, `reach-notes` writes `<output>.reachmeta.json` beside the
+file. The sidecar records the dropped fragments and a SHA-256 of the
+output. On read, it is restored only when the output still matches;
+an edited or replaced file is left alone and the stale payload is
+reported. This is how a GoodNotes notebook can go to Xournal++ and
+back with a foreign opaque object, or how a PDF can keep the page
+metadata it cannot print.
+
+The sidecar is not self-contained; keep it with the output. The
+embedded payload is best effort because an app can strip HTML
+comments or SVG metadata. Use `.reachnotes` when the archive itself
 must be self-contained.
 
 ## Verifying a conversion
@@ -191,9 +201,10 @@ same element vocabulary.
 
 ## Privacy
 
-Everything runs locally. The only file a conversion writes beside
-its output is a referenced image or paper PDF, and the document
-names those siblings so a folder stays self-contained. The source
-bytes in the document are there so the original can always be
-recovered; remove the `source` field before sharing a document if
-the original should not travel with it.
+Everything runs locally. Beside its output, a conversion writes
+referenced images or paper PDFs, and, when the target cannot embed a
+round-trip payload, `<output>.reachmeta.json`. The document names the
+siblings so a folder stays self-contained. The source bytes in the
+document are there so the original can always be recovered; remove
+the `source` field before sharing a document if the original should
+not travel with it.

@@ -36,8 +36,8 @@ PDF, Xournal++, Excalidraw, Notability, OneNote, Samsung Notes,
 reMarkable, Supernote, Boox, PencilKit, Nebo/Noteful, images, and the
 text side Markdown/Obsidian, JSON Canvas, Notion, Evernote and SVG.
 The extended adapters are archived on `notes-extended`; see
-`notes-extended-coverage.md`. The rest of this file is landscape
-research.
+`notes-extended-coverage.md`. The core object inventory is in
+`notes-core-mapping.md`. The rest of this file is landscape research.
 
 Status vocabulary:
 
@@ -62,7 +62,7 @@ Status vocabulary:
 | `.tldr` | tldraw | JSON, documented shape | no | no | **archived** |
 | `.rm` | reMarkable v6 / Paper Pro | reverse-engineered, documented | yes | no | **read adapter** |
 | `.ntb` | Notability modern | reverse-engineered, documented | yes | no | **read adapter** |
-| `.note` | Notability classic | reverse-engineered, documented | yes | no | **read adapter** |
+| `.note` | Notability classic | reverse-engineered, documented | yes | yes | **adapter** |
 | `.sdocx` | Samsung Notes | reverse-engineered, documented | yes | no | **read adapter** |
 | `.noteful` | Noteful | reverse-engineered, documented | no | no | **refused** |
 | `.sba`, `.sbn2` | Saber | open BSON | no | no | **archived** |
@@ -194,7 +194,7 @@ Tier 2 is documented reverse engineering with per-format specs, where
 a file changes hands as a native archive: **GoodNotes, Xournal++,
 Excalidraw, PDF, Notability (classic and modern), Samsung, reMarkable,
 Boox, PencilKit**. These are core adapters; GoodNotes, Xournal++,
-Excalidraw and PDF write, the rest read. Noteful, OneNote, Supernote,
+Excalidraw, PDF and classic Notability write, the rest read. Noteful, OneNote, Supernote,
 MS-ISF and Nebo remain refused or goal work.
 
 The archived tier-1 and tier-2 adapters (tldraw, draw.io, HTML, JEX,
@@ -206,9 +206,10 @@ Supernote (raster), Bear, Google Keep, AnyType/AFFiNE/AppFlowy/
 Trilium, Tana, Capacities, Coda, Confluence**. They are not adapters;
 the way in is an export, usually PDF or markdown.
 
-The order of work is the core set: GoodNotes, PDF, Xournal++ and
-Excalidraw already read and write; Notability, Samsung, reMarkable,
-Boox and PencilKit read and need writers; OneNote, Supernote, Nebo and
+The order of work is the core set: GoodNotes, PDF, Xournal++,
+Excalidraw and classic Notability already read and write; modern
+Notability, Samsung, reMarkable, Boox and PencilKit read and need
+writers; OneNote, Supernote, Nebo and
 Noteful need readers and writers. The canonical model, fidelity
 policy and the round-trip payload are in place. The remaining work is
 named per format, not implied.

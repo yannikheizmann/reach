@@ -49,6 +49,7 @@ class Svg(Adapter):
                % (w, h, w, h)]
         payload = roundtrip.payload_text(1, report.dropped)
         if payload:
+            report.payload_embedded = True
             out.append('<metadata id="reach-roundtrip">%s</metadata>'
                        % payload)
             report.exact(

@@ -90,7 +90,8 @@ def drop_opaque(doc, report, vendor):
     return n
 
 
-def restore_page(page, payload, report, restore_blocks=False):
+def restore_page(page, payload, report, restore_blocks=False,
+                 label="round-trip metadata"):
     """Add the dropped fragments back to a page. Returns the count.
 
     Elements are matched by id, so an object the target app did
@@ -135,8 +136,8 @@ def restore_page(page, payload, report, restore_blocks=False):
             page.setdefault("blocks", []).append(
                 model.normalize_block(value, "round-trip block"))
             n += 1
-    if n and report is not None:
-        report.exact("round-trip metadata",
+    if n and report is not None and label:
+        report.exact(label,
                      "%d dropped item(s) restored from the embedded "
                      "payload" % n)
     return n
