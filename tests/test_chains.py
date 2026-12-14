@@ -18,8 +18,7 @@ EXT = {"reachnotes": ".reachnotes", "markdown": ".md",
        "notion": ".zip", "jsoncanvas": ".canvas",
        "excalidraw": ".excalidraw", "xournal": ".xopp",
        "goodnotes": ".goodnotes", "pdf": ".pdf",
-       "html": ".html", "enex": ".enex", "jex": ".jex",
-       "drawio": ".drawio"}
+       "enex": ".enex"}
 
 WORDS = ("Stability", "replans", "constraints", "feasibility",
          "mind the gap", "print(1)", "Q")
@@ -179,26 +178,16 @@ class Chain(unittest.TestCase):
         self.assertEqual(sum(len(p.get("opaque") or [])
                              for p in back["pages"]), before)
 
-    def test_canvas_text_becomes_blocks_in_html_enex_and_jex(self):
+    def test_canvas_text_becomes_blocks_in_enex(self):
         doc = ink_document()
-        for adapter in ("html", "enex", "jex"):
-            back, report, _ = self.step(doc, adapter, "canvas-" + adapter)
-            self.assertIn("a label on the ink", all_text(back), adapter)
-            self.assertFalse(
-                [e for e in report.entries
-                 if e["capability"] == "elements"
-                 and e["status"] == "lost"
-                 and "text element" in e["detail"]],
-                "%s dropped a text element instead of a block" % adapter)
-
-    def test_a_flow_note_lays_out_on_a_drawio_diagram(self):
-        doc, report, _ = self.step(text_document(), "drawio",
-                                   "flow-drawio")
-        for word in WORDS:
-            self.assertIn(word, all_text(doc), word)
+        back, report, _ = self.step(doc, "enex", "canvas-enex")
+        self.assertIn("a label on the ink", all_text(back))
         self.assertFalse(
             [e for e in report.entries
-             if e["capability"] == "blocks" and e["status"] == "lost"])
+             if e["capability"] == "elements"
+             and e["status"] == "lost"
+             and "text element" in e["detail"]],
+            "enex dropped a text element instead of a block")
 
     def test_a_flow_note_to_a_board_and_back_to_text(self):
         doc = text_document()

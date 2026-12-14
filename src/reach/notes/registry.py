@@ -83,12 +83,9 @@ def detect(path):
 
 #: formats with no open reader, and the way in
 _PROPRIETARY = {
-    ".ntb": "Notability",
     ".one": "Microsoft OneNote",
-    ".rm": "reMarkable",
     ".notability": "Notability",
     ".sdoc": "Samsung Notes",
-    ".sdocx": "Samsung Notes",
     ".gnbak": "GoodNotes backup (export a notebook instead)",
     ".note": "unknown vendor",
 }

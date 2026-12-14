@@ -309,7 +309,7 @@ class Rulebook(unittest.TestCase):
                 "notes-coverage.md"), encoding="utf-8") as f:
             text = f.read()
         caps = registry.capabilities()
-        self.assertIn("Twenty-eight adapters", text)
+        self.assertIn("Seventeen core adapters", text)
         section = text.split("## Adapters today", 1)[1] \
             .split("Still refused", 1)[0]
         rows = {}

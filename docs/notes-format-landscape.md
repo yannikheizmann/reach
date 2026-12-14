@@ -34,8 +34,10 @@ feed all of them.
 The core set is the page-based notes people actually use: GoodNotes,
 PDF, Xournal++, Excalidraw, Notability, OneNote, Samsung Notes,
 reMarkable, Supernote, Boox, PencilKit, Nebo/Noteful, images, and the
-text side Markdown/Obsidian, Notion and Evernote. The rest of this
-file is extended coverage or research.
+text side Markdown/Obsidian, JSON Canvas, Notion, Evernote and SVG.
+The extended adapters are archived on `notes-extended`; see
+`notes-extended-coverage.md`. The rest of this file is landscape
+research.
 
 Status vocabulary:
 
@@ -44,6 +46,8 @@ Status vocabulary:
 - **write adapter**: registered, writes; no reader yet.
 - **refused**: no reader; the conversion error names the route
   (usually export PDF).
+- **archived**: removed from this branch and preserved on
+  `notes-extended`.
 - **not implemented**: no adapter; the format is research only.
 
 ## 2. Ink formats
@@ -55,20 +59,20 @@ Status vocabulary:
 | `.xoj` | Xournal | open, XML | yes | yes | **adapter** |
 | `.excalidraw` | Excalidraw | open JSON | yes | yes | **adapter** |
 | `.canvas` | JSON Canvas (Obsidian, open spec) | open spec | yes | yes | **adapter** |
-| `.tldr` | tldraw | JSON, documented shape | yes | no | **read adapter** |
+| `.tldr` | tldraw | JSON, documented shape | no | no | **archived** |
 | `.rm` | reMarkable v6 / Paper Pro | reverse-engineered, documented | yes | no | **read adapter** |
 | `.ntb` | Notability modern | reverse-engineered, documented | yes | no | **read adapter** |
 | `.note` | Notability classic | reverse-engineered, documented | yes | no | **read adapter** |
 | `.sdocx` | Samsung Notes | reverse-engineered, documented | yes | no | **read adapter** |
 | `.noteful` | Noteful | reverse-engineered, documented | no | no | **refused** |
-| `.sba`, `.sbn2` | Saber | open BSON | yes | no | **read adapter** |
+| `.sba`, `.sbn2` | Saber | open BSON | no | no | **archived** |
 | `.note` | Supernote | raster only, vector in progress | no | no | **refused** (raster) |
 | `.note` | Onyx Boox | reverse-engineered, documented | yes | no | **read adapter** |
 | `.one` | OneNote | reverse-engineered, documented (MS-ONESTORE) | no | no | **refused** |
 | `.pkdrawing` | Apple PencilKit | reverse-engineered | yes | no | **read adapter** |
 | `.nebo` | Nebo / MyScript | BINK codec, partially documented | no | no | **refused** |
-| InkML | W3C | open standard | yes | yes | **adapter** |
-| `.uim` | Wacom UIM | documented by Inkterop | yes | no | **read adapter** |
+| InkML | W3C | open standard | no | no | **archived** |
+| `.uim` | Wacom UIM | documented by Inkterop | no | no | **archived** |
 | MS-ISF | Microsoft | documented by Inkterop | no | no | **refused** |
 | `.svg` | W3C | open standard | yes | yes | **adapter**: exact for reach-written SVG via its payload; foreign SVG is read approximately |
 | `.pdf` | ISO 32000 | open standard | yes | yes | **adapter** |
@@ -100,8 +104,8 @@ Notes that matter for design:
 |---|---|---|---|---|
 | JSON Canvas `.canvas` | open spec (2024) | yes | yes | **adapter**: text, file, link and group nodes; edges with sides, ends and colours |
 | Excalidraw `.excalidraw` | open JSON | yes | yes | **adapter** |
-| tldraw `.tldr` | documented JSON snapshot | yes | no | **read adapter**: geo, text, note, frame, arrow, draw, image; embed and bookmark are declared unread |
-| draw.io / diagrams.net `.drawio` | open XML | yes | yes | **adapter**: mxGraph shapes, text and bound edges, one diagram per page |
+| tldraw `.tldr` | documented JSON snapshot | no | no | **archived**; the reader is preserved on `notes-extended` |
+| draw.io / diagrams.net `.drawio` | open XML | no | no | **archived**; the adapter is preserved on `notes-extended` |
 | Mermaid `.mmd` | open text DSL | no | no | **not implemented**; a diagram source, not a note target |
 | Apple Freeform | proprietary | no | no | export PDF/SVG only; no native adapter |
 | Miro, Mural, FigJam | proprietary | no | no | export SVG/PDF; no native adapter |
@@ -116,12 +120,12 @@ clips), **sticky notes**, **embeds** (iframe/video), **bookmarks**
 | format | openness | read | write | status and notes |
 |---|---|---|---|---|
 | Markdown (CommonMark, GFM) | open | yes | yes | **adapter**: the base of Obsidian, Logseq, Joplin and Roam exports, and Notion's markdown export; ink and shapes ride in a round-trip comment for reach |
-| HTML | open | yes | yes | **adapter**: semantic tags to blocks and spans; Notion's other export |
-| DOCX | ISO | yes | no | **read adapter**: headings, runs, lists, tables, images |
-| ODT | OASIS | yes | no | **read adapter** |
-| RTF | Microsoft | yes | no | **read adapter** |
-| EPUB | open | yes | no | **read adapter**: chapters in spine order, images extracted |
-| JEX | open tar | yes | yes | **adapter**: Joplin notes, metadata, resources |
+| HTML | open | no | no | **archived**; the ENEX adapter keeps an internal ENML helper |
+| DOCX | ISO | no | no | **archived** |
+| ODT | OASIS | no | no | **archived** |
+| RTF | Microsoft | no | no | **archived** |
+| EPUB | open | no | no | **archived** |
+| JEX | open tar | no | no | **archived** |
 | MDX | open | no | no | **not implemented**; markdown plus JSX, carry JSX as raw |
 | Djot | open | no | no | **not implemented**; markdown successor syntax |
 | Org mode | open | no | no | **not implemented**; Emacs lists, tables, drawers, babel blocks |
@@ -130,18 +134,19 @@ clips), **sticky notes**, **embeds** (iframe/video), **bookmarks**
 | LaTeX, Typst | open | no | no | **not implemented**; typesetting, blocks map to sections and math |
 
 The flow forms matter because most note apps export **to** one of
-them, so a good markdown and HTML reader is the widest net in the
-landscape: Obsidian, Logseq, Roam, Joplin, Notion, Bear, Craft,
-Heptabase, AnyType, Capacities and Tana all export markdown or HTML.
+them, so the Markdown reader is the widest net in the landscape:
+Obsidian, Logseq, Roam, Notion, Bear, Craft, Heptabase, AnyType,
+Capacities and Tana all export markdown or HTML. Markdown raw blocks
+carry HTML that has no block mapping.
 
 ## 5. App exports and archives
 
 | app | native | export we can read | status |
 |---|---|---|---|
 | Obsidian | markdown vault + `.canvas` + `.base` | the vault itself | **adapter** through Markdown and JSON Canvas; `.base` is carried, not evaluated |
-| Notion | server-side blocks | markdown + CSV, HTML | **adapter** |
-| Evernote | proprietary | ENEX (published DTD), HTML | **adapter** through ENEX and HTML |
-| Joplin | SQLite + resources | JEX (tar), markdown, RAW | **adapter** through JEX and Markdown |
+| Notion | server-side blocks | markdown + CSV | **adapter**; HTML export is archived |
+| Evernote | proprietary | ENEX (published DTD), HTML | **adapter** through ENEX; the HTML adapter is archived |
+| Joplin | SQLite + resources | JEX (tar), markdown, RAW | **not implemented**; JEX is archived, Markdown still reads a Joplin export |
 | Logseq | markdown / EDN | the graph folder | **not implemented** as a dedicated adapter; a markdown vault reads through Markdown |
 | Roam Research | server-side | JSON, markdown | **not implemented** |
 | Bear | SQLite | `.bear2bk` (SQLite/zip), markdown | **not implemented** |
@@ -181,26 +186,29 @@ turned into a blob. That is a declared loss, not a hidden one.
 
 ## 7. Adapter tiers
 
-Tier 1 is open or published, and covers most of the market through
-exports: **JSON Canvas, tldraw (read), draw.io, Markdown/HTML, ENEX,
-JEX, InkML, SVG, DOCX/ODT/RTF, EPUB**. All of these are adapters now;
-tldraw is read-only, and SVG reads its own output exactly through
+Tier 1 is open or published: **JSON Canvas, Markdown, ENEX, SVG**.
+All four are core adapters. SVG reads its own output exactly through
 embedded metadata and foreign SVG approximately.
 
 Tier 2 is documented reverse engineering with per-format specs, where
-a file changes hands as a native archive: **reMarkable, Notability
-(classic and modern), Samsung, Saber, Boox, PencilKit, Wacom UIM,
-Xournal, GoodNotes**. These are read adapters except GoodNotes and
-Xournal++, which also write. Noteful, OneNote, MS-ISF and Nebo remain
-refused.
+a file changes hands as a native archive: **GoodNotes, Xournal++,
+Excalidraw, PDF, Notability (classic and modern), Samsung, reMarkable,
+Boox, PencilKit**. These are core adapters; GoodNotes, Xournal++,
+Excalidraw and PDF write, the rest read. Noteful, OneNote, Supernote,
+MS-ISF and Nebo remain refused or goal work.
+
+The archived tier-1 and tier-2 adapters (tldraw, draw.io, HTML, JEX,
+InkML, DOCX/ODT/RTF, EPUB, Wacom UIM, Saber) live on
+`notes-extended`.
 
 Tier 3 is export-only: **Apple Notes, Freeform, Miro, Mural, FigJam,
 Supernote (raster), Bear, Google Keep, AnyType/AFFiNE/AppFlowy/
 Trilium, Tana, Capacities, Coda, Confluence**. They are not adapters;
 the way in is an export, usually PDF or markdown.
 
-The order of work is tier 1, because each tier-1 adapter also serves
-every app whose export is that format. GoodNotes, Xournal++,
-Excalidraw, PDF and raster images are done; the canonical model,
-fidelity policy and the adapter set above are in place. The remaining
-work is named per format, not implied.
+The order of work is the core set: GoodNotes, PDF, Xournal++ and
+Excalidraw already read and write; Notability, Samsung, reMarkable,
+Boox and PencilKit read and need writers; OneNote, Supernote, Nebo and
+Noteful need readers and writers. The canonical model, fidelity
+policy and the round-trip payload are in place. The remaining work is
+named per format, not implied.

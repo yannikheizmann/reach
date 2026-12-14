@@ -7,14 +7,14 @@ Status as of 2026-12-14, branch `notes`.
 The core set is page-based notes: GoodNotes, PDF, Xournal++,
 Excalidraw, Notability, OneNote, Samsung Notes, reMarkable,
 Supernote, Boox, PencilKit, Nebo/Noteful and images, plus the text
-side Markdown/Obsidian, Notion and Evernote. Those are the formats a
-"notes interchange" question is really about.
+side Markdown/Obsidian, JSON Canvas, Notion, Evernote and SVG. Those
+are the formats a "notes interchange" question is really about.
 
-The other adapters (DOCX/ODT/RTF, EPUB, HTML, JEX, draw.io, tldraw,
-JSON Canvas, InkML, SVG, Wacom UIM, Saber) stay registered because
-they widen the import net and cost little to keep, but they are
-extended coverage, not the current bar. Refused and unverified
-formats stay named honestly rather than being implied to work.
+The extended adapters (DOCX/ODT/RTF, EPUB, HTML, JEX, draw.io,
+tldraw, InkML, Wacom UIM, Saber) were removed from this branch and
+preserved on `notes-extended` at `c36d547`; `notes-extended-coverage.md`
+lists what they did. Refused and unverified core formats stay named
+honestly rather than being implied to work.
 
 ## What works, and what remains unverified
 
@@ -37,18 +37,19 @@ The format, schema, adapters and test harness are in place. Start with
   elements, and placement and pen channels (z, layer, group, pen,
   pressures, tilts, arrowheads, labels). A v1 document is refused by
   name.
-- **Fourteen writers**: `.reachnotes`, GoodNotes, Xournal++,
+- **Ten writers**: `.reachnotes`, GoodNotes, Xournal++,
   Excalidraw, PDF, Markdown, JSON Canvas, Notion (export folder or
-  zip), HTML, Evernote ENEX, draw.io, InkML, Joplin JEX and SVG.
-  The other fourteen adapters are read-only. SVG reads its own output
-  exactly through embedded metadata and foreign SVG approximately.
+  zip), Evernote ENEX and SVG. The other seven core adapters are
+  read-only. SVG reads its own output exactly through embedded
+  metadata and foreign SVG approximately.
 - **Nothing drops silently.** Every writer declares `draws`, `blocks`,
   `page_meta` and `backgrounds`; `policy.prune` hands it a document
   without the rest and adds one entry per dropped kind, block page,
   page field and background.
 - **Text crosses to canvas and back.** `flow.textualize` lays blocks
-  out and the ink writers carry them as real text; the Markdown and
-  Notion writers map text, notes, frames and media back to blocks.
+  out and the ink writers carry them as real text; the Markdown,
+  ENEX and Notion writers map text, notes, frames and media back to
+  blocks.
 - **Synthetic fixtures** we authored: `tests/fixtures/all-kinds.goodnotes`
   (strokes with widths, filled path, rectangle, ellipse, diamond, text
   with runs, flowing paragraph, image, connector, paper),
@@ -61,20 +62,19 @@ The format, schema, adapters and test harness are in place. Start with
   (the words survive each step), ink across the canvas formats, ink
   through Markdown and back to GoodNotes, and a flow note onto a JSON
   Canvas board and back.
-- **Twenty-eight adapters**, 28 readers and 14 writers. The readers
-  are `.reachnotes`, image, PDF, GoodNotes, Xournal++/Xournal,
-  Excalidraw, Markdown, JSON Canvas, Notion, HTML, Evernote ENEX,
-  draw.io, tldraw, InkML, DOCX/ODT/RTF, EPUB, Joplin JEX, reMarkable
-  v6, Saber, classic Notability, Onyx Boox, Apple PencilKit, Wacom
-  UIM, modern Notability `.ntb`, Samsung Notes `.sdocx` and SVG.
+- **Seventeen core adapters**, 17 readers and 10 writers. The
+  readers are `.reachnotes`, image, PDF, GoodNotes, Xournal++/
+  Xournal, Excalidraw, Markdown, JSON Canvas, Notion, Evernote
+  ENEX, SVG, reMarkable v6, classic Notability, modern Notability
+  `.ntb`, Samsung Notes `.sdocx`, Onyx Boox and Apple PencilKit.
   Still refused with the way in named: OneNote (`.one`), Noteful,
   Nebo/BINK, MS-ISF, Supernote's raster `.note` container and the
   older Samsung `.sdoc`. A reader built on an unverified guess is
   worse than a clear refusal; the landscape doc names each format's
   public documentation and tier.
-- **284 tests** pass (was 181), including schema/model agreement, the
-  block layer, writer policy, canvas/flow, Markdown, Notion, HTML,
-  ENEX, draw.io, tldraw, InkML, SVG, office, EPUB, JEX and chains.
+- **260 tests** pass (was 181), including schema/model agreement, the
+  block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
+  JSON Canvas, SVG and chains.
 
 What the guarantee covers: **every component inventoried in
 `docs/notes-coverage.md` is either represented and mapped, or reported
@@ -86,13 +86,13 @@ blocks), and destination-app import/editing for the other vendors.
 ### What crosses, and what does not
 
 The guarantee is fidelity reporting, not universal conversion. Of the
-28 adapters, 28 read and 14 write; fourteen formats cannot be a target
-at all. The element matrix (`reach-notes matrix`) writes fourteen
-canvas features through the fourteen writers that can read back: no
-element kind is carried by all fourteen. Freedraw reaches eight,
-rectangles, ellipses and diamonds eight, text eight, images seven. The
-text writers carry text and blocks; vector ink is visible only in the
-ink formats. The full table, including notes, frames, media, page
+17 core adapters, 17 read and 10 write; seven formats cannot be a
+target yet. The element matrix (`reach-notes matrix`) writes fourteen
+canvas features through the ten writers that can read back: no element
+kind is carried by all ten. Freedraw reaches seven, rectangles,
+ellipses and diamonds seven, text seven, images seven. The text
+writers carry text and blocks; vector ink is visible only in the ink
+formats. The full table, including notes, frames, media, page
 metadata, backgrounds and opaque objects, is in `notes-coverage.md`.
 
 Markdown and SVG change the round-trip story: their writers embed the
@@ -181,7 +181,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **284 tests**; the codec matrix and the conformance kit
+- The suite passes **260 tests**; the codec matrix and the conformance kit
   include all fourteen writers. Neither result certifies the app's rendering or
   editability.
 

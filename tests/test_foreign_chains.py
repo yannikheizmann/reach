@@ -20,23 +20,15 @@ INK_CASES = [
     ("all-kinds.goodnotes", "goodnotes"),
     ("foreign-lists.goodnotes", "goodnotes"),
     ("remarkable/page.rm", "remarkable"),
-    ("saber/page.sbn2", "saber"),
     ("notability/archive.note", "notability"),
     ("boox/note.note", "boox"),
     ("pencilkit/ink.pkdrawing", "pencilkit"),
-    ("uim/ink.uim", "uim"),
     ("ntb/note.ntb", "ntb"),
     ("sdocx/note.sdocx", "sdocx"),
 ]
 
 TEXT_CASES = [
-    ("html/note.html", "html", ["Stability"]),
-    ("epub/book.epub", "epub", ["Stability"]),
-    ("jex/export.jex", "jex", ["Stability"]),
     ("notion/Export", "notion", ["Reading notes"]),
-    ("office/x.docx", "docx", ["Stability"]),
-    ("office/x.odt", "odt", ["Stability"]),
-    ("office/x.rtf", "rtf", ["Stability"]),
 ]
 
 

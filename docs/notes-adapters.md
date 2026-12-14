@@ -182,7 +182,7 @@ pages cannot live in one `.md`, so the first keeps the path and
 the rest are written beside it as `name-02.md`, declared as an
 approximation; a folder document writes one file per page.
 
-All five block writers (Markdown, HTML, ENEX, JEX and Notion) call
+The block writers (Markdown, ENEX and Notion) call
 `markdown_adapter.as_flow` before the policy prunes. Elements a text
 note can still say become blocks: `text` becomes a `paragraph` (runs
 become spans), `note` a `callout`, `frame` a level-3 `heading` from
@@ -228,26 +228,12 @@ node; they are reported `lost`, as are page backgrounds (the
 format has none). A page's blocks are laid out first as a column
 of nodes (see the flow layout below), declared as an approximation.
 
-### html (read, write)
-
-The format behind Evernote, Notion, Apple Notes and Google Keep
-exports, and the one every app can print to. A file is one flow
-page; a folder of HTML pages is a document. The reader walks the
-DOM with the standard library and maps the tags notes use: h1–h6,
-p/div, ul/ol with nesting and `<input type="checkbox">` items,
-blockquote, `<details>` as a `toggle`, pre/code, tables with
-`th` headers, hr, img/audio/video sources as `embed`s, links
-(including `.md`/`.html` targets as `wikilink`s), and inline
-b/strong, i/em, u, s/del, mark and code as spans. The writer emits
-the same semantics from blocks. Scripts, stylesheets and layout are
-reported as dropped; one file holds one page.
-
 ### enex (read, write)
 
 Evernote's published export (ENEX doctype 3/4): one XML file of
 notes, each with an ENML body, tags, timestamps and base64
 resources. reach reads every note as a flow page through the HTML
-reader, extracts each resource beside the document and rewrites
+helper, extracts each resource beside the document and rewrites
 `en-media` to the file, keeps tags and the created time, and
 declares note attributes it has no field for (author, source URL,
 geo). Writing builds the export by hand so the body really is
@@ -278,43 +264,6 @@ rollups, relations and synced blocks are computed server-side and
 exist in no export; covers and icons are dropped by it. Those are
 named on every run, so nobody mistakes an export for a backup.
 
-### drawio (read, write)
-
-draw.io / diagrams.net: open XML of `mxCell`s, one or more diagrams
-per file (a diagram may be inline XML or the URL-encoded raw
-deflate + base64 form the app exports; both are read). Vertices
-become rectangle, ellipse, diamond or text by their style, with
-fill and stroke colours and the label as spans; edges become
-arrows that keep their source and target ids, their label, their
-head ends and their route points. Writing emits an `mxfile` with
-one diagram per page. draw.io styling with no model field (sketch,
-shadow, containers) is declared as approximated; geometry and the
-two colours are what survive.
-
-### tldraw (read)
-
-A `.tldr` is a JSON snapshot: a `StoreSnapshot` (`store`) or a
-`TldrawFile` (`records`), shapes with page-space props. reach reads
-`geo` shapes (rectangle, ellipse, diamond; triangles and the other
-polygons as closed `path`s with a `polygon` hint), `text`, `note`
-(as a sticky `note`), `frame`, `arrow` (bend flattened), `draw`
-(first segment; the rest declared), `image` (its data URL asset
-extracted beside the note) and `embed`/`bookmark` (as a link text).
-Palette colours are mapped to hex. Shape kinds reach has no element
-for are named `lost`, one entry with the kinds listed. Writing a
-tldraw snapshot is deliberately not offered: it means carrying the
-schema version and its migrations, which the format does not keep
-stable.
-
-### inkml (read, write)
-
-The W3C ink interchange. `<trace>` elements carry points in the
-channels the file declares (x, y, time, pressure); reach reads each
-trace as a freehand stroke, with pressure driving per-point widths
-when the channel is present, and writes strokes back as traces on
-one continuous canvas (InkML has no pages). Annotations and ink
-semantics are declared as not carried.
-
 ### svg (read, write)
 
 A print target every browser reads: strokes and paths as `<path>`
@@ -334,40 +283,6 @@ applied as a bounding box, and CSS or unsupported elements are
 declared. One SVG is one drawing; further pages and media without an
 SVG form are declared.
 
-### docx, odt, rtf (read)
-
-The office documents people keep notes in, read for their text
-layer: Word's `Heading N` styles as headings, runs with bold,
-italic, underline and strike, numbered paragraphs as a list,
-tables as tables, drawings as images extracted beside the document
-(Word), ODT's `text:h` outline levels, `text:span` styles, lists
-and tables, and RTF's paragraphs, style groups and escapes
-(font/colour/style tables and pictures are skipped). A page
-layout, columns, headers and footers, footnotes and fields have no
-model field; the report names that on every read. Writing office
-files is out of scope on purpose: the blocks are simpler than a
-page layout, and a file that opens in Word but loses the layout is
-not an honest conversion.
-
-### epub (read)
-
-A published book: the zip's container names the OPF package, the
-spine lists the XHTML documents, and each is read by the HTML
-reader, one page per spine document in reading order; images the
-package declares are extracted beside the document. Navigation,
-cover and the book's styling are declared as not note content.
-
-### jex (read, write)
-
-Joplin's export: a tar of Markdown notes and their resources. Each
-note's header (title, `=====`, then `key: value` metadata) supplies
-the title and the timestamps, the body is read as Markdown, and
-`:/<id>.<ext>` references are rewritten to the resources, which are
-extracted to `<name>-resources/` beside the archive. Writing builds
-the tar again: a Joplin header per note (keeping the created time),
-the Markdown body, and every referenced file added under
-`resources/` with its MD5 name.
-
 ### remarkable (read)
 
 reMarkable v6 (`.rm`): one file is one page of length-prefixed
@@ -384,18 +299,6 @@ read into an `objects` loss. A notebook folder is read through its
 (visible name); a template becomes the page's ruling name, its drawn
 art is declared lost, as are layers and groups, which are flattened
 into paint order.
-
-### saber (read)
-
-Saber's open format: a `.sba` zip holding `main.sbn2`, or a bare
-`.sbn2`, one BSON document. Pages (`z`) carry a size, strokes (`s`)
-and Quill text (`q`). A stroke names its tool (`ty`), pressure flag
-(`pe`), ARGB colour (`c`, translucent for the highlighter), base
-size (`s`) and a binary point array (x, y, pressure). The reader
-keeps tool families, colours, opacity and per-point pressures, and
-places the Quill text at the margin in reading order. Saber's own
-pressure-to-width curve is not reimplemented: strokes draw at their
-base size, declared as an approximation.
 
 ### notability (read)
 
@@ -440,22 +343,6 @@ reads location, size.width and force (pressure), keeps the ink's
 colour and per-point widths and pressures, and names the PencilKit
 channels it drops (azimuth, altitude, nib aspect) and the partial
 erase mask it cannot see: a partially erased stroke reads in full.
-
-### uim (read)
-
-Wacom's Universal Ink Model, from its Apache-2.0 reference and the
-public spec: a RIFF `UINK` file whose HEAD names the version and
-each following chunk's content type and compression, and whose
-`INKD` chunk is one protobuf `InkData` (v3.0 keeps a single `DATA`
-chunk with an `InkObject`). Strokes carry spline control points as
-plain floats or as zigzag deltas with a per-purpose precision, a
-colour and size either inline per point or by index into a property
-table, and a brush URI. reach reads strokes, points, colours,
-widths, brush families (a brush naming "highlight" is the
-highlighter), alpha as opacity, and a 2D transform when present;
-it declares what it does not map: the ink tree and views, input
-sensor channels, the knowledge graph, and compressed or JSON
-chunks (zlib and LZMA are attempted, then reported).
 
 ### ntb (read)
 
@@ -549,22 +436,16 @@ named `lost`.
 | excalidraw | the same ink vocabulary | no | none | none |
 | pdf | the same ink vocabulary | no | none | pdf, image |
 | markdown | none (blocks only) | yes | all | none |
-| html | none (blocks only) | yes | all | none |
 | enex | none (blocks only) | yes | all | none |
-| jex | none (blocks only) | yes | frontmatter, tags | none |
 | notion | none (blocks only) | yes | all | none |
 | jsoncanvas | note, frame, image, audio, video, file, arrow, text | no | none | none |
-| drawio | rectangle, ellipse, diamond, text, arrow, line | no | none | none |
-| inkml | freedraw | no | none | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`
 lays blocks out top to bottom at the page width and answers with
 elements a canvas writer already draws. GoodNotes, Xournal++,
-Excalidraw, PDF, draw.io and SVG call it before pruning. JSON Canvas
-maps blocks to note nodes. InkML has no text concept, so a block
-document converted to InkML reports its blocks lost. That is a
-declared limitation, not a silent loss.
+Excalidraw, PDF and SVG call it before pruning. JSON Canvas maps
+blocks to note nodes.
 
 Foreign elements are handled in the same place: a writer that has
 the concept maps to it, one that has a near concept maps and

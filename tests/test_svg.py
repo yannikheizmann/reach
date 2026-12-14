@@ -1,5 +1,4 @@
-"""InkML and SVG (read/write): the W3C ink interchange and the
-format every browser draws."""
+"""SVG: the drawing format every browser reads and writes."""
 import os
 import shutil
 import tempfile
@@ -7,40 +6,6 @@ import unittest
 
 from reach import notes
 from reach.notes import model
-
-INK = """<?xml version="1.0"?><ink xmlns="http://www.w3.org/2003/InkML">
-<traceFormat><channel name="X" type="decimal"/>
-<channel name="Y" type="decimal"/><channel name="T" type="decimal"/>
-<channel name="F" type="decimal"/></traceFormat>
-<trace>10 10 0 0.2 40 50 10 0.8 80 30 20 0.5</trace>
-<trace>20 60 0 0.1 60 90 10 0.4</trace></ink>"""
-
-
-class Inkml(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix="reach-inkml-")
-        self.addCleanup(shutil.rmtree, self.tmp, True)
-        self.path = os.path.join(self.tmp, "ink.inkml")
-        open(self.path, "w").write(INK)
-
-    def test_traces_become_strokes_with_widths(self):
-        doc, report = notes.load(self.path, "inkml")
-        els = doc["pages"][0]["elements"]
-        self.assertEqual(len(els), 2)
-        self.assertEqual(els[0]["points"],
-                         [[10, 10], [40, 50], [80, 30]])
-        self.assertEqual(len(els[0]["widths"]), 3)
-        self.assertGreater(els[0]["widths"][1], els[0]["widths"][0])
-
-    def test_a_round_trip_keeps_the_points(self):
-        doc, _ = notes.load(self.path, "inkml")
-        out = os.path.join(self.tmp, "back.inkml")
-        notes.save(doc, out, "inkml")
-        back, _ = notes.load(out, "inkml")
-        self.assertEqual([e["points"] for e in back["pages"][0]
-                          ["elements"]],
-                         [e["points"] for e in doc["pages"][0]
-                          ["elements"]])
 
 
 class Svg(unittest.TestCase):

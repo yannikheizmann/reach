@@ -1,23 +1,13 @@
-"""HTML: the format behind Evernote, Notion, Apple Notes and Google
-Keep exports, and the one every app can print to.
+"""HTML helpers for ENEX.
 
-A file is one flow page; a folder is many. The reader walks the DOM
-(html.parser, standard library) and maps the tags notes use onto
-the block and span vocabulary; the writer emits semantic HTML from
-those blocks. Tables, toggles (`<details>`), callouts (a div whose
-class says so), images, lists, code, quotes and inline styling all
-cross. What HTML cannot express (app state, scripts, stylesheets)
-is reported, never guessed at.
+ENEX bodies are ENML, an XHTML dialect, so the Evernote adapter uses
+this parser and renderer. HTML is not a registered adapter on the
+core branch; the full HTML adapter is preserved on `notes-extended`.
 """
 import html as htmlmod
 import os
 import re
 from html.parser import HTMLParser
-
-from . import model, policy
-from .fidelity import Report
-from .markdown_adapter import as_flow
-from .registry import Adapter, register
 
 VOID = {"br", "hr", "img", "input", "meta", "link", "base", "area",
         "col", "embed", "source", "track", "wbr"}
@@ -436,79 +426,3 @@ def _render_list(block):
     return "<%s%s>%s</%s>" % (tag, attr, "".join(items), tag)
 
 
-class Html(Adapter):
-    name = "html"
-    extensions = (".html", ".htm")
-    capabilities = ("read", "write")
-    draws = ()
-    blocks = True
-    page_meta = ("frontmatter", "tags", "cover", "icon", "ruling")
-    backgrounds = ()
-
-    def read(self, path):
-        report = Report(self.name)
-        if os.path.isdir(path):
-            pages, files = [], []
-            for base, dirs, names in os.walk(path):
-                dirs[:] = sorted(d for d in dirs
-                                 if not d.startswith("."))
-                for n in sorted(names):
-                    if n.lower().endswith((".html", ".htm")):
-                        files.append(os.path.join(base, n))
-            for f in files:
-                title, blocks = html_to_blocks(
-                    open(f, encoding="utf-8", errors="replace").read())
-                pages.append({"page": {"width": 800, "height": 1000},
-                              "layout": "flow", "blocks": blocks,
-                              "tags": [], "frontmatter": None,
-                              "metaSource": os.path.relpath(f, path),
-                              "title": title})
-            if not pages:
-                raise model.NoteError("the folder holds no HTML pages")
-            doc = {"type": model.KIND, "version": model.VERSION,
-                   "title": os.path.basename(
-                       os.path.normpath(path)) or "HTML folder",
-                   "pages": pages}
-            report.exact("pages", "%d HTML page(s)" % len(pages))
-            return model.stamp(model.validate(doc), self.name,
-                               os.path.basename(
-                                   os.path.normpath(path)), None,
-                               report.as_list()), report
-        markup = open(path, encoding="utf-8",
-                      errors="replace").read()
-        title, blocks = html_to_blocks(markup)
-        doc = {"type": model.KIND, "version": model.VERSION,
-               "title": title or os.path.splitext(
-                   os.path.basename(path))[0],
-               "pages": [{"page": {"width": 800, "height": 1000},
-                          "layout": "flow", "blocks": blocks,
-                          "tags": [], "frontmatter": None}]}
-        report.exact("blocks", "%d block(s) read" % len(blocks))
-        report.approx("html", "semantic tags read into blocks; "
-                      "scripts, stylesheets and layout are dropped")
-        raw = open(path, "rb").read()
-        return model.stamp(model.validate(doc), self.name,
-                           os.path.basename(path), raw,
-                           report.as_list()), report
-
-    def write(self, doc, path):
-        report = Report(self.name)
-        doc = as_flow(doc, report)
-        doc = policy.prune(doc, self, report)
-        pages = doc["pages"]
-        title = doc.get("title") or "note"
-        body = render_blocks_html(pages[0]) if pages else ""
-        html = ("<!doctype html><html><head><meta charset=\"utf-8\">"
-                "<title>%s</title></head><body><en-note>%s</en-note>"
-                "</body></html>" % (htmlmod.escape(title), body))
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(html)
-        report.exact("blocks", "%d block(s) as HTML"
-                     % len(pages[0].get("blocks") or []) if pages else 0)
-        if len(pages) > 1:
-            report.lost("pages", "%d page(s) beyond the first: one HTML "
-                        "file holds one page" % (len(pages) - 1))
-        return report
-
-
-register(Html())

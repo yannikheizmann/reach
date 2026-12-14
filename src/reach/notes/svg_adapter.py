@@ -1,13 +1,11 @@
-"""InkML and SVG: the W3C ink interchange and the drawing format
-every browser reads.
+"""SVG: the drawing format every browser reads.
 
-InkML carries pen traces with optional pressure and tilt channels;
-reach reads its traces into freehand strokes and writes them back
-as traces, so handwriting can leave and re-enter reach without a
-vendor format. SVG is a print target: elements become paths,
-shapes, text and images. reach's own SVG also carries a round-trip
-payload, so it restores exactly; foreign SVG is read from visible
-geometry, with curves flattened and CSS declared unread.
+The writer turns elements into paths, shapes, text and images and
+tags each with data-reach, so reach's own output round-trips exactly.
+It also keeps dropped fragments in <metadata id="reach-roundtrip">.
+Foreign SVG is read from visible geometry; curves are flattened,
+text metrics are reach's own, and CSS or unsupported elements are
+declared.
 """
 import math
 import os
@@ -18,147 +16,6 @@ from xml.sax.saxutils import escape
 from . import model, policy, roundtrip
 from .fidelity import Report
 from .registry import Adapter, register
-
-INK = "{http://www.w3.org/2003/InkML}"
-
-
-def _tag(el):
-    return el.tag.replace(INK, "")
-
-
-def _channels(root):
-    fmt = None
-    for el in root.iter():
-        if _tag(el) == "traceFormat":
-            fmt = el
-            break
-    names = []
-    if fmt is not None:
-        for ch in fmt:
-            if _tag(ch) == "channel":
-                names.append((ch.get("name") or "?").upper())
-    return names or ["X", "Y"]
-
-
-class Inkml(Adapter):
-    name = "inkml"
-    extensions = (".inkml",)
-    capabilities = ("read", "write")
-    draws = ("freedraw",)
-    blocks = False
-    page_meta = ()
-    backgrounds = ()
-
-    @staticmethod
-    def detect(head, path):
-        return b"InkML" in head or b"<ink" in head[:200]
-
-    def read(self, path):
-        report = Report(self.name)
-        try:
-            root = ET.parse(path).getroot()
-        except ET.ParseError as e:
-            raise model.NoteError("%s is not InkML XML: %s"
-                                  % (os.path.basename(path), e))
-        names = _channels(root)
-        idx = {n: i for i, n in enumerate(names)}
-        need = max(idx.get("X", 0), idx.get("Y", 1)) + 1
-        elements, traces = [], 0
-        approx = 0
-        for tr in [el for el in root.iter() if _tag(el) == "trace"]:
-            nums = []
-            for tok in (tr.text or "").split():
-                try:
-                    nums.append(float(tok))
-                except ValueError:
-                    pass
-            pts, widths = [], []
-            for i in range(0, len(nums) - need + 1, len(names)):
-                x = nums[i + idx.get("X", 0)]
-                y = nums[i + idx.get("Y", 1)]
-                pts.append([x, y])
-                pressure = None
-                for key in ("P", "PRESSURE", "F"):
-                    if key in idx and i + idx[key] < len(nums):
-                        pressure = nums[i + idx[key]]
-                        break
-                if pressure is not None:
-                    widths.append(1.0 + 3.0 * max(0.0, min(1.0,
-                                                           pressure)))
-            if not pts:
-                continue
-            traces += 1
-            if widths and len(widths) != len(pts):
-                widths = []
-                approx += 1
-            el = {"id": "trace%d" % traces, "type": "freedraw",
-                  "x": 0, "y": 0, "width": 0, "height": 0,
-                  "strokeColor": "#1e1e1e",
-                  "backgroundColor": "transparent",
-                  "strokeWidth": 2, "opacity": 100, "points": pts}
-            if widths:
-                el["widths"] = widths
-            elements.append(model.normalize_element(
-                el, "inkml trace %d" % traces))
-        if not elements:
-            report.lost("traces", "the file holds no trace reach could "
-                        "read; an empty page is returned so a chain "
-                        "keeps its place")
-            doc = {"type": model.KIND, "version": model.VERSION,
-                   "title": os.path.splitext(
-                       os.path.basename(path))[0],
-                   "pages": [{"page": {"width": 1123,
-                                       "height": 1587},
-                              "layout": "canvas", "background": None,
-                              "elements": []}]}
-            return model.stamp(model.validate(doc), self.name,
-                               os.path.basename(path),
-                               open(path, "rb").read(),
-                               report.as_list()), report
-        xs = [p[0] for e in elements for p in e["points"]]
-        ys = [p[1] for e in elements for p in e["points"]]
-        page = {"page": {"width": max(100.0, max(xs) + 20),
-                         "height": max(100.0, max(ys) + 20)},
-                "layout": "canvas", "background": None,
-                "elements": elements}
-        doc = {"type": model.KIND, "version": model.VERSION,
-               "title": os.path.splitext(
-                   os.path.basename(path))[0], "pages": [page]}
-        report.exact("traces", "%d trace(s) as freehand strokes"
-                     % traces)
-        report.approx("channels", "x, y, pressure and time read; "
-                      "other channels and the ink semantics are not")
-        raw = open(path, "rb").read()
-        return model.stamp(model.validate(doc), self.name,
-                           os.path.basename(path), raw,
-                           report.as_list()), report
-
-    def write(self, doc, path):
-        report = Report(self.name)
-        doc = policy.prune(doc, self, report)
-        parts = ['<?xml version="1.0" encoding="UTF-8"?>',
-                 '<ink xmlns="http://www.w3.org/2003/InkML">',
-                 '<traceFormat><channel name="X" type="decimal"/>'
-                 '<channel name="Y" type="decimal"/>'
-                 '<channel name="T" type="decimal"/></traceFormat>']
-        n = 0
-        for page in doc["pages"]:
-            for e in page["elements"]:
-                n += 1
-                pts = []
-                for i, (x, y) in enumerate(e["points"]):
-                    pts.append("%.3f %.3f %d" % (x, y, i * 10))
-                parts.append('<trace id="%s">%s</trace>' % (
-                    escape(str(e["id"])), " ".join(pts)))
-        parts.append("</ink>")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write("\n".join(parts) + "\n")
-        report.exact("traces", "%d stroke(s) as traces" % n)
-        if len(doc["pages"]) > 1:
-            report.lost("pages", "%d page(s) beyond the first: InkML "
-                        "is one continuous canvas" % (len(doc["pages"])
-                                                      - 1))
-        return report
 
 
 class Svg(Adapter):
@@ -840,5 +697,6 @@ def _svg_element(e, report):
     return []
 
 
-register(Inkml())
+
+
 register(Svg())
