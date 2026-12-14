@@ -1,11 +1,15 @@
-"""OneNote `.one`: a text and image reader for MS-ONESTORE.
+"""OneNote `.one`: text, images and ink from MS-ONESTORE.
 
 A `.one` section is a revision store. reach uses the vendored
 pyOneNote parser (Apache 2.0, `_pyonenote/`) to walk the object space
-and read the property sets. Text nodes become paragraph blocks;
-image and embedded-file nodes become image/file elements with their
-payloads extracted beside the note. Tables, ink/ISF, page groupings
-and the full page graph are declared unread.
+and read the property sets. Each page node is expanded through its
+object graph, so content that lives in another object space still
+belongs to the page. Text nodes become paragraph blocks; table nodes
+become table blocks; image and embedded-file nodes become image/file
+elements with their payloads extracted beside the note. The ink
+hierarchy (InkContainer, InkDataNode, InkStrokeNode) becomes
+freedraw elements with colour, width, opacity, pressure and the
+documented path codec.
 
 Writing is currently a same-format round trip: if the document came
 from a `.one` and still carries its source bytes, the original
@@ -18,7 +22,7 @@ import os
 import re
 import struct
 
-from . import model
+from . import _onenote_ink, model
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -118,6 +122,129 @@ def _int(value):
         if match:
             return int(match.group())
     return 0
+
+
+def _raw_props(node):
+    """The property set's values without the parser's display formatting.
+    Bytes stay bytes, floats stay their four raw bytes, and object
+    references become identity strings."""
+    props = getattr(node, "propertySet", None)
+    if props is None:
+        return {}
+    body = props.body
+    out = {}
+    for prid, data in zip(body.rgPrids, body.rgData):
+        name = str(prid)
+        if name == "Unknown":
+            continue
+        kind = prid.type
+        if kind == 0x3:
+            value = data[0] if isinstance(data, bytes) else data
+        elif kind in (0x4, 0x5, 0x6):
+            value = bytes(data)
+        elif kind == 0x7:
+            value = data.Data
+        elif kind in (0x8, 0x9):
+            value = [str(item) for item in data]
+        elif kind == 0x2:
+            value = bool(data)
+        elif kind == 0x1:
+            value = None
+        else:
+            value = data
+        out[name] = value
+    return out
+
+
+def _objects(parser):
+    """identity -> {"type", "props"} for every readable object."""
+    nodes = []
+    parser.__class__.traverse_nodes(parser.root_file_node_list, nodes, [])
+    objects = {}
+    for node in nodes:
+        props = getattr(node, "propertySet", None)
+        if props is None:
+            continue
+        data = getattr(node, "data", None)
+        base = getattr(data, "base", data)
+        body = getattr(base, "body", base)
+        identity = getattr(body, "oid", None)
+        if identity is None:
+            continue
+        objects[str(identity)] = {
+            "type": str(getattr(body, "jcid", "")),
+            "props": _raw_props(node)}
+    return objects
+
+
+def _references(props):
+    out = []
+    for value in props.values():
+        if isinstance(value, list):
+            out.extend(str(item) for item in value
+                       if str(item).startswith("<ExtendedGUID>"))
+        elif isinstance(value, str) and value.startswith("<ExtendedGUID>"):
+            out.append(value)
+    return out
+
+
+def _page_order(page_id, objects):
+    """Page objects in depth-first order, following every reference."""
+    order, visited, stack = [], set(), [page_id]
+    while stack:
+        identity = stack.pop()
+        if identity in visited:
+            continue
+        visited.add(identity)
+        obj = objects.get(identity)
+        if obj is None:
+            continue
+        order.append(identity)
+        stack.extend(reversed([
+            ref for ref in _references(obj.get("props") or {})
+            if ref not in visited]))
+    return order, visited
+
+
+def _half_inches(value, default):
+    if isinstance(value, bytes) and len(value) >= 4:
+        return struct.unpack_from("<f", value)[0] * 36.0
+    return default
+
+
+def _title_of(page_id, order, objects, formatted):
+    """A page title from page metadata or the page's title object.
+
+    Page metadata in the page's own object space carries the cached
+    title. A title object's first outline is not always the title (in
+    an app-authored section the second can be the date), so metadata
+    wins when the page space has one.
+    """
+    guid = _guid(page_id or "")
+    for obj in formatted.values():
+        if obj.get("type") == "jcidPageMetaData" and guid and \
+                _guid(obj.get("identity")) == guid:
+            text = _decode((obj.get("val") or {}).get("CachedTitleString"))
+            if text:
+                return text
+    for identity in order:
+        if objects.get(identity, {}).get("type") != "jcidTitleNode":
+            continue
+        stack, seen = [identity], set()
+        while stack:
+            current = stack.pop()
+            if current in seen:
+                continue
+            seen.add(current)
+            obj = formatted.get(current) or {}
+            value = (obj.get("val") or {}).get("RichEditTextUnicode")
+            if value:
+                text = _decode(value)
+                if text:
+                    return text
+            stack.extend(reversed(_references(
+                objects.get(current, {}).get("props") or {})))
+    return ""
 
 
 def _table(objs, start):
@@ -243,29 +370,41 @@ class OneNote(Adapter):
                 "%s: OneNote reader failed: %s. The section may use "
                 "a store shape this reader does not cover; export it "
                 "as PDF from OneNote." % (os.path.basename(path), exc))
-        groups = {}
-        page_guids = []
+        objects = _objects(parser)
+        formatted = {obj.get("identity"): obj for obj in props}
+        page_ids = []
         section_title = ""
         for obj in props:
-            guid = _guid(obj.get("identity"))
-            groups.setdefault(guid, []).append(obj)
-            kind = obj.get("type")
-            if kind == "jcidPageNode" and guid not in page_guids:
-                page_guids.append(guid)
-            if kind == "jcidSectionMetaData":
+            if obj.get("type") == "jcidSectionMetaData":
                 section_title = _decode(
                     _props(obj).get("SectionDisplayName"))
-        if not page_guids:
-            page_guids = [None]
+        for identity, obj in objects.items():
+            if obj.get("type") == "jcidPageNode" and \
+                    identity not in page_ids:
+                page_ids.append(identity)
+        if not page_ids:
+            page_ids = [None]
         pages = []
         images = embedded = tables = 0
-        text_count = 0
-        for number, guid in enumerate(page_guids, 1):
-            objs = groups.get(guid, []) if guid else list(props)
-            meta = next((o for o in objs
-                         if o.get("type") == "jcidPageMetaData"), None)
-            page_title = _decode(
-                _props(meta).get("CachedTitleString")) if meta else ""
+        text_count = ink_strokes = ink_empty = 0
+        for number, page_id in enumerate(page_ids, 1):
+            if page_id:
+                _dfs, visited = _page_order(page_id, objects)
+                objs = [obj for obj in props
+                        if obj.get("identity") in visited]
+                order = [obj.get("identity") for obj in objs]
+            else:
+                order, objs = list(objects), list(props)
+                visited = set(order)
+            page_title = _title_of(page_id, order, objects, formatted) \
+                if page_id else ""
+            ink_elements, ink_stats = _onenote_ink.elements(
+                objects,
+                [identity for identity in order
+                 if objects.get(identity, {}).get("type") ==
+                 "jcidInkContainer"], number)
+            ink_strokes += ink_stats["strokes"]
+            ink_empty += ink_stats["empty"]
             blocks = []
             seen = set()
             list_nodes = {
@@ -423,14 +562,27 @@ class OneNote(Adapter):
                             "id": "onenote-file-%d" % embedded,
                             "type": "embed", "kind": "file",
                             "file": name})
-            pages.append({
-                "page": {"width": 612, "height": 792},
-                "layout": "flow", "blocks": blocks,
+            page_props = (objects.get(page_id) or {}).get("props", {}) \
+                if page_id else {}
+            width = _half_inches(page_props.get("PageWidth"), 612.0)
+            height = _half_inches(page_props.get("PageHeight"), 792.0)
+            for element in ink_elements:
+                for x, y in element["points"]:
+                    width = max(width, x + 1)
+                    height = max(height, y + 1)
+            page = {
+                "page": {"width": round(width, 2),
+                         "height": round(height, 2)},
+                "layout": "flow" if blocks else "canvas",
+                "blocks": blocks,
                 "frontmatter": {"oneNoteTitle": page_title} if page_title
-                else {"oneNoteTitle": "Untitled"}})
-        if not any(p["blocks"] for p in pages):
-            raise model.NoteError("the section holds no text or images "
-                                  "this reader maps")
+                else {"oneNoteTitle": "Untitled"}}
+            if ink_elements:
+                page["elements"] = ink_elements
+            pages.append(page)
+        if not any(p["blocks"] or p.get("elements") for p in pages):
+            raise model.NoteError("the section holds no text, images or "
+                                  "ink this reader maps")
         title = section_title or (
             pages[0].get("frontmatter") or {}).get("oneNoteTitle") \
             or os.path.splitext(os.path.basename(path))[0]
@@ -443,12 +595,29 @@ class OneNote(Adapter):
         if embedded:
             report.exact("files", "%d embedded file(s) extracted"
                          % embedded)
-        report.lost("ink", "OneNote ISF ink is not mapped yet")
+        if ink_strokes:
+            report.exact("ink", "%d stroke(s) as freedraw elements"
+                         % ink_strokes)
+        elif ink_empty:
+            report.lost("ink", "%d ink container(s) had no readable "
+                        "stroke path" % ink_empty)
+        else:
+            report.exact("ink", "the section carries no ink objects")
         if tables:
             report.exact("tables", "%d table(s) as table blocks"
                          % tables)
-        report.approx("page size", "OneNote pages are unbounded; the "
-                      "reader uses a 612x792 sheet")
+        page_size = any(
+            _half_inches(((objects.get(identity) or {}).get("props")
+                          or {}).get("PageWidth"), 0.0)
+            for identity in page_ids if identity)
+        if page_size:
+            report.exact("page size", "from each page's PageWidth and "
+                         "PageHeight; grown to hold ink that runs past "
+                         "the nominal sheet")
+        else:
+            report.approx("page size", "OneNote pages are unbounded; the "
+                          "reader uses a 612x792 sheet when the page "
+                          "carries no size")
         return model.stamp(model.validate(doc), self.name,
                            os.path.basename(path), raw,
                            report.as_list()), report

@@ -6,17 +6,61 @@ ArrayOfPropertyValues (MS-ONESTORE 2.6.9), and tolerate a terminator
 node in a FileNodeListFragment. The vendored parser is Apache 2.0;
 this patch is a small compatibility layer, not a fork of its format
 code.
+
+It also names the ink object and property ids from the OneNote object
+model (MS-ONE plus the publicly documented ink extension used by
+onenote.rs and inkterop), and reads the property set of read-only
+object declarations so a page's stroke properties are reachable.
 """
 import struct
 
-from .FileNode import (FileNode, ObjectSpaceObjectStreamOfIDs,
-                       PropertyID, PropertySet,
-                       PrtFourBytesOfLengthFollowedByData)
+from .FileNode import (FileNode, JCID, ObjectSpaceObjectPropSet,
+                       ObjectSpaceObjectStreamOfIDs, PropertyID,
+                       PropertySet, PrtFourBytesOfLengthFollowedByData)
+
+#: JCIDs for the ink hierarchy (MS-ONE object model, ink extension).
+INK_JCIDS = {
+    0x00060014: "jcidInkContainer",
+    0x0002003B: "jcidInkDataNode",
+    0x00020047: "jcidInkStrokeNode",
+    0x00120048: "jcidStrokePropertiesNode",
+}
+
+#: Full property ids (type bits included) for the ink hierarchy.
+INK_PROPERTIES = {
+    0x20003415: "InkData",
+    0x24003416: "InkStrokes",
+    0x20003409: "InkStrokeProperties",
+    0x1C00340B: "InkPath",
+    0x1C00340A: "InkDimensions",
+    0x1400340F: "InkColor",
+    0x1400340D: "InkWidth",
+    0x1400340C: "InkHeight",
+    0x0C003412: "InkPenTip",
+    0x0C003413: "InkRasterOperation",
+    0x0C003414: "InkTransparency",
+    0x14001C46: "InkScalingX",
+    0x14001C47: "InkScalingY",
+    0x1C003418: "InkBoundingBox",
+    0x24001C1F: "ContentChildNodesOfInkContainer",
+    0x08003419: "InkAntialised",
+    0x0800341A: "InkFitToCurve",
+    0x0800341B: "InkIgnorePressure",
+    0x0C00341C: "InkBias",
+    0x1400349E: "EmbeddedInkStartX",
+    0x1400349F: "EmbeddedInkStartY",
+    0x140034A0: "EmbeddedInkWidth",
+    0x140034A1: "EmbeddedInkHeight",
+    0x140034A2: "EmbeddedInkOffsetHorizontal",
+    0x140034A3: "EmbeddedInkOffsetVertical",
+}
 
 
 def apply():
     if getattr(PropertySet, "_reach_patched", False):
         return
+    JCID._jcid_name_mapping.update(INK_JCIDS)
+    PropertyID._property_id_name_mapping.update(INK_PROPERTIES)
     original_read = ObjectSpaceObjectStreamOfIDs.read
 
     def read(self):
@@ -108,6 +152,23 @@ def apply():
                     self.children = []
             else:
                 raise
+        header = getattr(self, "file_node_header", None)
+        if getattr(header, "file_node_type", "") not in (
+                "ReadOnlyObjectDeclaration2RefCountFND",
+                "ReadOnlyObjectDeclaration2LargeRefCountFND"):
+            return
+        if hasattr(self, "propertySet"):
+            return
+        base = getattr(getattr(self, "data", None), "base", None)
+        ref = getattr(base, "ref", None)
+        if ref is None or ref.isFcrNil():
+            return
+        position = file.tell()
+        try:
+            file.seek(ref.stp)
+            self.propertySet = ObjectSpaceObjectPropSet(file, document)
+        finally:
+            file.seek(position)
 
     FileNode.__init__ = patched_node_init
     PropertySet._reach_patched = True

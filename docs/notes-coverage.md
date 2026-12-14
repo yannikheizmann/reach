@@ -73,7 +73,7 @@ and what the goal is judged on:
 | Onyx Boox | read, write | e-ink pages |
 | Apple PencilKit | read, write | iPad pages |
 | images | read, write | scans and screenshots; writing rasterizes the page and embeds the document |
-| OneNote | read; original bytes re-emitted | handwritten pages; cross-format writer is goal work |
+| OneNote | read; original bytes re-emitted | handwritten pages with ink; cross-format writer is goal work |
 | Supernote | read, write | e-ink pages; PNG layers with the payload, RATTA_RLE declared |
 | Nebo, Noteful | refused | handwritten pages; reader and writer are goal work |
 
@@ -85,8 +85,9 @@ inventory, fixtures and the preservation commit.
 ## Is every object transferable to every format?
 
 Today: 19 core adapters, all 19 read and 18 write. Every core
-format with a writer is a target. OneNote reads and can re-emit its
-original bytes, but writing a `.one` from another format needs the
+format with a writer is a target. OneNote reads text, headings,
+lists, tables, images, embedded files and ink, and can re-emit its
+original bytes; writing a `.one` from another format needs the
 revision-store writer. Nebo and Noteful still need readers and
 writers; they are not targets yet.
 

@@ -1,9 +1,9 @@
 # OneNote `.one` port plan
 
-Status: text, table, image and page reader implemented; ISF ink and
-cross-format writer pending. The section store is read through the
+Status: text, table, image, page and ink reader implemented; the
+cross-format writer is pending. The section store is read through the
 vendored pyOneNote parser. This is the concrete port plan for the
-remaining ink and writer work.
+remaining writer work.
 
 ## What the format is
 
@@ -29,8 +29,11 @@ transaction state that OneNote expects.
 (Apache License 2.0). The only change is the import path: the modules
 use relative imports inside the vendored package. The license text is
 in `src/reach/notes/_pyonenote/LICENSE`. The reader extracts pages,
-rich text, headings, lists, tables, images and embedded files; it does
-not write.
+rich text, headings, lists, tables, images, embedded files and ink; it
+does not write. The ink reader lives in
+`src/reach/notes/_onenote_ink.py`. Page content is expanded through
+the page node's object graph, so objects in a separate page space are
+still attached to the right page.
 
 ## References with usable licenses
 
@@ -62,22 +65,27 @@ dependency; the writer needs a port of the OfficeIMO graph serializer.
    metadata and the content object list. Page nodes group content by
    page GUID; revision history is not yet separated.
 4. **Content.** Text runs and formatting, lists, tables, images,
-   embedded files, tags, links. Text with paragraph styles, tables and
-   images are read.
-5. **Ink.** The ISF stream: Huffman tables, bit packing, stroke
-   points, pressure and colour.
+   embedded files. Text with paragraph styles, lists, tables and
+   images are read; tags and links are still declared.
+5. **Ink.** The ink object graph: `InkContainer`, `InkDataNode`,
+   `InkStrokeNode`, `StrokePropertiesNode`, the multibyte delta path,
+   dimensions, scaling, offsets, colour, width, pressure and
+   transparency. Done; `tests/fixtures/onenote/ink.one` is a
+   synthetic authored section.
 6. **Report.** Every object kind that is not mapped is counted and
    named; the original bytes stay in `source`.
 
 ## Writer milestones
 
-1. **A minimal section store.** One section, one page, one outline and
-   one paragraph, with the required GUIDs, transaction state and
-   object graph. Validate by reading it back with our reader.
+1. **A minimal section store.** One section, one object space and
+   property sets. `src/reach/notes/_onenote_store.py` writes the
+   object-space subset and the ink fixture reads back through it; the
+   full revision-manifest and transaction-log shape is still to add.
 2. **Text and lists.** Paragraphs, runs, bullets, numbering and basic
    styles.
 3. **Images and tables.** File-data objects and table structures.
-4. **Ink.** A minimal ISF stream for strokes.
+4. **Ink.** Page, `InkContainer`, `InkDataNode`, `InkStrokeNode` and
+   `StrokePropertiesNode` objects with the multibyte delta path.
 5. **Payload.** A custom object or a companion sidecar for content the
    visible section cannot carry, so a reach round trip restores every
    component.
@@ -92,6 +100,9 @@ verified OneNote export. The docs must say that.
 
 - Reader: the MIT `onenote-exporter` sample section, read page titles,
   text, images and table cells; compare with the exporter's Markdown.
+- Ink reader: `tests/fixtures/onenote/ink.one`, authored by
+  `tests/fixtures/make_onenote_ink.py`, checks the object graph, path
+  codec and geometry against hand-computed points.
 - Writer: our synthetic minimal section, read back by our reader and
   by an independent parser if one is available.
 - Round trip: `.one` -> `.reachnotes` -> `.one` with the payload, then
@@ -101,7 +112,7 @@ verified OneNote export. The docs must say that.
 
 ## Why it is not done yet
 
-This is a revision-store implementation, not a single-page parser. The
-reader alone needs the object-space and transaction-log work; the
-writer needs the graph serializer and the app acceptance loop. The
-other core formats are done; this is the next multi-step port.
+The reader is done for text, lists, tables, images, embedded files and
+ink. The writer needs the revision-manifest and transaction-log shape
+that OneNote itself expects, plus the app acceptance loop. The other
+core formats are done; this is the next multi-step port.

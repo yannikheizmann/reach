@@ -453,14 +453,26 @@ of a rebuilt notebook is not yet verified.
 
 A `.one` section is an MS-ONESTORE revision store. reach uses the
 vendored pyOneNote parser (Apache 2.0, `src/reach/notes/_pyonenote/`)
-to walk the object space and read property sets. Page nodes group
-their content by page GUID, title metadata names each page, rich-text
-nodes become paragraph or heading blocks from their paragraph
-style, list outline elements become list blocks, table nodes become
-table blocks, and image and embedded-file nodes become embed blocks
-with their payloads extracted beside the note. ISF ink and revision history are declared
-unread, and the report names them. Detection is the section file-type
-GUID.
+to walk the object space and read property sets. Each page node is
+expanded through its object graph, so content that lives in another
+object space still belongs to the page. Page metadata or the title
+object names each page, rich-text nodes become paragraph or heading
+blocks from their paragraph style, list outline elements become list
+blocks, table nodes become table blocks, and image and embedded-file
+nodes become embed blocks with their payloads extracted beside the
+note.
+
+The ink hierarchy is read too. `InkContainer` offsets (half-inch
+increments) and `InkScalingX/Y` place `InkStrokeNode` paths in page
+points; `StrokeProperties` supplies the X/Y/pressure dimension GUIDs,
+colour, width, pen tip, raster operation and transparency. The path
+codec is the ISF multibyte encoding with first-order deltas, stored
+dimension-major. A stroke becomes a `freedraw` element with pressure
+samples where the file carries them. Nested containers recurse with
+their parent offsets, and a path that cannot be read is counted and
+declared. Revision history is still replayed as content rather than
+separated, and that choice is declared. Detection is the section
+file-type GUID.
 
 The adapter is read-only in the registry. It can re-emit the original
 `.one` bytes when the document still carries its OneNote source, so a

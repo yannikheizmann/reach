@@ -276,14 +276,16 @@ do not show.
 
 | vendor object | canonical | writer behaviour |
 |---|---|---|
-| section and object space | title and flow page | reader implemented through the vendored pyOneNote parser |
+| section and object space | title and flow or canvas page | reader implemented through the vendored pyOneNote parser |
 | rich-text node | paragraph or heading block with spans | reader implemented |
 | list outline element | list block with items | reader implemented; nesting flattened |
 | image node | embed block and extracted file | reader implemented |
 | embedded-file node | embed block and extracted file | reader implemented |
 | table node | table block with rows and cell spans | reader implemented |
-| page graph, page metadata | page order and titles | grouped by page node GUID; titles kept in `frontmatter` |
-| ISF ink | strokes | declared unread |
+| page graph, page metadata | page order, size and titles | expanded through the page's object graph; titles kept in `frontmatter` |
+| InkContainer / InkDataNode / InkStrokeNode | `freedraw` with points, pressure, colour, width and opacity | reader implemented (path, dimensions, scaling, offsets) |
+| StrokePropertiesNode | pen tip, raster operation, transparency | reader implemented |
+| revision history | content replay | declared: history is replayed rather than separated |
 | other property sets | `opaque`/payload | counted and reported |
 
 Writing a `.one` from another format needs the revision-store writer

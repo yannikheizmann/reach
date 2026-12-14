@@ -43,9 +43,9 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   Excalidraw, PDF, Markdown, JSON Canvas, Notion (export folder or
   zip), Evernote ENEX, SVG, classic Notability, modern Notability
   `.ntb`, Samsung Notes `.sdocx`, reMarkable v6, Onyx Boox, Apple
-  PencilKit, raster images and Supernote. OneNote is a read-only
-  reader for pages, text, headings, lists, tables and images that can
-  re-emit its original bytes; the image writer emits
+  PencilKit, raster images, Supernote and OneNote. OneNote is a
+  read-only reader for pages, text, headings, lists, tables, images,
+  embedded files and ink that can re-emit its original bytes; the image writer emits
   PNG. SVG reads its own output exactly through embedded metadata and
   foreign SVG approximately.
 - **Nothing drops silently.** Every writer declares `draws`, `blocks`,
@@ -77,12 +77,13 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   Xournal, Excalidraw, Markdown, JSON Canvas, Notion, Evernote
   ENEX, SVG, reMarkable v6, classic Notability, modern Notability
   `.ntb`, Samsung Notes `.sdocx`, Onyx Boox and Apple PencilKit.
-  Still refused with the way in named: Noteful, Nebo/BINK, MS-ISF and
-  the older Samsung `.sdoc`. OneNote reads and re-emits original bytes,
+  Still refused with the way in named: Noteful, Nebo/BINK and the
+  older Samsung `.sdoc`. OneNote reads pages, text, headings, lists,
+  tables, images, embedded files and ink and re-emits original bytes,
   but cross-format writing needs the revision-store port. A reader built on an unverified guess is
   worse than a clear refusal; the landscape doc names each format's
   public documentation and tier.
-- **290 tests** pass (was 181), including schema/model agreement, the
+- **291 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
   JSON Canvas, SVG and chains.
 
@@ -200,7 +201,7 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **290 tests**; the codec matrix and the conformance kit
+- The suite passes **291 tests**; the codec matrix and the conformance kit
   include all fourteen writers. Neither result certifies the app's rendering or
   editability.
 

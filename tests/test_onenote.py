@@ -54,7 +54,31 @@ class OneNote(unittest.TestCase):
         caps = {(e["capability"], e["status"]) for e in report.entries}
         self.assertIn(("text", "exact"), caps)
         self.assertIn(("pages", "exact"), caps)
-        self.assertIn(("ink", "lost"), caps)
+        self.assertIn(("ink", "exact"), caps)
+
+    def test_ink_strokes_from_a_synthetic_section(self):
+        path = os.path.join(self.tmp, "ink.one")
+        shutil.copyfile(os.path.join(FIX, "ink.one"), path)
+        doc, report = notes.load(path, "onenote")
+        self.assertEqual(len(doc["pages"]), 1)
+        self.assertEqual(doc["title"], "Ink Page")
+        page = doc["pages"][0]
+        self.assertEqual(page["layout"], "canvas")
+        self.assertEqual(page["page"], {"width": 720.0, "height": 792.0})
+        self.assertEqual(page["frontmatter"]["oneNoteTitle"], "Ink Page")
+        elements = page["elements"]
+        self.assertEqual(len(elements), 1)
+        stroke = elements[0]
+        self.assertEqual(stroke["type"], "freedraw")
+        self.assertEqual(stroke["strokeColor"], "#ff0000")
+        self.assertAlmostEqual(stroke["strokeWidth"], 1.701, places=3)
+        self.assertEqual(stroke["opacity"], 100)
+        self.assertEqual(len(stroke["points"]), 4)
+        self.assertAlmostEqual(stroke["points"][0][0], 283.46, places=2)
+        self.assertAlmostEqual(stroke["points"][0][1], 566.93, places=2)
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("ink", "exact"), caps)
+        self.assertIn(("page size", "exact"), caps)
 
     def test_tables_and_images_from_a_real_section(self):
         path = os.path.join(self.tmp, "section2.one")
