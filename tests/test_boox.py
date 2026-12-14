@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from reach import notes
+from reach.notes import model
 
 FIX = os.path.join(os.path.dirname(__file__), "fixtures")
 
@@ -39,6 +40,55 @@ class Boox(unittest.TestCase):
         self.assertIn(("templates", "lost"), caps)
         self.assertIn(("pen types", "approx"), caps)
         self.assertIn(("images", "lost"), caps)
+
+    def _doc(self):
+        return model.validate({
+            "type": model.KIND, "version": model.VERSION,
+            "title": "Written back",
+            "pages": [{"page": {"width": 600, "height": 800},
+                       "layout": "canvas", "elements": [
+                           {"id": "s", "type": "freedraw", "x": 0,
+                            "y": 0, "width": 0, "height": 0,
+                            "strokeColor": "#c0392b",
+                            "backgroundColor": "transparent",
+                            "strokeWidth": 3, "opacity": 100,
+                            "points": [[10, 10], [40, 50],
+                                      [80, 20]],
+                            "widths": [1.0, 2.0, 1.5],
+                            "pressures": [0.3, 0.6, 0.4]},
+                           {"id": "r", "type": "rectangle", "x": 100,
+                            "y": 20, "width": 40, "height": 30,
+                            "strokeColor": "#2563eb",
+                            "backgroundColor": "transparent",
+                            "strokeWidth": 2, "opacity": 100},
+                           {"id": "t", "type": "text", "x": 10,
+                            "y": 100, "text": "a note",
+                            "fontSize": 16}]}]})
+
+    def test_a_canvas_round_trips_through_the_sidecar(self):
+        out = os.path.join(self.tmp, "back.note")
+        notes.save(self._doc(), out, "boox")
+        self.assertTrue(os.path.isfile(out + ".reachmeta.json"))
+        back, report = notes.load(out, "boox")
+        self.assertEqual([e["type"] for e in back["pages"][0]
+                          ["elements"]],
+                         ["freedraw", "rectangle", "text"])
+        self.assertEqual(back["pages"][0]["elements"][0]["widths"],
+                         [1.0, 2.0, 1.5])
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("sidecar", "exact"), caps)
+
+    def test_the_visible_archive_holds_the_strokes_and_text(self):
+        out = os.path.join(self.tmp, "visible.note")
+        notes.save(self._doc(), out, "boox")
+        os.unlink(out + ".reachmeta.json")
+        back, _ = notes.load(out, "boox")
+        kinds = [e["type"] for e in back["pages"][0]["elements"]]
+        self.assertTrue(kinds)
+        self.assertIn("text", kinds)
+        self.assertIn("a note", [e.get("text") for e in
+                                 back["pages"][0]["elements"]
+                                 if e["type"] == "text"])
 
     def test_the_note_extension_dispatches_on_content(self):
         self.assertEqual(notes.registry.detect(self.path).name, "boox")

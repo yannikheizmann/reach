@@ -15,12 +15,15 @@ background images, charcoal grain, rich-text formatting). Width for
 the constant pens is the stored thickness; the two variable pens use
 the published fits, declared approximated.
 """
+import io
 import json
 import os
 import struct
+import uuid as _uuid
 import zipfile
 
-from . import model
+from . import model, policy
+from ._draw import arrow_head_strokes, outline
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -148,8 +151,9 @@ def _shapes(z, prefix, page_id):
 class Boox(Adapter):
     name = "boox"
     extensions = (".note", ".boox")
-    capabilities = ("read",)
-    draws = ()
+    capabilities = ("read", "write")
+    draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
+             "line", "arrow", "text")
     blocks = False
     page_meta = ()
     backgrounds = ()
@@ -306,5 +310,156 @@ class Boox(Adapter):
                                os.path.basename(path), raw,
                                report.as_list()), report
 
+
+    def write(self, doc, path):
+        report = Report(self.name)
+        doc = policy.prune(doc, self, report)
+        pages = doc["pages"]
+        page_ids = [str(_uuid.uuid4()) for _ in pages]
+        width = pages[0]["page"]["width"]
+        height = pages[0]["page"]["height"]
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            for pid, page in zip(page_ids, pages):
+                strokes = []
+                shapes = []
+                for e in page["elements"]:
+                    if e["type"] == "text":
+                        rid = str(_uuid.uuid4())
+                        strokes.append((rid, [[e["x"], e["y"]],
+                                             [e["x"] + 1, e["y"] + 1]]))
+                        shapes.append((rid, _shape_msg(
+                            rid, 0, 0, 1.0, e.get("text") or "")))
+                        continue
+                    pts = outline(e)
+                    if len(pts) < 2:
+                        continue
+                    rid = str(_uuid.uuid4())
+                    strokes.append((rid, pts))
+                    shapes.append((rid, _shape_msg(
+                        rid, _pen(e), _argb(e), _thickness(e), "")))
+                    if e["type"] == "arrow":
+                        for head in arrow_head_strokes(
+                                pts, e.get("strokeWidth")):
+                            if len(head) >= 2:
+                                hid = str(_uuid.uuid4())
+                                strokes.append((hid, head))
+                                shapes.append((hid, _shape_msg(
+                                    hid, _pen(e), _argb(e),
+                                    _thickness(e), "")))
+                z.writestr("point/%s/reach#points" % pid,
+                           _points_blob(strokes))
+                z.writestr("shape/%s#reach.zip" % pid,
+                           _shapes_zip(shapes))
+            info = _pb_bytes(6, (doc.get("title") or "reach note")
+                             .encode("utf-8"))
+            info += _pb_bytes(20, json.dumps(page_ids).encode("utf-8"))
+            info += _pb_fixed32(22, struct.unpack(
+                "<I", struct.pack("<f", float(width)))[0])
+            info += _pb_fixed32(23, struct.unpack(
+                "<I", struct.pack("<f", float(height)))[0])
+            z.writestr("note/pb/note_info", info)
+            z.writestr("end_tag.bin", b"Document for Onyx Boox")
+        report.exact("pages", "%d page(s) with point blobs and shape "
+                     "metadata" % len(pages))
+        report.approx("width", "variable pens use the published "
+                      "pressure fits; constant pens use the stored "
+                      "thickness")
+        channels = any(e.get("widths") or e.get("pressures")
+                       or e.get("tilts") or e.get("runs")
+                       for p in pages for e in p["elements"])
+        shaped = any(e["type"] not in ("freedraw", "path", "text")
+                     for p in pages for e in p["elements"])
+        if channels or shaped:
+            report.needs_sidecar = True
+            report.approx("channels", "the visible blob stores pressure "
+                          "and thickness; exact widths, runs and shape "
+                          "types ride in the sidecar")
+        return report
+
+
+def _varint(n):
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        out.append(b | (0x80 if n else 0))
+        if not n:
+            return bytes(out)
+
+
+def _pb_varint(field, value):
+    return _varint(field << 3) + _varint(int(value))
+
+
+def _pb_bytes(field, data):
+    return _varint((field << 3) | 2) + _varint(len(data)) + data
+
+
+def _pb_fixed32(field, value):
+    return _varint((field << 3) | 5) + struct.pack("<I", int(value))
+
+
+def _shape_msg(rid, pen, argb, thickness, text):
+    out = _pb_bytes(1, rid.encode("ascii"))
+    if argb:
+        out += _pb_varint(4, argb)
+    out += _pb_varint(5, struct.unpack(
+        "<I", struct.pack("<f", float(thickness)))[0])
+    if text:
+        out += _pb_bytes(10, text.encode("utf-8"))
+    out += _pb_varint(12, int(pen))
+    return out
+
+
+def _shapes_zip(shapes):
+    top = b"".join(_pb_bytes(1, msg) for _rid, msg in shapes)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("shapes", top)
+    return buf.getvalue()
+
+
+def _points_blob(strokes):
+    body = bytearray()
+    index = bytearray()
+    for rid, pts in strokes:
+        if len(pts) < 2:
+            continue
+        chunk = b"\x00\x00\x00\x00"
+        for k, (x, y) in enumerate(pts):
+            chunk += struct.pack(">ffHHI", float(x), float(y), 0,
+                                 2048, k * 16)
+        off = len(body)
+        body += chunk
+        index += rid.encode("ascii")[:36].ljust(36, b" ") \
+            + struct.pack(">II", off, len(chunk))
+    return bytes(body) + bytes(index) \
+        + struct.pack(">I", len(body))
+
+
+def _pen(e):
+    kind = ((e.get("pen") or {}).get("kind") or "").lower()
+    if "highlighter" in kind:
+        return 15
+    return {"fountain": 5, "marker": 21, "calligraphy": 60,
+            "charcoal": 22, "ballpoint": 2}.get(kind, 2)
+
+
+def _argb(e):
+    value = e.get("strokeColor") or "#1e1e1e"
+    if not (isinstance(value, str) and value.startswith("#")
+            and len(value) == 7):
+        value = "#1e1e1e"
+    try:
+        r, g, b = (int(value[i:i + 2], 16) for i in (1, 3, 5))
+    except ValueError:
+        r, g, b = 30, 30, 30
+    alpha = int(round(max(0, min(100, float(
+        e.get("opacity", 100)))) / 100.0 * 255))
+    return (alpha << 24) | (r << 16) | (g << 8) | b
+
+
+def _thickness(e):
+    return max(1.0, float(e.get("strokeWidth") or 2.0))
 
 register(Boox())

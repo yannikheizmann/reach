@@ -330,7 +330,7 @@ archive, so the writer asks for the full-document sidecar; a reach
 round trip restores them exactly. Without the sidecar the archive
 still reads as the visible strokes.
 
-### boox (read)
+### boox (read, write)
 
 Onyx Boox Notes: a zip rooted at `<noteId>/` with `note_info`
 (protobuf: title, page order, page size), `pageModel` entries,
@@ -348,6 +348,13 @@ extension is shared with Notability and Supernote, so detection
 reads the content: zip plus `note_info` here, zip plus
 `Session.plist` for Notability, and Supernote's binary signature
 refused with its route.
+
+Writing builds the same archive at the root: `note/pb/note_info`
+with title, page order and page size, one big-endian `#points` blob
+per page, and a nested shape zip with UUID, colour, thickness, pen
+type and text. Shapes become outline strokes and arrow heads two
+short curves. Exact widths, runs, shape types and page metadata ask
+for the sidecar; a reach round trip restores them exactly.
 
 ### pencilkit (read)
 
@@ -475,6 +482,7 @@ named `lost`.
 | ntb | freedraw, path, rectangle, ellipse, diamond, line, arrow as curves | no | none | none |
 | sdocx | freedraw, path, rectangle, ellipse, diamond, line, arrow as strokes | no | none | none |
 | remarkable | freedraw, path, rectangle, ellipse, diamond, line, arrow as v6 lines | no | none | none |
+| boox | freedraw, path, rectangle, ellipse, diamond, line, arrow as point blobs; text | no | none | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`
