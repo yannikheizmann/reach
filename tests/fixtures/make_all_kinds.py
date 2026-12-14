@@ -7,7 +7,7 @@ shapes, text boxes with runs, a flowing paragraph, an image, a
 connector, paper), plus a mixed notebook of several pages. The test
 beside them proves the writer/reader pair covers the vocabulary and
 that whatever it cannot carry is declared; the app's own acceptance
-is a separate, owner-run check (docs/notes-interchange-handoff.md).
+is a separate, owner-run check (docs/notes-app-acceptance.md).
 
     uv run python tests/fixtures/make_all_kinds.py
 """
@@ -154,7 +154,8 @@ def mixed():
 def main():
     paper = os.path.join(HERE, "paper.pdf")
     png(os.path.join(HERE, "photo.png"))
-    notes.save(model.new_document("paper"), paper, "pdf")
+    from reach.notes.pdf_adapter import write_pdf
+    write_pdf(model.new_document("paper"), paper)
     for name, doc in (("all-kinds.goodnotes", all_kinds()),
                       ("mixed-pages.goodnotes", mixed())):
         path = os.path.join(HERE, name)

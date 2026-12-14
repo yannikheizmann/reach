@@ -25,7 +25,7 @@ import uuid
 import zipfile
 
 from .. import model
-from .. import flow, policy
+from .. import policy
 from ..policy import INK
 from .._draw import bounds_of
 from ..fidelity import Report
@@ -848,9 +848,8 @@ def _element_points(e):
     pts = e.get("points") or []
     if e["type"] in ("line", "arrow") and len(pts) == 2 \
             and pts[0] == [0, 0]:
-        return [[e.get("x", 0), e.get("y", 0)],
-                [e["x"] + e.get("width", 0),
-                 e["y"] + e.get("height", 0)]]
+        x, y = e.get("x", 0), e.get("y", 0)
+        return [[x, y], [x + pts[1][0], y + pts[1][1]]]
     if e["type"] == "rectangle":
         x, y = e["x"], e["y"]
         w, h = e.get("width", 0), e.get("height", 0)
@@ -1036,7 +1035,6 @@ def _connector_records(p, e, pts):
 def write_document(doc, path, *, output_buffer=None, native_state=None,
                    page_scales=None):
     report = Report("goodnotes")
-    doc = flow.textualize(doc, report, notes_as="text")
     doc = policy.prune(doc, GoodNotes(), report)
     pages = doc["pages"]
     archive_pages = []
@@ -1646,7 +1644,13 @@ class GoodNotes(Adapter):
 
     @staticmethod
     def detect(head, path):
-        return head.startswith(b"PK\x03\x04")
+        if not head.startswith(b"PK\x03\x04"):
+            return False
+        try:
+            with zipfile.ZipFile(path) as z:
+                return {"schema.pb", "index.notes.pb"} <= set(z.namelist())
+        except (OSError, zipfile.BadZipFile):
+            return False
 
     def read(self, path):
         return read_document(path)

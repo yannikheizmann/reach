@@ -1,3 +1,0 @@
-# Papers
-
-See [[Reading notes]].

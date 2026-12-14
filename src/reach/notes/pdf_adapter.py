@@ -31,7 +31,7 @@ from . import model
 from . import flow, policy
 from .policy import INK
 from .fidelity import Report
-from .registry import Adapter, register
+from .registry import Adapter
 
 # ------------------------------------------------------------- helpers
 
@@ -1210,6 +1210,3 @@ class PDFAdapter(Adapter):
 
     def write(self, doc, path):
         return write_pdf(doc, path)
-
-
-register(PDFAdapter())

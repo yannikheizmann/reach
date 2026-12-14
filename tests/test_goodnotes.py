@@ -332,6 +332,32 @@ class Codec(unittest.TestCase):
                     objects = archive._parse_objects(z.read(member))
                     self.assertTrue(expected <= {obj[0] for obj in objects})
 
+    def test_canvas_and_flow_share_one_page_without_losing_either(self):
+        doc = model.new_document()
+        page = doc["pages"][0]
+        page["elements"] = [{
+            "id": "sticky", "type": "note", "x": 420, "y": 300,
+            "width": 180, "height": 70, "text": "Keep the sticky note",
+        }]
+        page["blocks"] = [
+            {"type": "divider"},
+            {"type": "paragraph", "spans": [{"text": "Keep the paragraph"}]},
+        ]
+        path = self.path("mixed.goodnotes")
+        notes.save(doc, path, "goodnotes")
+        visible, _ = notes.registry.by_name("goodnotes").read(path)
+        elements = visible["pages"][0]["elements"]
+        self.assertEqual({e["text"] for e in elements if e["type"] == "text"},
+                         {"Keep the sticky note", "Keep the paragraph"})
+        self.assertTrue(any(e["type"] == "path"
+                            and e["backgroundColor"] != "transparent"
+                            for e in elements))
+        self.assertTrue(any(e["type"] == "freedraw"
+                            and e["points"][0][0] < e["points"][-1][0]
+                            for e in elements))
+        back, _ = notes.load(path, "goodnotes")
+        self.assertEqual(back["pages"][0]["blocks"], model.validate(doc)["pages"][0]["blocks"])
+
     def test_page_positions_override_event_creation_order(self):
         first = "00000000-0000-4000-8000-001122330000"
         second = "00000000-0000-4000-8000-004455660000"
@@ -1042,6 +1068,7 @@ class Codec(unittest.TestCase):
                                [10, 70], [10, 20]])
 
     def test_paper_is_embedded_and_read_back(self):
+        from reach.notes.pdf_adapter import write_pdf
         # a paper PDF beside the document becomes the page's paper
         import zipfile
 
@@ -1051,7 +1078,7 @@ class Codec(unittest.TestCase):
         paper_doc = model.new_document("paper")
         paper_doc["pages"][0]["page"] = {"width": 841.89,
                                          "height": 1190.55}
-        registry.save(paper_doc, os.path.join(base, "p.pdf"), "pdf")
+        write_pdf(paper_doc, os.path.join(base, "p.pdf"))
         doc = model.new_document("with paper")
         doc["pages"][0]["page"] = {"width": 841.89,
                                    "height": 1190.55}
@@ -1084,6 +1111,7 @@ class Codec(unittest.TestCase):
                          [[10, 10], [30, 40]])
 
     def test_distinct_pdf_pages_keep_their_attachments(self):
+        from reach.notes.pdf_adapter import write_pdf
         import zipfile
         from pathlib import Path
 
@@ -1094,7 +1122,7 @@ class Codec(unittest.TestCase):
             paper = f"source{i}.pdf"
             paper_doc = model.new_document()
             paper_doc["pages"][0]["page"]["width"] = 500 + i
-            notes.save(paper_doc, self.path(paper), "pdf")
+            write_pdf(paper_doc, self.path(paper))
             expected.append(Path(self.path(paper)).read_bytes())
             page["background"] = {"type": "pdf", "file": paper, "page": 1}
         path = self.path("different.goodnotes")

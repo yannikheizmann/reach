@@ -19,6 +19,7 @@ import zlib
 from reach import notes
 from reach.notes import model, registry
 from reach.notes.fidelity import Report
+from reach.notes.pdf_adapter import PDFAdapter
 
 
 def _png(w=40, h=30, rgb=(200, 30, 30)):
@@ -175,8 +176,8 @@ class PDF(Workspace):
         for _ in range(6):
             doc = random_doc(rng)
             p = self.path("a.pdf")
-            notes.save(doc, p, "pdf")
-            back, report = notes.load(p)
+            PDFAdapter().write(doc, p)
+            back, report = PDFAdapter().read(p)
             self.assertEqual(back["pages"], doc["pages"])
 
     def test_image_background_survives_visually(self):
@@ -190,9 +191,9 @@ class PDF(Workspace):
             "text": "hello", "fontSize": 20,
             "strokeColor": "#111111"}]
         p = self.path("img.pdf")
-        r = notes.save(doc, p, "pdf")
+        r = PDFAdapter().write(doc, p)
         self.assertEqual(r.losses, [])
-        back, _ = notes.load(p)
+        back, _ = PDFAdapter().read(p)
         self.assertEqual(back["pages"], doc["pages"])
         with open(p, "rb") as f:
             self.assertIn(b"/Subtype /Image", f.read())
@@ -201,11 +202,11 @@ class PDF(Workspace):
         doc = model.new_document()
         doc["pages"][0]["background"] = {"type": "pdf",
                                          "file": "src.pdf", "page": 2}
-        r = notes.save(doc, self.path("b.pdf"), "pdf")
+        r = PDFAdapter().write(doc, self.path("b.pdf"))
         lost = [e["capability"] for e in r.losses]
         self.assertIn("pdf background", lost)
         # ... and kept for reach's own round trip
-        back, _ = notes.load(self.path("b.pdf"))
+        back, _ = PDFAdapter().read(self.path("b.pdf"))
         self.assertEqual(back["pages"][0]["background"],
                          doc["pages"][0]["background"])
 
@@ -236,7 +237,7 @@ class PDF(Workspace):
                 b"%d\n%%%%EOF\n" % (len(objects) + 1, xref))
         with open(p, "wb") as f:
             f.write(out)
-        doc, report = notes.load(p, "pdf")
+        doc, report = PDFAdapter().read(p)
         self.assertEqual(len(doc["pages"]), 1)
         self.assertEqual(doc["pages"][0]["background"]["type"], "pdf")
         caps = {e["capability"]: e["status"] for e in report.entries}
@@ -244,25 +245,20 @@ class PDF(Workspace):
         self.assertEqual(caps.get("pages"), "exact")
 
 
-class Image(Workspace):
-    def test_a_photo_is_a_one_page_note(self):
-        p = self.path("photo.png")
-        with open(p, "wb") as f:
-            f.write(_png(80, 60))
-        doc, r = notes.load(p)
-        self.assertEqual(doc["pages"][0]["page"],
-                         {"width": 80, "height": 60})
-        self.assertEqual(doc["pages"][0]["background"],
-                         {"type": "image", "file": "photo.png"})
-        self.assertEqual([e["status"] for e in r.entries],
-                         ["exact", "approx"])
+class Detection(Workspace):
+    def test_other_formats_are_not_offered(self):
+        for name in ("image", "pdf", "markdown", "xournal"):
+            with self.subTest(name=name):
+                with self.assertRaises(model.NoteError):
+                    registry.by_name(name)
 
-    def test_detection_reads_magic_over_a_wrong_extension(self):
-        p = self.path("notes.dat")
-        with open(p, "wb") as f:
-            f.write(_png())
-        a = registry.detect(p)
-        self.assertEqual(a.name, "image")
+    def test_an_unrelated_zip_is_not_goodnotes(self):
+        import zipfile
+
+        p = self.path("not-a-notebook.zip")
+        with zipfile.ZipFile(p, "w") as archive:
+            archive.writestr("example.md", "Hello")
+        self.assertIsNone(registry.detect(p))
 
     def test_an_unknown_file_is_refused(self):
         p = self.path("thing.bin")
@@ -278,9 +274,7 @@ class Rulebook(unittest.TestCase):
 
     def test_capabilities_are_declared(self):
         caps = registry.capabilities()
-        self.assertIn("reachnotes", caps)
-        self.assertIn("pdf", caps)
-        self.assertIn("image", caps)
+        self.assertEqual(set(caps), {"reachnotes", "goodnotes"})
         for name, c in caps.items():
             self.assertTrue(c, name)
             for cap in c:
@@ -309,7 +303,6 @@ class Rulebook(unittest.TestCase):
                 "notes-coverage.md"), encoding="utf-8") as f:
             text = f.read()
         caps = registry.capabilities()
-        self.assertIn("Twenty-one core adapters", text)
         section = text.split("## Adapters today", 1)[1] \
             .split("Still refused", 1)[0]
         rows = {}
@@ -320,8 +313,7 @@ class Rulebook(unittest.TestCase):
             if len(cells) != 4:
                 continue
             name, _ext, read, write = cells
-            if name in caps:
-                rows[name] = (read, write)
+            rows[name] = (read, write)
         self.assertEqual(set(rows), set(caps),
                          "coverage table and registry disagree")
         for name, (read, write) in rows.items():

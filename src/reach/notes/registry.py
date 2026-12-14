@@ -55,13 +55,9 @@ def by_name(name):
 
 
 def detect(path):
-    """The adapter a file belongs to, by extension then content.
-    None when nothing claims it. A folder is a vault of Markdown, or
-    a Notion export when it carries CSV databases."""
+    """Identify a supported note document or a new path by suffix."""
     if os.path.isdir(path):
-        has_csv = any(f.lower().endswith(".csv")
-                      for _r, _d, fs in os.walk(path) for f in fs)
-        return by_name("notion" if has_csv else "markdown")
+        return None
     ext = os.path.splitext(path)[1].lower()
     cands = [a for a in adapters() if ext in a.extensions]
     head = None
@@ -70,42 +66,14 @@ def detect(path):
             head = f.read(4096)
     except OSError:
         pass
-    # `.note` is three formats in one extension: let the content decide
     if head is not None:
-        for a in cands:
-            probe = getattr(a, "detect", None)
+        for adapter in cands or adapters():
+            probe = getattr(adapter, "detect", None)
             if probe and probe(head, path):
-                return a
-    if cands:
-        return cands[0]
-    if head is not None:
-        for a in adapters():
-            probe = getattr(a, "detect", None)
-            if probe and probe(head, path):
-                return a
-    return None
-
-
-#: formats with no open reader, and the way in
-_PROPRIETARY = {
-    ".one": "Microsoft OneNote",
-    ".notability": "Notability",
-    ".sdoc": "Samsung Notes",
-    ".gnbak": "GoodNotes backup (export a notebook instead)",
-    ".note": "unknown vendor",
-}
-
-
-def _proprietary_hint(path):
-    ext = os.path.splitext(path)[1].lower()
-    vendor = _PROPRIETARY.get(ext)
-    if not vendor:
-        return None
-    return ("%s is a proprietary format with no open reader. Export "
-            "the notebook as PDF from %s and import that: the PDF "
-            "adapter keeps the pages as vector backgrounds, and a "
-            "vendor adapter (GoodNotes, Xournal++, Excalidraw) keeps "
-            "the objects exactly." % (os.path.basename(path), vendor))
+                return adapter
+        return next((adapter for adapter in cands
+                     if not getattr(adapter, "detect", None)), None)
+    return cands[0] if cands else None
 
 
 def _sidecar_path(path):
@@ -247,15 +215,9 @@ def load(path, adapter=None):
     """(document, report) from any supported file."""
     a = by_name(adapter) if adapter else detect(path)
     if a is None:
-        hint = _proprietary_hint(path)
-        if hint:
-            raise model.NoteError(hint)
         raise model.NoteError(
-            "unknown note format %r: no adapter claims it. Known "
-            "open formats: %s. Every note app exports PDF, which "
-            "renders and imports as a page." % (
-                os.path.basename(path),
-                ", ".join(e for a in _ADAPTERS for e in a.extensions)))
+            "unsupported note file %r: use a .goodnotes notebook or a "
+            ".reachnotes document" % os.path.basename(path))
     if "read" not in a.capabilities:
         raise model.NoteError("%s is a %s file, and %s only writes "
                              "that format" % (os.path.basename(path),
@@ -271,7 +233,10 @@ def save(doc, path, adapter=None):
     """Write a canonical (validated) document; returns the
     adapter's fidelity report."""
     doc = model.validate(doc)
-    a = by_name(adapter) if adapter else detect(path)
+    suffix = os.path.splitext(path)[1].lower()
+    a = by_name(adapter) if adapter else next(
+        (candidate for candidate in adapters() if suffix in candidate.extensions),
+        None)
     if a is None:
         raise model.NoteError(
             "no adapter writes %r" % os.path.basename(path))

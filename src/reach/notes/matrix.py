@@ -297,107 +297,6 @@ def foreign_fixtures(outdir):
     produce, so reading is tested against the format."""
     os.makedirs(outdir, exist_ok=True)
     made = {}
-    # xournal: highlighter, eraser (must be skipped), text, fill
-    import gzip
-    xopp = """<?xml version="1.0" standalone="no"?>
-<xournal creator="xournalpp 1.2" fileversion="4">
-<page width="594.00000000" height="420.00000000">
-<background type="ruled" style="lined" color="#b0b0b0ff"/>
-<layer>
-<stroke tool="pen" color="#1e1e1eff" width="2.0" fill="0">50 50 120 90 200 70</stroke>
-<stroke tool="highlighter" color="#f7ca1d80" width="12.0" fill="0">50 120 300 120</stroke>
-<stroke tool="eraser" color="#000000ff" width="10.0" fill="0">10 10 20 20</stroke>
-<stroke tool="pen" color="#1e1e1eff" width="1.0" fill="128">320 40 460 40 460 140 320 140 320 40</stroke>
-<text font="Georgia" size="14.00000000" x="50" y="200" color="#000000ff" ts="0" fn="">typed in xournal</text>
-</layer></page></xournal>"""
-    p = os.path.join(outdir, "foreign.xopp")
-    with open(p, "wb") as f:
-        f.write(gzip.compress(xopp.encode("utf-8")))
-    made["xournal"] = p
-    # excalidraw: every element kind, a multi-segment arrow, opacity
-    import json
-    scene = {"type": "excalidraw", "version": 2, "source": "test",
-             "elements": [
-                 {"id": "a", "type": "rectangle", "x": 20, "y": 20,
-                  "width": 120, "height": 60, "strokeColor": "#1e1e1e",
-                  "backgroundColor": "#dbeafe", "strokeWidth": 2,
-                  "opacity": 100, "roughness": 2},
-                 {"id": "b", "type": "ellipse", "x": 180, "y": 20,
-                  "width": 90, "height": 60, "strokeColor": "#2E6B46",
-                  "backgroundColor": "transparent", "strokeWidth": 2,
-                  "opacity": 100},
-                 {"id": "c", "type": "diamond", "x": 320, "y": 20,
-                  "width": 90, "height": 60, "strokeColor": "#7B2E33",
-                  "backgroundColor": "transparent", "strokeWidth": 2,
-                  "opacity": 100},
-                 {"id": "d", "type": "arrow", "x": 460, "y": 40,
-                  "width": 120, "height": 40, "strokeColor": "#1e1e1e",
-                  "backgroundColor": "transparent", "strokeWidth": 2,
-                  "opacity": 100,
-                  "points": [[0, 0], [60, 40], [120, 0]]},
-                 {"id": "e", "type": "freedraw", "x": 40, "y": 120,
-                  "width": 60, "height": 40, "strokeColor": "#c0392b",
-                  "backgroundColor": "transparent", "strokeWidth": 2,
-                  "opacity": 50,
-                  "points": [[0, 0], [20, 20], [40, 10], [60, 40]]},
-                 {"id": "f", "type": "text", "x": 220, "y": 140,
-                  "width": 200, "height": 30, "strokeColor": "#1e1e1e",
-                  "backgroundColor": "transparent", "strokeWidth": 1,
-                  "opacity": 100, "text": "line one\nline two",
-                  "fontSize": 20},
-             ]}
-    p = os.path.join(outdir, "foreign.excalidraw")
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(scene, f)
-    made["excalidraw"] = p
-    # pdf: a page with text and an embedded image
-    image = _png()
-    content = b"BT /F1 24 Tf 72 700 Td (foreign pdf text) Tj ET\n" \
-              b"0.1 0.1 0.8 RG 2 w 72 600 m 300 600 l S\n" \
-              b"q 120 0 0 80 72 400 cm /Im1 Do Q"
-    objs = [
-        b"<< /Type /Catalog /Pages 2 0 R >>",
-        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        (b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
-         b"/Contents 4 0 R /Resources << /Font << /F1 5 0 R >> "
-         b"/XObject << /Im1 6 0 R >> >> >>"),
-        (b"<< /Length %d >>\nstream\n" % len(content) + content
-         + b"\nendstream"),
-        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-        (b"<< /Type /XObject /Subtype /Image /Width 200 "
-         b"/Height 140 /ColorSpace /DeviceRGB /BitsPerComponent 8 "
-         b"/Filter /FlateDecode /Length %d >>\nstream\n"
-         % len(zlib.compress(b"\x00" * 10))),
-    ]
-    # a real image: decode our png to rgb for the xobject
-    from .pdf_adapter import _png_to_rgb
-    w, h, rgb = _png_to_rgb(image)
-    imgdata = zlib.compress(rgb, 6)
-    objs[5] = (b"<< /Type /XObject /Subtype /Image /Width %d "
-               b"/Height %d /ColorSpace /DeviceRGB "
-               b"/BitsPerComponent 8 /Filter /FlateDecode "
-               b"/Length %d >>\nstream\n" % (w, h, len(imgdata))
-               + imgdata + b"\nendstream")
-    out = bytearray(b"%PDF-1.4\n")
-    offs = []
-    for i, o in enumerate(objs, 1):
-        offs.append(len(out))
-        out += b"%d 0 obj\n" % i + o + b"\nendobj\n"
-    xref = len(out)
-    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1)
-    for o in offs:
-        out += b"%010d 00000 n \n" % o
-    out += (b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n"
-            b"%d\n%%%%EOF\n" % (len(objs) + 1, xref))
-    p = os.path.join(outdir, "foreign.pdf")
-    with open(p, "wb") as f:
-        f.write(out)
-    made["pdf"] = p
-    # image
-    p = os.path.join(outdir, "photo.png")
-    with open(p, "wb") as f:
-        f.write(image)
-    made["image"] = p
     # a hand-built GoodNotes archive with three list boxes, committed
     # as a fixture: kind-8 list fidelity against a file the writer
     # did not produce
@@ -421,7 +320,8 @@ def run(outdir):
         f.write(_png())
     paper = model.new_document("paper")
     paper["pages"][0]["page"] = {"width": 900, "height": 700}
-    registry.save(paper, os.path.join(outdir, "paper.pdf"), "pdf")
+    from .pdf_adapter import write_pdf
+    write_pdf(paper, os.path.join(outdir, "paper.pdf"))
     with open(os.path.join(outdir, "bg.png"), "wb") as f:
         f.write(_png())
     report = {"features": [n for n, _e in FEATURES],

@@ -31,29 +31,15 @@ class Provenance(unittest.TestCase):
     def test_every_vendor_adapter_stamps_its_source(self):
         with open(os.path.join(self.tmp, "p.png"), "wb") as f:
             f.write(_png())
-        doc, _ = notes.load(os.path.join(self.tmp, "p.png"))
-        src = os.path.join(self.tmp, "src.reachnotes")
-        notes.save(doc, src, "reachnotes")
-        cases = [("image", src, None), ("pdf", None, None),
-                 ("goodnotes", None, None), ("xournal", None, None),
-                 ("excalidraw", None, None)]
-        base, _ = notes.load(src)
-        for name, _a, _b in cases:
-            ext = {"image": "png", "pdf": "pdf",
-                   "goodnotes": "goodnotes", "xournal": "xopp",
-                   "excalidraw": "excalidraw"}[name]
-            p = os.path.join(self.tmp, "x." + ext)
-            if name == "image":
-                p = os.path.join(self.tmp, "p.png")
-            else:
-                notes.save(base, p, name)
-            back, _ = notes.load(p, name)
-            conv = back.get("conversion") or {}
-            self.assertEqual(conv.get("adapter"), name, name)
-            self.assertTrue(conv.get("source_sha256"), name)
-            self.assertTrue(conv.get("source_size"), name)
-            self.assertTrue((back.get("source") or {}).get("bytes"),
-                            name)
+        doc = notes.new_document("Provenance")
+        doc["pages"][0]["background"] = {"type": "image", "file": "p.png"}
+        archive = os.path.join(self.tmp, "example.goodnotes")
+        notes.save(doc, archive, "goodnotes")
+        back, _ = notes.load(archive)
+        self.assertEqual(back["conversion"]["adapter"], "goodnotes")
+        self.assertTrue(back["conversion"]["source_sha256"])
+        self.assertTrue(back["conversion"]["source_size"])
+        self.assertTrue(back["source"]["bytes"])
 
 
 if __name__ == "__main__":

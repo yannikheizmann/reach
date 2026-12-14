@@ -131,9 +131,7 @@ class Schema(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp, True)
         doc = conformance.sample_document()
         for name, ext in (("reachnotes", ".reachnotes"),
-                          ("pdf", ".pdf"), ("goodnotes", ".goodnotes"),
-                          ("xournal", ".xopp"),
-                          ("excalidraw", ".excalidraw")):
+                          ("goodnotes", ".goodnotes")):
             p = os.path.join(tmp, "x" + ext)
             notes.save(doc, p, name)
             back, _ = notes.load(p, name)

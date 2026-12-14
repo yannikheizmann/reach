@@ -251,10 +251,10 @@ class WriterPolicy(unittest.TestCase):
     def test_an_ink_writer_reports_what_it_cannot_draw(self):
         from reach.notes import policy
         from reach.notes.fidelity import Report
-        from reach.notes.xournal_adapter import Xournal
+        from reach.notes.goodnotes import GoodNotes
 
-        report = Report("xournal")
-        pruned = policy.prune(self._doc(), Xournal(), report)
+        report = Report("goodnotes")
+        pruned = policy.prune(self._doc(), GoodNotes(), report)
         lost = [e["capability"] for e in report.entries
                 if e["status"] == "lost"]
         # the sticky note and the audio element both become a
@@ -271,7 +271,7 @@ class WriterPolicy(unittest.TestCase):
     def test_a_frame_becomes_an_outlined_shape_with_its_label(self):
         from reach.notes import policy
         from reach.notes.fidelity import Report
-        from reach.notes.xournal_adapter import Xournal
+        from reach.notes.goodnotes import GoodNotes
 
         d = model.validate({"type": model.KIND,
                             "version": model.VERSION,
@@ -282,8 +282,8 @@ class WriterPolicy(unittest.TestCase):
                                             "x": 5, "y": 5,
                                             "width": 40, "height": 30,
                                             "label": "top"}]}]})
-        report = Report("xournal")
-        pruned = policy.prune(d, Xournal(), report)
+        report = Report("goodnotes")
+        pruned = policy.prune(d, GoodNotes(), report)
         kinds = [e["type"] for e in pruned["pages"][0]["elements"]]
         self.assertEqual(kinds, ["rectangle", "text"])
         texts = [e["text"] for e in pruned["pages"][0]["elements"]
@@ -316,12 +316,14 @@ class WriterPolicy(unittest.TestCase):
         tmp = tempfile.mkdtemp(prefix="reach-policy-")
         self.addCleanup(shutil.rmtree, tmp, True)
         out = os.path.join(tmp, "x.pdf")
-        report = notes.save(d, out, "pdf")
+        from reach.notes.pdf_adapter import PDFAdapter
+
+        report = PDFAdapter().write(d, out)
         self.assertTrue(os.path.isfile(out))
         self.assertTrue([e for e in report.entries
                          if e["capability"] == "layout"
                          and e["status"] == "approx"])
-        back, _ = notes.load(out, "pdf")
+        back, _ = PDFAdapter().read(out)
         text = " ".join(e.get("text") or ""
                         for p in back["pages"] for e in p["elements"])
         self.assertIn("Only text", text)

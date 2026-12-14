@@ -1,5 +1,4 @@
-"""The conformance kit: one note, every format, proven on the way
-back.
+"""The GoodNotes conformance kit: one document compared before and after export.
 
 `build(outdir)` writes a sample note in every format an adapter
 can produce, converts each back to `.reachnotes`, round-trips the
@@ -215,15 +214,6 @@ def build(outdir):
                 "differences": [], "converted": "",
             })
         topics.append((slug, ad.name.title(), src))
-    # the image input (read only)
-    img_slug = "%02d-image" % (len(topics) + 1)
-    p = os.path.join(inputs, "photo.png")
-    _png(p)
-    note(img_slug, p, "image",
-         {"pages": [{"page": {"width": 320, "height": 240},
-                     "background": None, "elements": []}]})
-    topics.append((img_slug, "Image", p))
-
     # the written archive, for the round trip through the app
     # the written archive, for the round trip through the app
     p = os.path.join(inputs, "sample-back.goodnotes")
@@ -235,7 +225,7 @@ def build(outdir):
     reach = os.path.join(project, "_reach")
     os.makedirs(reach, exist_ok=True)
     with open(os.path.join(project, "GOAL.md"), "w") as f:
-        f.write("# Conformance\n\nOne note in every format.\n")
+        f.write("# Conformance\n\nCompare GoodNotes with the internal reachnotes document.\n")
     with open(os.path.join(reach, ".meta"), "w") as f:
         f.write("---\nid: conformance\n---\n# Conformance\n\nOne "
                 "note, every format: compare the pages, then edit "
@@ -250,10 +240,7 @@ def build(outdir):
                     "open both pages and compare.\n"
                     % (slug + "\n", title, title))
         ext = os.path.splitext(src)[1].lower()
-        note_exts = (".pdf", ".png", ".jpg", ".jpeg", ".webp",
-                     ".reachnotes", ".excalidraw", ".md",
-                     ".markdown", ".canvas", ".zip", ".enex", ".svg",
-                     ".note", ".ntb", ".sdocx", ".rm", ".pkdrawing")
+        note_exts = (".reachnotes", ".goodnotes")
         src_name = "source" + ext
         shutil.copy2(os.path.join(outdir, src),
                      os.path.join(base, "_notes", src_name))
@@ -325,8 +312,8 @@ def build(outdir):
         registry.save(doc_real, os.path.join(
             real, "written-back.goodnotes"), "goodnotes")
         # and a pdf export: foreign viewers get the ink and the paper
-        registry.save(doc_real, os.path.join(
-            real, "written-back.pdf"), "pdf")
+        from .pdf_adapter import write_pdf
+        write_pdf(doc_real, os.path.join(real, "written-back.pdf"))
         with open(os.path.join(base, ".meta"), "w") as f:
             f.write("---\nid: 05-real---\n# Real notebook\n\nA "
                     "GoodNotes notebook, reach's decode of it, and "
@@ -372,7 +359,7 @@ def _html(report):
 padding:0 20px;color:#2a0000}h1{font-size:28px}table{border-collapse:collapse;
 width:100%%}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid
 rgba(42,0,0,.15)}code{background:#f6f4ee;padding:2px 5px;border-radius:3px}
-</style><h1>One note, every format</h1>
+</style><h1>GoodNotes and reachnotes</h1>
 <p>The same document through each adapter and back. A verdict of
 <strong>exact</strong> means the canonical document returned unchanged;
 <strong>approximate</strong> means the listed differences; the fidelity
@@ -380,6 +367,6 @@ column names what the conversion declared.</p>
 <table><thead><tr><th>source</th><th>adapter</th><th>verdict</th>
 <th>read report</th><th>round-trip differences</th></tr></thead><tbody>%s
 </tbody></table>
-<p>Served project: <code>project/</code> (topics 01-06). Open each
+<p>Served project: <code>project/</code>. Open each
 topic's notes shelf to compare the source with its conversion.</p>
 """ % "".join(rows)

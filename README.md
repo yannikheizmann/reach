@@ -347,25 +347,16 @@ Agents that write projects follow the `reach-author` skill in
 - [Reading the graph](https://yannikheizmann.github.io/reach/webapp.html):
   the canvas, search, the rail, the pane, and deep links.
 - [Format specification](FORMAT.md): the concise reference.
-- [Converting notes between apps](docs/notes-conversion-guide.md):
-  the commands, what each format carries, and how to verify a
-  conversion.
+- [GoodNotes workflow](docs/notes-conversion-guide.md): import a notebook,
+  edit its `.reachnotes` document, and export it back to GoodNotes.
 - [The `.reachnotes` specification](docs/reachnotes-spec.md):
   the normative model, the vendor object bucket, the fidelity
   contract and the adapter interface, with a machine-readable
   [JSON Schema](docs/reachnotes.schema.json).
-- [Notes adapters](docs/notes-adapters.md): the `.reachnotes`
-  interchange document, its fidelity rulebook, and
-  `reach-notes` (inspect or convert any note file, with the
-  report of what the conversion carried). `reach-notes
-  conformance <dir>` builds the same note in every format for a
-  side-by-side comparison.
-- [The notes format landscape](docs/notes-format-landscape.md):
-  every established note format family, how open it is, and the
-  adapter tiers the interchange grows in.
-- [Component coverage](docs/notes-coverage.md): each vendor
-  component against the canonical model, with what stays
-  impossible and how it is flagged.
+- [GoodNotes mapping](docs/notes-adapters.md): native objects, composed
+  representations, and what the exporter preserves or approximates.
+- [App acceptance](docs/notes-app-acceptance.md): what was verified in
+  GoodNotes and what remains unverified.
 
 ## Contributing
 

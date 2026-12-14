@@ -9,6 +9,7 @@ import unittest
 
 from reach import notes
 from reach.notes import model
+from reach.notes.pdf_adapter import PDFAdapter
 
 
 class Workspace(unittest.TestCase):
@@ -34,23 +35,9 @@ class Workspace(unittest.TestCase):
 
 
 class NativeShapes(Workspace):
-    def test_excalidraw_gets_a_native_rectangle(self):
-        p = self.path("a.excalidraw")
-        notes.save(self.hinted_doc(), p, "excalidraw")
-        back, _ = notes.load(p, "excalidraw")
-        shapes = [e for e in back["pages"][0]["elements"]
-                  if e["type"] == "rectangle"]
-        self.assertEqual(len(shapes), 1)
-        e = shapes[0]
-        self.assertAlmostEqual(e["x"], 40, 0)
-        self.assertAlmostEqual(e["y"], 40, 0)
-        self.assertAlmostEqual(e["width"], 200, 0)
-        self.assertAlmostEqual(e["height"], 100, 0)
-        self.assertEqual(e["backgroundColor"], "#f7ca1d")
-
     def test_pdf_draws_a_native_rectangle(self):
         p = self.path("a.pdf")
-        notes.save(self.hinted_doc(), p, "pdf")
+        PDFAdapter().write(self.hinted_doc(), p)
         with open(p, "rb") as f:
             raw = f.read()
         self.assertIn(b" re", raw)          # the rectangle path
@@ -124,15 +111,6 @@ class ArrowHeads(Workspace):
         self.assertEqual(restored["pages"][0]["elements"][0]["points"],
                          doc["pages"][0]["elements"][0]["points"])
 
-    def test_xournal_writes_heads_as_strokes(self):
-        p = self.path("a.xopp")
-        notes.save(self._doc(), p, "xournal")
-        back, _ = notes.load(p, "xournal")
-        strokes = [e for e in back["pages"][0]["elements"]
-                   if e["type"] == "freedraw"]
-        self.assertEqual(len(strokes), 3)
-
-
 def _chunk(t, d):
     import struct
     import zlib
@@ -178,7 +156,7 @@ class PDFImages(unittest.TestCase):
                  "x": 20, "y": 100, "width": 200, "height": 50},
             ]
             path = os.path.join(directory, "out.pdf")
-            notes.save(doc, path, "pdf")
+            PDFAdapter().write(doc, path)
             with open(path, "rb") as handle:
                 raw = handle.read()
             self.assertRegex(raw, rb"/XObject << /Ei1 \d+ 0 R >>")
@@ -199,7 +177,7 @@ class PDFImages(unittest.TestCase):
 
     def test_an_interlaced_png_is_refused(self):
         import struct
-        from reach.notes import model, pdf_adapter
+        from reach.notes import pdf_adapter
         ihdr = struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 1)
         png = (b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr)
                + _chunk(b"IDAT", b"") + _chunk(b"IEND", b""))
@@ -276,7 +254,7 @@ class PDFBackground(Workspace):
              "width": 200, "height": 30, "text": "PAPERMARK",
              "fontSize": 24, "strokeColor": "#333333"}]
         p = self.path("paper.pdf")
-        notes.save(paper, p, "pdf")
+        PDFAdapter().write(paper, p)
         return p
 
     def test_the_paper_is_redrawn_for_foreign_viewers(self):
@@ -292,7 +270,7 @@ class PDFBackground(Workspace):
             "transparent", "strokeWidth": 2, "opacity": 100,
             "points": [[10, 300], [80, 340]]}]
         p = self.path("note.pdf")
-        r = notes.save(doc, p, "pdf")
+        r = PDFAdapter().write(doc, p)
         with open(p, "rb") as f:
             raw = f.read()
         self.assertIn(b"(PAPERMARK) Tj", raw)
@@ -312,11 +290,11 @@ class ForeignPages(Workspace):
         doc["pages"].append({**doc["pages"][0], "elements": [
             {**doc["pages"][0]["elements"][0], "id": "b"}]})
         p = self.path("two.pdf")
-        notes.save(doc, p, "pdf")
+        PDFAdapter().write(doc, p)
         raw = open(p, "rb").read()
         raw = re.sub(rb"% reach-page-z [A-Za-z0-9+/=]+\n", b"", raw)
         open(p, "wb").write(raw)
-        back, rep = notes.load(p, "pdf")
+        back, rep = PDFAdapter().read(p)
         self.assertEqual(len(back["pages"]), 2)
         self.assertEqual([pg["background"]["page"]
                           for pg in back["pages"]], [1, 2])

@@ -142,7 +142,7 @@ class Fuzz(unittest.TestCase):
     def test_a_second_pass_is_stable(self):
         rng = random.Random(7)
         doc = _random_document(rng, self.tmp)
-        for name in ("reachnotes", "goodnotes", "xournal", "excalidraw"):
+        for name in ("reachnotes", "goodnotes"):
             ad = next(a for a in registry.adapters() if a.name == name)
             p1 = os.path.join(self.tmp, "a." + ad.extensions[0][1:])
             p2 = os.path.join(self.tmp, "b." + ad.extensions[0][1:])
