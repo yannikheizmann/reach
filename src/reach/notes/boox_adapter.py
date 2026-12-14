@@ -148,15 +148,40 @@ def _shapes(z, prefix, page_id):
     return out
 
 
+def _resource_kind(data):
+    ext = _image_ext(data)
+    if ext:
+        return "image", ext
+    if data.startswith(b"%PDF"):
+        return "pdf", ".pdf"
+    if data.startswith((b"ID3", b"OggS", b"fLaC", b"\xff\xfb",
+                        b"\xff\xf3")):
+        return "audio", ".mp3"
+    if len(data) > 8 and data[4:8] == b"ftyp":
+        return "video", ".mp4"
+    return "file", ".bin"
+
+
+def _image_ext(data):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if data.startswith(b"GIF87a") or data.startswith(b"GIF89a"):
+        return ".gif"
+    return None
+
+
 class Boox(Adapter):
     name = "boox"
     extensions = (".note", ".boox")
     capabilities = ("read", "write")
     draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
-             "line", "arrow", "text")
+             "line", "arrow", "text", "image", "audio", "video",
+             "file")
     blocks = False
-    page_meta = ()
-    backgrounds = ()
+    page_meta = ("ruling", "cover")
+    backgrounds = ("pdf", "image")
 
     @staticmethod
     def detect(head, path):
@@ -193,6 +218,13 @@ class Boox(Adapter):
                 except ValueError:
                     order = []
             size = (_f(info, 22, 1860.0), _f(info, 23, 2480.0))
+            canvas_json = {}
+            raw_canvas = _s(info, 12)
+            if raw_canvas:
+                try:
+                    canvas_json = json.loads(raw_canvas)
+                except ValueError:
+                    canvas_json = {}
             page_ids = order or []
             for name in names:
                 if name.startswith(prefix + "point/"):
@@ -215,6 +247,102 @@ class Boox(Adapter):
                 strokes = _points(z.read(blob_name))
                 shapes = _shapes(z, prefix, pid)
                 elements = []
+                layers = []
+                page_model_name = prefix + "pageModel/pb/" + pid
+                if page_model_name in names:
+                    page_model = pb(z.read(page_model_name))
+                    raw_layers = _s(page_model, 2)
+                    if raw_layers:
+                        try:
+                            parsed_layers = json.loads(raw_layers)
+                            if isinstance(parsed_layers, list):
+                                layers = [str(x) for x in parsed_layers]
+                        except ValueError:
+                            pass
+                canvas_page = {}
+                page_info = canvas_json.get("pageInfoMap") if isinstance(
+                    canvas_json, dict) else None
+                if isinstance(page_info, dict):
+                    canvas_page = page_info.get(pid) or {}
+                if isinstance(canvas_page, dict):
+                    pw, ph = canvas_page.get("width"), canvas_page.get("height")
+                    if isinstance(pw, (int, float)) and pw > 0:
+                        size = (float(pw), size[1])
+                    if isinstance(ph, (int, float)) and ph > 0:
+                        size = (size[0], float(ph))
+                    c_layers = canvas_page.get("layerList")
+                    if isinstance(c_layers, list) and not layers:
+                        layers = [str(x) for x in c_layers]
+                template_name = prefix + "template/json/" + pid + \
+                    ".template_json"
+                ruling = None
+                if template_name in names:
+                    try:
+                        tpl = json.loads(z.read(template_name))
+                        blob = json.dumps(tpl).lower()
+                        if "dot" in blob:
+                            ruling = "dotted"
+                        elif "line" in blob or "rule" in blob:
+                            ruled = "lined"
+                        elif "grid" in blob or "graph" in blob:
+                            ruling = "grid"
+                        else:
+                            ruling = "blank"
+                    except ValueError:
+                        pass
+                cover = None
+                background = None
+                extra_media = 0
+                for resource in names:
+                    if not resource.startswith(prefix + "resource/pb/"):
+                        continue
+                    data = z.read(resource)
+                    kind, ext = _resource_kind(data)
+                    if kind is None:
+                        continue
+                    name = "%s-p%d-%s%s" % (
+                        os.path.splitext(os.path.basename(path))[0],
+                        len(pages) + 1,
+                        os.path.basename(resource).split("#")[0] or
+                        "resource", ext)
+                    with open(os.path.join(
+                            os.path.dirname(os.path.abspath(path)),
+                            name), "wb") as handle:
+                        handle.write(data)
+                    if kind == "image":
+                        if "cover" in resource.lower():
+                            cover = {"file": name}
+                        elif "background" in resource.lower():
+                            background = {"type": "image", "file": name}
+                        else:
+                            elements.append(model.normalize_element({
+                                "id": "boox-resource-%d" % len(elements),
+                                "type": "image", "x": 0, "y": 0,
+                                "width": size[0], "height": size[1],
+                                "angle": 0, "opacity": 100,
+                                "file": name}, "boox resource image"))
+                    elif kind == "pdf":
+                        if background is None:
+                            background = {"type": "pdf", "file": name,
+                                          "page": 1}
+                    elif kind in ("audio", "video"):
+                        elements.append(model.normalize_element({
+                            "id": "boox-%s-%d" % (kind, extra_media + 1),
+                            "type": kind, "x": 10,
+                            "y": 10 + 40 * (extra_media + 1),
+                            "width": 120, "height": 30, "angle": 0,
+                            "opacity": 100, "file": name},
+                            "boox resource media"))
+                        extra_media += 1
+                    else:
+                        elements.append(model.normalize_element({
+                            "id": "boox-file-%d" % (extra_media + 1),
+                            "type": "file", "x": 10,
+                            "y": 10 + 40 * (extra_media + 1),
+                            "width": 120, "height": 30, "angle": 0,
+                            "opacity": 100, "file": name},
+                            "boox resource file"))
+                        extra_media += 1
                 for si, (uuid, pts) in enumerate(strokes.items(), 1):
                     shape = shapes.get(uuid, {})
                     pen = _i(shape, 12)
@@ -272,10 +400,17 @@ class Boox(Adapter):
                         el["opacity"] = round((argb >> 24) / 255 * 100)
                     elements.append(model.normalize_element(
                         el, "boox stroke %s" % uuid))
-                pages.append({"page": {"width": size[0],
-                                       "height": size[1]},
-                              "layout": "canvas", "background": None,
-                              "elements": elements})
+                page = {"page": {"width": size[0],
+                                 "height": size[1]},
+                        "layout": "canvas", "background": background,
+                        "elements": elements}
+                if layers:
+                    page["layers"] = layers
+                if ruling:
+                    page["ruling"] = ruling
+                if cover:
+                    page["cover"] = cover
+                pages.append(page)
             if not pages:
                 raise model.NoteError("the archive holds no readable "
                                       "page")
@@ -298,11 +433,21 @@ class Boox(Adapter):
                               "read as plain ink: %s"
                               % ", ".join(str(p) for p in
                                           sorted(unknown_pens)))
-            if media_files:
+            mapped_images = sum(1 for p in pages for e in p["elements"]
+                                if e.get("type") == "image")
+            if mapped_images:
+                report.exact("images", "%d image resource(s) extracted"
+                             % mapped_images)
+            if media_files > mapped_images:
                 report.lost("images", "%d media/resource file(s) in the "
-                            "archive are not mapped" % media_files)
-            report.lost("templates", "page templates and background "
-                        "images are not mapped")
+                            "archive have no image bytes reach recognizes"
+                            % (media_files - mapped_images))
+            if any(p.get("layers") for p in pages):
+                report.exact("layers", "%d page(s) carry layer names"
+                             % sum(1 for p in pages if p.get("layers")))
+            if any(p.get("ruling") for p in pages):
+                report.exact("templates", "%d page template name(s) read"
+                             % sum(1 for p in pages if p.get("ruling")))
             report.lost("charcoal", "charcoal grain is a device "
                         "texture; strokes draw as ink")
             raw = open(path, "rb").read()
@@ -323,6 +468,17 @@ class Boox(Adapter):
                 strokes = []
                 shapes = []
                 for e in page["elements"]:
+                    if e["type"] in ("image", "audio", "video", "file"):
+                        filename = e.get("file")
+                        src = os.path.join(os.path.dirname(
+                            os.path.abspath(path)), filename or "")
+                        if filename and os.path.isfile(src):
+                            with open(src, "rb") as handle:
+                                z.writestr(
+                                    "resource/pb/%s#1" % filename,
+                                    handle.read())
+                        if e["type"] != "image":
+                            continue
                     if e["type"] == "text":
                         rid = str(_uuid.uuid4())
                         strokes.append((rid, [[e["x"], e["y"]],
@@ -350,6 +506,32 @@ class Boox(Adapter):
                            _points_blob(strokes))
                 z.writestr("shape/%s#reach.zip" % pid,
                            _shapes_zip(shapes))
+                page_model = _pb_bytes(1, pid.encode("utf-8"))
+                if page.get("layers"):
+                    page_model += _pb_bytes(
+                        2, json.dumps(page["layers"]).encode("utf-8"))
+                z.writestr("pageModel/pb/" + pid, page_model)
+                z.writestr("template/json/%s.template_json" % pid,
+                           json.dumps({"template": page.get("ruling")
+                                       or "blank"}))
+                cover = page.get("cover") or {}
+                if cover.get("file"):
+                    src = os.path.join(os.path.dirname(
+                        os.path.abspath(path)), cover["file"])
+                    if os.path.isfile(src):
+                        with open(src, "rb") as handle:
+                            z.writestr("resource/pb/cover#1",
+                                       handle.read())
+                bg = page.get("background") or {}
+                if bg.get("file"):
+                    src = os.path.join(os.path.dirname(
+                        os.path.abspath(path)), bg["file"])
+                    if os.path.isfile(src):
+                        with open(src, "rb") as handle:
+                            z.writestr(
+                                "resource/pb/%s#1" % (
+                                    "paper" if bg.get("type") == "pdf"
+                                    else "background"), handle.read())
             info = _pb_bytes(6, (doc.get("title") or "reach note")
                              .encode("utf-8"))
             info += _pb_bytes(20, json.dumps(page_ids).encode("utf-8"))
@@ -361,6 +543,14 @@ class Boox(Adapter):
             z.writestr("end_tag.bin", b"Document for Onyx Boox")
         report.exact("pages", "%d page(s) with point blobs and shape "
                      "metadata" % len(pages))
+        if any(p.get("layers") for p in pages):
+            report.exact("layers", "%d page(s) with layer names"
+                         % sum(1 for p in pages if p.get("layers")))
+        if any(p.get("ruling") for p in pages):
+            report.exact("templates", "%d page template name(s)"
+                         % sum(1 for p in pages if p.get("ruling")))
+        if any((p.get("cover") or {}).get("file") for p in pages):
+            report.exact("cover", "cover image resource(s)")
         report.approx("width", "variable pens use the published "
                       "pressure fits; constant pens use the stored "
                       "thickness")

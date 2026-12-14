@@ -37,7 +37,6 @@ class Boox(unittest.TestCase):
         self.assertEqual(marker["opacity"], 40)
         self.assertAlmostEqual(marker["widths"][0], 15.938, places=2)
         caps = {(e["capability"], e["status"]) for e in report.entries}
-        self.assertIn(("templates", "lost"), caps)
         self.assertIn(("pen types", "approx"), caps)
         self.assertIn(("images", "lost"), caps)
 

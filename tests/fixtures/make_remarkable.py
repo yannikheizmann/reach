@@ -11,6 +11,10 @@ laws are guessed), and a typed-text block. The notebook folder adds
 import json
 import os
 import struct
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..",
+                                "src"))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "remarkable")
@@ -86,8 +90,9 @@ def page_bytes(paper=(1620, 2160)):
                       rgba=(255, 237, 117, 255))
     out += line_block(14, 7, [(10.0, 10.0, 8, 100),
                               (20.0, 20.0, 8, 100)])   # eraser: skipped
-    # a block of a kind reach does not read (typed text, block type 0x07)
-    out += block(0x07, 1, 1, subblock(b"typed text"))
+    # a valid root-text block (block type 0x07)
+    from reach.notes.remarkable_adapter import _root_text_block
+    out += _root_text_block("typed text", 50.0, 500.0, 300.0)
     return out
 
 

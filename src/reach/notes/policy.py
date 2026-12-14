@@ -168,6 +168,9 @@ def prune(doc, adapter, report):
     for pi, page in enumerate(doc["pages"], 1):
         page = dict(page)
         if page.get("blocks") and not blocks:
+            for block in page.get("blocks") or []:
+                if report is not None:
+                    report.drop(pi, "block", block)
             page["elements"] = list(page.get("elements") or []) + \
                 flow.to_elements(page, report)
             report.approx("blocks as text", "page %d: %d block(s) laid "

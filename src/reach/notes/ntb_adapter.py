@@ -490,6 +490,7 @@ class Ntb(Adapter):
         ops.append(doc_op)
         objects.extend([doc_op, doc_payload, paper_sub, inner_size])
         text_parts = []
+        text_elements = 0
         for block in page.get("blocks") or []:
             text = flow._text(block)
             if text:
@@ -512,6 +513,7 @@ class Ntb(Adapter):
                     for span in element.get("spans") or [])
                 if text:
                     text_parts.append(text)
+                    text_elements += 1
         if text_parts:
             texts = 1
             blob = flatbuf.bytes_obj(
@@ -649,6 +651,10 @@ class Ntb(Adapter):
                      "widths" % len(strokes))
         if texts:
             report.exact("text", "flow text as a text op")
+        if text_elements:
+            report.approx("text boxes", "%d positioned text element(s) "
+                          "are written as flow text; the sidecar keeps "
+                          "their boxes" % text_elements)
         if images:
             report.exact("images", "%d image op(s)" % images)
         if notes:

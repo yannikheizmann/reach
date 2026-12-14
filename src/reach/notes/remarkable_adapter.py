@@ -20,7 +20,7 @@ import os
 import struct
 import uuid
 
-from . import model, policy
+from . import flow, model, policy
 from ._draw import arrow_head_strokes, outline
 from .fidelity import Report
 from .registry import Adapter, register
@@ -100,6 +100,105 @@ def _subblock(r):
     r.tag(kind=KIND_LEN)
     length = r.u32()
     return r.i + length
+
+
+def _read_tagged_string(r, end):
+    """A tagged string: varuint length, ascii flag, UTF-8 bytes."""
+    try:
+        length = r.varuint()
+        r.u8()
+        return r.bytes(length).decode("utf-8", "replace")
+    except (EOFError, UnicodeDecodeError):
+        r.i = end
+        return ""
+
+
+def _root_text(r, block_end):
+    """(text, x, y, width) of a v6 root-text block."""
+    try:
+        r.tag(1, KIND_ID)
+        r.crdt()
+    except (EOFError, ValueError):
+        return None
+    text_parts = []
+    pos_x = pos_y = 0.0
+    width = 0.0
+    while r.i < block_end:
+        try:
+            idx, typ = r.tag()
+        except (EOFError, ValueError):
+            break
+        if typ == KIND_LEN:
+            n = r.u32()
+            end = r.i + n
+            if idx == 2:
+                # text items: nested subblocks 1 -> 1 -> items
+                while r.i < end:
+                    try:
+                        i2, t2 = r.tag()
+                    except (EOFError, ValueError):
+                        break
+                    if t2 != KIND_LEN:
+                        _skip_value(r, t2)
+                        continue
+                    n2 = r.u32()
+                    end2 = r.i + n2
+                    if i2 == 1:
+                        while r.i < end2:
+                            try:
+                                i3, t3 = r.tag()
+                            except (EOFError, ValueError):
+                                break
+                            if t3 != KIND_LEN:
+                                _skip_value(r, t3)
+                                continue
+                            n3 = r.u32()
+                            end3 = r.i + n3
+                            if i3 == 1:
+                                try:
+                                    count = r.varuint()
+                                except EOFError:
+                                    count = 0
+                                for _ in range(count):
+                                    try:
+                                        i4, t4 = r.tag()
+                                    except (EOFError, ValueError):
+                                        break
+                                    if t4 != KIND_LEN:
+                                        _skip_value(r, t4)
+                                        continue
+                                    n4 = r.u32()
+                                    end4 = r.i + n4
+                                    while r.i < end4:
+                                        try:
+                                            i5, t5 = r.tag()
+                                        except (EOFError, ValueError):
+                                            break
+                                        if t5 != KIND_LEN:
+                                            _skip_value(r, t5)
+                                            continue
+                                        n5 = r.u32()
+                                        end5 = r.i + n5
+                                        if i5 == 6:
+                                            text_parts.append(
+                                                _read_tagged_string(r, end5))
+                                        r.i = end5
+                                    r.i = end4
+                            r.i = end3
+                    r.i = end2
+            elif idx == 3:
+                # final section: pos_x, pos_y f64
+                try:
+                    if end - r.i >= 16:
+                        pos_x, pos_y = struct.unpack("<dd", r.bytes(16))
+                except EOFError:
+                    pass
+            r.i = end
+        elif typ == KIND_F32 and idx == 4:
+            width = r.f32()
+        else:
+            _skip_value(r, typ)
+    return "".join(text_parts), pos_x, pos_y, width
 
 
 def _read_item(r, block_end):
@@ -221,7 +320,7 @@ def parse_rm(data):
         raise ValueError("not a version 6 .rm file")
     r = _Reader(data)
     r.i = len(HEADER)
-    lines, paper = [], None
+    lines, texts, paper = [], [], None
     skipped = {}
     while r.i + 8 <= len(data):
         start = r.i
@@ -243,12 +342,16 @@ def parse_rm(data):
                     lines.append(value)
             elif btype == 0x0D:
                 paper = _paper_size(r, end)
+            elif btype == 0x07:
+                text = _root_text(r, end)
+                if text and text[0].strip():
+                    texts.append(text)
             else:
                 skipped[btype] = skipped.get(btype, 0) + 1
         except (EOFError, ValueError, struct.error):
             pass
         r.i = end
-    return lines, paper, skipped
+    return lines, texts, paper, skipped
 
 
 class Remarkable(Adapter):
@@ -256,8 +359,8 @@ class Remarkable(Adapter):
     extensions = (".rm",)
     capabilities = ("read", "write")
     draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
-             "line", "arrow")
-    blocks = False
+             "line", "arrow", "text")
+    blocks = True
     page_meta = ("ruling",)
     backgrounds = ()
 
@@ -323,6 +426,11 @@ class Remarkable(Adapter):
             report.approx("channels", "the point record stores width "
                           "and pressure; exact channels and shape types "
                           "ride in the sidecar")
+        if any(p.get("blocks") for p in pages):
+            report.needs_sidecar = True
+            report.approx("blocks as text", "block structure and media "
+                          "embeds ride in the sidecar; the .rm page "
+                          "shows their text")
         return report
 
     def read(self, path):
@@ -383,7 +491,7 @@ class Remarkable(Adapter):
 def _page(rm, template, report):
     data = open(rm, "rb").read()
     try:
-        lines, paper, skipped = parse_rm(data)
+        lines, texts, paper, skipped = parse_rm(data)
     except ValueError as e:
         raise model.NoteError("%s: %s" % (os.path.basename(rm), e))
     if skipped:
@@ -391,6 +499,23 @@ def _page(rm, template, report):
                     % (sum(skipped.values()),
                        ", ".join("0x%02X" % k for k in sorted(skipped))))
     elements = []
+    blocks = []
+    for text, tx, ty, twidth in texts:
+        if tx or ty or twidth:
+            elements.append(model.normalize_element({
+                "id": "rm-text-%d" % (len(elements) + 1),
+                "type": "text", "x": round(float(tx), 2),
+                "y": round(float(ty), 2),
+                "width": round(max(40.0, float(twidth) or 240.0), 2),
+                "height": max(24.0, 22.0 * (text.count("\n") + 1)),
+                "angle": 0, "strokeColor": "#1e1e1e",
+                "backgroundColor": "transparent", "text": text,
+                "fontSize": 16, "opacity": 100},
+                "remarkable root text"))
+        else:
+            blocks.append({"id": "rm-text-%d" % (len(blocks) + 1),
+                           "type": "paragraph",
+                           "spans": [{"text": text}]})
     for i, line in enumerate(lines, 1):
         if line["tool"] in ERASERS:
             continue
@@ -426,8 +551,16 @@ def _page(rm, template, report):
             el["opacity"] = 45
         elements.append(model.normalize_element(
             el, "%s stroke %d" % (os.path.basename(rm), i)))
-    xs = [p[0] for e in elements for p in e["points"]]
-    ys = [p[1] for e in elements for p in e["points"]]
+    xs = [p[0] for e in elements for p in (e.get("points") or [])]
+    ys = [p[1] for e in elements for p in (e.get("points") or [])]
+    for element in elements:
+        if element.get("type") == "text":
+            xs.extend([float(element.get("x") or 0),
+                       float(element.get("x") or 0) +
+                       float(element.get("width") or 0)])
+            ys.extend([float(element.get("y") or 0),
+                       float(element.get("y") or 0) +
+                       float(element.get("height") or 0)])
     if paper:
         width, height = paper
     else:
@@ -439,9 +572,13 @@ def _page(rm, template, report):
         ruling = ("dotted" if "dot" in t else "lined" if "line" in t or
                   "rule" in t else "grid" if "grid" in t or "graph" in t
                   else "blank")
-    return {"page": {"width": width, "height": height},
-            "layout": "canvas", "background": None,
-            "ruling": ruling, "elements": elements}
+    page = {"page": {"width": width, "height": height},
+            "layout": "flow" if blocks else "canvas",
+            "background": None, "ruling": ruling,
+            "elements": elements}
+    if blocks:
+        page["blocks"] = blocks
+    return page
 
 
 def _varuint(n):
@@ -532,10 +669,61 @@ def _line_for(e, pts):
     return _line_block(_tool(e), colour, points, rgba)
 
 
+def _root_text_block(text, x, y, width):
+    def tagged_string(value):
+        raw = value.encode("utf-8")
+        return (_tag(6, 0xC) + struct.pack("<I", len(raw) + 2)
+                + varuint_local(len(raw)) + b"\x01" + raw)
+
+    def varuint_local(n):
+        out = bytearray()
+        while True:
+            b = n & 0x7F
+            n >>= 7
+            out.append(b | (0x80 if n else 0))
+            if not n:
+                return bytes(out)
+
+    def subblock(payload):
+        return _tag(0, 0xC) + struct.pack("<I", len(payload)) + payload
+
+    item = bytearray()
+    item += _tag(2, 0xF) + _crdt(0, 1)
+    item += _tag(3, 0xF) + _crdt(0, 0)
+    item += _tag(4, 0xF) + _crdt(0, 2)
+    item += _tag(5, 0x4) + struct.pack("<I", 0)
+    item += tagged_string(text)
+    text_items = bytearray(varuint_local(1)) + subblock(bytes(item))
+    text_items = _tag(1, 0xC) + struct.pack("<I", len(text_items))         + bytes(text_items)
+    text_items = _tag(1, 0xC) + struct.pack("<I", len(text_items))         + bytes(text_items)
+    formats = subblock(subblock(varuint_local(0)))
+    last = struct.pack("<dd", float(x), float(y))
+    payload = _tag(1, 0xF) + _crdt(0, 0)
+    payload += _tag(2, 0xC) + struct.pack("<I", len(text_items) + len(formats)) \
+        + bytes(text_items) + bytes(formats)
+    payload += _tag(3, 0xC) + struct.pack("<I", len(last)) + last
+    payload += _tag(4, 0x4) + struct.pack("<f", float(width))
+    return _block(0x07, 1, 1, payload)
+
+
 def _rm_page_bytes(page):
     out = HEADER
     out += _scene_info(page["page"]["width"], page["page"]["height"])
+    text_parts = []
+    for block in page.get("blocks") or []:
+        text = flow._text(block)
+        if text:
+            text_parts.append(text)
     for e in page["elements"]:
+        if e.get("type") == "text":
+            text = e.get("text") or "".join(
+                span.get("text") or "" for span in e.get("spans") or [])
+            if text:
+                out += _root_text_block(
+                    text, float(e.get("x") or 0),
+                    float(e.get("y") or 0),
+                    float(e.get("width") or 240))
+            continue
         pts = outline(e)
         if len(pts) >= 2:
             out += _line_for(e, pts)
@@ -543,8 +731,10 @@ def _rm_page_bytes(page):
             for head in arrow_head_strokes(pts, e.get("strokeWidth")):
                 if len(head) >= 2:
                     out += _line_for(e, head)
+    if text_parts:
+        out += _root_text_block("\n\n".join(text_parts), 0.0, 0.0,
+                                float(page["page"]["width"]))
     return out
-
 
 def _template(page):
     ruling = (page.get("ruling") or "").lower()

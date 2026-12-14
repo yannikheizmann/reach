@@ -22,13 +22,15 @@ class Remarkable(unittest.TestCase):
         page = doc["pages"][0]
         self.assertEqual(page["page"], {"width": 1620, "height": 2160})
         els = page["elements"]
-        self.assertEqual(len(els), 2)          # the eraser is skipped
-        ink = els[0]
+        self.assertEqual(len(els), 3)          # two strokes and text
+        self.assertEqual(els[0]["type"], "text")
+        self.assertEqual(els[0]["text"], "typed text")
+        ink = els[1]
         self.assertEqual(ink["pen"]["kind"], "fineliner")
         self.assertEqual(ink["widths"], [2.0, 2.0, 2.0])
         self.assertEqual(ink["points"][0], [100.0, 100.0])
         self.assertEqual(ink["strokeColor"], "#000000")
-        marker = els[1]
+        marker = els[2]
         self.assertTrue(marker["pen"]["highlighter"])
         self.assertEqual(marker["strokeColor"], "#ffed75")
         self.assertEqual(marker["widths"][0], 30.0)
@@ -36,8 +38,7 @@ class Remarkable(unittest.TestCase):
         self.assertIn(("palette", "approx"), caps)
         self.assertIn(("templates", "lost"), caps)
         self.assertIn(("layers", "lost"), caps)
-        # the fixture carries a block kind reach does not read
-        self.assertIn(("objects", "lost"), caps)
+
 
     def test_a_notebook_folder_keeps_its_order_and_template(self):
         doc, report = notes.load(os.path.join(FIX, "notebook"),
@@ -45,7 +46,7 @@ class Remarkable(unittest.TestCase):
         self.assertEqual(doc["title"], "Lecture notes")
         self.assertEqual(len(doc["pages"]), 1)
         self.assertEqual(doc["pages"][0]["ruling"], "dotted")
-        self.assertEqual(len(doc["pages"][0]["elements"]), 2)
+        self.assertEqual(len(doc["pages"][0]["elements"]), 3)
 
     def _doc(self):
         second = {"page": {"width": 500, "height": 700},
@@ -103,7 +104,8 @@ class Remarkable(unittest.TestCase):
         self.assertEqual(len(back["pages"]), 2)
         kinds = [e["type"] for e in back["pages"][0]["elements"]]
         self.assertTrue(kinds)
-        self.assertTrue(all(k == "freedraw" for k in kinds))
+        self.assertIn("freedraw", kinds)
+        self.assertIn("text", kinds)
 
     def test_the_header_is_the_detection(self):
         self.assertEqual(notes.registry.detect(self.page).name,
