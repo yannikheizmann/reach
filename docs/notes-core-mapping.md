@@ -288,10 +288,13 @@ do not show.
 | revision history | content replay | declared: history is replayed rather than separated |
 | other property sets | `opaque`/payload | counted and reported |
 
-Writing a `.one` from another format needs the revision-store writer
-(OfficeIMO's MIT graph serializer is the reference). The adapter can
-re-emit the original section bytes for a same-format round trip; it
-does not claim a cross-format OneNote export.
+The writer re-emits the original section bytes for a same-format
+round trip. From another format it emits the object-space subset:
+page nodes, a title metadata object, rich-text objects and the ink
+object graph for strokes and shapes. The full canonical document
+rides in the sidecar, so blocks, media, page fields and opaque
+objects restore. Opening the result in the OneNote application is not
+claimed until an app-accepted round trip is recorded.
 
 ## 4. Refused core formats
 

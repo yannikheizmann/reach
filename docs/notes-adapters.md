@@ -474,11 +474,17 @@ declared. Revision history is still replayed as content rather than
 separated, and that choice is declared. Detection is the section
 file-type GUID.
 
-The adapter is read-only in the registry. It can re-emit the original
-`.one` bytes when the document still carries its OneNote source, so a
-same-format round trip is exact; writing a `.one` from another format
-needs the revision-store writer and is refused with a teaching
-message until that port lands.
+The writer re-emits the original `.one` bytes when the document still
+carries its OneNote source, so a same-format round trip is exact.
+From another format it writes a reach object-space section: one page
+node per canonical page, a title metadata object, rich-text objects
+for text, and the InkContainer/InkDataNode/InkStrokeNode graph for
+freedraw and shaped strokes, with pressure, colour, width, opacity,
+pen tip and raster operation. The full canonical document rides in
+the sidecar, because the visible section cannot carry every block,
+media object, page field or foreign opaque object. The writer targets
+the public object-space subset; opening it in the OneNote application
+is not claimed until an app-accepted round trip is recorded.
 
 ### The conformance kit
 
@@ -500,7 +506,8 @@ with a teaching message that names the way in: every note app exports
 PDF, and the PDF adapter imports it. A vendor adapter is a module of
 its own when a format is documented and its objects are worth carrying
 exactly. reMarkable, modern Notability, Samsung `.sdocx` and OneNote
-now have readers; OneNote is read-only for cross-format work.
+now have readers and writers; OneNote's writer is the object-space
+subset plus a sidecar.
 
 ## Where a writer cannot follow
 
@@ -549,7 +556,7 @@ named `lost`.
 | remarkable | freedraw, path, rectangle, ellipse, diamond, line, arrow as v6 lines | no | none | none |
 | boox | freedraw, path, rectangle, ellipse, diamond, line, arrow as point blobs; text | no | none | none |
 | pencilkit | freedraw, path, rectangle, ellipse, diamond, line, arrow as strokes | no | none | none |
-| onenote | nothing (read-only) | yes | none | none |
+| onenote | freedraw and text; rectangles, ellipses and diamonds as ink outlines | yes | title | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`
@@ -685,7 +692,7 @@ The suite in `tests/test_notes_format.py` enforces the mapping:
   nothing silently; a second conversion is a fixed point;
 - every ordered pair of formats carries a note A -> B -> A and
   declares whatever either step could not carry; `tests/test_all_pairs.py`
-  runs all 18 x 18 writer pairs with text, an image, notes and frames,
+  runs all 19 x 19 writer pairs with text, an image, notes and frames,
   every block kind, audio/video/files, page metadata, a background and
   an opaque object; `tests/test_fuzz_flow.py` randomises the block,
   media and metadata mix through every writer;

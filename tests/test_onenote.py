@@ -112,17 +112,55 @@ class OneNote(unittest.TestCase):
         self.assertEqual(open(out, "rb").read(),
                          open(self.path, "rb").read())
 
-    def test_writing_from_another_format_is_refused_with_a_route(self):
-        doc = model.new_document("other")
-        doc["pages"][0]["elements"] = [
+    def test_a_reach_document_writes_a_visible_section_and_sidecar(self):
+        doc = model.new_document("writer test")
+        page = doc["pages"][0]
+        page["layout"] = "flow"
+        page["blocks"] = [
+            {"id": "h", "type": "heading", "level": 1,
+             "spans": [{"text": "Hello OneNote"}]},
+            {"id": "p", "type": "paragraph",
+             "spans": [{"text": "body text"}]}]
+        page["elements"] = [
             {"id": "s", "type": "freedraw", "x": 0, "y": 0,
              "width": 0, "height": 0, "angle": 0,
-             "strokeColor": "#1e1e1e",
+             "strokeColor": "#ff0000",
              "backgroundColor": "transparent", "strokeWidth": 2,
-             "opacity": 100, "points": [[0, 0], [10, 10]]}]
-        with self.assertRaises(model.NoteError) as ctx:
-            notes.save(doc, os.path.join(self.tmp, "x.one"), "onenote")
-        self.assertIn("PDF", str(ctx.exception))
+             "opacity": 100,
+             "points": [[100, 200], [150, 250], [200, 200]]}]
+        page["tags"] = ["one-tag"]
+        page["background"] = {"type": "image", "file": "pic.png"}
+        doc = model.validate(doc)
+        path = os.path.join(self.tmp, "out.one")
+        notes.save(doc, path, "onenote")
+        self.assertTrue(os.path.isfile(path + ".reachmeta.json"))
+
+        back, _ = notes.load(path, "onenote")
+        self.assertEqual(back["title"], "writer test")
+        self.assertEqual(back["pages"][0]["tags"], ["one-tag"])
+        self.assertEqual(back["pages"][0]["background"],
+                         {"type": "image", "file": "pic.png"})
+        self.assertEqual(back["pages"][0]["blocks"][0]["type"], "heading")
+
+        os.remove(path + ".reachmeta.json")
+        visible, report = notes.load(path, "onenote")
+        self.assertEqual(visible["title"], "writer test")
+        elements = visible["pages"][0]["elements"]
+        self.assertEqual(len(elements), 1)
+        self.assertEqual(elements[0]["strokeColor"], "#ff0000")
+        text = " ".join(
+            span.get("text", "")
+            for block in visible["pages"][0]["blocks"]
+            for span in block.get("spans") or [])
+        self.assertIn("Hello OneNote", text)
+        self.assertIn("body text", text)
+        caps = {(entry["capability"], entry["status"])
+                for entry in report.entries}
+        self.assertIn(("ink", "exact"), caps)
+        self.assertIn(("text", "exact"), caps)
+
+    def test_capabilities_now_include_a_writer(self):
+        self.assertIn("write", notes.capabilities()["onenote"])
 
 
 if __name__ == "__main__":

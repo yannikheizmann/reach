@@ -39,14 +39,14 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   elements, and placement and pen channels (z, layer, group, pen,
   pressures, tilts, arrowheads, labels). A v1 document is refused by
   name.
-- **Eighteen writers**: `.reachnotes`, GoodNotes, Xournal++,
+- **Nineteen writers**: `.reachnotes`, GoodNotes, Xournal++,
   Excalidraw, PDF, Markdown, JSON Canvas, Notion (export folder or
   zip), Evernote ENEX, SVG, classic Notability, modern Notability
   `.ntb`, Samsung Notes `.sdocx`, reMarkable v6, Onyx Boox, Apple
-  PencilKit, raster images, Supernote and OneNote. OneNote is a
-  read-only reader for pages, text, headings, lists, tables, images,
-  embedded files and ink that can re-emit its original bytes; the image writer emits
-  PNG. SVG reads its own output exactly through embedded metadata and
+  PencilKit, raster images, Supernote and OneNote. OneNote reads
+  pages, text, headings, lists, tables, images, embedded files and
+  ink, and writes an object-space section plus a sidecar; the image
+  writer emits PNG. SVG reads its own output exactly through embedded metadata and
   foreign SVG approximately.
 - **Nothing drops silently.** Every writer declares `draws`, `blocks`,
   `page_meta` and `backgrounds`; `policy.prune` hands it a document
@@ -68,22 +68,23 @@ OneNote port plan is in [notes-onenote.md](notes-onenote.md).
   (the words survive each step), ink across the canvas formats, ink
   through Markdown and back to GoodNotes, and a flow note onto a JSON
   Canvas board and back. `tests/test_all_pairs.py` runs every ordered
-  pair of the eighteen writers and checks text, an image, notes and
+  pair of the nineteen writers and checks text, an image, notes and
   frames, audio/video/files, every block kind, page metadata, a
   background and an opaque object, and a seeded flow fuzzer mixes
   block kinds, media and metadata through every writer.
-- **Nineteen core adapters**, 19 readers and 18 writers. The
+- **Nineteen core adapters**, 19 readers and 19 writers. The
   readers are `.reachnotes`, image, PDF, GoodNotes, Xournal++/
   Xournal, Excalidraw, Markdown, JSON Canvas, Notion, Evernote
   ENEX, SVG, reMarkable v6, classic Notability, modern Notability
-  `.ntb`, Samsung Notes `.sdocx`, Onyx Boox and Apple PencilKit.
-  Still refused with the way in named: Noteful, Nebo/BINK and the
-  older Samsung `.sdoc`. OneNote reads pages, text, headings, lists,
-  tables, images, embedded files and ink and re-emits original bytes,
-  but cross-format writing needs the revision-store port. A reader built on an unverified guess is
-  worse than a clear refusal; the landscape doc names each format's
-  public documentation and tier.
-- **291 tests** pass (was 181), including schema/model agreement, the
+  `.ntb`, Samsung Notes `.sdocx`, Onyx Boox, Apple PencilKit,
+  Supernote and OneNote. Still refused with the way in named: Noteful,
+  Nebo/BINK and the older Samsung `.sdoc`. OneNote reads pages, text,
+  headings, lists, tables, images, embedded files and ink, and writes
+  the object-space subset plus a sidecar; app acceptance is not yet
+  claimed. A reader built on an unverified guess is worse than a clear
+  refusal; the landscape doc names each format's public documentation
+  and tier.
+- **292 tests** pass (was 181), including schema/model agreement, the
   block layer, writer policy, canvas/flow, Markdown, Notion, ENEX,
   JSON Canvas, SVG and chains.
 
@@ -98,7 +99,7 @@ blocks), and destination-app import/editing for the other vendors.
 
 The guarantee is fidelity reporting, not universal conversion. Of the
 19 core adapters, all 19 read and 18 write. The element matrix (`reach-notes matrix`) writes fourteen
-canvas features through the eighteen writers that can read back. Every
+canvas features through the nineteen writers that can read back. Every
 element kind now reaches every writer in some form: strokes, shapes,
 lines, arrows and opacity are 10/10; text and images are 7/10 as
 elements and 10/10 once the block writers carry them as paragraphs or
@@ -201,8 +202,8 @@ correctly.
   **reach-written** synthetic notebooks (generators beside them), not
   app-authored: they prove the writer/reader pair and its declarations, not
   GoodNotes' acceptance.
-- The suite passes **291 tests**; the codec matrix and the conformance kit
-  include all fourteen writers. Neither result certifies the app's rendering or
+- The suite passes **292 tests**; the codec matrix and the conformance kit
+  include all nineteen writers. Neither result certifies the app's rendering or
   editability.
 
 ## Transfer the checkout

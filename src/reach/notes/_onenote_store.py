@@ -125,27 +125,51 @@ def _property_set(properties):
 
 
 class Section:
-    """Build one section from named objects, then write the `.one` bytes."""
+    """Build one section from named objects, then write the `.one` bytes.
+
+    A CompactID's object index is one byte, so each global id holds at
+    most 255 objects. ``namespace()`` opens another global id when a
+    document needs more; references then pass the namespace explicitly.
+    """
 
     def __init__(self, guid=None):
-        self.guid = guid or uuid.uuid4()
+        self.guids = [guid or uuid.uuid4()]
         self.objects = []
-        self._next = 1
+        self._next = [1]
 
-    def add(self, jcid, properties=None):
-        n = self._next
-        self._next += 1
-        self.objects.append((n, int(jcid),
+    @property
+    def guid(self):
+        return self.guids[0]
+
+    def namespace(self):
+        self.guids.append(uuid.uuid4())
+        self._next.append(1)
+        return len(self.guids) - 1
+
+    def ref(self, n, namespace=0):
+        return Ref(n, namespace)
+
+    def add(self, jcid, properties=None, namespace=0):
+        while namespace >= len(self.guids):
+            self.namespace()
+        n = self._next[namespace]
+        if n > 255:
+            raise ValueError("namespace %d is full; open a new one"
+                             % namespace)
+        self._next[namespace] += 1
+        self.objects.append((namespace, n, int(jcid),
                              list(properties or [])))
         return n
 
     def _build(self):
         property_sets = [_property_set(props)
-                         for _n, _jcid, props in self.objects]
-        guid_node = (_node_header(0x024, 24) + struct.pack("<I", 0) +
-                     self.guid.bytes_le)
+                         for _ns, _n, _jcid, props in self.objects]
+        guid_nodes = b"".join(
+            _node_header(0x024, 24) + struct.pack("<I", index) +
+            guid.bytes_le
+            for index, guid in enumerate(self.guids))
         declaration_size = 4 + 12 + 9 + 1
-        fragment_size = (16 + len(guid_node) +
+        fragment_size = (16 + len(guid_nodes) +
                          declaration_size * len(self.objects) + 20)
         cursor = 1024 + fragment_size
         offsets = []
@@ -153,14 +177,15 @@ class Section:
             offsets.append((cursor, len(payload)))
             cursor += len(payload)
         declarations = bytearray()
-        for (n, jcid, _props), (stp, cb) in zip(self.objects, offsets):
-            body = (_compact_id(Ref(n)) + struct.pack("<I", jcid) +
-                    b"\x00" + b"\x01")
+        for (namespace, n, jcid, _props), (stp, cb) in zip(
+                self.objects, offsets):
+            body = (_compact_id(Ref(n, namespace)) +
+                    struct.pack("<I", jcid) + b"\x00" + b"\x01")
             declarations += (
                 _node_header(0x0A4, declaration_size, 0, 0, 1) +
                 struct.pack("<QI", stp, cb) + body)
         fragment = (
-            struct.pack("<QII", FRAGMENT_MAGIC, 1, 1) + guid_node +
+            struct.pack("<QII", FRAGMENT_MAGIC, 1, 1) + guid_nodes +
             bytes(declarations) + NIL64 +
             struct.pack("<Q", FRAGMENT_FOOTER))
         total = 1024 + len(fragment) + sum(len(p) for p in property_sets)
@@ -184,3 +209,19 @@ class Section:
             total, 0, uuid.uuid4().bytes_le, 0, b"\0" * 16, 0,
             NIL64, NIL64, 0, 0, 0, 0, b"\0" * 728]
         return struct.pack(Header.HEADER_FORMAT, *fields)
+
+
+class ObjectWriter:
+    """Add objects to one namespace, opening another at 255 objects."""
+
+    def __init__(self, section, namespace=0):
+        self.section = section
+        self.namespace = namespace
+
+    def add(self, jcid, properties=None):
+        try:
+            n = self.section.add(jcid, properties, self.namespace)
+        except ValueError:
+            self.namespace = self.section.namespace()
+            n = self.section.add(jcid, properties, self.namespace)
+        return Ref(n, self.namespace)

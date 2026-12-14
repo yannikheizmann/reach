@@ -22,7 +22,7 @@ import os
 import re
 import struct
 
-from . import _onenote_ink, model
+from . import _onenote_ink, _onenote_store, flow, model
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -30,6 +30,38 @@ SECTION_GUID = bytes.fromhex("e4525c7b8cd8a74daeb15378d02996d3")
 TEXT_TYPES = ("jcidRichTextOENode",)
 IMAGE_TYPES = ("jcidImageNode",)
 FILE_TYPES = ("jcidEmbeddedFileNode",)
+
+#: JCIDs and property ids used by the writer (MS-ONE / MS-ONESTORE).
+PAGE_NODE = 0x0006000B
+PAGE_META = 0x00020030
+RICH_TEXT_NODE = 0x0006000E
+INK_CONTAINER = 0x00060014
+INK_DATA_NODE = 0x0002003B
+INK_STROKE_NODE = 0x00020047
+STROKE_PROPERTIES_NODE = 0x00120048
+
+PAGE_WIDTH = 0x14001C01
+PAGE_HEIGHT = 0x14001C02
+PAGE_CHILDREN = 0x24001C20
+CACHED_TITLE = 0x1C001CF3
+OFFSET_HORIZ = 0x14001C14
+OFFSET_VERT = 0x14001C15
+INK_DATA = 0x20003415
+INK_STROKES = 0x24003416
+INK_STROKE_PROPERTIES = 0x20003409
+INK_PATH = 0x1C00340B
+INK_DIMENSIONS = 0x1C00340A
+INK_WIDTH = 0x1400340D
+INK_HEIGHT = 0x1400340C
+INK_COLOR = 0x1400340F
+INK_TRANSPARENCY = 0x0C003414
+INK_PEN_TIP = 0x0C003412
+INK_RASTER_OPERATION = 0x0C003413
+RICH_TEXT = 0x1C001C22
+
+X_GUID = _onenote_ink.X_GUID
+Y_GUID = _onenote_ink.Y_GUID
+PRESSURE_GUID = _onenote_ink.PRESSURE_GUID
 
 
 def _vendored():
@@ -339,11 +371,183 @@ def _paragraph_styles(path, parser):
                 "\x00", "").strip()
     return styles
 
+def _utf16(text):
+    return _onenote_store.Data((text or "").encode("utf-16-le"))
+
+
+def _colour_ref(value):
+    text = value or "#000000"
+    try:
+        text = text.lstrip("#")
+        if len(text) == 3:
+            text = "".join(ch * 2 for ch in text)
+        red, green, blue = (int(text[i:i + 2], 16)
+                            for i in (0, 2, 4))
+    except (ValueError, TypeError):
+        red = green = blue = 0
+    return (blue << 16) | (green << 8) | red
+
+
+def _uint_bytes(value):
+    out = bytearray()
+    while value > 0x7F:
+        out.append(0x80 | (value & 0x7F))
+        value >>= 7
+    out.append(value)
+    return bytes(out)
+
+
+def _sint_bytes(value):
+    return _uint_bytes((abs(value) << 1) | (1 if value < 0 else 0))
+
+
+def _deltas(values):
+    out, previous = [], 0
+    for value in values:
+        out.append(value - previous)
+        previous = value
+    return out
+
+
+def _shape_points(element):
+    kind = element.get("type")
+    if kind in ("freedraw", "path", "line", "arrow"):
+        return list(element.get("points") or [])
+    x = float(element.get("x") or 0)
+    y = float(element.get("y") or 0)
+    width = float(element.get("width") or 0)
+    height = float(element.get("height") or 0)
+    if kind == "rectangle":
+        return [[x, y], [x + width, y], [x + width, y + height],
+                [x, y + height], [x, y]]
+    if kind == "diamond":
+        return [[x + width / 2, y], [x + width, y + height / 2],
+                [x + width / 2, y + height], [x, y + height / 2],
+                [x + width / 2, y]]
+    if kind == "ellipse":
+        import math
+        points = []
+        for step in range(33):
+            angle = 2 * math.pi * step / 32
+            points.append([x + width / 2 + width / 2 * math.cos(angle),
+                           y + height / 2 + height / 2 * math.sin(angle)])
+        return points
+    return []
+
+
+def _ink_dimensions(has_pressure):
+    out = bytearray()
+    for guid, lower, upper, unit, resolution in (
+            (X_GUID, -2147483648, 2147483647, 2, 1000.0),
+            (Y_GUID, -2147483648, 2147483647, 2, 1000.0)):
+        out += guid.bytes_le
+        out += struct.pack("<iiIf", lower, upper, unit, resolution)
+    if has_pressure:
+        out += PRESSURE_GUID.bytes_le
+        out += struct.pack("<iiIf", 0, 1023, 0, 1.0)
+    return bytes(out)
+
+
+def _write_ink(writer, element):
+    points = _shape_points(element)
+    if len(points) < 2:
+        return None
+    xs = [round(float(x) * 2540.0 / 72.0) for x, _y in points]
+    ys = [round(float(y) * 2540.0 / 72.0) for _x, y in points]
+    pressures = element.get("pressures") or []
+    has_pressure = len(pressures) == len(points)
+    raw_pressures = [round(min(1.0, max(0.0, float(value))) * 1023)
+                     for value in pressures] if has_pressure else []
+    values = _deltas(xs) + _deltas(ys)
+    if has_pressure:
+        values += _deltas(raw_pressures)
+    path = bytearray(_sint_bytes(len(values)))
+    for value in values:
+        path += _sint_bytes(value)
+    opacity = max(0, min(100, float(element.get("opacity", 100))))
+    transparency = round((100 - opacity) / 100 * 255)
+    width = float(element.get("strokeWidth") or 0) or 1.5
+    pen = element.get("pen") or {}
+    properties = writer.add(STROKE_PROPERTIES_NODE, [
+        (INK_DIMENSIONS, _onenote_store.Data(
+            _ink_dimensions(has_pressure))),
+        (INK_WIDTH, width * 2540.0 / 72.0),
+        (INK_HEIGHT, width * 2540.0 / 72.0),
+        (INK_COLOR, _colour_ref(element.get("strokeColor"))),
+        (INK_TRANSPARENCY, transparency),
+        (INK_PEN_TIP, 1 if pen.get("tip") == "square" else 0),
+        (INK_RASTER_OPERATION, 9 if pen.get("highlighter") else 13)])
+    stroke = writer.add(INK_STROKE_NODE, [
+        (INK_PATH, _onenote_store.Data(bytes(path))),
+        (INK_STROKE_PROPERTIES, properties)])
+    data = writer.add(INK_DATA_NODE,
+                      [(INK_STROKES, _onenote_store.Refs([stroke]))])
+    return writer.add(INK_CONTAINER, [
+        (OFFSET_HORIZ, 0.0), (OFFSET_VERT, 0.0),
+        (INK_DATA, data)])
+
+
+def _write_text(writer, text):
+    return writer.add(RICH_TEXT_NODE, [(RICH_TEXT, _utf16(text))])
+
+
+def _write_page(section, writer, page, number, report, counters,
+                default_title=""):
+    start_namespace = writer.namespace
+    content = []
+    for element in page.get("elements") or []:
+        kind = element.get("type")
+        if kind in ("text", "note"):
+            text = element.get("text")
+            if text is None:
+                text = "".join(span.get("text") or ""
+                               for span in element.get("spans") or [])
+            if text:
+                content.append(_write_text(writer, text))
+                counters["text"] += 1
+            continue
+        if kind in ("freedraw", "path", "line", "arrow",
+                    "rectangle", "ellipse", "diamond"):
+            ink = _write_ink(writer, element)
+            if ink is not None:
+                content.append(ink)
+                counters["ink"] += 1
+            continue
+        report.approx("objects", "%s element has no OneNote object; "
+                      "the sidecar keeps it" % kind)
+        counters["skipped"] += 1
+    if writer.namespace != start_namespace:
+        writer.namespace = section.namespace()
+    width = float((page.get("page") or {}).get("width") or 612)
+    height = float((page.get("page") or {}).get("height") or 792)
+    writer.add(PAGE_NODE, [
+        (PAGE_WIDTH, max(2.0, min(44.0, width / 36.0))),
+        (PAGE_HEIGHT, max(2.0, min(44.0, height / 36.0))),
+        (PAGE_CHILDREN, _onenote_store.Refs(content))])
+    title = (page.get("frontmatter") or {}).get("oneNoteTitle") \
+        or (default_title if number == 1 else "") \
+        or "Page %d" % number
+    writer.add(PAGE_META, [(CACHED_TITLE, _utf16(title))])
+
+
+def _write_section(doc, path, report):
+    section = _onenote_store.Section()
+    counters = {"text": 0, "ink": 0, "skipped": 0}
+    for number, page in enumerate(doc["pages"], 1):
+        writer = _onenote_store.ObjectWriter(
+            section, 0 if number == 1 else section.namespace())
+        _write_page(section, writer, page, number, report, counters,
+                    doc.get("title") or "")
+    section.write(path)
+    return counters
+
+
 class OneNote(Adapter):
     name = "onenote"
     extensions = (".one",)
-    capabilities = ("read",)
-    draws = ()
+    capabilities = ("read", "write")
+    draws = ("freedraw", "path", "line", "arrow", "rectangle",
+             "ellipse", "diamond", "text", "note")
     blocks = True
     page_meta = ()
     backgrounds = ()
@@ -581,8 +785,9 @@ class OneNote(Adapter):
                 page["elements"] = ink_elements
             pages.append(page)
         if not any(p["blocks"] or p.get("elements") for p in pages):
-            raise model.NoteError("the section holds no text, images or "
-                                  "ink this reader maps")
+            report.lost("content", "the section holds no text, images "
+                        "or ink this reader maps; a sidecar may still "
+                        "carry the reach document")
         title = section_title or (
             pages[0].get("frontmatter") or {}).get("oneNoteTitle") \
             or os.path.splitext(os.path.basename(path))[0]
@@ -625,17 +830,30 @@ class OneNote(Adapter):
         report = Report(self.name)
         conv = doc.get("conversion") or {}
         source = doc.get("source") or {}
-        if conv.get("adapter") != self.name or not source.get("bytes"):
-            raise model.NoteError(
-                "writing OneNote from another format is not implemented "
-                "yet: the revision-store writer is still to be ported. "
-                "Export the source as PDF and import that, or keep the "
-                "original .one and use it unchanged.")
-        data = base64.b64decode(source["bytes"])
-        with open(path, "wb") as f:
-            f.write(data)
-        report.exact("section", "the original OneNote bytes (%d bytes)"
-                     % len(data))
+        if conv.get("adapter") == self.name and source.get("bytes"):
+            data = base64.b64decode(source["bytes"])
+            with open(path, "wb") as f:
+                f.write(data)
+            report.exact("section", "the original OneNote bytes "
+                         "(%d bytes)" % len(data))
+            return report
+        canvas = flow.textualize(doc, report, notes_as="text")
+        counters = _write_section(canvas, path, report)
+        report.exact("section", "a reach-authored object-space section")
+        report.exact("pages", "%d page(s)" % len(doc["pages"]))
+        if counters["text"]:
+            report.exact("text", "%d text object(s)" % counters["text"])
+        if counters["ink"]:
+            report.exact("ink", "%d stroke(s) as ink objects"
+                         % counters["ink"])
+        if counters["skipped"]:
+            report.approx("objects", "%d element(s) are not visible in "
+                          "the section; the sidecar keeps them"
+                          % counters["skipped"])
+        report.needs_sidecar = True
+        report.approx("sidecar", "the one section is written from a "
+                      "reach object-space builder; a sidecar keeps the "
+                      "full canonical document")
         return report
 
 

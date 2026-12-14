@@ -73,7 +73,7 @@ and what the goal is judged on:
 | Onyx Boox | read, write | e-ink pages |
 | Apple PencilKit | read, write | iPad pages |
 | images | read, write | scans and screenshots; writing rasterizes the page and embeds the document |
-| OneNote | read; original bytes re-emitted | handwritten pages with ink; cross-format writer is goal work |
+| OneNote | read, write | handwritten pages with ink; the visible section plus a sidecar keep the full document |
 | Supernote | read, write | e-ink pages; PNG layers with the payload, RATTA_RLE declared |
 | Nebo, Noteful | refused | handwritten pages; reader and writer are goal work |
 
@@ -84,11 +84,10 @@ inventory, fixtures and the preservation commit.
 
 ## Is every object transferable to every format?
 
-Today: 19 core adapters, all 19 read and 18 write. Every core
-format with a writer is a target. OneNote reads text, headings,
-lists, tables, images, embedded files and ink, and can re-emit its
-original bytes; writing a `.one` from another format needs the
-revision-store writer. Nebo and Noteful still need readers and
+Today: 19 core adapters, all 19 read and all 19 write. OneNote
+reads text, headings, lists, tables, images, embedded files and ink;
+its writer emits a reach object-space section and a sidecar carrying
+the full canonical document. Nebo and Noteful still need readers and
 writers; they are not targets yet.
 
 SVG reads and writes. Markdown, SVG, image and Supernote carry the
@@ -123,7 +122,7 @@ Every element kind now reaches every core writer in some form; OneNote is read-o
 The all-pairs gate (`tests/test_all_pairs.py`) extends this from
 canvas features to notes and frames, audio/video/files, every block
 kind, page metadata, a background and a foreign opaque object across
-all 18 x 18 writer pairs. `tests/test_fuzz_flow.py` repeats that mix
+all 19 x 19 writer pairs. `tests/test_fuzz_flow.py` repeats that mix
 with seeded random block and media combinations for every writer.
 
 The matrix reads each file back through its adapter, so an element
@@ -402,10 +401,10 @@ are the capabilities the registry reports.
 | boox | `.note` (zip plus `note_info`), `.boox` | yes | yes |
 | pencilkit | `.pkdrawing` | yes | yes |
 | supernote | `.note` (SN_FILE_VER signature) | yes | yes |
-| onenote | `.one` | yes | no (same-format bytes only) |
+| onenote | `.one` | yes | yes (object-space section plus sidecar) |
 
 Still refused, with the way in named in the error: Noteful,
-Nebo/BINK, MS-ISF and the older Samsung `.sdoc`. OneNote is read-only
-for cross-format conversion. Each note app exports PDF, and the PDF
+Nebo/BINK, MS-ISF and the older Samsung `.sdoc`. Each note app
+exports PDF, and the PDF
 adapter reads every page. A vendor adapter is a module of its own when
 a format is documented and its objects are worth carrying exactly.

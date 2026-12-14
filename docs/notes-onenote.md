@@ -1,9 +1,9 @@
 # OneNote `.one` port plan
 
 Status: text, table, image, page and ink reader implemented; the
-cross-format writer is pending. The section store is read through the
-vendored pyOneNote parser. This is the concrete port plan for the
-remaining writer work.
+object-space writer and sidecar are implemented. The section store
+is read through the vendored pyOneNote parser. App acceptance is the
+remaining verification step.
 
 ## What the format is
 
@@ -94,7 +94,9 @@ dependency; the writer needs a port of the OfficeIMO graph serializer.
    test.
 
 Until step 6 passes, the writer is a structural round trip, not a
-verified OneNote export. The docs must say that.
+verified OneNote export. The docs must say that. Steps 1, 4 and 5
+are implemented; steps 2 and 3 are visible for text and strokes but
+not yet for every block and media object, which the sidecar covers.
 
 ## Test plan
 
@@ -110,9 +112,10 @@ verified OneNote export. The docs must say that.
 - App: a named OneNote version opens the rebuilt section, edits it,
   saves it and reopens it; record the result in the handoff.
 
-## Why it is not done yet
+## What remains
 
 The reader is done for text, lists, tables, images, embedded files and
-ink. The writer needs the revision-manifest and transaction-log shape
-that OneNote itself expects, plus the app acceptance loop. The other
-core formats are done; this is the next multi-step port.
+ink. The writer emits the object-space subset and a sidecar. The
+remaining work is the full revision-manifest and transaction-log
+shape that the OneNote application expects, plus the app acceptance
+loop. The other core formats are done.

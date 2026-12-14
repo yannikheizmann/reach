@@ -68,7 +68,7 @@ Status vocabulary:
 | `.sba`, `.sbn2` | Saber | open BSON | no | no | **archived** |
 | `.note` | Supernote | footer-first container, PNG layers | yes | yes | **adapter**: PNG layers; RATTA_RLE and TOTALPATH declared |
 | `.note` | Onyx Boox | reverse-engineered, documented | yes | yes | **adapter** |
-| `.one` | OneNote | documented (MS-ONESTORE) | yes | no (same-format bytes) | **read adapter**: text and images; the revision-store writer is pending |
+| `.one` | OneNote | documented (MS-ONESTORE) | yes | yes (object-space subset plus sidecar) | **adapter**: text, lists, tables, images, files and ink; app acceptance not claimed |
 | `.pkdrawing` | Apple PencilKit | reverse-engineered | yes | yes | **adapter** |
 | `.nebo` | Nebo / MyScript | BINK codec, partially documented | no | no | **refused** |
 | InkML | W3C | open standard | no | no | **archived** |
@@ -153,7 +153,7 @@ carry HTML that has no block mapping.
 | Bear | SQLite | `.bear2bk` (SQLite/zip), markdown | **not implemented** |
 | Apple Notes | protobuf, undocumented | PDF, HTML, markdown via Shortcuts | **not implemented**; export only |
 | Google Keep | server-side | Takeout HTML/JSON | **not implemented** |
-| OneNote | `.one` sections | `.one` files, PDF | **read adapter**: text and images; cross-format writer pending |
+| OneNote | `.one` sections | `.one` files, PDF | **adapter**: text, lists, tables, images, files and ink; object-space writer plus sidecar |
 | AnyType, AFFiNE, AppFlowy, Trilium | local DBs | markdown / JSON export | **not implemented**; export only |
 | Tana, Capacities | server-side | JSON / markdown | **not implemented** |
 | Confluence, Coda, Google Docs | server-side | HTML/XML, DOCX | **not implemented**; export only |
@@ -194,11 +194,9 @@ embedded metadata and foreign SVG approximately.
 Tier 2 is documented reverse engineering with per-format specs, where
 a file changes hands as a native archive: **GoodNotes, Xournal++,
 Excalidraw, PDF, Notability (classic and modern), Samsung, reMarkable,
-Boox, PencilKit**. These are core adapters; GoodNotes, Xournal++,
-Excalidraw, PDF, both Notability formats, Samsung Notes,
-reMarkable, Boox, PencilKit and Supernote write, the rest read.
-Noteful, MS-ISF and Nebo remain refused or goal work; OneNote is
-read-only for cross-format work.
+Boox, PencilKit, Supernote and OneNote**. These are core adapters;
+every one reads and writes. Noteful, MS-ISF and Nebo remain refused
+or goal work.
 
 The archived tier-1 and tier-2 adapters (tldraw, draw.io, HTML, JEX,
 InkML, DOCX/ODT/RTF, EPUB, Wacom UIM, Saber) live on
@@ -211,8 +209,7 @@ an export, usually PDF or markdown.
 
 The order of work is the core set: GoodNotes, PDF, Xournal++,
 Excalidraw, both Notability formats, Samsung Notes, reMarkable,
-Boox, PencilKit, raster images and Supernote already read and
-write. OneNote reads and re-emits original bytes; Nebo and Noteful
-need readers and writers. The
-canonical model, fidelity policy and the round-trip payload are in
-place. The remaining work is named per format, not implied.
+Boox, PencilKit, raster images, Supernote and OneNote already read
+and write. Nebo and Noteful need readers and writers. The canonical
+model, fidelity policy and the round-trip payload are in place. The
+remaining work is named per format, not implied.
