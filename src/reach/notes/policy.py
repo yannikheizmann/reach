@@ -10,7 +10,7 @@ forget, because the writer never sees what it cannot draw.
 """
 import os
 
-from . import model
+from . import flow, model
 from ._font import text_runs
 
 #: the scene vocabulary the ink writers share (GoodNotes, Xournal++,
@@ -167,6 +167,13 @@ def prune(doc, adapter, report):
     pages = []
     for pi, page in enumerate(doc["pages"], 1):
         page = dict(page)
+        if page.get("blocks") and not blocks:
+            page["elements"] = list(page.get("elements") or []) + \
+                flow.to_elements(page, report)
+            report.approx("blocks as text", "page %d: %d block(s) laid "
+                          "out as text elements for a canvas target"
+                          % (pi, len(page.get("blocks") or [])))
+            page["blocks"] = []
         keep, dropped = [], {}
         glyphs = 0
         for e in _downcast(page.get("elements") or [], draws, report,

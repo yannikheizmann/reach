@@ -181,7 +181,7 @@ self-contained archive, use `.reachnotes`.
 
 | construct | native to | carried or approximated elsewhere | not carried |
 |---|---|---|---|
-| blocks | reachnotes, Markdown, ENEX, Notion | GoodNotes, Xournal++, Excalidraw, PDF and SVG lay blocks out as text elements; JSON Canvas makes note nodes | none of the core writers |
+| blocks | reachnotes, Markdown, ENEX, Notion | canvas writers lay blocks out as text elements, then as glyph strokes when the writer has no text; JSON Canvas makes note nodes | none of the core writers |
 | notes and frames | reachnotes, JSON Canvas, SVG | GoodNotes, Xournal++, Excalidraw and PDF downcast to a rectangle plus a text box; Markdown, ENEX and Notion make a callout or heading block | none of the core writers |
 | audio, video, file | reachnotes, JSON Canvas | Markdown, ENEX and Notion write an embed block; every writer that cannot carry the media object draws a labelled rectangle and keeps the original in the sidecar | nothing is dropped; the visible form is a labelled box |
 | page metadata | reachnotes, Markdown, ENEX, Notion, SVG* | the sidecar keeps fields a target cannot show | nothing is dropped on a reach round trip |

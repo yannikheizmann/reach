@@ -260,12 +260,13 @@ class WriterPolicy(unittest.TestCase):
         # the sticky note and the audio element both become a
         # rectangle and a text label in an ink-only writer
         kinds = [e["type"] for e in pruned["pages"][0]["elements"]]
-        self.assertEqual(kinds, ["rectangle", "text", "rectangle", "text"])
-        self.assertIn("blocks", lost)
+        self.assertEqual(kinds, ["rectangle", "text", "rectangle",
+                                 "text", "text"])
         self.assertIn("frontmatter", lost)
         caps = {(e["capability"], e["status"]) for e in report.entries}
         self.assertIn(("notes as shapes", "approx"), caps)
         self.assertIn(("media as shapes", "approx"), caps)
+        self.assertIn(("blocks as text", "approx"), caps)
 
     def test_a_frame_becomes_an_outlined_shape_with_its_label(self):
         from reach.notes import policy

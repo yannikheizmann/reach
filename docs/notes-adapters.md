@@ -576,11 +576,14 @@ The original object is recorded for the sidecar, so the exact element
 survives a reach round trip. Each downcast is declared `approx`.
 
 If the target draws freedraw but has no text object, text becomes
-glyph strokes from the shared 5x7 font. That is a visible choice, not
-a silent loss: the sidecar still restores the original text. Text
-writers (Markdown, ENEX, Notion) render leftover ink and shapes to a
-PNG and add it as an image block. The image and Supernote writers
-rasterize text, images, notes, frames and labelled media boxes.
+glyph strokes from the shared 5x7 font. Blocks are laid out as text
+elements before that step, so a heading or paragraph in an ink-only
+writer is visible as glyph strokes rather than dropped. That is a
+visible choice, not a silent loss: the sidecar still restores the
+original block. Text writers (Markdown, ENEX, Notion) render leftover
+ink and shapes to a PNG and add it as an image block. The image and
+Supernote writers rasterize text, images, notes, frames and labelled
+media boxes.
 
 | adapter | draws | blocks | page metadata | backgrounds |
 |---|---|---|---|---|
