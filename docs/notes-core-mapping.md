@@ -394,3 +394,111 @@ it is reliable when the pair travels together.
 The next implementation order is the seven writers, then the four
 refused readers/writers, then the payload on every writer, then the
 all-pairs matrix and fixtures.
+
+## 7. Remaining vendor-reader mapping contract
+
+This is the object-level contract for the gaps named in
+`notes-vendor-gaps.md`. A row is not a claim that the reader exists
+yet; it is the decision the implementation must reach. "Meta" means
+the exact object is kept as `opaque`/`source` because the visible
+canonical model has no truthful element for it.
+
+### Classic Notability `.note`
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| `TextBlockMediaObject` / `textStore` | `text` with `runs`, position and size | a text box in the session | map |
+| flow `attributedString` | `text` or paragraph block with `flow` metadata | flow text | map; layout is reach's |
+| `PDFFile` / page layout PDF reference | page `background` (`pdf`, file, page) | paper file plus layout | map |
+| `ImageMediaObject` / `Images/` file | `image` with position and size | image file plus placement | map |
+| `Recordings/` audio | `audio` with its file | recording file | map; duration/position if present, otherwise declared |
+| `curvesforces` | `pressures` | force array | map |
+| `curvesaltitudeangles` | `tilts` | tilt array | map |
+| `curvesazimuthunitvector` | `tilts` (azimuth channel) | tilt array | map |
+| `curvesstyles` | pen/highlighter on `pen` | style enum | map |
+| `curvesfractionalwidths` | `widths` if the per-point mapping can be proven | fractional array | map if proven; otherwise Meta and declared |
+| unknown session keys | `opaque` | original key/value | Meta |
+
+### Notability `.ntb`
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| text op | `text` with runs | text op | map |
+| image op / image resource | `image` | image op and file | map |
+| PDF background op | page `background` | PDF file plus page | map |
+| audio op | `audio` | audio resource | map |
+| erase-mask op | visible stroke runs plus mask in `opaque` | mask op | map; runs are the visible choice |
+| unknown op type | `opaque` and named in the report | original op | Meta; expand the op table each time a kind is identified |
+| page/scroll state | page size and order | page state | map |
+
+### reMarkable v6
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| text block | `text` or paragraph block | text block | map |
+| layer / group block | `layer` / `group` | layer/group block | map |
+| page in `.content` | one canonical page | page entry and `.rm` file | map every page |
+| unknown block kind | `opaque`, counted by kind | original block | Meta; name the kind |
+| template art | `ruling` name plus Meta for the art | template reference | map the name, Meta the art |
+
+### Boox `.note`
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| `template/json` page template | page `ruling` | template member | map |
+| `resource/pb` background image | page `background` (`image`, file) | resource member | map |
+| rich-text runs in shape metadata | `text` runs | shape text metadata | map |
+| extra media/resource files | `image`/`audio`/`video`/`file` or Meta | resource member | map what has a placement; Meta the rest |
+| charcoal grain | Meta | original resource | Meta; no canonical grain field |
+| `stash/**` undo history | not content | not written | Meta; source keeps it |
+
+### PencilKit `.pkdrawing`
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| azimuth channel | `tilts` azimuth | channel array | map |
+| altitude channel | `tilts` altitude | channel array | map |
+| nib/aspect channel | Meta | original channel | Meta unless a canonical field is added |
+| partial erase mask | visible stroke runs plus mask in `opaque` | mask data | map; runs are the visible choice |
+| page/stroke set beyond the first | canonical page(s) | drawing per page | map every page |
+
+### Supernote `.note`
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| `TOTALPATH` vector stream | `freedraw`/`path` points | `TOTALPATH` | map |
+| recognition text | `text`/paragraph with `flow` metadata | recognition block | map |
+| RATTA_RLE/PNG layer | page raster/background | layer bitmap | already mapped |
+| unknown layer protocol | `opaque` and named | original layer | Meta |
+
+### OneNote `.one`
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| rich-text formatting runs | `spans` (bold, italic, underline, strike, colour, size, font) | `RichTextOENode` runs | map |
+| `Hyperlink` / `WzHyperlinkUrl` | span `link` | hyperlink run | map |
+| note tags | page `tags` and span tags, or a comment block | note-tag objects | map what the model can hold; Meta the rest |
+| revision history objects | not current page content | not written as current content | separate; Meta history |
+| file/image/table objects | `file`/`image`/table block | native object | map (writer work) |
+| audio/video embedded files | `audio`/`video`/`file` | file-data object | map if the object is a file; otherwise Meta |
+
+### Noteful `.noteful`
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| text-box element record | `text` with position and size | element record | map |
+| PDF background file | page `background` (`pdf`, file, page) | file plus page record | map |
+| sticker/other element kind | `image` or Meta | element record | map when it has an image/file; otherwise Meta by kind |
+| existing image/shape/tape records | `image`/shape/`rectangle` | element records | already mapped |
+| unknown element kind | `opaque` and named | original record | Meta |
+
+### Nebo `.nebo`
+
+| vendor object | canonical target | writer path | decision |
+|---|---|---|---|
+| typed text in `page.bdom` | `text` or paragraph block | BDOM text object | map |
+| `DIAGRAM` label text | `text` | `DIAGRAM` tag | already mapped |
+| recognition `CHAR`/`WORD`/`TEXT` spans | span text or `text` element | recognition tags | map where the payload has text |
+| math `DIAGRAM` semantics | `math` block | math tag | map if the payload is documented; otherwise Meta |
+| diagram semantics | shape/`raw` block | `DIAGRAM` tag | map documented shapes; Meta unknown semantics |
+| `page.bdom`/`index.bdom` unread fields | `opaque` | original member | Meta |
