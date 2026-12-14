@@ -31,12 +31,12 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
 is available on this machine: seventeen core adapters today, all 17
-read and 11 write. They cover ink archives (GoodNotes, Xournal++,
+read and 12 write. They cover ink archives (GoodNotes, Xournal++,
 Xournal, Excalidraw), canvases (JSON Canvas, PDF, SVG), text notes
 (Markdown, Evernote, Notion, Obsidian) and e-ink or tablet formats
 (Notability, Samsung, reMarkable, Boox, PencilKit).
 
-Not every format is a target. Six core adapters are read-only. The
+Not every format is a target. Five core adapters are read-only. The
 element matrix in `notes-coverage.md` states which object reaches
 which writer: every element kind now reaches every core writer in
 some form, with text and images carried as blocks or embeds by the
@@ -91,7 +91,7 @@ and remaining checks.
 | `.rm` | yes | no | reMarkable v6: pages, strokes with stored widths, pressure, colours, templates as ruling |
 | Notability classic `.note` | yes | yes | zip + Session.plist: strokes, widths, colours; a partial visible form asks for the sidecar |
 | Onyx Boox `.note` | yes | no | zip + note_info: strokes, widths, colours |
-| `.ntb` | yes | no | modern Notability: FlatBuffers op log, Bézier strokes |
+| `.ntb` | yes | yes | modern Notability: FlatBuffers op log, Bézier strokes; partial visible form asks for the sidecar |
 | `.sdocx` | yes | no | Samsung Notes: pages, layers, strokes, colours, pen sizes |
 | `.pkdrawing` | yes | no | PencilKit: inks, strokes, per-point widths and pressure |
 | images (`.png`, `.jpg`, `.webp`) | yes | no | becomes a one-page note |

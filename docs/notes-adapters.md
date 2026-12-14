@@ -353,7 +353,7 @@ colour and per-point widths and pressures, and names the PencilKit
 channels it drops (azimuth, altitude, nib aspect) and the partial
 erase mask it cannot see: a partially erased stroke reads in full.
 
-### ntb (read)
+### ntb (read, write)
 
 The modern Notability export: a stored zip whose `noteBundle` is a
 FlatBuffers op log. The reader walks the bundle without a schema
@@ -368,6 +368,13 @@ and declares what it does not map: op types with no reader (counted
 and named), text, images, PDF backgrounds, audio, and partial-erase
 masks. Control points are read as relative to each segment's start,
 which the report states as an inference.
+
+Writing builds the same op log with reach's FlatBuffers builder: one
+type-15 operation per stroke, a cubic point blob per polyline, tool,
+RGBA colour, width and origin. A free shape becomes its outline
+stroke, an arrow head two short strokes. Per-point channels, shape
+types, text, images, backgrounds and extra pages ask for the
+sidecar; a reach round trip restores them exactly.
 
 ### sdocx (read)
 
@@ -449,6 +456,7 @@ named `lost`.
 | notion | none (blocks only) | yes | all | none |
 | jsoncanvas | note, frame, image, audio, video, file, arrow, text | no | none | none |
 | notability | freedraw, path, rectangle, ellipse, diamond, line, arrow as curves | no | none | none |
+| ntb | freedraw, path, rectangle, ellipse, diamond, line, arrow as curves | no | none | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`

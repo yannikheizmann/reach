@@ -34,6 +34,51 @@ class Ntb(unittest.TestCase):
         self.assertIn(("objects", "lost"), caps)
         self.assertIn(("geometry", "approx"), caps)
 
+    def _doc(self):
+        return model.validate({
+            "type": model.KIND, "version": model.VERSION,
+            "title": "Written back",
+            "pages": [{"page": {"width": 600, "height": 800},
+                       "layout": "canvas", "elements": [
+                           {"id": "s", "type": "freedraw", "x": 0,
+                            "y": 0, "width": 0, "height": 0,
+                            "strokeColor": "#c0392b",
+                            "backgroundColor": "transparent",
+                            "strokeWidth": 3, "opacity": 100,
+                            "points": [[100, 100], [140, 150],
+                                      [180, 120]],
+                            "widths": [1.0, 2.0, 1.5]},
+                           {"id": "r", "type": "rectangle", "x": 220,
+                            "y": 100, "width": 40, "height": 30,
+                            "strokeColor": "#2563eb",
+                            "backgroundColor": "transparent",
+                            "strokeWidth": 2, "opacity": 100},
+                           {"id": "t", "type": "text", "x": 10,
+                            "y": 200, "text": "a note",
+                            "fontSize": 16}]}]})
+
+    def test_a_canvas_round_trips_through_the_sidecar(self):
+        out = os.path.join(self.tmp, "back.ntb")
+        notes.save(self._doc(), out, "ntb")
+        self.assertTrue(os.path.isfile(out + ".reachmeta.json"))
+        back, report = notes.load(out, "ntb")
+        self.assertEqual([e["type"] for e in back["pages"][0]
+                          ["elements"]],
+                         ["freedraw", "rectangle", "text"])
+        self.assertEqual(back["pages"][0]["elements"][0]["widths"],
+                         [1.0, 2.0, 1.5])
+        caps = {(e["capability"], e["status"]) for e in report.entries}
+        self.assertIn(("sidecar", "exact"), caps)
+
+    def test_the_visible_bundle_holds_the_strokes(self):
+        out = os.path.join(self.tmp, "visible.ntb")
+        notes.save(self._doc(), out, "ntb")
+        os.unlink(out + ".reachmeta.json")
+        back, _ = notes.load(out, "ntb")
+        kinds = [e["type"] for e in back["pages"][0]["elements"]]
+        self.assertTrue(kinds)
+        self.assertTrue(all(k == "freedraw" for k in kinds))
+
     def test_detection_reads_the_bundle_not_the_extension(self):
         self.assertEqual(notes.registry.detect(self.path).name, "ntb")
 

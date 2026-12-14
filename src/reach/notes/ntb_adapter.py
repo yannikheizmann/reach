@@ -20,7 +20,8 @@ import os
 import struct
 import zipfile
 
-from . import flatbuf, model
+from . import flatbuf, model, policy
+from ._draw import arrow_head_strokes, outline
 from .fidelity import Report
 from .registry import Adapter, register
 
@@ -86,8 +87,9 @@ def stroke_points(blob):
 class Ntb(Adapter):
     name = "ntb"
     extensions = (".ntb",)
-    capabilities = ("read",)
-    draws = ()
+    capabilities = ("read", "write")
+    draws = ("freedraw", "path", "rectangle", "ellipse", "diamond",
+             "line", "arrow")
     blocks = False
     page_meta = ()
     backgrounds = ()
@@ -198,6 +200,95 @@ class Ntb(Adapter):
                            os.path.basename(path), raw,
                            report.as_list()), report
 
+
+    def write(self, doc, path):
+        report = Report(self.name)
+        doc = policy.prune(doc, self, report)
+        pages = doc["pages"]
+        page = pages[0]
+        strokes = []
+        for e in page["elements"]:
+            pts = outline(e)
+            if len(pts) >= 2:
+                strokes.append((pts, e))
+            if e["type"] == "arrow":
+                for head in arrow_head_strokes(
+                        pts, e.get("strokeWidth")):
+                    if len(head) >= 2:
+                        strokes.append((head, e))
+        if not strokes:
+            raise model.NoteError("modern Notability needs at least "
+                                  "one stroke")
+        ops = []
+        objects = []
+        for pts, e in strokes:
+            blob = flatbuf.bytes_obj(_point_blob(pts))
+            colour = e.get("strokeColor") or "#1e1e1e"
+            if not (isinstance(colour, str) and colour.startswith("#")
+                    and len(colour) == 7):
+                colour = "#1e1e1e"
+            try:
+                rgb = bytes(int(colour[i:i + 2], 16)
+                            for i in (1, 3, 5))
+            except ValueError:
+                rgb = b"\x1e\x1e\x1e"
+            alpha = int(round(max(0, min(100, float(
+                e.get("opacity", 100)))) / 100.0 * 255))
+            tool = 2 if (e.get("pen") or {}).get("highlighter") else 1
+            stroke = flatbuf.table_obj(
+                f1=("s8", struct.pack("<ff", pts[0][0], pts[0][1])),
+                f4=("u8", tool),
+                f7=("s4", rgb + bytes([alpha])),
+                f8=("f32", float(e.get("strokeWidth") or 2.0)),
+                f9=("ref", blob))
+            op = flatbuf.table_obj(f4=("u8", 15), f5=("ref", stroke))
+            ops.append(op)
+            objects.extend([op, stroke, blob])
+        vector = flatbuf.vector_obj(ops)
+        root = flatbuf.table_obj(f6=("ref", vector))
+        bundle = flatbuf.build([vector] + objects, root)
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("version", "1")
+            z.writestr("manifest.json", '{"appVersion": "reach"}')
+            z.writestr("noteBundle", bundle)
+        report.exact("strokes", "%d stroke(s), colours and nominal "
+                     "widths" % len(strokes))
+        report.approx("geometry", "polyline segments are written as "
+                      "cubics; the exact points ride in the sidecar")
+        if len(pages) > 1:
+            report.lost("pages", "%d page(s) beyond the first: this "
+                        "writer emits one note bundle" % (len(pages) - 1))
+        channels = any(e.get("widths") or e.get("pressures")
+                       or e.get("tilts") for e in page["elements"])
+        shaped = any(e["type"] not in ("freedraw", "path")
+                     or e.get("closed") for e in page["elements"])
+        if channels or shaped:
+            report.needs_sidecar = True
+            report.approx("channels", "the op log stores one width per "
+                          "stroke; the exact points and channels ride "
+                          "in the sidecar")
+        return report
+
+
+def _point_blob(points):
+    """A point blob the reader can decode: one cubic per polyline
+    segment, control points relative to the segment start."""
+    out = bytearray(b"\x00" + struct.pack("<H", len(points))
+                    + b"\x03" + struct.pack("<I", 0))
+    for i in range(len(points) - 1):
+        x0, y0 = float(points[i][0]), float(points[i][1])
+        x1, y1 = float(points[i + 1][0]), float(points[i + 1][1])
+        dx, dy = x1 - x0, y1 - y0
+        out += struct.pack("<e", 1.0)
+        out += struct.pack("<e", 1.0)
+        out += b"\xff" + struct.pack("<H", 0)
+        out += struct.pack("<e", dx / 3.0)
+        out += struct.pack("<e", dy / 3.0)
+        out += struct.pack("<e", 2.0 * dx / 3.0)
+        out += struct.pack("<e", 2.0 * dy / 3.0)
+        out += struct.pack("<e", dx)
+        out += struct.pack("<e", dy)
+    return bytes(out)
 
 def _title(buf, payload):
     sub = _ref(buf, payload, 0)
