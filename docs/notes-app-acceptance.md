@@ -14,7 +14,7 @@ documented channel table, and Apple still rejected the archive.
 | format | owner | result |
 |---|---|---|
 | PencilKit | Apple `PKDrawing` framework | **accepted** after fixing the encoder; geometry and channels exact |
-| GoodNotes | GoodNotes 7.2.0 (Mac) | missing archive members found and fixed; import still did not surface a document in this environment |
+| GoodNotes | GoodNotes 7.2.0 (Mac) | imported an editable page and rendered a reach-written pen stroke after the LZ4 fix |
 | OneNote | Microsoft OneNote 16.115.3 (Mac) | app does not open a local `.one` section; it opened cloud notebooks and ignored the file |
 | Notability, Nebo, reMarkable | no app installed | not tested; App Store sign-in required for Notability and MyScript Notes |
 | Boox, Supernote, Noteful | no Mac app | not testable on this platform |
@@ -105,9 +105,10 @@ Apple's `compression_decode_buffer` returned zero bytes for the stroke
 in the failed `reach-gn-order` import. Adding just `bv4$` made it decode
 all 126 geometry bytes. The writer now terminates the stream and obeys
 the LZ4 block-end constraints. Reach still reads its older unterminated
-streams. This verifies a writer-side geometry decoding failure and its
-repair. GoodNotes canvas rendering of the repaired output remains
-unverified.
+streams. The user opened `reach-gn-lz4-verified.goodnotes` in GoodNotes
+and confirmed that the stroke was visible. This verifies rendering for
+the one-page, one-stroke fixture. Mixed content and multi-page rendering
+were not checked with the repaired writer.
 
 ## OneNote
 
