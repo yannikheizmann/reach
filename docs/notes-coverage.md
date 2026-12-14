@@ -74,8 +74,10 @@ and what the goal is judged on:
 | Apple PencilKit | read, write | iPad pages |
 | images | read, write | scans and screenshots; writing rasterizes the page and embeds the document |
 | OneNote | read, write | handwritten pages with ink; the visible section plus a sidecar keep the full document |
+| Nebo `.nebo` | read, write | BINK v5 ink; text and recognition ride in the sidecar |
+| Noteful `.noteful` | read, write | TLV container and ink; text, images and PDF backgrounds ride in the sidecar |
 | Supernote | read, write | e-ink pages; PNG layers with the payload, RATTA_RLE declared |
-| Nebo, Noteful | refused | handwritten pages; reader and writer are goal work |
+
 
 Extended coverage was removed from this branch and preserved on
 `notes-extended`: DOCX/ODT/RTF, EPUB, HTML, JEX, draw.io, tldraw,
@@ -84,11 +86,12 @@ inventory, fixtures and the preservation commit.
 
 ## Is every object transferable to every format?
 
-Today: 19 core adapters, all 19 read and all 19 write. OneNote
+Today: 21 core adapters, all 21 read and all 21 write. OneNote
 reads text, headings, lists, tables, images, embedded files and ink;
 its writer emits a reach object-space section and a sidecar carrying
-the full canonical document. Nebo and Noteful still need readers and
-writers; they are not targets yet.
+the full canonical document. Nebo reads and writes BINK v5 ink, and
+Noteful reads and writes its TLV container; both keep the rest in
+the sidecar.
 
 SVG reads and writes. Markdown, SVG, image and Supernote carry the
 fragments their visible format cannot show in an embedded payload;
@@ -99,7 +102,7 @@ The report still says what the visible target does not show.
 ### The element matrix
 
 `reach-notes matrix` writes fourteen canvas features through the
-nineteen core writers that can read back and marks each cell `exact`,
+twenty-one core writers that can read back and marks each cell `exact`,
 `approximate` or `declared`. `declared` means the element did not
 survive as that element and the fidelity report names it. No cell is
 `SILENT`.
@@ -108,21 +111,21 @@ Every element kind now reaches every core writer in some form:
 
 | feature | element carriers | count |
 |---|---|---|
-| freedraw, constant width | all nineteen | 19/19 |
-| freedraw, per-point widths | all nineteen | 19/19 |
-| closed path with fill | all nineteen | 19/19 |
-| rectangle, ellipse, diamond | all nineteen | 19/19 |
-| line | all nineteen | 19/19 |
-| arrow | all nineteen | 19/19 |
-| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote, OneNote; Markdown carries the words as blocks | 19/19 in some form |
-| opacity below 100 | all nineteen | 19/19 |
-| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote, OneNote; Markdown carries it as an embed | 19/19 in some form |
-| one-point stroke | all nineteen | 19/19 |
+| freedraw, constant width | all twenty-one | 21/21 |
+| freedraw, per-point widths | all twenty-one | 21/21 |
+| closed path with fill | all twenty-one | 21/21 |
+| rectangle, ellipse, diamond | all twenty-one | 21/21 |
+| line | all twenty-one | 21/21 |
+| arrow | all twenty-one | 21/21 |
+| text (plain, styled, unicode) | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote, OneNote, Nebo, Noteful; Markdown carries the words as blocks | 21/21 in some form |
+| opacity below 100 | all twenty-one | 21/21 |
+| image | Excalidraw, GoodNotes, JSON Canvas, PDF, reachnotes, SVG, Xournal++, ENEX, Notion, Notability, modern Notability, Samsung Notes, reMarkable, Boox, PencilKit, image, Supernote, OneNote, Nebo, Noteful; Markdown carries it as an embed | 21/21 in some form |
+| one-point stroke | all twenty-one | 21/21 |
 
 The all-pairs gate (`tests/test_all_pairs.py`) extends this from
 canvas features to notes and frames, audio/video/files, every block
 kind, page metadata, a background and a foreign opaque object across
-all 19 x 19 writer pairs. `tests/test_fuzz_flow.py` repeats that mix
+all 21 x 21 writer pairs. `tests/test_fuzz_flow.py` repeats that mix
 with seeded random block and media combinations for every writer.
 
 The matrix reads each file back through its adapter, so an element
@@ -378,7 +381,7 @@ fails when a loss happens with no entry.
 
 ## Adapters today
 
-Nineteen core adapters, one canonical document. "read" and "write"
+Twenty-one core adapters, one canonical document. "read" and "write"
 are the capabilities the registry reports.
 
 | adapter | extensions | read | write |
@@ -402,9 +405,10 @@ are the capabilities the registry reports.
 | pencilkit | `.pkdrawing` | yes | yes |
 | supernote | `.note` (SN_FILE_VER signature) | yes | yes |
 | onenote | `.one` | yes | yes (object-space section plus sidecar) |
+| nebo | `.nebo` | yes | yes (BINK ink plus sidecar) |
+| noteful | `.noteful` | yes | yes (ink layer plus sidecar) |
 
-Still refused, with the way in named in the error: Noteful,
-Nebo/BINK, MS-ISF and the older Samsung `.sdoc`. Each note app
-exports PDF, and the PDF
+Still refused, with the way in named in the error: MS-ISF and
+the older Samsung `.sdoc`. Each note app exports PDF, and the PDF
 adapter reads every page. A vendor adapter is a module of its own when
 a format is documented and its objects are worth carrying exactly.

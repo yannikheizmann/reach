@@ -10,7 +10,7 @@ from . import (adapters, excalidraw_adapter, goodnotes,  # noqa: F401
                 boox_adapter, enex_adapter,
                 jsoncanvas_adapter,
                 markdown_adapter,
-                notability_adapter, notion_adapter,
+                nebo_adapter, noteful_adapter, notability_adapter, notion_adapter,
                 ntb_adapter,
                 onenote_adapter,
                 pencilkit_adapter,

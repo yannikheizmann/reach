@@ -296,16 +296,51 @@ rides in the sidecar, so blocks, media, page fields and opaque
 objects restore. Opening the result in the OneNote application is not
 claimed until an app-accepted round trip is recorded.
 
+### Nebo `.nebo`
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| `rel.json`, page list | page order | read and written |
+| `meta.json` title and version | document title and `opaque` | read; version kept in `opaque` |
+| page `meta.json` `pageExtent` | page width and height (millimetres to points) | written from the canonical page |
+| BINK header and channels | page scale and pressure availability | read and written |
+| BINK stroke (`x0`, `y0`, `i16` first differences, force) | `freedraw` points and `pressures` | read and written; deltas densified when a jump exceeds an `i16` |
+| tag `pen-NNN` / `brush-NNNN` | pen name and `strokeWidth` | read and written |
+| `.STYLE` tag CSS | `strokeColor`, `opacity`, highlighter | read and written |
+| recognition spans and tags | none | declared; sidecar keeps the canonical document |
+| `page.bdom`, `index.bdom` | none | kept as `opaque`; writer emits minimal shells |
+
+The writer is a BINK v5 container with a style tag per stroke. Text,
+images, blocks, metadata, recognition and foreign objects ride in the
+sidecar.
+
+### Noteful `.noteful`
+
+| vendor object | canonical | writer behaviour |
+|---|---|---|
+| `AABBCCDE` container and footer | document identity and object index | read and written |
+| notebook info record | title | read and written |
+| document and page records | page order and size | read and written |
+| layer record field 2 (`f1 01` strokes) | `freedraw` points, pressure, colour, opacity, width and highlighter | read and written |
+| layer record field 2 (`f1 02` colour records) | colour and style changes | read and written |
+| eraser mask segments | visible `freedraw` runs | read as runs; declared approximate |
+| page record paper fields | `ruling` (`dot`, `grid`, `ruled`) | read and written |
+| PDF background and image elements | none | declared; sidecar keeps them |
+| unknown ink and container objects | `opaque` | kept and re-emitted by name |
+
+The container, TLV and ink codecs are the vendored MIT-licensed
+`openninoor/noteful-mcp` code in `src/reach/notes/_noteful/`; the
+format doc is that project's `FORMAT.md`.
+
 ## 4. Refused core formats
 
-These are not yet adapters. Their object vocabulary is known enough
-to plan, not enough to claim a reader:
+These are not adapters. Their vocabulary is not documented enough to
+claim a reader without guessing:
 
 | format | objects to map | route today |
 |---|---|---|
-| Nebo / BINK | strokes, text, shapes, math, diagrams | export PDF |
-| Noteful | PDF-backed notebooks, strokes, text, shapes, images | export PDF |
 | Samsung `.sdoc` | older page/object container | export PDF |
+| MS-ISF | Microsoft's ink stream as a standalone file | export PDF or use OneNote ink |
 
 ## 5. Round-trip payload matrix
 
@@ -332,6 +367,9 @@ page-scoped canonical JSON; the reader restores it by id.
 | reMarkable v6 | sidecar | implemented |
 | Boox | sidecar | implemented |
 | PencilKit | sidecar | implemented |
+| OneNote | sidecar | implemented |
+| Nebo | sidecar | implemented |
+| Noteful | sidecar | implemented |
 
 The fallback is implemented in `registry.save`: if a writer cannot
 embed the payload, `<output>.reachmeta.json` records the dropped
@@ -341,9 +379,9 @@ it is reliable when the pair travels together.
 
 ## 6. Gaps this inventory names
 
-- Every core adapter except OneNote has a writer. OneNote reads and
-  re-emits original bytes; Nebo and Noteful still need readers and
-  writers.
+- Every core adapter reads and writes. OneNote re-emits original bytes
+  for a same-format input and writes the object-space subset otherwise;
+  Nebo and Noteful write their ink containers.
 - Every core writer now has a payload path: Markdown, SVG, image and
   Supernote embed; the rest write a sidecar. Embedding into the native
   archives is still goal work, but the data survives a reach round

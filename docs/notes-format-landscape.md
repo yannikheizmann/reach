@@ -64,13 +64,13 @@ Status vocabulary:
 | `.ntb` | Notability modern | reverse-engineered, documented | yes | yes | **adapter** |
 | `.note` | Notability classic | reverse-engineered, documented | yes | yes | **adapter** |
 | `.sdocx` | Samsung Notes | reverse-engineered, documented | yes | yes | **adapter** |
-| `.noteful` | Noteful | reverse-engineered, documented | no | no | **refused** |
+| `.noteful` | Noteful | reverse-engineered, documented | yes | yes (ink layer plus sidecar) | **adapter**: TLV container and ink; app acceptance not claimed |
 | `.sba`, `.sbn2` | Saber | open BSON | no | no | **archived** |
 | `.note` | Supernote | footer-first container, PNG layers | yes | yes | **adapter**: PNG layers; RATTA_RLE and TOTALPATH declared |
 | `.note` | Onyx Boox | reverse-engineered, documented | yes | yes | **adapter** |
 | `.one` | OneNote | documented (MS-ONESTORE) | yes | yes (object-space subset plus sidecar) | **adapter**: text, lists, tables, images, files and ink; app acceptance not claimed |
 | `.pkdrawing` | Apple PencilKit | reverse-engineered | yes | yes | **adapter** |
-| `.nebo` | Nebo / MyScript | BINK codec, partially documented | no | no | **refused** |
+| `.nebo` | Nebo / MyScript | BINK v5 codec, documented | yes | yes (BINK ink plus sidecar) | **adapter**: strokes, styling and page extent; recognition declared |
 | InkML | W3C | open standard | no | no | **archived** |
 | `.uim` | Wacom UIM | documented by Inkterop | no | no | **archived** |
 | MS-ISF | Microsoft | documented by Inkterop | no | no | **refused** |
@@ -194,9 +194,8 @@ embedded metadata and foreign SVG approximately.
 Tier 2 is documented reverse engineering with per-format specs, where
 a file changes hands as a native archive: **GoodNotes, Xournal++,
 Excalidraw, PDF, Notability (classic and modern), Samsung, reMarkable,
-Boox, PencilKit, Supernote and OneNote**. These are core adapters;
-every one reads and writes. Noteful, MS-ISF and Nebo remain refused
-or goal work.
+Boox, PencilKit, Supernote, OneNote, Nebo and Noteful**. These are
+core adapters; every one reads and writes. MS-ISF remains refused.
 
 The archived tier-1 and tier-2 adapters (tldraw, draw.io, HTML, JEX,
 InkML, DOCX/ODT/RTF, EPUB, Wacom UIM, Saber) live on
@@ -209,7 +208,7 @@ an export, usually PDF or markdown.
 
 The order of work is the core set: GoodNotes, PDF, Xournal++,
 Excalidraw, both Notability formats, Samsung Notes, reMarkable,
-Boox, PencilKit, raster images, Supernote and OneNote already read
-and write. Nebo and Noteful need readers and writers. The canonical
-model, fidelity policy and the round-trip payload are in place. The
-remaining work is named per format, not implied.
+Boox, PencilKit, raster images, Supernote, OneNote, Nebo and
+Noteful already read and write. The canonical model, fidelity policy
+and the round-trip payload are in place. The remaining work is named
+per format, not implied.

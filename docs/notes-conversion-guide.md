@@ -30,7 +30,7 @@ reach-notes notion.reachnotes "Notion Export"   # a folder or .zip
 
 The target's extension chooses the writer. `--to` and `--from`
 force one when the extension is ambiguous. `--adapters` lists what
-is available on this machine: nineteen core adapters today, all 19
+is available on this machine: twenty-one core adapters today, all 21
 read and write. They cover ink archives (GoodNotes, Xournal++,
 Xournal, Excalidraw), canvases (JSON Canvas, PDF, SVG), text notes
 (Markdown, Evernote, Notion, Obsidian) and e-ink or tablet formats
@@ -98,7 +98,8 @@ and remaining checks.
 | `.pkdrawing` | yes | yes | PencilKit: inks, strokes, per-point widths and pressure; partial visible form asks for the sidecar |
 | images (`.png`, `.jpg`, `.webp`) | yes | yes (`.png`) | read as a one-page note; written as a raster page with the document in a PNG text chunk |
 | `.one` | yes | yes | OneNote section: text, lists, tables, images, files and ink read; the writer emits a reach object-space subset plus a sidecar |
-| `.noteful`, `.nebo`, `.sdoc` | refused | no | no reader; export to PDF first (`.sdocx` from Samsung Notes is read) |
+| `.noteful`, `.nebo` | yes | yes | Noteful TLV ink and Nebo BINK v5 ink; text and the rest ride in the sidecar |
+| `.sdoc` | refused | no | the older Samsung format has no reader; export to PDF first (`.sdocx` is read) |
 | Supernote `.note` | yes | yes | SN_FILE_VER container: PNG layers with the document payload; RATTA_RLE and TOTALPATH declared |
 
 What crosses families:

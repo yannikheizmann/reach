@@ -486,6 +486,44 @@ media object, page field or foreign opaque object. The writer targets
 the public object-space subset; opening it in the OneNote application
 is not claimed until an app-accepted round trip is recorded.
 
+### nebo (read, write)
+
+A `.nebo` file is a zip with `rel.json`, `meta.json` and a folder per
+page holding `ink.bink`, `page.bdom`, `meta.json` and `style.css`.
+`ink.bink` is MyScript's BINK v5 codec: X/Y first differences in
+`i16` at 500 units per millimetre, one force byte per point, and a
+tag table naming brushes, `.STYLE` CSS and recognition spans. reach
+maps BINK strokes to `freedraw`: millimetres to points, force to
+pressure, the brush tag to width and `.STYLE` to colour, opacity and
+highlighter state. Page extent is millimetres. Unmapped zip members
+are kept as opaque page objects.
+
+Writing emits BINK v5 with X/Y/F/T channels and a style tag per
+stroke. `page.bdom` and `index.bdom` are minimal reach-authored
+shells, not app-accepted documents. Text, images, blocks, page
+metadata, recognition and foreign objects ride in the sidecar.
+Format facts are adapted from the MIT-licensed inkterop Nebo reader;
+the fixture is CC0.
+
+### noteful (read, write)
+
+A `.noteful` file starts with `AABBCCDE`, stores TLV records and raw
+files, and ends with a footer object index. The document record
+points at pages; each page points at a layer whose ink stream is
+`f1 01` strokes and `f1 02` colour changes. reach maps strokes to
+`freedraw` (page units to points, RGBA and opacity, width,
+highlighter style), splits partial eraser masks into visible runs,
+maps paper templates to page ruling, and keeps unknown ink records
+and container objects as opaque page objects.
+
+Writing emits a paper-template notebook with one layer per page and
+the same ink stream. Text, images, PDF backgrounds, arbitrary page
+fields and foreign objects ride in the sidecar. The container, TLV
+and ink codecs are vendored from the MIT-licensed
+`openninoor/noteful-mcp` project (`src/reach/notes/_noteful/`,
+license beside it); its `FORMAT.md` documents the format checked
+against the app. App acceptance is not claimed.
+
 ### The conformance kit
 
 `reach-notes conformance <dir>` writes one sample note in every
@@ -501,13 +539,13 @@ approximate or lossy, and every declared fidelity entry.
 
 ### Formats without an open reader
 
-Noteful, Nebo/BINK, MS-ISF and the older Samsung `.sdoc` are refused
-with a teaching message that names the way in: every note app exports
-PDF, and the PDF adapter imports it. A vendor adapter is a module of
-its own when a format is documented and its objects are worth carrying
-exactly. reMarkable, modern Notability, Samsung `.sdocx` and OneNote
-now have readers and writers; OneNote's writer is the object-space
-subset plus a sidecar.
+MS-ISF and the older Samsung `.sdoc` are refused with a teaching
+message that names the way in: every note app exports PDF, and the PDF
+adapter imports it. A vendor adapter is a module of its own when a
+format is documented and its objects are worth carrying exactly.
+reMarkable, modern Notability, Samsung `.sdocx`, OneNote, Nebo and
+Noteful now have readers and writers; OneNote, Nebo and Noteful use
+the object-space or ink subset plus a sidecar.
 
 ## Where a writer cannot follow
 
@@ -557,6 +595,8 @@ named `lost`.
 | boox | freedraw, path, rectangle, ellipse, diamond, line, arrow as point blobs; text | no | none | none |
 | pencilkit | freedraw, path, rectangle, ellipse, diamond, line, arrow as strokes | no | none | none |
 | onenote | freedraw and text; rectangles, ellipses and diamonds as ink outlines | yes | title | none |
+| nebo | freedraw, path, line, arrow and shapes as BINK strokes | yes | none | none |
+| noteful | freedraw, path, line, arrow and shapes as Noteful ink | yes | ruling | none |
 | svg | the ink vocabulary plus note and frame | no | none | none |
 
 The block layer is where the flow formats live. `src/reach/notes/flow.py`
@@ -692,7 +732,7 @@ The suite in `tests/test_notes_format.py` enforces the mapping:
   nothing silently; a second conversion is a fixed point;
 - every ordered pair of formats carries a note A -> B -> A and
   declares whatever either step could not carry; `tests/test_all_pairs.py`
-  runs all 19 x 19 writer pairs with text, an image, notes and frames,
+  runs all 21 x 21 writer pairs with text, an image, notes and frames,
   every block kind, audio/video/files, page metadata, a background and
   an opaque object; `tests/test_fuzz_flow.py` randomises the block,
   media and metadata mix through every writer;

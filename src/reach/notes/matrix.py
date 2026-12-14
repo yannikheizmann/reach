@@ -495,6 +495,7 @@ def run(outdir):
         except Exception as e:            # a crash is a failure
             report["adapters"][ad.name] = {
                 "rows": [], "silent": ["exception: %s" % e],
+                "backgrounds": [],
                 "file": os.path.basename(path)}
     foreign = foreign_fixtures(os.path.join(outdir, "foreign"))
     for name, path in foreign.items():
