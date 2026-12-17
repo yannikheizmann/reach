@@ -1998,7 +1998,9 @@ text.hit-ink { fill: var(--fg, #2A0000); }
      button-width to its left */
   .layout-toggle {
     top: calc(14px + clamp(34px, 9vw, 46px) + 4px);
-    right: calc(16px + clamp(34px, 9vw, 46px) + 4px);
+    /* the locus keeps its fixed 44px width on the phone; this
+       door sits one button and one breath to its left */
+    right: calc(16px + 44px + 4px);
     height: clamp(34px, 9vw, 46px);
   }
   .layout-toggle svg {
