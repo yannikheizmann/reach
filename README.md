@@ -42,9 +42,9 @@
   one click away.
 - **Videos built in.** A curated watchlist per topic: platform
   embeds or local recordings, each with its own page.
-- **GoodNotes attachments.** Read-only notebooks on a topic's Notes
-  shelf, nested in folders if you like, with optional previews exported
-  by GoodNotes.
+- **GoodNotes attachments.** Read-only `.goodnotes` notebooks on a
+  topic's Notes shelf, nested in folders if you like, with optional
+  GoodNotes-exported PDF previews and Markdown summaries.
 - **Connections across branches.** Declared relations such as
   `informs` or `reuses` are drawn as arcs.
 - **Search everything.** Titles, summaries and paper abstracts at
@@ -94,6 +94,10 @@ Attention computes a weighted average of values, with weights given by how well 
 - **Literature.** Entries in `_literature/references.bib` become
   paper nodes. reach attaches local PDFs and fetches public
   abstracts.
+- **GoodNotes attachments.** A topic's `_notes/` folder holds
+  `.goodnotes` notebooks. A sibling `.pdf` exported by GoodNotes is
+  shown as the notebook's preview; a sibling `.md` is its summary.
+  Nested folders become Notes pages of their own.
 - **Relations.** An `.edges` file declares links to topics in other
   branches, such as `informs` or `reuses`.
 
@@ -120,7 +124,8 @@ opens directly from disk.
 Add `--watch` and the open tab stays live: every quiet change to the
 project recompiles and reaches the browser without a manual reload,
 and agents can follow and steer the reader's view through the
-viewer tools below.
+viewer tools below. Add `--host 0.0.0.0` to `--serve` to open the
+graph from another device on your local network.
 
 To look around before installing, open the
 [live demo](https://yannikheizmann.github.io/reach/demo/), which runs
@@ -159,7 +164,7 @@ are worth knowing:
   matters for clients with a startup limit (see ChatGPT below).
 - The default follows the `main` branch. To stay on one release,
   append its tag to the address:
-  `git+https://github.com/yannikheizmann/reach@v0.5.0`.
+  `git+https://github.com/yannikheizmann/reach@v0.6.0`.
 
 To update only when you choose, and to work offline, install
 reach as a program instead:
@@ -309,7 +314,7 @@ story.
 | `reach_project_new` | Scaffold a project folder: GOAL.md charter plus the `_reach` entry folder with the root node |
 | `reach_node_write` | Write (or rewrite) one node: its folder, `.meta` and optional `.edges`; folder names are slugs, reserved folders are refused |
 | `reach_compile` | Build the project's own site (`.reach/site`): webapp code plus graph data, with the compiler's warnings verbatim |
-| `reach_serve` | Serve the project as a live localhost graph, open the browser, and record port and pid; with watch on, writes reach the open page |
+| `reach_serve` | Serve the project as a live local graph, open the browser, and record port and pid; with watch on, writes reach the open page; `host=0.0.0.0` exposes it on the local network |
 | `reach_link` | The deep link into the served graph that opens it standing on one node |
 | `reach_check` | Compile a project and list every warning, plus checks on titles, summaries, folder names and BibTeX |
 | `reach_graph_overview` | Families, node counts, declared and dangling relations |
@@ -337,7 +342,8 @@ Agents that write projects follow the `reach-author` skill in
 
 - [Authoring guide](https://yannikheizmann.github.io/reach/authoring.html):
   structure a topic into folders, write `.meta` files, add
-  literature and relations, read the compile's warnings.
+  literature, videos and GoodNotes attachments, read the compile's
+  warnings.
 - [Reading the graph](https://yannikheizmann.github.io/reach/webapp.html):
   the canvas, search, the rail, the pane, and deep links.
 - [Format specification](FORMAT.md): the concise reference.

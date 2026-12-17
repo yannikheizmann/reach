@@ -20,8 +20,9 @@ The compile writes the graph into `webapp/` and prints warnings for
 everything it could not use. A project with no warnings is complete.
 
 To open the result in a browser, add `--serve`; the graph is then
-served at `http://127.0.0.1:8734`. To print the graph as an indented
-outline instead, add `--tree`.
+served at `http://127.0.0.1:8734`. Add `--host 0.0.0.0` to serve it
+to another device on your local network. To print the graph as an
+indented outline instead, add `--tree`.
 
 ## Project structure
 
@@ -166,10 +167,11 @@ GoodNotes and put that beside the archive. Reach shows the exported
 pages without redrawing them. Without a PDF, the original is still
 downloadable. Notes are read-only.
 
-A sibling `Notebook.md` is the notebook's summary — the same pattern a
+A sibling `Notebook.md` is the notebook's summary, the same pattern a
 paper's note and a recording's note follow. Its leading heading is
 dropped (the title above already says it), the rest renders as Markdown,
-and it joins the search.
+and it joins the search. A PDF without a matching `.goodnotes` file is
+ignored.
 
 Notes may sit in subfolders at any depth, for example
 `_notes/lectures/2026-01/attention.goodnotes`. Each subfolder becomes a
@@ -181,6 +183,11 @@ The shelf opens as page cards, with a collapsible section for the
 folders and one for the notebooks. The switch at the page's top right
 turns it into the rail's own tree: folders fold in place and only the
 notebooks carry the kind's dot. The choice is kept per shelf.
+
+Opening a folder keeps the page title `Notes` and shows the folder path
+beneath it as clickable breadcrumbs. Clicking a notebook opens its own
+page with its summary, its exported PDF preview when present, and a
+download for the original `.goodnotes` file.
 
 ## Relations
 

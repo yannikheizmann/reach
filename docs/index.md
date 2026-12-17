@@ -20,7 +20,8 @@ project. Both examples are included in the repository.
 ## Guides
 
 - [Authoring a project](authoring.md): the folder structure, `.meta`
-  files, literature, relations, and the compile's warnings.
+  files, literature, videos, GoodNotes attachments, relations, and the
+  compile's warnings.
 - [Reading the graph](webapp.md): the canvas, search, the rail, the
   pane, deep links, and small screens.
 

@@ -57,9 +57,10 @@ branch, connected by typed cross-edges.
   `.meta`, no node, and the crawler does not descend into it: a
   `.meta`-less folder's whole subtree stays out of the graph until
   the chain is curated. (Reserved folders are the one exception.
-  `_literature/` and `_videos/` stand by convention, not by
-  `.meta`: each is an attribute of its parent, registered from the
-  parent's own content.) A node's id is its path from the entry folder. A folder
+  `_literature/`, `_videos/` and `_notes/` stand by convention, not
+  by `.meta`: each attaches to its parent without becoming an
+  ordinary topic folder.) A node's id is its path from the entry
+  folder. A folder
   containing subfolders is a *direction*; a leaf folder is an
   *atomic unit*. Depth is meaning, not kind, so branches may be
   unequally deep.
