@@ -39,7 +39,7 @@ crawler re-stamps the import-map hashes on every compile.
 | `src/reach/crawler.py` | the folder law, the field law, the compile |
 | `src/reach/cli.py` | `reach`: crawl, `--tree`, `--serve` |
 | `src/reach/mcp/` | the 14 MCP tools (`check`, `traverse`, `viewer`, …) |
-| `webapp/` | the viewer (codex + classic stylepacks) |
+| `webapp/` | the viewer |
 | `docs/` | the guides, served by GitHub Pages |
 | `examples/transformers/` | the default example; `webapp/data` and the live demo are compiled from it |
 | `examples/deep-learning/` | the example used in the trailer and documentation recordings |

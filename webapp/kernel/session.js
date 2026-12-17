@@ -418,7 +418,10 @@ export class Session {
     if (!this._markMap.has(e.quote)) this._markMap.set(e.quote, []);
     this._markMap.get(e.quote).push(r);
     CSS.highlights.set("reach-mark", this._markHl);
-    this._markSel = this.ctx.app.state.selection;
+    // the marks belong to the PAGE, not the canvas selection:
+    // clicking the background clears the selection but leaves the
+    // same page open, so its marks stay until another page turns
+    this._markSel = this.ctx.app.detail._shownId;
     this._publishSoon();
     return true;
   }
@@ -917,7 +920,8 @@ export class Session {
     const st = this.ctx.app.state;
     const v = this.ctx.app.renderer && this.ctx.app.renderer.view;
     // marks belong to their page: turning it clears them
-    if (this._markHl && this._markSel !== st.selection)
+    const shown = this.ctx.app.detail && this.ctx.app.detail._shownId;
+    if (this._markHl && this._markSel !== shown)
       this._clearMarks();
     return {
       selection: st.selection,

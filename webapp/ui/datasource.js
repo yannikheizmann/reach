@@ -1,10 +1,10 @@
 /**
- * stylepacks/minimal — DataSource: embedded / fetched GraphData.
- * Same contract as classic; kept per-pack so packs stay swappable
- * and self-contained.
+ * ui/datasource — DataSource: embedded / fetched GraphData.
+ * Reads the embedded graph-data module, falling back to the served
+ * data/graph.json.
  */
 export const DataSource = {
-  meta: { name: "minimal/embedded", kind: "DataSource" },
+  meta: { name: "embedded", kind: "DataSource" },
 
   async load() {
     if (typeof window !== "undefined" && window.GRAPH_DATA)

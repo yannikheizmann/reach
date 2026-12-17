@@ -235,10 +235,16 @@ export class App {
       toggle.setAttribute("aria-expanded", String(railOpen));
       // the chevrons point INWARD, into the canvas — toward
       // the pane they will raise
-      toggle.innerHTML = `<svg width="16" height="16" viewBox="0 0 8 8">` +
-        `<path d="M2 1l4 3-4 3" fill="none" stroke="currentColor"` +
-        ` stroke-width="1.4"/></svg>`;
-      toggle.addEventListener("click", () => this.railFold(true));
+      toggle.innerHTML = `<svg width="16" height="56" viewBox="0 0 8 28">` +
+        `<path d="M2 1H4L7.5 14L4 27H2L5.5 14Z"` +
+        ` fill="currentColor"/></svg>`;
+      toggle.addEventListener("click", () => {
+        this._hintKill();
+        this.railFold(true);
+      });
+      toggle.setAttribute("aria-label", "open the tree");
+      this._hintBind(toggle, "open the tree",
+        "the graph's outline and open graphs");
       this._els.main.appendChild(toggle);
       // the rail's ✕ — the same close the right pane's chrome
       // carries, at the rail's own head
@@ -254,10 +260,16 @@ export class App {
       const paneT = document.createElement("button");
       paneT.className = "pane-toggle";
       paneT.setAttribute("aria-expanded", "false");
-      paneT.innerHTML = `<svg width="16" height="16" viewBox="0 0 8 8">` +
-        `<path d="M6 1L2 4l4 3" fill="none" stroke="currentColor"` +
-        ` stroke-width="1.4"/></svg>`;
-      paneT.addEventListener("click", () => this.paneFold(true));
+      paneT.innerHTML = `<svg width="16" height="56" viewBox="0 0 8 28">` +
+        `<path d="M6 1H4L0.5 14L4 27H6L2.5 14Z"` +
+        ` fill="currentColor"/></svg>`;
+      paneT.addEventListener("click", () => {
+        this._hintKill();
+        this.paneFold(true);
+      });
+      paneT.setAttribute("aria-label", "open the reading pane");
+      this._hintBind(paneT, "open the reading pane",
+        "the open page, its tabs and history");
       this._els.main.appendChild(paneT);
     }
     // the pane's small-screen face — a bottom sheet — carries
@@ -439,7 +451,7 @@ export class App {
     const el = document.createElement("div");
     el.id = "colors-debug";
     el.style.cssText = "position:fixed;inset:0;z-index:99;overflow:auto;" +
-      "background:#14101E;color:#FFF7E0;padding:32px;font-size:13px";
+      "background:#14101E;color:#FFFFFF;padding:32px;font-size:13px";
     el.innerHTML = `<h2 style="margin:0 0 4px">family interval (the defined ramp)</h2>
       <p style="opacity:.6;margin:0 0 12px">${t.profile.family.ramp.join(" · ")} —
       covered in full at any family count</p>
@@ -552,13 +564,12 @@ export class App {
     const someId = (probeable[Math.floor(probeable.length / 2)] ||
       m.nodes()[Math.floor(m.nodes().length / 2)]).id;
     this.select(someId);
-    const docEl = this._els.detail.querySelector(".detail-doc");
-    const secsEl = this._els.detail.querySelector(".detail-sections");
+    const bodyEl = this._els.detail.querySelector(
+      ".detail-summary, .detail-sections");
     checks.push(t("select → detail open",
       this._els.detail.classList.contains("open")));
     checks.push(t("select → detail has content",
-      ((docEl && docEl.textContent) ||
-       (secsEl && secsEl.textContent) || "").trim().length > 0));
+      !!(bodyEl && bodyEl.textContent.trim().length)));
     checks.push(t("selection recorded",
       this.state.selection === someId, someId));
     // the URL mirrors the selection: #n= deep-links the node —
@@ -606,7 +617,7 @@ export class App {
         const strip = this._els.detail.querySelector(".tab-strip");
         const n0 = strip.querySelectorAll(".tab").length;
         const id3 = [...this.visibleIds()].find(id =>
-          m.get(id).kind !== "literature" &&
+          m.get(id).kind !== "literature" && !kinds.bundleOf(id) &&
           id !== this.state.selection &&
           this._els.canvas
             .querySelector(`g[data-id="${CSS.escape(id)}"]`));
@@ -1930,10 +1941,10 @@ export class App {
             // a strand fill, never the research kind blue
             checks.push(t("the pane's hub row wears the root's voice",
               !!frame &&
-                /var\(--fg\) 14%, var\(--bg\)/
+                /var\(--ink-tint\)/
                   .test(frame.getAttribute("style") || "") &&
                 hubRow.style.getPropertyValue("--hi") ===
-                  "rgba(42, 0, 0, .45)" &&
+                  "var(--ink-link)" &&
                 !strands.includes(blue),
               frame && frame.getAttribute("style")));
           }
@@ -1996,9 +2007,8 @@ export class App {
             const cs = core && core.style;
             checks.push(t("the hub's lit chip wears its conn-row voice",
               !!cs &&
-                cs.getPropertyValue("--core-fill") ===
-                  "color-mix(in srgb, var(--fg) 14%, var(--bg))" &&
-                cs.getPropertyValue("--core-hi") === "rgba(42, 0, 0, .45)",
+                cs.getPropertyValue("--core-fill") === "var(--ink-tint)" &&
+                cs.getPropertyValue("--core-hi") === "var(--ink-link)",
               cs && cs.getPropertyValue("--core-fill")));
             const coreT = document.querySelector("#app-detail .lit-core-t");
             checks.push(t("the hub's lit chip's name speaks the ink",

@@ -1,66 +1,15 @@
 /**
- * stylepacks/classic — Widgets: search, tree explorer, type
- * filter, legend, goal charter, focus toggle. Each is an
- * independent Widget module implementing the kernel contract.
+ * ui/widgets — the rail's two active widgets: the tree explorer
+ * and the open-graph strip. Each implements the kernel Widget
+ * contract: mount(el, ctx), update(state), destroy().
  */
-import { md } from "../../kernel/md.js";
-import { kinds } from "../../core/kinds.js";
+import { kinds } from "../core/kinds.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-export const SearchWidget = {
-  meta: { name: "classic/search", kind: "Widget" },
-
-  mount(el, ctx) {
-    el.insertAdjacentHTML("beforeend",
-      `<div class="panel">
-        <input id="rv-search" type="search"
-          placeholder='search — press "/"  (⏎ selects top hit)'
-          autocomplete="off">
-        <div id="rv-search-results"></div>
-      </div>`);
-    this.input = el.querySelector("#rv-search");
-    this.results = el.querySelector("#rv-search-results");
-    this.input.addEventListener("input", () => this._run(ctx));
-    this.input.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter") {
-        const first = this.results.querySelector(".hit");
-        if (first) { ctx.select(first.dataset.id); this._run(ctx); }
-      }
-      if (ev.key === "Escape") { this.input.value = ""; this._run(ctx); }
-    });
-    this._off = ctx.bus.on("app:keydown", ({ key, target }) => {
-      if (key === "/" && target !== this.input) {
-        this.input.focus();
-        this.input.select();
-      }
-    });
-    this._off2 = ctx.bus.on("app:keydown", ({ key, target }) => {
-      if (key === "Escape" && target === this.input) {
-        this.input.value = ""; this._run(ctx); this.input.blur();
-      }
-    });
-  },
-
-  _run(ctx) {
-    const q = this.input.value;
-    const m = ctx.getState().model;
-    if (!m) return;
-    const hits = m.search(q, 12);
-    this.results.innerHTML = hits.map(n =>
-      `<div class="hit" data-id="${n.id}">
-        <span class="hit-title">${n.title}</span>
-        <span class="hit-sub">${n.id}</span></div>`).join("");
-    this.results.querySelectorAll(".hit").forEach(h =>
-      h.addEventListener("click", () => ctx.select(h.dataset.id)));
-  },
-
-  destroy() { this._off(); this._off2(); },
-};
-
 export const TreeWidget = {
-  meta: { name: "classic/tree", kind: "Widget" },
+  meta: { name: "tree", kind: "Widget" },
 
   mount(el, ctx) {
     this.ctx = ctx;
@@ -84,7 +33,7 @@ export const TreeWidget = {
       }
     });
     el.insertAdjacentHTML("beforeend",
-      `<div class="panel tree-panel">
+      `<div class="tree-panel">
          <h3>tree</h3>
          <div class="tree"></div>
        </div>`);
@@ -431,100 +380,13 @@ export const TreeWidget = {
   },
 };
 
-export const FocusWidget = {
-  meta: { name: "classic/focus-toggle", kind: "Widget" },
-
-  mount(el, ctx) {
-    this.btn = document.createElement("button");
-    this.btn.className = "focus-btn";
-    this.btn.textContent = " ◎ local view";
-    this.btn.title =
-      "show only the selected node + its neighbors";
-    this.btn.addEventListener("click", () =>
-      ctx.toggleFocusMode());
-    el.querySelector(".panel")?.after(this.btn);
-    if (!el.contains(this.btn)) el.prepend(this.btn);
-    ctx.bus.on("app:state", () => this._paint(ctx.getState()));
-  },
-
-  _paint(state) {
-    this.btn.classList.toggle("active", state.focusMode);
-    this.btn.textContent = state.focusMode
-      ? " ◎ local view: ON" : " ◎ local view";
-  },
-
-  update(state) { this._paint(state); },
-  destroy() { this.btn.remove(); },
-};
-
-export const GoalWidget = {
-  meta: { name: "classic/goal-charter", kind: "Widget" },
-
-  mount(el, ctx) {
-    this.btn = document.createElement("button");
-    this.btn.className = "goal-btn";
-    this.btn.textContent = "★ the goal";
-    el.prepend(this.btn);
-    this.modal = document.createElement("div");
-    this.modal.className = "goal-modal";
-    this.modal.innerHTML =
-      `<div class="goal-box">
-         <button class="goal-close">✕</button>
-         <h2>★ Goal</h2>
-         <div class="goal-doc"></div>
-       </div>`;
-    document.body.appendChild(this.modal);
-    this.modal.querySelector(".goal-close")
-      .addEventListener("click", () => this._close());
-    this.modal.addEventListener("click", (ev) => {
-      if (ev.target === this.modal) this._close(); });
-    this.btn.addEventListener("click", () => {
-      const m = ctx.getState().model;
-      this.modal.querySelector(".goal-doc").innerHTML =
-        md(m.meta().goal || "_(no GOAL.md)_");
-      this.modal.classList.add("open");
-    });
-  },
-  _close() { this.modal.classList.remove("open"); },
-  update() {},
-  destroy() { this.modal.remove(); this.btn.remove(); },
-};
-
-export const LegendWidget = {
-  meta: { name: "classic/legend", kind: "Widget" },
-
-  mount(el, ctx) {
-    const p = document.createElement("div");
-    p.className = "panel legend-panel";
-    p.innerHTML = `<h3>legend</h3>
-      <div class="legend-row"><span class="dot"
-        style="background:#f5c518"></span>the root = the goal</div>
-      <div class="legend-row"><span class="dot"
-        style="background:#8b949e"></span>folders are nodes;
-        dotted = hierarchy</div>
-      <div class="legend-row">double-click a node →
-        collapse / expand its subtree</div>`;
-    el.appendChild(p);
-  },
-  update() {},
-  destroy() {},
-};
-
-/** the open graphs — the rail's own strip, standing ABOVE the
- *  tree. The home tab (the goal's whole graph) stands first and
- *  never closes; every "open graph" pushes a WORLD — the node
- *  and everything beneath it — its hub's name on the row, the
- *  literature section's own dot enumerating it. One world is
- *  active at a time: its row wears the same "you are here"
- *  wash as the picked tree row. The others close by the pane's
- *  own strip law — the neighbor takes the focus */
 export const GraphTabsWidget = {
-  meta: { name: "classic/graph-tabs", kind: "Widget" },
+  meta: { name: "graph-tabs", kind: "Widget" },
 
   mount(el, ctx) {
     this.ctx = ctx;
     el.insertAdjacentHTML("beforeend",
-      `<div class="panel graphs-panel">
+      `<div class="graphs-panel">
          <h3>graphs</h3>
          <div class="graph-tabs"></div>
        </div>`);

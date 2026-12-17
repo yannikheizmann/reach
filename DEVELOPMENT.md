@@ -73,11 +73,11 @@ not part of this public handoff.
 - `webapp/layouts/radial.js`: radial placement and overlap diagnostics.
 - `webapp/layouts/compact.js`: dense depth bands with a uniform primary pitch,
   adaptive sibling lanes, and parent-centered tidy-tree contour merging.
-- `webapp/stylepacks/codex/renderer.js`: default SVG viewer; reuses geometry
+- `webapp/ui/renderer.js`: default SVG viewer; reuses geometry
   and elements, culls offscreen drawing, and clips long reference curves.
-- `webapp/stylepacks/codex/curves.js`: exact quadratic slicing/arc-length
+- `webapp/ui/curves.js`: exact quadratic slicing/arc-length
   helpers that retain the dash phase of clipped reference curves.
-- `webapp/stylepacks/codex/theme.js`: palette and the shared family sampler.
+- `webapp/ui/theme.js`: palette and the shared family sampler.
   Repeated small-graph hues must retain their light/dark distinction; canvas
   and the `?colors=1` inspector must use the same sampler.
 

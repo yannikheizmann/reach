@@ -1,5 +1,5 @@
 /**
- * stylepacks/codex/profiles — color profiles.
+ * ui/profiles — color profiles.
  *
  * A profile is PURE DATA and fixes every color of the view: the
  * canvas vars, the hub (center), one entry per node kind, and the
@@ -8,29 +8,40 @@
  * changes. Add a new profile by adding an object here.
  *
  * reachWeb — the palette of the reach website (website/styles.css):
- *   ink #2A0000, cream #FFEAA5, cream-text #FFF7E0, rose #DA8C8C,
- *   mint #CAE9CA, mint-deep #2E6B46, mauve #B9A9A9, ink-3 #A39090;
- *   direction blue added for the graph view.
+ *   ink #2A0000, ink-2 #6F5252, ink-3 #A39090, rose #DA8C8C,
+ *   cream #FFEAA5; mint-deep #2E6B46 and direction blue added for
+ *   the graph view.
  */
+// the reach palette: each base literal is named once here; every
+// alias, derived token (style.css :root), and canvas colour follows
+const INK = "#2A0000";
+const INK_2 = "#6F5252";
+const INK_3 = "#A39090";
+const WHITE = "#FFFFFF";
+const CREAM = "#FFEAA5";
+const ROSE = "#DA8C8C";
+const rgba = (hex, a) => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+};
+const INK_LINK = rgba(INK, .28);
+
 export const reachWeb = {
   name: "reach-web",
   vars: {                       // page-level CSS variables
-    "--bg": "#FFFFFF",          // paper
-    "--bg-panel": "#FFFFFF",
-    "--bg-inset": "#FFF7E0",    // cream-text, as an inset tint
-    "--border": "#2A0000",      // ink rules, as on the website
-    "--border-soft": "rgba(42, 0, 0, 0.16)",
-    "--fg": "#2A0000",          // ink
-    "--fg-2": "#6F5252",        // ink-2
-    "--fg-dim": "#A39090",      // ink-3
-    "--accent": "#2A0000",
-    "--accent-2": "#6F5252",
-    "--cream": "#FFEAA5",
-    "--rose": "#DA8C8C",        // the reach accent (website --rose)
-    "--signal": "#E5482D",      // the signal red (brand accent)
-    "--shadow": "0 6px 20px rgba(42, 0, 0, .12)",
-    "--shadow-side": "6px 0 24px rgba(42, 0, 0, .10)",
-    "--shadow-side-l": "-6px 0 24px rgba(42, 0, 0, .10)",
+    "--bg": WHITE,              // paper
+    "--bg-panel": WHITE,
+    "--border": "var(--fg)",    // ink rules, as on the website
+    "--fg": INK,                // ink
+    "--fg-2": INK_2,            // ink-2
+    "--fg-dim": INK_3,          // ink-3
+    "--accent": "var(--fg)",
+    "--accent-2": "var(--fg-2)",
+    "--cream": CREAM,
+    "--rose": ROSE,             // the reach accent (website --rose)
+    "--shadow": "0 6px 20px var(--ink-soft)",
+    "--shadow-side": "6px 0 24px var(--ink-soft)",
+    "--shadow-side-l": "-6px 0 24px var(--ink-soft)",
     "--font": "Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif",
     "--ui": "-apple-system, BlinkMacSystemFont, 'Segoe UI', " +
             "Roboto, 'Helvetica Neue', Arial, sans-serif",
@@ -50,8 +61,8 @@ export const reachWeb = {
                                 // the reach mark centered ABOVE the
                                 // goal text, edges start at the
                                 // stack's extent + edgeGap
-    text: "#2A0000",            // goal text in ink
-    mark: "#2A0000",            // small dark red reach logo
+    text: INK,                  // goal text in ink
+    mark: INK,                  // small dark red reach logo
     markR: 26,                  // logo radius in px (above the title)
     edgeGap: 10,                // margin the edges keep from the text
   },
@@ -79,10 +90,10 @@ export const reachWeb = {
   // its glyph draws white on, and its plain circles everywhere
   kind: {
     direction:          { fill: "#A9C4E5", text: "#1F3B63", label: "research" },
-    literature:         { fill: "#2E6B46", text: "#FFF7E0", label: "literature" },
-    video:              { fill: "#7B2E33", text: "#FFF7E0", label: "videos" },
-    note:               { fill: "#3F5A6B", text: "#FFF7E0", label: "notes" },
-    default:            { fill: "#A39090", text: "#2A0000", label: "other" },
+    literature:         { fill: "#2E6B46", text: WHITE, label: "literature" },
+    video:              { fill: "#7B2E33", text: WHITE, label: "videos" },
+    note:               { fill: "#3F5A6B", text: WHITE, label: "notes" },
+    default:            { fill: INK_3, text: INK, label: "other" },
   },
   // SHAPE = kind: rect (soft corners), circle
   shape: {
@@ -91,7 +102,7 @@ export const reachWeb = {
     default: "rect",
   },
   link: {
-    color: "rgba(42, 0, 0, 0.28)",      // tree connectors
-    crossColor: "rgba(42, 0, 0, 0.32)",
+    color: INK_LINK,                    // tree connectors
+    crossColor: INK_LINK,               // cross arcs: one ink link tone
   },
 };

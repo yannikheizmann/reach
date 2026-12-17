@@ -1,5 +1,5 @@
 /**
- * stylepacks/minimal — pdfThumb: the shelf's page preview.
+ * ui/pdfthumb — pdfThumb: the shelf's page preview.
  *
  * A GoodNotes-exported PDF's first page, rendered for its card and cached
  * per url (a shelf re-rendering after a tab round-trip costs

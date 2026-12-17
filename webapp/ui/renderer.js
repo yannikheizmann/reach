@@ -1,5 +1,5 @@
 /**
- * stylepacks/codex — Renderer: plain SVG, no dependencies.
+ * ui/renderer — Renderer: plain SVG, no dependencies.
  * Positions come from the registered Layouter (layouts/radial.js);
  * colors come from the color profile via the Theme. This file only
  * draws: swung tree connectors, faint cross-links, boxed nodes with
@@ -10,9 +10,9 @@
  * sized; nodes grow to fit their content. This holds for any
  * project, any title length.
  */
-import { md } from "../../kernel/md.js";
-import { fitClamp } from "../../kernel/cardfit.js";
-import { kinds, hueKey } from "../../core/kinds.js";
+import { md } from "../kernel/md.js";
+import { fitClamp } from "../kernel/cardfit.js";
+import { kinds, hueKey } from "../core/kinds.js";
 import { quadraticLength, quadraticSlice, quadraticViewport } from "./curves.js";
 const esc = (s) => String(s).replace(/[&<>"]/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -27,7 +27,7 @@ const attr = (el, key, value) => {
 };
 
 export const Renderer = {
-  meta: { name: "codex/svg", kind: "Renderer" },
+  meta: { name: "svg", kind: "Renderer" },
 
   mount(el, ctx) {
     this.ctx = ctx;
@@ -161,34 +161,6 @@ export const Renderer = {
     return sh === "circle"
       ? { w: t.chip.thick + 2, h: t.chip.thick + 2 }
       : { w: t.chip.len, h: t.chip.thick };
-  },
-
-  /** legend: one row per kind actually in view */
-  _legend(inView) {
-    const t = this.t, P = t.profile;
-    const sw = (body) =>
-      `<svg width="30" height="18" viewBox="-15 -9 30 18">${body}</svg>`;
-    const shape = (ns, w, h) => {
-      const rx = ns.shape === "square" ? 0
-        : ns.shape === "rect" ? t.box.radius : h / 2;
-      return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}"
-        rx="${rx}" fill="${ns.kc.fill}"/>`;
-    };
-    const kinds = [...inView.kind.values()].map(ns => {
-      if (ns.kc.label === "research") {   // strands: the defined ramp
-        const R = t.profile.family.ramp;
-        return `<li>${sw(`<defs><linearGradient id="fgrad" x1="0" y1="0"
-          x2="1" y2="0">${R.map((c, i) =>
-          `<stop offset="${+(i / (R.length - 1)).toFixed(3)}"
-            stop-color="${c}"/>`).join("")}</linearGradient></defs>
-          <rect x="-13" y="-9" width="26" height="18" rx="3"
-          fill="url(#fgrad)"/>`)}research strands</li>`;
-      }
-      const round = ns.shape === "circle";
-      return `<li>${sw(shape(ns, round ? 13 : 24, 13))}${esc(ns.kc.label)}</li>`;
-    });
-    // the legend shows kinds only
-    return `<section><h4>Kind</h4><ul>${kinds.join("")}</ul></section>`;
   },
 
   supportsLayout() { return false; },   // positions: Layouter slot
@@ -358,21 +330,29 @@ export const Renderer = {
     const chain = lit;
     const query = sHits;
     const staged = chain.size || (query && query.size);
+    // a special bundle rides its owner: laid satellites carry
+    // their owner in P, while a hub's own specials are outside
+    // the radial layout and ride the hub itself
+    const satOwner = (id) => {
+      const p = P[id];
+      if (p && p.sat && p.owner != null) return p.owner;
+      if (!p && kinds.bundleOf(id)) return m.parent(id) || null;
+      return null;
+    };
     const dimOf = (id) => {
       if (!staged) return 1;             // no stage at all: no dim
       if (chain.has(id) || (query && query.has(id))) return 1;
-      const p = P[id];
-      if (p && p.sat && p.owner != null &&
-          (chain.has(p.owner) ||
-            (query && query.has(p.owner)))) return 1;
+      const o = satOwner(id);
+      if (o != null && (chain.has(o) ||
+          (query && query.has(o)))) return 1;
       return DIM;
     };
     // the edge speaks the CHAIN alone — never the query
     const edgeOf = (id) => {
       if (!staged) return 1;
       if (chain.has(id)) return 1;
-      const p = P[id];
-      if (p && p.sat && p.owner != null && chain.has(p.owner)) return 1;
+      const o = satOwner(id);
+      if (o != null && chain.has(o)) return 1;
       return DIM;
     };
     // a node's own strength: the spine OR a surfaced reference —
@@ -381,8 +361,8 @@ export const Renderer = {
     const dimNodeOf = (id) => {
       if (dimOf(id) === 1) return 1;
       if (xlit.has(id)) return 1;
-      const p = P[id];
-      if (p && p.sat && p.owner != null && xlit.has(p.owner)) return 1;
+      const o = satOwner(id);
+      if (o != null && xlit.has(o)) return 1;
       return DIM;
     };
     // no depth fade: the camera is the reader's, every ring is
@@ -406,7 +386,7 @@ export const Renderer = {
     this.extentAt = {};
 
     // ---- the hub first: its radius feeds the fit and the trunks ----
-    const hub = this._hub(m, P, selN, hubId);
+    const hub = this._hub(m, P, selN, hubId, visible);
     this.hubR = hub.r;
     const cross = [], tree = [], boxes = [];
     this.extent = hub.r + t.label.gap;
@@ -663,7 +643,6 @@ export const Renderer = {
 
     // ---- pass 3: draw the boxes at the ends of their paths ----
     // fill = kind, shape = kind
-    const inView = { kind: new Map() };
     const theta = (this.rot || 0) * 180 / Math.PI;   // the turn, degrees
     const labs = [];   // label writer's source: base angle + spot of
     //                    every box, so the turn's flip can be
@@ -672,7 +651,6 @@ export const Renderer = {
       const { n, p, lines, w, h, deg, sel, size } = pd;
       const ns = t.nodeStyle(m, n.id);
       const kc = famTint.get(n.id) || ns.kc;
-      inView.kind.set(kc.label, ns);
       // the graph has TURNED for the selection — a node whose
       // label would go past the vertical on screen flips around:
       // the box is symmetric, so it keeps its exact footprint
@@ -696,7 +674,6 @@ export const Renderer = {
       const stride = 19 * 2.15 + 1.5;
       const badges = row.map((s, i, all) => {
         const ns2 = t.nodeStyle(m, s.id);
-        inView.kind.set(ns2.kc.label, ns2);
         // the lift survives selection: the selected node's badges
         // (or the selected badge itself) stay presented as long
         // as the selection lasts — baked, not a hover fling
@@ -814,12 +791,6 @@ export const Renderer = {
           `<tspan x="0" y="${f(y0 + i * lh + size * .35)}">${esc(l)}</tspan>`
         ).join("")}</text>${halo}${badges}</g>`);
     }
-    // the legend is the codex-legend sidebar widget — the
-    // renderer owns its content because it knows what is in view
-    const leg = this.ctx.app.registry.widgets()
-      .find(w => w.meta && w.meta.name === "codex-legend");
-    leg?.setContent(this._legend(inView));
-
     // Resolve the camera while the old/empty SVG is still in place.
     // Reading the container after inserting a large unculled drawing
     // makes WebKit lay out the entire offscreen corpus before first paint.
@@ -850,7 +821,7 @@ export const Renderer = {
         box: dims.has(id) ? el.querySelector(":scope > rect") : null,
         text: dims.has(id) ? el.querySelector(":scope > text") : null,
         hit: !!el.querySelector(":scope > rect.hit-box"),
-        halo: dims.has(id) ? el.querySelector(":scope > g.badge-halo") : null,
+        halo: el.querySelector(":scope > g.badge-halo"),
         dims: dims.get(id),
       }));
       this._treeEls = [...this.g.querySelectorAll("path[data-to]")];
@@ -976,7 +947,16 @@ export const Renderer = {
       // A redraw used to discard the hover overlay. Drop it here too,
       // restoring the baked selection/query state without DOM churn.
       if (el.style.opacity) el.style.opacity = "";
-      if (!d && !badge) continue;       // the hub has no baked dimmer
+      if (!d && !badge) {               // the hub has no baked dimmer
+        if (item.halo) {
+          let on = id === selN;
+          for (const c of el.children)
+            if (c.classList.contains("badge") &&
+                c.getAttribute("data-id") === selN) on = true;
+          el.classList.toggle("halo-on", on);
+        }
+        continue;
+      }
       const opacity = dimNodeOf(id);
       if (d || badge) el.classList.toggle("dim", opacity < 1);
       if (!badge) {
@@ -1070,7 +1050,7 @@ export const Renderer = {
    *  either. The hub "radius" is the stack's extent plus the
    *  small gap the edges keep from the text; trunks leave
    *  exactly there. */
-  _hub(m, P, sel, hubId) {
+  _hub(m, P, sel, hubId, visible) {
     const t = this.t, root = m.get(hubId || m.rootId());
     const lh = t.label.rootSize * 1.25;
     const lines = this.wrap(root.title, t.label.rootWidth,
@@ -1083,9 +1063,32 @@ export const Renderer = {
     const top = -stackH / 2;
     const markCY = top + markR;
     const titleCY = top + 2 * markR + gap + th / 2;
+    const rowY = titleCY + th / 2;            // the title's underside
+    // the hub's own special bundles — the radial layout keeps
+    // them out of its rings, so they ride the hub as the same
+    // crown dots, mirrored beneath its name
+    const BK = new Set(t.radial.badgeKinds || []);
+    const special = m.children(root.id)
+      .map(id => m.get(id))
+      .filter(n => n && BK.has(n.kind) &&
+        (!visible || visible.has(n.id)))
+      .sort((a, b) => {
+        const ka = t.nodeStyle(m, a.id).kc.fill;
+        const kb = t.nodeStyle(m, b.id).kc.fill;
+        const [ha, la] = hueKey(ka), [hb, lb] = hueKey(kb);
+        return ha - hb || la - lb;
+      });
+    const stride = 19 * 2.15 + 1.5;
+    const dotD = t.chip.thick + 2;
+    const dotR = t.chip.thick / 2 + 1;
+    const badgeR = special.length
+      ? Math.hypot((special.length - 1) / 2 * dotD * .72 + dotR,
+        rowY + 12 + dotR)
+      : 0;
     const r = Math.max(                       // stack extent + edge gap
       Math.hypot(markR, Math.abs(markCY) + markR),
-      Math.hypot(tw / 2, Math.abs(titleCY) + th / 2))
+      Math.hypot(tw / 2, Math.abs(titleCY) + th / 2),
+      badgeR)
       + (t.hub.edgeGap ?? 8);
     const PETALS = [
       "M0 0L49.93 3.25C63.79 4.16 85.55 7.65 100.69 14.87A16.48 16.48 0 0 0 107.78 16.48C114.12 16.48 118 10.22 118 0C118 -10.22 114.12 -16.48 107.78 -16.48A16.48 16.48 0 0 0 100.69 -14.87C85.55 -7.65 63.79 -4.16 49.93 -3.25Z",
@@ -1102,11 +1105,45 @@ export const Renderer = {
     // through the title — no dead air between logo and text.
     // Fill nothing, hit all: the badge corridor's language
     const hw = Math.max(tw / 2, markR) + 4;
-    const svg = `<g data-id="${esc(root.id)}" style="cursor:pointer">
+    const selRoot = sel === root.id;
+    const shown = selRoot || special.some(s => s.id === sel);
+    const badges = special.map((s, i, all) => {
+      const kc = t.nodeStyle(m, s.id).kc;
+      const lifted = selRoot || sel === s.id;
+      const one = all.length > 1 ? i - (all.length - 1) / 2 : 0;
+      const rest = one * dotD * .72;
+      const apart = one * stride;
+      const sx = Math.min(-9.5, rest - apart - 9.5);
+      const sw = Math.max(19, Math.abs(rest - apart) + 19);
+      return `<g data-id="${esc(s.id)}"` +
+        ` class="badge below${lifted ? " lift" : ""}"` +
+        `${all.length > 1 ? ' data-pair=""' : ""}` +
+        ` style="--bx:${f(shown ? 0 : rest - apart)}px;--bxa:0px">` +
+        `<g transform="translate(0,${f(rowY)})">` +
+        `<rect class="badge-stem" x="${f(sx)}" y="0" width="${f(sw)}"` +
+        ` height="21"/>` +
+        `<g class="badge-dot">` +
+        `${all.length > 1 ? "" :
+          `<rect class="badge-bar" x="${f(-20.425)}" y="${f(19.575)}"` +
+          ` width="40.85" height="40.85" rx="20.425"/>`}` +
+        `<circle cx="${f(apart)}" cy="40"` +
+        ` r="${f(dotR * 2.15)}" fill="${esc(kc.fill)}"/>` +
+        `</g></g></g>`;
+    }).join("");
+    const half = (special.length - 1) / 2 * stride + 20.425;
+    const halo = special.length > 1
+      ? `<g class="badge-halo"><rect x="${f(-half)}"` +
+        ` y="${f(rowY + 40 - 20.425)}" width="${f(2 * half)}"` +
+        ` height="40.85" rx="20.425"/></g>`
+      : "";
+    const pairShown = special.length > 1 &&
+      (selRoot || special.some(s => s.id === sel));
+    const svg = `<g data-id="${esc(root.id)}"` +
+      `${pairShown ? ' class="halo-on"' : ""} style="cursor:pointer">
       <circle class="hub-hit" cx="0" cy="${f(markCY)}" r="${f(markR + 4)}"
         fill="none" pointer-events="all"/>
       <rect class="hub-hit" x="${f(-hw)}" y="${f(markCY)}"
-        width="${f(2 * hw)}" height="${f(titleCY + th / 2 + 4 - markCY)}"
+        width="${f(2 * hw)}" height="${f(rowY + 4 - markCY)}"
         fill="none" pointer-events="all"/>
       <text text-anchor="middle" font-weight="${f(t.label.rootWeight)}"
         font-family="${esc(t.label.rootFont)}"
@@ -1115,7 +1152,7 @@ export const Renderer = {
           + t.label.rootSize * .32)}">${esc(l)}</tspan>`).join("")}</text>
       <g fill="${t.hub.mark}"
         transform="translate(0,${f(markCY)}) scale(${sc.toFixed(4)})">
-        ${petals}</g></g>`;
+        ${petals}</g>${halo}${badges}</g>`;
     return { r, svg };
   },
 
@@ -1532,9 +1569,11 @@ export const Renderer = {
       const S = app.state.search;
       const m0 = app.state.model;
       const PP0 = (this.layout && this.layout.nodes) || {};
-      if (id && PP0[id] && PP0[id].sat &&
-          kinds.bundleOf(id))
-        id = PP0[id].owner != null ? PP0[id].owner : id;
+      if (id && kinds.bundleOf(id)) {
+        const p = PP0[id];
+        if (p && p.sat) id = p.owner != null ? p.owner : id;
+        else if (!p) id = m0.parent(id) || id;
+      }
       id = id && S.hits && S.hits.has(id) ? id : null;
     }
     if (this._hovId === id) return;
@@ -1542,10 +1581,14 @@ export const Renderer = {
     if (!app) return;
     const m = app.state.model;
     const PP = (this.layout && this.layout.nodes) || {};
-    // hovering a special badge feels like hovering its owner
-    if (id && PP[id] && PP[id].sat &&
-        kinds.bundleOf(id))
-      id = PP[id].owner != null ? PP[id].owner : id;
+    // hovering a special badge feels like hovering its owner —
+    // laid satellites carry their owner, a hub's own specials
+    // are outside the layout and ride the hub itself
+    if (id && kinds.bundleOf(id)) {
+      const p = PP[id];
+      if (p && p.sat) id = p.owner != null ? p.owner : id;
+      else if (!p) id = m.parent(id) || id;
+    }
     // the hover card rides the same resolution the lit language
     // settled: a badge tells its owner's story, a node its own
     this._cardShow(id);

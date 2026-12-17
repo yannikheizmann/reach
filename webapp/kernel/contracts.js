@@ -7,9 +7,8 @@
  *   2. these interface definitions, which every visualization-side
  *      module must satisfy to be registrable.
  *
- * This file contains NO implementation and NO styling. A "style
- * pack" is a coherent set of implementations for these interfaces;
- * the shipped one is stylepacks/classic/. Swap any module via
+ * This file contains NO implementation and NO styling. The concrete
+ * implementations live in ui/ and layouts/ and are registered in
  * config.js without touching the kernel or the core model.
  *
  * Conformance is checked at registration time: every module must

@@ -1,5 +1,5 @@
 /**
- * stylepacks/minimal — DetailPanel: a reading surface with
+ * ui/detail — DetailPanel: a reading surface with
  * browser-like navigation. A chrome bar at the top carries the
  * back/forward arrows and the open tabs, each with its own
  * history. Clicking a link (or a canvas node) navigates the
@@ -12,10 +12,10 @@
  * tab's).
  */
 import { createPdfView, pdfTextOf } from "./pdfview.js";
-import { md } from "../../kernel/md.js";
-import { fitClamp } from "../../kernel/cardfit.js";
-import { scopeWording, scopeMount, scopeCard } from "../../kernel/findbar.js";
-import { kinds, hueKey } from "../../core/kinds.js";
+import { md } from "../kernel/md.js";
+import { fitClamp } from "../kernel/cardfit.js";
+import { scopeWording, scopeMount, scopeCard } from "../kernel/findbar.js";
+import { kinds, hueKey } from "../core/kinds.js";
 import { pdfThumb } from "./pdfthumb.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
@@ -72,7 +72,7 @@ const OPEN_BY_DEFAULT = new Set(["summary", "citations", "connections", "pdf",
   "Folders", "Notes"]);
 
 export const DetailPanel = {
-  meta: { name: "minimal/sheet", kind: "DetailPanel" },
+  meta: { name: "sheet", kind: "DetailPanel" },
 
   mount(el, ctx) {
     this.el = el;
@@ -130,6 +130,21 @@ export const DetailPanel = {
     this._locBtn.addEventListener("click", () => this._locate());
     this._sections = el.querySelector(".detail-sections");
     this._inner = el.querySelector(".detail-inner");
+    // the pane's side margins sit outside the reading scroller:
+    // a wheel over that bare ground still drives the page scroll,
+    // so the reader can pass a full-height PDF frame from the
+    // margin as well as over the page itself
+    el.addEventListener("wheel", (ev) => {
+      if (ev.defaultPrevented || ev.ctrlKey || ev.target !== el) return;
+      const inner = this._inner;
+      if (!inner) return;
+      const step = ev.deltaMode === 1 ? ev.deltaY * 16
+        : ev.deltaMode === 2 ? ev.deltaY * inner.clientHeight
+        : ev.deltaY;
+      if (!step) return;
+      inner.scrollTop += step;
+      ev.preventDefault();
+    }, { passive: false });
     // one delegated listener drives every fold rendered into
     // the sections (literature, connections, the pdf); every
     // fold remembers the visitor's last say per node, so
@@ -2598,8 +2613,8 @@ export const DetailPanel = {
       const dy = lines.map((_, i) => (i - mid) * lh + base);
       core = `<g class="lit-core edge-link" data-id="${esc(owner)}"` +
         ` style="--core-fill:${fam ? fam.fill :
-          isHub ? "color-mix(in srgb, var(--fg) 14%, var(--bg))"
-            : "#555"}${isHub ? ";--core-hi:rgba(42, 0, 0, .45)" : ""}">` +
+          isHub ? "var(--ink-tint)" : "#555"}` +
+        `${isHub ? ";--core-hi:var(--ink-link)" : ""}">` +
         `<rect class="lit-coreb" x="${(-w / 2).toFixed(1)}"` +
         ` y="${-h / 2}" width="${w.toFixed(1)}" height="${h}"` +
         ` rx="8"/>` +
@@ -2616,7 +2631,7 @@ export const DetailPanel = {
     const defs = `<defs><marker id="lit-arrow" viewBox="0 0 10 10"` +
       ` refX="10" refY="5" markerWidth="6.5" markerHeight="6.5"` +
       ` orient="auto"><path d="M0,0L10,5L0,10z"` +
-      ` fill="rgba(42, 0, 0, .28)"/></marker></defs>`;
+      ` fill="var(--ink-link)"/></marker></defs>`;
     // the graph speaks its kind's own ink — the same registry
     // color the kind wears everywhere — through one variable
     // the CSS reads: literature's green, a videos bundle's red
@@ -2853,12 +2868,12 @@ export const DetailPanel = {
       // the same brown the sidepane chevrons and the search
       // bars' buttons speak, never a grey wash
       const hi = fam ? darker(fam.fill)
-        : isRoot ? "rgba(42, 0, 0, .45)"
+        : isRoot ? "var(--ink-link)"
         : darker(kc.fill);
       const frameStyle = fam
         ? `--frame:${fam.fill}`
         : isRoot
-          ? `--frame:color-mix(in srgb, var(--fg) 14%, var(--bg))`
+          ? `--frame:var(--ink-tint)`
           : `--frame:color-mix(in srgb, ${kc.fill} 15%, transparent)`;
       // the strand starts clear of whatever sits mid-fold: the
       // dot (radius 4) gets its 2 units of air, the mark's
