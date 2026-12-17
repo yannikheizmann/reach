@@ -18,6 +18,7 @@
    for bars and frames; rose/cream each keep their own soft and hit. */
 :root {
   --ink-wash: color-mix(in srgb, var(--fg) 5%, transparent);
+  --ink-wash-ground: color-mix(in srgb, var(--fg) 5%, var(--bg));
   --ink-tint: color-mix(in srgb, var(--fg) 14%, var(--bg-panel));
   --ink-soft: color-mix(in srgb, var(--fg) 14%, transparent);
   --ink-link: color-mix(in srgb, var(--fg) 28%, transparent);
@@ -209,11 +210,11 @@ body {
 .find-toggle:hover, .home-toggle:hover { color: var(--fg); }
 .find-toggle { top: 18px; height: 54px; }
 .home-toggle { top: calc(18px + 54px + 4px); height: 44px; }
-/* the view door stands beside the locus on the same row — two
-   bare icons, the glass's own width apart: the crown's second
-   seat. It opens the other shape of the same graph; the glyph
-   shows the destination, the hover card names it */
-.layout-toggle { top: calc(18px + 54px + 4px); right: 74px;
+/* the view door sits in the crown's icon column, beneath the
+   locus — the next bare icon in the stack. It opens the other
+   shape of the same graph; the glyph shows the destination, the
+   hover card names it */
+.layout-toggle { top: calc(18px + 54px + 4px + 44px + 4px); right: 22px;
   height: 44px; position: absolute; z-index: 4;
   display: flex; align-items: center; justify-content: center;
   padding: 0; width: 44px; border: none; background: none;
@@ -264,7 +265,7 @@ body {
    mid-flight, gliding to where the explanation has gone */
 .session-follow {
   position: absolute; right: 22px; z-index: 4;
-  top: calc(18px + 54px + 4px + 44px + 4px);
+  top: calc(18px + 54px + 4px + 44px + 4px + 44px + 4px);
   display: flex; align-items: center; justify-content: center;
   padding: 0; width: 44px; height: 44px;
   border: none; background: none;
@@ -533,7 +534,7 @@ body {
    group and lights with the row (below) */
 #app-canvas .badge-bar {
   opacity: 0; pointer-events: all;
-  fill: var(--ink-wash); stroke: var(--ink-soft);
+  fill: var(--ink-wash-ground); stroke: var(--ink-soft);
   stroke-width: .5;
   transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
 #app-canvas g.badge.lift .badge-bar { opacity: 1; }
@@ -550,7 +551,7 @@ body {
 #app-canvas .badge-halo { pointer-events: none; }
 #app-canvas .badge-halo rect {
   opacity: 0; pointer-events: none;
-  fill: var(--ink-wash); stroke: var(--ink-soft);
+  fill: var(--ink-wash-ground); stroke: var(--ink-soft);
   stroke-width: .5;
   transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
 #app-canvas g.halo-on .badge-halo rect { opacity: 1; pointer-events: all; }
@@ -1935,13 +1936,11 @@ button.note-crumb:hover {
     top: calc(14px + clamp(34px, 9vw, 46px) + 4px);
     right: 16px; height: clamp(34px, 9vw, 46px);
   }
-  /* the view door rides the locus's row on the phone too, one
-     button-width to its left */
+  /* the view door rides the same icon column under the locus
+     on the phone too */
   .layout-toggle {
-    top: calc(14px + clamp(34px, 9vw, 46px) + 4px);
-    /* the locus keeps its fixed 44px width on the phone; this
-       door sits one button and one breath to its left */
-    right: calc(16px + 44px + 4px);
+    top: calc(14px + 2 * clamp(34px, 9vw, 46px) + 8px);
+    right: 16px;
     height: clamp(34px, 9vw, 46px);
   }
   .layout-toggle svg {
@@ -1955,7 +1954,7 @@ button.note-crumb:hover {
   /* the follow button rides the same column, a breath under the
      locus, at the phone's own height and icon scale */
   .session-follow {
-    top: calc(14px + 2 * clamp(34px, 9vw, 46px) + 8px);
+    top: calc(14px + 3 * clamp(34px, 9vw, 46px) + 12px);
     right: 16px; height: clamp(34px, 9vw, 46px);
   }
   .session-follow svg {

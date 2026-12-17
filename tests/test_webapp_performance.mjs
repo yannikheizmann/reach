@@ -185,16 +185,53 @@ test('layered view stacks depths, centers parents and clears measured boxes', ()
     const xs = kids.map(q => q.x).sort((a, b) => a - b);
     assert.ok(Math.abs(n.x - (xs[0] + xs.at(-1)) / 2) < 1e-9,
       id + ' is not centered over its children');
-  }
-  for (const row of byDepth.values()) {
-    const boxes = row.map(([id, n]) => ({ id, n, size: sizes.get(id) }))
-      .sort((a, b) => a.n.x - b.n.x);
-    for (let i = 1; i < boxes.length; i++) {
-      const a = boxes[i - 1], b = boxes[i];
-      assert.ok((b.n.x - b.size.w / 2) - (a.n.x + a.size.w / 2) > 0,
-        `${a.id} overlaps ${b.id}`);
+    const ordered = kids.slice().sort((a, b) => a.x - b.x);
+    const local = ordered[0].lanes;
+    const period = 2 * (local - 1);
+    for (let i = 0; i < ordered.length; i++) {
+      const step = local > 1 ? i % period : 0;
+      const want = local > 1 && step > local - 1 ? period - step : step;
+      assert.equal(ordered[i].level, want,
+        id + ' children do not alternate through sublevels');
     }
   }
+  assert.ok(layout.diag.layers.some(layer => layer.lanes > 1),
+    'dense layers do not use sublevels');
+  assert.ok(research.some(([, n]) => n.level > 0),
+    'no node sits on a deeper sublevel');
+  assert.equal(layout.overlaps, 0);
+  const boxes = research.map(([id, n]) => ({ id, n, size: sizes.get(id) }));
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    const xOverlap = Math.min(a.n.x + a.size.w / 2, b.n.x + b.size.w / 2) -
+      Math.max(a.n.x - a.size.w / 2, b.n.x - b.size.w / 2);
+    const yOverlap = Math.min(a.n.y + a.size.h / 2, b.n.y + b.size.h / 2) -
+      Math.max(a.n.y - a.size.h / 2, b.n.y - b.size.h / 2);
+    assert.ok(xOverlap <= 0.5 || yOverlap <= 0.5,
+      `${a.id} overlaps ${b.id}`);
+  }
+  // top-level families keep disjoint vertical columns
+  const family = (id) => id.split('/').slice(0, 2).join('/');
+  const columns = new Map();
+  for (const [id, n] of research) {
+    if (id === '.') continue;
+    const top = family(id);
+    const box = columns.get(top) || { left: Infinity, right: -Infinity };
+    const w = sizes.get(id).w / 2;
+    box.left = Math.min(box.left, n.x - w);
+    box.right = Math.max(box.right, n.x + w);
+    columns.set(top, box);
+  }
+  const spans = [...columns.entries()].sort((a, b) => a[1].left - b[1].left);
+  for (let i = 1; i < spans.length; i++)
+    assert.ok(spans[i][1].left > spans[i - 1][1].right,
+      `${spans[i - 1][0]} and ${spans[i][0]} overlap columnwise`);
+  const flat = Layouter.compute(model, state, {
+    ...args, options: { ...args.options,
+      layered: { ...args.options.layered, maxLevels: 1 } } });
+  assert.ok(flat.diag.layers.every(layer => layer.lanes === 1));
+  assert.ok(layout.bounds.width < flat.bounds.width - 1,
+    'sublevels do not narrow the widest fan');
   for (const n of Object.values(layout.nodes)) {
     assert.ok(Number.isFinite(n.x) && Number.isFinite(n.y));
     if (n.sat) assert.equal(n.a, 0);

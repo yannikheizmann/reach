@@ -339,7 +339,7 @@ export class App {
     homeT.addEventListener("click", () => this.renderer._homeGesture());
     this._els.canvas.appendChild(homeT);
     this._homeT = homeT;
-    // the view's own door, beside the locus: the same bare-icon
+    // the view's own door, under the locus: the same bare-icon
     // dialect the glass and the locus speak, wearing the glyph
     // of the view it OPENS. The switch is the app's view state,
     // not a new surface: the hash carries it (view=layers) and
@@ -448,8 +448,9 @@ export class App {
       arr.forEach((x, i) => { x.pos = i; });
     }
     // child-ring spread per node: the distinct rings its research
-    // children occupy (layout contract: at most 2 = one layer's two
-    // stagger sublevels; the layered view gives every depth one y)
+    // children occupy (layout contract: at most 2 in the radial
+    // view; the layered view may use several sublevels in one depth,
+    // each with its own y)
     const childRings = {};
     for (const row of rows) {
       const rings = [...new Set(row.researchChildren
@@ -3547,9 +3548,14 @@ export class App {
     }
     this.state.layoutMode = next;
     if (this.renderer) {
-      this.renderer.rot = 0;
-      this.renderer.runLayout();
-      this.renderer._forceFit = true;
+      const r = this.renderer;
+      r._handoff = r._captureHandoff();
+      r.rot = 0;
+      r.runLayout();
+      r._forceFit = true;
+      r._snap = 1;
+      clearTimeout(r._fitT);
+      r._fitT = null;
     }
     if (this.renderer) this._update("layout");
     this._syncLayoutToggle();
@@ -3566,6 +3572,7 @@ export class App {
     b.setAttribute("aria-label", on ? "radial view" : "layered view");
     b.setAttribute("aria-pressed", String(on));
     b._hintTitle = on ? "radial view" : "layered view";
+    this._hintRefresh();
   }
 
   /** the URL mirrors the reader's two panes: #n=<id> the right

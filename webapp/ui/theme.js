@@ -193,7 +193,7 @@ export const Theme = {
       // the reader switches the view: clear air only; every layer
       // pitch and horizontal pitch is measured from the boxes
       layered: { layerGap: 120, siblingGap: 56, chipGap: 4,
-        attrGap: 18, badgeRoom: 70 },
+        attrGap: 18, badgeRoom: 70, maxLevels: 6 },
       // the boot framing: what the page opens on and what a
       // double click glides back to — the hub plus the first
       // ring. fitLayer: the deepest ring the frame is built

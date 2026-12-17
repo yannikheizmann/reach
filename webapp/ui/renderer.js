@@ -509,13 +509,13 @@ export const Renderer = {
           pd.badges = badges;
           grid = group.filter(s => !BK.has(s.n.kind));
           if (layered) {
-            // the layered crown: the same dots, hung above the
-            // box's right shoulder so the parent's edge enters
-            // the top center clear of them
-            pd.badgeX = pd.w / 2 - 18;
+            // the layered crown: the same dots, centered above
+            // the box's top edge; the tree edges below stay
+            // beneath them in the SVG's paint order
+            pd.badgeX = 0;
             for (const s of badges) {
               const p = s.p;
-              p.x = pa.x + pd.badgeX;
+              p.x = pa.x;
               p.y = pa.y - ha / 2 - 40;
               p.a = 0;
               p.r = 0;
@@ -778,7 +778,7 @@ export const Renderer = {
       // its own center (transform-origin), so the lift and grow
       // the pointer pass toggles stay purely visual
       const row = pd.badges || [];
-      // a layered crown hangs above the box's right shoulder
+      // a layered crown hangs centered above the box's top edge
       const bx = pd.badgeX || 0;
       // the presented row's stride: dot bar 19, grown 2.15 by
       // the lift, plus a breath between neighbors
@@ -972,8 +972,51 @@ export const Renderer = {
     //                        redraw; the next pointerover re-lights
     this._selId = selN || null;   // the hover pass
     //        must never unlift the selection's presented badges
-    this._cull(this._pv || { ...this.view, r: this.rot || 0 });
+    {
+      const view = this._pv || { ...this.view, r: this.rot || 0 };
+      this._updateZoomCross(view);
+      this._cull(view);
+    }
     this._laid = true;
+  },
+
+  /** At a close zoom, surface every cross-reference touching a
+   *  node currently in the viewport. The camera threshold follows
+   *  the page's home fit (three times its scale, capped at a
+   *  comfortable absolute scale) so dense and small graphs both
+   *  reach the reveal when the reader actually zooms in. */
+  _updateZoomCross(view) {
+    const els = this._crossEls;
+    if (!els || !els.length || !this.layout) return;
+    const P = this.layout.nodes || {};
+    const homeK = this._k > 0 ? this._k : view.k;
+    const zoomAt = Math.min(.8, homeK * 3);
+    const on = view.k >= zoomAt - 1e-9;
+    const fw = this._frame ? this._frame.width : 0;
+    const fh = this._frame ? this._frame.height : 0;
+    const c = Math.cos(view.r || 0), s = Math.sin(view.r || 0);
+    const seen = new Map();
+    const inView = (id) => {
+      if (seen.has(id)) return seen.get(id);
+      const p = P[id];
+      let ok = false;
+      if (p && fw > 0 && fh > 0) {
+        const x = view.x + view.k * (c * p.x - s * p.y);
+        const y = view.y + view.k * (s * p.x + c * p.y);
+        ok = x >= 0 && x <= fw && y >= 0 && y <= fh;
+      }
+      seen.set(id, ok);
+      return ok;
+    };
+    const sel = this._selId;
+    for (const el of els) {
+      const a = el.dataset.a, b = el.dataset.b;
+      const picked = !!(sel && (a === sel || b === sel));
+      const zoomed = on && (inView(a) || inView(b));
+      const show = picked || zoomed;
+      if (el._zoomShow !== zoomed) el._zoomShow = zoomed;
+      attr(el, "opacity", show ? null : "0");
+    }
   },
 
   /** Rendering only: retain the complete model, layout and SVG, but do
@@ -1119,12 +1162,11 @@ export const Renderer = {
     for (const el of this._crossEls) {
       el._fadeUntil = 0;
       if (el.style.opacity) el.style.opacity = "";
-      if (selN && (el.dataset.a === selN || el.dataset.b === selN))
-        attr(el, "opacity", null);
-      else attr(el, "opacity", "0");
     }
     this._hovId = null;
     this._selId = selN || null;
+    this._updateZoomCross(this._pv ||
+      { ...this.view, r: this.rot || 0 });
     // Replaced SVG elements used to land their baked opacities and
     // badge lifts immediately; only hover transitions animate. Keeping
     // elements must not accidentally animate a selection/search change.
@@ -1268,6 +1310,55 @@ export const Renderer = {
     return { r, svg };
   },
 
+  /** A free camera has no selected node to anchor a mode switch:
+   *  remember the world centre and its nearest nodes, so the same
+   *  neighbourhood can be framed again in the other layout. */
+  _captureHandoff() {
+    if (!this.layout || !this.layout.nodes || this._focus ||
+        this._atHome()) return null;
+    const view = this.view;
+    if (!view || !(view.k > 0)) return null;
+    const { width: w, height: h } = this.el.getBoundingClientRect();
+    if (!w || !h) return null;
+    const r = this.rot || 0, c = Math.cos(r), s = Math.sin(r);
+    const dx = (w / 2 - view.x) / view.k;
+    const dy = (h / 2 - view.y) / view.k;
+    const wx = c * dx + s * dy, wy = -s * dx + c * dy;
+    const anchors = [];
+    for (const [id, p] of Object.entries(this.layout.nodes)) {
+      if (!p || p.sat) continue;
+      const ddx = p.x - wx, ddy = p.y - wy;
+      anchors.push({ id, d2: ddx * ddx + ddy * ddy });
+    }
+    if (!anchors.length) return null;
+    anchors.sort((a, b) => a.d2 - b.d2);
+    return { k: view.k, anchors: anchors.slice(0, 6) };
+  },
+
+  /** Map a captured camera into the freshly laid-out world: the
+   *  nearest old nodes are the anchors, inverse-square weighted,
+   *  and the zoom scale carries over unchanged so the reader
+   *  lands at roughly the same neighbourhood and closeness. */
+  _handoffView(h, layout, cx, cy) {
+    const P = layout && layout.nodes;
+    if (!P) return null;
+    let sw = 0, nx = 0, ny = 0;
+    for (const a of h.anchors) {
+      const q = P[a.id];
+      if (!q || q.sat) continue;
+      const w = 1 / (a.d2 + 1);
+      sw += w; nx += q.x * w; ny += q.y * w;
+    }
+    if (!sw) return null;
+    // keep the reader's closeness, capped to the new view's own
+    // wheel ceiling so the next zoom tick never snaps back
+    const k = Math.min(h.k, (this._k || h.k) * 4);
+    const x = cx - k * (nx / sw);
+    const y = cy - k * (ny / sw);
+    const clamped = this._clampXY(x, y, k);
+    return { k, x: clamped.x, y: clamped.y, r: 0 };
+  },
+
   fit() {
     // a (re)fit means the world moved without the pointer: the
     // hover card lays down — the lit view's card dies with its
@@ -1297,7 +1388,12 @@ export const Renderer = {
     // the two armed boot fits
     if (snap && !this._track) this._snap--;
     const t = this.t, fx = t.fixed || {};
-    const fl = Math.max(1, fx.fitLayer || 1);
+    const baseLayer = Math.max(1, fx.fitLayer || 1);
+    const deepest = Object.keys(this.extentAt || {})
+      .reduce((m, k) => Math.max(m, +k), 0);
+    const fl = deepest > baseLayer
+      ? Math.max(baseLayer, Math.min(deepest, baseLayer + 1))
+      : baseLayer;
     const slack = ((t.radial && t.radial.ringGap) || 200)
       * (fx.fitSlack ?? .6);
     const fitR = Math.max(this.extentAt[fl] || 0, this.hubR * 2.2)
@@ -1363,9 +1459,14 @@ export const Renderer = {
       }
       if (this._focus)
         return this._setView({ k: this._k, x: w / 2, y: h / 2 }, !snap);
+      if (this._handoff) {
+        const h = this._handoff; this._handoff = null;
+        const mapped = this._handoffView(h, this.layout, cw / 2, band / 2);
+        if (mapped) return this._setView(mapped, !snap);
+      }
       const home = this._atHome();
       if (!this._laid || home || this._homeNow || fell || force)
-        this._setView(this._home);
+        this._setView(this._home, !snap);
       else
         this._setView({ k: this.view.k, x: this.view.x, y: this.view.y });
       return;
@@ -1410,6 +1511,11 @@ export const Renderer = {
     const kh = Math.min(hw, band) / (2 * fitR);
     this._k = kh;
     this._home = { k: kh, x: hw / 2, y: band / 2 };
+    if (this._handoff) {
+      const h = this._handoff; this._handoff = null;
+      const mapped = this._handoffView(h, this.layout, hw / 2, band / 2);
+      if (mapped) return this._setView(mapped, !snap);
+    }
     // the reader's camera is never recentered: a background
     // click (the deselect) keeps zoom, pan, AND turn exactly
     // where they are. The boot, a resize while at home, and the
@@ -1417,7 +1523,7 @@ export const Renderer = {
     // still frame the hub fit — and a fallen sheet on a small
     // screen returns the home its band pushed away
     if (!this._laid || home || this._homeNow || fell || force)
-      this._setView({ k: kh, x: hw / 2, y: band / 2 });
+      this._setView({ k: kh, x: hw / 2, y: band / 2 }, !snap);
     else
       this._setView({ k: this.view.k, x: this.view.x,
         y: this.view.y });
@@ -1645,6 +1751,7 @@ export const Renderer = {
     const D2R = 180 / Math.PI;
     const to = { x: v.x, y: v.y, k: v.k, r: this.rot || 0 };
     const tf = (s) => {
+      this._updateZoomCross(s);
       this._cull(s);
       this.g.setAttribute("transform",
         `translate(${f(s.x)},${f(s.y)}) scale(${s.k.toFixed(4)})` +
