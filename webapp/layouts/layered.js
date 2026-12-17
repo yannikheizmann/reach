@@ -102,6 +102,22 @@ export function layeredLayout(model, state, {
   const rows = Array.from({ length: deepest + 1 }, () => []);
   for (const rec of records.values()) rows[rec.depth].push(rec);
 
+  // Dense graphs keep their families side by side; instead of
+  // spreading horizontal air, each family's depth layers go
+  // deeper with more vertical sublevels, the layered counterpart
+  // of the radial view's local lanes
+  const wideMode = records.size > 350;
+  if (wideMode) {
+    for (let d = 1; d <= deepest; d++) {
+      let branch = null, fan = 0;
+      for (const rec of rows[d]) {
+        if (rec.branch !== branch) { branch = rec.branch; fan = 0; }
+        if (rec.rank === 0) fan++;
+        rec._fanIndex = fan - 1;
+      }
+    }
+  }
+
   const g = finite(gap) ? gap : 12;
   const maxTop = new Float64Array(deepest + 1);
   const maxBottom = new Float64Array(deepest + 1);
@@ -128,13 +144,52 @@ export function layeredLayout(model, state, {
     rowSpan[d] = Math.max(rowSpan[d], rec.leftHalf + rec.rightHalf + g);
   }
 
-  const maxLevels = Math.max(1, Math.floor(o.maxLevels || 1));
+  const maxLevels = wideMode ? 48
+    : Math.max(1, Math.floor(o.maxLevels || 1));
   const stride = 2 * maxLevels + 1;
   const contourSize = (deepest + 1) * stride;
 
   const configure = (lanes) => {
     for (const rec of records.values()) {
       const d = rec.depth;
+      if (wideMode) {
+        // Dense families keep their own columns and use deeper
+        // frames per depth: small sibling fans still alternate in
+        // a reflecting pyramid, while larger fans take distinct
+        // lanes; adjacent fans shift their lane bands so their
+        // wider levels interleave horizontally.
+        const L = d ? Math.max(1, lanes[d] || 1) : 1;
+        rec.lanes = L;
+        if (d && L > 1) {
+          const m = rec.siblings;
+          const small = m <= 5;
+          const lf = small
+            ? Math.max(1, Math.min(m, Math.floor(m / 2) + 1))
+            : Math.max(1, Math.min(m, L));
+          const period = 2 * (lf - 1);
+          const st = period > 0 ? rec.rank % period : 0;
+          let wave;
+          if (small) {
+            wave = period > 0 && st > lf - 1 ? period - st : st;
+          } else if (lf < m) {
+            wave = period > 0 && st > lf - 1 ? period - st : st;
+          } else {
+            // unique lanes arranged as a symmetric pyramid:
+            // centre children deepest, outer pairs stepping up
+            const half = m >> 1;
+            if ((m & 1) && rec.rank === half) wave = lf - 1;
+            else if (rec.rank < half) wave = 2 * rec.rank;
+            else wave = 2 * (m - 1 - rec.rank) + 1;
+          }
+          const offset = (rec._fanIndex * lf) % L;
+          rec.level = (offset + wave) % L;
+        } else {
+          rec.level = 0;
+        }
+        rec.fineLane = 2 * rec.level - (L - 1);
+        rec.key = d * stride + maxLevels + rec.fineLane;
+        continue;
+      }
       // siblings alternate through the layer's sublevels in a
       // reflecting wave: top, bottom, top, bottom for two levels;
       // with more levels top, middle, bottom, middle, top
@@ -381,7 +436,7 @@ export function layeredLayout(model, state, {
   // levels even when the depth allows six.
   const caps = new Array(deepest + 1).fill(1);
   for (let d = 1; d <= deepest; d++)
-    caps[d] = Math.min(maxLevels,
+    caps[d] = wideMode ? maxLevels : Math.min(maxLevels,
       Math.max(1, Math.ceil(fan[d] / 2)));
   const cache = new Map();
   const solve = (lanes) => {
@@ -399,7 +454,11 @@ export function layeredLayout(model, state, {
           a.bounds.height < b.bounds.height - 1e-5)));
 
   let best = solve(new Array(deepest + 1).fill(1));
-  for (let ceiling = 2; ceiling <= maxLevels; ceiling++) {
+  const ceilings = wideMode
+    ? [2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 30, 36, 42, 48]
+    : Array.from({ length: maxLevels - 1 }, (_, i) => i + 2);
+  for (const ceiling of ceilings) {
+    if (ceiling > maxLevels) continue;
     const plan = Array.from({ length: deepest + 1 },
       (_, d) => d ? Math.min(caps[d], ceiling) : 1);
     const candidate = solve(plan);

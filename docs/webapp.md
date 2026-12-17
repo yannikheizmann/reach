@@ -66,9 +66,10 @@ The button beside the crosshair opens the same tree a second way:
 **layered**, with the root at the top, every layer beneath its
 parent, siblings spread horizontally, and each parent centered over
 its children. Dense layers split into vertical sublevels so a wide
-fan packs compactly instead of stretching the tree sideways. The
-rings stay the default; the button shows the view it opens, and the
-URL carries the choice.
+fan packs compactly instead of stretching the tree sideways; on very
+dense graphs those levels deepen further while families stay side by
+side. The rings stay the default; the button shows the view it opens,
+and the URL carries the choice.
 
 - **Strands.** Each family gets its own color, taken from a fixed
   range from pink through lavender and periwinkle to teal.

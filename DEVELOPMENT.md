@@ -76,8 +76,10 @@ not part of this public handoff.
 - `webapp/layouts/radial.js`: radial placement and overlap diagnostics.
 - `webapp/layouts/layered.js`: the switchable top-down view: measured layer
   bands, a tidy-tree contour merge, local vertical sublevels for dense
-  fans, and parents centered over children. The radial rings remain the
-  default (`state.layoutMode`); the hash's `view=layers` carries the choice.
+  fans, and parents centered over children. Very dense graphs deepen those
+  sublevels per family depth while families stay side by side. The radial
+  rings remain the default (`state.layoutMode`); the hash's `view=layers`
+  carries the choice.
 - `webapp/layouts/compact.js`: dense depth bands with a uniform primary pitch,
   adaptive sibling lanes, and parent-centered tidy-tree contour merging.
 - `webapp/ui/renderer.js`: default SVG viewer; reuses geometry

@@ -981,17 +981,22 @@ export const Renderer = {
   },
 
   /** At a close zoom, surface every cross-reference touching a
-   *  node currently in the viewport. The camera threshold follows
-   *  the page's home fit (three times its scale, capped at a
-   *  comfortable absolute scale) so dense and small graphs both
-   *  reach the reveal when the reader actually zooms in. */
+   *  node currently in the viewport. The threshold is an absolute
+   *  screen scale — labels are readable at this zoom — never tied
+   *  to the home fit, which on a huge graph is tiny. */
   _updateZoomCross(view) {
+    const rough = this._visN > 350 &&
+      view.k < 5 / ((this.t && this.t.label && this.t.label.size) || 15);
+    if (this.svg) this.svg.classList.toggle("lod-rough", rough);
     const els = this._crossEls;
     if (!els || !els.length || !this.layout) return;
     const P = this.layout.nodes || {};
-    const homeK = this._k > 0 ? this._k : view.k;
-    const zoomAt = Math.min(.8, homeK * 3);
-    const on = view.k >= zoomAt - 1e-9;
+    const on = view.k >= .85 - 1e-9;
+    const sel = this._selId;
+    if (!on && this._zoomCrossOn === false &&
+        this._zoomCrossSel === sel) return;
+    this._zoomCrossOn = on;
+    this._zoomCrossSel = sel;
     const fw = this._frame ? this._frame.width : 0;
     const fh = this._frame ? this._frame.height : 0;
     const c = Math.cos(view.r || 0), s = Math.sin(view.r || 0);
@@ -1008,7 +1013,6 @@ export const Renderer = {
       seen.set(id, ok);
       return ok;
     };
-    const sel = this._selId;
     for (const el of els) {
       const a = el.dataset.a, b = el.dataset.b;
       const picked = !!(sel && (a === sel || b === sel));
@@ -1660,7 +1664,11 @@ export const Renderer = {
     // pane since closed) keeps their camera exactly — only a
     // further zoom-OUT is stopped, at the fresh-page max
     const floor = this._floor();
-    let k2 = Math.min(this._k * 4, k0 * mult);
+    // a dense graph's home fit can be tiny; still let the reader
+    // zoom in far enough for labels (and the reference reveal) to
+    // be readable
+    const ceiling = Math.max(this._k * 4, 1.25);
+    let k2 = Math.min(ceiling, k0 * mult);
     if (mult < 1 && k2 < floor) k2 = Math.min(k0, floor);
     if (Math.abs(k2 - k0) < 1e-9) return;
     // reaching the whole-graph floor simply stops the zoom there
@@ -1848,9 +1856,12 @@ export const Renderer = {
     }
     if (this._hovId === id) return;
     this._hovId = id;
+    clearTimeout(this._hoverT);
+    this._hoverT = null;
     if (!app) return;
     const m = app.state.model;
     const PP = (this.layout && this.layout.nodes) || {};
+    const rough = !!(this.svg && this.svg.classList.contains("lod-rough"));
     // hovering a special badge feels like hovering its owner —
     // laid satellites carry their owner, a hub's own specials
     // are outside the layout and ride the hub itself
@@ -1862,6 +1873,10 @@ export const Renderer = {
     // the hover card rides the same resolution the lit language
     // settled: a badge tells its owner's story, a node its own
     this._cardShow(id);
+    // Dense graphs: let the card paint immediately, then apply
+    // the heavy dimming / edge work on the next frame so the card
+    // never waits behind thousands of SVG style mutations.
+    const run = () => {
     const spine = new Set();
     if (id && !searchLive) {
       spine.add(id);
@@ -1929,13 +1944,20 @@ export const Renderer = {
     // Newly surfaced arcs start at their baked opacity, preserving the
     // existing hover fade rather than snapping in after display:none.
     if (reveal) getComputedStyle(reveal).opacity;
+    const hoverLive = !searchLive && !!id;
     for (const el of this._crossEls || []) {
-      // an arc surfaces when the hovered node is one of its
-      // ends; every other arc falls back to its baked state —
-      // hidden at rest, or the selection's own
-      const hit = !searchLive && id &&
+      // while a node is hovered, its own arcs stay lit and every
+      // other additional edge disappears with the rest of the
+      // world; on leave the baked state (selection or zoom
+      // reveal) returns untouched. Arcs already hidden by their
+      // baked attribute need no redundant inline write.
+      const hit = hoverLive &&
         (el.dataset.a === id || el.dataset.b === id);
-      const opacity = hit ? el.dataset.full || "" : "";
+      let opacity = "";
+      if (hoverLive) {
+        if (hit) opacity = el.dataset.full || "";
+        else if (el.getAttribute("opacity") !== "0") opacity = "0";
+      }
       if (el.style.opacity !== opacity) {
         el._fadeUntil = performance.now() + 480;
         el.style.opacity = opacity;
@@ -1945,22 +1967,22 @@ export const Renderer = {
     clearTimeout(this._cullT);
     this._cullT = setTimeout(() =>
       this._cull(this._pv || { ...this.view, r: this.rot || 0 }), 500);
-    // the hovered node's badges grow and rise — and the
-    // SELECTION's stay presented: the baked lift survives any
-    // hover flutter (its owner, or the badge itself, selected)
-    for (const { el } of this._badgeEls || []) {
-      const oid = el.parentNode.getAttribute("data-id");
-      el.classList.toggle("lift", oid === selId ||
-        el.getAttribute("data-id") === selId ||
-        (!!id && !searchLive && oid === id));
-    }
-    // the row's ONE shared halo breathes with it: a single strip
-    // behind the whole pair, so it lights when anything of the
-    // row is presented — the owner hovered or chosen, or one
-    // bundle's own page open — the same law that parts the
-    // dots. Decided per OWNER: any badge up lights the strip,
-    // never badge-by-badge (a flapping toggle could blink it)
-    {
+    if (!rough) {
+      // the hovered node's badges grow and rise — and the
+      // SELECTION's stay presented: the baked lift survives any
+      // hover flutter (its owner, or the badge itself, selected)
+      for (const { el } of this._badgeEls || []) {
+        const oid = el.parentNode.getAttribute("data-id");
+        el.classList.toggle("lift", oid === selId ||
+          el.getAttribute("data-id") === selId ||
+          (!!id && !searchLive && oid === id));
+      }
+      // the row's ONE shared halo breathes with it: a single strip
+      // behind the whole pair, so it lights when anything of the
+      // row is presented — the owner hovered or chosen, or one
+      // bundle's own page open — the same law that parts the
+      // dots. Decided per OWNER: any badge up lights the strip,
+      // never badge-by-badge (a flapping toggle could blink it)
       const up = new Map();
       for (const { el } of this._badgeEls || []) {
         const og = el.parentNode, oid = og.getAttribute("data-id");
@@ -1980,6 +2002,19 @@ export const Renderer = {
     // no part in the query's stage
     this.ctx.bus.emit("canvas:hover",
       { id: searchLive ? null : (id || null) });
+    };
+    if (this._visN > 350) {
+      this._hoverToken = (this._hoverToken || 0) + 1;
+      const token = this._hoverToken;
+      clearTimeout(this._hoverT);
+      this._hoverT = setTimeout(() => {
+        this._hoverT = null;
+        if (token !== this._hoverToken || this._hovId !== id) return;
+        run();
+      }, 70);
+    } else {
+      run();
+    }
   },
 
   /** The hover card: the hovered node's whole self in a breath —

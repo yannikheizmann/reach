@@ -465,6 +465,14 @@ body {
    page zoom. A mouse and a trackpad never see this rule —
    nothing changes for them */
 #app-canvas svg { touch-action: none; }
+/* dense graphs at far zoom: hide unreadable labels and tiny
+   crown badges so the overview stays responsive */
+#app-canvas svg.lod-rough text,
+#app-canvas svg.lod-rough g.badge,
+#app-canvas svg.lod-rough g.badge-halo { display: none; }
+#app-canvas svg.lod-rough g[data-id],
+#app-canvas svg.lod-rough g[data-a],
+#app-canvas svg.lod-rough path { transition: none; }
 /* the hover spine moves with the same breath as the selection
    glide — the same 460ms in-out cubic — so hover and click
    speak one timing language; the baked opacities cut on
