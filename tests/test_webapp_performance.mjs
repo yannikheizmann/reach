@@ -8,12 +8,12 @@ import { test } from 'node:test';
 import { GraphModel } from '../webapp/core/model.js';
 import { computeOrder, Orderer } from '../webapp/layouts/order.js';
 import { Layouter } from '../webapp/layouts/radial.js';
-import { Renderer } from '../webapp/stylepacks/codex/renderer.js';
+import { Renderer } from '../webapp/ui/renderer.js';
 import { App } from '../webapp/kernel/app.js';
 import { md } from '../webapp/kernel/md.js';
-import { Theme } from '../webapp/stylepacks/codex/theme.js';
+import { Theme } from '../webapp/ui/theme.js';
 import { quadraticPoint, quadraticSlice, quadraticLength, quadraticViewport }
-  from '../webapp/stylepacks/codex/curves.js';
+  from '../webapp/ui/curves.js';
 
 const require = createRequire(import.meta.url);
 

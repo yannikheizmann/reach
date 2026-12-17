@@ -1,11 +1,11 @@
 /**
- * stylepacks/codex — Theme: the default look of the radial view.
+ * ui/theme — Theme: the default look of the radial view.
  * Pure data. All COLORS come from a swappable color profile
  * (profiles.js); this file only binds the profile to the view's
  * structure (box metrics, fan geometry, connector swing, labels).
  */
 import { reachWeb } from "./profiles.js";
-import { kinds } from "../../core/kinds.js";
+import { kinds } from "../core/kinds.js";
 
 const PROFILE = reachWeb;        // <- swap the color profile here
 
@@ -56,7 +56,7 @@ export function sampleFamilies(tokens, count) {
 }
 
 export const Theme = {
-  meta: { name: "codex/" + PROFILE.name, kind: "Theme" },
+  meta: { name: PROFILE.name, kind: "Theme" },
 
   tokens() {
     // the node-name voice comes from the ONE shared token —
@@ -232,7 +232,7 @@ export const Theme = {
         branchFont: nodeFace, branchWeight: nodeWeight,
         deepFont: nodeFace, deepWeight: nodeWeight,
       },
-      node: { typeColor: () => "#2A0000", typeColors: {},
+      node: { typeColor: () => PROFILE.vars["--fg"], typeColors: {},
         sizeByDepth: () => null },
       edge: { typeColor: () => PROFILE.link.color, typeColors: {} },
       status: { match: () => null },

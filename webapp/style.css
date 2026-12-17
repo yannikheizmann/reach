@@ -1,5 +1,5 @@
 /* research-visualization — shell styles (layout only).
-   All colors/fonts come from Theme CSS vars (see stylepacks). */
+   All colors/fonts come from Theme CSS vars (see ui/theme.js). */
 
 @font-face { font-family: "Abril Fatface"; src: url("fonts/abril-fatface.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Archivo"; src: url("fonts/archivo-vf.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
@@ -9,6 +9,23 @@
    maintained Computer Modern) */
 @font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-regular.otf") format("opentype"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Latin Modern Roman"; src: url("fonts/lmroman10-bold.otf") format("opentype"); font-weight: 700; font-display: block; }
+
+/* derived colour ladder: the base palette lives once in the active
+   profile; every alpha/mix token below derives from those variables
+   so one change moves every surface. Ink walks four strengths — wash
+   (5), soft/tint (14), link (28), strong (45): soft is the transparent
+   stencil for hairlines and shadows, tint its opaque panel composite
+   for bars and frames; rose/cream each keep their own soft and hit. */
+:root {
+  --ink-wash: color-mix(in srgb, var(--fg) 5%, transparent);
+  --ink-tint: color-mix(in srgb, var(--fg) 14%, var(--bg-panel));
+  --ink-soft: color-mix(in srgb, var(--fg) 14%, transparent);
+  --ink-link: color-mix(in srgb, var(--fg) 28%, transparent);
+  --ink-strong: color-mix(in srgb, var(--fg) 45%, transparent);
+  --rose-soft: color-mix(in srgb, var(--rose, var(--fg)) 22%, transparent);
+  --rose-hit: color-mix(in srgb, var(--rose, var(--fg)) 55%, transparent);
+  --cream-hit: color-mix(in srgb, var(--cream) 45%, transparent);
+}
 
 * { box-sizing: border-box; }
 /* a tap speaks through the button's own :hover/:active voice,
@@ -30,7 +47,7 @@ body {
 #reach-loading {
   position: fixed; inset: 0; z-index: 1000;
   display: grid; place-items: center;
-  background: var(--bg, #FFFFFF); color: var(--fg, #2A0000);
+  background: var(--bg, #FFFFFF); color: var(--fg, #000);
   font-family: var(--ui, system-ui, sans-serif);
 }
 .reach-load-card { width: min(300px, calc(100vw - 48px)); }
@@ -45,7 +62,7 @@ body {
 }
 #reach-load-status { margin: 30px 0 14px; font-size: 13px; text-align: center; }
 #reach-load-meter { height: 3px; overflow: hidden; border-radius: 2px;
-  background: var(--border-soft, rgba(42, 0, 0, .16)); }
+  background: var(--ink-soft, #ddd); }
 #reach-load-meter > span { display: block; height: 100%; background: currentColor; }
 #reach-load-meter:not([aria-valuenow]) > span {
   width: 30%; animation: reach-load-slide 1.2s ease-in-out infinite;
@@ -145,26 +162,6 @@ body {
 @keyframes rv-stroke-blink { 50% { stroke-opacity: .15; } }
 .st-active { animation: rv-stroke-blink 1.6s steps(1) infinite; }
 
-/* legend: tracked small capitals — a sidebar section, pinned to
-   the bottom (the space above is future UI: navigation, filters) */
-.codex-legend {
-  margin-top: auto;
-  display: flex; gap: 26px; padding: 14px 16px;
-  background: var(--bg-inset);
-  border-radius: 10px;
-}
-.codex-legend h4 {
-  margin: 0 0 8px; font: 500 10px var(--ui, sans-serif); letter-spacing: .12em;
-  text-transform: uppercase; color: var(--fg-dim);
-}
-.codex-legend ul { list-style: none; margin: 0; padding: 0;
-  display: grid; gap: 7px; }
-.codex-legend li {
-  display: flex; align-items: center; gap: 8px;
-  font: 500 11px var(--ui, sans-serif); color: var(--fg);
-  letter-spacing: .02em;
-}
-
 #app-main {
   display: grid;
   height: 100%;
@@ -179,7 +176,7 @@ body {
 #app-main.rail-closed { grid-template-columns: 0px 1fr 0px; }
 #app-main.rail-closed.detail-open { grid-template-columns: 0px 1fr 50vw; }
 #app-main.rail-closed #app-sidebar {
-  overflow: hidden;           /* clip the legend while it folds */
+  overflow: hidden;           /* clip the rail contents while it folds */
   min-width: 0;
   box-shadow: none;           /* nothing left to ground at x = 0 */
   padding-left: 0; padding-right: 0;   /* the strip folds fully away */
@@ -233,38 +230,27 @@ body {
    third — at every width: CSS sizes the icon, never the
    markup, so the glass never outgrows the chip on a phone */
 .find-toggle svg, .home-toggle svg { width: 18px; height: 18px; }
+/* the canvas-edge chevrons: bare tall marks — no pill, no frame;
+   dim ink at rest, full ink on hover, a touch thicker as it
+   answers the pointer */
 .rail-toggle, .pane-toggle {
   position: absolute; z-index: 3;
   top: 50%;
-  /* the cross-edge brown, a bit translucent — the same dark the
-     reference arcs speak, the graph showing through */
-  background: rgba(42, 0, 0, .3);
-  color: var(--bg-panel);
+  background: none;
+  color: var(--fg-dim);
   border: none;
-  border-radius: 99px;
-  width: 30px; height: 64px; padding: 0;
-  margin: 10px;
+  width: 40px; height: 72px; padding: 0; margin: 0;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: background-color .15s ease;
+  transition: color .15s ease;
 }
-/* the hover: the pill darkens a BEAT — never to the full edge
-   dark, just deeper into it — and the chevron swells IN PLACE:
-   the stroke thickens, never a scale (a scaled arrow reads as
-   sliding toward its own tip; a thicker one simply grows,
-   symmetrically, both edges of every line outward) */
-.rail-toggle:hover, .pane-toggle:hover {
-  background: rgba(42, 0, 0, .45);
-}
-.rail-toggle svg path, .pane-toggle svg path {
-  transition: stroke-width .2s ease;
-}
-.rail-toggle:hover svg path, .pane-toggle:hover svg path {
-  stroke-width: 2.1;
-}
-.rail-toggle { left: 0; transform: translateY(-50%); }
-.pane-toggle { right: 0; transform: translateY(-50%); }
+.rail-toggle:hover, .pane-toggle:hover { color: var(--fg); }
+.rail-toggle:focus-visible, .pane-toggle:focus-visible {
+  outline: 2px solid var(--fg); outline-offset: 2px;
+  border-radius: 8px; }
+.rail-toggle svg, .pane-toggle svg { display: block; }
+.rail-toggle { left: 5px; transform: translateY(-50%); }
+.pane-toggle { right: 5px; transform: translateY(-50%); }
 #app-main:not(.rail-closed) .rail-toggle { display: none; }
 #app-main.detail-open .pane-toggle { display: none; }
 
@@ -292,7 +278,7 @@ body {
 }
 .session-follow.live {
   opacity: 1; cursor: pointer;
-  color: var(--rose, #DA8C8C);
+  color: var(--rose, var(--fg));
 }
 .session-follow.live:not(.following) {
   color: var(--fg-dim);
@@ -320,9 +306,8 @@ body {
   width: 14px; height: 14px;
   margin: 0; z-index: 40;
   border-radius: 99px;
-  background: var(--rose, #DA8C8C);
-  box-shadow: 0 0 0 3px
-      color-mix(in srgb, var(--rose, #DA8C8C) 22%, transparent),
+  background: var(--rose, var(--fg));
+  box-shadow: 0 0 0 3px var(--rose-soft),
     0 1px 6px rgba(0, 0, 0, .3);
   pointer-events: none;
   /* no transform transition — the frame loop owns every frame
@@ -385,7 +370,7 @@ body {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2px solid #DA8C8C;
+  border: 2px solid var(--rose, var(--fg));
   pointer-events: none;
   z-index: 60;
   opacity: 0;
@@ -407,7 +392,7 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid #f5c81e;
+  border: 2px solid var(--cream);
   pointer-events: none;
   z-index: 60;
   opacity: 0;
@@ -418,7 +403,7 @@ body {
    CSS Custom Highlight API — ranges, never DOM surgery, so the
    page stays exactly as compiled */
 ::highlight(reach-mark) {
-  background-color: color-mix(in srgb, #f5c81e 55%, transparent);
+  background-color: var(--cream-hit);
 }
 
 /* the rail's ✕: the same close the right pane's chrome
@@ -531,6 +516,12 @@ body {
   transform-box: fill-box; transform-origin: center;
   transition: transform .46s cubic-bezier(.65, 0, .35, 1); }
 #app-canvas g.badge.lift .badge-dot { transform: none; }
+/* a hub's special bundles hang under its name: the same dot
+   row, mirrored below the title — resting just under the line,
+   presenting parted and grown on the strip beneath it */
+#app-canvas svg g.badge.below .badge-dot {
+  transform: translate(0, -28px) scale(calc(1 / 2.15)); }
+#app-canvas svg g.badge.below.lift .badge-dot { transform: none; }
 #app-canvas .badge-stem {
   /* the corridor between the crown and the halo: hit even
      though it paints nothing — hover must never fall into
@@ -542,7 +533,7 @@ body {
    group and lights with the row (below) */
 #app-canvas .badge-bar {
   opacity: 0; pointer-events: all;
-  fill: rgba(42, 0, 0, .07); stroke: rgba(42, 0, 0, .18);
+  fill: var(--ink-wash); stroke: var(--ink-soft);
   stroke-width: .5;
   transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
 #app-canvas g.badge.lift .badge-bar { opacity: 1; }
@@ -559,7 +550,7 @@ body {
 #app-canvas .badge-halo { pointer-events: none; }
 #app-canvas .badge-halo rect {
   opacity: 0; pointer-events: none;
-  fill: rgba(42, 0, 0, .07); stroke: rgba(42, 0, 0, .18);
+  fill: var(--ink-wash); stroke: var(--ink-soft);
   stroke-width: .5;
   transition: opacity .46s cubic-bezier(.65, 0, .35, 1); }
 #app-canvas g.halo-on .badge-halo rect { opacity: 1; pointer-events: all; }
@@ -588,43 +579,21 @@ body {
 body.booting #app-main { transition: none; }
 body.booting #app-detail.open { animation: none; }
 
-/* panels & widgets */
-.panel {
-  background: var(--bg-inset);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
-}
-.panel h3 {
-  margin: 4px 0 8px; font-size: 11px; text-transform: uppercase;
-  letter-spacing: .08em; color: var(--fg-dim);
-}
-#rv-search {
-  width: 100%; padding: 7px 10px; border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg); color: var(--fg); font-size: 13px;
-}
-#rv-search:focus { outline: 1px solid var(--accent); }
-#rv-search-results .hit {
-  display: flex; flex-direction: column;
-  padding: 6px 8px; margin-top: 4px; cursor: pointer;
-  border-radius: 8px; border: 1px solid transparent;
-}
-#rv-search-results .hit:hover { background: var(--bg-panel);
-  border-color: var(--border); }
-.hit-title { font-size: 12.5px; }
 /* the tree explorer: the graph as a VSCode-style outline in
    the sidebar — indent guides under every ancestor's caret
    column, names in the node voice, a family-colored dot for
    each row. The explorer floats bare on the page — no panel
-   box, no tint — and the selected row wears the same yellow
-   as the active tab: one highlight for "you are here",
-   wherever you are. The hover crosses surfaces: a row's
-   breath on the canvas mirrors here (.hov), and a canvas
-   hover breathes on its row — one hover language, both ways */
+   box, no tint — and the selected row wears the ink wash; its
+   rows rest faded and come to full ink on hover. The hover
+   crosses surfaces: a row's breath on the canvas mirrors here
+   (.hov), and a canvas hover breathes on its row — one hover
+   language, both ways */
 /* the explorer's heading speaks the pane's section red — one
    voice for every section head, left and right */
-.tree-panel h3 { color: var(--rose, var(--fg)); }
+.tree-panel h3, .graphs-panel h3 {
+  margin: 4px 0 8px; font-size: 11px; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--rose, var(--fg));
+}
 .tree-panel { background: none; border: 0; border-radius: 0;
   padding: 10px 8px; flex: 1; min-height: 0;
   display: flex; flex-direction: column; }
@@ -647,16 +616,16 @@ body.booting #app-detail.open { animation: none; }
   padding: 10px 8px 0; flex: none;
   display: flex; flex-direction: column; gap: 3px;
 }
-.graphs-panel h3 { color: var(--rose, var(--fg)); }
 .graph-tabs { display: flex; flex-direction: column; gap: 2px; }
 .graph-tab {
   display: flex; align-items: center; gap: 6px;
   padding: 3px 8px; border-radius: 6px; cursor: pointer;
   background-color: transparent;
+  color: var(--fg-dim);
+  transition: color .15s ease;
 }
-.graph-tab:hover { background-color:
-  color-mix(in srgb, var(--fg) 5%, transparent); }
-.graph-tab.sel { background-color: var(--bg-inset); }
+.graph-tab:hover, .graph-tab.sel { color: var(--fg); }
+.graph-tab.sel { background-color: var(--ink-wash); }
 .graph-tab-name {
   flex: 1; min-width: 0; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap;
@@ -664,6 +633,7 @@ body.booting #app-detail.open { animation: none; }
      rail's row size */
   font-family: "Abril Fatface", var(--node-face, Georgia, serif);
   font-weight: 400; font-size: 13.5px; line-height: 1.5;
+  color: inherit;
 }
 /* the world's name carries the tabs' own gag: the empty block
    after the clipped text keeps Safari's grey truncation box
@@ -676,6 +646,8 @@ body.booting #app-detail.open { animation: none; }
   position: relative; padding: 2px 6px 2px 0;
   padding-left: calc(var(--d) * 14px + 18px);
   border-radius: 6px; cursor: pointer;
+  color: var(--fg-dim);
+  transition: color .15s ease;
   /* the indent guides: one hairline per ancestor level, each
      THROUGH ITS CARET'S MIDDLE — the disclosure triangle rides
      the line its children hang from, and the line passes
@@ -721,9 +693,11 @@ body.booting #app-detail.open { animation: none; }
   background-size: 100% 100%, calc(var(--d) * 14px) 100%;
   background-repeat: no-repeat, no-repeat;
 }
-.tree-row:hover, .tree-row.hov { background-color:
-  color-mix(in srgb, var(--fg) 5%, transparent); }
-.tree-row.sel { background-color: var(--bg-inset); }
+/* a live row reads at full ink; selection wears the ink wash
+   (the same hue hover used to carry), special rows keep their
+   kind's own wash from the rules below */
+.tree-row:hover, .tree-row.hov, .tree-row.sel { color: var(--fg); }
+.tree-row.sel { background-color: var(--ink-wash); }
 /* a leaf KEEPS the caret column: no fold will ever open
    there, but its dot and name stand exactly where a sibling
    parent's stand — the column reads as blank air, and every
@@ -738,17 +712,22 @@ body.booting #app-detail.open { animation: none; }
   font-size: 9px; line-height: 1; cursor: pointer;
   display: inline-flex; align-items: center;
   justify-content: center;
-  transition: transform .15s ease;
+  transition: transform .15s ease, color .15s ease;
 }
-.tree-tw:hover { color: var(--fg); }
+.tree-tw:hover,
+.tree-row:hover .tree-tw, .tree-row.hov .tree-tw,
+.tree-row.sel .tree-tw { color: var(--fg); }
 .tree-tw.open { transform: rotate(90deg); }
 .tree-dot {
   width: 7px; height: 7px; border-radius: 50%; flex: none;
+  opacity: .55; transition: opacity .15s ease;
 }
+.tree-row:hover .tree-dot, .tree-row.hov .tree-dot,
+.tree-row.sel .tree-dot { opacity: 1; }
 .tree-name {
   font-family: var(--node-face, Georgia, serif);
   font-weight: var(--node-weight, 700);
-  font-size: 14px; color: var(--fg); line-height: 1.5;
+  font-size: 14px; color: inherit; line-height: 1.5;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 /* the names' gag, the tabs' own: an empty block after the
@@ -761,6 +740,13 @@ body.booting #app-detail.open { animation: none; }
    PAPER within it carries the plain green dot like every other
    node — the book marks the entry alone */
 .tree-name.t-lit::before { transform: translateY(-0.065em); }
+/* a tree row's kind disc rides its row's rest fade, like a tab's */
+.tree-name.t-lit::before,
+.tree-name.t-vid::before,
+.tree-name.t-note::before { opacity: .55; transition: opacity .15s ease; }
+.tree-row:hover .tree-name::before,
+.tree-row.hov .tree-name::before,
+.tree-row.sel .tree-name::before { opacity: 1; }
 /* and a selected literature row shines the strip's green —
    not the tab bar's yellow: the explorer and the tab strip
    tell the two kinds of view apart alike. background-COLOR,
@@ -768,34 +754,6 @@ body.booting #app-detail.open { animation: none; }
    painting above the chip, exactly as the yellow row keeps
    its layer lines */
 .tree-row.lit.sel { background-color: rgba(46, 107, 70, .22); }
-.hit-sub { font-size: 10.5px; color: var(--fg-dim); }
-
-.filter-chip {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 12px; padding: 3px 4px; cursor: pointer;
-  border-radius: 6px; user-select: none;
-}
-.filter-chip:hover { background: var(--bg-panel); }
-.filter-chip input { accent-color: var(--accent); }
-.filter-chip .dot, .legend-row .dot {
-  width: 9px; height: 9px; border-radius: 50%; flex: none;
-}
-
-.legend-panel .legend-row {
-  font-size: 11px; color: var(--fg-dim);
-  padding: 3px 0; display: flex; gap: 8px; align-items: center;
-}
-
-.goal-btn, .focus-btn, .relayout-btn {
-  padding: 8px 12px; font-size: 12.5px; cursor: pointer;
-  border-radius: 8px; border: 1px solid var(--border);
-  background: var(--bg-inset); color: var(--fg);
-}
-.goal-btn:hover, .focus-btn:hover, .relayout-btn:hover {
-  border-color: var(--accent); }
-.focus-btn.active { border-color: var(--accent-2);
-  color: var(--accent-2); }
-
 /* detail panel — a reading surface: the node's title, its
    abstract in a smaller line underneath, and the .summary text
    in a collapsible section. Process-specific labels are gone;
@@ -824,8 +782,7 @@ body.booting #app-detail.open { animation: none; }
 .detail-chrome {
   display: flex; align-items: center; gap: 2px; flex: none;
   margin: 0 -6px 10px; padding: 0 0 6px;
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--fg) 18%, transparent);
+  border-bottom: 1px solid var(--ink-soft);
 }
 .nav-btn {
   background: none; border: none; color: var(--fg-dim);
@@ -849,8 +806,9 @@ body.booting #app-detail.open { animation: none; }
    (not inside any tab's own background) — wearing the name's
    own dim while its neighbours rest */
 .tab + .tab::before {
-  content: ""; position: absolute; left: -3px; top: 50%;
-  width: 2px; height: 16px; background: var(--fg-dim);
+  content: ""; position: absolute; left: -2.5px; top: 50%;
+  width: 1px; height: 16px;
+  background: var(--ink-soft);
   transform: translateY(-50%);
 }
 /* a hovered tab brings its neighbouring hairlines to the
@@ -874,7 +832,7 @@ body.booting #app-detail.open { animation: none; }
   font: 400 clamp(13px, 1vw, 20px)/1.2 var(--ui, sans-serif);
 }
 .tab:hover:not(.active) { color: var(--fg); }
-.tab.active { background: var(--bg-inset); color: var(--fg); }
+.tab.active { background: var(--ink-wash); color: var(--fg); }
 /* a selected literature tab shines green — the same green that
    backs the keywords in the paper graph — not the tab bar's
    yellow: the strip tells the two kinds of view apart at a
@@ -939,7 +897,7 @@ body.booting #app-detail.open { animation: none; }
   padding: 7px 10px; border-radius: 6px; color: var(--fg);
   font: 400 clamp(14px, 1.05vw, 21px) var(--ui, sans-serif);
 }
-.ctx-menu button:hover { background: var(--bg-inset); }
+.ctx-menu button:hover { background: var(--ink-wash); }
 /* the paper hover card: the paper's whole self, told small —
    the full name in the family serif, who wrote it and where
    underneath. It floats on its shadow alone — no border — and
@@ -1003,7 +961,7 @@ body.booting #app-detail.open { animation: none; }
 .lit-find { display: flex; align-items: center; gap: 6px;
   padding: 6px 8px; margin: 0 0 14px;
   border-radius: 9px; position: relative;
-  background: color-mix(in srgb, var(--fg) 14%, transparent); }
+  background: var(--ink-tint); }
 /* the pane's own bar, open, rides the phone's pinned-band law
    at EVERY width: it never scrolls away either — pinned in
    the band just beneath the title's own, the page's graph
@@ -1023,8 +981,7 @@ body.booting #app-detail.open { animation: none; }
      the same fixed size the title's font rides. The phone keeps
      its own hand-tuned 44px below */
   top: calc(27px * 1.12 + 20px);
-  background-color: color-mix(in srgb,
-    var(--fg) 14%, var(--bg-panel));
+  background-color: var(--ink-tint);
 }
 /* ...and the band CLOSES: the margin between the pinned
    title and the pinned bar would stay transparent and let
@@ -1115,7 +1072,7 @@ body.booting #app-detail.open { animation: none; }
   color: var(--fg); border-radius: 6px; padding: 1px 8px;
   font: inherit; }
 .lit-find-q:focus { outline: none;
-  border-color: rgba(42, 0, 0, .45); }
+  border-color: var(--ink-strong); }
 /* the ONE scope button every bar carries (the canvas crown's
    and the pane's own alike): the ▾ ALONE, never a label — what
    is selected is said by the pill's hover card and its menu,
@@ -1151,16 +1108,6 @@ body.booting #app-detail.open { animation: none; }
 .lit-find-n { color: var(--fg-dim); white-space: nowrap;
   flex: none; font-variant-numeric: tabular-nums; }
 .lit-find-x { flex: none; }
-/* the search bars' buttons hover in the cross-edge brown —
-   the same dark the sidepane chevrons' hover speaks, with
-   the chevrons' own pairing: the glyph turns the pill's
-   light, never the tab strip's yellow. The scope dropdown
-   keeps its yellow: the menu's own voice, its checkboxes
-   and rows */
-.lit-find .pdf-btn:hover,
-.pdfview-find .pdf-btn:hover {
-  color: var(--bg-panel); background: rgba(42, 0, 0, .45);
-}
 /* the scope menu: the house context menu, sized to the bar —
    on its shadow alone, no border — a checkbox list of the
    paper's bodies, "all" ticks the lot. The checked box fills
@@ -1177,7 +1124,7 @@ body.booting #app-detail.open { animation: none; }
 .lit-find-cb { width: 12px; height: 12px; border-radius: 3px;
   border: 1px solid var(--fg-dim); flex: none;
   position: relative; }
-.lit-find-cb.on { background: var(--bg-inset); }
+.lit-find-cb.on { background: var(--bg-panel); }
 /* the check is a drawn stroke, not a font glyph — fonts ride
    their own metrics and never sit truly centred; this path's
    stroke spans 1.75..10.25 on both axes: dead centre */
@@ -1193,12 +1140,12 @@ body.booting #app-detail.open { animation: none; }
 .lit-graph .lit-found .lit-gap { fill: #fff; }
 .lit-graph .lit-found .lit-ring { fill: none; stroke: none; }
 .lit-graph .lit-found.cur .lit-ring {
-  stroke: var(--rose, #DA8C8C); stroke-width: 3; r: 9.5; }
+  stroke: var(--rose, var(--fg)); stroke-width: 3; r: 9.5; }
 /* the rows' find mark is the ghosting alone — a carrier
    keeps its full ink while the rest fades, no cream ring —
    the walked hit alone wears the rose shadow on its dot */
 .lit-row.cur .row-dot, .video-row.cur .row-dot {
-  box-shadow: 0 0 0 3px var(--rose, #DA8C8C); }
+  box-shadow: 0 0 0 3px var(--rose, var(--fg)); }
 /* the graph search: the lit find's strip colour, composited
    the way the lit page wears it — the reddish tint OVER the
    white of its pane, one PRACTICALLY SOLID bar. The graph's
@@ -1231,7 +1178,7 @@ body.booting #app-detail.open { animation: none; }
      grows to */
   top: 45px; right: 70px;
   transform: translateY(-50%); margin: 0; z-index: 150;
-  background-color: color-mix(in srgb, var(--fg) 14%, var(--bg));
+  background-color: var(--ink-tint);
   /* the bar's width keeps the canvas's own box (the % of the
      absolutely positioned bar), never the window's vw: the
      clamp's full voice wherever the canvas has room, capped
@@ -1276,8 +1223,8 @@ body.booting #app-detail.open { animation: none; }
    pairing. The classes carry no geometry, so the box keeps
    every hover and click it ever had; the pane graphs' round
    seats keep their ring — the rose reads different there */
-rect.hit-box { fill: var(--rose, #DA8C8C); }
-text.hit-ink { fill: var(--fg, #2A0000); }
+rect.hit-box { fill: var(--rose, var(--fg)); }
+text.hit-ink { fill: var(--fg); }
 /* the window beside the walked dot: the field it was found
    in with the paper's own tally at the top right, and the
    word in its own sentence — the word wears the rose of the
@@ -1305,7 +1252,7 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 .lit-findwin-t { margin-top: 2px;
   font: 400 13.5px/1.5
     var(--ui, sans-serif); color: var(--fg); }
-.lit-findwin mark { background: var(--rose, #DA8C8C);
+.lit-findwin mark { background: var(--rose, var(--fg));
   color: inherit; border-radius: 2px; padding: 0 1px; }
 
 .detail-close {
@@ -1362,11 +1309,14 @@ text.hit-ink { fill: var(--fg, #2A0000); }
   position: sticky; top: -6px; z-index: 1;
   background: var(--bg-panel);
   display: flex; align-items: center; gap: 8px;
-  margin: 0 0 10px; padding: 6px 0 10px;
+  margin: 0 0 6px; padding: 6px 0 6px;
 }
 .detail-head .detail-title {
   position: static; background: none;
   margin: 0; padding: 0; flex: 1; min-width: 0;
+  /* the head's icons own the top-right corner: a long name
+     wraps clear of them instead of running beneath */
+  padding-right: 0;
   /* the sticky band's z-rank belongs to the HEAD alone
      here: the title rides static inside it, but as a flex
      item it would still honor the base rule's z-index: 1
@@ -1375,6 +1325,8 @@ text.hit-ink { fill: var(--fg, #2A0000); }
      position */
   z-index: auto;
 }
+/* a page carrying head icons reserves their corner for the name */
+.detail-head:has(.detail-doors) .detail-title { padding-right: 66px; }
 /* a literature bundle's title carries its green — a green
    disc riding centered in the title line, the book drawn
    white within it */
@@ -1495,7 +1447,7 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 .video-frame { margin: 0 0 20px; }
 .video-el { display: block; width: 100%; aspect-ratio: 16 / 9;
   border: 0; border-radius: 10px;
-  background: color-mix(in srgb, var(--fg) 14%, #000); }
+  background: #000; }
 .video-none { text-align: center; }
 .video-src { font: 500 13px var(--ui, sans-serif);
   color: var(--accent); }
@@ -1507,14 +1459,15 @@ text.hit-ink { fill: var(--fg, #2A0000); }
    asked) */
 .video-list { display: flex; flex-direction: column;
   margin: 0 0 20px; }
-.video-row { display: flex; gap: 7px; align-items: baseline;
+.video-row, .note-row { display: flex; gap: 7px; align-items: baseline;
   font-size: 16px; padding: 5px 0;
   color: var(--accent); cursor: pointer; }
-.video-row.edge-link { text-decoration: none; }
-.video-row:hover .video-row-name {
+.video-row.edge-link, .note-row.edge-link { text-decoration: none; }
+.video-row:hover .video-row-name,
+.note-row:hover .note-row-name {
   text-decoration: underline dotted; }
-.video-row-name { flex: 1; min-width: 0; }
-.video-row-who { flex: none;
+.video-row-name, .note-row-name { flex: 1; min-width: 0; }
+.video-row-who, .note-row-meta { flex: none;
   font: 400 11px var(--ui, sans-serif);
   color: var(--fg-dim); }
 .detail-summary {
@@ -1527,27 +1480,35 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 /* the .md language, one rhythm on every surface that renders
    it: lists keep their markers, quotes lean on a rule, images
    never overflow their column */
-.detail-summary ul, .detail-summary ol,
-.detail-doc ul, .detail-doc ol { margin: 0 0 14px; padding-left: 1.4em; }
-.detail-summary li, .detail-doc li { margin: 4px 0; }
-.detail-summary img, .detail-doc img {
+.detail-summary ul, .detail-summary ol { margin: 0 0 14px; padding-left: 1.4em; }
+.detail-summary li { margin: 4px 0; }
+.detail-summary img {
   max-width: 100%; height: auto; border-radius: 6px;
 }
-.detail-summary blockquote, .detail-doc blockquote {
+.detail-summary blockquote {
   margin: 0 0 14px; padding: 2px 0 2px 14px;
   border-left: 3px solid var(--border); color: var(--fg-2);
 }
-.detail-summary hr, .detail-doc hr {
+.detail-summary hr {
   border: none; border-top: 1px solid var(--border); margin: 16px 0;
 }
 .detail-summary code { font-family: var(--mono); font-size: .82em;
-  background: var(--bg-inset); padding: 2px 5px; border-radius: 5px; }
-.detail-summary pre { background: var(--bg-inset); padding: 10px 12px;
+  background: var(--ink-wash); padding: 2px 5px; border-radius: 5px; }
+.detail-summary pre { background: var(--ink-wash); padding: 10px 12px;
   border-radius: 8px; overflow-x: auto; font-family: var(--mono);
   font-size: 13px; }
+.detail-summary pre code {
+  background: none; padding: 0; }
+/* markdown links carry the detail section's rose, not the browser blue */
+.detail-summary a, .lit-card a {
+  color: var(--rose, var(--fg));
+  text-decoration: underline dotted;
+  text-underline-offset: .14em;
+}
+.detail-summary a:hover { text-decoration-style: solid; }
 /* KaTeX settles into the text: inline math rides the line at
    the text's own size, a display block centers under it */
-.detail-summary .katex, .detail-doc .katex { font-size: 1.04em; }
+.detail-summary .katex { font-size: 1.04em; }
 .katex-display { margin: 10px 0; overflow-x: auto; }
 /* the cards' hints carry math without breaking their clamp */
 .lit-card-s .katex { font-size: .96em; }
@@ -1576,25 +1537,6 @@ text.hit-ink { fill: var(--fg, #2A0000); }
   opacity: 0; transition: opacity .12s ease; }
 .detail-fold.open .detail-fold-body > * { opacity: 1; }
 .detail-fold .edge-row { padding: 5px 0 5px 4px; }
-.detail-doc {
-  font: 400 16px/1.6 var(--lmr, Georgia, serif);
-  color: var(--fg);
-}
-.detail-doc h1, .detail-doc h2, .detail-doc h3 {
-  font: 400 17px/1.3 var(--lmr, Georgia, serif);
-  margin: 20px 0 8px; color: var(--fg);
-}
-.detail-doc pre {
-  background: var(--bg-inset); padding: 10px 12px; border-radius: 8px;
-  overflow-x: auto; font-size: 13px;
-  font-family: var(--mono);
-}
-.detail-doc code { font-family: var(--mono);
-  font-size: 13px; }
-.detail-doc table { border-collapse: collapse;
-  font-size: 13px; }
-.detail-doc th, .detail-doc td {
-  border: 1px solid var(--border); padding: 5px 9px; }
 /* one rhythm for every fold: the same margin above the first
    section as between the sections, whatever is open */
 .detail-sections { margin-top: 12px; }
@@ -1612,7 +1554,7 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 .conn-viz { width: 100%; display: block; margin: 2px 0 18px; }
 .conn-viz .conn-root { fill: var(--own, var(--fg)); }
 .conn-viz .conn-strand { fill: none;
-  stroke: var(--strand, color-mix(in srgb, var(--fg) 28%, transparent));
+  stroke: var(--strand, var(--ink-link));
   stroke-width: 1.5; stroke-linecap: round;
   stroke-linejoin: round; pointer-events: none; }
 /* semantic connections speak the canvas's cross grammar —
@@ -1644,6 +1586,19 @@ text.hit-ink { fill: var(--fg, #2A0000); }
   font: 400 13px/1.5 var(--lmr, Georgia, serif);
   font-style: italic; color: var(--fg-dim);
 }
+/* the notes shelf's trail under its title: the folders that led
+   here, each a step back; the current one stands still */
+.note-crumb {
+  display: inline; font: inherit; color: var(--fg-dim);
+  background: none; border: 0; padding: 0; margin: 0;
+  cursor: pointer; font-style: italic; overflow-wrap: anywhere;
+}
+button.note-crumb:hover {
+  color: var(--fg); text-decoration: underline dotted;
+}
+.note-crumb.cur { color: var(--fg-2, var(--fg)); }
+.note-crumb-sep { color: var(--fg-dim); }
+.note-more { cursor: default; padding: 0 2px; }
 .detail-back {
   font: 500 11px var(--ui, sans-serif);
   letter-spacing: .12em; text-transform: uppercase;
@@ -1706,7 +1661,7 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 .lit-graph .lit-aff { fill: none; stroke: var(--gink, #2E6B46);
   stroke-opacity: .55; stroke-width: 1.2;
   stroke-dasharray: 1 4; stroke-linecap: round; }
-.lit-graph .lit-cite { fill: none; stroke: rgba(42, 0, 0, .28);
+.lit-graph .lit-cite { fill: none; stroke: var(--ink-link);
   stroke-width: 1; stroke-dasharray: 4 5; stroke-linecap: round; }
 .lit-graph .lit-core { cursor: pointer; }
 /* the hover is the connections' one thing only: the node's own
@@ -1732,9 +1687,9 @@ text.hit-ink { fill: var(--fg, #2A0000); }
    dotted line — the link's promise, made when asked */
 .lit-row .edge-link { text-decoration: none; }
 .lit-row .edge-link:hover { text-decoration: underline dotted; }
-/* the pdf dropdown: the paper in our own reader; the fold head
-   carries the way out to the browser */
-.pdf-actions { margin-left: auto; display: flex; gap: 16px; }
+/* the pdf dropdown: the paper in our own reader; the way out
+   to the browser is the page's own head icon, like every other
+   attachment page */
 /* the dropdown waits greyed until the server confirms the pdf
    is servable; unobtainable papers keep it greyed with the
    'no pdf available' note */
@@ -1742,27 +1697,27 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 /* an unobtainable paper's head greys too, but its way out to
    the paper's own page stays live */
 .pdf-none .detail-fold-head { pointer-events: none; }
-.pdf-none .detail-fold-head > :not(.pdf-actions) { opacity: .45; }
-.pdf-none .pdf-actions { pointer-events: auto; }
+.pdf-none .detail-fold-head { opacity: .45; }
 .pdf-none-note { text-transform: none; letter-spacing: normal;
   font-weight: 400; color: var(--fg-dim); margin-left: 10px; }
-.pdf-act { text-transform: none; letter-spacing: normal;
-  font-weight: 400; color: var(--fg-dim); cursor: pointer;
-  text-decoration: underline dotted; }
-.pdf-act:hover { color: var(--fg); }
 /* the viewer element carries both the slot class and .pdfview —
-   this asserts the size over .pdfview's height:100% */
-.pdfview.pdf-frame { height: clamp(320px, 60vh, 900px); }
+   this asserts the size over .pdfview's height:100%. The sheet
+   nearly fills the pane beneath its sticky title: viewport height
+   less the chrome/title band, scaling with the screen. */
+.pdfview.pdf-frame {
+  height: clamp(340px, calc(100vh - 185px), 1100px);
+  height: clamp(340px, calc(100dvh - 185px), 1100px);
+}
 .pdf-frame { width: 100%;
   border: 0; display: block; border-radius: 10px;
-  background: color-mix(in srgb, var(--fg) 14%, transparent);
+  background: var(--ink-tint);
   overflow: hidden; }
 /* the in-app reader (PDF.js): a chrome bar with zoom and text
    search, pages as canvases below, highlights over them */
 .pdfview { display: flex; flex-direction: column; height: 100%; }
 .pdfview-bar { display: flex; align-items: center; gap: 18px;
   padding: 5px 10px; flex: none;
-  box-shadow: 0 3px 10px rgba(42, 0, 0, .12);
+  box-shadow: 0 3px 10px var(--ink-soft);
   font: 500 12.5px var(--ui, sans-serif); }
 .pdfview-zoom, .pdfview-find { display: flex;
   align-items: center; gap: 2px; }
@@ -1774,12 +1729,19 @@ text.hit-ink { fill: var(--fg, #2A0000); }
   width: 160px;
   font: 400 12.5px var(--ui, sans-serif); }
 .pf-q:focus { outline: none;
-  border-color: rgba(42, 0, 0, .45); }
+  border-color: var(--ink-strong); }
 .pf-count { min-width: 3em; text-align: center; color: var(--fg-dim); }
 .pdf-btn { background: none; border: none; color: var(--fg-dim);
-  cursor: pointer; padding: 1px 7px; border-radius: 6px;
-  font: 500 14px var(--ui, sans-serif); }
-.pdf-btn:hover { color: var(--fg); background: var(--bg-inset); }
+  cursor: pointer; padding: 0 7px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 19px;
+  font: 500 14px/1 var(--ui, sans-serif); }
+/* Safari's font metrics sit the glyphs a hair lower inside the same
+   box; lift the inner line without moving the hover pill itself */
+@supports (font: -apple-system-body) {
+  .pdf-btn { padding-bottom: 2.5px; }
+}
+.pdf-btn:hover { color: var(--bg-panel); background: var(--ink-link); }
 .pdfview-pages { flex: 1; min-height: 0; overflow-y: auto;
   display: flex; flex-direction: column;
   /* safe center: centered while the page fits, pinned to the
@@ -1804,46 +1766,22 @@ text.hit-ink { fill: var(--fg, #2A0000); }
 /* the marks are tints, not paints: the glyphs on the canvas
    read through them — a found word is still a word */
 .pdfview-tl i { font-style: normal; border-radius: 1px;
-  background: color-mix(in srgb, var(--cream, #FFEAA5) 45%,
-    transparent); }
+  background: var(--cream-hit); }
 /* a found word takes the pointer where it lies — clicking it
    makes it the current hit; everything else in the layer
    stays untouchable, the page scrolls as one piece */
 .pdfview-tl i.hl { pointer-events: auto; cursor: pointer; }
-.pdfview-tl i.cur { background: color-mix(in srgb,
-  var(--rose, #DA8C8C) 55%, transparent); }
+.pdfview-tl i.cur { background: var(--rose-hit); }
 .pdfview-tl i.pulse { animation: pdfpulse .9s ease-out; }
 @keyframes pdfpulse {
-  0% { box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--rose, #DA8C8C) 90%, transparent); }
-  100% { box-shadow: 0 0 0 8px
-    color-mix(in srgb, var(--rose, #DA8C8C) 0%, transparent); } }
+  0% { box-shadow: 0 0 0 3px var(--rose, var(--fg)); }
+  100% { box-shadow: 0 0 0 8px transparent; } }
 .edge-type { font: 500 12.5px var(--ui, sans-serif);
   border: 1px solid var(--border);
   border-radius: 999px; padding: 1px 8px; color: var(--fg-dim); }
 .edge-note { color: var(--fg-dim); font-size: 12px; }
 
-/* tooltips, modals, errors */
-.rv-tooltip {
-  position: fixed; pointer-events: none; opacity: 0;
-  background: var(--bg-inset); border: 1px solid var(--border);
-  color: var(--fg); font-size: 12px; padding: 4px 9px;
-  border-radius: 6px; z-index: 50; transition: opacity .12s;
-  max-width: 320px;
-}
-.goal-modal {
-  display: none; position: fixed; inset: 0; z-index: 100;
-  background: rgba(0,0,0,.6); padding: 6vh 8vw;
-}
-.goal-modal.open { display: block; }
-.goal-box {
-  background: var(--bg-panel); border: 1px solid var(--border);
-  border-radius: 12px; max-width: 900px; margin: 0 auto;
-  max-height: 88vh; overflow-y: auto; padding: 24px 28px;
-  box-shadow: var(--shadow);
-}
-.goal-box h2 { margin-top: 0; }
-.goal-doc { font-size: 13px; line-height: 1.6; }
+/* errors */
 .fatal {
   margin: 20px; padding: 16px; border-radius: 10px;
   border: 1px solid #f85149; color: #f85149;
@@ -1947,8 +1885,7 @@ text.hit-ink { fill: var(--fg, #2A0000); }
      body's step by themselves). Above 900px the released
      sizes speak, exactly */
   .detail-title, .title-badges { font-size: 18px; }
-  .detail-summary, .detail-doc { font-size: 13px; }
-  .detail-doc h1, .detail-doc h2, .detail-doc h3 { font-size: 15px; }
+  .detail-summary { font-size: 13px; }
   /* the phone cannot hold the corner bar: the head wraps and
      the opened bar takes the full row beneath the title and
      its doors — the band the phone always spoke — its field
@@ -1960,6 +1897,10 @@ text.hit-ink { fill: var(--fg, #2A0000); }
   .detail-doors {
     top: calc(6px + 18px * 1.12 / 2 - 12px); }
   .detail-head { flex-wrap: wrap; }
+  .pdfview.pdf-frame {
+    height: clamp(280px, calc(68vh - 130px), 600px);
+    height: clamp(280px, calc(68dvh - 130px), 600px);
+  }
   #app-detail .detail-head .lit-find {
     position: static; translate: none; right: auto; width: auto;
     order: 9; flex: 1 1 100%; margin-right: 0;
@@ -2079,8 +2020,166 @@ text.hit-ink { fill: var(--fg, #2A0000); }
      canvas crown's own squeeze (its container query above)
      stands the tally down where that ground runs out */
   .lit-find { font-size: 13px; }
-  /* the canvas-edge chevrons grow for a finger */
+  /* the canvas-edge chevrons keep a generous finger target */
   .rail-toggle, .pane-toggle {
-    width: 26px; height: 84px; margin: 8px;
+    width: 34px; height: 72px;
   }
 }
+
+/* ---- notes: the reader's own pages --------------------------------
+   A note is a page: an exported document, a photograph, or a scene
+   the canvas edits. The tone follows the literature book and the
+   videos slate: one dark muted disc, its glyph drawn white and
+   baked into ONE image, the plain circles taking the hue alone. */
+.t-note::before {
+  content: ""; display: inline-block;
+  width: .78em; height: .78em;
+  vertical-align: middle; margin-right: .3em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%233F5A6B'/%3E%3Cg transform='translate(12 12) scale(.58) translate(-12 -12)'%3E%3Cg fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h7l4 4v12H7z'/%3E%3Cpath d='M14 4v4h4'/%3E%3Cpath d='M10 12h5M10 15h5M10 18h3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.detail-title.t-note::before { transform: translateY(-0.13em); }
+.tab-title.t-note::before {
+  transform: translateY(-0.065em);
+  opacity: .6;
+}
+.tab:hover .tab-title.t-note::before,
+.tab.active .tab-title.t-note::before { opacity: 1; }
+.title-badge.t-note::before { margin-right: 0; }
+.tree-name.t-note::before { transform: translateY(-0.065em); }
+.tree-row.note.sel { background-color: rgba(63, 90, 107, .18); }
+.lit-card.tone-note {
+  background:
+    color-mix(in srgb, #3F5A6B 20%, var(--bg-panel, var(--bg)));
+}
+
+/* the shelf: a notes bundle's grid, newest first. The same card
+   grammar a note app uses: a page-shaped thumbnail, the name, the
+   date — no chrome beyond what the pane already speaks */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+.note-card {
+  display: flex; flex-direction: column; gap: 6px;
+  cursor: pointer; padding: 0; text-align: left;
+}
+.note-card-thumb {
+  display: flex; align-items: center; justify-content: center;
+  /* A3, portrait: the sheet's own shape */
+  aspect-ratio: 297 / 420;
+  border-radius: 4px; background: #fff;
+  /* the paper's own edge: a soft shadow and a whisper of warm
+     ink — the app never draws a hard border around a page */
+  box-shadow: 0 1px 3px var(--ink-soft),
+              0 0 0 1px var(--ink-wash);
+  overflow: hidden;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.note-card:hover .note-card-thumb {
+  box-shadow: 0 3px 10px var(--ink-soft),
+              0 0 0 1px var(--ink-wash);
+}
+.note-card:focus-visible .note-card-thumb {
+  outline: 2px solid var(--fg); outline-offset: 2px;
+}
+.note-card-img {
+  width: 100%; height: 100%; object-fit: contain;
+  display: block; background: #fff;
+}
+.note-card-name {
+  font-size: 13.5px; line-height: 1.25; color: var(--fg);
+  /* a page's name is one line: a long title ends at the card's
+     edge with an ellipsis, like the tab strip's own names */
+  max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* the name's line: the kind's dot leads, the name keeps the
+   ellipsis it had — the video rows' own mark, in the notes' ink */
+.note-card-title {
+  display: flex; gap: 6px; align-items: baseline; min-width: 0;
+}
+.note-card-title .note-card-name { flex: 1; min-width: 0; }
+.note-card-meta { font-size: 11.5px; color: var(--fg-dim); }
+
+/* a notebook whose pages were never exported: the archive's glyph
+   on the page card, the note kind's ink */
+.note-card-thumb.note-no-preview {
+  color: #3F5A6B;
+  background: color-mix(in srgb, #3F5A6B 6%, #fff);
+}
+.note-card-thumb.note-no-preview svg { width: 40%; height: auto; }
+
+/* a folder in the shelf: the glyph alone, in the notes' ink —
+   no tile, no shadow; the compact grid fits more to a row */
+.notes-grid.notes-folders {
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 20px 18px;
+}
+.note-folder { text-align: center; gap: 4px; }
+.note-folder .note-card-title { justify-content: center; min-width: 0; }
+.note-folder .note-card-name { text-align: center; }
+.note-folder .note-card-meta { max-width: 100%; }
+.note-folder-thumb {
+  display: flex; align-items: center; justify-content: center;
+  height: 40px; color: #3F5A6B;
+}
+.note-folder-thumb svg { width: 34px; height: 34px; }
+.note-folder:focus-visible .note-folder-thumb {
+  outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 4px;
+}
+
+/* the shelf's sections fold as every lowered section does: the
+   head is the app's own, the only local law is the rhythm */
+.notes-fold .detail-fold-head { padding-top: 0; }
+.notes-fold .detail-fold-body > * { padding-bottom: 4px; }
+/* the notebooks' section stands well clear of the folders'
+   (after the pane's own fold rule, which sets 12px) */
+.detail-sections .notes-fold + .notes-fold { margin-top: 30px; }
+/* the tree view: the rail's rows, in the pane, under its own
+   title — no frame, the outline alone. Its hover is the pane's
+   list law (the video and literature rows' underline), never the
+   rail's own wash */
+.notes-tree { margin: 2px 0 18px; }
+.notes-tree .tree-row { margin: 0 -4px; }
+.notes-tree .tree-row:hover,
+.notes-tree .tree-row.hov { background-color: transparent; }
+.notes-tree .tree-row:hover .tree-name { text-decoration: underline dotted; }
+/* a notebook's dot rides the caret's column, so its name lines up
+   with its sibling folders' names — never one level deeper */
+.notes-tree .tree-row.leaf .tree-dot {
+  position: absolute;
+  left: calc(var(--d) * 14px + 4.5px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* A read-only notebook attachment and its preview. The archive
+   is offered by one quiet icon at the head's right, the pane's
+   own chrome row — never a line of text above the pages */
+.note-view { margin: 10px 0 18px; }
+.detail-note-download {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 7px; text-decoration: none;
+}
+.detail-note-download svg { display: block; }
+/* a greyed head icon: the action exists, the target does not */
+.nav-btn.is-disabled { opacity: .28; cursor: default; }
+.nav-btn.is-disabled:hover { color: var(--fg-dim); }
+.note-pdf { width: 100%; }
+.note-pdf-inner { width: 100%; }
+.note-missing {
+  font-size: 13px; color: var(--fg-dim); padding: 18px 0;
+}
+
+/* the shelf speaks the app's link grammar exactly: the card
+   itself is the door (no underline anywhere), the NAME takes the
+   dotted hover the video rows' names take */
+.note-card.edge-link { text-decoration: none; }
+.note-card:hover .note-card-name { text-decoration: underline dotted; }
+/* the active notes tab wears the same wash its siblings do —
+   the kind's own hue at rest, exactly the tree row's */
+.tab.active.note {
+  background: rgba(63, 90, 107, .22); }

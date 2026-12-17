@@ -244,7 +244,9 @@ class Watcher(threading.Thread):
                             if not d.startswith(".")
                             and d not in ("node_modules",))
             for fn in fns:
-                if not fn.endswith((".md", ".meta")):
+                attachment = ("_notes" in dp.split(os.sep)
+                              and fn.lower().endswith((".goodnotes", ".pdf")))
+                if not attachment and not fn.endswith((".md", ".meta")):
                     continue
                 full = os.path.join(dp, fn)
                 if full.startswith(outdir):

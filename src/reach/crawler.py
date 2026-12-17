@@ -34,6 +34,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import ssl
 import sys
 import threading
@@ -165,6 +166,14 @@ class VideoNode(Node):
     display = "Videos"
     folder_names = ("_videos",)
     record_ext = (".md",)
+
+
+@register
+class NotesNode(Node):
+    """Read-only GoodNotes attachments for the containing topic."""
+    kind = "note"
+    display = "Notes"
+    folder_names = ("_notes",)
 
 
 @register
@@ -485,6 +494,7 @@ class Graph:
         self._lit_index = {}     # bib key -> node id (project-wide)
         self._pdfs = {}          # node id -> {local, arxiv} sources
         self._videos = {}        # node id -> local video file source
+        self._notes = {}         # node id -> (GoodNotes archive, optional PDF)
         self._lit_refs = []      # (node id, [referenced keys])
         self._uid = {}           # declared stable id -> node id
         self._pending_edges = [] # (rel, edge) — resolved after the walk
@@ -517,8 +527,11 @@ class Graph:
             names = sorted(files)
             if os.path.isfile(os.path.join(folder, ".meta")):
                 m["doc"] = ".meta"
-            elif names and not record_kind_for_folder(
-                    os.path.basename(rel)):
+            elif names and not kind_for_folder(
+                    os.path.basename(rel)).folder_names:
+                # a special folder's records are its content, never
+                # its document: a notebook's summary must not retitle
+                # the shelf it hangs in
                 m["doc"] = next((n for n in names if n.endswith(".md")),
                                 None)
         return m
@@ -682,6 +695,8 @@ class Graph:
                 self._register_literature(crel, cpath, depth + 1)
             elif K is VideoNode:
                 self._register_videos(crel, cpath, depth + 1)
+            elif K is NotesNode:
+                self._register_notes(crel, cpath, depth + 1)
             elif RK:
                 for rf in cfiles:
                     if not rf.endswith(RK.record_ext) or rf == ".meta":
@@ -1001,6 +1016,84 @@ class Graph:
                                "type": "contains", "note": "",
                                "origin": "tree"})
 
+    def _register_notes(self, crel, cpath, depth):
+        """Attach every GoodNotes archive under `_notes`, in nested
+        folders. A folder becomes a notes page of its own, so notes can
+        be grouped at any depth; a sibling `<name>.pdf` is its preview
+        and a sibling `<name>.md` its summary — the same pair a paper
+        and a recording carry."""
+        tree = []
+        for dirpath, dirnames, filenames in os.walk(cpath, topdown=True):
+            dirnames[:] = sorted(d for d in dirnames if not d.startswith("."))
+            relative = os.path.relpath(dirpath, cpath)
+            parts = [] if relative == "." else relative.split(os.sep)
+            tree.append((parts, dirpath, sorted(filenames)))
+        # a folder and a notebook may share a slug; the folder keeps
+        # the id, so its name wins over the archive's
+        folder_ids = {crel if not parts else crel + "/" + "/".join(parts)
+                      for parts, _, _ in tree}
+        for parts, dirpath, filenames in tree:
+            folder = crel if not parts else crel + "/" + "/".join(parts)
+            if parts:
+                self.nodes[folder] = {
+                    "id": folder, "parent": (
+                        crel if len(parts) == 1 else
+                        crel + "/" + "/".join(parts[:-1])),
+                    "depth": depth + len(parts),
+                    "path": folder, "kind": NotesNode.kind,
+                    "title": display_title_from_slug(parts[-1]),
+                    "doc": None, "docText": "", "files": [], "isFile": False,
+                    "noteFolder": True,
+                }
+                self.edges.append({"from": self.nodes[folder]["parent"],
+                                   "to": folder, "type": "contains",
+                                   "note": "", "origin": "index"})
+            previews = {}
+            for name in filenames:
+                key, ext = os.path.splitext(name)
+                path = os.path.join(dirpath, name)
+                if ext.lower() == ".pdf" and os.path.isfile(path):
+                    previews.setdefault(key, name)
+            for name in filenames:
+                key, ext = os.path.splitext(name)
+                source = os.path.join(dirpath, name)
+                if (name.startswith(".") or ext.lower() != ".goodnotes"
+                        or not os.path.isfile(source)):
+                    continue
+                nid = folder + "/" + key
+                if nid in self._notes or nid in folder_ids:
+                    print("  warning: duplicate GoodNotes attachment "
+                          "%s — skipped" % "/".join(parts + [name]))
+                    continue
+                preview = previews.get(key)
+                note_name = key + ".md"
+                note = read_text(os.path.join(dirpath, note_name)) \
+                    if os.path.isfile(os.path.join(dirpath, note_name)) \
+                    else None
+                try:
+                    date = time.strftime(
+                        "%Y-%m-%dT%H:%M:%S",
+                        time.localtime(os.path.getmtime(source)))
+                except OSError:
+                    date = None
+                self._notes[nid] = (
+                    source, os.path.join(dirpath, preview) if preview else None)
+                self.nodes[nid] = {
+                    "id": nid, "parent": folder,
+                    "depth": depth + len(parts) + 1,
+                    "path": nid, "kind": NotesNode.kind,
+                    "title": display_title_from_slug(key),
+                    "doc": None, "docText": note or "",
+                    "files": [name] + ([preview] if preview else [])
+                             + ([note_name] if note else []),
+                    "isFile": True,
+                    "noteDate": date,
+                    "noteFile": name,
+                }
+                self.edges.append({"from": folder, "to": nid,
+                                   "type": "contains", "note": "",
+                                   "origin": "index"})
+
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:
             return
@@ -1236,6 +1329,24 @@ class Graph:
                 self.nodes[nid]["videoFile"] = "data/videos/" + fname
             print("wrote %s (%d videos)"
                   % (vdir, len(self._videos)))
+        # Serve the original archive and preview unchanged, including
+        # on static builds. Use the full node ID to avoid name collisions.
+        if self._notes:
+            ndir = os.path.join(outdir, "data", "notes")
+            os.makedirs(ndir, exist_ok=True)
+            for nid, (source, preview) in self._notes.items():
+                stem = hashlib.sha256(nid.encode("utf-8")).hexdigest()[:24]
+                filename = stem + ".goodnotes"
+                shutil.copy2(source, os.path.join(ndir, filename))
+                self.nodes[nid]["noteFile"] = "data/notes/" + filename
+                if preview:
+                    filename = stem + ".pdf"
+                    shutil.copy2(preview, os.path.join(ndir, filename))
+                    version = os.stat(preview).st_mtime_ns
+                    self.nodes[nid]["notePreview"] = (
+                        "data/notes/%s?v=%x" % (filename, version))
+            print("wrote %s (%d notes)"
+                  % (ndir, len(self._notes)))
         data = self._inline_images(self.data())
         ipath = os.path.join(outdir, "index.html")
         jpath = os.path.join(outdir, "data", "graph.json")
@@ -1384,6 +1495,14 @@ class _NoCacheHandler(SessionMixin, SimpleHTTPRequestHandler):
             return self._pdf(urllib.parse.unquote(self.path[5:]))
         SimpleHTTPRequestHandler.do_GET(self)
 
+    def copyfile(self, source, outputfile):
+        # A browser that aborts a large download (a notebook archive)
+        # is not a server failure.
+        try:
+            SimpleHTTPRequestHandler.copyfile(self, source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     def do_HEAD(self):
         # the panel asks before it mounts a viewer: a 200 here
         # means the pdf is servable (an uncached arXiv one is
@@ -1446,7 +1565,22 @@ class _NoCacheHandler(SessionMixin, SimpleHTTPRequestHandler):
         self._send_pdf(cache, head)
 
 
-def serve(webdir, port, project_root=None, watch=False):
+def _lan_ip():
+    """A best-effort LAN address for the "open this on the
+    tablet" hint. No packet is sent; the socket only picks the
+    route's own source address."""
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except OSError:
+        return None
+
+
+def serve(webdir, port, project_root=None, watch=False,
+          host="127.0.0.1"):
     # the bridge is built over the ABSOLUTE outdir: serve chdirs
     # into it, and the watcher (which recompiles into it) and the
     # stamp endpoint must survive that move
@@ -1460,8 +1594,15 @@ def serve(webdir, port, project_root=None, watch=False):
     os.chdir(outdir)
     # threaded: one slow /pdf/ fetch (an arXiv download) must never
     # queue every other request behind it — the browser stays live
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), _NoCacheHandler)
-    url = "http://127.0.0.1:%d/index.html" % port
+    httpd = ThreadingHTTPServer((host, port), _NoCacheHandler)
+    # Use a reachable address when serving on all interfaces.
+    if host == "0.0.0.0":
+        lan = _lan_ip()
+        url = "http://%s:%d/index.html" % (lan or "127.0.0.1", port)
+        print("reachable on your network: open %s "
+              "(a trusted network only)" % url)
+    else:
+        url = "http://%s:%d/index.html" % (host, port)
     print("serving %s at %s (Ctrl+C to stop)" % (outdir, url))
     threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
@@ -1527,6 +1668,9 @@ def main():
     ap.add_argument("--serve", nargs="?", const=8734, type=int,
                     help="serve the webapp after writing (optionally a "
                          "port number)")
+    ap.add_argument("--host", default="127.0.0.1",
+                    help="with --serve: the interface to bind "
+                         "(0.0.0.0 opens the graph to your network)")
     ap.add_argument("--watch", action="store_true",
                     help="with --serve: recompile the project on every "
                          "quiet change and push live updates to "
@@ -1556,7 +1700,7 @@ def main():
         # there is no channel to push through, so it implies the
         # default one
         serve(a.out, a.serve or 8734, project_root=root,
-              watch=a.watch)
+              watch=a.watch, host=a.host)
 
 
 if __name__ == "__main__":

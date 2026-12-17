@@ -38,8 +38,8 @@ crawler re-stamps the import-map hashes on every compile.
 |---|---|
 | `src/reach/crawler.py` | the folder law, the field law, the compile |
 | `src/reach/cli.py` | `reach`: crawl, `--tree`, `--serve` |
-| `src/reach/mcp/` | the 14 MCP tools (`check`, `traverse`, `viewer`, …) |
-| `webapp/` | the viewer (codex + classic stylepacks) |
+| `src/reach/mcp/` | the MCP tools (`check`, `traverse`, `viewer`, …) |
+| `webapp/` | the viewer |
 | `docs/` | the guides, served by GitHub Pages |
 | `examples/transformers/` | the default example; `webapp/data` and the live demo are compiled from it |
 | `examples/deep-learning/` | the example used in the trailer and documentation recordings |
@@ -47,11 +47,13 @@ crawler re-stamps the import-map hashes on every compile.
 | `FORMAT.md` | the protocol spec |
 | `projects/` | example projects (gitignored, local) |
 
-The webapp is a small kernel plus modules: `webapp/kernel/contracts.js`
-defines the interfaces (`DataSource`, `Renderer`, `Layouter`,
-`DetailPanel`, `Theme`, `Widget`), and `webapp/config.js` selects
-the implementations. Open `webapp/index.html?selftest=1` to run its
-end-to-end checks; the report lands in `#selftest-result`.
+The webapp is a small kernel plus one active set of modules:
+`webapp/kernel/contracts.js` defines the interfaces (`DataSource`,
+`Renderer`, `Layouter`, `DetailPanel`, `Theme`, `Widget`), the
+implementations live in `webapp/ui/` and `webapp/layouts/`, and
+`webapp/config.js` registers them. Open `webapp/index.html?selftest=1`
+to run its end-to-end checks; the report lands in
+`#selftest-result`.
 
 ## pull requests
 

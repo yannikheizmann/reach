@@ -1,36 +1,30 @@
 /**
  * research-visualization — webapp configuration.
  *
- * The ONLY file that names concrete modules. To restyle the app:
- * point these keys at a different style pack (or at your own
- * implementations of the individual contracts in
- * kernel/contracts.js).
- *
- * Packs shipped:
- *   stylepacks/classic  — dark, feature-rich (search, filters,
- *                         goal overlay, legend)
- *   stylepacks/minimal  — light, a white plane; features join one
- *                         at a time as the project grows
- *   stylepacks/codex    — radial: root in the center, swung
- *                         connectors (default)
+ * The single webapp: concrete modules registered into the kernel.
+ * The radial canvas, the reading pane, the embedded data source and
+ * the rail widgets are one coherent implementation — no swappable
+ * style packs.
  */
 import { Registry } from "./kernel/registry.js";
 import { App } from "./kernel/app.js";
 import { Loading } from "./kernel/loading.js";
-import { codexPack } from "./stylepacks/codex/index.js";
-// import { minimalPack } from "./stylepacks/minimal/index.js";
-// import { classicPack } from "./stylepacks/classic/index.js";
-
-const PACK = codexPack;            // <- swap the style pack here
+import { DataSource } from "./ui/datasource.js";
+import { Renderer } from "./ui/renderer.js";
+import { DetailPanel } from "./ui/detail.js";
+import { Theme } from "./ui/theme.js";
+import { Layouter } from "./layouts/radial.js";
+import { Orderer } from "./layouts/order.js";
+import { GraphTabsWidget, TreeWidget } from "./ui/widgets.js";
 
 const registry = new Registry()
-  .register("DataSource", PACK.DataSource)
-  .register("Renderer", PACK.Renderer)
-  .register("DetailPanel", PACK.DetailPanel)
-  .register("Theme", PACK.Theme);
-if (PACK.Layouter) registry.register("Layouter", PACK.Layouter);
-if (PACK.Orderer) registry.register("Orderer", PACK.Orderer);
-for (const w of PACK.Widgets) registry.register("Widget", w);
+  .register("DataSource", DataSource)
+  .register("Renderer", Renderer)
+  .register("DetailPanel", DetailPanel)
+  .register("Theme", Theme)
+  .register("Layouter", Layouter)
+  .register("Orderer", Orderer);
+for (const w of [GraphTabsWidget, TreeWidget]) registry.register("Widget", w);
 
 // global keyboard: "/" focuses search, Escape clears selection
 window.addEventListener("keydown", (ev) => {

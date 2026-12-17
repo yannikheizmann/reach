@@ -72,9 +72,10 @@ it opens, and the URL carries the choice.
   range from pink through lavender and periwinkle to teal.
 - **Rings.** Each ring outward is one level more specific.
 - **Nodes.** Rectangles are topics, filled with their strand's
-  color. Circles are papers and videos. A topic with literature
-  shows one small green chip above it, a dark red one for videos;
-  click a chip to open that collection.
+  color. Circles are papers and videos. Small colored dots above a
+  node mark its special shelves: green for literature, dark red for
+  videos, blue for notes; click a dot to open that shelf. On the root
+  node the dots sit beneath the title.
 - **Folded branches.** A `+` after a title marks a folded subtree.
   Folds come from `startCollapsed` in the project's `GRAPH.json`.
   Navigating into a folded branch expands it.
@@ -113,8 +114,9 @@ else. The counter shows the number of matches.
   matching text in context, with its math typeset. A match inside a
   formula highlights the whole formula.
 - The scope button next to the field selects what is searched:
-  `title`, `summary` (node bodies), and `abstract` (paper
-  abstracts). By default, everything except abstracts is searched.
+  `title`, `summary` (node bodies and notebook summaries), and
+  `abstract` (paper abstracts). By default, everything except
+  abstracts is searched.
 
 ## The rail
 
@@ -131,7 +133,8 @@ The toggle at the left edge opens the rail. It has two parts:
 
 ## The pane
 
-The pane on the right opens when a node is selected. Its header has
+The pane on the right opens when a node is selected; after closing
+it, the chevron at the right edge opens it again. Its header has
 back and forward buttons, a locate button (⌖) that selects and
 centers the current node on the canvas, and a close button. The pane
 stays open until you close it. A page's title never scrolls away: it
@@ -143,12 +146,24 @@ underneath it.
 
 <video src="assets/demo/clips/pane.mp4" poster="assets/demo/clips/pane.png" autoplay loop muted playsinline aria-label="On Transformers' page, clicking the Vision Transformers connection opens it; back and forward move through the history; locate centers the node."></video>
 
-- **A topic's page** shows its kind and depth, its summary rendered
-  as Markdown, and its relations in both directions. Click a
-  relation to go to that node. The node's files are listed at the
-  end.
+- **A topic's page** shows its summary rendered as Markdown, its
+  special shelves (papers, videos, notes), and its relations in both
+  directions. Click a relation to go to that node. The node's files
+  are listed at the end.
 - **A paper's page** shows the title, authors and abstract from the
   BibTeX entry (or your note, if there is one), and a PDF viewer.
+- **A Notes shelf** lists its folders and notebooks as cards, or as
+  the rail's tree via the switch at the top right. Opening a folder
+  keeps the title `Notes` and shows the folder path beneath it as
+  clickable breadcrumbs. A notebook opens its own page: its optional
+  Markdown summary, its exported PDF preview when a sibling `.pdf`
+  exists, and a download for the original `.goodnotes` file. Notes
+  are read-only; `.goodnotes` files alone still appear without a
+  preview or summary.
+- **Attachment pages** carry browser and download icons at the top
+  right: open the PDF or video in a browser tab, or download the PDF
+  or `.goodnotes` file. A greyed icon explains when that file is not
+  available.
 - **A videos page** opens on the same graph a literature page
   does: one implementation, not a sibling. The shelf's
   recordings ride the rings as dots in the video kind's own

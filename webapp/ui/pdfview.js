@@ -1,5 +1,5 @@
 /**
- * stylepacks/minimal — PdfView: the in-app paper reader. The
+ * ui/pdfview — PdfView: the in-app paper reader. The
  * pdf renders page by page to canvases (PDF.js), the bar carries
  * zoom in/out and a text search that highlights every
  * occurrence and walks hit to hit. Documents are shared per

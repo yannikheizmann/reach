@@ -35,6 +35,8 @@ public spec (the authority on the protocol).
       .meta      every node folder carries one (see below)
       _literature/  works relevant at this node's level
       _videos/      curated recordings for this node
+      _notes/       read-only GoodNotes attachments, optionally
+                    nested in folders
       <subfield>/   recursion: the same node kind again,
                      nested arbitrarily deep
 ```
@@ -154,6 +156,20 @@ per recording, and each entry automatically becomes a video node.
   attribution in the note.
 - A topic may carry `_videos/` and `_literature/` side by side;
   each opens as its own page. Videos are optional per topic.
+
+## `_notes/`: GoodNotes attachments
+
+`_notes/` holds read-only notebooks for the containing node.
+
+- Put `<key>.goodnotes` there. A sibling `<key>.pdf` exported from
+  GoodNotes is shown as the notebook's PDF preview; a sibling
+  `<key>.md` is the notebook's summary (first heading dropped, the
+  rest rendered as Markdown and included in search).
+- Nested subfolders under `_notes/` become Notes pages of their own.
+  A `.pdf` without a matching `.goodnotes` file is ignored.
+- The shelf/list choice and file sorting are automatic; the author
+  does not write notes in the project format. Do not create
+  `.reachnotes` files.
 
 ## `.edges`: declared relations
 

@@ -57,9 +57,10 @@ branch, connected by typed cross-edges.
   `.meta`, no node, and the crawler does not descend into it: a
   `.meta`-less folder's whole subtree stays out of the graph until
   the chain is curated. (Reserved folders are the one exception.
-  `_literature/` and `_videos/` stand by convention, not by
-  `.meta`: each is an attribute of its parent, registered from the
-  parent's own content.) A node's id is its path from the entry folder. A folder
+  `_literature/`, `_videos/` and `_notes/` stand by convention, not
+  by `.meta`: each attaches to its parent without becoming an
+  ordinary topic folder.) A node's id is its path from the entry
+  folder. A folder
   containing subfolders is a *direction*; a leaf folder is an
   *atomic unit*. Depth is meaning, not kind, so branches may be
   unequally deep.
@@ -137,6 +138,15 @@ topic direction. Each reserved name has one registered meaning:
   and without a note the video's description becomes the summary.
   An explicit field always wins over the crawled one. Adding a
   video to the graph means adding an entry.
+
+- **`_notes/`** is the Notes shelf for the containing topic.
+  Each `<key>.goodnotes` file becomes a read-only attachment, at any
+  depth: a subfolder is a Notes page of its own, showing its folders
+  first and then its notebooks. A sibling `<key>.pdf` exported by
+  GoodNotes is that notebook's preview; a PDF alone does not create a
+  note. A sibling `<key>.md` is the notebook's summary, shown above the
+  pages and read by search. Folder names come from their slugs. The
+  build copies the archives and previews unchanged.
 
 ## Edges
 

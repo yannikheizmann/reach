@@ -9,14 +9,15 @@
 | `reach-website` | Marketing site source, maintained separately |
 | `yannikheizmann` | Personal website; its `public/reach/` is a copy of the marketing site |
 
-The latest release is `v0.5.0`. Read Git history and repository status rather
+The latest release is `v0.6.0`. Read Git history and repository status rather
 than treating a chat transcript or an old local roadmap as the source of truth.
 Machine-local profiles, authentication, and private workspace inventories are
 not part of this public handoff.
 
 ## Architecture
 
-- `src/reach/crawler.py`: `.meta`/literature/relation parsing and compilation.
+- `src/reach/crawler.py`: `.meta`/literature/videos/notes/relation parsing
+  and compilation.
 - `src/reach/session.py`: the live session bridge for `--serve --watch`:
   the viewer state store, the reader's pin queue and its ask
   bell, the SSE stream, the relays (focus, page scroll, page
@@ -37,8 +38,13 @@ not part of this public handoff.
   the compiler and never change it. The wheel ships `webapp/`
   beside the crawler (`force-include` in `pyproject.toml`), which
   is what lets an install without a checkout compile and serve.
-- `webapp/config.js`: selects a stylepack and starts the app.
+- `webapp/config.js`: registers the webapp modules and starts the app.
 - `webapp/kernel/app.js`: state, navigation, graph worlds, search, boot stages.
+- `src/reach/crawler.py`: registers GoodNotes attachments under `_notes/`
+  at any folder depth, reads optional sibling `.md` summaries, and copies
+  the optional GoodNotes-exported `.pdf` previews unchanged. The detail
+  pane uses the existing PDF reader for previews. The watcher also
+  recompiles when notebooks or previews change.
 - `webapp/kernel/session.js`: the viewer's half of the live session:
   probes once, sleeps on static hosting, subscribes to the bridge's
   stream, publishes the reader's view (selection, world, camera, how
@@ -74,13 +80,18 @@ not part of this public handoff.
   `view=layers` carries the choice.
 - `webapp/layouts/compact.js`: dense depth bands with a uniform primary pitch,
   adaptive sibling lanes, and parent-centered tidy-tree contour merging.
-- `webapp/stylepacks/codex/renderer.js`: default SVG viewer; reuses geometry
+- `webapp/ui/renderer.js`: default SVG viewer; reuses geometry
   and elements, culls offscreen drawing, and clips long reference curves.
-- `webapp/stylepacks/codex/curves.js`: exact quadratic slicing/arc-length
+- `webapp/ui/curves.js`: exact quadratic slicing/arc-length
   helpers that retain the dash phase of clipped reference curves.
-- `webapp/stylepacks/codex/theme.js`: palette and the shared family sampler.
-  Repeated small-graph hues must retain their light/dark distinction; canvas
-  and the `?colors=1` inspector must use the same sampler.
+- `webapp/ui/theme.js` and `webapp/ui/profiles.js`: palette, derived
+  ink/rose/cream tokens, and the shared family sampler. Repeated
+  small-graph hues must retain their light/dark distinction; canvas and
+  the `?colors=1` inspector must use the same sampler.
+- `webapp/ui/detail.js`, `webapp/ui/pdfview.js`, `webapp/ui/widgets.js`,
+  and `webapp/ui/datasource.js`: reading pane, in-app PDF reader and
+  previews, rail widgets, and embedded data loading. There are no
+  swappable style packs or inactive pack directories.
 
 ## Run without modifying the checked-in demo
 
@@ -100,10 +111,12 @@ ML data just to make `git status` look clean.
 `--serve` may add `--watch`: the project is recompiled on every quiet
 change (offline, no network fetches) and each rebuild is announced to
 connected browser tabs, which reload and land where the reader stood
-(the URL hash already mirrors the view). The same server answers the
-`/~session/*` bridge the `reach_viewer_*` MCP tools speak to; on
-static hosting the webapp probes once and the whole channel sleeps,
-so deployed sites are untouched.
+(the URL hash already mirrors the view). Add `--host 0.0.0.0` to serve
+the graph to a tablet or other device on the local network; the MCP
+`reach_serve` tool accepts the same `host` option. The same server
+answers the `/~session/*` bridge the `reach_viewer_*` MCP tools speak
+to; on static hosting the webapp probes once and the whole channel
+sleeps, so deployed sites are untouched.
 
 Compiling re-stamps the output's import map and stylesheet with content hashes.
 When updating an existing compiled site, copy the current webapp sources first,
