@@ -21,6 +21,28 @@ import { Loading } from "./loading.js";
 import { scopeWording, scopeMount, scopeCard } from "./findbar.js";
 import { Session } from "./session.js";
 
+/** the view door's two faces: the glyph of the view it opens —
+ *  a layered tree (root at the top) or the same tree in rings */
+const LAYERED_ICON = `<svg width="18" height="18" viewBox="0 0 18 18"` +
+  ` aria-hidden="true"><path d="M9 4.4v2.1M4.5 10.4v2.1M13.5 10.4v2.1"` +
+  ` fill="none" stroke="currentColor" stroke-width="1.4"` +
+  ` stroke-linecap="round"/><circle cx="9" cy="3" r="1.7"` +
+  ` fill="currentColor"/><circle cx="4.5" cy="9" r="1.7"` +
+  ` fill="currentColor"/><circle cx="13.5" cy="9" r="1.7"` +
+  ` fill="currentColor"/><circle cx="2.6" cy="15" r="1.3"` +
+  ` fill="currentColor"/><circle cx="7" cy="15" r="1.3"` +
+  ` fill="currentColor"/><circle cx="11.3" cy="15" r="1.3"` +
+  ` fill="currentColor"/><circle cx="15.4" cy="15" r="1.3"` +
+  ` fill="currentColor"/></svg>`;
+const RADIAL_ICON = `<svg width="18" height="18" viewBox="0 0 18 18"` +
+  ` aria-hidden="true"><circle cx="9" cy="9" r="6.1" fill="none"` +
+  ` stroke="currentColor" stroke-opacity=".38"/><circle cx="9" cy="9"` +
+  ` r="2" fill="currentColor"/><circle cx="9" cy="2.9" r="1.3"` +
+  ` fill="currentColor"/><circle cx="15.1" cy="9" r="1.3"` +
+  ` fill="currentColor"/><circle cx="9" cy="15.1" r="1.3"` +
+  ` fill="currentColor"/><circle cx="2.9" cy="9" r="1.3"` +
+  ` fill="currentColor"/></svg>`;
+
 export class EventBus {
   constructor() { this._subs = new Map(); }
   on(type, fn) {
@@ -55,6 +77,11 @@ export class App {
       // surface reads
       graphs: [{ root: null }], graph: 0, viewRoot: null,
       world: null,
+      // the canvas's shape: the radial rings (the default) or the
+      // top-down layered tree. Only the Layouter changes; worlds,
+      // folds, selection, search and the camera contract stay the
+      // same in both
+      layoutMode: "radial",
     };
     this._els = {
       header: document.getElementById("app-header"),
@@ -90,6 +117,10 @@ export class App {
     const data = await source.load();
     const { GraphModel } = await import("../core/model.js");
     this.state.model = new GraphModel(data);
+    // the view's shape is part of the shareable view (the hash's
+    // view=layers), and a demo can pass ?view=layers too. Read
+    // before the first layout so the boot lands in the right one
+    this.state.layoutMode = this._readLayoutMode();
     Loading.stage("Arranging branches…", 1);
     // folders the project asks to start folded (calmer first view)
     this.state.collapsed = new Set(
@@ -296,6 +327,18 @@ export class App {
     homeT.addEventListener("click", () => this.renderer._homeGesture());
     this._els.canvas.appendChild(homeT);
     this._homeT = homeT;
+    // the view's own door, beside the locus: the same bare-icon
+    // dialect the glass and the locus speak, wearing the glyph
+    // of the view it OPENS. The switch is the app's view state,
+    // not a new surface: the hash carries it (view=layers) and
+    // both shapes draw the same world
+    const viewT = document.createElement("button");
+    viewT.className = "layout-toggle";
+    viewT.setAttribute("aria-pressed", "false");
+    viewT.addEventListener("click", () => this.setLayoutMode(
+      this.state.layoutMode === "layered" ? "radial" : "layered"));
+    this._els.canvas.appendChild(viewT);
+    this._layoutT = viewT;
     // both doors speak their names on hover — the app's own
     // card, never the platform's grey tooltip
     this._hintBind(findT, "search the graph",
@@ -303,6 +346,11 @@ export class App {
     this._hintBind(homeT, "go to the middle",
       "the whole project in one frame, the same as a " +
       "double click on the background");
+    this._hintBind(viewT,
+      () => this.state.layoutMode === "layered"
+        ? "radial view" : "layered view",
+      "the same tree, root at the top or fanned in rings");
+    this._syncLayoutToggle();
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
     if (layouter && !this.renderer.managesLayout &&
@@ -363,6 +411,7 @@ export class App {
     const isA = (id) => this.registry.resolve("Layouter")
       .isAttribute(m, id);
     const rows = [];
+    const layered = lay.mode === "layered";
     for (const [id, n] of Object.entries(lay.nodes)) {
       if (n.sat || !n.depth) continue;
       const kids = m.children(id) || [];
@@ -370,9 +419,11 @@ export class App {
         id,
         title: ((m.get(id) || {}).title || "").slice(0, 80),
         layer: n.depth,
-        ring: Math.round(n.r || 0),
+        ring: Math.round(layered ? n.y : (n.r || 0)),
         sublevel: n.level || 0,
         angle: +(((n.a || 0) * 180 / Math.PI).toFixed(1)),
+        x: Math.round(n.x || 0),
+        y: Math.round(n.y || 0),
         parent: m.parent(id),
         researchChildren: kids.filter(c => !isA(c)),
         attributeChildren: kids.filter(isA),
@@ -381,24 +432,26 @@ export class App {
     const layers = {};
     for (const row of rows) (layers[row.layer] ||= []).push(row);
     for (const arr of Object.values(layers)) {
-      arr.sort((x, y) => x.angle - y.angle);
+      arr.sort((x, y) => layered ? x.x - y.x : x.angle - y.angle);
       arr.forEach((x, i) => { x.pos = i; });
     }
     // child-ring spread per node: the distinct rings its research
     // children occupy (layout contract: at most 2 = one layer's two
-    // stagger sublevels)
+    // stagger sublevels; the layered view gives every depth one y)
     const childRings = {};
     for (const row of rows) {
       const rings = [...new Set(row.researchChildren
         .map(c => lay.nodes[c])
         .filter(n => n && !n.sat)
-        .map(n => Math.round(n.r)))]
+        .map(n => Math.round(layered ? n.y : n.r)))]
         .sort((a, b) => a - b);
       if (rings.length) childRings[row.id] = rings;
     }
     const dump = {
+      view: layered ? "layered" : "radial",
       radius: Math.round(lay.radius),
       overlaps: lay.overlaps,
+      ...(layered ? { bounds: lay.bounds, diag: lay.diag } : {}),
       layers,
       childRings,
     };
@@ -565,9 +618,11 @@ export class App {
     // the link a new tab re-opens on — with the rail's own
     // word riding along when the reader keeps it open
     const someHash = "#n=" + encodeURIComponent(someId);
+    const hashWords = [someHash, someHash + "&rail=1",
+      someHash + "&view=layers", someHash + "&view=layers&rail=1",
+      someHash + "&view=radial", someHash + "&view=radial&rail=1"];
     checks.push(t("selection mirrored in the hash",
-      location.hash === someHash ||
-        location.hash === someHash + "&rail=1",
+      hashWords.includes(location.hash),
       location.hash));
     // the selection must PAN the fixed view off the hub center:
     // the selected node centered, not the hub (regression guard
@@ -1111,6 +1166,17 @@ export class App {
               return a > 90.01 || a <= -90.01;
             });
           checks.push(t("turn flips upside-down labels",
+            bad.length === 0, bad.length));
+        } else {
+          // the layered view never turns: every box stays level
+          const bad = gs
+            .filter(g => g.getAttribute("data-id") !== m.rootId())
+            .filter(g => {
+              const mm = (g.getAttribute("transform") || "")
+                .match(/rotate\(([-\d.]+)\)/);
+              return mm && Math.abs(+mm[1]) > 1e-6;
+            });
+          checks.push(t("layered labels stay level",
             bad.length === 0, bad.length));
         }
         // the dotted web SLEEPS at selection too: only the chosen
@@ -1879,8 +1945,13 @@ export class App {
             const kid = m.children(one)
               .find(c => !isAttr(c));
             const P = this.renderer.layout.nodes[kid];
-            checks.push(t("a lone branch points east",
-              P && P.x > 100 && Math.abs(P.y) < 1 &&
+            const layeredView = this.state.layoutMode === "layered";
+            checks.push(t(layeredView
+              ? "a lone branch reads downward"
+              : "a lone branch points east",
+              P && (layeredView
+                ? Math.abs(P.x) < 1 && P.y > 100
+                : P.x > 100 && Math.abs(P.y) < 1) &&
                 this.renderer.rot === 0,
               P && `x ${P.x.toFixed(0)} y ${P.y.toFixed(0)}` +
                 `, rot ${this.renderer.rot.toFixed(3)}`));
@@ -2026,9 +2097,10 @@ export class App {
               .filter(c => !isAttr(c));
             const P = cs.map(pos);
             checks.push(t("two strands read left and right",
-              P.length === 2 && P.every(p =>
-                p && Math.abs(p.y) < 1e-6) &&
-                P[0].x * P[1].x < 0,
+              P.length === 2 && P.every(p => p) &&
+                P[0].x * P[1].x < 0 &&
+                (Math.abs(P[0].y) < 1e-6 ||
+                  Math.abs(P[0].y - P[1].y) < 1e-6),
               JSON.stringify(P)));
             this.graphClose(1);
           }
@@ -3435,14 +3507,66 @@ export class App {
     }
   }
 
+  /** which shape the URL asks for: view=layers in the hash (the
+   *  shareable view) or in the query (a demo link). A hash the
+   *  app wrote is authoritative even when it has no view= — that
+   *  is how switching back to the rings persists after a
+   *  ?view=layers demo link. Anything else is the radial default */
+  _readLayoutMode() {
+    const read = (s) => new URLSearchParams(s).get("view");
+    const hash = location.hash.slice(1);
+    const view = read(hash);
+    if (view === "layers" || view === "layered") return "layered";
+    if (hash) return "radial";
+    const query = read(location.search);
+    return query === "layers" || query === "layered"
+      ? "layered" : "radial";
+  }
+
+  /** switch the canvas's shape without touching the graph: the
+   *  same world, folds, selection, search and pane. Only the
+   *  Layouter changes; the camera refits the new geometry and the
+   *  hash carries the choice, so a refresh lands in the same
+   *  view. The radial rings stay the default and are the only
+   *  thing an absent view= means */
+  setLayoutMode(mode, opts) {
+    const next = mode === "layered" ? "layered" : "radial";
+    if (this.state.layoutMode === next) {
+      this._syncLayoutToggle();
+      return;
+    }
+    this.state.layoutMode = next;
+    if (this.renderer) {
+      this.renderer.rot = 0;
+      this.renderer.runLayout();
+      this.renderer._forceFit = true;
+    }
+    if (this.renderer) this._update("layout");
+    this._syncLayoutToggle();
+    if (!opts || opts.write !== false) this._writeHash();
+  }
+
+  /** the view door speaks the destination: layered while the rings
+   *  stand, radial while the layers do */
+  _syncLayoutToggle() {
+    const b = this._layoutT;
+    if (!b) return;
+    const on = this.state.layoutMode === "layered";
+    b.innerHTML = on ? RADIAL_ICON : LAYERED_ICON;
+    b.setAttribute("aria-label", on ? "radial view" : "layered view");
+    b.setAttribute("aria-pressed", String(on));
+    b._hintTitle = on ? "radial view" : "layered view";
+  }
+
   /** the URL mirrors the reader's two panes: #n=<id> the right
-   *  one's node, #rail=1 the left rail's fold. One writer, so
-   *  the words never clobber each other. replaceState, never
-   *  push — walking the graph must not stack history — and the
-   *  whole state re-applies at boot, so a refreshed page lands
-   *  exactly where the reader left it. #n= alone remains the
-   *  old deep link, rail closed. (file:// refuses replaceState;
-   *  the app is served, but stay quiet anyway) */
+   *  one's node, #rail=1 the left rail's fold, and view=layers
+   *  the canvas's shape. One writer, so the words never clobber
+   *  each other. replaceState, never push — walking the graph
+   *  must not stack history — and the whole state re-applies at
+   *  boot, so a refreshed page lands exactly where the reader
+   *  left it. #n= alone remains the old deep link, rail closed.
+   *  (file:// refuses replaceState; the app is served, but stay
+   *  quiet anyway) */
   _writeHash() {
     const parts = [];
     if (this.state.selection)
@@ -3451,6 +3575,12 @@ export class App {
     // opens the view the reader stood in. Absent = the home
     if (this.state.viewRoot)
       parts.push("g=" + encodeURIComponent(this.state.viewRoot));
+    if (this.state.layoutMode === "layered") parts.push("view=layers");
+    // a demo link's ?view=layers is a seed, not a lock: once the
+    // reader chooses the rings, the hash says so and outlives the
+    // query on the next refresh
+    else if (new URLSearchParams(location.search).get("view"))
+      parts.push("view=radial");
     if (this._els.main &&
         !this._els.main.classList.contains("rail-closed"))
       parts.push("rail=1");
@@ -3483,6 +3613,10 @@ export class App {
       const t = this._els.main.querySelector(".rail-toggle");
       if (t) t.setAttribute("aria-expanded", String(rail));
     }
+    // the shape before the world: the layout is the stage the
+    // world stands on. A hash with no view= asks for the rings;
+    // a query's ?view=layers still holds when the hash is silent
+    this.setLayoutMode(this._readLayoutMode(), { write: false });
     // the world first — the view must exist before anything
     // selects inside it. A hash with no g= is the home: a
     // pasted home link stands the reader back on the whole

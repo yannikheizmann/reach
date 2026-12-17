@@ -62,6 +62,12 @@ in the repository.
 The root sits at the center: the reach mark above the project's
 question. The project fans out from it.
 
+The button beside the crosshair opens the same tree a second way:
+**layered**, with the root at the top, every layer beneath its
+parent, siblings spread horizontally, and each parent centered over
+its children. The rings stay the default; the button shows the view
+it opens, and the URL carries the choice.
+
 - **Strands.** Each family gets its own color, taken from a fixed
   range from pink through lavender and periwinkle to teal.
 - **Rings.** Each ring outward is one level more specific.
@@ -76,9 +82,11 @@ question. The project fans out from it.
 **Hover** a node to see its title and the opening of its summary.
 The path from the root to the node stays highlighted.
 
-**Click** a node to select it. The graph rotates the selection to
-the left, shows its relations as dashed arcs, and opens its page in
-the pane. Click the background to deselect; the pane keeps its page.
+**Click** a node to select it. The rings rotate the selection to
+the left, show its relations as dashed arcs, and open its page in
+the pane. In the layered view nothing turns: the same pane opens and
+the camera centers the chosen node. Click the background to deselect;
+the pane keeps its page.
 **Double-click** anywhere to deselect and fit the whole graph; the
 crosshair button beneath the search glass speaks the same command.
 Use the wheel or a pinch to zoom, and drag to pan.
@@ -169,11 +177,12 @@ underneath it.
 The URL reflects the current view, so any view can be shared:
 
 ```
-index.html#n=<node-id>&g=<subtree-root>&rail=1
+index.html#n=<node-id>&g=<subtree-root>&view=layers&rail=1
 ```
 
-All three parts are optional. `n=` selects a node, `g=` opens a
-subtree tab, and `rail=1` opens the rail.
+All four parts are optional. `n=` selects a node, `g=` opens a
+subtree tab, `view=layers` opens the top-down view, and `rail=1`
+opens the rail.
 
 ## Small screens
 

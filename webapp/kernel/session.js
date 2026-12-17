@@ -922,6 +922,7 @@ export class Session {
     return {
       selection: st.selection,
       world: st.viewRoot,
+      layout: st.layoutMode,
       graph: st.graph,
       focusMode: st.focusMode,
       focusRoot: st.focusRoot,

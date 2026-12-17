@@ -154,6 +154,53 @@ test('a small graph closes its deep fans around their parent', () => {
   assert.ok(Math.abs(closed['./a/x'].a - mid) < 1e-9, 'the parent stays centered on its fan');
 });
 
+test('layered view stacks depths, centers parents and clears measured boxes', () => {
+  const model = fixture(3, 3), order = computeOrder(model);
+  const visible = new Set(model.nodes().map(n => n.id));
+  const sizes = new Map(model.nodes().map((n, i) => [n.id, { w: 80 + i % 100, h: 28 + i % 17 }]));
+  const args = { visible, sizes, gap: 12,
+    options: { leafAlign: 'depth', innerRadius: 580, ringGap: 260,
+      layered: { layerGap: 120, siblingGap: 56 } } };
+  const state = { order, layoutMode: 'layered' };
+  const layout = Layouter.compute(model, state, args);
+  assert.equal(layout.mode, 'layered');
+  assert.equal(layout.overlaps, 0);
+  assert.deepEqual(layout, Layouter.compute(model, state, args));
+  const research = Object.entries(layout.nodes).filter(([, n]) => !n.sat);
+  const byDepth = new Map();
+  for (const [id, n] of research) {
+    if (!byDepth.has(n.depth)) byDepth.set(n.depth, []);
+    byDepth.get(n.depth).push([id, n]);
+  }
+  const depths = [...byDepth.keys()].sort((a, b) => a - b);
+  for (let i = 1; i < depths.length; i++) {
+    const below = Math.min(...byDepth.get(depths[i]).map(([, n]) => n.y));
+    const above = Math.max(...byDepth.get(depths[i - 1]).map(([, n]) => n.y));
+    assert.ok(below > above, `layer ${depths[i]} is not below layer ${depths[i - 1]}`);
+  }
+  for (const [id, n] of research) {
+    const kids = model.children(id)
+      .map(c => layout.nodes[c]).filter(q => q && !q.sat);
+    if (!kids.length) continue;
+    const xs = kids.map(q => q.x).sort((a, b) => a - b);
+    assert.ok(Math.abs(n.x - (xs[0] + xs.at(-1)) / 2) < 1e-9,
+      id + ' is not centered over its children');
+  }
+  for (const row of byDepth.values()) {
+    const boxes = row.map(([id, n]) => ({ id, n, size: sizes.get(id) }))
+      .sort((a, b) => a.n.x - b.n.x);
+    for (let i = 1; i < boxes.length; i++) {
+      const a = boxes[i - 1], b = boxes[i];
+      assert.ok((b.n.x - b.size.w / 2) - (a.n.x + a.size.w / 2) > 0,
+        `${a.id} overlaps ${b.id}`);
+    }
+  }
+  for (const n of Object.values(layout.nodes)) {
+    assert.ok(Number.isFinite(n.x) && Number.isFinite(n.y));
+    if (n.sat) assert.equal(n.a, 0);
+  }
+});
+
 test('text metrics reuse only identical text and font tuples', () => {
   const renderer = Object.create(Renderer);
   let calls = 0;

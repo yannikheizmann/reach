@@ -30,6 +30,7 @@
  *                when leftover angle is shared out; 0 = no limit
  */
 import { compactDepthBands } from "./compact.js";
+import { layeredLayout } from "./layered.js";
 import { kinds } from "../core/kinds.js";
 
 export const DEFAULTS = {
@@ -60,6 +61,12 @@ export const Layouter = {
   },
 
   compute(model, state, { visible, options, sizes, gap } = {}) {
+    // the second view: the same tree read top-down. The radial
+    // geometry below stays the default, bit for bit, whenever
+    // the app's layoutMode is not "layered"
+    if (state && state.layoutMode === "layered")
+      return layeredLayout(model, state, { visible,
+        options: Object.assign({}, DEFAULTS, options), sizes, gap });
     const o = Object.assign({}, DEFAULTS, options);
     // the view roots from the ACTIVE world's hub — the home's
     // own hub is the goal; a graph tab's hub is its opened

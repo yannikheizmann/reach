@@ -198,6 +198,9 @@ export const Renderer = {
 
   update(state, { visible }) {
     const m = state.model, t = this.t;
+    const layered = state.layoutMode === "layered";
+    // the layered view never turns: level labels, level boxes
+    if (layered) this.rot = 0;
     this._frame = this.el.getBoundingClientRect();
     // the ACTIVE world's hub — the home's own is the goal; a
     // graph tab's hub is its opened node, wearing the reach
@@ -206,6 +209,7 @@ export const Renderer = {
     const previous = this._geometry;
     const reuse = previous && previous.model === m && previous.theme === t &&
       previous.order === state.order && previous.hub === hubId &&
+      previous.mode === (layered ? "layered" : "radial") &&
       previous.visible.size === visible.size &&
       [...visible].every(id => previous.visible.has(id));
     // pre-measure every visible box: the layout must budget ring
@@ -242,8 +246,26 @@ export const Renderer = {
         sizes.set(id, { w: lw + 2 * t.box.padX,
           h: lines.length * size * t.box.lineGap + 2 * t.box.padY });
       }
+      // the top-down layouter roots on the hub's own stack: mark
+      // above the title, measured here exactly as _hub draws it, so
+      // the first layer clears the goal instead of guessing a band
+      if (layered) {
+        const rn = m.get(hubId);
+        const lines = this.wrap(rn.title, t.label.rootWidth,
+          t.label.rootSize, t.label.rootWeight, t.label.rootFont);
+        const lw = lines.length
+          ? Math.max(...lines.map(l => this.mw(l, t.label.rootSize,
+              t.label.rootWeight, t.label.rootFont))) : 0;
+        sizes.set(hubId, {
+          w: Math.max(lw, 2 * t.hub.markR),
+          h: 2 * t.hub.markR + t.label.gap +
+            lines.length * t.label.rootSize * 1.25,
+        });
+      }
       this.layout = this.ctx.app.registry.resolve("Layouter")
-        .compute(m, state, { visible, options: t.radial, sizes, gap: t.label.gap });
+        .compute(m, state, { visible,
+          options: { ...t.radial, layered: t.layered },
+          sizes, gap: t.label.gap });
     }
     const P = this.layout.nodes;
     // strand tint: every research node carries its FAMILY's hue,
@@ -441,8 +463,10 @@ export const Renderer = {
           lines: [], sel, kc, size, chip: true });
         continue;
       }
-      // never render text upside down: readings flip at the vertical
+      // never render text upside down: readings flip at the vertical.
+      // A layered view reads left to right: every box stays level
       let deg = p.a * 180 / Math.PI - 90;
+      if (layered) deg = 0;
       while (deg > 180) deg -= 360;
       while (deg < -180) deg += 360;
       if (deg > 90) deg -= 180;
@@ -454,6 +478,10 @@ export const Renderer = {
         p.r + w / 2 + t.label.gap);
       dims.set(id, { n, p, lines, w, h, deg, sel, kc, size });
     }
+    // the layered world's true bounds are the layouter's: boxes,
+    // badge crowns, and the hub stack, measured, not a radius
+    if (layered && this.layout.extent)
+      this.extent = this.layout.extent;
 
     // ---- pass 1b: the attribute layer is the node's own ring. The
     // radial direction is research layer to research layer; the
@@ -500,21 +528,53 @@ export const Renderer = {
           const badges = group.filter(s => BK.has(s.n.kind));
           pd.badges = badges;
           grid = group.filter(s => !BK.has(s.n.kind));
-          // the top edge in the reading frame: outward for nodes
-          // that read upright, inward for flipped ones
-          let raw = pa.a * 180 / Math.PI - 90;
-          while (raw > 180) raw -= 360;
-          while (raw < -180) raw += 360;
-          const out = Math.abs(raw) <= 90 ? 1 : -1;
-          for (const s of badges) {
-            const p = s.p;
-            p.r = pa.r + out * (ha / 2 + 18);
-            p.a = pa.a;
-            p.x = p.r * Math.sin(p.a);
-            p.y = -p.r * Math.cos(p.a);
+          if (layered) {
+            // the layered crown: the same dots, hung above the
+            // box's right shoulder so the parent's edge enters
+            // the top center clear of them
+            pd.badgeX = pd.w / 2 - 18;
+            for (const s of badges) {
+              const p = s.p;
+              p.x = pa.x + pd.badgeX;
+              p.y = pa.y - ha / 2 - 40;
+              p.a = 0;
+              p.r = 0;
+            }
+          } else {
+            // the top edge in the reading frame: outward for nodes
+            // that read upright, inward for flipped ones
+            let raw = pa.a * 180 / Math.PI - 90;
+            while (raw > 180) raw -= 360;
+            while (raw < -180) raw += 360;
+            const out = Math.abs(raw) <= 90 ? 1 : -1;
+            for (const s of badges) {
+              const p = s.p;
+              p.r = pa.r + out * (ha / 2 + 18);
+              p.a = pa.a;
+              p.x = p.r * Math.sin(p.a);
+              p.y = -p.r * Math.cos(p.a);
+            }
+            if (out > 0) this.extent = Math.max(this.extent,
+              pa.r + ha / 2 + 34);
           }
-          if (out > 0) this.extent = Math.max(this.extent,
-            pa.r + ha / 2 + 34);
+        }
+        if (layered) {
+          // the layered attribute column: the node's left side,
+          // stacked vertically in the wheel's order
+          const total = grid.reduce((t2, s) => t2 + s.h, 0) +
+            Math.max(0, grid.length - 1) * cg;
+          let top = pa.y - total / 2;
+          for (const s of grid) {
+            const p = s.p;
+            p.x = pa.x - pa.w / 2 - g - s.w / 2;
+            p.y = top + s.h / 2;
+            p.a = 0;
+            p.r = 0;
+            top += s.h + cg;
+            dims.set(s.id, { n: s.n, p, lines: s.lines, w: s.w, h: s.h,
+              deg: 0, sel: s.sel, kc: s.kc, size: s.size, chip: true });
+          }
+          continue;
         }
         const rows = pa.grid ? pa.grid.rows : 1;
         grid.forEach((s, i) => {
@@ -558,7 +618,7 @@ export const Renderer = {
       // angle — the mid-angle of its children's sector, for
       // its box math — and turning by that would spin the
       // ring arbitrarily.)
-      if (sp && sp.a != null && sp.depth !== 0) {
+      if (sp && sp.a != null && sp.depth !== 0 && !layered) {
         const norm = (x) => { while (x <= -Math.PI) x += 2 * Math.PI;
           while (x > Math.PI) x -= 2 * Math.PI; return x; };
         this.rot = norm(Math.PI / 2 - sp.a);
@@ -577,6 +637,22 @@ export const Renderer = {
         if (b.sat && kinds.bundleOf(e.to))
           continue;   // a special bundle badge rides its owner — no edge
         if (b.sat) {
+          if (layered) {
+            // the layered attribute link: straight out of the
+            // owner's left side, into the chip column's near edge
+            const side = b.side === "left" ? -1 : 1;
+            const arm = t.link.minSwing;
+            const x0 = a.x + side * (da ? da.w : 0) / 2;
+            const y0 = a.y;
+            const x1 = b.x - side * (db ? db.w : 0) / 2;
+            const y1 = b.y;
+            tree.push(`<path d="M${f(x0)},${f(y0)}C${f(x0 + side * arm)},` +
+              `${f(y0)} ${f(x1 - side * arm)},${f(y1)} ${f(x1)},${f(y1)}"` +
+              ` stroke="${t.link.color}" data-to="${esc(e.to)}"` +
+              ` data-full="${fullOf(e.to)}" data-ghost="${ghostOf(e.to)}"` +
+              `${opStr(e.to)}/>`);
+            continue;
+          }
           // attribute link: leaves the node's very CENTER and runs
           // AROUND the ring into the attribute's near tip — a
           // ring-hugging sigmoid, tangential at both ends
@@ -607,6 +683,23 @@ export const Renderer = {
         // The link wears the family STRAND TINT of the subtree it
         // feeds — the same hue those nodes carry on the graph
         const tint = famTint.get(e.to);
+        if (layered) {
+          // edges run DOWNWARD, parent bottom to child top; the
+          // control arms stay vertical so the strand reads as a
+          // tree limb, never a circle's chord
+          const x0 = a.x;
+          const y0 = a.depth === 0 ? hub.r + 2
+            : a.y + (da ? da.h : 0) / 2;
+          const x1 = b.x;
+          const y1 = b.y - (db ? db.h : 0) / 2;
+          const sw = Math.max((y1 - y0) * .45, t.link.minSwing);
+          tree.push(`<path d="M${f(x0)},${f(y0)}C${f(x0)},${f(y0 + sw)} ` +
+            `${f(x1)},${f(y1 - sw)} ${f(x1)},${f(y1)}"` +
+            ` stroke="${tint ? tint.fill : t.link.color}" data-to="${esc(e.to)}"` +
+            ` data-full="${fullOf(e.to)}" data-ghost="${ghostOf(e.to)}"` +
+            `${opStr(e.to, edgeOf)}/>`);
+          continue;
+        }
         const aOut = a.r ? a.r + (da ? da.w : 0) / 2 : hub.r;
         const bIn = b.r - (db ? db.w : 0) / 2;
         const a0 = a.r ? a.a : b.a - t.link.twist;
@@ -645,6 +738,22 @@ export const Renderer = {
           ` data-full="${fullOf(e.to)}" data-ghost="${ghostOf(e.to)}"` +
           `${opStr(e.to, edgeOf)}/>`);
       } else {
+        if (layered) {
+          // a reference between layers bows gently on its own
+          // side, not toward the root: the dashed arc reads as a
+          // statement beside the tree, never a second trunk
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const bow = Math.min(len * .16, 70);
+          const cx = (a.x + b.x) / 2 - dy / len * bow;
+          const cy = (a.y + b.y) / 2 + dx / len * bow;
+          const inSel = selN && (e.from === selN || e.to === selN);
+          cross.push(`<g data-a="${esc(e.from)}" data-b="${esc(e.to)}"` +
+            ` data-full="1" data-ghost="0"${inSel ? "" : ` opacity="0"`}>` +
+            `<path d="M${f(a.x)},${f(a.y)}Q${f(cx)},${f(cy)} ` +
+            `${f(b.x)},${f(b.y)}"/></g>`);
+          continue;
+        }
         const q = 1 - t.link.crossPull;
         // cross arcs SLEEP HIDDEN — the resting picture stays
         // clean; the dotted web never smears it. They surface on
@@ -691,6 +800,8 @@ export const Renderer = {
       // its own center (transform-origin), so the lift and grow
       // the pointer pass toggles stay purely visual
       const row = pd.badges || [];
+      // a layered crown hangs above the box's right shoulder
+      const bx = pd.badgeX || 0;
       // the presented row's stride: dot bar 19, grown 2.15 by
       // the lift, plus a breath between neighbors
       const stride = 19 * 2.15 + 1.5;
@@ -741,7 +852,7 @@ export const Renderer = {
           ` style="--bx:${f(shown ? 0 : rest - apart)}px;--bxa:0px">` +
           // no <title> child: the native grey tooltip is banned
           // app-wide — the badge's own lift speaks for it
-          `<g transform="translate(0,${f(-h / 2)})">` +
+          `<g transform="translate(${f(bx)},${f(-h / 2)})">` +
           // the stem: an invisible corridor from the node's crown
           // up into the halo's underside — the pointer never
           // falls into dead air moving between the node and its
@@ -777,7 +888,7 @@ export const Renderer = {
       // dots and their wide stems stay the row's hit zone
       const half = (row.length - 1) / 2 * stride + 20.425;
       const halo = row.length > 1
-        ? `<g class="badge-halo"><rect x="${f(-half)}"` +
+        ? `<g class="badge-halo"><rect x="${f(bx - half)}"` +
           ` y="${f(-h / 2 - 60.425)}" width="${f(2 * half)}"` +
           ` height="40.85" rx="20.425"/></g>`
         : "";
@@ -882,7 +993,8 @@ export const Renderer = {
     }
 
     this._geometry = { model: m, theme: t, order: state.order,
-      hub: hubId, visible: new Set(visible), famTint };
+      hub: hubId, mode: layered ? "layered" : "radial",
+      visible: new Set(visible), famTint };
     this._visN = Object.keys(P).length;
     this._key = [...visible].sort().join("|");
     this._hovId = null;   // the overlay's elements died with the
@@ -965,7 +1077,7 @@ export const Renderer = {
   _paintStage({ selN, sHits, sCur, dimNodeOf, edgeOf, dimOf }) {
     const P = this.layout.nodes;
     const sp = selN && P[selN];
-    if (sp && sp.a != null && sp.depth !== 0) {
+    if (sp && sp.a != null && sp.depth !== 0 && this.layout.mode !== "layered") {
       let r = Math.PI / 2 - sp.a;
       while (r <= -Math.PI) r += 2 * Math.PI;
       while (r > Math.PI) r -= 2 * Math.PI;
@@ -1139,6 +1251,10 @@ export const Renderer = {
     // selection, and that framing must land in place too, or
     // the boot still spins into place. Each fit consumes one
     const snap = this._snap > 0;
+    // a mode switch moves the whole world: its first fit is a
+    // home landing, never the reader's carried-over camera
+    const force = this._forceFit;
+    this._forceFit = false;
     // tracking fits never consume the boot's snap tokens —
     // they are the resize's own lockstep landing, not one of
     // the two armed boot fits
@@ -1183,6 +1299,40 @@ export const Renderer = {
     // the free camera's zoom-out floor lives in _floor() —
     // computed LIVE at the wheel tick, from the canvas that is
     // actually on screen. See there
+    if (this.layout && this.layout.mode === "layered") {
+      // a layered world fits its measured BOUNDS, not a ring
+      // radius: the widest layer and the deepest layer both have
+      // to stand inside the canvas the pane leaves clear
+      const b = this.layout.bounds;
+      const hubR = this.hubR || 0;
+      const minX = Math.min(b.minX, -hubR), maxX = Math.max(b.maxX, hubR);
+      const minY = Math.min(b.minY, -hubR), maxY = Math.max(b.maxY, hubR);
+      const bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
+      const pad = Math.max(40, t.label.gap * 3.5);
+      const cw = this._settleW();
+      const k = Math.min(cw / (bw + 2 * pad), band / (bh + 2 * pad));
+      this._fitR = Math.max(bw, bh) / 2;
+      this._k = k;
+      this._home = {
+        k,
+        x: cw / 2 - k * (minX + maxX) / 2,
+        y: band / 2 - k * (minY + maxY) / 2,
+      };
+      const p = this._focus && this.layout.nodes[this._focus];
+      if (p) {
+        const kk = (this._laid && this.view.k > k) ? this.view.k : k;
+        return this._setView({ k: kk, x: cw / 2 - kk * p.x,
+          y: band / 2 - kk * p.y }, !snap);
+      }
+      if (this._focus)
+        return this._setView({ k: this._k, x: w / 2, y: h / 2 }, !snap);
+      const home = this._atHome();
+      if (!this._laid || home || this._homeNow || fell || force)
+        this._setView(this._home);
+      else
+        this._setView({ k: this.view.k, x: this.view.x, y: this.view.y });
+      return;
+    }
     const p = this._focus && this.layout?.nodes?.[this._focus];
     if (p) {
       // a reader's deeper camera is KEPT — a selection centers,
@@ -1229,7 +1379,7 @@ export const Renderer = {
     // explicit dblclick home (which unwinds the turn to zero)
     // still frame the hub fit — and a fallen sheet on a small
     // screen returns the home its band pushed away
-    if (!this._laid || home || this._homeNow || fell)
+    if (!this._laid || home || this._homeNow || fell || force)
       this._setView({ k: kh, x: hw / 2, y: band / 2 });
     else
       this._setView({ k: this.view.k, x: this.view.x,
@@ -1391,6 +1541,10 @@ export const Renderer = {
   _floor() {
     const { width: w, height: h } =
       this.el.getBoundingClientRect();
+    if (this.layout && this.layout.mode === "layered") {
+      const b = this.layout.bounds;
+      return Math.min(w / (b.width + 80), h / (b.height + 80));
+    }
     return Math.min(w, h) /
       (2 * ((this.extent || this._fitR * 3) + 40));
   },
@@ -1405,6 +1559,15 @@ export const Renderer = {
    *  Pan and pinch now ride the same clamp and never fight */
   _clampXY(x, y, k) {
     const { width: w, height: h } = this.el.getBoundingClientRect();
+    if (this.layout && this.layout.mode === "layered") {
+      const b = this.layout.bounds;
+      const fit = (v, lo, hi) => lo <= hi
+        ? Math.max(lo, Math.min(hi, v)) : (lo + hi) / 2;
+      return {
+        x: fit(x, w / 2 - 40 - k * b.maxX, w / 2 + 40 - k * b.minX),
+        y: fit(y, h / 2 - 40 - k * b.maxY, h / 2 + 40 - k * b.minY),
+      };
+    }
     const m = (this.extent || this._fitR || 0) * k + 40;
     return {
       x: Math.max(w / 2 - m, Math.min(w / 2 + m, x)),

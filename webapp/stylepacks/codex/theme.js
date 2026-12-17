@@ -189,6 +189,11 @@ export const Theme = {
         // registers, and the wheel sort places it beside its
         // color kin on every surface at once
         compact: true, badgeKinds: kinds.bundles().map(k => k.name) },
+      // passed to the top-down Layouter (layouts/layered.js) when
+      // the reader switches the view: clear air only; every layer
+      // pitch and horizontal pitch is measured from the boxes
+      layered: { layerGap: 120, siblingGap: 56, chipGap: 4,
+        attrGap: 18, badgeRoom: 70 },
       // the boot framing: what the page opens on and what a
       // double click glides back to — the hub plus the first
       // ring. fitLayer: the deepest ring the frame is built

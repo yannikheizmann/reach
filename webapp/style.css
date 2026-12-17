@@ -212,6 +212,20 @@ body {
 .find-toggle:hover, .home-toggle:hover { color: var(--fg); }
 .find-toggle { top: 18px; height: 54px; }
 .home-toggle { top: calc(18px + 54px + 4px); height: 44px; }
+/* the view door stands beside the locus on the same row — two
+   bare icons, the glass's own width apart: the crown's second
+   seat. It opens the other shape of the same graph; the glyph
+   shows the destination, the hover card names it */
+.layout-toggle { top: calc(18px + 54px + 4px); right: 74px;
+  height: 44px; position: absolute; z-index: 4;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; width: 44px; border: none; background: none;
+  cursor: pointer; color: var(--fg-dim); }
+.layout-toggle:hover { color: var(--fg); }
+.layout-toggle:focus-visible {
+  outline: 2px solid var(--fg); outline-offset: 2px;
+  border-radius: 8px; }
+.layout-toggle svg { width: 18px; height: 18px; }
 .find-toggle:focus-visible, .home-toggle:focus-visible {
   outline: 2px solid var(--fg); outline-offset: 2px;
   border-radius: 8px; }
@@ -1979,6 +1993,17 @@ text.hit-ink { fill: var(--fg, #2A0000); }
   .home-toggle {
     top: calc(14px + clamp(34px, 9vw, 46px) + 4px);
     right: 16px; height: clamp(34px, 9vw, 46px);
+  }
+  /* the view door rides the locus's row on the phone too, one
+     button-width to its left */
+  .layout-toggle {
+    top: calc(14px + clamp(34px, 9vw, 46px) + 4px);
+    right: calc(16px + clamp(34px, 9vw, 46px) + 4px);
+    height: clamp(34px, 9vw, 46px);
+  }
+  .layout-toggle svg {
+    width: calc(clamp(34px, 9vw, 46px) / 3);
+    height: calc(clamp(34px, 9vw, 46px) / 3);
   }
   .find-toggle svg, .home-toggle svg {
     width: calc(clamp(34px, 9vw, 46px) / 3);
