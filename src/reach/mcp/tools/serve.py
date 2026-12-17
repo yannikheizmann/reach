@@ -27,8 +27,7 @@ child process; .reach/serve.json records its port and pid.""",
      ("port", "number", "optional TCP port to serve on (default: "
       "a free one)", False),
      ("host", "string", "optional interface: 0.0.0.0 opens the "
-      "graph, and the note upload, to your network (an iPad "
-      "photographing a page); the loopback stays the default",
+      "graph to your network; loopback stays the default",
       False),
      ("watch", "boolean", "recompile and live-update the open "
       "page on every quiet file change (default: on)", False)])
@@ -72,9 +71,7 @@ def reach_serve(project, port=None, watch=None, host=None):
     out = ["# serving — %s" % os.path.basename(root),
            "",
            "url: %s (now open in the reader's browser)" % url,
-           ("network: open the same address on the tablet to "
-            "photograph pages into the notes (a trusted "
-            "network only)" if is_lan else ""),
+           ("network: reachable on your local network" if is_lan else ""),
            "port: %d · pid: %d · watch: %s"
            % (port, pid, "on" if watch else "off")]
     warn = [l for l in lines if "warning" in l.lower()]

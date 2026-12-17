@@ -16,16 +16,28 @@ import { md } from "../../kernel/md.js";
 import { fitClamp } from "../../kernel/cardfit.js";
 import { scopeWording, scopeMount, scopeCard } from "../../kernel/findbar.js";
 import { kinds, hueKey } from "../../core/kinds.js";
-import { createNoteCanvas } from "./notecanvas.js";
 import { pdfThumb } from "./pdfthumb.js";
-import { mountNotebook, notebookThumb } from "./notebook.js";
-import { sceneSnapshot } from "../../kernel/scene.js";
 
 const esc = (s) => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // the lit labels' base size at the fit — every measure that
 // sizes or cuts a paper name speaks this size
 const LIT_FS = 11.5;
+
+// a notebook with no exported preview: the archive's own glyph, in
+// the card's ink — the note is there, its pages are just not drawn
+const NOTE_FILE_GLYPH =
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"` +
+  ` stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">` +
+  `<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>` +
+  `<path d="M9 11h6M9 14h6M9 17h4"/></svg>`;
+
+// a notes folder's card: one glyph, painted in the note kind's ink
+// by the card's own colour
+const NOTE_FOLDER_GLYPH =
+  `<svg viewBox="0 0 24 24" fill="currentColor">` +
+  `<path d="M3 7a2 2 0 0 1 2-2h3.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1` +
+  `-2 2H5a2 2 0 0 1-2-2z"/></svg>`;
 
 // a literature search the reader walks away from is not over:
 // its query, its scopes and its walked hit wait in the
@@ -56,7 +68,8 @@ const findBarMarkup = (vid) =>
 // special shelves — a topic's literature and videos — stay
 // CLOSED per default: one quiet line each, waiting at the end
 // of the page beneath the connections
-const OPEN_BY_DEFAULT = new Set(["summary", "citations", "connections", "pdf"]);
+const OPEN_BY_DEFAULT = new Set(["summary", "citations", "connections", "pdf",
+  "Folders", "Notes"]);
 
 export const DetailPanel = {
   meta: { name: "minimal/sheet", kind: "DetailPanel" },
@@ -341,8 +354,8 @@ export const DetailPanel = {
     // tab bookkeeping first: the select below re-shows the node,
     // and that re-show must land on the tab that already holds it
     this._nav(id, newTab);
-    if (record)
-      this._render(n);          // records never move the fixed view
+    if (record || n.noteFolder)
+      this._render(n);          // records and folders never move the fixed view
     else
       this.ctx.select(id);      // select re-shows → no double push
   },
@@ -365,7 +378,7 @@ export const DetailPanel = {
     const km = kinds.get(n.kind);
     const record = !!(km && km.bundle) && !(kids && kids.length);
     this._renderTabs();
-    if (record)
+    if (record || n.noteFolder)
       this._render(n);
     else
       this.ctx.select(id);      // pan: the canvas follows history
@@ -463,9 +476,21 @@ export const DetailPanel = {
       // bundle is the one node whose id is the bare suffix,
       // no slash — and it follows the same law, named for
       // the whole project
-      const bm = n && kinds.bundleOf(n.id);
+      let bm = n && kinds.bundleOf(n.id);
+      let bundleId = n && n.id;
+      // a folder inside a notes shelf is still the topic's notes:
+      // its tab keeps the shelf's own blue mark and the topic's
+      // name, never the folder's. A notebook opens its own page,
+      // so its tab speaks its own title as ever
+      if (n && n.noteFolder && !bm) {
+        for (let id = n.id, i = 0; id && i < 64; i++) {
+          const nb = kinds.bundleOf(id);
+          if (nb) { bm = nb; bundleId = id; break; }
+          id = model.parent(id);
+        }
+      }
       if (bm) {
-        const owner = model.get(kinds.bundleOwner(n.id));
+        const owner = model.get(kinds.bundleOwner(bundleId));
         if (owner) { title = owner.title; tone = bm.tone; }
       }
       return `<div class="tab${i === this.active ? " active" : ""}${tone ? " " + tone : ""}"` +
@@ -643,15 +668,18 @@ export const DetailPanel = {
     card.className = "lit-card lit-tabname";
     card.innerHTML =
       `<div class="lit-card-t">focus this tab's node</div>`;
-    card.style.position = "absolute";
-    this.el.appendChild(card);
+    // the card rides the page's top layer, not the pane's own
+    // stacking context: the sticky head and scrolling page
+    // content sit in ranks the pane cannot lift the card above
+    // when it is parked over them, so the card hangs from the
+    // body on the app's fixed card layer like every hint card
+    document.body.appendChild(card);
     this._tabCard = card;
-    const hr = this.el.getBoundingClientRect();
     const r = this._locBtn.getBoundingClientRect();
     card.style.left = Math.max(14,
-      Math.min(r.left - hr.left,
-        this.el.clientWidth - card.offsetWidth - 14)) + "px";
-    card.style.top = (r.bottom - hr.top + 10) + "px";
+      Math.min(r.left,
+        window.innerWidth - card.offsetWidth - 14)) + "px";
+    card.style.top = (r.bottom + 10) + "px";
   },
 
   /* ---------------- the context menu ---------------- */
@@ -711,7 +739,7 @@ export const DetailPanel = {
 
   _render(node) {
     this._killPdfViews();
-    this._killNoteSurface();
+    this._clearNoteThumbnails();
     // the pane's cards die with the turn — but the canvas's
     // own floats (the crown search's window among them) are
     // not this pane's to lay down
@@ -729,8 +757,8 @@ export const DetailPanel = {
     // a bundle's RECORD (a leaf — bundles have children) opens
     // as its own tab in the panel, not as the selected node
     const bm = kinds.get(node.kind);
-    if (bm && bm.bundle && !(kids && kids.length)) {
-      if (node.kind === "note") return this._renderNote(node);
+    if (node.kind === "note" && node.noteFile) return this._renderNote(node);
+    if (bm && bm.bundle && node.kind !== "note" && !(kids && kids.length)) {
       return node.kind === "video"
         ? this._renderVideo(node) : this._renderPaper(node);
     }
@@ -765,7 +793,10 @@ export const DetailPanel = {
       for (const id of (kids || [])) {
         const k = model.get(id);
         const km = k && kinds.get(k.kind);
-        if (!km || !km.bundle ||
+        // a page never badges a door to its own kind — a shelf's
+        // sub-shelves are its content, not its siblings; every
+        // other special kind keeps its door
+        if (!km || !km.bundle || k.kind === node.kind ||
             !(model.children(id) || []).length) continue;
         const [h, l] = hueKey(T.kindColor(k.kind).fill);
         doors.push({ id, k, km, h, l });
@@ -801,12 +832,66 @@ export const DetailPanel = {
       if (badges.childElementCount)
         title.insertAdjacentElement("afterend", badges);
     }
+    // a folder inside a notes shelf keeps the shelf's own title and
+    // names its path beneath: the reader never loses which shelf
+    // they came from, and every step back up is one click
+    const trail = node.noteFolder ? this._noteTrail(node) : null;
+    if (trail) title.textContent = trail[0].title;
     const abs = el.querySelector(".detail-summary");
     // the abstract renders its markdown — the pane speaks the
     // same .md language everywhere a reader meets the text
     abs.innerHTML = md(this._documentBody(node));
     abs.hidden = !abs.textContent;
-    el.querySelector(".detail-authors").hidden = true;
+    const au = el.querySelector(".detail-authors");
+    au.textContent = "";
+    au.hidden = true;
+    if (trail) {
+      au.hidden = false;
+      // a long chain keeps its ends — the shelf, the parent, the
+      // open folder — and folds the middle into one ellipsis whose
+      // hover card names every step it skips
+      const cut = trail.length > 4 ? trail.slice(1, -2) : [];
+      const shown = trail.length > 4
+        ? [trail[0], null, trail[trail.length - 2], trail[trail.length - 1]]
+        : trail;
+      shown.forEach((n, i) => {
+        if (i) {
+          const sep = document.createElement("span");
+          sep.className = "note-crumb-sep";
+          sep.textContent = " › ";
+          au.appendChild(sep);
+        }
+        if (!n) {
+          const more = document.createElement("span");
+          more.className = "note-crumb-sep note-more";
+          more.textContent = "…";
+          more.setAttribute("aria-label",
+            cut.map(x => x.title).join(", "));
+          more.addEventListener("pointerenter", (ev) => {
+            if (ev.pointerType === "touch") return;
+            this._nameCard(more, cut.map(x => x.title).join(" › "));
+          });
+          more.addEventListener("pointerleave", () => {
+            if (this._tabCard) this._tabCardKill();
+          });
+          au.appendChild(more);
+          return;
+        }
+        if (n === trail[trail.length - 1]) {
+          const cur = document.createElement("span");
+          cur.className = "note-crumb cur";
+          cur.textContent = n.title;
+          au.appendChild(cur);
+        } else {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "note-crumb";
+          b.textContent = n.title;
+          b.addEventListener("click", () => this._open(n.id, false));
+          au.appendChild(b);
+        }
+      });
+    }
     // a bundle's page is its records' own view — THE graph, one
     // law for every special kind: a literature bundle's papers
     // and a videos bundle's recordings ride the same rings,
@@ -821,7 +906,7 @@ export const DetailPanel = {
     // remembers it per bundle, so a tab round-trip lands where
     // the reader left it
     let head = "";
-    const isBundle = !!(bm && bm.bundle && (kids || []).length);
+    const isBundle = !!(bm && bm.bundle && (node.kind === "note" || (kids || []).length));
     const modes = this._bundleModes ||
       (this._bundleModes = new Map());
     // which of its two views the bundle shows — the graph the
@@ -833,11 +918,12 @@ export const DetailPanel = {
       ? (modes.get(node.id) === "list" ? "list" : "graph")
       : null;
     if (isBundle && node.kind === "note") {
-      // notes are the reader's own pages: a grid, ordered by
-      // date — no graph of the bundle, no view switch. The
-      // ordinary pane keeps its own laws untouched
+      // the shelf's two views: the cards (grid, the first mode)
+      // and the tree — the rail's own outline, in the pane
       this._bundleView = null;
-      head = this._notesGrid(node, kids);
+      const noteModes = this._notesMode || (this._notesMode = new Map());
+      head = noteModes.get(node.id) === "tree"
+        ? this._noteTree(node) : this._notesGrid(node, kids);
     } else if (isBundle) {
       const rows = node.kind === "video" ? this._videoList(kids)
         : kids.map(id => this._litRow(id)).join("");
@@ -849,8 +935,15 @@ export const DetailPanel = {
     // the view doors stand before the graph binds: the glass
     // joins them from above, and the bar parks between them
     if (isBundle && node.kind !== "note") this._mountDoors(node);
-    if (isBundle && node.kind === "note") this._noteThumbs();
+    if (isBundle && node.kind === "note") {
+      this._mountNoteMode(node);
+      this._noteThumbs();
+    }
     this._bindLinks();
+    // the shelf's tree may stand on this page too (a topic's
+    // notes section): its carets fold in place wherever it is
+    this._bindNoteTree();
+    this._bindTruncatedNames();
     this._inner.scrollTop = 0;
   },
 
@@ -936,6 +1029,69 @@ export const DetailPanel = {
     head.appendChild(doors);
   },
 
+  /** the shelf's own switch, at the head's right where every
+   *  bundle keeps its view toggle: the glyph of the view it
+   *  OPENS, the reader's choice kept per shelf */
+  _mountNoteMode(node) {
+    const head = this.el.querySelector(".detail-head");
+    if (!head) return;
+    let doors = head.querySelector(".detail-doors");
+    if (!doors) {
+      doors = document.createElement("div");
+      doors.className = "detail-doors";
+      head.appendChild(doors);
+    }
+    const old = doors.querySelector(".detail-note-toggle");
+    if (old) old.remove();
+    const modes = this._notesMode || (this._notesMode = new Map());
+    const treeNow = modes.get(node.id) === "tree";
+    const gridIco = `<svg width="12" height="12" viewBox="0 0 12 12">` +
+      `<rect x="1.2" y="1.2" width="4" height="4" rx="1" fill="currentColor"/>` +
+      `<rect x="6.8" y="1.2" width="4" height="4" rx="1" fill="currentColor"/>` +
+      `<rect x="1.2" y="6.8" width="4" height="4" rx="1" fill="currentColor"/>` +
+      `<rect x="6.8" y="6.8" width="4" height="4" rx="1" fill="currentColor"/>` +
+      `</svg>`;
+    const treeIco = `<svg width="12" height="12" viewBox="0 0 12 12">` +
+      `<path d="M2.4 1.8v8.4M2.4 3.3h2.4M2.4 6.3h2.4M2.4 9.3h2.4"` +
+      ` stroke="currentColor" stroke-width="1.1" stroke-linecap="round"` +
+      ` fill="none"/>` +
+      `<circle cx="6.6" cy="3.3" r="1.1" fill="currentColor"/>` +
+      `<circle cx="6.6" cy="6.3" r="1.1" fill="currentColor"/>` +
+      `<circle cx="6.6" cy="9.3" r="1.1" fill="currentColor"/></svg>`;
+    const b = document.createElement("button");
+    b.className = "nav-btn detail-view-toggle detail-note-toggle";
+    b.setAttribute("aria-label", treeNow ? "grid view" : "tree view");
+    b.innerHTML = treeNow ? gridIco : treeIco;
+    b.addEventListener("click", () => {
+      modes.set(node.id, treeNow ? "grid" : "tree");
+      this._render(node);
+    });
+    let card = null;
+    const kill = () => { if (card) { card.remove(); card = null; } };
+    b.addEventListener("pointerenter", (ev) => {
+      if (ev.pointerType === "touch") return;
+      kill();
+      card = document.createElement("div");
+      card.className = "lit-card";
+      card.innerHTML = `<div class="lit-card-t">` +
+        `${treeNow ? "grid view" : "tree view"}</div>` +
+        `<div class="lit-card-s">${treeNow
+          ? "the shelf as page cards"
+          : "the shelf as the rail's outline"}</div>`;
+      const pr = this.el.getBoundingClientRect();
+      card.style.maxWidth =
+        "min(280px, " + Math.max(60, pr.width - 8) + "px)";
+      document.body.appendChild(card);
+      const r = b.getBoundingClientRect();
+      card.style.left =
+        Math.max(pr.left + 4, r.right - card.offsetWidth) + "px";
+      card.style.top = (r.bottom + 10) + "px";
+    });
+    b.addEventListener("pointerleave", kill);
+    b.addEventListener("click", kill);
+    doors.appendChild(b);
+  },
+
   /** the doors' own end: leaving a bundle's page — for a
    *  topic's, a record's, any other — lays the column down
    *  with everything it carries. The glass and the switch die
@@ -966,6 +1122,7 @@ export const DetailPanel = {
     this._tabCardKill();
     el.querySelector(".detail-title").textContent =
       node.paperTitle || node.title;
+    this._mountPdfDownload(node, null);
     const au = el.querySelector(".detail-authors");
     const who = [];
     if (node.authors && node.authors.length)
@@ -1015,6 +1172,7 @@ export const DetailPanel = {
     this._tabCardKill();
     el.querySelector(".detail-title").textContent =
       node.videoTitle || node.title;
+    this._mountVideoActions(node);
     const au = el.querySelector(".detail-authors");
     const who = [];
     if (node.speaker) who.push(node.speaker);
@@ -1098,31 +1256,17 @@ export const DetailPanel = {
 
   /* ---------------- notes ---------------- */
 
-  _killNoteSurface() {
+  _clearNoteThumbnails() {
     if (this._thumbKill) { this._thumbKill(); this._thumbKill = null; }
-    if (this._noteSurface) {
-      try { this._noteSurface.destroy(); } catch (e) { /* gone */ }
-      this._noteSurface = null;
-    }
   },
 
   /** a note's second line: what it is and when it was made */
   _noteLabel(node) {
-    const what = node.noteType === "pdf" ? "PDF page"
-      : node.noteType === "scene" ? "Scene"
-      : node.noteType === "notebook"
-        ? "Notebook" + (node.notePages
-          ? " · " + node.notePages
-            + (node.notePages === 1 ? " page" : " pages") : "")
-      : "Photograph";
     const when = (node.noteDate || "").slice(0, 10);
-    return [what, when].filter(Boolean).join(" · ");
+    return ["GoodNotes", when].filter(Boolean).join(" · ");
   },
 
-  /** a note record's page: its own title, the transcription (the
-   *  node's text, searchable like any page), and the page itself
-   *  — the pdf reader, the image, or the canvas. The pane's own
-   *  grammar: title, line, summary, the view, connections. */
+  /** Show the GoodNotes attachment and its read-only PDF preview. */
   _renderNote(node) {
     this._shownId = node.id;
     const el = this.el;
@@ -1130,11 +1274,14 @@ export const DetailPanel = {
     const stale = el.querySelector(".title-badges");
     if (stale) stale.remove();
     this._tabCardKill();
-    el.querySelector(".detail-title").textContent =
-      node.noteTitle || node.title;
+    el.querySelector(".detail-title").textContent = node.title;
+    this._mountNoteActions(node);
     const au = el.querySelector(".detail-authors");
     au.textContent = this._noteLabel(node);
     au.hidden = !au.textContent;
+    // a sibling `<key>.md` is the notebook's summary, exactly as a
+    // paper's note or a recording's is — the leading heading drops
+    // because the title above already says it
     const abs = el.querySelector(".detail-summary");
     const body = (node.docText || "")
       .replace(/^(?:#[^\n]*\n+)+/, "");
@@ -1148,131 +1295,403 @@ export const DetailPanel = {
     this._mountNoteView(node, this._sections.querySelector(".note-view"));
   },
 
-  async _mountNoteView(node, slot) {
-    if (!slot) return;
-    if (node.noteType === "pdf") {
-      slot.innerHTML =
-        `<div class="note-pdf"><div class="note-pdf-inner pdf-frame"></div></div>`;
-      const v = createPdfView(slot.querySelector(".note-pdf-inner"));
-      this._foldView = v;
-      v.load(node.noteFile);
-      v.show(true);
-      return;
-    }
-    if (node.noteType === "notebook") {
-      let doc;
-      try {
-        const r = await fetch(node.noteFile, { cache: "no-store" });
-        doc = await r.json();
-      } catch (e) { doc = null; }
-      if (this._shownId !== node.id) return;
-      if (!doc || !Array.isArray(doc.pages)) {
-        slot.innerHTML = `<div class="note-missing">the notebook ` +
-          `could not be read</div>`;
-        return;
-      }
-      slot.innerHTML = `<div class="nb-wrap"></div>`;
-      this._noteSurface = mountNotebook(
-        slot.querySelector(".nb-wrap"), node.id, doc);
-      return;
-    }
-    if (node.noteType === "image") {
-      slot.innerHTML = `<figure class="note-figure">` +
-        `<img class="note-image" src="${esc(node.noteFile)}"` +
-        ` alt="${esc(node.noteTitle || node.title)}">` +
-        `<figcaption class="note-caption">` +
-        `<a class="note-raw" href="${esc(node.noteFile)}"` +
-        ` target="_blank" rel="noopener">open the original ↗</a>` +
-        `</figcaption></figure>`;
-      return;
-    }
-    // a scene: the canvas, editable in a served project and
-    // read-only on a static host — the same page either way
-    const live = !!(this.ctx.app.session
-      && this.ctx.app.session.connected);
-    slot.innerHTML = `<div class="note-canvas"></div>`;
-    const wrap = slot.querySelector(".note-canvas");
-    let raw;
-    try {
-      const r = await fetch(node.noteFile, { cache: "no-store" });
-      raw = await r.json();
-    } catch (e) {
-      slot.innerHTML = `<div class="note-missing">the scene file ` +
-        `could not be read</div>`;
-      return;
-    }
-    if (this._shownId !== node.id) return;   // the pane moved on
-    // reach visualizes what the folder holds; drawing into a
-    // scene from the app is not here yet, so the page is read
-    // as a page (agents write scenes through reach_note_draw)
-    this._noteSurface = createNoteCanvas(wrap, {
-      scene: raw,
-      readOnly: true,
+  /** a head button's hover card, the pane's own — never the
+   *  platform's grey tooltip */
+  _navCard(btn, title, sub) {
+    let card = null;
+    const kill = () => { if (card) { card.remove(); card = null; } };
+    btn.addEventListener("pointerenter", (ev) => {
+      if (ev.pointerType === "touch") return;
+      kill();
+      card = document.createElement("div");
+      card.className = "lit-card";
+      card.innerHTML = `<div class="lit-card-t">${esc(title)}</div>` +
+        `<div class="lit-card-s">${esc(sub)}</div>`;
+      const pr = this.el.getBoundingClientRect();
+      card.style.maxWidth =
+        "min(280px, " + Math.max(60, pr.width - 8) + "px)";
+      document.body.appendChild(card);
+      const r = btn.getBoundingClientRect();
+      card.style.left =
+        Math.max(pr.left + 4, r.right - card.offsetWidth) + "px";
+      card.style.top = (r.bottom + 10) + "px";
     });
+    btn.addEventListener("pointerleave", kill);
+    btn.addEventListener("click", kill);
   },
 
-  /** a notes bundle's page: the grid, newest first, each card
-   *  showing the page itself — a pdf's first page, a photograph,
-   *  or the scene's sheet, rendered lazily as the reader scrolls
-   *  the shelf. No authoring doors: reach shows what the folder
-   *  holds; content arrives through the folder and the tools. */
+  /** a video's own chrome at the head's right, in the one order
+   *  every attachment page speaks: the source page (or the file
+   *  itself) in a browser tab, then the file where there is one.
+   *  A platform recording has nothing to download, so its icon
+   *  stands greyed. */
+  _mountVideoActions(node) {
+    const head = this.el.querySelector(".detail-head");
+    if (!head) return;
+    let doors = head.querySelector(".detail-doors");
+    if (!doors) {
+      doors = document.createElement("div");
+      doors.className = "detail-doors";
+      head.appendChild(doors);
+    }
+    doors.querySelectorAll(".detail-video-action")
+      .forEach(el => el.remove());
+    const icon = (body) =>
+      `<svg width="13" height="13" viewBox="0 0 12 12" fill="none"` +
+      ` stroke="currentColor" stroke-width="1.25"` +
+      ` stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+    const url = node.videoFile || node.url;
+    if (url) {
+      const a = document.createElement("a");
+      a.className = "nav-btn detail-video-action detail-video-browser";
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("aria-label", "open in browser");
+      a.innerHTML = icon(`<path d="M5 2.5H2.6a1.1 1.1 0 0 0-1.1 1.1v5.8` +
+        `a1.1 1.1 0 0 0 1.1 1.1h5.8a1.1 1.1 0 0 0 1.1-1.1V7"/>` +
+        `<path d="M7.2 2h2.8v2.8"/><path d="M10 2 5.6 6.4"/>`);
+      this._navCard(a, "Browser", "open the video in your browser");
+      doors.appendChild(a);
+    }
+    const ext = node.videoFile
+      ? "." + node.videoFile.split(".").pop() : null;
+    let dl;
+    if (node.videoFile) {
+      dl = document.createElement("a");
+      dl.href = node.videoFile;
+      dl.download = node.id.split("/").pop() + ext;
+    } else {
+      dl = document.createElement("span");
+      dl.setAttribute("aria-disabled", "true");
+    }
+    dl.className = "nav-btn detail-video-action detail-video-download" +
+      (node.videoFile ? "" : " is-disabled");
+    dl.setAttribute("aria-label",
+      node.videoFile ? "download video" : "no video file available");
+    dl.innerHTML = icon(`<path d="M6 1.6v5.6M3.7 5 6 7.3 8.3 5"/>` +
+      `<path d="M2.2 9.6h7.6"/>`);
+    this._navCard(dl, "Download", node.videoFile
+      ? `download the ${ext} file` : "no video file available");
+    doors.appendChild(dl);
+  },
+
+  /** a paper's pdf, offered beside its browser door: greyed where
+   *  nothing can be fetched, live the moment a url answers */
+  _mountPdfDownload(node, url) {
+    const head = this.el.querySelector(".detail-head");
+    if (!head) return;
+    let doors = head.querySelector(".detail-doors");
+    if (!doors) {
+      doors = document.createElement("div");
+      doors.className = "detail-doors";
+      head.appendChild(doors);
+    }
+    doors.querySelectorAll(".detail-pdf-download")
+      .forEach(el => el.remove());
+    let el;
+    if (url) {
+      el = document.createElement("a");
+      el.href = url;
+      el.download = node.id.split("/").pop() + ".pdf";
+      if (!url.startsWith("/")) {
+        el.target = "_blank";
+        el.rel = "noopener";
+      }
+    } else {
+      el = document.createElement("span");
+      el.setAttribute("aria-disabled", "true");
+    }
+    el.className = "nav-btn detail-pdf-download" + (url ? "" : " is-disabled");
+    el.setAttribute("aria-label", url ? "download pdf" : "no pdf available");
+    el.innerHTML =
+      `<svg width="13" height="13" viewBox="0 0 12 12" fill="none"` +
+      ` stroke="currentColor" stroke-width="1.25"` +
+      ` stroke-linecap="round" stroke-linejoin="round">` +
+      `<path d="M6 1.6v5.6M3.7 5 6 7.3 8.3 5"/>` +
+      `<path d="M2.2 9.6h7.6"/></svg>`;
+    this._navCard(el, "Download",
+      url ? "download the pdf file" : "no pdf available");
+    // the download is the row's rightmost mark on every page
+    doors.appendChild(el);
+  },
+
+  _mountPdfAction(url, title, sub) {
+    if (!url) return;
+    const head = this.el.querySelector(".detail-head");
+    if (!head) return;
+    let doors = head.querySelector(".detail-doors");
+    if (!doors) {
+      doors = document.createElement("div");
+      doors.className = "detail-doors";
+      head.appendChild(doors);
+    }
+    doors.querySelectorAll(".detail-pdf-browser").forEach(el => el.remove());
+    const a = document.createElement("a");
+    a.className = "nav-btn detail-pdf-browser";
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", title.toLowerCase());
+    a.innerHTML =
+      `<svg width="13" height="13" viewBox="0 0 12 12" fill="none"` +
+      ` stroke="currentColor" stroke-width="1.25"` +
+      ` stroke-linecap="round" stroke-linejoin="round">` +
+      `<path d="M5 2.5H2.6a1.1 1.1 0 0 0-1.1 1.1v5.8` +
+      `a1.1 1.1 0 0 0 1.1 1.1h5.8a1.1 1.1 0 0 0 1.1-1.1V7"/>` +
+      `<path d="M7.2 2h2.8v2.8"/><path d="M10 2 5.6 6.4"/></svg>`;
+    this._navCard(a, title, sub);
+    // the same order as every attachment page: browser, download
+    const dl = doors.querySelector(".detail-pdf-download");
+    if (dl) doors.insertBefore(a, dl);
+    else doors.appendChild(a);
+  },
+
+  /** the notebook's own chrome at the head's right: the preview in
+   *  a browser tab (the paper page's browser door) and the archive
+   *  itself — quiet icons, no line of text */
+  _mountNoteActions(node) {
+    const head = this.el.querySelector(".detail-head");
+    if (!head) return;
+    let doors = head.querySelector(".detail-doors");
+    if (!doors) {
+      doors = document.createElement("div");
+      doors.className = "detail-doors";
+      head.appendChild(doors);
+    }
+    doors.querySelectorAll(".detail-note-action").forEach(el => el.remove());
+    const icon = (body) =>
+      `<svg width="13" height="13" viewBox="0 0 12 12" fill="none"` +
+      ` stroke="currentColor" stroke-width="1.25"` +
+      ` stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+    if (node.notePreview) {
+      const b = document.createElement("a");
+      b.className = "nav-btn detail-note-action detail-note-browser";
+      b.href = node.notePreview;
+      b.target = "_blank";
+      b.rel = "noopener";
+      b.setAttribute("aria-label", "open in browser");
+      b.innerHTML = icon(`<path d="M5 2.5H2.6a1.1 1.1 0 0 0-1.1 1.1v5.8` +
+        `a1.1 1.1 0 0 0 1.1 1.1h5.8a1.1 1.1 0 0 0 1.1-1.1V7"/>` +
+        `<path d="M7.2 2h2.8v2.8"/><path d="M10 2 5.6 6.4"/>`);
+      this._navCard(b, "Browser", "open the pdf in your browser");
+      doors.appendChild(b);
+    }
+    const a = document.createElement("a");
+    a.className = "nav-btn detail-note-action detail-note-download";
+    a.href = node.noteFile;
+    a.download = node.files?.[0] || "notebook.goodnotes";
+    a.setAttribute("aria-label", "download .goodnotes");
+    a.innerHTML = icon(`<path d="M6 1.6v5.6M3.7 5 6 7.3 8.3 5"/>` +
+      `<path d="M2.2 9.6h7.6"/>`);
+    this._navCard(a, "Download", "download the .goodnotes file");
+    doors.appendChild(a);
+  },
+
+  _mountNoteView(node, slot) {
+    if (!slot) return;
+    if (!node.notePreview) {
+      slot.innerHTML = `<p class="note-missing">No preview. Place a PDF ` +
+        `exported from GoodNotes beside the notebook with the same base ` +
+        `name.</p>`;
+      return;
+    }
+    slot.innerHTML = `<div class="note-pdf">` +
+      `<div class="note-pdf-inner pdf-frame"></div></div>`;
+    const v = createPdfView(slot.querySelector(".note-pdf-inner"));
+    this._foldView = v;
+    v.load(node.notePreview);
+    v.show(true);
+  },
+
+  /** A topic's attached notebooks, newest first. */
   _notesGrid(node, kids) {
     const { model } = this.ctx.getState();
-    const notes = kids.map(id => model.get(id))
-      .filter(n => n && n.noteType);
+    const items = (kids || []).map(id => model.get(id)).filter(Boolean);
+    const folders = items.filter(n => n.noteFolder);
+    const notes = items.filter(n => n.noteFile);
+    if (!folders.length && !notes.length)
+      return `<p class="note-missing">No GoodNotes attachments.</p>`;
+    const hue = this.ctx.app.registry.resolve("Theme").tokens()
+      .kindColor("note").fill;
+    const dot = `<span class="row-dot" style="background:${esc(hue)}"` +
+      ` aria-hidden="true"></span>`;
+    const card = (id, inner, kind = "") =>
+      `<div class="note-card${kind} edge-link"` +
+      ` data-id="${esc(id).replace(/"/g, "&quot;")}"` +
+      ` role="button" tabindex="0">${inner}</div>`;
+    folders.sort((a, b) => a.title.localeCompare(b.title));
     notes.sort((a, b) =>
       (b.noteDate || "").localeCompare(a.noteDate || "")
-      || (a.noteTitle || "").localeCompare(b.noteTitle || ""));
-    const cards = notes.map(n => {
-      return `<div class="note-card edge-link"` +
-        ` data-id="${esc(n.id)}" role="button" tabindex="0">` +
-        `<span class="note-card-thumb" data-thumb="${esc(n.noteType)}"` +
-        ` data-file="${esc(n.noteFile || "")}"></span>` +
-        `<span class="note-card-name">` +
-        `${esc(n.noteTitle || n.title)}</span>` +
-        `<span class="note-card-meta">` +
-        `${esc(this._noteLabel(n))}</span></div>`;
+      || a.title.localeCompare(b.title));
+    const folderCards = folders.map(f => {
+      const n = model.subtree(f.id).filter(id => {
+        const child = model.get(id);
+        return child && child.noteFile;
+      }).length;
+      return card(f.id,
+        `<span class="note-folder-thumb" aria-hidden="true">` +
+        `${NOTE_FOLDER_GLYPH}</span>` +
+        `<span class="note-card-title">` +
+        `<span class="note-card-name">${esc(f.title)}</span></span>` +
+        `<span class="note-card-meta">${n
+          ? n + (n === 1 ? " note" : " notes") : "Empty"}</span>`, " note-folder");
     }).join("");
-    return `<div class="notes-grid">${cards}</div>`;
+    const noteCards = notes.map(n => card(n.id,
+      `<span class="note-card-thumb${n.notePreview ? "" : " note-no-preview"}"` +
+      `${n.notePreview ? ` data-file="${esc(n.notePreview)}"` : ""}>` +
+      `${n.notePreview ? "" : NOTE_FILE_GLYPH}</span>` +
+      `<span class="note-card-title">${dot}` +
+      `<span class="note-card-name">${esc(n.title)}</span></span>` +
+      `<span class="note-card-meta">` +
+      `${esc(this._noteLabel(n))}</span>`)).join("");
+    // the two sections fold like every other lowered section:
+    // the pane's one fold law, its state kept per page
+    const section = (heading, cards, cls = "") =>
+      `<div class="detail-fold notes-fold">` +
+      `<button class="detail-fold-head" aria-expanded="true">` +
+      `<svg class="detail-fold-chv" width="9" height="9" viewBox="0 0 8 8">` +
+      `<path d="M2 1l4 3-4 3" fill="none" stroke="currentColor"` +
+      ` stroke-width="1.4"/></svg><span>${heading}</span></button>` +
+      `<div class="detail-fold-body"><div>` +
+      `<div class="notes-grid${cls}">${cards}</div></div></div></div>`;
+    return (folderCards ? section("Folders", folderCards, " notes-folders") : "") +
+      (noteCards ? section("Notes", noteCards) : "");
   },
 
-  /** the cards' previews, one by one as they scroll into reach:
-   *  an image is its own preview, a pdf's first page and a scene's
-   *  sheet are rendered on demand. The observer dies with the
-   *  turn, exactly like the canvas. */
+  /** the shelf as the rail's own outline: folders open like the
+   *  tree's rows, leaves carry the note kind's dot */
+  _noteTreeInner(node) {
+    const { model } = this.ctx.getState();
+    const hue = this.ctx.app.registry.resolve("Theme").tokens()
+      .kindColor("note").fill;
+    const closed = this._noteTreeClosed ||
+      (this._noteTreeClosed = new Set());
+    // the shelf's order at every level: the folders, then the
+    // notebooks newest first — the grid's own law, in the outline
+    const kidsOf = (id) => {
+      const all = model.children(id).map(k => model.get(k)).filter(c =>
+        c && (c.noteFolder || c.noteFile));
+      return all.filter(c => c.noteFolder)
+        .sort((a, b) => a.title.localeCompare(b.title))
+        .concat(all.filter(c => c.noteFile).sort((a, b) =>
+          (b.noteDate || "").localeCompare(a.noteDate || "")
+          || a.title.localeCompare(b.title)));
+    };
+    const rows = [];
+    const walk = (n, depth) => {
+      const folder = !!n.noteFolder;
+      const kids = folder ? kidsOf(n.id) : [];
+      const open = folder && kids.length > 0 && !closed.has(n.id);
+      const attr = esc(n.id).replace(/"/g, "&quot;");
+      rows.push(
+        `<div class="tree-row${folder && kids.length ? "" : " leaf"}"` +
+        ` data-id="${attr}" style="--d:${depth}">` +
+        (kids.length ? `<button class="tree-tw${open ? " open" : ""}"` +
+          ` tabindex="-1" aria-label="fold" data-tw="${attr}">` +
+          `&#9656;</button>` : "") +
+        (folder ? "" : `<span class="tree-dot"` +
+          ` style="background:${esc(hue)}" aria-hidden="true"></span>`) +
+        `<span class="tree-name">${esc(n.title)}</span></div>`);
+      if (open) kids.forEach(k => walk(k, depth + 1));
+    };
+    kidsOf(node.id).forEach(n => walk(n, 0));
+    return rows.join("") ||
+      `<p class="note-missing">No GoodNotes attachments.</p>`;
+  },
+
+  _noteTree(node) {
+    return `<div class="notes-tree" data-owner="${esc(node.id)}">` +
+      `${this._noteTreeInner(node)}</div>`;
+  },
+
+  /** the shelf-to-folder path of a notes folder, oldest first:
+   *  the shelf node, its folders, and the folder itself */
+  _noteTrail(node) {
+    const { model } = this.ctx.getState();
+    const trail = [];
+    let cur = node;
+    for (let i = 0; cur && i < 64; i++) {
+      trail.unshift(cur);
+      if (kinds.bundleOf(cur.id)) break;
+      cur = model.get(model.parent(cur.id));
+    }
+    return trail;
+  },
+
+  /** a shelf name cut by its ellipsis speaks its whole self on
+   *  hover, in the pane's own name card — never the platform's
+   *  grey tooltip */
+  _bindTruncatedNames() {
+    this._sections
+      .querySelectorAll(".note-card-name, .notes-tree .tree-name")
+      .forEach(el => {
+        el.addEventListener("pointerenter", (ev) => {
+          if (ev.pointerType === "touch") return;
+          if (el.scrollWidth <= el.clientWidth + 1) return;
+          this._nameCard(el, el.textContent || "");
+        });
+        el.addEventListener("pointerleave", () => {
+          if (this._tabCard) this._tabCardKill();
+        });
+      });
+  },
+
+  /** the tree's own clicks: a row opens, its caret only folds.
+   *  The wrapper names its shelf, so the same tree folds in the
+   *  shelf's own page and in a topic's notes section alike */
+  _bindNoteTree() {
+    const tree = this._sections.querySelector(".notes-tree");
+    if (!tree) return;
+    const owner = () => {
+      const { model } = this.ctx.getState();
+      return model.get(tree.dataset.owner);
+    };
+    const bind = () => {
+      tree.querySelectorAll(".tree-row").forEach(row => {
+        if (row.dataset.bound) return;
+        row.dataset.bound = "1";
+        row.addEventListener("click", () =>
+          this._open(row.dataset.id, false));
+      });
+      tree.querySelectorAll(".tree-tw").forEach(btn => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const id = btn.dataset.tw;
+          const closed = this._noteTreeClosed ||
+            (this._noteTreeClosed = new Set());
+          if (closed.has(id)) closed.delete(id);
+          else closed.add(id);
+          const top = this._inner.scrollTop;
+          const n = owner();
+          if (n) tree.innerHTML = this._noteTreeInner(n);
+          bind();
+          this._inner.scrollTop = top;
+        });
+      });
+    };
+    bind();
+  },
+
+  /** Render the first PDF page as a preview when its card comes into view. */
   _noteThumbs() {
-    if (this._thumbKill) { this._thumbKill(); this._thumbKill = null; }
+    this._clearNoteThumbnails();
     const cards = [...this._sections
-      .querySelectorAll(".note-card-thumb[data-thumb]")];
+      .querySelectorAll(".note-card-thumb[data-file]")];
     if (!cards.length) return;
     const show = (el, url) => {
       if (!url || !el.isConnected) return;
       el.innerHTML = `<img class="note-card-img" src="${url}"` +
         ` alt="">`;
-      el.dataset.thumb = "done";
     };
     const paintThumb = async (el) => {
-      if (!["pdf", "scene", "image", "notebook"]
-          .includes(el.dataset.thumb)) return;
       if (el.dataset.busy) return;
-      const kind = el.dataset.thumb;
-      const file = el.dataset.file;
       el.dataset.busy = "1";
       try {
-        if (kind === "image") {
-          show(el, file);
-        } else if (kind === "pdf") {
-          show(el, await pdfThumb(file, 420));
-        } else if (kind === "scene") {
-          const r = await fetch(file, { cache: "no-store" });
-          show(el, sceneSnapshot(await r.json(), 420));
-        } else if (kind === "notebook") {
-          const r = await fetch(file, { cache: "no-store" });
-          const doc = await r.json();
-          const nid = el.closest("[data-id]").dataset.id;
-          show(el, await notebookThumb(nid, doc, 420));
-        }
-      } catch (e) { el.dataset.thumb = "failed"; }
+        show(el, await pdfThumb(el.dataset.file, 420));
+      } catch (e) { /* unavailable preview */ }
     };
     // the shelf may stand taller than the pane: render what is
     // in reach first, the rest as it scrolls close
@@ -1332,14 +1751,8 @@ export const DetailPanel = {
         if (!url)
           return this._pdfUnavailable(node);
         fold.classList.remove("pdf-wait");
-        const head = fold.querySelector(".detail-fold-head");
-        const acts = document.createElement("span");
-        acts.className = "pdf-actions";
-        acts.innerHTML =
-          `<span class="pdf-act" data-act="browser">browser ↗</span>`;
-        head.appendChild(acts);
-        acts.querySelector(".pdf-act").addEventListener("click", () =>
-          window.open(url, "_blank"));
+        this._mountPdfDownload(node, url);
+        this._mountPdfAction(url, "Browser", "open the pdf in your browser");
         // the in-app reader: zoom + text search, no iframe
         const slot = fold.querySelector(".pdf-slot");
         slot.innerHTML = `<div class="pdf-frame"></div>`;
@@ -1365,17 +1778,12 @@ export const DetailPanel = {
     note.textContent = "— no pdf available";
     const head = fold.querySelector(".detail-fold-head");
     head.appendChild(note);
+    this._mountPdfDownload(node, null);
     // the pdf can't be read here, but the paper still has a home:
     // its page at the publisher, or its DOI
-    if (node.link) {
-      const acts = document.createElement("span");
-      acts.className = "pdf-actions";
-      acts.innerHTML =
-        `<span class="pdf-act" data-act="page">paper page ↗</span>`;
-      head.appendChild(acts);
-      acts.querySelector(".pdf-act").addEventListener("click", () =>
-        window.open(node.link, "_blank", "noopener"));
-    }
+    if (node.link)
+      this._mountPdfAction(node.link, "Browser",
+        "open the paper's page in your browser");
   },
 
   /** the previous render's reader is gone with its dom —
@@ -1430,6 +1838,11 @@ export const DetailPanel = {
     const ownKm = kinds.get(node.kind);
     const bundle = !!(ownKm && ownKm.bundle) &&
       (model.children(node.id) || []).length > 0;
+    // a page of a special kind — a shelf, a folder, a notebook —
+    // hangs from its owner the way a record hangs from its
+    // bundle: membership, never a connection. The registry's own
+    // word, so every special kind gets it without being named
+    const specialPage = !!(ownKm && ownKm.bundle);
     // the special edges, grouped by the kind they reach: one
     // fold per kind, its records the entries
     const special = new Map(), rest = [];
@@ -1439,13 +1852,16 @@ export const DetailPanel = {
       // a record's own bundle is its shelf, not a connection;
       // a bundle's parent is its core — the node its records
       // orbit — not a connection either
-      if ((excludeParent || bundle) && oid === node.parent) continue;
+      if ((excludeParent || bundle || specialPage) && oid === node.parent)
+        continue;
       // a bundle's own records are its page's content — the
       // citation graph, the watchlist — never a fold of rows
       if (bundle && model.parent(oid) === node.id) continue;
       if (!inW(oid)) continue;   // outside the world: forgotten
       const other = model.get(oid);
       const km = other && kinds.get(other.kind);
+      // a special bundle is a shelf, never a connection: its
+      // owner lists it under its kind's own name
       if (km && km.bundle) {
         if (!special.has(km.name)) special.set(km.name, []);
         special.get(km.name).push([e, dir]);
@@ -1479,10 +1895,20 @@ export const DetailPanel = {
     // each kind's rows speak the kind's own row language — the
     // tone is the registry's presentation hook, the same key
     // the CSS discs ride
+    // each special kind's section is its own page's view: rows
+    // for literature and videos, the shelf's tree for notes
     const rowsOf = {
       lit: (ids) => ids.map(id => this._litRow(id)).join(""),
       vid: (ids) => this._videoList(ids),
+      note: (ids, reached) => reached.map(id => {
+        const n = model.get(id);
+        const shelf = n && (n.noteFolder || (model.children(id) || []).length);
+        return shelf ? this._noteTree(n) : "";
+      }).join(""),
     };
+    // the nodes a kind's edges actually reach (the bundle itself)
+    const reachedOf = (kind) => (special.get(kind) || [])
+      .map(([e, dir]) => dir === "out" ? e.to : e.from);
     // the folds stand in the color wheel's order — the same
     // law every row of special kinds rides
     const T = this.ctx.app.registry.resolve("Theme").tokens();
@@ -1496,7 +1922,8 @@ export const DetailPanel = {
       const ids = entries(kind);
       if (!ids.length) continue;
       const km = kinds.get(kind);
-      specialHtml += fold(label(km), (rowsOf[km.tone] || rowsOf.lit)(ids));
+      specialHtml += fold(label(km),
+        (rowsOf[km.tone] || rowsOf.lit)(ids, reachedOf(kind)));
     }
     // a RECORD's page leads with its own citations — they are
     // its content, and open per default; a topic page leads

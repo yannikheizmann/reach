@@ -158,44 +158,29 @@ are optional per topic, exactly as literature is.
 
 <video src="assets/demo/clips/videos.mp4" poster="assets/demo/clips/videos.png" autoplay loop muted playsinline aria-label="Backpropagation's videos as a graph: three recordings on a ring, two of them under their speaker's bracket; clicking one opens its page with the speaker, the note and the embedded player."></video>
 
-## Notes
+## GoodNotes attachments
 
-Notes hold the reader's own pages beside a topic: handwritten
-pages photographed on a tablet, exports from a note app, or
-scenes drawn in reach itself.
+Put `Notebook.goodnotes` in the topic's `_notes/` folder to attach it.
+To display its pages, export the notebook as `Notebook.pdf` from
+GoodNotes and put that beside the archive. Reach shows the exported
+pages without redrawing them. Without a PDF, the original is still
+downloadable. Notes are read-only.
 
-- `_notes/` is the reserved folder. A page is `<key>.pdf` or
-  `<key>.png/.jpg/.webp`; a scene is `<key>.excalidraw`. An
-  optional `<key>.md` carries the transcription, which is the
-  page's searchable text.
-- Write no index at all and every file still registers as a
-  page. `notes.json` adds titles and dates when a file name is
-  not enough.
-- Everything that exports PDF imports unchanged, so a GoodNotes
-  or Notability notebook arrives page by page (multi-page exports
-  open in the in-app reader). Pages arrive through the folder
-  and the agent tools: drop the file into `_notes/`, or hand it
-  to `reach_note_import`. The webapp shows the shelf and the
-  pages; it does not create content yet. A page photographed on
-  a tablet reaches the folder the same way (share it into the
-  project, or have an agent file it); the serve becomes
-  network-reachable with `--host 0.0.0.0` when a tool posts from
-  another device.
-- A scene opens as an A3 page: the sheet with its drawing,
-  fitted to the pane, pannable and zoomable. The document is
-  Excalidraw's element JSON (with an optional page size; A3
-  until another is asked for), so a scene round-trips through
-  that format, and an agent draws into it with
-  `reach_note_draw`.
-- Agents work the same pages: `reach_notes` lists them,
-  `reach_note_import` files one with a transcription,
-  `reach_note_new` and `reach_note_draw` make and fill a scene,
-  and `reach_note_page` returns a page as an image for a model
-  that can see.
+A sibling `Notebook.md` is the notebook's summary — the same pattern a
+paper's note and a recording's note follow. Its leading heading is
+dropped (the title above already says it), the rest renders as Markdown,
+and it joins the search.
 
-Notes are the reader's material, not the project's argument: a
-page never carries an edge and never grades the project. Its
-transcription joins the search like any other text.
+Notes may sit in subfolders at any depth, for example
+`_notes/lectures/2026-01/attention.goodnotes`. Each subfolder becomes a
+Notes page of its own: it lists its folders first, then its notebooks,
+so an irregular structure stays browsable instead of one long shelf.
+Folders are named from their slugs. Folders may be empty.
+
+The shelf opens as page cards, with a collapsible section for the
+folders and one for the notebooks. The switch at the page's top right
+turns it into the rail's own tree: folders fold in place and only the
+notebooks carry the kind's dot. The choice is kept per shelf.
 
 ## Relations
 

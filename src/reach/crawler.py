@@ -170,18 +170,10 @@ class VideoNode(Node):
 
 @register
 class NotesNode(Node):
-    """The reader's own pages for the folder that contains the
-    reserved `_notes` folder. The files ARE the notes: a page
-    `.pdf` or an image, or a scene `.excalidraw` (the canvas
-    document, close to Excalidraw's format). An optional
-    `<key>.md` carries the transcription (the node's text, and
-    what the search reads); `notes.json` may add titles and
-    dates. Nothing else is required: dropping a file into the
-    folder is adding a note."""
+    """Read-only GoodNotes attachments for the containing topic."""
     kind = "note"
     display = "Notes"
     folder_names = ("_notes",)
-    record_ext = (".md",)
 
 
 @register
@@ -502,8 +494,7 @@ class Graph:
         self._lit_index = {}     # bib key -> node id (project-wide)
         self._pdfs = {}          # node id -> {local, arxiv} sources
         self._videos = {}        # node id -> local video file source
-        self._notes = {}         # node id -> (source file, its name)
-        self._notes_extra = {}   # (note id, name) -> background file
+        self._notes = {}         # node id -> (GoodNotes archive, optional PDF)
         self._lit_refs = []      # (node id, [referenced keys])
         self._uid = {}           # declared stable id -> node id
         self._pending_edges = [] # (rel, edge) — resolved after the walk
@@ -536,8 +527,11 @@ class Graph:
             names = sorted(files)
             if os.path.isfile(os.path.join(folder, ".meta")):
                 m["doc"] = ".meta"
-            elif names and not record_kind_for_folder(
-                    os.path.basename(rel)):
+            elif names and not kind_for_folder(
+                    os.path.basename(rel)).folder_names:
+                # a special folder's records are its content, never
+                # its document: a notebook's summary must not retitle
+                # the shelf it hangs in
                 m["doc"] = next((n for n in names if n.endswith(".md")),
                                 None)
         return m
@@ -1022,187 +1016,83 @@ class Graph:
                                "type": "contains", "note": "",
                                "origin": "tree"})
 
-    #: a note's page: an exported document (every note app can
-    #: export one), a photographed page, or a scene the canvas
-    #: edits
-    NOTE_MEDIA = (".pdf", ".png", ".jpg", ".jpeg", ".webp")
-    NOTE_SCENE = (".excalidraw",)
-    NOTE_BOOK = (".reachnotes",)
-
     def _register_notes(self, crel, cpath, depth):
-        """The reader's own pages: the files ARE the notes. A
-        page is a `<key>.pdf` or `<key>.png/.jpg/.webp`, or a
-        `<key>.excalidraw` scene. An optional `<key>.md` carries
-        the transcription (the node's text and the search's
-        reading); `notes.json` may add titles and dates. A note
-        without a page file is skipped with a warning, exactly
-        as a folder without a .meta is not a node."""
-        try:
-            names = sorted(os.listdir(cpath))
-        except OSError:
-            return
-        meta = load_json(os.path.join(cpath, "notes.json"))
-        entries = {}
-        if isinstance(meta, list):
-            for e in meta:
-                if isinstance(e, dict) and e.get("key"):
-                    entries[str(e["key"])] = e
-        elif meta is not None:
-            print("  warning: %s/notes.json is not a list — "
-                  "ignored" % crel)
-        # files a notebook or scene references are its attachments,
-        # not pages of their own
-        referenced = set()
-        for name in names:
-            stem, ext = os.path.splitext(name)
-            if ext.lower() not in (self.NOTE_BOOK + self.NOTE_SCENE):
-                continue
-            try:
-                with open(os.path.join(cpath, name),
-                          encoding="utf-8") as fh:
-                    holder = json.load(fh)
-            except (OSError, ValueError):
-                continue
-            holders = (holder.get("pages") if isinstance(holder, dict)
-                       and isinstance(holder.get("pages"), list)
-                       else [holder])
-            for hh in holders or []:
-                bg = (hh or {}).get("background") or {}
-                if bg.get("file"):
-                    referenced.add(str(bg["file"]))
-                for el in (hh or {}).get("elements") or []:
-                    if el.get("file"):
-                        referenced.add(str(el["file"]))
-        groups = {}
-        for name in names:
-            full = os.path.join(cpath, name)
-            if name.startswith(".") or not os.path.isfile(full):
-                continue
-            if name in referenced:
-                continue
-            stem, ext = os.path.splitext(name)
-            ext = ext.lower()
-            if ext in self.NOTE_MEDIA:
-                groups.setdefault(stem, {})["media"] = name
-            elif ext in self.NOTE_SCENE:
-                groups.setdefault(stem, {})["scene"] = name
-            elif ext in self.NOTE_BOOK:
-                groups.setdefault(stem, {})["book"] = name
-            elif ext == ".md":
-                groups.setdefault(stem, {})["note"] = name
-        for key in entries:
-            g = groups.get(key) or {}
-            if not (g.get("media") or g.get("scene")
-                    or g.get("book")):
-                print("  warning: notes entry %r in %s has no page "
-                      "file — skipped" % (key, crel))
-        for key in sorted(groups):
-            g = groups[key]
-            src = g.get("media") or g.get("scene") or g.get("book")
-            if not src:
-                continue      # a stray .md with no page is no note
-            e = entries.get(key) or {}
-            nid = crel + "/" + key
-            note_name = g.get("note")
-            note = read_text(os.path.join(cpath, note_name)) \
-                if note_name else None
-            title = str(e.get("title") or "").strip() \
-                or (first_heading(note) if note else "") \
-                or display_title_from_slug(key)
-            date = str(e.get("date") or "").strip() or None
-            if not date:
+        """Attach every GoodNotes archive under `_notes`, in nested
+        folders. A folder becomes a notes page of its own, so notes can
+        be grouped at any depth; a sibling `<name>.pdf` is its preview
+        and a sibling `<name>.md` its summary — the same pair a paper
+        and a recording carry."""
+        tree = []
+        for dirpath, dirnames, filenames in os.walk(cpath, topdown=True):
+            dirnames[:] = sorted(d for d in dirnames if not d.startswith("."))
+            relative = os.path.relpath(dirpath, cpath)
+            parts = [] if relative == "." else relative.split(os.sep)
+            tree.append((parts, dirpath, sorted(filenames)))
+        # a folder and a notebook may share a slug; the folder keeps
+        # the id, so its name wins over the archive's
+        folder_ids = {crel if not parts else crel + "/" + "/".join(parts)
+                      for parts, _, _ in tree}
+        for parts, dirpath, filenames in tree:
+            folder = crel if not parts else crel + "/" + "/".join(parts)
+            if parts:
+                self.nodes[folder] = {
+                    "id": folder, "parent": (
+                        crel if len(parts) == 1 else
+                        crel + "/" + "/".join(parts[:-1])),
+                    "depth": depth + len(parts),
+                    "path": folder, "kind": NotesNode.kind,
+                    "title": display_title_from_slug(parts[-1]),
+                    "doc": None, "docText": "", "files": [], "isFile": False,
+                    "noteFolder": True,
+                }
+                self.edges.append({"from": self.nodes[folder]["parent"],
+                                   "to": folder, "type": "contains",
+                                   "note": "", "origin": "index"})
+            previews = {}
+            for name in filenames:
+                key, ext = os.path.splitext(name)
+                path = os.path.join(dirpath, name)
+                if ext.lower() == ".pdf" and os.path.isfile(path):
+                    previews.setdefault(key, name)
+            for name in filenames:
+                key, ext = os.path.splitext(name)
+                source = os.path.join(dirpath, name)
+                if (name.startswith(".") or ext.lower() != ".goodnotes"
+                        or not os.path.isfile(source)):
+                    continue
+                nid = folder + "/" + key
+                if nid in self._notes or nid in folder_ids:
+                    print("  warning: duplicate GoodNotes attachment "
+                          "%s — skipped" % "/".join(parts + [name]))
+                    continue
+                preview = previews.get(key)
+                note_name = key + ".md"
+                note = read_text(os.path.join(dirpath, note_name)) \
+                    if os.path.isfile(os.path.join(dirpath, note_name)) \
+                    else None
                 try:
                     date = time.strftime(
                         "%Y-%m-%dT%H:%M:%S",
-                        time.localtime(os.path.getmtime(
-                            os.path.join(cpath, src))))
+                        time.localtime(os.path.getmtime(source)))
                 except OSError:
                     date = None
-            low = src.lower()
-            kind = "pdf" if low.endswith(".pdf") else (
-                "scene" if low.endswith(self.NOTE_SCENE[0])
-                else "image")
-            book = None
-            if low.endswith(self.NOTE_BOOK[0]):
-                try:
-                    with open(os.path.join(cpath, src),
-                              encoding="utf-8") as f:
-                        book = json.load(f)
-                except (OSError, ValueError):
-                    print("  warning: %s/%s is not a readable "
-                          "notebook — skipped" % (crel, key))
-                    continue
-                if not isinstance(book, dict) \
-                        or not isinstance(book.get("pages"), list):
-                    print("  warning: %s/%s has no pages list — "
-                          "skipped" % (crel, key))
-                    continue
-                kind = "notebook"
-                # the pages name their own backgrounds, files
-                # sitting beside the notebook: they ride into
-                # the build together
-                for pno, page in enumerate(book["pages"], 1):
-                    bg = (page or {}).get("background") or {}
-                    f = str(bg.get("file") or "").strip()
-                    if not f or bg.get("type") not in ("pdf",
-                                                       "image"):
-                        continue
-                    bpath = os.path.join(cpath, f)
-                    if not os.path.isfile(bpath):
-                        print("  warning: %s/%s: page %d names a "
-                              "missing background %r — the page "
-                              "stays blank" % (crel, key, pno, f))
-                        continue
-                    self._notes_extra[(nid, f)] = bpath
-                for page in book["pages"]:
-                    for el in (page or {}).get("elements") or []:
-                        if el.get("type") != "image":
-                            continue
-                        f = str(el.get("file") or "").strip()
-                        ipath = os.path.join(cpath, f)
-                        if f and os.path.isfile(ipath):
-                            self._notes_extra[(nid, f)] = ipath
-                        elif f:
-                            print("  warning: %s/%s names a missing "
-                                  "image %r — it stays blank"
-                                  % (crel, key, f))
-            elif low.endswith(self.NOTE_SCENE[0]):
-                try:
-                    with open(os.path.join(cpath, src),
-                              encoding="utf-8") as fh:
-                        scene = json.load(fh)
-                except (OSError, ValueError):
-                    scene = None
-                for el in (scene or {}).get("elements") or []:
-                    if el.get("type") != "image":
-                        continue
-                    f = str(el.get("file") or "").strip()
-                    ipath = os.path.join(cpath, f)
-                    if f and os.path.isfile(ipath):
-                        self._notes_extra[(nid, f)] = ipath
-            self._notes[nid] = (os.path.join(cpath, src), src)
-            files = [f for f in (note_name, g.get("media"),
-                                 g.get("scene"), g.get("book")) if f]
-            self.nodes[nid] = {
-                "id": nid, "parent": crel, "depth": depth,
-                "path": nid, "kind": NotesNode.kind, "uid": key,
-                "title": title,
-                "doc": None, "docText": note or "",
-                "files": files, "isFile": True,
-                # the note's own record — what the panel shows
-                "noteTitle": title,
-                "noteKey": key,
-                "noteType": kind,
-                "noteDate": date,
-                "notePages": (len(book["pages"]) if book
-                              else None),
-                # the build copies the page or scene into
-                # data/notes/ and this becomes its served path
-                "noteFile": src,
-            }
-            self.edges.append({"from": crel, "to": nid,
-                               "type": "contains", "note": "",
-                               "origin": "index"})
+                self._notes[nid] = (
+                    source, os.path.join(dirpath, preview) if preview else None)
+                self.nodes[nid] = {
+                    "id": nid, "parent": folder,
+                    "depth": depth + len(parts) + 1,
+                    "path": nid, "kind": NotesNode.kind,
+                    "title": display_title_from_slug(key),
+                    "doc": None, "docText": note or "",
+                    "files": [name] + ([preview] if preview else [])
+                             + ([note_name] if note else []),
+                    "isFile": True,
+                    "noteDate": date,
+                    "noteFile": name,
+                }
+                self.edges.append({"from": folder, "to": nid,
+                                   "type": "contains", "note": "",
+                                   "origin": "index"})
 
     def _add_edge(self, f, t, typ, note, origin):
         if t is None:
@@ -1439,44 +1329,22 @@ class Graph:
                 self.nodes[nid]["videoFile"] = "data/videos/" + fname
             print("wrote %s (%d videos)"
                   % (vdir, len(self._videos)))
-        # a note's page or scene rides into the build the same
-        # way: data/notes/ is the one place both reach's own
-        # server and a static host serve. The node's noteFile
-        # becomes its served path
+        # Serve the original archive and preview unchanged, including
+        # on static builds. Use the full node ID to avoid name collisions.
         if self._notes:
             ndir = os.path.join(outdir, "data", "notes")
             os.makedirs(ndir, exist_ok=True)
-            for nid, (src, name) in self._notes.items():
-                ext = os.path.splitext(name)[1].lower()
-                fname = nid.replace("/", "--") + ext
-                dest = os.path.join(ndir, fname)
-                if ext in self.NOTE_BOOK + self.NOTE_SCENE:
-                    # rewrite every image element to its served
-                    # path, so the viewer needs no naming rule
-                    try:
-                        with open(src, encoding="utf-8") as fh:
-                            doc = json.load(fh)
-                        prefix = "data/notes/" + nid.replace(
-                            "/", "--") + "--"
-                        holders = (doc["pages"] if ext in self.NOTE_BOOK
-                                   else [doc])
-                        for holder in holders:
-                            for el in (holder or {}).get(
-                                    "elements") or []:
-                                if el.get("type") == "image" \
-                                        and el.get("file"):
-                                    el["file"] = prefix + os.path.basename(
-                                        el["file"])
-                        with open(dest, "w", encoding="utf-8") as fh:
-                            json.dump(doc, fh, separators=(",", ":"))
-                    except (OSError, ValueError, KeyError):
-                        shutil.copy2(src, dest)
-                else:
-                    shutil.copy2(src, dest)
-                self.nodes[nid]["noteFile"] = "data/notes/" + fname
-            for (nid, name), src in self._notes_extra.items():
-                fname = nid.replace("/", "--") + "--" + name
-                shutil.copy2(src, os.path.join(ndir, fname))
+            for nid, (source, preview) in self._notes.items():
+                stem = hashlib.sha256(nid.encode("utf-8")).hexdigest()[:24]
+                filename = stem + ".goodnotes"
+                shutil.copy2(source, os.path.join(ndir, filename))
+                self.nodes[nid]["noteFile"] = "data/notes/" + filename
+                if preview:
+                    filename = stem + ".pdf"
+                    shutil.copy2(preview, os.path.join(ndir, filename))
+                    version = os.stat(preview).st_mtime_ns
+                    self.nodes[nid]["notePreview"] = (
+                        "data/notes/%s?v=%x" % (filename, version))
             print("wrote %s (%d notes)"
                   % (ndir, len(self._notes)))
         data = self._inline_images(self.data())
@@ -1627,6 +1495,14 @@ class _NoCacheHandler(SessionMixin, SimpleHTTPRequestHandler):
             return self._pdf(urllib.parse.unquote(self.path[5:]))
         SimpleHTTPRequestHandler.do_GET(self)
 
+    def copyfile(self, source, outputfile):
+        # A browser that aborts a large download (a notebook archive)
+        # is not a server failure.
+        try:
+            SimpleHTTPRequestHandler.copyfile(self, source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     def do_HEAD(self):
         # the panel asks before it mounts a viewer: a 200 here
         # means the pdf is servable (an uncached arXiv one is
@@ -1711,9 +1587,6 @@ def serve(webdir, port, project_root=None, watch=False,
     outdir = os.path.abspath(webdir)
     bridge = session.Bridge(outdir)
     _NoCacheHandler.bridge = bridge
-    # the notes routes write the reader's pages back into the
-    # project this serve compiled from
-    _NoCacheHandler.project_root = project_root
     if watch and project_root:
         session.Watcher(project_root, outdir, bridge).start()
         print("watching %s — every quiet change recompiles and "
@@ -1722,13 +1595,11 @@ def serve(webdir, port, project_root=None, watch=False,
     # threaded: one slow /pdf/ fetch (an arXiv download) must never
     # queue every other request behind it — the browser stays live
     httpd = ThreadingHTTPServer((host, port), _NoCacheHandler)
-    # the URL a browser should open: loopback by default; when
-    # the server was opened to the network (an iPad uploading a
-    # page), name the address the tablet can dial
+    # Use a reachable address when serving on all interfaces.
     if host == "0.0.0.0":
         lan = _lan_ip()
         url = "http://%s:%d/index.html" % (lan or "127.0.0.1", port)
-        print("reachable on your network: open %s on the tablet "
+        print("reachable on your network: open %s "
               "(a trusted network only)" % url)
     else:
         url = "http://%s:%d/index.html" % (host, port)
@@ -1799,8 +1670,7 @@ def main():
                          "port number)")
     ap.add_argument("--host", default="127.0.0.1",
                     help="with --serve: the interface to bind "
-                         "(0.0.0.0 opens the graph, and the notes "
-                         "upload, to your network; a trusted one)")
+                         "(0.0.0.0 opens the graph to your network)")
     ap.add_argument("--watch", action="store_true",
                     help="with --serve: recompile the project on every "
                          "quiet change and push live updates to "

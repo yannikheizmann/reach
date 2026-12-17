@@ -94,7 +94,7 @@ branch, connected by typed cross-edges.
 ## Node kinds
 
 Every node carries a registered structural `kind` (`root`,
-`direction`, `literature`, `video`, `note`, …). Kinds are registered once:
+`direction`, `literature`, `video`, …). Kinds are registered once:
 as concrete `Node` subclasses in the crawler (`@register`), and in
 a presentation registry in the webapp (`core/kinds.js`). Coloring,
 filtering and alternate views read the kind registry instead of
@@ -138,17 +138,14 @@ topic direction. Each reserved name has one registered meaning:
   An explicit field always wins over the crawled one. Adding a
   video to the graph means adding an entry.
 
-- **`_notes/`** holds the reader's own pages for the containing
-  node. A note is a `<key>.pdf` or `<key>.png/.jpg/.jpeg/.webp`
-  page, or a `<key>.excalidraw` scene (the canvas's own document,
-  close to Excalidraw's format; an optional `page` object says
-  the sheet's size, A3 when absent). An optional `<key>.md` is the
-  transcription: the node's text, and what the search reads. An
-  optional `notes.json` list may add titles and dates
-  (`{"key": "...", "title": "...", "date": "..."}`); a file's
-  date is used when none is given. Dropping a file into the
-  folder is adding a note; no index is required. The build copies
-  each page into `data/notes/`.
+- **`_notes/`** is the Notes shelf for the containing topic.
+  Each `<key>.goodnotes` file becomes a read-only attachment, at any
+  depth: a subfolder is a Notes page of its own, showing its folders
+  first and then its notebooks. A sibling `<key>.pdf` exported by
+  GoodNotes is that notebook's preview; a PDF alone does not create a
+  note. A sibling `<key>.md` is the notebook's summary, shown above the
+  pages and read by search. Folder names come from their slugs. The
+  build copies the archives and previews unchanged.
 
 ## Edges
 

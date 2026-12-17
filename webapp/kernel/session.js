@@ -38,8 +38,6 @@
  *     sleeps grey until the next story. The reader always wins;
  *     the published state says which way it stands.
  */
-import { sceneSnapshot, drawElement, preloadImages } from "./scene.js";
-
 export class Session {
   /** @param ctx the kernel ctx {bus, app, els, ...} */
   constructor(ctx) {
@@ -224,118 +222,9 @@ export class Session {
     } else if (e.type === "page-point") {
       this._goLive();
       this._point(e);
-    } else if (e.type === "note-shot") {
-      // a read, never a story: the agent asks for a page's
-      // pixels (a note's page, for an image-capable model) and
-      // the tab renders and answers; the follow button never
-      // wakes for it
-      this._noteShot(e);
     } else if (e.type === "explanation-end") {
       this._goIdle();
     }
-  }
-
-  /** Render one page of a note and answer the agent with its
-   *  pixels: an image, a pdf page, or a scene drawn by the same
-   *  renderer the canvas uses. The answer rides the bridge, so
-   *  an image-capable model can read the reader's own hand. */
-  async _noteShot(e) {
-    const app = this.ctx.app;
-    const n = app && app.state && app.state.model
-      && app.state.model.get(e.id);
-    if (!n || !n.noteFile) return;
-    const page = Math.max(1, +e.page || 1);
-    let dataUrl = null;
-    try {
-      if (n.noteType === "pdf") {
-        const lib = window.pdfjsLib;
-        if (!lib) return;
-        lib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
-        const doc = await lib.getDocument(n.noteFile).promise;
-        const pg = await doc.getPage(Math.min(page, doc.numPages));
-        const v = pg.getViewport({ scale: 1 });
-        const scale = Math.max(0.6, Math.min(2.2, 1200 / v.width));
-        const vp = pg.getViewport({ scale });
-        const cv = document.createElement("canvas");
-        cv.width = Math.round(vp.width);
-        cv.height = Math.round(vp.height);
-        await pg.render({ canvasContext: cv.getContext("2d"),
-                          viewport: vp }).promise;
-        dataUrl = cv.toDataURL("image/jpeg", 0.85);
-      } else if (n.noteType === "notebook") {
-        const r = await fetch(n.noteFile, { cache: "no-store" });
-        const doc = await r.json();
-        const pages = Array.isArray(doc.pages) ? doc.pages : [];
-        if (!pages.length) return;
-        const pg0 = pages[Math.min(page, pages.length) - 1] || {};
-        const pw = +((pg0.page || {}).width) || 1123;
-        const ph = +((pg0.page || {}).height) || 1587;
-        const w = Math.min(1400, pw);
-        const scale = w / pw;
-        const cv = document.createElement("canvas");
-        cv.width = w;
-        cv.height = Math.round(ph * scale);
-        const ctx = cv.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, cv.width, cv.height);
-        const bg = pg0.background;
-        const fileOf = (f) => "data/notes/"
-          + n.id.replace(/\//g, "--") + "--" + f;
-        try {
-          if (bg && bg.type === "pdf") {
-            const lib = window.pdfjsLib;
-            lib.GlobalWorkerOptions.workerSrc =
-              "vendor/pdf.worker.min.js";
-            const d = await lib.getDocument(fileOf(bg.file)).promise;
-            const pg = await d.getPage(Math.max(1, +bg.page || 1));
-            const v1 = pg.getViewport({ scale: 1 });
-            const vp = pg.getViewport({ scale: cv.width / v1.width });
-            await pg.render({ canvasContext: ctx,
-                              viewport: vp }).promise;
-          } else if (bg && bg.type === "image") {
-            const img = new Image();
-            img.src = fileOf(bg.file);
-            await img.decode();
-            ctx.drawImage(img, 0, 0, cv.width, cv.height);
-          }
-        } catch (err) { /* blank paper */ }
-        await preloadImages(pg0.elements || []);
-        ctx.save();
-        ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        ctx.beginPath();
-        ctx.rect(0, 0, pw, ph);
-        ctx.clip();
-        const face = getComputedStyle(document.documentElement)
-          .getPropertyValue("--node-face").trim() || "Georgia, serif";
-        for (const e of pg0.elements || [])
-          drawElement(ctx, e, face);
-        ctx.restore();
-        dataUrl = cv.toDataURL("image/jpeg", 0.85);
-      } else if (n.noteType === "scene") {
-        const r = await fetch(n.noteFile, { cache: "no-store" });
-        dataUrl = sceneSnapshot(await r.json(), 1400);
-      } else {
-        const img = new Image();
-        img.src = n.noteFile;
-        await img.decode();
-        const w = Math.min(1400, img.naturalWidth || 800);
-        const h = Math.round(w * (img.naturalHeight || 600)
-          / (img.naturalWidth || 800));
-        const cv = document.createElement("canvas");
-        cv.width = w; cv.height = h;
-        cv.getContext("2d").drawImage(img, 0, 0, w, h);
-        dataUrl = cv.toDataURL("image/jpeg", 0.85);
-      }
-    } catch (err) { return; }
-    if (!dataUrl) return;
-    try {
-      await fetch("/~session/note-shot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: e.id, page: page,
-                               dataUrl: dataUrl }),
-      });
-    } catch (err) { /* the agent polls; a miss is just a miss */ }
   }
 
   /** The explanation has begun: the button wakes from grey to

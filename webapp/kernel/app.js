@@ -301,8 +301,8 @@ export class App {
     this._hintBind(findT, "search the graph",
       "click, or \u2318F / Ctrl+F");
     this._hintBind(homeT, "go to the middle",
-      "the whole project in one frame, the same as a " +
-      "double click on the background");
+      "center the graph, clear the selection and reset its turn, " +
+      "the same as a double click on the background");
     // 6. renderer without native layout -> Layouter positions
     const layouter = reg._slots["Layouter"];
     if (layouter && !this.renderer.managesLayout &&
@@ -1335,13 +1335,13 @@ export class App {
       loc.dispatchEvent(new PointerEvent("pointerenter"));
       const patience = !!this.detail._tabCardTimer;
       this.detail._locCard();
-      const card = d.querySelector(".lit-tabname");
+      const card = document.querySelector(".lit-tabname");
       const says = !!card &&
         /focus this tab's node/.test(card.textContent);
       const under = !!card && card.getBoundingClientRect().top >=
         loc.getBoundingClientRect().bottom;
       loc.dispatchEvent(new PointerEvent("pointerleave"));
-      const laid = !d.querySelector(".lit-tabname");
+      const laid = !document.querySelector(".lit-tabname");
       checks.push(t("the locate button explains itself",
         armed && patience && says && under && laid, ""));
       this.select(null);

@@ -49,7 +49,6 @@ import hashlib
 import json
 import os
 import queue
-import re
 import select
 import socket
 import threading
@@ -77,7 +76,6 @@ class Bridge:
                                       # before this are already answered
         self.watch = False             # True once a watcher recompiles
         self._webdir = webdir
-        self._shots = {}               # (note id, page) -> data URL
 
     # -- clients ------------------------------------------------------
 
@@ -109,26 +107,6 @@ class Bridge:
                 pass
 
     # -- view state ---------------------------------------------------
-
-    def store_shot(self, nid, page, data_url):
-        """Keep the page a viewer rendered: the agent's way to
-        read a note's own hand, answered by the tab."""
-        with self._lock:
-            self._shots[(str(nid), int(page))] = {
-                "id": str(nid), "page": int(page),
-                "dataUrl": str(data_url),
-                "at": round(time.time(), 1)}
-            # a page the reader just wrote replaces the old one;
-            # keep the map from growing without a bound
-            if len(self._shots) > 64:
-                oldest = min(self._shots, key=lambda k:
-                             self._shots[k]["at"])
-                self._shots.pop(oldest, None)
-        return len(self._shots)
-
-    def shot(self, nid, page):
-        with self._lock:
-            return self._shots.get((str(nid), int(page)))
 
     def set_view(self, view):
         with self._lock:
@@ -266,9 +244,9 @@ class Watcher(threading.Thread):
                             if not d.startswith(".")
                             and d not in ("node_modules",))
             for fn in fns:
-                if not fn.endswith((".md", ".meta", ".json",
-                                    ".pdf", ".png", ".jpg", ".jpeg",
-                                    ".webp", ".excalidraw")):
+                attachment = ("_notes" in dp.split(os.sep)
+                              and fn.lower().endswith((".goodnotes", ".pdf")))
+                if not attachment and not fn.endswith((".md", ".meta")):
                     continue
                 full = os.path.join(dp, fn)
                 if full.startswith(outdir):
@@ -338,10 +316,6 @@ class SessionMixin:
     """
 
     bridge = None
-    #: the project the serve compiled from — the notes routes
-    #: write the reader's pages back into it; None disables
-    #: every write (a serve of a bare build directory)
-    project_root = None
 
     # -- routing ------------------------------------------------------
 
@@ -368,20 +342,6 @@ class SessionMixin:
                                     if view_at else None})
             elif tail == "events":
                 self._session_stream()
-            elif tail == "note-shot":
-                q = urllib.parse.parse_qs(
-                    urllib.parse.urlparse(self.path).query)
-                nid = (q.get("id") or [""])[0]
-                page = (q.get("page") or ["1"])[0]
-                if not self.bridge:
-                    self._session_json({"error": "no bridge"}, 400)
-                else:
-                    shot = self.bridge.shot(nid, page)
-                    if shot:
-                        self._session_json(shot)
-                    else:
-                        self._session_json(
-                            {"error": "no such page shot"}, 404)
             elif tail == "pin":
                 if not self.bridge:
                     self._session_json({"error": "no bridge"}, 400)
@@ -394,48 +354,6 @@ class SessionMixin:
                 self._session_json({"error": "no such endpoint"},
                                    404)
         elif method == "POST":
-            if tail == "note-upload":
-                self._note_upload()
-                return True
-            if tail == "note-new":
-                self._note_new()
-                return True
-            if tail == "note-scene":
-                body = self._session_body()
-                if body is None:
-                    return True
-                self._note_scene(body)
-                return True
-            if tail == "note-shot":
-                body = self._session_body()
-                if body is None:
-                    return True
-                if not isinstance(body, dict) or not body.get("id") \
-                        or not body.get("dataUrl"):
-                    self._session_json(
-                        {"error": "a shot needs an id and a dataUrl"},
-                        400)
-                    return True
-                n = self.bridge.store_shot(
-                    body["id"], body.get("page") or 1,
-                    body["dataUrl"])
-                self._session_json({"ok": True, "shots": n})
-                return True
-            if tail == "note-request":
-                body = self._session_body()
-                if body is None:
-                    return True
-                if not isinstance(body, dict) or not body.get("id"):
-                    self._session_json(
-                        {"error": "a request needs an id"}, 400)
-                    return True
-                self.bridge.broadcast(
-                    {"type": "note-shot", "id": body["id"],
-                     "page": body.get("page") or 1})
-                self._session_json({"ok": True,
-                                    "viewers":
-                                    self.bridge.clients()})
-                return True
             if tail in ("view", "focus", "scroll", "mark", "point",
                         "pin", "end"):
                 body = self._session_body()
@@ -640,127 +558,6 @@ class SessionMixin:
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
-
-    # -- notes: the reader's own pages ---------------------------------
-
-    #: what a note's page may arrive as
-    NOTE_EXT = (".pdf", ".png", ".jpg", ".jpeg", ".webp")
-    NOTE_MAX = 40 * 1024 * 1024
-
-    def _note_folder(self, bundle):
-        """The `_notes` folder a bundle id names, inside the
-        served project. None when the id is not a notes bundle or
-        would escape the project."""
-        root = self.project_root
-        if not root or not isinstance(bundle, str):
-            return None
-        from . import crawler          # lazy: crawler imports us
-        entry = crawler.find_entry(root)
-        if not entry:
-            return None
-        bundle = bundle.strip("/")
-        if not (bundle == "_notes" or bundle.endswith("/_notes")):
-            return None
-        base = os.path.realpath(os.path.join(root, entry))
-        folder = os.path.realpath(os.path.join(base, bundle))
-        if not (folder == base or folder.startswith(base + os.sep)):
-            return None
-        if os.path.basename(folder) != "_notes":
-            return None
-        return folder
-
-    def _note_upload(self):
-        """A page from the reader's own hands: the browser (or the
-        iPad on the same network) POSTs the bytes; the serve
-        writes them into the project's _notes folder and the
-        watcher compiles the note into the live graph."""
-        q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-        bundle = (q.get("node") or [""])[0]
-        name = (q.get("name") or [""])[0]
-        folder = self._note_folder(bundle)
-        if not folder:
-            return self._session_json(
-                {"error": "not a notes folder"}, 400)
-        ext = os.path.splitext(name)[1].lower()
-        if ext not in self.NOTE_EXT:
-            return self._session_json(
-                {"error": "a page is a pdf or an image"}, 400)
-        try:
-            n = int(self.headers.get("Content-Length") or 0)
-        except ValueError:
-            n = 0
-        if n <= 0 or n > self.NOTE_MAX:
-            return self._session_json(
-                {"error": "an empty or oversized page"}, 400)
-        raw = self.rfile.read(n)
-        stem = re.sub(r"[^a-z0-9]+",
-                      "-", os.path.splitext(name)[0].lower())
-        stem = stem.strip("-")[:40] or "page"
-        stamp = time.strftime("%Y%m%d-%H%M%S")
-        out = stem + "-" + stamp + ext
-        os.makedirs(folder, exist_ok=True)
-        path = os.path.join(folder, out)
-        k = 2
-        while os.path.exists(path):
-            out = "%s-%s-%d%s" % (stem, stamp, k, ext)
-            path = os.path.join(folder, out)
-            k += 1
-        with open(path, "wb") as f:
-            f.write(raw)
-        self._session_json({
-            "ok": True, "name": out,
-            "note": bundle + "/" + os.path.splitext(out)[0]}, 200)
-
-    def _note_new(self):
-        """A fresh scene: an empty Excalidraw document in the
-        bundle, opened from the grid as soon as the watcher
-        compiles it."""
-        q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-        bundle = (q.get("node") or [""])[0]
-        folder = self._note_folder(bundle)
-        if not folder:
-            return self._session_json(
-                {"error": "not a notes folder"}, 400)
-        stamp = time.strftime("%Y%m%d-%H%M%S")
-        key = "scene-" + stamp
-        path = os.path.join(folder, key + ".excalidraw")
-        k = 2
-        while os.path.exists(path):
-            key = "scene-%s-%d" % (stamp, k)
-            path = os.path.join(folder, key + ".excalidraw")
-            k += 1
-        scene = {"type": "excalidraw", "version": 2,
-                 "source": "reach", "elements": [],
-                 "appState": {"viewBackgroundColor": "#ffffff"}}
-        os.makedirs(folder, exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(scene, f, indent=1)
-        self._session_json({"ok": True, "key": key,
-                            "id": bundle + "/" + key}, 200)
-
-    def _note_scene(self, body):
-        """The canvas saved: write the scene back over its file,
-        atomically, never outside the bundle."""
-        nid = str(body.get("id") or "")
-        scene = body.get("scene")
-        bundle, _, key = nid.rpartition("/")
-        if not key or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", key):
-            return self._session_json({"error": "not a note"}, 400)
-        folder = self._note_folder(bundle)
-        if not folder:
-            return self._session_json(
-                {"error": "not a notes folder"}, 400)
-        if not isinstance(scene, dict) \
-                or not isinstance(scene.get("elements"), list):
-            return self._session_json(
-                {"error": "a scene is a JSON document with "
-                          "elements"}, 400)
-        path = os.path.join(folder, key + ".excalidraw")
-        tmp = path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(scene, f, indent=1, ensure_ascii=False)
-        os.replace(tmp, path)
-        self._session_json({"ok": True, "id": nid})
 
     def _session_body(self):
         """The parsed JSON body of a POST, or None when the

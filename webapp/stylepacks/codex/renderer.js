@@ -1251,6 +1251,14 @@ export const Renderer = {
     const m = app && app.state.model;
     if (!m) return id;
     const P = (this.layout && this.layout.nodes) || {};
+    // a page inside a notes shelf — a folder or a notebook — is
+    // not on the canvas; it stands for its shelf, exactly as the
+    // shelf's own badge stands for its owner
+    for (let i = 0; i < 64 && id && !kinds.bundleOf(id); i++) {
+      const n = m.get(id);
+      if (!n || n.kind !== "note") break;
+      id = m.parent(id);
+    }
     for (let i = 0; i < 3 && kinds.bundleOf(id); i++) {
       const q = P[id];
       const next = q && q.sat && q.owner != null

@@ -39,27 +39,9 @@ not part of this public handoff.
   is what lets an install without a checkout compile and serve.
 - `webapp/config.js`: selects a stylepack and starts the app.
 - `webapp/kernel/app.js`: state, navigation, graph worlds, search, boot stages.
-- `webapp/kernel/scene.js`: the note canvas's document and
-  renderer (Excalidraw's element vocabulary); the style pack's
-  canvas edits with it and the session's page snapshot draws with
-  it.
-- `webapp/stylepacks/minimal/notecanvas.js`: the note page: an
-  A3 sheet (the scene's own page size, A3 by default) fitted to
-  the pane, pannable and zoomable, in the pane's tokens. The app
-  reads pages for now; the editor (pen, shapes, text, eraser,
-  undo, toolbar) stays in the module for when authoring returns
-  to the webapp, and the serve's note route already accepts a
-  saved scene.
-- `src/reach/mcp/tools/note_*.py`: the note tools: list, import,
-  new, draw, page.
-- `src/reach/notes/`: the interchange. `model.py` is the canonical
-  document (canvas pages of elements, flow pages of blocks);
-  `policy.py` is what a writer can draw and the report of what it
-  cannot; `flow.py` lays blocks out on a canvas; the adapters are
-  one module each (`markdown_adapter.py`, `jsoncanvas_adapter.py`,
-  `notion_adapter.py`, `xournal_adapter.py`,
-  `excalidraw_adapter.py`, `pdf_adapter.py`, `goodnotes/`), and
-  `matrix.py` and `conformance.py` are the proving kits.
+- `src/reach/crawler.py`: registers GoodNotes attachments under `_notes/`
+  and copies the optional GoodNotes-exported previews unchanged. The
+  detail pane uses the existing PDF reader for previews.
 - `webapp/kernel/session.js`: the viewer's half of the live session:
   probes once, sleeps on static hosting, subscribes to the bridge's
   stream, publishes the reader's view (selection, world, camera, how

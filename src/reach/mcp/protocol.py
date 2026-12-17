@@ -72,7 +72,7 @@ def handle(msg, tools):
                 % (", ".join(sorted(unknown)),
                    json.dumps(t["inputSchema"])), True))
         try:
-            res = t["fn"](**args)
+            return _response(rid, _tool_result(t["fn"](**args)))
         except SystemExit as e:
             return _response(rid, _tool_result(str(e), True))
         except Exception:
@@ -80,16 +80,6 @@ def handle(msg, tools):
                 "%s\n%s" % (traceback.format_exc(),
                             "the project may not match the "
                             "reach format"), True))
-        # a tool may answer with an image beside its words (a
-        # note's page, for an image-capable model): the markdown
-        # text plus one image content block, the MCP's own shape
-        if isinstance(res, dict) and "image" in res:
-            return _response(rid, {
-                "content": [
-                    {"type": "text", "text": res.get("text") or ""},
-                    {"type": "image", **res["image"]}],
-                "isError": False})
-        return _response(rid, _tool_result(res))
     if method == "resources/list":
         return _response(rid, {"resources": []})
     if method == "prompts/list":
