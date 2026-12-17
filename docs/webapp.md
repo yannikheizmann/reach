@@ -96,7 +96,8 @@ Use the wheel or a pinch to zoom, and drag to pan.
 
 **Relations** declared in `.edges` (`informs`, `supersedes`, and the
 others) appear as dashed arcs when either end is selected or
-hovered.
+hovered. When zoomed in closely, the reference arcs touching nodes
+currently in view surface automatically.
 
 ## Search
 

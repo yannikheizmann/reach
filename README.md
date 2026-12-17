@@ -33,7 +33,8 @@
 ## Features
 
 - **A whole field at a glance.** Topics within topics, laid out as
-  rings around one question, each family in its own color.
+  rings around one question or as a top-down layered tree, each
+  family in its own color.
 - **Every topic explained.** Select a node and its page opens beside
   the graph: the summary, the papers, the connections.
 - **Plain Markdown.** One folder and one short `.meta` file per topic.
@@ -164,7 +165,7 @@ are worth knowing:
   matters for clients with a startup limit (see ChatGPT below).
 - The default follows the `main` branch. To stay on one release,
   append its tag to the address:
-  `git+https://github.com/yannikheizmann/reach@v0.6.0`.
+  `git+https://github.com/yannikheizmann/reach@v0.7.0`.
 
 To update only when you choose, and to work offline, install
 reach as a program instead:
