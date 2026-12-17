@@ -1392,6 +1392,7 @@ export const Renderer = {
     // the two armed boot fits
     if (snap && !this._track) this._snap--;
     const t = this.t, fx = t.fixed || {};
+    const focusZoom = fx.focusZoom ?? .85;
     const baseLayer = Math.max(1, fx.fitLayer || 1);
     const deepest = Object.keys(this.extentAt || {})
       .reduce((m, k) => Math.max(m, +k), 0);
@@ -1457,7 +1458,10 @@ export const Renderer = {
       };
       const p = this._focus && this.layout.nodes[this._focus];
       if (p) {
-        const kk = (this._laid && this.view.k > k) ? this.view.k : k;
+        // a selection opens at a readable absolute closeness;
+        // only a deeper reader camera is preserved
+        const kept = this._laid && this.view.k > k ? this.view.k : k;
+        const kk = Math.max(kept, focusZoom);
         return this._setView({ k: kk, x: cw / 2 - kk * p.x,
           y: band / 2 - kk * p.y }, !snap);
       }
@@ -1478,8 +1482,11 @@ export const Renderer = {
     const p = this._focus && this.layout?.nodes?.[this._focus];
     if (p) {
       // a reader's deeper camera is KEPT — a selection centers,
-      // it never zooms back out
-      const kk = (this._laid && this.view.k > k) ? this.view.k : k;
+      // it never zooms back out; a far-zoomed overview lifts to a
+      // readable absolute closeness instead of scaling with the
+      // whole graph's home fit
+      const kept = this._laid && this.view.k > k ? this.view.k : k;
+      const kk = Math.max(kept, focusZoom);
       // the graph has TURNED about the hub for the selection —
       // center the node where it actually sits after the turn
       const c = Math.cos(this.rot || 0), s = Math.sin(this.rot || 0);

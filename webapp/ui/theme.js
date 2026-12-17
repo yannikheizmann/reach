@@ -200,7 +200,7 @@ export const Theme = {
       // around; fitSlack: breathing room beyond it, in
       // fractions of ringGap. (No fixed view remains — the
       // camera is the reader's; every ring full strength)
-      fixed: { fitLayer: 1, fitSlack: 0.62 },
+      fixed: { fitLayer: 1, fitSlack: 0.62, focusZoom: 0.85 },
       link: {
         color: PROFILE.link.color,   // neutral ink — attributes,
         //                              and anything without a family
